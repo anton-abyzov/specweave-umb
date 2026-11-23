@@ -1,0 +1,8 @@
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-23T03:38:50.406Z","note":"review by gpt-6.2-sol (openai) at 5b8f8fa18c15: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-23T03:49:55.349Z","note":"review by gpt-6.2-sol (openai) at 9e423c7060e3: ship · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"T-01","e":"claim","by":"copilot@antons-macbook-m4max","at":"2026-11-23T03:58:07.748Z"}
+{"t":"T-01","e":"done","by":"copilot@antons-macbook-m4max","at":"2026-11-23T03:58:07.750Z","evidence":"commits 5b8f8fa18c1 + 9e423c7060e, PR anton-abyzov/specwithcode#816 merged; 22/22 tests in packages/shared/src/quotaAlerts.test.ts + @specweave-studio/shared typecheck clean\nHEAD 4df4f47f51"}
+{"t":"T-02","e":"claim","by":"copilot@antons-macbook-m4max","at":"2026-11-23T03:58:08.242Z"}
+{"t":"T-02","e":"done","by":"copilot@antons-macbook-m4max","at":"2026-11-23T03:58:08.243Z","evidence":"commits 5b8f8fa18c1 + 9e423c7060e, PR anton-abyzov/specwithcode#816 merged; 12/12 tests in QuotaAlertBanner.test.tsx + QuotaAlertBanner.live.test.tsx + @specweave-studio/web typecheck clean\nHEAD 4df4f47f51"}
+{"t":"T-03","e":"claim","by":"copilot@antons-macbook-m4max","at":"2026-11-23T03:58:08.752Z"}
+{"t":"T-03","e":"done","by":"copilot@antons-macbook-m4max","at":"2026-11-23T03:58:08.753Z","evidence":"commits 5b8f8fa18c1 + 9e423c7060e, PR anton-abyzov/specwithcode#816 merged; ModelLanesSettings.tsx + docs/user/usage-subscriptions.md updated; 27/27 CI checks green; Round 2 GPT-6.2-Sol review verdict ship\nHEAD 4df4f47f51"}
