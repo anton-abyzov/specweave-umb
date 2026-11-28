@@ -13,7 +13,7 @@ Evidence, from the screenshot of the increment 1550 thread:
 
 ## The rule
 
-A short name is kebab-case, at most **5 words** and at most **40 characters**, and is cut at a word boundary. A word is a hyphen-separated part, so `sign-in` counts as two. A name made from a sentence (a title) also drops filler words ("a", "the", "and", "of", "to", "for", "with", "that", ...) when at least two other words remain. A name someone typed (`--name`, a branch) keeps its words and is only capped. Number prefixes (`1555-`), dates (`2026-11-28-`) and keys (`-1a2b3c-4d5e6f`) sit outside the cap. Authors should pick 3 to 5 words that name the subject (`card-answer-provenance`); the cap is the backstop.
+A short name is kebab-case, at most **5 words** and at most **40 characters**, and is cut at a word boundary. A word is a hyphen-separated part, so `sign-in` counts as two. A title longer than 5 words also drops filler words ("a", "the", "and", "of", "to", "for", "with", "that", ...) when at least two other words remain; a shorter title keeps every word. A name someone typed (`--name`, a branch) keeps its words, is kebab-cased (`my_feature` becomes `my-feature`) and is only capped. Number prefixes (`1555-`), dates (`2026-11-28-`) and keys (`-1a2b3c-4d5e6f`) sit outside the cap. Authors should pick 3 to 5 words that name the subject (`card-answer-provenance`); the cap is the backstop.
 
 Before and after, from real titles (the cap alone, without an author's `--name`):
 
@@ -33,7 +33,7 @@ Before and after, from real titles (the cap alone, without an author's `--name`)
 
 In: new increment folder names (CLI and sw-increment skill), generated branch names and the folders made from them, saved report and report download names, the launch brief and branch parameter guidance, and how the folder chip and the changed-files directory row truncate.
 
-Out: renaming any existing folder, branch or file (see D-03); thread titles; the hidden `specweave next-id --name` command (deprecated, prints an ID only); `slugify` callers other than create-increment (team and project folder names); the worktree folder hash fallback, which stays as is because names that follow the rule never reach it.
+Out: renaming any existing folder, branch or file (see D-03); thread titles; the hidden `specweave next-id --name` command (deprecated, prints an ID only); `slugify` callers other than create-increment (team and project folder names); the worktree folder hash fallback, which stays as is. A generated branch never names a folder (the folder is made under the temporary `specweave-studio/<hex>` branch, renamed later); an explicit launch branch does, so its description asks for 40 characters including any prefix.
 
 ## Acceptance Criteria
 
@@ -50,7 +50,7 @@ Out: renaming any existing folder, branch or file (see D-03); thread titles; the
 
 1. specweave: add `shortName(text, { from: 'title' | 'name' })` in `src/utils/short-name.ts`. `create-increment.ts` uses it for the title slug and to cap `--name`. Update the `--name` help line and `skills/sw-increment/SKILL.md`.
 2. specwithcode: add `packages/shared/src/shortName.ts` with the same rule and its own tests (the two repositories share no package). Use it in `formatGeneratedBranchName` (non-custom), `threadReport.ts` `slug`, and `reportOutline.ts` `reportFileName`. Update the branch prompt, the launch brief in `launchIncrement.ts`, and the `branch` description in `orchestrationV2.ts`.
-3. UI: `ThreadMetaRow.tsx` folder chip uses `MiddleTruncate` and widens to `sm:max-w-72` (40 mono characters). The `ChangedFilesTree.tsx` directory row splits off the last segment and lets the leading folders shrink first.
+3. UI: `ThreadMetaRow.tsx` folder chip uses `MiddleTruncate` and widens to `sm:max-w-80` (320 px; 40 mono characters at text-xs are about 288 px). The `ChangedFilesTree.tsx` directory row splits off the last segment and lets the leading folders shrink first.
 
 Rejected: changing `sanitizeBranchFragment`, which also normalizes existing PR head branches (`GitManager.ts:312`, `BitbucketApi.ts:531`); changing the worktree folder hash, which would rename folders for branches that already exceed 40 characters; a length check in `parseIncrementId`, which would refuse 454 existing folders.
 
