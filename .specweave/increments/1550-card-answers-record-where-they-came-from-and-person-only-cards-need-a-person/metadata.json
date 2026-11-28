@@ -1,0 +1,12 @@
+{
+  "id": "1550-card-answers-record-where-they-came-from-and-person-only-cards-need-a-person",
+  "uuid": "5cddf494-ede5-418f-9955-2005d30bbee8",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-28T19:41:45.923Z",
+  "updated": "2026-11-28T19:41:45.923Z",
+  "lastActivity": "2026-11-28T19:41:45.923Z",
+  "title": "Card answers record where they came from and person-only cards need a person",
+  "project": "specweave-umb"
+}
