@@ -72,3 +72,24 @@ PR #1045 makes the messages name the list as each Mac's macOS shows it: "Device 
   - Two should-fixes are fixed: a reset note no longer outlives the Mac's answer, and the text names Reset only where it is offered.
   - The third should-fix (more tests) is partly done: the fixture now covers a refused reset and a reset followed by Allowed.
 - **Release 1.0.469 (#1038):** run 46188349360 failed on the release Mac's network (`fetch failed`, `ETIMEDOUT`, `ENOTFOUND`). Run 46191913975 is resuming it.
+
+## Released in v1.0.469
+
+Run 46195295965 shipped v1.0.469 on November 28, 2026. `bash scripts/release/request-release.sh --released <commit>` confirms that each of these merge commits is in it:
+
+| PR | Merge commit |
+|---|---|
+| #1038 viewer device names | `ef03e17e3` |
+| #1042 control reasons, trackpad-like scrolling | `0f4ad0a5d` |
+| #1045 macOS list name, stale switch | `53c9330ad` |
+| #1051 release build retries the SPDX download | `d092cbd32` |
+
+### Why it took four tries
+
+Three runs before it failed on the release Mac's network:
+
+- a TLS handshake timeout in `publish-private`;
+- two web builds that died on a bare SPDX license `fetch` (`ETIMEDOUT`), which #1051 now retries;
+- an Apple notarization request that timed out.
+
+m1 also rebooted at 16:01 EST. Its Wi-Fi showed gateway pings up to 11.5 s, with 20% packet loss.
