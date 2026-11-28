@@ -5,8 +5,12 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-28T02:02:42.400Z",
-  "updated": "2026-11-28T02:02:42.400Z",
-  "lastActivity": "2026-11-28T02:02:42.400Z",
+  "updated": "2026-11-28T19:12:43.798Z",
+  "lastActivity": "2026-11-28T19:12:43.798Z",
   "title": "SpecWithCode open-model track: your own key or a local model",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {}
 }
