@@ -4,7 +4,7 @@
 
 On macOS an installed page is a window of the SpecWithCode process. Its launcher in `~/Applications/SpecWithCode Apps/<Name>.app` is a shell script that runs `open specwithcode-app://<id>` and exits. So the Dock, the app switcher and the menu bar all show SpecWithCode, not the page. Before 1499 added its Command-Q intercept, Command-Q in a page quit SpecWithCode and every window. The owner hit this ("if I close it, it seems like it's closing the whole SpecWeave Code application").
 
-Claude desktop 6.28899.6 makes each installed artifact its own app with Electron's app-shim, from the REA in `1499-motion-slide-pages/reports/owner-questions-reports-and-installed-apps.md`. The bundle's executable is Electron's `app_shim_loader`. The shim connects to Claude's app-shim server, Claude checks its code hash and opens a window inside the shim. That gives the page its own Dock icon, menu bar and Command-Q. On November 27, 2026 the owner approved the same model for SpecWithCode ("implement it similar to Claude's implementation ... implement fully as recommended").
+Claude desktop 6.28899.6 makes each installed artifact its own app with Electron's app-shim, from the REA in `1548-motion-slide-pages/reports/owner-questions-reports-and-installed-apps.md`. The bundle's executable is Electron's `app_shim_loader`. The shim connects to Claude's app-shim server, Claude checks its code hash and opens a window inside the shim. That gives the page its own Dock icon, menu bar and Command-Q. On November 27, 2026 the owner approved the same model for SpecWithCode ("implement it similar to Claude's implementation ... implement fully as recommended").
 
 Evidence that it works on our stack:
 
@@ -64,7 +64,7 @@ Out:
 - [ ] AC-06: **Reopen after restart.** When SpecWithCode quits, the install ids of open shim windows are written to `artifact-apps-reopen.json` (0600). At the next start, after the main window exists, each id that is still recorded and whose launcher is still owned is opened again by launching its bundle. The file is then removed.
 - [ ] AC-07: **Existing launchers are upgraded.** At start on macOS with shims available, each recorded install is rebuilt as a shim through the same staging, ownership check, sign and swap path. This covers a script launcher, and a shim whose recorded host path is no longer the running app. A launcher that is not owned (changed by hand or missing) is left alone and logged. A failed upgrade keeps the old launcher working.
 - [ ] AC-08: **Updated while running.** On `app-shim-version-mismatch`, SpecWithCode shows "<Name> could not open because SpecWithCode was updated. Quit and reopen SpecWithCode, then open <Name> again." It finds the name by bundle path, and shows at most one message per bundle per run.
-- [ ] AC-09: **Unchanged elsewhere.** Old launchers (`open-url`), Windows shortcuts and Linux desktop entries open windows as before. The Command-Q intercept from 1499 still applies to windows that are not in a shim.
+- [ ] AC-09: **Unchanged elsewhere.** Old launchers (`open-url`), Windows shortcuts and Linux desktop entries open windows as before. The Command-Q intercept from 1548 still applies to windows that are not in a shim.
 
 ## Approach
 

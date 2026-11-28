@@ -16,7 +16,7 @@ SpecWithCode already has Design and Slides: the Design studio at `/design` build
 | Design | Design studio only | **+** › Design |
 | Slides | Design studio only | **+** › Slides |
 | (design systems) | Settings › Design systems | **+** › Design system |
-| Motion | none; motion pages are in 1499 | out of scope (1499) |
+| Motion | none; motion pages are in 1548 | out of scope (1548) |
 | Data / dashboards | none; planned as 1342 slice 2 | out of scope, own increment |
 
 ## Scope
@@ -27,7 +27,7 @@ In:
 
 Out:
 - Data/dashboards, a new kind that needs its own increment (1342 slice 2).
-- Motion, owned by 1499 (`motion-slide-artifacts`).
+- Motion, owned by 1548 (`motion-slide-artifacts`).
 - Any change to the Design studio editor itself.
 
 ## Acceptance Criteria
