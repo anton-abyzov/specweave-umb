@@ -78,6 +78,8 @@ Risks:
 
 - A Codex Stop leaves the handler waiting on its Deferred, as every Codex approval does today. The turn-end sweep closes the card durably, and a later answer is refused.
 - No live Codex MCP server is exercised in tests (proof limit).
+- A schema's numeric bound reaches the app already decoded to a JavaScript number, so a bound with more digits than a double holds (`minimum: 1.0000000000000001`) is checked as its rounded value. No code in the app sees the original text (proof limit, review round 18).
+- The turn-end wiring in `CodexAdapterV2.ts` (`closeTurnMcpCards`, `closingCardTurns`) has no adapter-level unit test; the card's own close paths are tested (proof limit).
 
 ## Decisions
 
