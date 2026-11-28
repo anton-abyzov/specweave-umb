@@ -68,6 +68,7 @@ Codes minted on B carry no record of who minted them. Recording that needs a new
   | Approved Connect device per `personDevice.ts` | person | connect-device |
   | `phone-link` session, no coordinator principal, not a bot | person | phone |
   | `one-time-token` session, no coordinator principal, not a bot (a browser or app paired on this machine) | person | paired-window |
+  | `device-approval` session from device sign-in (`deviceSignInHttp.ts:204-210`; approving the code needs the machine's owner, never a coordinator), no coordinator principal, not a bot | person | paired-window |
   | Coordinator principal on `fleet-invitation` (the management key) | code | management-key |
   | Coordinator principal on `one-time-token` (a code minted by the management key, a fleet-paired tailnet window) | code | fleet-window |
   | Coordinator principal on any other subject | code | fleet-window |
@@ -96,7 +97,8 @@ Codes minted on B carry no record of who minted them. Recording that needs a new
 - [ ] AC-05: Intake checks:
   - A WebSocket client command whose `commandId` starts with `server:` is refused at intake, with "This command id is reserved."
   - A client-sent `answeredBy` is discarded and replaced by the derived one.
-- [ ] AC-06: A window whose route to B is a fleet-paired tailnet route shows a person-only card's accept buttons as unavailable before the press, with "Answer this over SpecWithCode Connect or in {machine}'s own app." Decline stays available. The route kind comes from the client's connection registry (`client-runtime/src/connection/routes.ts:117-144`).
+  - The same refusal holds for every other WebSocket input that takes a client `commandId` and records events under it (thread launch, adversarial review, project mutations and the rest), because an event's actor is read from the `server:` prefix.
+- [ ] AC-06: A window whose route to B is a fleet-paired tailnet route shows a person-only card's accept buttons as unavailable before the press, with "Answer this over SpecWithCode Connect or in {machine}'s own app." Decline stays available. The note shows when both hold: the client's connection registry says the active route is a tailnet bearer route (`client-runtime/src/connection/routes.ts:117-144`), and B reports that this session is not a person. B reports the session's own class as an optional `cardAnswerPresence` on `/api/auth/session`, using the same classifier as an answer. An older B reports nothing, and the window then blocks nothing before the press. Access, secret, project-action and Gmail-send cards follow the same rule.
 - [ ] AC-07: The proof matrix, as server tests at the narrowest real boundary (classifier, intake and gate, with the real auth layer where existing tests provide one).
   - A raw WebSocket `runtime-request.respond` accept is refused for a Claude form, an MCP link card, a tool approval, a Codex confirm-only elicitation outside Full access, a project-action APPROVE and a Gmail Send. The secret Save and the access Allow are refused too.
   - Each refusal is checked for each of these sessions:
@@ -129,6 +131,13 @@ Codes minted on B carry no record of who minted them. Recording that needs a new
   - "Answered by code on {machine}".
 
   A card with no `answeredBy` shows no line. These are cards closed by a provider or an update, and cards from before this change. D-08's "missing means code" applies to the gate only. A refused accept shows AC-03's message on the card.
+
+- [ ] AC-10: A session that is not a person cannot raise a thread to Full access. Otherwise it could do so and let Full access accept waiting tool approvals and confirm-only elicitations as `system`. The refusal covers all three routes:
+  - `thread.runtime-mode.set` to `full-access`;
+  - a settings write that raises a project's default runtime mode to Full access;
+  - `thread.move-to-project` into a project whose default is Full access.
+
+  Lowering the mode stays open to everyone. MCP tools keep their existing rule, that a target can never run with broader modes than its caller.
 
 ## Approach
 
@@ -217,5 +226,8 @@ Risks:
 
 ### T-07 Proof matrix and wire compatibility
 - AC: AC-04, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/CardAnswerProvenance.integration.test.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/cardAnswerProvenance.compat.test.ts, .specweave/increments/1550-card-answers-record-where-they-came-from-and-person-only-cards-need-a-person/reports/proof-matrix.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/CardAnswerProvenance.integration.test.ts packages/contracts/src/cardAnswerProvenance.compat.test.ts
+
+### T-08 Full access needs a person to raise it; reserved ids on every input
+- AC: AC-05, AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/CardAnswerIntake.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/CardAnswerIntake.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/ws.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectRuntimeAccess.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadMoveService.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/CardAnswerIntake.test.ts apps/server/src/orchestration-v2/CardAnswerProvenance.integration.test.ts
 
 Verify and close 1550.
