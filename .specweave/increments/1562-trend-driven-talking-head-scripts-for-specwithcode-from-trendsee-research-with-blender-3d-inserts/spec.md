@@ -20,15 +20,15 @@ The owner asked (November 28, 2026) for an analysis of what is trending in his n
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `reports/trend-report.md` ranks the niche's top English posts and accounts from Trendsee and YouTube, each with link, numbers and source, names the formats that work and where the audience is, and states how the data was obtained and its limits (demo mode, Reels only, rate limits).
-- [ ] AC-02: `reports/scripts.md` has one talking-head script per planned item. Each has a hook, timed beats, the owner's exact lines, 3D or mascot inserts, the trend it rides (with link), and a Russian version where a Telegram cut is planned. Every script follows the 1561 rules: value-first opener, official provider marks, demo tags, measured numbers only, disclaimer, owner's own face and voice.
-- [ ] AC-03: `reports/video-list.md` lists every item with platform, length, format, priority, and an overlap column against 1561 V1 to V8 and C1 and 1554.
-- [ ] AC-04: `reports/blender/` holds one runnable insert script and `reports/renders/` a frame rendered headless from it. `reports/trend-report.md` records the Astra attempt with the exact error, and the Copilot reading.
+- [x] AC-01: `reports/trend-report.md` ranks the niche's top English posts and accounts from Trendsee and YouTube, each with link, numbers and source, names the formats that work and where the audience is, and states how the data was obtained and its limits (demo mode, Reels only, rate limits).
+- [x] AC-02: `reports/scripts.md` has one talking-head script per planned item. Each has a hook, timed beats, the owner's exact lines, 3D or mascot inserts, the trend it rides (with link), and a Russian version where a Telegram cut is planned. Every script follows the 1561 rules: value-first opener, official provider marks, demo tags, measured numbers only, disclaimer, owner's own face and voice.
+- [x] AC-03: `reports/video-list.md` lists every item with platform, length, format, priority, and an overlap column against 1561 V1 to V8 and C1 and 1554.
+- [x] AC-04: `reports/blender/` holds one runnable insert script and `reports/renders/` a frame rendered headless from it. `reports/trend-report.md` records the Astra attempt with the exact error, and the Copilot reading.
 
 ## Approach
 
-- **Trendsee.** The owner's account is in demo mode, so the UI shows 5 videos per search. The page's own API (`/api/v1/posts/for-you`) was called from the signed-in tab with the page's token, 36 results per query, about 25 queries, slowed after HTTP 429. Results were saved to scratch, the tab was closed. The free Profile Analysis of @aabyzov was read without a refresh. Trendsee covers Instagram Reels only (TikTok and Shorts say "soon").
-- **YouTube.** `yt-dlp -j "ytsearch30:<query>"` without sign-in, 15 queries. Rank by views, upload date, channel size; split Shorts from long videos.
+- **Trendsee.** The owner's account is in demo mode, so the UI shows 5 videos per search. The page's own API (`/api/v1/posts/for-you`) was called from the signed-in tab with the page's token, 36 results per query; 30 queries sent, 22 returned and 8 came back empty after HTTP 429. Results were saved to scratch, the tab was closed. The free Profile Analysis of @aabyzov was read without a refresh. Trendsee covers Instagram Reels only (TikTok and Shorts say "soon").
+- **YouTube.** `yt-dlp -j "ytsearch30:<query>"` without sign-in, 15 queries, 414 unique videos. Rank by views, upload date, channel size; split Shorts from long videos.
 - **Scripts.** Built from the trend rows, the 1561 rules and `series-plan.md`, the 1554 cast and the owner's profile analysis (short, pop-culture hooks, visual payoff).
 - **Blender.** One Codex `gpt-6.2-astra` child at medium effort on a bounded insert script. Fallback: Copilot Astra if its limit reset, else this thread.
 - **Rejected:** buying Trendsee for full results (owner's money); Higgsfield `video_analysis_create` (paid).
@@ -59,4 +59,4 @@ The owner asked (November 28, 2026) for an analysis of what is trending in his n
 - AC: AC-03 | Files: .specweave/increments/1562-trend-driven-talking-head-scripts-for-specwithcode-from-trendsee-research-with-blender-3d-inserts/reports/video-list.md | Test: every row has an Overlap cell naming a 1561 item or "new"
 
 ### T-04 Blender insert and proof frame
-- AC: AC-04 | Files: .specweave/increments/1562-trend-driven-talking-head-scripts-for-specwithcode-from-trendsee-research-with-blender-3d-inserts/reports/blender/, .specweave/increments/1562-trend-driven-talking-head-scripts-for-specwithcode-from-trendsee-research-with-blender-3d-inserts/reports/renders/ | Test: `Blender -b --factory-startup --python reports/blender/insert_plans_to_hub.py -- --eevee --frame 70 --out /tmp/1562-f70.png` exits 0 and the PNG exists; committed proofs are JPEGs in `reports/renders/`
+- AC: AC-04 | Files: .specweave/increments/1562-trend-driven-talking-head-scripts-for-specwithcode-from-trendsee-research-with-blender-3d-inserts/reports/blender/, .specweave/increments/1562-trend-driven-talking-head-scripts-for-specwithcode-from-trendsee-research-with-blender-3d-inserts/reports/renders/ | Test: `Blender -b --factory-startup --python reports/blender/insert_plans_to_hub.py -- --eevee --frame 70 --out /tmp/1562-f70.png` exits 0 and the PNG exists; the saved proofs are JPEGs in `reports/renders/`
