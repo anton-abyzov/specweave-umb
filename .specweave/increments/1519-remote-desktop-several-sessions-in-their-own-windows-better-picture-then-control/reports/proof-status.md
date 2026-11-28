@@ -36,6 +36,4 @@ The machine-level proofs need M5 unlocked. They are not done.
   - Needs M5 unlocked and on v1.0.466.
   - Needs m1 on v1.0.466 or later.
   - Then the owner approves at m1: Touch ID for "Always allow control", plus the Accessibility grant if macOS asks.
-- **Not done:** installing v1.0.466 on M5.
-  - M5 has v1.0.465.
-  - The app updates itself at a quiet moment, and no update was forced.
+- **Done since:** M5 updated itself to v1.0.467 (contains both PRs), with no update forced. It was unlocked later on November 28.
