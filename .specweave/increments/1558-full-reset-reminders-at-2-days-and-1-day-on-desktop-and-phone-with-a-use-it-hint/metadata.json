@@ -1,0 +1,12 @@
+{
+  "id": "1558-full-reset-reminders-at-2-days-and-1-day-on-desktop-and-phone-with-a-use-it-hint",
+  "uuid": "20dbd990-a53b-4134-8897-a3abc8e3d71c",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-28T21:44:45.601Z",
+  "updated": "2026-11-28T21:44:45.601Z",
+  "lastActivity": "2026-11-28T21:44:45.601Z",
+  "title": "Full-reset reminders at 2 days and 1 day on desktop and phone with a use-it hint",
+  "project": "specweave-umb"
+}
