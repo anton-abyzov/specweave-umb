@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-28T17:59:01.980Z",
-  "updated": "2026-11-28T17:59:01.980Z",
-  "lastActivity": "2026-11-28T17:59:01.980Z",
+  "updated": "2026-11-28T18:09:54.671Z",
+  "lastActivity": "2026-11-28T18:09:54.671Z",
   "title": "Codex MCP forms and links use the shipped cards",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
