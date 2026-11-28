@@ -1,0 +1,12 @@
+{
+  "id": "1555-short-names",
+  "uuid": "3ab800b2-add8-4b4f-886c-cd477ca39762",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-28T21:21:11.208Z",
+  "updated": "2026-11-28T22:00:43.131Z",
+  "lastActivity": "2026-11-28T22:00:43.131Z",
+  "title": "Short, consistent names for increments, branches, worktrees and reports",
+  "project": "specweave-umb"
+}
