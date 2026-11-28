@@ -40,13 +40,17 @@ The machine-level proofs need M5 unlocked. They are not done.
 
 ## Viewer device names (#1038)
 
-Merged as `ef03e17e3` on November 28, 2026. Release run 46179679315 builds 1.0.469. Version 1.0.468 does not contain it.
+Merged as `ef03e17e3` on November 28, 2026. Version 1.0.468 does not contain it. 1.0.469 contains it.
+
+- Run 46179679315 failed in `publish-private` (TLS handshake timeout).
+- Run 46185363352 resumed it and failed when the release Mac's runner dropped mid-step, while m1 was unreachable at about 16:00 EST.
+- Run 46188349360 is resuming it now.
 
 ## Control reasons and trackpad-like scrolling (#1042)
 
 Merged as `0f4ad0a5d` on November 28, 2026, with CI green on `15f6a6ba8` (28 checks). The release request joined run 46185363352, which is queued behind 1.0.469.
 
-- **Root cause of the missing Request control:** m1's app is denied macOS Accessibility. See `control-missing-root-cause.md`.
+- **Root cause of the missing Request control:** macOS denied m1's app at the session start (four `authValue=0` checks at 14:38:10 EST), and 1.0.467 never checked again. See `control-missing-root-cause.md`.
 - **Research:** `scroll-gesture-research.md`.
 - **Review:** Muse Wonder Full 1.0 at high effort, in `reviews/review-muse-wonder-full-1.0-4.md`.
   - Its one must-fix (web test fixture types) is fixed.
@@ -54,3 +58,17 @@ Merged as `0f4ad0a5d` on November 28, 2026, with CI green on `15f6a6ba8` (28 che
   - The nits are fixed.
 - **Fixture evidence:** `control-fixture/`.
 - **Still to do:** the owner's real check of trackpad scroll, swipe and pinch over control.
+
+## macOS list name and stale switch (#1045)
+
+Merged as `53c9330ad` on November 28, 2026, with CI green on `d2d590237` (30 checks). Its release request joined run 46192567962, queued behind 1.0.469.
+
+PR #1045 makes the messages name the list as each Mac's macOS shows it: "Device Control and Data Access" on macOS 27, "Accessibility" before. When the switch reads as on but macOS refuses the app, the viewer and Settings say so and give the remove-and-re-add step. Settings adds **Reset and ask again**.
+
+- **m1's readings:** the root cause report has the four denied checks, the signing requirement and macOS 27.2.1.
+- **Fixture evidence:** `control-list-fixture/`.
+- **Review:** Muse Wonder Full 1.0 at high effort, in `reviews/review-muse-wonder-full-1.0-5.md`.
+  - Verdict: ship, with no must-fix.
+  - Two should-fixes are fixed: a reset note no longer outlives the Mac's answer, and the text names Reset only where it is offered.
+  - The third should-fix (more tests) is partly done: the fixture now covers a refused reset and a reset followed by Allowed.
+- **Release 1.0.469 (#1038):** run 46188349360 failed on the release Mac's network (`fetch failed`, `ETIMEDOUT`, `ENOTFOUND`). Run 46191913975 is resuming it.
