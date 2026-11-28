@@ -1,0 +1,21 @@
+$ cd /Users/antonabyzov/.specwithcode/m4/verify/specwithcode/apps/web && npx vp test run --project unit src/components/chat/ChangedFilesTree.test.tsx src/components/chat/ThreadMetaRow.test.tsx
+# exit 0 — 2026-11-28T22:12:02.345Z
+
+Warning: Route file "/Users/antonabyzov/.specwithcode/m4/verify/specwithcode/apps/web/src/routes/projectReturnRoute.test.tsx" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "/Users/antonabyzov/.specwithcode/m4/verify/specwithcode/apps/web/src/routes/-projectReturnRoute.test.tsx" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+
+ RUN  v5.1.0 /Users/antonabyzov/.specwithcode/m4/verify/specwithcode/apps/web
+
+
+ Test Files  2 passed (2)
+      Tests  38 passed (38)
+   Start at  17:11:56
+   Duration  5.43s (transform 77%, import 17%, environment 5%, tests 1%)
+

@@ -37,14 +37,14 @@ Out: renaming any existing folder, branch or file (see D-03); thread titles; the
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `specweave create-increment "<long title>"` creates `NNNN-<slug>` where the slug follows the rule (at most 5 words, at most 40 characters, word boundary, fillers dropped). A title of 5 or fewer short words keeps its words.
-- [ ] AC-02: `specweave create-increment "<title>" --name <name>` keeps a name that follows the rule unchanged. A longer name is cut to the rule, and the CLI says so on stderr.
-- [ ] AC-03: Existing increment folders with long names still resolve by number and by full folder name. No length check is added to `parseIncrementId`.
-- [ ] AC-04: The sw-increment skill states the rule and shows `--name` with 3 to 5 words.
-- [ ] AC-05: SpecWithCode generated branch names ask for 3 to 5 words, and the descriptive fragment is capped at 5 words and 40 characters. Prefixes are outside the cap and custom mode is untouched. Existing PR head branches pass through `sanitizeBranchFragment` unchanged.
-- [ ] AC-06: Saved report file names use the rule for the title part, keep the date prefix and trailing key, and `reportKeyFromFileName` still reads old and new names. The report download name uses the rule too.
-- [ ] AC-07: The `increment: "new"` launch brief and the launch `branch` parameter description ask for a short name (`--name` with 3 to 5 words).
-- [ ] AC-08: The thread folder chip shows a folder of up to 40 characters in full at the `sm` width and truncates in the middle beyond that. The changed-files directory row gives up its leading folders before the last one, so `.specweave/increments/1550-card...` shows the increment folder.
+- [x] AC-01: `specweave create-increment "<long title>"` creates `NNNN-<slug>` where the slug follows the rule (at most 5 words, at most 40 characters, word boundary, fillers dropped). A title of 5 or fewer short words keeps its words.
+- [x] AC-02: `specweave create-increment "<title>" --name <name>` keeps a name that follows the rule unchanged. A longer name is cut to the rule, and the CLI says so on stderr.
+- [x] AC-03: Existing increment folders with long names still resolve by number and by full folder name. No length check is added to `parseIncrementId`.
+- [x] AC-04: The sw-increment skill states the rule and shows `--name` with 3 to 5 words.
+- [x] AC-05: SpecWithCode generated branch names ask for 3 to 5 words, and the descriptive fragment is capped at 5 words and 40 characters. Prefixes are outside the cap and custom mode is untouched. Existing PR head branches pass through `sanitizeBranchFragment` unchanged.
+- [x] AC-06: Saved report file names use the rule for the title part, keep the date prefix and trailing key, and `reportKeyFromFileName` still reads old and new names. The report download name uses the rule too.
+- [x] AC-07: The `increment: "new"` launch brief and the launch `branch` parameter description ask for a short name (`--name` with 3 to 5 words).
+- [x] AC-08: The thread folder chip shows a folder of up to 40 characters in full at the `sm` width and truncates in the middle beyond that. The changed-files directory row gives up its leading folders before the last one, so `.specweave/increments/1550-card...` shows the increment folder. (Checked by width class `sm:max-w-80` and the head/tail split in `ThreadMetaRow.test.tsx` and `ChangedFilesTree.test.tsx`; no pixel measurement was taken.)
 
 ## Approach
 
