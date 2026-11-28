@@ -87,6 +87,7 @@ Risks:
 - D-02: Turns without a person follow the Claude rules. A link is declined with a notice. A form in an unattended thread shows its card and is cancelled after 5 minutes with a notice (reversible).
 - D-03: Codex `openai/form` and `openaiForm` requests whose schema the shared parser reads use the form card. A Codex form the parser cannot read is cancelled with a notice, as in Claude (reversible).
 - D-04: The card's native id is `mcp-elicitation-card:<server>:<random uuid>`. The handler sees no per-request JSON-RPC id, and `elicitationId` is chosen by the server (reversible).
+- D-05: The yes/no reader answers a form only when it can read every field and every choice word by word as yes, no, or how long (once, session, always, the current chat). A field or choice with any other word, an unread schema, or a default outside the field's choices goes to the form card for the person, Full access included. A wording the reader does not know asks the person, never the reverse (review rounds 3 to 6, reversible).
 ### Open
 - none
 
