@@ -37,3 +37,20 @@ The machine-level proofs need M5 unlocked. They are not done.
   - Needs m1 on v1.0.466 or later.
   - Then the owner approves at m1: Touch ID for "Always allow control", plus the Accessibility grant if macOS asks.
 - **Done since:** M5 updated itself to v1.0.467 (contains both PRs), with no update forced. It was unlocked later on November 28.
+
+## Viewer device names (#1038)
+
+Merged as `ef03e17e3` on November 28, 2026. Release run 46179679315 builds 1.0.469. Version 1.0.468 does not contain it.
+
+## Control reasons and trackpad-like scrolling (#1042)
+
+Merged as `0f4ad0a5d` on November 28, 2026, with CI green on `15f6a6ba8` (28 checks). The release request joined run 46185363352, which is queued behind 1.0.469.
+
+- **Root cause of the missing Request control:** m1's app is denied macOS Accessibility. See `control-missing-root-cause.md`.
+- **Research:** `scroll-gesture-research.md`.
+- **Review:** Muse Wonder Full 1.0 at high effort, in `reviews/review-muse-wonder-full-1.0-4.md`.
+  - Its one must-fix (web test fixture types) is fixed.
+  - Both should-fixes are fixed: control that becomes blocked now stops, and fractional line wheels add up.
+  - The nits are fixed.
+- **Fixture evidence:** `control-fixture/`.
+- **Still to do:** the owner's real check of trackpad scroll, swipe and pinch over control.
