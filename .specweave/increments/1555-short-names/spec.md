@@ -64,12 +64,12 @@ Risk: an agent that passed a long `--name` and then built the folder path itself
 ## Decisions
 
 ### Asked
-- none
+- D-03: Rename existing long increment folders? → No (coordinator, November 28, 2026, under the owner's standing "use recommended options" rule). The cost: 454 folders, about 2,147 referencing lines in 1,047 files under `.specweave/increments`, plus 44 lines in 8 files outside (living docs, reports, state), plus thread bindings in each machine's SpecWithCode database, synced GitHub issues, `inc/NNNN-*` branches and links in past reports and chats. Lookups by number keep working without a rename. A rename would be a separate increment with a redirect map (old folder name to new) checked by `specweave` resolution, run once per repository with every thread stopped.
 ### Defaulted (change any before sw-do)
 - D-01: The cap is 5 words and 40 characters. 40 matches the existing worktree folder limit, which was set for Windows path length.
 - D-02: A long `--name` is shortened with a note, not refused. Refusing would stop agents mid-launch.
 ### Open
-- D-03 (owner): Rename existing long increment folders? Recommended: no. The cost: 454 folders, about 2,147 referencing lines in 1,047 files under `.specweave/increments`, plus 44 lines in 8 files outside (living docs, reports, state), plus thread bindings in each machine's SpecWithCode database, synced GitHub issues, `inc/NNNN-*` branches and links in past reports and chats. Lookups by number keep working without a rename. A rename would be a separate increment with a redirect map (old folder name to new) checked by `specweave` resolution, run once per repository with every thread stopped.
+- none
 
 ## Tasks
 
