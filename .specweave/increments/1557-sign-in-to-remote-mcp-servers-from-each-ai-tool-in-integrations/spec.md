@@ -12,7 +12,7 @@ Out: a sign-in held by SpecWithCode and shared by every tool (an auth change tha
 
 ## Verified tool behaviour (M5, November 28, 2026)
 
-Checked in a private test home (`CODEX_HOME` and `CLAUDE_CONFIG_DIR` under scratch), never the live stores.
+Checked in a private test home (`CODEX_HOME` and `CLAUDE_CONFIG_DIR` under scratch), never the live config. Codex read its keyring for the new server's state; nothing was written to it.
 
 | Tool | Read sign-in | Start sign-in |
 |---|---|---|
@@ -57,7 +57,9 @@ Both login commands redirect to `localhost`/`127.0.0.1` on the machine that runs
 ## Proof limits
 
 - No agent can approve an OAuth page, so a full sign-in to Higgsfield from the app is not exercised here; the owner's first click-through is the end-to-end proof.
-- Gemini, Copilot and OpenCode instructions come from vendor docs and the fleet thread, not runs on M5.
+- Gemini's `/mcp auth` is present in Gemini CLI 0.70.0 on M5; OpenCode's `opencode mcp auth` comes from vendor docs (not installed on M5). Copilot CLI 1.0.114 ships as a compiled binary with no readable MCP sign-in command, so the app only says to sign in from Copilot CLI itself.
+- Windows: commands go through `resolveSpawnCommand`, so `.cmd` shims run, but no Windows machine ran the PTY sign-in.
+- Provider instances with their own home folder (`CODEX_HOME`, `CLAUDE_CONFIG_DIR`) keep their own MCP sign-ins; the check and sign-in use the server's default environment, the one the matrix reads.
 
 ## Tasks
 
