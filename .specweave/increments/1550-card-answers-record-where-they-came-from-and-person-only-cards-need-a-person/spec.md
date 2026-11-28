@@ -173,13 +173,15 @@ Risks:
 - D-04 1.0 callers → the same rule whatever the caller's version (same approval).
 - D-05 Codex yes/no forms under Full access keep auto-accepting, 0936 AC-03 (owner, November 28, 2026).
 
+- D-06 Project-action and Gmail-send cards are person-only. Owner accepted the recommendation on November 28, 2026: "Go ahead and do what's recommended ... record all those 10 answers that you used."
+- D-07 The `administrative-bootstrap` startup link counts as code when it answers directly. The desktop app and Connect are the owner's surfaces. Owner accepted the recommendation on November 28, 2026: "Go ahead and do what's recommended ... record all those 10 answers that you used."
+- D-08 A command that reaches the gate without provenance counts as code. A card with no `answeredBy` shows no line. Owner accepted the recommendation on November 28, 2026: "Go ahead and do what's recommended ... record all those 10 answers that you used."
+- D-09 The resolved-card line wording in AC-09. Owner accepted the recommendation on November 28, 2026: "Go ahead and do what's recommended ... record all those 10 answers that you used."
+- D-10 No migration. Codes minted on B are classified by their subject and principal only, so local code that mints a code is a stated residual. Closing it needs a column on `auth_pairing_links` and `auth_sessions` and a migration, which needs the owner, as a follow-up. Owner accepted the recommendation on November 28, 2026: "Go ahead and do what's recommended ... record all those 10 answers that you used."
+
 ### Defaulted (change any before sw-do)
 
-- D-06 Project-action and Gmail-send cards are person-only (reversible).
-- D-07 The `administrative-bootstrap` startup link counts as code when it answers directly. The desktop app and Connect are the owner's surfaces (reversible).
-- D-08 A command that reaches the gate without provenance counts as code. A card with no `answeredBy` shows no line (reversible).
-- D-09 The resolved-card line wording in AC-09 (reversible).
-- D-10 No migration. Codes minted on B are classified by their subject and principal only, so local code that mints a code is a stated residual. Closing it needs a column on `auth_pairing_links` and `auth_sessions` and a migration, which needs the owner (reversible; follow-up).
+- none
 
 ### Open
 
