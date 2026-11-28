@@ -19,8 +19,8 @@ Follow-up to the 1498 review (`.specweave/increments/1498-mcp-servers-can-ask-yo
   - link cards (1498);
   - form cards (1481);
   - tool approvals, secret cards and access cards.
-- **A hub-linked iPhone can be impersonated.** It redeems a `phone-link:<hub>:<session>` code that B minted at the hub's management-key request (`phoneLinks.ts:285`, `studioFleetHttp.ts:1108-1117`). iOS sends no DPoP on that exchange (`MachineHTTP.swift:123-140`), so the hub's token holder can redeem the code itself.
-- **Code on B can pose as the owner.** The local CLI credential (`<secretsDir>/local-cli-credential.bin`) can mint an `access:write` pairing code that passes `isLocalOwnerSession` (`RpcAuthorization.ts:505-529`). Agent shells are not blocked from the CLI (`AgentProtectedPaths.ts:13-31`).
+- **Phone codes are already safe from other machines.** `phoneMint` refuses any coordinator principal (`studioFleetHttp.ts:1097-1100`), so only a non-coordinator session on B with `access:write` can mint a `phone-link` code. That means B's own app, an approved device, or local code on B. A hub's management key cannot mint one.
+- **Code on B can pose as the owner (residual, below).** The local CLI credential (`<secretsDir>/local-cli-credential.bin`) can mint an `access:write` pairing code that passes `isLocalOwnerSession` (`RpcAuthorization.ts:505-529`). Agent shells are not blocked from the CLI (`AgentProtectedPaths.ts:13-31`).
 - **What already exists.** `apps/server/src/auth/personDevice.ts:66-87` defines a person's own approved device: a Connect or phone-link sign-in, own approved `jkt` key, no principal, not a bot.
 
 ## Scope
@@ -30,7 +30,8 @@ In:
 - one gate that decides who may accept each card kind;
 - an in-process `system` provenance for the app's own responders;
 - refusing client `server:` commandIds;
-- the hub-linked iPhone's own key on its code exchange;
+- the project-action gate placed before the change is applied;
+- a person-only card that says where to answer before the press when the window is on a fleet-paired tailnet route;
 - the refusal wording and the resolved card's line;
 - the raw-RPC proof matrix;
 - 1.0/1.1 wire compatibility.
@@ -41,7 +42,12 @@ Out:
 - Codex and Copilot URL mode;
 - OS-level proof of a press against code running as the owner on B itself (residual, below).
 
-Residual, stated: this proves a credential class, not a finger on a button. Code running as the owner on B can still forge B's own app. Examples are the installed-service owner-proof header (`EnvironmentAuth.ts:1249-1267`) and `auth session issue` while the service is stopped. Code that steals a window's device key on A can also still answer.
+Residual, stated: this proves a credential class, not a finger on a button. This increment closes the cross-machine hole: no credential issued to or minted by another machine (a coordinator principal) can accept a person-only card on B. Code running as the owner on B itself can still pose as the owner in several ways:
+- forge the installed-service owner-proof header (`EnvironmentAuth.ts:1249-1267`);
+- mint a pairing or phone code with the local CLI or the startup link and redeem it;
+- approve its own device key through the startup link (`auth/deviceApprover.ts:43-57`).
+
+Codes minted on B carry no record of who minted them. Recording that needs a new column on `auth_pairing_links` and `auth_sessions` plus a migration (`persistence/AuthPairingLinks.ts:156-169`), which this increment does not take (D-10). Code that steals a window's device key on A can also still answer.
 
 ## Acceptance Criteria
 
@@ -52,58 +58,65 @@ Residual, stated: this proves a credential class, not a finger on a button. Code
   - `deviceLabel` and `deviceShortId`, for a Connect device or phone (a device carries no machine identity);
   - `threadId`, when an agent answered.
 
-  It is stored as a snapshot on the `runtime-request.updated` event and on the turn item, never as a reference to a session row (those are deleted 7 days after they end). It never holds answer content (1481). It is never read from `team_rules_command_actors`.
-- [ ] AC-02: Classification on B, from its own session row:
+  It is stored as a snapshot on the `runtime-request.updated` event and on the turn item, never as a reference to a session row (those are deleted 7 days after they end). It never holds answer content (1481). It is never read from `team_rules_command_actors`. On commands it is a server-only field, the pattern `OrchestrationV2ServerCommand` already uses (`orchestrationV2.ts:3972-3990`). It is absent from the public command schema, stripped at transport decoding, and required on the server command type for respond and dismiss, so the compiler finds every responder.
+- [ ] AC-02: Classification on B, from its own session row and, for the own-app row, the request it arrived on. "Coordinator principal" means `principal.kind === "coordinator"`; sessions default to a `{kind:"device"}` principal (`PairingGrantStore.ts:482`).
 
   | Session | presence | route |
   |---|---|---|
-  | `desktop-bootstrap` (spawned app, or installed-service owner proof) | person | own-app |
+  | `desktop-bootstrap` meeting every `isOwnApp` condition (`auth/personDevice.ts:163-174`: no coordinator principal, `access:write`, not a bot, no bound device or device key, arrived from this machine) | person | own-app |
+  | `desktop-bootstrap` failing any of them (for example `auth session issue --subject desktop-bootstrap`, a bot, `EnvironmentAuth.ts:1436-1446`) | code | local-cli |
   | Approved Connect device per `personDevice.ts` | person | connect-device |
-  | `phone-link` session bound to the phone's own approved key | person | phone |
-  | `phone-link` session without its own key | code | phone |
-  | Any `coordinator` principal: management key (`fleet-invitation`) | code | management-key |
-  | A pairing code it minted, a fleet-paired tailnet window | code | fleet-window |
+  | `phone-link` session, no coordinator principal, not a bot | person | phone |
+  | `one-time-token` session, no coordinator principal, not a bot (a browser or app paired on this machine) | person | paired-window |
+  | Coordinator principal on `fleet-invitation` (the management key) | code | management-key |
+  | Coordinator principal on `one-time-token` (a code minted by the management key, a fleet-paired tailnet window) | code | fleet-window |
+  | Coordinator principal on any other subject | code | fleet-window |
   | `mcp-client` (worker grant, or an outside MCP client) | code | worker-grant or mcp-client |
-  | `local-cli-owner`, `local-cli-credential`, and every session minted from one (`pair`, `auth session issue`) | code | local-cli |
+  | `local-cli-owner`, `local-cli-credential`, any bot session | code | local-cli |
   | `administrative-bootstrap` startup link | code | local-cli |
   | `reusable-dev-token` (dev mode only) | person | own-app |
   | Any other or unknown subject | code | unknown |
 
-  A session minted by a code session is code. The pairing code records the minting session's presence, and redemption keeps it. `answeredByThreadId` or any client field can never raise presence.
-- [ ] AC-03: One gate enforces this card table. Decline, Cancel and Deny stay open to every route, so Stop, settle, timers and dismiss keep closing cards.
+  `answeredByThreadId` or any client field can never raise presence. Existing sessions keep their class after the update, because the class comes from fields every session row already has. No one needs to pair again.
+- [ ] AC-03: One gate enforces this card table. Decline, Cancel and Deny stay open to every route, so Stop, settle, timers and dismiss keep closing cards. "Accept" means every decision that is not decline or cancel: `accept`, `acceptForSession`, `acceptAlways` (`providerPolicy.ts:50-56`), a submitted form, a link's done answer, Save, Allow, or any card answer that is not the card's decline value.
 
-  | Card | Accept, Allow or Save needs |
+  | Card | Accept needs |
   |---|---|
-  | Claude MCP form (with or without fields) | person |
-  | MCP URL link card | person |
+  | Every `mcp-elicitation` (Claude forms and links, Codex, OpenCode, ACP) | person; or `system` Full access when `isConfirmOnlyElicitation` holds (0936 AC-03) |
   | Tool approval (`command`, `file-read`, `file-change`, `permission`) | person, or `system` Full access |
-  | Codex confirm-only elicitation | person, or `system` Full access (0936 AC-03) |
-  | Secret card, access/computer-use card, Gmail-send card, project-action card | person |
-  | `user_input` question, ask_user | anyone; an agent is recorded as code with its thread |
+  | Secret card (Save), access/computer-use card (Allow) | person |
+  | Project-action card (APPROVE, `ProjectActionRequests.ts:779-780`) | person |
+  | Gmail-send card (any answer other than its decline, `google/sendApproval.ts:101-118`, id prefix taken after stripping reopen prefixes) | person |
+  | Other `user_input` question, ask_user | anyone; an agent is recorded as code with its thread |
+
+  The project-action gate runs inside `ProjectActionRequests.answer` before the change is applied (today it applies at `:801-811` and forwards at `:782-789`). The forwarded answer carries the caller's provenance.
 
   A refused accept answers: "Only you can answer this card, from {machine}'s own app or a device you approved there." The card stays open.
 - [ ] AC-04: Full access still auto-accepts tool approvals and Codex confirm-only elicitations on arrival, at start, on the 2-minute sweep and on retry (0936 AC-03). Settle, the unattended timers and turn-end sweeps still close cards. Each carries `presence: system` through an in-process argument that no RPC can set. A command reaching the orchestrator without provenance counts as code.
 - [ ] AC-05: Intake checks:
   - A WebSocket client command whose `commandId` starts with `server:` is refused at intake, with "This command id is reserved."
   - A client-sent `answeredBy` is discarded and replaced by the derived one.
-- [ ] AC-06: The hub-linked iPhone binds its own DPoP key on the `phone-link` code exchange, the same Secure Enclave key it uses for Connect. B then classifies that session as person. A phone on an older app, or the hub's token holder redeeming the code itself, gets a code session: it can decline but not accept person-only cards.
-- [ ] AC-07: The proof matrix, as one server integration test against a real auth and orchestration layer:
-  - A raw `runtime-request.respond` accept is refused for a Claude form, an MCP link card, a tool approval and a Codex confirm-only elicitation outside Full access. The secret Save and the access Allow are refused too.
+- [ ] AC-06: A window whose route to B is a fleet-paired tailnet route shows a person-only card's accept buttons as unavailable before the press, with "Answer this over SpecWithCode Connect or in {machine}'s own app." Decline stays available. The route kind comes from the client's connection registry (`client-runtime/src/connection/routes.ts:117-144`).
+- [ ] AC-07: The proof matrix, as server tests at the narrowest real boundary (classifier, intake and gate, with the real auth layer where existing tests provide one).
+  - A raw WebSocket `runtime-request.respond` accept is refused for a Claude form, an MCP link card, a tool approval, a Codex confirm-only elicitation outside Full access, a project-action APPROVE and a Gmail Send. The secret Save and the access Allow are refused too.
   - Each refusal is checked for each of these sessions:
     - a management-key session;
-    - a pairing code minted by it;
-    - a fleet-paired window;
-    - a worker grant through `studio_pending_request_respond`;
-    - a local-CLI-minted code;
-    - a `phone-link` session without its own key.
-  - B's own app, an approved Connect device and a key-bound phone still accept each card.
+    - a pairing code minted by it (a fleet-paired window);
+    - a `desktop-bootstrap` session issued by `auth session issue`;
+    - a `local-cli-credential` session;
+    - a startup-link session.
+  - A worker grant cannot open `/ws` (`EnvironmentAuth.ts:541-548`). Through `studio_pending_request_respond` it answers only `user_input` questions, recorded as code with its thread.
+  - B's own app, a paired window, an approved Connect device and a `phone-link` session still accept each card.
+  - A coordinator session cannot mint a phone code.
   - Decline passes from every session.
   - Full access still auto-accepts.
+  - A project-action APPROVE refused by the gate applies nothing.
 
   The table of results is saved in `reports/proof-matrix.md`.
 - [ ] AC-08: Wire compatibility:
   - The new `answeredBy` is optional everywhere.
-  - A 1.0 web client's schema and the iPhone 0.1.8 decoders accept events that carry it (decode tests on the old schema shapes).
+  - A 1.0 web client's schema accepts events that carry it (a decode test on the old schema shape).
+  - The iPhone decoders accept it (a Swift decode test in `apps/ios/SWCKit/Tests/SWCWireTests` on a fixture carrying the field).
   - Rolling B back to 1.0 ignores the stored field.
   - No database migration.
   - Against a 1.0 caller, a 1.1 machine applies the same rule (B cannot verify a caller's version).
@@ -115,7 +128,7 @@ Residual, stated: this proves a credential class, not a finger on a button. Code
   - "Answered by {thread} on {machine}";
   - "Answered by code on {machine}".
 
-  A refused accept shows AC-03's message on the card.
+  A card with no `answeredBy` shows no line. These are cards closed by a provider or an update, and cards from before this change. D-08's "missing means code" applies to the gate only. A refused accept shows AC-03's message on the card.
 
 ## Approach
 
@@ -124,29 +137,30 @@ Order:
 1. Contract and classifier (T-01).
 2. Intake (T-02).
 3. Gate, then secret and access (T-03 and T-04, in parallel).
-4. Phone and web (T-05 and T-06, in parallel).
+4. iPhone decode test and web (T-05 and T-06, in parallel).
 5. Proof and compatibility (T-07).
 
 Pieces:
-- **Contract and classifier.** The contract lives in `packages/contracts/src/cardAnswerProvenance.ts`: one Effect schema, all fields optional except `presence`. `apps/server/src/auth/answerProvenance.ts` maps a session (subject, principal, `jkt`, device list, minting session) to the AC-02 table and reuses `personDevice.ts`. The pairing code store gets a `mintedPresence` field, set from the minting session when the code is created.
-- **Intake.** `ws.ts` (already over 1,500 lines, so hook lines only) calls the classifier once per command and drops any client `answeredBy`. It refuses `server:` ids and passes provenance into `ThreadMessageIntake` and the secret and access services.
-- **The gate.** `apps/server/src/orchestration-v2/CardAnswerGate.ts` holds the card table. `Orchestrator.ts` calls it in `dispatchRuntimeRequestRespond` and writes `answeredBy` on `runtime-request.updated` and the turn item (hook lines only). `ClaudeFormResponses.ts` replaces its `answeredByThreadId` checks with the gate.
-- **Responders.**
-  - `FullAccessApprovals.ts` and the settle, timer and sweep paths pass `system`.
-  - `ProjectActionRequests.ts` and the `OrchestratorMcpService.ts` dismiss path forward the caller's provenance instead of dropping it.
-  - `mcp/toolkits/thread/handlers.ts` always passes code with the thread.
-- **iPhone.** It signs the `phone-link` exchange with its DPoP key, and the server binds `jkt` the way Connect does.
-- **Web.** The web reads `answeredBy` for the resolved line.
+- **Contract and classifier.** The contract is `packages/contracts/src/cardAnswerProvenance.ts`, one Effect schema. `apps/server/src/auth/answerProvenance.ts` is a pure classifier from session facts (subject, principal, scopes, client device type, bound device, device key, whether the request arrived from this machine) to the AC-02 table. It reuses `personDevice.ts` (`isOwnApp` conditions, approved devices). Resolvers for the machine label and the device label and short ID are passed in as inputs.
+- **Intake.** `ws.ts` (hook lines only) classifies the session once per connection and on each card answer. It refuses `server:` ids and attaches `answeredBy` to the server command, then passes provenance to `ThreadMessageIntake` and the secret and access services. `answeredBy` lives on the server-only command type and is stripped from client input.
+- **The gate.** `apps/server/src/orchestration-v2/CardAnswerGate.ts` holds the AC-03 table. `Orchestrator.ts` calls it in `dispatchRuntimeRequestRespond` and writes `answeredBy` on `runtime-request.updated` and the turn item (hook lines only). `ClaudeFormResponses.ts` replaces its `answeredByThreadId` checks with the gate. `ProjectActionRequests.answer` calls the gate before applying anything.
+- **Responders.** Every responder passes provenance:
+  - `FullAccessApprovals.ts`, settle (`Orchestrator.ts:3638-3646`), dismiss (`:9306-9314`) and `serviceUpdate/ServiceUpdatePreparation.ts` pass `system`;
+  - `ProjectActionRequests.ts` and the `OrchestratorMcpService.ts` dismiss path forward the caller's provenance;
+  - `mcp/toolkits/thread/handlers.ts` passes code with the thread.
+- **Web.** It reads `answeredBy` for the resolved line, and reads the active route kind to show the AC-06 note before the press.
 
 Rejected:
-- Trusting a flag A sends in the pairing request: the management key can mint pairing codes itself (`auth/http.ts:729-740`), so any such flag is forgeable.
+- Trusting a flag A sends in the pairing request: the management key can mint pairing codes itself (`auth/http.ts:729-740`).
 - Reusing `team_rules_command_actors`: it is client-reported.
-- Keying `system` on the `server:` commandId prefix: clients can send it today.
-- A new device code for tailnet windows (D-01 b): it adds a step, while Connect is already the window's first route (`client-runtime/src/connection/routes.ts:117-144`).
+- Keying `system` on the `server:` commandId prefix: clients can send it.
+- A device code for tailnet windows: it adds a step, while Connect is the window's first route.
+- DPoP on the iPhone's `phone-link` exchange: `phoneMint` already refuses coordinator principals, so another machine cannot mint a phone code. DPoP would cap the session at 1 hour (`EnvironmentAuth.ts:1270-1277`) and need a new approval of the phone's key on B.
+- Recording who minted each pairing code (D-10): this needs a migration and only narrows the residual for code that already runs as the owner on B.
 
 Risks:
-- A missed responder path that dispatches accept without `system` would silently stop Full access. The T-07 matrix and the existing `FullAccessApprovals` tests guard it.
-- An owner on a tailnet-only route can no longer accept cards there. The refusal names Connect and the machine's own app.
+- A responder that dispatches accept without `system` would stop Full access. Making the field required on the server command type surfaces each one at compile time, and the T-07 matrix and the `FullAccessApprovals` tests guard it.
+- An owner on a tailnet-only route can no longer accept cards there. AC-06 says so before the press.
 - 1388 (active draft) also edits `RpcAuthorization` owner-only rules. This increment adds no rule there.
 
 ## Decisions
@@ -154,17 +168,18 @@ Risks:
 ### Asked
 
 - D-01 Fleet-paired tailnet windows → code. A person-only card says to answer over Connect or on the machine (owner approved the plan with this recommendation, November 28, 2026: "Yes, it's approved. Go ahead and implement it fully.").
-- D-02 Local CLI sessions and the codes they mint → code (same approval).
-- D-03 Hub-linked iPhone → person only once it binds its own key. Until then it can decline but not accept (same approval).
+- D-02 Local CLI sessions → code (same approval). Narrowed by review round 1: this covers the `local-cli-*` and bot sessions themselves. Codes those sessions mint are part of the stated residual (D-10).
+- D-03 Hub-linked iPhone → person only with its own key (same approval). Withdrawn by review round 1: `phoneMint` refuses coordinator principals (`studioFleetHttp.ts:1097-1100`), so the threat it answered does not exist, and a `phone-link` session counts as person with no iOS change.
 - D-04 1.0 callers → the same rule whatever the caller's version (same approval).
 - D-05 Codex yes/no forms under Full access keep auto-accepting, 0936 AC-03 (owner, November 28, 2026).
 
 ### Defaulted (change any before sw-do)
 
 - D-06 Project-action and Gmail-send cards are person-only (reversible).
-- D-07 The `administrative-bootstrap` startup link counts as code. The desktop app and Connect are the owner's surfaces (reversible).
-- D-08 A command that reaches the orchestrator without provenance counts as code (fail closed, reversible).
+- D-07 The `administrative-bootstrap` startup link counts as code when it answers directly. The desktop app and Connect are the owner's surfaces (reversible).
+- D-08 A command that reaches the gate without provenance counts as code. A card with no `answeredBy` shows no line (reversible).
 - D-09 The resolved-card line wording in AC-09 (reversible).
+- D-10 No migration. Codes minted on B are classified by their subject and principal only, so local code that mints a code is a stated residual. Closing it needs a column on `auth_pairing_links` and `auth_sessions` and a migration, which needs the owner (reversible; follow-up).
 
 ### Open
 
@@ -172,27 +187,31 @@ Risks:
 
 ## Review
 
-- Pending: one adversarial review of this plan and one of the code (Gemini 4 Neon, else GPT-6.2 Sol, never Grok).
+- Plan round 1 (November 28, 2026): Claude Opus 5.5 on m4. Gemini 4 Neon on m4 failed on start, and on M5 every Neon route was out of quota or billed per token. GPT-6.2 Sol on M5 answered "Selected model is at capacity." So this round was not cross-family.
+  - Verdict: fix first. 3 blockers, 7 should-fixes, 4 nits.
+  - All were folded in. The project-action gate moves before apply, the own-app row follows `isOwnApp`, and the migration was dropped (D-10). Also folded: the server-only required field, the accept semantics per card, D-03 withdrawn, the AC-07 rows, the Swift decode test and no line for absent provenance.
+  - Findings are in `reports/review-plan-round-1.md`.
+- Code review: pending, cross-family (GPT-6.2 Sol when it has capacity).
 
 ## Tasks
 
 ### T-01 Provenance contract and session classifier
-- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/cardAnswerProvenance.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/index.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/answerProvenance.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/answerProvenance.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/PairingGrantStore.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/auth/answerProvenance.test.ts
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/cardAnswerProvenance.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/index.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/answerProvenance.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/answerProvenance.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/personDevice.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/auth/answerProvenance.test.ts
 
 ### T-02 Intake: derive provenance, refuse reserved ids
 - AC: AC-01, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/ws.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadMessageIntake.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/orchestrationV2.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/providerPolicy.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadMessageIntake.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ThreadMessageIntake.test.ts
 
 ### T-03 The card gate and the app's own responders
-- AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/CardAnswerGate.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/CardAnswerGate.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ClaudeFormResponses.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/FullAccessApprovals.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectActionRequests.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/thread/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.claudeForms.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/CardAnswerGate.test.ts apps/server/src/orchestration-v2/Orchestrator.claudeForms.test.ts apps/server/src/orchestration-v2/FullAccessApprovals.test.ts
+- AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/CardAnswerGate.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/CardAnswerGate.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ClaudeFormResponses.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/FullAccessApprovals.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectActionRequests.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/thread/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/serviceUpdate/ServiceUpdatePreparation.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.claudeForms.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/CardAnswerGate.test.ts apps/server/src/orchestration-v2/Orchestrator.claudeForms.test.ts apps/server/src/orchestration-v2/FullAccessApprovals.test.ts
 
 ### T-04 Secret and access cards
 - AC: AC-01, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/secrets/SecretRequests.ts, repositories/anton-abyzov/specwithcode/apps/server/src/access/AccessRequests.ts, repositories/anton-abyzov/specwithcode/apps/server/src/secrets/SecretRequests.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/access/AccessRequests.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/secrets/SecretRequests.test.ts apps/server/src/access/AccessRequests.test.ts
 
-### T-05 Hub-linked iPhone binds its own key
-- AC: AC-02, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/studioFleetHttp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/EnvironmentAuth.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/phoneLinkKeyBinding.test.ts, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCTransport/MachineHTTP.swift | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/auth/phoneLinkKeyBinding.test.ts
+### T-05 iPhone decodes the new field
+- AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCWireTests/CardAnswerProvenanceDecodeTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCWireTests/Fixtures/cardAnswerProvenance.json | Test: swift test --package-path apps/ios/SWCKit --filter CardAnswerProvenanceDecodeTests
 
-### T-06 Resolved line and refusal on the card
-- AC: AC-03, AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/cardAnswerLine.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/cardAnswerLine.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/DecisionCard.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ComposerPendingApprovalPanel.tsx, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/messageSenderNote.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/chat/cardAnswerLine.test.ts
+### T-06 Resolved line, refusal and the tailnet note on the card
+- AC: AC-03, AC-06, AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/cardAnswerLine.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/cardAnswerLine.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/DecisionCard.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ComposerPendingApprovalPanel.tsx, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/messageSenderNote.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/chat/cardAnswerLine.test.ts
 
 ### T-07 Proof matrix and wire compatibility
 - AC: AC-04, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/CardAnswerProvenance.integration.test.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/cardAnswerProvenance.compat.test.ts, .specweave/increments/1550-card-answers-record-where-they-came-from-and-person-only-cards-need-a-person/reports/proof-matrix.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/CardAnswerProvenance.integration.test.ts packages/contracts/src/cardAnswerProvenance.compat.test.ts
