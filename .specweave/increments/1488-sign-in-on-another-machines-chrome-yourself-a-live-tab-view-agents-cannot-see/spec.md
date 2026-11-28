@@ -8,7 +8,7 @@ On November 25, 2026 the m1 EasyChamp routine "DCFC Square daily dues sync" ende
 
 A helper thread on m1 found the Square session valid a few minutes later, so this time the routine's blocker was a false positive or a session Square had refreshed. Either way, nothing in SpecWithCode lets the owner finish a sign-in on a machine they are not sitting at. They can only reach that machine by hand (Screen Sharing, a trip to the desk) or ask an agent to type a password. The project's rules forbid the second option:
 
-- **Passwords are typed only by the owner, in a prompt the machine itself draws** (1438 D-01, `decision_admin_password_prompt.md`). The stated reason: an in-app field "would send the password over the WebSocket and the Connect relay, and any command can print a fake `Password:` line to fish for it."
+- **Passwords are typed only by the owner, in a prompt the machine itself draws** (1542 D-01, `decision_admin_password_prompt.md`). The stated reason: an in-app field "would send the password over the WebSocket and the Connect relay, and any command can print a fake `Password:` line to fish for it."
 - **Signed-in browser work goes through the SpecWithCode Browser extension** (`feedback_chrome_extension_first.md`). A machine lends its Chrome to another machine only after the owner allows it there (`reference_fleet_phone_permissions.md`, "fleet chrome peer allow cli").
 - **An agent must never type into a vendor's sign-in page** (1413 Scope, Out: "typing anything into a vendor's page (a password, a 2FA or emailed code)").
 - **Extra access is asked for with the access card** (`decision_elevated_access_card_pattern.md`). Personal data is granted per machine and per source (`decision_personal_data_permission.md`).
@@ -137,7 +137,7 @@ All five round 3 fixes hold. No path carries typed text or the held tab to a thr
 ## Decisions
 
 ### Asked
-- D-01: 1438 D-01 says passwords are typed only in a prompt drawn by the machine itself. May the owner's keystrokes reach another machine's Chrome page over Connect through this view, as a narrow exception under (a) text sealed end to end to a per-view key, (b) only the owner's device sessions may open the view, (c) the origin always shown as that machine's Chrome reports it, (d) agents blind to the tab? → **Yes** (Anton, November 25, 2026: "yes yes, connect through it and control. Do everything you need. I allow fully."). Recorded in project memory `decision_remote_sign_in_view.md`; administrator passwords stay under 1438 D-01.
+- D-01: 1542 D-01 says passwords are typed only in a prompt drawn by the machine itself. May the owner's keystrokes reach another machine's Chrome page over Connect through this view, as a narrow exception under (a) text sealed end to end to a per-view key, (b) only the owner's device sessions may open the view, (c) the origin always shown as that machine's Chrome reports it, (d) agents blind to the tab? → **Yes** (Anton, November 25, 2026: "yes yes, connect through it and control. Do everything you need. I allow fully."). Recorded in project memory `decision_remote_sign_in_view.md`; administrator passwords stay under 1438 D-01.
 - D-05: change the Square password that a routine printed in plain text on November 25? → **No** (Anton: "No, don't change it. You have Obsidian notes, and it's all saved and stored there."). Accepted risk, see `reports/accepted-risk.md`. The routines on m1 are changed so they never read or print credentials.
 
 ### Defaulted (change any before sw-do)
