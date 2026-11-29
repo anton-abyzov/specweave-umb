@@ -62,6 +62,7 @@ November 29, 2026, 1:45 AM EST (06:45 UTC): Release macOS run 46234927410 dispat
 - D-02: Cut path → the runbook's one-time `version=1.1.0` dispatch of Release macOS; a plain `request-release.sh` would cut 1.0.471. This supersedes the "through request-release.sh" wording in project memory `decision_retire_1_0`.
 - D-03: Stable timing → 1.1.0 stays an Insiders build until the train promotes it after 24 hours; no manual Latest flip, no hotfix label.
 - D-04: The November 24 gate "every PR merged" (1317 D-08) is superseded by tonight's "all of them or most of them"; open PRs not on the list stay open for 1.1.x.
+- D-05: 1.1.0 held from stable (November 29, 18:43 UTC, `release_train.py hold`). On m1 the window following the failed automatic 1.0.473 install withdrew it (`serviceUpdateFlow.ts` `abandonFailedAttempt` wrote `installCancelledAt`), which voided the agent's automatic retry. The owner asked for the fix to carry into the Stable promotion, so the first published build with the fix goes to stable after its 24-hour soak (December 1 at the earliest). 1.1.1 is held too if it lacks the fix. Fix thread: "Failed automatic update keeps its automatic retry".
 ### Open
 - none
 
