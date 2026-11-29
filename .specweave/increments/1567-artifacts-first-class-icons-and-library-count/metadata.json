@@ -1,0 +1,15 @@
+{
+  "id": "1567-artifacts-first-class-icons-and-library-count",
+  "uuid": "ee331267-cbfa-4b90-93a8-14fbf8faeda8",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-29T18:52:38.136Z",
+  "updated": "2026-11-29T21:44:29.009Z",
+  "lastActivity": "2026-11-29T21:44:29.009Z",
+  "title": "Artifacts first-class: colour per type, layout, open experience, Library count",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
