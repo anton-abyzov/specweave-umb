@@ -1,0 +1,12 @@
+{
+  "id": "1557-sign-in-to-remote-mcp-servers-from-each-ai-tool-in-integrations",
+  "uuid": "7084f3a1-5485-47ab-8d35-dbade1ae36fe",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-28T21:41:12.933Z",
+  "updated": "2026-11-28T22:31:26.789Z",
+  "lastActivity": "2026-11-28T22:31:26.789Z",
+  "title": "Sign in to remote MCP servers from each AI tool in Integrations",
+  "project": "specweave-umb"
+}
