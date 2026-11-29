@@ -47,6 +47,8 @@ From the umbrella root under `repositories/anton-abyzov/specwithcode/`.
 - D-02: read through `claude mcp list`, not the SDK's `mcpServerStatus` (reason under Approach).
 - D-03: the group is read-only; managing connectors stays at claude.ai.
 - D-04: Codex's own `Auth` column for file servers is left out; it would be a second revision of the "Added" decision and needs its own check of what Codex reports.
+- D-05 (November 28, 2026, during T-01): the read is its own request, `mcpSignIn.accountConnectors` with capability `mcpAccountConnectors`, in `packages/contracts/src/mcpSignIn.ts`, and not an optional key on the connections snapshot as AC-02 and Approach say. Reason: `claude mcp list` contacts every server and takes seconds, and the snapshot is read often and by callers that never show the group. An older machine lacks the capability and the group says to update it there.
+- D-06 (November 28, 2026): T-03 and AC-06 are superseded by increment 1557 (PR 1053, merged), which gives each web-address server a per-tool sign-in status and a Sign in action for Claude Code and Codex. T-03 is skipped, and D-04 no longer holds for those two tools.
 ### Open
 - none
 
