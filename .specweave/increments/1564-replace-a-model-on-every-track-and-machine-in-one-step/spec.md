@@ -82,12 +82,12 @@ Risks:
 - D-05: a row is skipped whenever its source holds the new model (per-token or unknown billing), even if the old model was held there too. A replace never carries consent from one model to another; the person adds such a row by hand.
 - D-06: a waiting machine is changed only after it has stayed connected for 10 seconds, so the plan reads that machine's own settings and not the copy this window cached before it went away. Each request is tried once per connection; a refused write waits for the next reconnect.
 
-- D-07 (review round 1, `reports/review-gpt-6.2-sol.md`): a machine takes one waiting request at a time. The next is planned only after that machine's own settings come back with the first write in them. One window per device carries out the queue (Web Lock). Every queue change reads the stored value first (`updateStoredClientSetting`).
+- D-07 (review round 1, `reports/review-gpt-6.2-sol.md`): a machine takes one waiting request at a time. The next is planned from that machine's config read live after the first write was acknowledged. One window per device carries out the queue (Web Lock). Every queue change reads the stored value first (`updateStoredClientSetting`).
 - D-08: Undo is built when it is pressed, against the machine's settings at that time. It restores only lists still equal to what the replace wrote and leaves the rest, saying how many. Undo also takes the machines this replace queued back off the queue.
 - D-09: on a source whose models report billing one by one, a new model that reports none is held as unknown billing.
 
 - D-10 (review rounds 2-6): only `updateStoredClientSetting` changes `pendingModelReplacements`. Every other client-settings save, under the same device lock, writes the queue as stored, so a tab or window with an older copy never brings a request back or drops one.
-- D-11: a waiting write is planned from the machine's settings read live through `server.getSettings`, never from this window's cached config. A request refused for a grant, or whose read fails, is planned again when that machine's settings or this window's grants change.
+- D-11: a waiting write is planned from the machine's settings read live through `server.getConfig`, never from this window's cached config. A request refused for a grant, or whose read fails, is planned again when that machine's settings or this window's grants change.
 - D-12: a custom model entry, a Pi source, or a source that reports billing per model needs positive billing evidence before a replace writes it.
 
 ### Open
