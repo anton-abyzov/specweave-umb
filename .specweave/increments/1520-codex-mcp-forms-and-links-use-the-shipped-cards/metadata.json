@@ -1,0 +1,18 @@
+{
+  "id": "1520-codex-mcp-forms-and-links-use-the-shipped-cards",
+  "uuid": "83a59aeb-77bf-4e9e-9454-8442c1900aab",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-28T17:59:01.980Z",
+  "updated": "2026-11-29T01:23:09.880Z",
+  "lastActivity": "2026-11-29T01:23:09.880Z",
+  "title": "Codex MCP forms and links use the shipped cards",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-29T01:23:09.880Z",
+  "approvedAt": "2026-11-29T01:23:09.880Z"
+}
