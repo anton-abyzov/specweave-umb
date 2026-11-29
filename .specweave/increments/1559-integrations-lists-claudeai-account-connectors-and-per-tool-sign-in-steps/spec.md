@@ -49,6 +49,7 @@ From the umbrella root under `repositories/anton-abyzov/specwithcode/`.
 - D-04: Codex's own `Auth` column for file servers is left out; it would be a second revision of the "Added" decision and needs its own check of what Codex reports.
 - D-05 (November 28, 2026, during T-01): the read is its own request, `mcpSignIn.accountConnectors` with capability `mcpAccountConnectors`, in `packages/contracts/src/mcpSignIn.ts`, and not an optional key on the connections snapshot as AC-02 and Approach say. Reason: `claude mcp list` contacts every server and takes seconds, and the snapshot is read often and by callers that never show the group. An older machine lacks the capability and the group says to update it there.
 - D-06 (November 28, 2026): T-03 and AC-06 are superseded by increment 1557 (PR 1053, merged), which gives each web-address server a per-tool sign-in status and a Sign in action for Claude Code and Codex. T-03 is skipped, and D-04 no longer holds for those two tools.
+- D-07 (November 28, 2026, review of PR 1077): the request takes the `settings:write` scope of the sign-in check, not a read scope, because `claude mcp list` contacts every server and starts the local ones. Only the scheme and host of an address leave the machine. A fresh ask made during a run gets the next run; only a read that worked is reused for a minute.
 ### Open
 - none
 
@@ -64,10 +65,13 @@ From the umbrella root under `repositories/anton-abyzov/specwithcode/`.
 - AC: AC-01, AC-02, AC-09 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/nativeConnections.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/connections/ | Test: parser tests over the lines Claude Code 2.1.331 prints (connected, needs authentication, failed, an unknown status, a name with spaces, an address with a query string, lines of other servers ignored); a read test with a stand-in runner for not installed, timed out, signed out and reuse within 60 seconds; a snapshot without the key still decodes
 
 ### T-02 The claude.ai group on the Servers tab
-- AC: AC-03, AC-04, AC-05, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/ | Test: component tests for each status and each state, the older-machine line, a name that cannot be quoted, and the overlap line in the list and in the guided add
+- AC: AC-03, AC-04, AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/ | Test: component tests for each status and each state, the older-machine line, a name that cannot be quoted, and the overlap line in the list and in the guided add
 
 ### T-03 "Sign in once" per tool and machine on existing servers
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/ | Test: a table test of the line per tool for a renamed server; a component test that a program server shows no step and that the guided add's step equals the row's
 
 ### T-04 Phrases, layout check, release and the decision record
 - AC: AC-10, AC-11 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/, repositories/anton-abyzov/specwithcode/apps/web/tests/guided-add/ | Test: the i18n catalog tests and the headless fixture pass with the group present; `bash scripts/release/request-release.sh --by "<thread>"`, then a headless check of the released build on M5; project memory `decision_integrations_settings_tabs.md` is at revision 2
+
+### T-05 Overlap line for a server that is also a claude.ai connector
+- AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/ | Test: component tests of the overlap line in the list and in the guided add. Split from T-02 on November 28, 2026: PR 1077 returns only the scheme and host of a connector's address (a path can carry a key), so the match is by host and needs its own wording check
