@@ -1,0 +1,12 @@
+{
+  "id": "1566-release-specwithcode-1-1-0",
+  "uuid": "070bd628-ad62-4cf7-bc94-17e6efc4f647",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-29T00:27:25.072Z",
+  "updated": "2026-11-29T00:27:25.072Z",
+  "lastActivity": "2026-11-29T00:27:25.072Z",
+  "title": "Release SpecWithCode 1.1.0",
+  "project": "specweave-umb"
+}
