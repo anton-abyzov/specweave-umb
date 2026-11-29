@@ -10,7 +10,7 @@ The "All machines" settings scope cannot help. A track that differs between mach
 
 Evidence on M5, November 28, 2026:
 
-- The machine's Daily list still names `gpt-6.1-sol` on Codex. At run time it already leads with GPT-6.2 Sol (`followNewestReleases`), and the row shows "Follows newest: GPT-6.2 Sol", but the saved list still says 6.1.
+- The machine's Daily list still names `gpt-6.1-sol` on Codex. The row shows "Follows newest: GPT-6.2 Sol" and the lane router leads with the newer release (`followNewestReleases`), but `fitSavedTrackEntry` follows a family only for slugs the built-in order names, and the built-in Daily now names `gpt-6.2-sol`. So whether a launch starts on 6.1 or 6.2 depends on the path, and the saved list still says 6.1.
 - This project's own Daily override already names `gpt-6.2-sol`.
 - M5's Review list names `gpt-6.2-sol`.
 - The built-in orders already name GPT-6.2 Sol.
@@ -42,7 +42,7 @@ Out:
   - the row is an open-model route on Review.
 
   A built-in track (nothing saved) is never saved as a side effect. It is reported as "built-in order, already follows the newest release".
-- [ ] AC-03: When the to-model is already on that track, the result keeps one entry, at the earlier of the two positions, and the preview says so. The list never holds the same model twice.
+- [ ] AC-03: When the to-model is already on that track, the result keeps one entry, at the earlier of the two positions, and the preview says so. The list never holds the new model twice; other entries are never removed.
 - [ ] AC-04: In Settings > Models, "Replace a model…" opens a dialog with from and to pickers and a "This machine" or "Every machine" choice. Before Apply it shows a preview per machine: track, the machine list or the project's name, the position, the old and new model, and every skipped row with its reason. Apply writes each machine through its own settings write. Lists that differ between machines are never overwritten with one list. A toast offers Undo for the machines that saved.
 - [ ] AC-05: A machine that is offline, or that this window cannot write settings on, is listed as waiting with its reason. The request is kept on this device. When that machine next connects and grants settings write, the plan is recomputed against its settings at that time and applied. A waiting request can be cancelled, and it is dropped after 30 days.
 - [ ] AC-06: When a saved track row on the shown machine names a model whose source lists a newer same-billing release (`newerOfFamily`), Settings > Models shows one line per old model, for example "GPT-6.2 Sol is out. 2 rows still name GPT-6.1 Sol." It has a "Replace…" button that opens the dialog with both models filled in. A release that costs money or reports unknown billing is never offered.
@@ -76,9 +76,11 @@ Risks:
 ### Defaulted (change any before sw-do)
 
 - D-01: offline machines. The queue lives on the device that asked, in its client settings, and is applied by that device's app the next time the machine connects. Rejected: a new server-to-server push. It needs a peer route and must survive version skew. It would also write another machine's settings without that machine's own settings-write grant. The dialog says "Applies when m3 next connects to this app".
-- D-02: rows already following the newer release at run time are still rewritten to the new name, so every list reads the same on every machine. The preview marks them "already ran as GPT-6.2 Sol".
-- D-03: the "newer release" offer is a line in Settings > Models, not a popup or toast. No model changes until the person presses Apply.
+- D-02: rows whose source lists the new model as the saved model's newer release are rewritten like any other row, so every list names the same model on every machine. The preview marks them "newer release of the saved model".
+- D-03: the "newer release" offer is a line in Settings > Models, not a popup or toast. No model changes until the person presses Replace. The per-row Update click from the November 20, 2026 newer-release decision (`decision_model_tracks.md`) is not on main yet; this bulk replace does not build it and does not block it.
 - D-04: the review goes to GPT-6.2 Sol on Codex (other family than the Claude author), since Muse Wonder Full is near its limit and Gemini 4 Neon waits for December 1.
+- D-05: a row is skipped whenever its source holds the new model (per-token or unknown billing), even if the old model was held there too. A replace never carries consent from one model to another; the person adds such a row by hand.
+- D-06: a waiting machine is changed only after it has stayed connected for 10 seconds, so the plan reads that machine's own settings and not the copy this window cached before it went away. Each request is tried once per connection; a refused write waits for the next reconnect.
 
 ### Open
 
@@ -86,14 +88,16 @@ Risks:
 
 ## Tasks
 
+Tests run from the app branch's own checkout (scratch worktree `~/.specwithcode/m5/scratch/2026-11-28-replace-model/specwithcode` until merge, then `repositories/anton-abyzov/specwithcode`).
+
 ### T-01 Planner for one machine
-- AC: AC-01, AC-02, AC-03, AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/modelReplace.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/modelReplace.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/package.json | Test: cd repositories/anton-abyzov/specwithcode/packages/shared && npx vitest run src/modelReplace.test.ts
+- AC: AC-01, AC-02, AC-03, AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/modelReplace.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/modelReplace.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/package.json | Test: cd repositories/anton-abyzov/specwithcode/packages/shared && corepack pnpm exec vp test run --config ../../vite.config.ts src/modelReplace.test.ts
 
 ### T-02 Writes, waiting queue and reconnect apply
-- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/settings.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/modelReplaceWrites.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/modelReplaceWrites.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelReplaceSync.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/routes/__root.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && npx vitest run src/components/settings/modelReplaceWrites.test.ts
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/settings.ts, repositories/anton-abyzov/specwithcode/apps/web/src/hooks/useSettings.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/modelReplaceWrites.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/modelReplaceWrites.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelReplaceSync.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelReplaceSync.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/routes/__root.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && corepack pnpm exec vp test run src/components/settings/modelReplaceWrites.test.ts src/components/settings/ModelReplaceSync.test.tsx
 
 ### T-03 Dialog, preview and newer-release offer
-- AC: AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ReplaceModelDialog.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ReplaceModelDialog.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelTracksSettings.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && npx vitest run src/components/settings/ReplaceModelDialog.test.tsx
+- AC: AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ReplaceModelDialog.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ReplaceModelDialog.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelSettingsPanel.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/replace-model/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/replace-model/verify.mjs | Test: cd repositories/anton-abyzov/specwithcode/apps/web && corepack pnpm exec vp test run src/components/settings/ReplaceModelDialog.test.tsx
 
 ### T-04 Ship
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/CHANGELOG.md | Test: gh pr checks in repositories/anton-abyzov/specwithcode for the 1564 PR
