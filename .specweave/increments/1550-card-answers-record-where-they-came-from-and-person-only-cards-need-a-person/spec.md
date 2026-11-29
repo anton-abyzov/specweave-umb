@@ -264,4 +264,7 @@ Risks:
 ### T-15 Review round 6 fix
 - AC: AC-03, AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/EventSink.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/FullAccessCommit.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/FullAccessRaise.integration.test.ts, .specweave/increments/1550-card-answers-record-where-they-came-from-and-person-only-cards-need-a-person/spec.md, .specweave/increments/1550-card-answers-record-where-they-came-from-and-person-only-cards-need-a-person/reports/review.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/FullAccessRaise.integration.test.ts
 
+### T-16 Review round 7 fix
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/FullAccessCommit.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/FullAccessRaise.integration.test.ts, .specweave/increments/1550-card-answers-record-where-they-came-from-and-person-only-cards-need-a-person/spec.md, .specweave/increments/1550-card-answers-record-where-they-came-from-and-person-only-cards-need-a-person/reports/review.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/FullAccessRaise.integration.test.ts
+
 Verify and close 1550.
