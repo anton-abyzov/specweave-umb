@@ -48,7 +48,7 @@ Release checklist, in order:
 - **Everyday polish:** short names for branches and reports, a needs-you toast stays until answered, dictation only adds and long lists keep their place, skills install for "You" or "This project".
 - **Safety and reliability:** agent approvals show what runs, agent processes stop inheriting the server's environment, pinned merges and reviews, relay and Connect hardening, Electron 44.10.1, Claude Agent SDK 0.3.332.
 
-Tonight's list (filled in at the cut): #1047, #1055, #1010, #1016, #1017, #997, #1043, #1050 merged before the cut; #1056, #1057, #1059 and #1061 (model swap, 1564) land if their owners finish by 1:45 AM EST. Fleet sweep (November 29, 01:10 UTC): #1057 and #1060 (1448 Percy) merged; also expected #1063 (1472 layout gate) and #1064 (1519 screen-sharing readiness); #1062 (1550) may hold for auth. Runs 46205713460 (1.0.471) and 46205857449 must be finished and merged before the 1.1.0 dispatch.
+Tonight's list (filled in at the cut): #1047, #1055, #1010, #1016, #1017, #997, #1043, #1050 merged before the cut; #1056, #1057, #1059 and #1061 (model swap, 1564) land if their owners finish by 1:45 AM EST. #1059 (Codex 0.172.0) merged as `f109ab8aeb`, gpt-6-sol round 3 ship on `ec89c96a0`; it moves managed Codex installs to 0.172.0 at startup; follow-up for 1.1.x: a failed startup download is not retried until the next restart. Fleet sweep (November 29, 01:10 UTC): #1057 and #1060 (1448 Percy) merged; also expected #1063 (1472 layout gate) and #1064 (1519 screen-sharing readiness); #1062 (1550) may hold for auth. Runs 46205713460 (1.0.471) and 46205857449 must be finished and merged before the 1.1.0 dispatch.
 
 ## Decisions
 
