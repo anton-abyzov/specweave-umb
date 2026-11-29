@@ -23,6 +23,8 @@ The owner sent eight Instagram posts (November 28, 2026) that went viral on AI e
 - [x] AC-02: `reports/series-plan.md` lists every planned video and carousel. Each row has title, platform, hook, length, script summary and visual plan. Every item opens on value (subscriptions, coordinator, Claude Code), names providers only with their official marks, tags simulated moments "demo", and uses only measured numbers.
 - [x] AC-03: `reports/series-plan.md` recommends platforms with reasons, a release order and the approval each channel needs (brand accounts vs personal, Telegram in Russian).
 - [x] AC-04: `reports/design/` holds one storyboard per planned video (V1 to V7), slide boards for the two carousels, one Blender scene and one motion spec. `reports/series-plan.md` says Astra was unavailable and that the pieces were made on this thread.
+- [ ] AC-05: `reports/gallery/index.html` (open on M5) and its published copy (phone) show the eight references with key frames, every storyboard, and every production item in release order; videos play on both.
+- [ ] AC-06: Production drafts exist for the nine items in release order (owner approval, November 28, 2026): V8 and C1 as complete slide sets with the official marks, the latest icon and the disclaimer; V1 as an edit kit (60 s EN and RU, the owner's narration sheet, an assembler that takes the 1554 film, the real capture and his voice); V2 to V7 as timed animatics from their storyboards. Nothing is scheduled or posted.
 
 ## Approach
 
@@ -55,3 +57,9 @@ The owner sent eight Instagram posts (November 28, 2026) that went viral on AI e
 
 ### T-03 Design pieces (storyboards, Blender scene, motion spec)
 - AC: AC-04 | Files: .specweave/increments/1561-viral-reels-series-frame-by-frame-analysis-of-eight-instagram-references-and-a-mascot-led-specwithcode-series-plan/reports/design/ | Test: `ls reports/design/` lists 10 files, and `series-plan.md` says Astra was unavailable
+
+### T-04 Viewing gallery for the owner
+- AC: AC-05 | Files: .specweave/increments/1561-viral-reels-series-frame-by-frame-analysis-of-eight-instagram-references-and-a-mascot-led-specwithcode-series-plan/reports/gallery/ | Test: `python -I build_gallery.py` prints ok, and the published page plays a video at 390 px
+
+### T-05 Produce the nine items as drafts
+- AC: AC-06 | Files: .specweave/increments/1561-viral-reels-series-frame-by-frame-analysis-of-eight-instagram-references-and-a-mascot-led-specwithcode-series-plan/reports/production/, .specweave/increments/1561-viral-reels-series-frame-by-frame-analysis-of-eight-instagram-references-and-a-mascot-led-specwithcode-series-plan/reports/blender/v8_clay_to_cycles.py | Test: `ls reports/production/*/out` lists the V8 and C1 slides and one MP4 per reel, each checked on a contact sheet
