@@ -37,7 +37,7 @@ Release checklist, in order:
 
 ## Changelog (1.1.0)
 
-1.1.0 starts the 1.1 line and the daily release train: from now on every build ships first as an Insiders build and becomes stable after a day. 1.0.x is frozen at 1.0.470. It holds everything released in 1.0.x plus what lands tonight. Highlights of the last week (November 21 to 28, 2026, about 175 pull requests):
+1.1.0 starts the 1.1 line and the daily release train: from now on every build ships first as an Insiders build and becomes stable after a day. 1.0.x is frozen at its last release (1.0.472 or later, whichever is newest at the cut). It holds everything released in 1.0.x plus what lands tonight. Highlights of the last week (November 21 to 28, 2026, about 175 pull requests):
 
 - **Office in SpecWithCode:** editable sheets with Excel and CSV round trips, a Word document editor, Excalidraw whiteboards with a shortcut (Cmd+Option+W), a board picker and agent tools, and local forms that collect responses into a sheet.
 - **Artifacts:** one Artifacts tab replaces Designs; Design, Slides and Design system in the New menu; motion presentations; pages installed as their own desktop apps with their own icon and per-version consent for desktop powers.
@@ -48,7 +48,7 @@ Release checklist, in order:
 - **Everyday polish:** short names for branches and reports, a needs-you toast stays until answered, dictation only adds and long lists keep their place, skills install for "You" or "This project".
 - **Safety and reliability:** agent approvals show what runs, agent processes stop inheriting the server's environment, pinned merges and reviews, relay and Connect hardening, Electron 44.10.1, Claude Agent SDK 0.3.332.
 
-Tonight's list (filled in at the cut): #1047, #1055, #1010, #1016, #1017, #997, #1043, #1050 merged before the cut; #1056, #1057, #1059 and #1061 (model swap, 1564) land if their owners finish by 1:45 AM EST. #1059 (Codex 0.172.0) merged as `f109ab8aeb`, gpt-6-sol round 3 ship on `ec89c96a0`; it moves managed Codex installs to 0.172.0 at startup; follow-up for 1.1.x: a failed startup download is not retried until the next restart. Fleet sweep (November 29, 01:10 UTC): #1057 and #1060 (1448 Percy) merged; also expected #1063 (1472 layout gate) and #1064 (1519 screen-sharing readiness); #1062 (1550) held for the owner (auth), not in 1.1.0. 01:25 UTC: main at `f109ab8ae`, latest release 1.0.471, run 46205857449 in progress. Runs 46205713460 (1.0.471) and 46205857449 must be finished and merged before the 1.1.0 dispatch.
+Tonight's list (filled in at the cut): #1047, #1055, #1010, #1016, #1017, #997, #1043, #1050 merged before the cut; #1056, #1057, #1059 and #1061 (model swap, 1564) land if their owners finish by 1:45 AM EST. #1059 (Codex 0.172.0) merged as `f109ab8aeb`, gpt-6-sol round 3 ship on `ec89c96a0`; it moves managed Codex installs to 0.172.0 at startup; follow-up for 1.1.x: a failed startup download is not retried until the next restart. Fleet sweep (November 29, 01:10 UTC): #1057 (final head `40ca6c238`, merge `5460faaf5`) and #1060 (`d2a7fd651`) merged and already released in v1.0.472; also expected #1063 (1472 layout gate) and #1064 (1519 screen-sharing readiness); #1062 (1550) held for the owner (auth), not in 1.1.0. 01:25 UTC: main at `f109ab8ae`, latest release 1.0.471, run 46205857449 in progress. Runs 46205713460 (1.0.471) and 46205857449 must be finished and merged before the 1.1.0 dispatch.
 
 ## Decisions
 
@@ -70,7 +70,7 @@ Tonight's list (filled in at the cut): #1047, #1055, #1010, #1016, #1017, #997, 
 - AC: AC-02 | Files: none | Test: `gh release view v1.1.0 -R anton-abyzov/specwithcode --json isPrerelease,assets`
 
 ### T-03 Isolated 1.0.470 to 1.1.0 upgrade check
-- AC: AC-03 | Files: `.specweave/increments/1566-release-specwithcode-1-1-0/reports/upgrade-check.md` | Test: `bash ~/.specwithcode/m4/scratch/2026-11-28-release-1-1/upgrade-check.sh`
+- AC: AC-03 | Files: `.specweave/increments/1566-release-specwithcode-1-1-0/reports/upgrade-check.md` | Test: `bash ~/.specwithcode/m4/scratch/2026-11-28-release-1-1/upgrade-check.sh <newest 1.0.x> 1.1.0`
 
 ### T-04 Verify downloads, website and promotion
 - AC: AC-04 | Files: `.specweave/increments/1566-release-specwithcode-1-1-0/reports/verify.md` | Test: `bash scripts/release/release.sh verify studio --version 1.1.0`
