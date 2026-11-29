@@ -1,12 +1,18 @@
 {
   "id": "1550-card-answers-record-where-they-came-from-and-person-only-cards-need-a-person",
   "uuid": "5cddf494-ede5-418f-9955-2005d30bbee8",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-28T19:41:45.923Z",
-  "updated": "2026-11-28T19:41:45.923Z",
-  "lastActivity": "2026-11-28T19:41:45.923Z",
+  "updated": "2026-11-29T19:09:30.563Z",
+  "lastActivity": "2026-11-29T19:09:30.563Z",
   "title": "Card answers record where they came from and person-only cards need a person",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-29T19:09:30.563Z",
+  "approvedAt": "2026-11-29T19:09:30.563Z"
 }
