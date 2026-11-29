@@ -86,6 +86,10 @@ Risks:
 - D-08: Undo is built when it is pressed, against the machine's settings at that time. It restores only lists still equal to what the replace wrote and leaves the rest, saying how many. Undo also takes the machines this replace queued back off the queue.
 - D-09: on a source whose models report billing one by one, a new model that reports none is held as unknown billing.
 
+- D-10 (review rounds 2-6): only `updateStoredClientSetting` changes `pendingModelReplacements`. Every other client-settings save, under the same device lock, writes the queue as stored, so a tab or window with an older copy never brings a request back or drops one.
+- D-11: a waiting write is planned from the machine's settings read live through `server.getSettings`, never from this window's cached config. A request refused for a grant, or whose read fails, is planned again when that machine's settings or this window's grants change.
+- D-12: a custom model entry, a Pi source, or a source that reports billing per model needs positive billing evidence before a replace writes it.
+
 ### Open
 
 - none
