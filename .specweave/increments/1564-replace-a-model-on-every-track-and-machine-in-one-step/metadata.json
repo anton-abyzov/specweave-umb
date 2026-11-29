@@ -1,0 +1,12 @@
+{
+  "id": "1564-replace-a-model-on-every-track-and-machine-in-one-step",
+  "uuid": "231e6615-8b26-4392-991c-90978bc307f3",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-29T00:03:14.272Z",
+  "updated": "2026-11-29T00:03:14.272Z",
+  "lastActivity": "2026-11-29T00:03:14.272Z",
+  "title": "Replace a model on every track and machine in one step",
+  "project": "specweave-umb"
+}
