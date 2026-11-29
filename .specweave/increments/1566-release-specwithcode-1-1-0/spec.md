@@ -48,7 +48,7 @@ Release checklist, in order:
 - **Everyday polish:** short names for branches and reports, a needs-you toast stays until answered, dictation only adds and long lists keep their place, skills install for "You" or "This project".
 - **Safety and reliability:** agent approvals show what runs, agent processes stop inheriting the server's environment, pinned merges and reviews, relay and Connect hardening, Electron 44.10.1, Claude Agent SDK 0.3.332.
 
-Tonight's list (filled in at the cut): #1047, #1055, #1010, #1016, #1017, #997, #1043, #1050 merged before the cut; #1056, #1057, #1059 and the model swap (1564) land if their owners finish by 1:45 AM EST.
+Tonight's list (filled in at the cut): #1047, #1055, #1010, #1016, #1017, #997, #1043, #1050 merged before the cut; #1056, #1057, #1059 and #1061 (model swap, 1564) land if their owners finish by 1:45 AM EST.
 
 ## Decisions
 
