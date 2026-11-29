@@ -79,7 +79,7 @@ Codes minted on B carry no record of who minted them. Recording that needs a new
   | Any other or unknown subject | code | unknown |
 
   `answeredByThreadId` or any client field can never raise presence. Existing sessions keep their class after the update, because the class comes from fields every session row already has. No one needs to pair again.
-- [ ] AC-03: One gate enforces this card table. Decline, Cancel and Deny stay open to every route, so Stop, settle, timers and dismiss keep closing cards. "Accept" means every decision that is not decline or cancel: `accept`, `acceptForSession`, `acceptAlways` (`providerPolicy.ts:50-56`), a submitted form, a link's done answer, Save, Allow, or any card answer that is not the card's decline value.
+- [ ] AC-03: One gate enforces this card table. Decline, Cancel and Deny stay open to every route, so Stop, settle, timers and dismiss keep closing cards. One exception stays from 1481 and 1520: an agent (an answer with a thread) never answers an MCP form or link card, not even with a Decline. "Accept" means every decision that is not decline or cancel: `accept`, `acceptForSession`, `acceptAlways` (`providerPolicy.ts:50-56`), a submitted form, a link's done answer, Save, Allow, or any card answer that is not the card's decline value.
 
   | Card | Accept needs |
   |---|---|
