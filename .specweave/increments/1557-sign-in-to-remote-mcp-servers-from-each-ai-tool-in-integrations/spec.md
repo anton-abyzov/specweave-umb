@@ -61,6 +61,10 @@ Both login commands redirect to `localhost`/`127.0.0.1` on the machine that runs
 - Windows: commands go through `resolveSpawnCommand`, so `.cmd` shims run, but no Windows machine ran the PTY sign-in.
 - Provider instances with their own home folder (`CODEX_HOME`, `CLAUDE_CONFIG_DIR`) keep their own MCP sign-ins; the check and sign-in use the server's default environment, the one the matrix reads.
 
+## Follow-ups
+
+- Open (not a blocker): no real OAuth sign-in has been approved end to end yet. The owner's first click-through from Settings > Integrations, for example signing in to Higgsfield, is the proof.
+
 ## Tasks
 
 ### T-01 Contracts and RPC wiring

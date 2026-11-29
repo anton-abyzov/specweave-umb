@@ -5,11 +5,12 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-28T21:41:12.933Z",
-  "updated": "2026-11-29T00:18:28.700Z",
-  "lastActivity": "2026-11-29T00:18:28.700Z",
+  "updated": "2026-11-29T03:23:59.591Z",
+  "lastActivity": "2026-11-29T03:23:59.591Z",
   "title": "Sign in to remote MCP servers from each AI tool in Integrations",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {}
 }
