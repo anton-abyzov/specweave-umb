@@ -80,6 +80,15 @@ PR 3 (setup guidance; scope widened by the owner on November 28, 2026: "Think ab
 - [ ] AC-24: The viewer of a machine whose control is blocked keeps showing Request control disabled with the reason and the steps from AC-22 in that machine's words, updated live (#1042, #1045).
 - [ ] AC-25: Windows and Linux are spec-only here (section "Other systems" below): their cards say the machine cannot share its screen, and no route or row claims otherwise.
 
+PR 4 (speed and keyboard; owner, November 29, 2026: "Remote control seems to be working, but it's really slow ... Even though it's on a local network, it must be really, really fast" and "the keyboard is not working". Findings: `reports/speed-and-keyboard.md`):
+
+- [ ] AC-26: The machine looks again as soon as the viewer received a picture that is still changing, instead of at its next timer, and 16 ms after it reads input from a controlling device; while controlled the quick looks come every 50 ms. A viewer that sent no viewport (slice 1) and "classic" keep slice 1's pace exactly.
+- [ ] AC-27: Each frame to a 1519 viewer carries the time spent preparing the picture (resize and compare) besides capture and encode, and the number of the last input record the machine had read when its look began. A viewer numbers its input records; an older machine ignores the number, and one that is not a positive whole number is not echoed.
+- [ ] AC-28: The viewer's stats line shows prepare time, input to picture (p50/p95, from a press or click sent to the first frame drawn that the machine looked at after reading it, on the viewer's clock) and the route (`relay`, `lan`, `tailnet`, `loopback`, `public`).
+- [ ] AC-29: When a view ends in the desktop app, the viewing machine writes one line to `logs/screen-share-sessions.ndjson`: route, picture setting, seconds, frames, fps, size, and p50/p95 of frame size, confirm, capture, prepare, encode, draw and input to picture, keys pressed and keys pressed while typing was off, by reason. Numbers and states only, checked against a schema in the main process; only a view the window began leaves a line; the file is capped at 512 KB.
+- [ ] AC-30: With typing off for macOS secure input, the machine names the app that turned it on (from the window server's `kCGSSessionSecureInputPID`), and the viewer says "{app} on {machine} has turned on macOS secure input ... which stops typing into every app there". Any other block carries no name. D-04 is unchanged.
+- [ ] AC-31: A headless fixture with the real input hook proves where keys go while controlling: to the machine as soon as control starts, still after seconds of re-rendering, not after a click outside the picture (the note says "Click the screen"), and again after one click on the picture.
+
 ## Approach
 
 **Sessions and windows (PR 1).**
@@ -124,6 +133,9 @@ Risks: the measurement depends on m1 installing the release; until then M5 can o
 - D-13 No new first-run stage: sharing is off by default, so its checklist sits where it is turned on.
 - D-14 Wording for macOS 27.3, which splits "Device Control and Data Access" into "System & App Protection Override" and "Accessibility" (beta 2, November 16, 2026), stays as on 27.2 until a released 27.3 is checked; recorded as a proof limit.
 
+- D-15 PR 4 stays on the JPEG path: faster looks, numbers and the keyboard cause. A video stream (WebRTC, hardware H.264) on a direct LAN path is its own increment and review: signalling and DTLS fingerprints inside the sealed channel, the track cut before a lock-screen frame can leave (D-02), no TURN in that slice, fallback to sealed frames.
+- D-16 Before and after numbers need the owner to run sessions: agents have no path to screen sharing. The receipt (AC-29) records them on the viewing machine.
+
 ### Open
 - Whether m1 installs the PR 1 release soon enough to measure after; the report says which runs were old against new.
 
@@ -165,3 +177,9 @@ Risks: the measurement depends on m1 installing the release; until then M5 can o
 
 ### T-10 Research, docs and per-machine readiness report
 - AC: AC-17, AC-19 | Files: .specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/reports/permission-setup-research.md, repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md, .specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/reports/machine-readiness.md | Test: manual: the report lists each machine's readiness from the shipped route
+
+### T-11 Speed: looks, stats, input timing, receipt
+- AC: AC-26, AC-27, AC-28, AC-29 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShare.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenSharePicture.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenCapture.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenCapture.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenControl.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareReceipt.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenViewing.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/screenShare.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewerMeasure.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewerRun.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareBrowser.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareClient.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewer.logic.ts, repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/ apps/web/src/components/screenShare/
+
+### T-12 Keyboard: secure input holder, focus fixture, findings
+- AC: AC-30, AC-31 | Files: repositories/anton-abyzov/specwithcode/native/screen-control/main.swift, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlHelper.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewer.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/screen-share/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/screen-share/verify.mjs, .specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/reports/speed-and-keyboard.md | Test: STUDIO_PLAYWRIGHT_MODULE=... node repositories/anton-abyzov/specwithcode/apps/web/tests/screen-share/verify.mjs <report-dir>
