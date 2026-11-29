@@ -50,6 +50,7 @@ From the umbrella root under `repositories/anton-abyzov/specwithcode/`.
 - D-05 (November 28, 2026, during T-01): the read is its own request, `mcpSignIn.accountConnectors` with capability `mcpAccountConnectors`, in `packages/contracts/src/mcpSignIn.ts`, and not an optional key on the connections snapshot as AC-02 and Approach say. Reason: `claude mcp list` contacts every server and takes seconds, and the snapshot is read often and by callers that never show the group. An older machine lacks the capability and the group says to update it there.
 - D-06 (November 28, 2026): T-03 and AC-06 are superseded by increment 1557 (PR 1053, merged), which gives each web-address server a per-tool sign-in status and a Sign in action for Claude Code and Codex. T-03 is skipped, and D-04 no longer holds for those two tools.
 - D-07 (November 28, 2026, review of PR 1077): the request takes the `settings:write` scope of the sign-in check, not a read scope, because `claude mcp list` contacts every server and starts the local ones. Only the scheme and host of an address leave the machine. A fresh ask made during a run gets the next run; only a read that worked is reused for a minute.
+- D-08 (November 29, 2026, PR 1079): the group reads only when the person presses "Check connectors", never on page open or machine change, as project memory `decision_integrations_settings_tabs.md` requires for a check that contacts servers. PR 1077 had read on page open; AC-01's "on request" now means the person's request.
 ### Open
 - none
 
