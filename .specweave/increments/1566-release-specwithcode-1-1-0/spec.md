@@ -50,6 +50,10 @@ Release checklist, in order:
 
 Tonight's list (filled in at the cut): #1047, #1055, #1010, #1016, #1017, #997, #1043, #1050 merged before the cut; #1056, #1057, #1059 and #1061 (model swap, 1564; merged as `83e5a15f67` at 05:07 UTC, GPT-6 Sol round 13 ship on `2595d346`) land if their owners finish by 1:45 AM EST. #1059 (Codex 0.172.0) merged as `f109ab8aeb`, gpt-6-sol round 3 ship on `ec89c96a0`; it moves managed Codex installs to 0.172.0 at startup; its follow-up #1066 (retry a failed startup download) merged as `42b7d3033c`, gpt-6-sol ship on `a4016574c`. Fleet sweep (November 29, 01:10 UTC): #1057 (final head `40ca6c238`, merge `5460faaf5`) and #1060 (`d2a7fd651`) merged and already released in v1.0.472; also expected #1063 (1472 layout gate) and #1064 (1519 screen-sharing readiness); #1062 (1550) held for the owner (auth), not in 1.1.0. 01:25 UTC: main at `f109ab8ae`, latest release 1.0.471, run 46205857449 in progress. Runs 46205713460 (1.0.471) and 46205857449 must be finished and merged before the 1.1.0 dispatch.
 
+## Cut record
+
+November 29, 2026, 1:45 AM EST (06:45 UTC): Release macOS run 46234927410 dispatched with `version=1.1.0` from main `685025e9b3`; newest 1.0.x was 1.0.473 (merged, Windows and Linux done), no run queued or running. In 1.1.0: #1056 (`db55ba42d0`), #1059, #1061, #1063 (`57c24bbb36`), #1064 (`1a5cbcbeab`), #1066 and everything through 1.0.473. Not in 1.1.0: #1062 (held for owner, auth). On M5 the dispatch needs the owner login (`GH_TOKEN=$(gh auth token --user anton-abyzov)`); the active login got HTTP 403.
+
 ## Decisions
 
 ### Asked
