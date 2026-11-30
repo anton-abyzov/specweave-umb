@@ -48,3 +48,8 @@
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:29.416Z","evidence":"reports/benchmark.json: median total 10.77 s vs 4.20 s (2.56x), first text 2.82 s vs 3.23 s\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:29.768Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:30.123Z","evidence":"app CodexManagedRuntime.test.ts; reports/cause/native-agent-flags.json, verify-managed-launch.json\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T19:30:49.825Z","note":"review by gpt-6.2-sol (openai) at 173d9e4eab54: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T19:38:31.854Z","note":"review by gpt-6.2-sol (openai) at f3932c57bb1d: fix first · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T19:48:30.113Z","note":"review by gpt-6.2-sol (openai) at 3f559da3fa95: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T19:54:58.850Z","note":"review by gpt-6.2-sol (openai) at f749f751657f: ship · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T21:57:17.521Z","note":"review by gpt-6.2-sol (openai) at 9bebe5c3588c: ship · reports/reviews/review-gpt-6.2-sol-5.md"}
