@@ -1,0 +1,12 @@
+{
+  "id": "1569-copilot-mcp-signin-loop",
+  "uuid": "a497335b-2e4a-41d5-887d-173e64531834",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T16:01:52.589Z",
+  "updated": "2026-11-30T16:01:52.589Z",
+  "lastActivity": "2026-11-30T16:01:52.589Z",
+  "title": "Copilot CLI MCP sign-in stops reopening: background checks skip remote servers, a failed sign-in stays failed until the owner retries",
+  "project": "specweave-umb"
+}
