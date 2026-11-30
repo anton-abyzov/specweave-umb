@@ -1,0 +1,12 @@
+{
+  "id": "1577-token-spend-cuts",
+  "uuid": "9e8f01e9-1962-43f7-969e-8474a9f1802f",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T18:51:50.069Z",
+  "updated": "2026-11-30T18:51:50.069Z",
+  "lastActivity": "2026-11-30T18:51:50.069Z",
+  "title": "Cut advisor and review token spend",
+  "project": "specweave-umb"
+}
