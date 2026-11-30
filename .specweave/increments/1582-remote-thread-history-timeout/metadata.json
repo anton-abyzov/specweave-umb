@@ -1,0 +1,12 @@
+{
+  "id": "1582-remote-thread-history-timeout",
+  "uuid": "b4aeec9b-0192-48f4-8967-23f2c7215d07",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T21:14:58.061Z",
+  "updated": "2026-11-30T21:14:58.061Z",
+  "lastActivity": "2026-11-30T21:14:58.061Z",
+  "title": "A remote thread's earlier steps load calmly when its machine is slow",
+  "project": "specweave-umb"
+}
