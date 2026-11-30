@@ -1,0 +1,399 @@
+{
+  "summary": "Adversarially verify the 17 Muse Wonder 1.0 findings on 1519 at v1.1.2, two independent skeptics per review slice",
+  "agentCount": 6,
+  "logs": [],
+  "result": {
+    "merged": [
+      {
+        "slice": "server",
+        "heading": "[SHOULD-FIX] apps/server/src/screenShare/ScreenShareHttp.ts:457 authenticated refusal log line carries no route",
+        "realVotes": 2,
+        "of": 2,
+        "severities": [
+          "nit",
+          "nit"
+        ],
+        "reasons": [
+          "Confirmed at v1.1.2 ScreenShareHttp.ts:457-460: the personDeviceOf refusal logs only {subject, reason}, while :450-451 and :476 log {route}. Both routes share makeSetupHandler (:506, :515), so the readiness and ask-setup lines are identical. AC-18 only asks that the refusal be logged, and it is. The separate request-logger line (http.ts:524-531) carries the path only when request logging is on. So this is an observability inconsistency with the `route` parameter's own doc comment (:439), not an AC breach.",
+          "Confirmed at v1.1.2: apps/server/src/screenShare/ScreenShareHttp.ts:456-460 logs only `subject` and `reason`, while the 401 branch (around line 450) and the catchCause branch (around line 476) log `route`. AC-18 asks only that the refusal is logged, and it is, so no owner rule is broken. On refusal neither route has a side effect, so not being able to tell which route was hit is a log-forensics gap, not a safety gap. The test at ScreenShareHttp.test.ts:~851 checks the route only on the unsigned 401 path, so dropping the route from this branch passes it."
+        ],
+        "fix": "Add `route` to the logInfo annotations at ScreenShareHttp.ts:457, and assert route in a real-HTTP test that sends an authenticated refused caller."
+      },
+      {
+        "slice": "server",
+        "heading": "[SHOULD-FIX] apps/server/src/screenShare/ScreenShareHttp.test.ts:828 real-HTTP refusals cover the fleet management key only in bearer form",
+        "realVotes": 0,
+        "of": 2,
+        "severities": [
+          "not_a_bug",
+          "not_a_bug"
+        ],
+        "reasons": [
+          "The coverage observation is accurate: the test at ScreenShareHttp.test.ts:828-833 issues a bearer fleet session, while studioFleetHttp.ts:676-683 issues it with proofKeyThumbprint. But EnvironmentAuth.ts:860-876 verifies the DPoP proof and returns the same stored session (`Effect.as(session)`, principal intact). personDeviceCandidate refuses `principal.kind === \"coordinator\"` first, whatever the auth method (personDevice.ts:81). No failure exists at v1.1.2. The finding concedes the guard is sound and argues only about a hypothetical future regression. The existing bearer case already proves the management-key principal is refused over real HTTP, as AC-18 requires.",
+          "The named regression would not open the route. The DPoP branch of authenticateRequestCredential (apps/server/src/auth/EnvironmentAuth.ts:860-877) returns the stored session unchanged (`Effect.as(session)`). If a regression did drop the coordinator principal, personDeviceCandidate (apps/server/src/auth/personDevice.ts:~81-83) would still refuse the session: ConnectDeviceTrust.gatedDevice (apps/server/src/fleet/ConnectDeviceTrust.ts:163-185) returns null for any subject that is neither CONNECT_SUBJECT nor a phone link, and FLEET_INVITATION_SUBJECT is neither, so the answer is `not_a_device_sign_in`. A fleet thumbprint is also not on the approved list, so personDeviceOf would answer `not_approved`. A proof-bound fleet key therefore cannot reach readiness or ask-setup by that path, and the current tests stay green without the failure ever happening. The test also asserts no refusal reasons for any caller, so `coordinator` being unasserted is not specific to this case."
+        ],
+        "fix": ""
+      },
+      {
+        "slice": "server",
+        "heading": "[SHOULD-FIX] apps/server/src/screenShare/ScreenShareRelay.ts:203 askSetup never looks at `supported`",
+        "realVotes": 1,
+        "of": 2,
+        "severities": [
+          "nit",
+          "not_a_bug"
+        ],
+        "reasons": [
+          "The headline scenario is wrong. On Windows or Linux, desktop ipc/methods/screenShare.ts:265-284 returns before ScreenShareHost is built (:490), so no app attaches and askSetup answers `not_running` (ScreenShareRelay.ts:200), not `old_app`. The narrower point holds. askSetup (:198-219) ignores host.status.supported, and on macOS `supported` is false when safeStorage cannot seal (ScreenShareStore.ts:244-246, screenShareSession.logic.ts:392) while readiness is still reported. A direct POST from an approved device could therefore send one rate-limited setup_request to a machine that cannot share. The web hides the ask button when !supported (web screenShareReadiness.logic.ts:98-104). The only effect is a settings notice, sent at the request of an approved person's own device.",
+          "It is true that askSetup does not read `supported` (ScreenShareRelay.ts:~203-219), but the finding's Windows/Linux scenario is wrong. On a platform other than darwin, apps/desktop/src/ipc/methods/screenShare.ts:265-285 returns before any ScreenShareHost is built, so no host attaches and askSetup answers `not_running`, not `old_app`. On macOS, `supported` is false only when the store cannot seal (ScreenShareStore.ts:244-246). Even then the web card refuses to offer the ask: screenShareReadiness.logic.ts:98-103 sets `askable: false` when `!answer.supported`. The only way to send the ask is a hand-crafted POST from an approved device. That shows a notice that opens Settings and grants nothing (D-01 holds), at most once per 10 minutes. A real person cannot reach this through the shipped app."
+        ],
+        "fix": "In askSetup, return {asked:false} with a distinct reason (or `nothing_missing`) when host.status.supported is false, and add a relay test case."
+      },
+      {
+        "slice": "server",
+        "heading": "[NIT] packages/contracts/src/screenShare.ts:347 secure-input `holder` and the readiness words have no length bound in the contract",
+        "realVotes": 0,
+        "of": 2,
+        "severities": [
+          "not_a_bug",
+          "not_a_bug"
+        ],
+        "reasons": [
+          "The only producers at v1.1.2 are bounded. `control` is ScreenShareControlBlock (\"accessibility\" | \"helper_missing\") and `controlList` is ScreenShareControlList (\"device_control\" | \"accessibility\") (contracts screenShare.ts:153, :161), all far below the relay's 40-character limit (ScreenShareRelay.ts:90-93). `holder` is clamped to 80 characters at the producer (desktop screenControl.logic.ts:310-311). The drift the finding describes needs a future build that changes these enums, so nothing fails today.",
+          "The drift is hypothetical. In the shipped app, `control` and `controlList` come from the fixed enums ScreenShareControlBlock and ScreenShareControlList (apps/desktop/src/screenShare/screenShareReadiness.logic.ts:24-25, 129), and every value is far under the relay's 40-character cap (ScreenShareRelay.ts:~90-95). No shipped build produces a word long enough to be dropped and reported as `old_app`. `holder` is produced by the person's own machine and travels inside the sealed session to an approved viewer, which touches none of D-01, D-04, D-05, AC-14 or AC-18. Only a future build could trigger the failure."
+        ],
+        "fix": ""
+      },
+      {
+        "slice": "server",
+        "heading": "[NIT] packages/contracts/src/screenShare.ts:621 frame-header `stats.input` accepts zero and negative numbers",
+        "realVotes": 0,
+        "of": 2,
+        "severities": [
+          "not_a_bug",
+          "not_a_bug"
+        ],
+        "reasons": [
+          "The schema is Schema.Int, but the producer echoes only a positive input number (screenShareSession.logic.ts:959, from the positive-only parser). The only consumer, web screenViewerMeasure.logic.ts:109-115, matches waiting record numbers n >= 1 (numbered from inputs += 1 at :84-86) with `if (n > seen) continue`. A seen value of 0 or below matches nothing and is ignored, so the AC-27 behaviour (not echoed, no effect) holds end to end.",
+          "Its only consumer is safe for any value. apps/web/src/components/screenShare/screenViewerMeasure.logic.ts:109-115 numbers records from 1 upward (`input()` at line 84-92) and counts only waiting records with `n <= seen`, so a zero or negative `seen` matches nothing and records no sample. The field is a timing statistic sent by the trusted machine inside the sealed session, and the producer already keeps only positive integers, as the report itself says. Nothing is reachable, and no owner rule is involved."
+        ],
+        "fix": ""
+      },
+      {
+        "slice": "desktop",
+        "heading": "[SHOULD-FIX] apps/desktop/src/screenShare/screenShareSession.logic.ts:1273 session-held keys diverge from helper-held keys, so a release posts key-ups for keys never pressed",
+        "realVotes": 2,
+        "of": 2,
+        "severities": [
+          "should_fix",
+          "nit"
+        ],
+        "reasons": [
+          "screenShareSession.logic.ts:1273 notes every forwarded key-down in HeldInput before the helper acts (screenControl.logic.ts:247-256 adds on down unconditionally). main.swift:426 `if stale || block(fresh: true) != nil { continue }` drops the down without touching heldKeys, and `browser` is one of the blocks (main.swift:115), so this happens whenever a browser is frontmost. If the viewer holds the key through the 5 s held-silence (logic.ts:1284-1286 -> releaseHeld :1296) or control ends with it held (:1371-1374), the release line carries those codes. main.swift:452-454 inserts them into heldKeys, and releaseAll (main.swift:343-348) posts key-ups via postKey (main.swift:335-340), with flags() including the inserted modifiers. That sends synthetic key-ups into a browser the gate was meant to keep keyboard input out of. No guard on the TS side filters keys by gate state (controlBlocked :1298-1310 only updates the UI state). The window is narrow (a key held at the moment of release), but the mechanism is exactly as described.",
+          "The divergence is real. screenShareSession.logic.ts:1273 notes every key-down before posting. main.swift:426 drops a key-down when block(fresh:true) != nil, and postKey (main.swift:178) inserts into heldKeys only when a key is actually posted. The release handler at main.swift:451-453 inserts every named code, then releaseAll (main.swift:184-191) posts a key-up for each one. The trigger is narrow, though. The viewer sends key-ups on its own for keyup, area blur, window blur, hidden tab and cleanup (useScreenControlInput.ts:105-165), and keydown auto-repeat resets the 5 s held-silence timer. What remains is a relay drop, a host-side end (lock, display switch, sharing off), or a modifier held idle for 5 s, each while the host is blocked, for example with a browser frontmost. The result is a stray key-up: it types nothing, so D-04 holds, and AC-14 over-releases rather than under-releases. Only a chord the host person is physically holding during remote control could be affected, which is an edge case."
+        ],
+        "fix": "In the helper's normal release path, release only codes already in heldKeys. Keep the insertion only for the orphan-rescue helper (releaseWithFreshHelper), for example behind a `rescue: true` flag on the release line."
+      },
+      {
+        "slice": "desktop",
+        "heading": "[SHOULD-FIX] native/screen-control/main.swift:421 the D-04 gate has no executable test, so a gate regression ships green",
+        "realVotes": 2,
+        "of": 2,
+        "severities": [
+          "should_fix",
+          "should_fix"
+        ],
+        "reasons": [
+          "At v1.1.2, native/screen-control holds only main.swift and .gitignore, with no Swift test target. The only test that reads the Swift source is screenControl.logic.test.ts:22-37, and it compares just the keyCodes table to CONTROL_KEY_CODES. No test.ts or script runs the helper binary or checks the logic in handleInput (main.swift:360-436) or currentBlock (main.swift:100-117). Changing main.swift:426 to block(fresh: false), or dropping the heldKeys.contains guard at :428, would break no test.",
+          "At v1.1.2 the only test that reads main.swift is screenControl.logic.test.ts:22-37, which compares the keyCodes table. No test, script or verify.mjs step touches currentBlock (main.swift:100-117), the fresh check on key-down (main.swift:426) or the heldKeys.contains let-go guard (main.swift:428). ScreenControlHelper tests fake the helper process. So changing main.swift:426 to block(fresh: false), or dropping the heldKeys.contains branch, passes the whole suite. This is the D-04 enforcement point and the AC-14 let-go path."
+        ],
+        "fix": "Extract the key and button gate decision into a pure Swift function and test it with stubbed block values. Alternatively, add a harness that pipes JSON lines into the helper with currentBlock injectable and asserts on what it posts or reports."
+      },
+      {
+        "slice": "desktop",
+        "heading": "[NIT] apps/desktop/src/screenShare/screenShareReadiness.logic.ts:94 a Settings read during an in-flight check gets the older reading",
+        "realVotes": 1,
+        "of": 2,
+        "severities": [
+          "nit",
+          "not_a_bug"
+        ],
+        "reasons": [
+          "check() at screenShareReadiness.logic.ts:93-98 shares the in-flight promise (`this.checking ??=`). The GET_STATE handler (screenShare.ts:540) awaits it, then state() reads controlDeps.last() (screenShare.ts:528), and last() is set by that same older status() call (ScreenControlDeps.ts:89-92). The mechanism is real, but the impact is close to zero. The long in-flight case is only the child-process probe, and its answer is cached for PROBE_MS anyway (ScreenControlDeps.ts:76), so a fresh follow-up check would mostly return the same value. The in-process trustedHere() path returns almost immediately. Settings polls again within seconds.",
+          "check() does share the in-flight promise (screenShareReadiness.logic.ts:93-98), but a later check would not return anything different. When trustedHere() is true, read() makes no probe and settles almost at once, so there is no in-flight window to speak of. When it is false, the in-flight check is the child-process probe, and screenControlStatusReader (ScreenControlDeps.ts:49, 74-85) sets probedAt when that probe settles. A follow-up check started right after would get the same cached answer for 10 s. Coalescing to the earlier check therefore changes nothing a person sees on the Settings row (screenShare.ts:540)."
+        ],
+        "fix": "Optional: have check() queue one follow-up read when it is called mid-flight (coalescedProbe semantics). Otherwise leave it as is."
+      },
+      {
+        "slice": "desktop",
+        "heading": "[NIT] apps/desktop/src/screenShare/screenShareReadiness.logic.ts:76 stop then start during one check arms two tick chains",
+        "realVotes": 1,
+        "of": 2,
+        "severities": [
+          "nit",
+          "not_a_bug"
+        ],
+        "reasons": [
+          "Traced at screenShareReadiness.logic.ts:73-90: start() attaches `.finally(tick)` to the shared check promise. A stop() then start() while that check is in flight attaches a second tick, and both see running=true and arm timers. Only the newest handle is kept in this.cancel, so stop() then cancels one chain. It is latent: the only caller (screenShare.ts:571-579) calls start() once in acquireRelease and stop() once at release, so no current path restarts the tracker.",
+          "The double chain does happen if start runs again after stop while a check is in flight (screenShareReadiness.logic.ts:73-89). The shipped app never does that: readiness.start() runs once in the acquireRelease acquire and readiness.stop() once in its release at shutdown (screenShare.ts:571-578), and no other caller exists. A person using the app cannot reach this ordering."
+        ],
+        "fix": "Keep a generation counter that start() increments, and have tick return when its captured generation is not the current one."
+      },
+      {
+        "slice": "web",
+        "heading": "[SHOULD-FIX] apps/web/src/components/screenShare/useScreenControlInput.ts:113 keys the machine does not take are dropped silently and act on this window instead",
+        "realVotes": 1,
+        "of": 2,
+        "severities": [
+          "nit",
+          "not_a_bug"
+        ],
+        "reasons": [
+          "useScreenControlInput.ts:113 returns before preventDefault for any code outside SCREEN_SHARE_KEY_CODES (packages/contracts/src/screenShare.ts:200-250 has no Insert, NumLock, ScrollLock, Pause, PrintScreen or ContextMenu). The note at ScreenViewer.tsx:217 is unconditional while the area has focus. The behavior is as described, but the list deliberately mirrors the macOS helper's key table (comment at screenShare.ts:195-198), and the controlled machine is a Mac, which has no such keys. So this is a missing message, not a lost capability.",
+          "packages/contracts/src/screenShare.ts:195-251 defines SCREEN_SHARE_KEY_CODES as 'the only ones the machine posts', identical to the macOS helper's key table. The host is macOS, and Insert, NumLock, ScrollLock, Pause and PrintScreen have no Mac key for the helper to post. useScreenControlInput.ts:113 skips them on purpose. No owner rule is touched: nothing reaches a secure field and no grant changes. The ContextMenu case depends on an Electron menu the code does not show."
+        ],
+        "fix": "Call preventDefault on non-control keys while controlling (so ContextMenu does not act locally), or show one quiet line when a key cannot be sent."
+      },
+      {
+        "slice": "web",
+        "heading": "[SHOULD-FIX] apps/web/src/components/screenShare/ScreenViewerRun.tsx:240 input-to-picture times presses that the viewer then drops",
+        "realVotes": 2,
+        "of": 2,
+        "severities": [
+          "nit",
+          "nit"
+        ],
+        "reasons": [
+          "ScreenViewerRun.tsx:240-241 calls measure.input (which puts press records into waiting, screenViewerMeasure.logic.ts:88-91) before sendInput. The reducer at screenViewer.logic.ts:590-611 drops a record that arrives while locked, not controlling or for another display, and the host also drops it without moving lastInput (screenShareSession.logic.ts:1269-1275). A later delivered record's n is then reported as seen, so frame() at screenViewerMeasure.logic.ts:111-115 times the dropped press. This needs a key or button down queued within the last ~33 ms flush window before a lock, display switch or end of control, which makes it one rare outlier sample in p50/p95.",
+          "ScreenViewerRun.tsx:240 calls measure.input() before sendInput. screenViewerMeasure.logic.ts:88-90 parks any record that holds a press in `waiting`. screenViewer.logic.ts:592-611 drops the record when the phase is locked or the displayId differs. This is reachable: the hook's cleanup letGo (useScreenControlInput.ts:163) flushes up to 33 ms of queued key-downs after the model has already turned locked. After unlock, the next record's n passes the dropped one, and screenViewerMeasure.logic.ts:111-114 times it across the whole lock. The cost is one outlier in the stats and receipt numbers. No owner rule is involved."
+        ],
+        "fix": "Have sendInput report whether the reducer accepted the record and only then call measure.input, or clear measure.waiting when control, lock or display changes."
+      },
+      {
+        "slice": "web",
+        "heading": "[SHOULD-FIX] apps/web/src/components/screenShare/screenViewer.logic.ts:804 the stats line divides by a fixed five seconds",
+        "realVotes": 2,
+        "of": 2,
+        "severities": [
+          "nit",
+          "nit"
+        ],
+        "reasons": [
+          "screenViewer.logic.ts:803-804 computes recent.length / 5 regardless of the span covered, so during the first 5 s of a view the line understates fps. drawnAt accumulates from the first frame whether or not stats are shown (ScreenViewerRun.tsx:174), so only the opening seconds are affected. The 'after a pause' case is a correct trailing-window average, not an error. The receipt fps (screenViewerMeasure.logic.ts:143) is a different metric, a whole-view average, so its disagreement with the line is expected.",
+          "screenViewer.logic.ts:803-804 sets fps = recent.length / 5 no matter how long frames have been drawn. For the first 5 s of a view, the line understates fps (10 frames after 1 s reads 2.0). The 'after a pause' case is a correct sliding-window rate, not a bug. The line only shows after the person opens Picture details (ScreenViewerRun.tsx:193-206). It is a diagnostic readout with no owner-rule impact."
+        ],
+        "fix": "Divide by min(5, (now - oldest recent) / 1000) once there are at least two frames, and add a stats-line test."
+      },
+      {
+        "slice": "web",
+        "heading": "[SHOULD-FIX] apps/web/src/components/screenShare/useScreenControlInput.ts:150 held keys are released to a display or mode the reducer has already left",
+        "realVotes": 0,
+        "of": 2,
+        "severities": [
+          "not_a_bug",
+          "not_a_bug"
+        ],
+        "reasons": [
+          "The viewer-side releases can be dropped, but the host lets go on every one of these transitions itself. A display switch only happens on the viewer's showDisplay record, and the host calls releaseHeld before changing displayId (screenShareSession.logic.ts:743-750). There is no host-initiated display change: displayId is otherwise set only at start, line 791. On lock it calls releaseHeld (lines 924-926). On control end, endControl releases held keys through link.release or releaseOrphaned (lines 1371-1376). Shift does not stay down for 5 s.",
+          "The machine never changes the display on its own: session.displayId is set only at live start (screenShareSession.logic.ts:791) and on the viewer's showDisplay record (743-752), and that path calls releaseHeld before it switches. Lock releases at 922-927, and control end releases in endControl (1371-1375). Every transition the finding names is therefore released by the host right away, not after the 5 s silence timer, so AC-14 holds. The viewer's later physical key-up is dropped harmlessly because the machine has already let go."
+        ],
+        "fix": ""
+      },
+      {
+        "slice": "web",
+        "heading": "[SHOULD-FIX] apps/web/tests/screen-share/verify.mjs:368 the keyboard fixture would miss a stuck-modifier or dropped-key regression",
+        "realVotes": 2,
+        "of": 2,
+        "severities": [
+          "nit",
+          "should_fix"
+        ],
+        "reasons": [
+          "verify.mjs:368-369 filters __keys to ':down' only, although main.tsx:373 already records ups. The logic-level release path is unit-tested: screenControlInput.logic.test.ts:44-55 and 191-199 cover key-up and releaseAll of ShiftLeft. What is untested anywhere is the hook wiring: blur and visibility listeners and Control+Option+Escape. A regression in the hook would pass, but one in ControlInput would not.",
+          "verify.mjs:368-369 filters __keys to ':down' only. screenControlInput.logic.test.ts exercises ControlInput.releaseAll, but nothing tests the hook's wiring: the keyup listener, window blur to letGo, or visibilitychange (useScreenControlInput.ts:141-146). A regression that drops the keyup listener or the window-blur release would pass every current test. The host's held-silence timer would not rescue it: it is re-armed on every input record (screenShareSession.logic.ts:1281-1287), so pointer moves would keep a key held at the machine indefinitely. That violates AC-14."
+        ],
+        "fix": "Assert the ':up' entries in the control-keys case, and add a held-key-then-blur step and a Control+Option+Escape step."
+      },
+      {
+        "slice": "web",
+        "heading": "[NIT] apps/web/src/components/screenShare/useScreenControlInput.ts:145 window blur releases keys but never clears the \"keys go here\" note",
+        "realVotes": 0,
+        "of": 2,
+        "severities": [
+          "not_a_bug",
+          "not_a_bug"
+        ],
+        "reasons": [
+          "When the window loses system focus, browsers fire blur on the focused element (HTML focus update steps) while activeElement stays put. The area's own blur listener (useScreenControlInput.ts:127-130) then runs keyboardRef(false), and on return the area's focus event (line 126) sets it true again. The note does not keep claiming 'Keys go to' while the window is in the background.",
+          "In Chromium/Electron, when a window loses focus, the focused element receives a blur event, and it receives focus again when the window comes back. The area's own blur listener (useScreenControlInput.ts:127-130) therefore already calls keyboardRef(false), and onAreaFocus (126) restores the note on return. The note is in a background window anyway."
+        ],
+        "fix": ""
+      },
+      {
+        "slice": "web",
+        "heading": "[NIT] apps/web/src/components/screenShare/ScreenViewerRun.tsx:107 any beginView failure is reported as \"already open in another window\"",
+        "realVotes": 2,
+        "of": 2,
+        "severities": [
+          "nit",
+          "nit"
+        ],
+        "reasons": [
+          "ScreenViewerRun.tsx:102-109 maps both a non-'ok' answer and a rejected ipcRenderer.invoke (preload.ts:169) to the 'elsewhere' claim. ScreenViewerRun.tsx:304-311 then shows 'already open in another window' with only a Close button. This only happens on an IPC failure, which is rare.",
+          "ScreenViewerRun.tsx:102-108 maps both a rejection and any non-'ok' answer to 'elsewhere'. That includes the main process's 'invalid' answer (apps/desktop/src/ipc/methods/screenShare.ts:187), and the user then sees 'already open in another window' with only Close. This happens only on IPC or webContents failures, which are rare, and Close followed by reopening recovers."
+        ],
+        "fix": "Track a separate 'failed' claim for the rejection path, with its own sentence and a View again button that bumps the attempt."
+      },
+      {
+        "slice": "web",
+        "heading": "[NIT] apps/web/src/components/screenShare/ScreenViewer.tsx:260 Request control sits disabled with no reason while the machine is locked",
+        "realVotes": 0,
+        "of": 2,
+        "severities": [
+          "not_a_bug",
+          "not_a_bug"
+        ],
+        "reasons": [
+          "The button has no title while locked (screenViewerControlBlockWords returns null at screenViewer.logic.ts:246), but the reason is on screen. The same header shows a 'Locked' badge beside the button (ScreenViewer.tsx:229-234), and the centre overlay reads '{machine} is locked. Its screen is shown again once someone unlocks it there.' (screenViewer.logic.ts:766). The finding itself concedes the overlay explains the lock.",
+          "While the machine is locked, the header badge beside the button reads 'Locked' (ScreenViewer.tsx:229-234), and the picture area shows the lock overlay (ScreenViewer.tsx:400). The reason is stated twice next to the disabled button, so no further text is needed."
+        ],
+        "fix": ""
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Verify"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "server:code",
+      "phaseIndex": 1,
+      "phaseTitle": "Verify",
+      "agentId": "a970e98c94a1efc78",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796026632153,
+      "queuedAt": 1796026632141,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are a skeptic. Read the review report at /Users/anton/.specwithcode/worktrees/specweave-umb/remote-desktop-sessions-and-control/.specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/reports/reviews/review-muse-wonder-1.0-v112-server.md (it has 5 findings under \"## [SHOULD-FIX]\" and \"## [NIT]\" headings). For EACH finding, try to REFUTE it. D…",
+      "promptFramed": true,
+      "lastProgressAt": 1796026748975,
+      "tokens": 89789,
+      "toolCalls": 24,
+      "durationMs": 116822,
+      "resultPreview": "{\"verdicts\":[{\"heading\":\"[SHOULD-FIX] apps/server/src/screenShare/ScreenShareHttp.ts:457 authenticated refusal log line carries no route\",\"real\":true,\"severity\":\"nit\",\"reason\":\"Confirmed at v1.1.2 ScreenShareHttp.ts:457-460: the personDeviceOf refusal logs only {subject, reason}, while :450-451 and :476 log {route}. Both routes share makeSetupHandler (:506, :515), so the readiness and ask-setup li…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "server:impact",
+      "phaseIndex": 1,
+      "phaseTitle": "Verify",
+      "agentId": "a56912fb2b7065a3f",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796026632153,
+      "queuedAt": 1796026632141,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are a skeptic. Read the review report at /Users/anton/.specwithcode/worktrees/specweave-umb/remote-desktop-sessions-and-control/.specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/reports/reviews/review-muse-wonder-1.0-v112-server.md (it has 5 findings under \"## [SHOULD-FIX]\" and \"## [NIT]\" headings). For EACH finding, try to REFUTE it. D…",
+      "promptFramed": true,
+      "lastProgressAt": 1796026735251,
+      "tokens": 84087,
+      "toolCalls": 22,
+      "durationMs": 101161,
+      "resultPreview": "{\"verdicts\":[{\"heading\":\"[SHOULD-FIX] apps/server/src/screenShare/ScreenShareHttp.ts:457 authenticated refusal log line carries no route\",\"real\":true,\"severity\":\"nit\",\"reason\":\"Confirmed at v1.1.2: apps/server/src/screenShare/ScreenShareHttp.ts:456-460 logs only `subject` and `reason`, while the 401 branch (around line 450) and the catchCause branch (around line 476) log `route`. AC-18 asks only t…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "desktop:code",
+      "phaseIndex": 1,
+      "phaseTitle": "Verify",
+      "agentId": "a64a858006b3acf1f",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796026632153,
+      "queuedAt": 1796026632141,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are a skeptic. Read the review report at /Users/anton/.specwithcode/worktrees/specweave-umb/remote-desktop-sessions-and-control/.specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/reports/reviews/review-muse-wonder-1.0-v112-desktop.md (it has 4 findings under \"## [SHOULD-FIX]\" and \"## [NIT]\" headings). For EACH finding, try to REFUTE it. …",
+      "promptFramed": true,
+      "lastProgressAt": 1796026705369,
+      "tokens": 75452,
+      "toolCalls": 11,
+      "durationMs": 71277,
+      "resultPreview": "{\"verdicts\":[{\"heading\":\"[SHOULD-FIX] apps/desktop/src/screenShare/screenShareSession.logic.ts:1273 session-held keys diverge from helper-held keys, so a release posts key-ups for keys never pressed\",\"real\":true,\"severity\":\"should_fix\",\"reason\":\"screenShareSession.logic.ts:1273 notes every forwarded key-down in HeldInput before the helper acts (screenControl.logic.ts:247-256 adds on down unconditi…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "desktop:impact",
+      "phaseIndex": 1,
+      "phaseTitle": "Verify",
+      "agentId": "a1b4fa595919f8d14",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796026632153,
+      "queuedAt": 1796026632141,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are a skeptic. Read the review report at /Users/anton/.specwithcode/worktrees/specweave-umb/remote-desktop-sessions-and-control/.specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/reports/reviews/review-muse-wonder-1.0-v112-desktop.md (it has 4 findings under \"## [SHOULD-FIX]\" and \"## [NIT]\" headings). For EACH finding, try to REFUTE it. …",
+      "promptFramed": true,
+      "lastProgressAt": 1796026733063,
+      "tokens": 80103,
+      "toolCalls": 15,
+      "durationMs": 98970,
+      "resultPreview": "{\"verdicts\":[{\"heading\":\"[SHOULD-FIX] apps/desktop/src/screenShare/screenShareSession.logic.ts:1273 session-held keys diverge from helper-held keys, so a release posts key-ups for keys never pressed\",\"real\":true,\"severity\":\"nit\",\"reason\":\"The divergence is real. screenShareSession.logic.ts:1273 notes every key-down before posting. main.swift:426 drops a key-down when block(fresh:true) != nil, and …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "web:code",
+      "phaseIndex": 1,
+      "phaseTitle": "Verify",
+      "agentId": "aae24b8d83e395acc",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796026632153,
+      "queuedAt": 1796026632141,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are a skeptic. Read the review report at /Users/anton/.specwithcode/worktrees/specweave-umb/remote-desktop-sessions-and-control/.specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/reports/reviews/review-muse-wonder-1.0-v112-web.md (it has 8 findings under \"## [SHOULD-FIX]\" and \"## [NIT]\" headings). For EACH finding, try to REFUTE it. Defa…",
+      "promptFramed": true,
+      "lastProgressAt": 1796026746343,
+      "tokens": 98679,
+      "toolCalls": 20,
+      "durationMs": 112249,
+      "resultPreview": "{\"verdicts\":[{\"heading\":\"[SHOULD-FIX] apps/web/src/components/screenShare/useScreenControlInput.ts:113 keys the machine does not take are dropped silently and act on this window instead\",\"real\":true,\"severity\":\"nit\",\"reason\":\"useScreenControlInput.ts:113 returns before preventDefault for any code outside SCREEN_SHARE_KEY_CODES (packages/contracts/src/screenShare.ts:200-250 has no Insert, NumLock, …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "web:impact",
+      "phaseIndex": 1,
+      "phaseTitle": "Verify",
+      "agentId": "a09668e54c886824d",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1796026632153,
+      "queuedAt": 1796026632141,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "promptPreview": "You are a skeptic. Read the review report at /Users/anton/.specwithcode/worktrees/specweave-umb/remote-desktop-sessions-and-control/.specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/reports/reviews/review-muse-wonder-1.0-v112-web.md (it has 8 findings under \"## [SHOULD-FIX]\" and \"## [NIT]\" headings). For EACH finding, try to REFUTE it. Defa…",
+      "promptFramed": true,
+      "lastProgressAt": 1796026770691,
+      "tokens": 104159,
+      "toolCalls": 22,
+      "durationMs": 136597,
+      "resultPreview": "{\"verdicts\":[{\"heading\":\"[SHOULD-FIX] apps/web/src/components/screenShare/useScreenControlInput.ts:113 keys the machine does not take are dropped silently and act on this window instead\",\"real\":false,\"severity\":\"not_a_bug\",\"reason\":\"packages/contracts/src/screenShare.ts:195-251 defines SCREEN_SHARE_KEY_CODES as 'the only ones the machine posts', identical to the macOS helper's key table. The host …"
+    }
+  ],
+  "totalTokens": 532269,
+  "totalToolCalls": 114
+}
