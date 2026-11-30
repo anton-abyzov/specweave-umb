@@ -1,0 +1,13 @@
+{
+  "id": "1578-needs-you-count-usage-limit",
+  "uuid": "fd900b62-280a-4fa8-b13c-77fd53a78b27",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T19:32:50.767Z",
+  "updated": "2026-11-30T19:32:50.767Z",
+  "lastActivity": "2026-11-30T19:32:50.767Z",
+  "title": "Needs you count matches its list, and usage-limit stops need you",
+  "project": "specweave-umb",
+  "externalLinks": {}
+}
