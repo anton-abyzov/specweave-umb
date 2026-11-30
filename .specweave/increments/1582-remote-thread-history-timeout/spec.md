@@ -4,7 +4,7 @@
 
 On November 30, 2026 at about 4:12 PM EST the app on M5 viewed the m4 thread "Season dues page redesign" (EasyChamp, Fable 5.2). Under "Load earlier steps" it showed only: "Environment endpoint https://prod-1eb2a6d08a9bea51.spec-weave.com/api/orchestration/threads/thread%3Adelegated-task%3A.../history timed out after 6000ms." A toast at the same time said "m4 is slow to answer. 10 requests waiting longer than 15s."
 
-Cause, from m4's own traces (`reports/m4-cause.md`): m4 was overloaded. Load average was 101 to 107 over 5 and 15 minutes and the server's SQLite point reads had p50 137 ms and p95 6.5 s, so one history page could not be served inside the client's 6 s budget. The server already pages history (75 rows or 1 MB per page), so the page size was not the problem.
+Cause, from m4's own traces (`reports/m4-cause.md`): m4 was overloaded 42 to 50 minutes after a reboot. Load average was 101.6 and 106.9 (5 and 15 minutes, 16 cores); indexed reads of small tables took about 1 s at p50, and all SQL ran p50 137.6 ms, p95 6,557 ms. The request spent about 5 s before reaching m4 and was cancelled there after 956 ms, still in the session check. The thread is small (1,839 items, largest turn 203) and the server already pages history at 75 rows or 1 MB, so page size was not the problem.
 
 What the app did wrong with it:
 
@@ -24,7 +24,7 @@ Out: why m4's load reached 100 (machine-level work, reported separately); the bo
 - [x] AC-02: After 6 s without a page, and during retries, the history row keeps its disabled "Loading earlier steps…" button and says "The machine is slow to answer. Still loading…". The timeline's existing rows stay unchanged throughout.
 - [x] AC-03: When every attempt fails, the row says "The machine took too long to send earlier steps. Try again in a moment." (or "Could not reach the machine…" for a transport failure), never a URL, and the button asks again from the same cursor.
 - [x] AC-04: A page that arrives after a retry merges as before and clears the slow state.
-- [ ] AC-05: The m4 logs for 21:05 to 21:13 UTC on November 30 are read and the cause is stated with numbers.
+- [x] AC-05: The m4 logs for 21:05 to 21:13 UTC on November 30 are read and the cause is stated with numbers.
 
 ## Approach
 
