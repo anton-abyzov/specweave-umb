@@ -1,0 +1,12 @@
+{
+  "id": "1568-session-state-startup-retry",
+  "uuid": "5ba4f72a-a708-4bb3-a4cb-8244aa8a82ec",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-11-30T06:08:21.423Z",
+  "updated": "2026-11-30T07:09:27.009Z",
+  "lastActivity": "2026-11-30T07:09:27.009Z",
+  "title": "The window never dead-ends on fetch-session-state after an update or restart",
+  "project": "specweave-umb"
+}
