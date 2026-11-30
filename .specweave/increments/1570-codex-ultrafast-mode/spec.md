@@ -12,7 +12,7 @@ Codex speed discovery, thread and track choices, delegated launches, managed sub
 - [ ] AC-03: A delegated Codex launch uses the requested or saved supported tier and cannot silently claim an unsupported Ultrafast turn.
 - [ ] AC-05: Managed subscription launches avoid Codex native agent-message items and retain app-owned delegation.
 - [ ] AC-04: Record model, tier fields, speed and usage evidence, first visible token and completion times. Record provider limitations and actual implementation-thread tier.
-- [ ] AC-06: A managed Codex thread whose history holds native subagent messages recovers on its next message: the poisoned turns are reverted and the model gets a recap. A healthy thread costs one small read.
+- [ ] AC-06: A managed Codex thread with paginated history whose history holds native subagent messages recovers on its next message: the poisoned turns are reverted and the model gets a recap. A healthy thread costs one small read per message, plus one history-mode read per session. Legacy-history threads are left alone, because Codex 0.172.0 cannot revert them; every thread poisoned on November 30, 2026 is paginated.
 - [ ] AC-07: The composer's options menu shows a Speed section on every Codex model whose catalog lists faster tiers. Tiers the sign-in cannot use appear disabled with the reason and the fix, and are never saved or sent.
 
 ## Approach
