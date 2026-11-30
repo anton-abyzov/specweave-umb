@@ -1,20 +1,10 @@
-<!-- specweave review: reviewer=gpt-6.2-sol model=gpt-6.2-sol family=openai author=openai depth=standard repo=repositories/anton-abyzov/specwithcode base=8ad73fe68f10f3d4afcfd76b3a6948ca4944a0f8 head=cf41f4dc9060adc4fc7ea32192b67c1baa9de2cf at=2026-11-25T00:28:32.807Z -->
-# 1092 T-12 captured-copy snapshot review round 2 (GPT-6.2 Sol, Codex, effort high)
-Verdict: fix first
+<!-- specweave review: reviewer=gpt-6.2-sol model=gpt-6.2-sol family=openai author=openai depth=standard repo=. base=ed9fff7ce5e9c02ea43e3126c37f18fc1e5ac139 head=daab97f1a91b5f5cb442a2485ce74f8c17c9c1bb at=2026-11-30T22:52:47.251Z -->
+# Review: 1092-refresh-and-revalidate-folder-copy-scans 1092 Refresh and revalidate folder-copy scans
+Verdict: fix first · risk: high · 58 files · 1 findings (0 critical, 1 high, 0 medium)
 
-Head: cf41f4dc9060adc4fc7ea32192b67c1baa9de2cf (main, 1.0.429 merge; contains v1.0.428 with PR #884). Round 1 at bdc54e3ab. Read-only, test assertions inspected, not run.
+## [high] apps/web/src/components/studio/handoffCopyAuto.ts:152 Replace everything can approve destination edits without a saved revision
+AC-03. Open a saved comparison made before destination revisions were recorded, or compare against an older destination that omits the revision. Click Replace everything, then edit an already conflicting destination file before the destination recompare reads it. If the choices, conflict IDs and counts stay the same, the missing revision at line 162 lets the new comparison pass. A pending click saved without a basis takes the unconditional path at line 152. The dialog sends the freshly computed preview revision at HandoffFolderCopy.tsx:547, and the background watcher does the same at HandoffFolderCopyWatcher.tsx:602. When no later edit intervenes, approval therefore validates the edited comparison and moves the unseen destination version to backup. A synthetic Node probe confirmed rejection with a recorded destination revision and acceptance for both missing-evidence cases. Fix: preserve the conflict choices and require explicit review of the refreshed comparison whenever the click lacks a destination revision.
 
-## Round 1 findings
-1. `.envrc` gained a secret: fixed (sourceSnapshot.ts:535; sourceSnapshot.review.test.ts:45).
-2. Ancestor swap: not fixed in full; pinned descendant lookup gap below (sourceCaptureAnchor.ts:122; sourceSnapshot.review.test.ts:135).
-3. Missing capturedSource: fixed (sourceService.ts:1214; sourceService.review.test.ts:55).
-4. Drift stamp: fixed for the buffered writer queue (sourceSnapshot.ts:448; sourceSnapshot.review.test.ts:271); streamed reads gap below.
-5. Crash before cleanup: fixed (sourceService.ts:507; sourceService.review.test.ts:71).
-6. FIFO open: fixed (sourceSnapshot.ts:173; sourceSnapshot.review.test.ts:285).
+Reviewed SpecWithCode at `daab97f1a91b5f5cb442a2485ce74f8c17c9c1bb`, including 19 scoped files changed since the prior review. Source inspection confirmed the Refresh exclusion merge, component-by-component anchored lookup, early streamed-read timestamp, and revision-bound agent approval when the server supplies a revision. Existing umbrella verification passed and the focused app results came from an earlier release. No suites ran for this review. AC-06 was skipped with acceptance and remains unverified.
 
-## Findings
-- High · apps/server/src/fleet/folderTransfer/sourceCaptureAnchor.ts:122, sourceSnapshot.ts:194 — the pinned lookup follows intermediate symlinks. On Linux, if the root is replaced after pinning and a nested directory in the parked original becomes a link to the replacement tree, both lookups can resolve to the same outside inode; absolute-path checks see a stable replacement tree, so capture packs its bytes. After scanning. Re-verified by source trace.
-- Medium · apps/server/src/fleet/folderTransfer/sourceSnapshot.ts:437, sourceDrift.ts:603 — streamed writes can age a racy stamp: a same-size rewrite within one filesystem tick leaves timestamps unchanged; a slow pack write pushes the sampled time past the two-second guard, so deferred move validation can skip hashing changed bytes. Re-verified by source trace.
-- Medium · apps/server/src/fleet/folderTransfer/agentCopy.ts:329, destinationService.ts:655 — same-version agent approval drops the revision: the agent checks the preview is clean, then calls copyApprove({ operationId }) without previewRevision; a concurrent replan publishing a ready mirror plan in between can move a destination-only file to backup. Re-verified by source trace.
-
-Author check (closing worker, by reading at cf41f4dc9): agentCopy.ts:329 confirmed, copyApprove({ operationId }) with no previewRevision. Not patched here.
+Nits: none.
