@@ -1,0 +1,12 @@
+{
+  "id": "1574-retire-insiders-track",
+  "uuid": "e19cdd3a-020c-4819-aaca-6953cbd32154",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T18:39:49.272Z",
+  "updated": "2026-11-30T18:39:49.272Z",
+  "lastActivity": "2026-11-30T18:39:49.272Z",
+  "title": "Retire the Insiders track: one Stable channel, released as soon as ready",
+  "project": "specweave-umb"
+}
