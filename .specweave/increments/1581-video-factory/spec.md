@@ -63,6 +63,16 @@ Risks: research counts that cannot be read without signing in (marked, not guess
 - AC-05 exception: the paid Blender render started at 21:24 UTC, before the round-1 review (written 21:15) was read. Its dispositions were applied in the edit, and the render queue was cut to the shots the survivors need. Stated in `reports/review/resolutions.md`.
 - Spend was about 419 credits against a plan of about 3,000 (`reports/credits.md`). No surviving reel needed generative B-roll, so D-03 B-roll was not used.
 
+Round 2 of the review (GPT-6.2 Sol, "fix first") was dispositioned in `reports/review/resolutions.md`. Its fixes were applied in a local re-edit, at no credit cost:
+- labels at full opacity from frame 0;
+- b6 narrowed to one Mac to one Windows PC, with permission;
+- b8's authorship narrowed to the shot's animation script;
+- b1's Settings shot labelled as a separate example, with the fallback set in whole clauses;
+- b3 no longer claims dispatch;
+- a LinkedIn draft for b4.
+
+Two items still need a paid re-render: b3's token marks and b4's opener. The fixed masters have not been re-reviewed. A third review is the gate before posting.
+
 ## Tasks
 
 ### T-01 Trend research with evidence
