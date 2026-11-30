@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-30T19:43:26.061Z",
-  "updated": "2026-11-30T23:01:45.826Z",
-  "lastActivity": "2026-11-30T23:01:45.826Z",
+  "updated": "2026-11-30T23:16:16.826Z",
+  "lastActivity": "2026-11-30T23:16:16.826Z",
   "title": "A model limit continues on the next model instead of blocking the thread",
   "project": "specweave-umb",
   "repositories": [
