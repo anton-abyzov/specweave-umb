@@ -1,0 +1,15 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/Adapters/ClaudeReadOnlyConnectors.test.ts
+# exit 0 — 2026-11-30T21:10:22.651Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/token-spend-cuts/repositories/anton-abyzov/specwithcode
+
+(node:84670) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  16:10:18
+   Duration  3.95s (transform 55%, import 44%)
+

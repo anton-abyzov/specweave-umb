@@ -1,0 +1,15 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/shared/src/advisor.test.ts apps/server/src/mcp/AdvisorConsult.test.ts apps/server/src/orchestration-v2/Orchestrator.advisor.test.ts
+# exit 0 — 2026-11-30T21:10:42.274Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/token-spend-cuts/repositories/anton-abyzov/specwithcode
+
+(node:17262) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  3 passed (3)
+      Tests  102 passed (102)
+   Start at  16:10:30
+   Duration  12.07s (import 46%, transform 43%, tests 10%, setup 1%)
+
