@@ -173,6 +173,40 @@ Risks: the measurement depends on m1 installing the release; until then M5 can o
 - Ran instead (November 28, 2026): meta (muse-wonder-full-1.0), effort high, in narrow slices. Both Copilot accounts were at their monthly limit (Neon), GPT-6.2 Sol answered "Selected model is at capacity" three times, and GPT-6.1 Sol and GPT-6.2 Astra failed on whole-PR and sliced runs ("Bad Request", "max_output_tokens"). Muse is cross-family for Claude-written code.
 - Depth: deep for PR 2 (security); standard for PR 1.
 - Required: yes.
+- Keyboard and apps PRs (November 30, 2026): Neon was unavailable (Copilot usage full; Gemini CLI and Antigravity are billed per token), so the reviewer fell back to GPT-6.2 Sol.
+  - #1107 (with #1103) took rounds 1 to 7 on Sol. Its last ship verdict is at `96f2fea64`.
+  - Sol was flagged twice by OpenAI's cyber filter on #1103 alone, then answered "Bad Request", so #1103 was reviewed inside #1107.
+  - #1101 (GPT-6.2 Astra code) was reviewed by Claude Opus 5.5 in rounds 2 and 3. Ship at `b092572e0`.
+  - #1099 got ship in round 6 at `8bd1aa9c`.
+  - The bounded loop applies: a round that finds only the documented limits below, or nothing new at must-fix or high, counts as ship.
+
+### Shipped PRs (keyboard and apps)
+
+| PR | What | Merge commit | Review |
+|---|---|---|---|
+| #1099 | Keys menu, Option+Tab chord, Apps strip, pacing | `daab97f1a` | `reports/reviews/review-pr1099-6*.md` |
+| #1101 | Mac shortcut capture on the viewing Mac (Cmd+Tab, Cmd+Space go to the machine) | `6a453ed0e` | `reports/reviews/review-pr1101-3.md` |
+| #1107 | Characters mode, Type text…, key ordering and backpressure, IME guard (carries #1103, closed) | `54046c0d9` | `reports/reviews/review-pr1107-7.md` |
+
+### Documented limits (accepted, not findings)
+
+- A missed ordinary key-up, and the last Command release when the window loses focus mid-shortcut.
+- Network bunching can still deliver more than 120 input records per second to the host. The host passes releases of held keys and buttons past its limit, and refuses or drops the rest.
+- The viewer's inbound queue has no bound.
+- Not verified on a real Mac:
+  - `CGEventKeyboardSetUnicodeString` into real apps and secure fields;
+  - a real input method and dead keys;
+  - Cmd+V into Type text;
+  - an input-source change mid-session;
+  - the capture tap on an installed, signed release, against a real Quartz null tap. The null-tap fixture ran 11 of 11 at `c85bb1436`.
+- As characters, the Mac shortcut capture stays off: the tap sees physical keys only. Command+Tab and Command+Space then act on the viewing Mac; the Keys menu and Option+Tab still send them.
+- The capture watchdog can kill a healthy helper after an Electron main-process stall of over 125 ms that follows a missed pulse. It fails safe: shortcuts stay on the viewing Mac for about 2 s, then a fresh helper starts.
+
+### Follow-ups
+
+- An expired first Apps request leaves the strip empty until the next request (#1099 round 6, medium).
+- Run the capture watchdog's kill check on a `setImmediate` when a tick is late (#1101 round 3, low). Also move `ScreenCaptureKeyMessage` below the `ScreenShareBridge` doc comment (nit).
+- Physical key-state sampling, a bound on the viewer inbound queue, crash rescue, display-switch timing, secure-input wording, the Fn key, screen saver versus lock, the size of `DesktopWindow.ts` (1,720 lines, pre-existing), and the shared left/right Shift flag.
 
 ## Tasks
 

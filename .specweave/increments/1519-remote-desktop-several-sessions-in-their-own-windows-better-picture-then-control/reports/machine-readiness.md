@@ -13,10 +13,18 @@ Agents cannot read another machine's screen sharing readiness: AC-18 refuses eve
 | #1089 readiness fixes | `3c7114a17` | v1.1.2 |
 | #1090 card wording, refusal tests | `bf72a43e3` | v1.1.2 |
 | #1095 tested input gate, no stray key-ups, viewer fixes | `1059e3a1c` | v1.1.4 (Latest, November 30, 09:34 UTC) |
+| #1097 D-04 removal | `c1c636001` | v1.1.5 |
+| #1098 | `c8231fdde` | v1.1.6 |
+| #1100 | `55e1fc5e6` | v1.1.6 |
+| #1099 Keys menu, Option+Tab chord, Apps strip, pacing | `daab97f1a` | Not yet released. The 1.1.7 build (run 46508208227) failed in its server suite: both shards stopped at the 3,600 s limit before running any test file. |
+| #1101 Mac shortcut capture (Cmd+Tab, Cmd+Space go to the machine) | `6a453ed0e` | Not yet released (run 46512292948 in progress) |
+| #1107 characters mode, Type text…, key ordering (carries #1103) | `54046c0d9` | Not yet released (run 46526467433 queued) |
 
 v1.1.3 (pre-release) also contains #1085, #1089 and #1090.
 
 ## Machines
+
+Update, November 30, 2026, 22:25 UTC: M5, m1, m4, m3, win and linux-mini are all reachable. The machine list reports no app versions, so the rows below are from the 09:34 UTC refresh. Every Mac needs the first release that carries `54046c0d9` for the full keyboard and apps set. Use `bash scripts/release/request-release.sh --released 54046c0d9` in the app repository to name it.
 
 | Machine | System | App | What is missing |
 |---|---|---|---|
