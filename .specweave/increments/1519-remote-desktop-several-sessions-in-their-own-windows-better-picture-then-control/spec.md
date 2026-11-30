@@ -40,7 +40,7 @@ In, PR 1 (no change to who may view, the switch, grants, prompt or banner):
 - Measurement: frame rate, bytes per frame and capture-to-confirm time on the target's own clock, shown in the viewer on request.
 - Version skew: the new parts run only when both ends support them.
 
-In, PR 2 (1490 slice 2, macOS): pointer, keys and scroll from the viewer, a separate control grant (D-05), the banner saying "is controlling", computer use paused on the target, D-04's typing rules, held keys released at every end.
+In, PR 2 (1490 slice 2, macOS): pointer, keys and scroll from the viewer, a separate control grant (D-05), the banner saying "is controlling", computer use paused on the target, D-04's typing rules (replaced by D-17 on November 30, 2026: every key and click reaches the machine, only a lock stops input), held keys released at every end.
 
 Out: WebRTC video, TURN, the iPhone viewer, Windows and Linux targets, clipboard, audio, files (all later slices of 1490 `plan.md`); several viewers on one machine; tabs or a grid of sessions inside one window.
 
@@ -63,7 +63,7 @@ PR 2:
 - [ ] AC-10: Control is its own grant (D-05). From a live view the viewer's "Request control" asks the machine inside the sealed session, only when the machine announced `control`. The first time a device controls a machine, a person there sees "<device> wants to control this Mac" with Deny and "Always allow control"; Always allow needs system authentication run by the main process, under the same dialog rules as the view grant (1490 AC-02, AC-08). After that the device controls with nobody there until 30 days after the grant's last use. A view grant never allows control and a control grant never skips the view rules.
 - [ ] AC-11: The new store opens a slice-1 store as it is: switch, view grants, machine key, devices that typed the code, cooldowns and audit all kept (fixture test from a 1.0.443 store). A store written by PR 2 that an older app opens reads as slice 1 did, or as reset with the reason shown, never as a broken session.
 - [ ] AC-12: While a device controls the machine, the banner reads "<device> is controlling this screen", Stop ends control and the session within 1 second, and computer use on the machine is paused.
-- [ ] AC-13: The machine forwards pointer moves, buttons, scroll and keys only while live and in control mode, mapped from frame pixels to the display. Typed text is not forwarded while secure input is on, while a system prompt (SecurityAgent, loginwindow) has focus, or while a browser is the front app (D-04, browser list in `docs/studio/screen-sharing.md`); clicks are not sent while a system prompt has focus. The viewer says why typing is off.
+- [ ] AC-13 (typing limits superseded by D-17, November 30, 2026; only the lock still stops keys and clicks): The machine forwards pointer moves, buttons, scroll and keys only while live and in control mode, mapped from frame pixels to the display. Typed text is not forwarded while secure input is on, while a system prompt (SecurityAgent, loginwindow) has focus, or while a browser is the front app (D-04, browser list in `docs/studio/screen-sharing.md`); clicks are not sent while a system prompt has focus. The viewer says why typing is off.
 - [ ] AC-14: At every end of control (Stop, session end, viewer gone, helper exit, app quit) every held key, modifier and button is released. The helper runs only during a live control session, takes commands only over a pipe inherited from the app, and exits when the pipe closes or after 2 minutes of silence.
 - [ ] AC-15: The viewer shows clearly whether it is viewing or controlling, and sends control records only to a machine that announced `control`. Old viewer against new machine and new viewer against old machine are tested as in AC-04.
 - [ ] AC-16: Before merge, an adversarial security review on the project's reviewer order (not Claude) finds no open blocker or major.
@@ -86,8 +86,34 @@ PR 4 (speed and keyboard; owner, November 29, 2026: "Remote control seems to be 
 - [ ] AC-27: Each frame to a 1519 viewer carries the time spent preparing the picture (resize and compare) besides capture and encode, and the number of the last input record the machine had read when its look began. A viewer numbers its input records; an older machine ignores the number, and one that is not a positive whole number is not echoed.
 - [ ] AC-28: The viewer's stats line shows prepare time, input to picture (p50/p95, from the key press or click itself, so time waiting to send counts, to the first frame painted that the machine looked at after reading it, on the viewer's clock) and the route (`relay`, `lan`, `tailnet`, `loopback`, `public`).
 - [ ] AC-29: When a view ends in the desktop app, the viewing machine writes one line to `logs/screen-share-sessions.ndjson`: route, picture setting, seconds, frames, fps, size, and p50/p95 of frame size, confirm, capture, prepare, encode, draw and input to picture, keys pressed and keys pressed while typing was off, by reason. Numbers and states only, checked against a schema in the main process; only a view the window began leaves a line; the file is capped at 512 KB.
-- [ ] AC-30: With typing off for macOS secure input, the machine names the app most likely holding it (the window server's `kCGSSessionSecureInputPID`, which macOS does not clear when secure input goes off, so it is a hint, not proof), and the viewer says "Typing is off: macOS secure input is on at {machine}, most likely from {app} ...". Any other block carries no name. D-04 is unchanged.
+- [ ] AC-30 (superseded by D-17, November 30, 2026: secure input no longer stops typing, so nothing is named; a viewer still words an older machine's block and says to update it): With typing off for macOS secure input, the machine names the app most likely holding it (the window server's `kCGSSessionSecureInputPID`, which macOS does not clear when secure input goes off, so it is a hint, not proof), and the viewer says "Typing is off: macOS secure input is on at {machine}, most likely from {app} ...". Any other block carries no name. D-04 is unchanged.
 - [ ] AC-31: A headless fixture with the real input hook proves where keys go while controlling: to the machine as soon as control starts, still after seconds of re-rendering, not after a click outside the picture (the note says "Click the screen"), and again after one click on the picture.
+
+PR 5 and on (keyboard and apps; owner, November 30, 2026, after a session from M5 to m1: Parallels-level Mac keyboard handling, a way to the Dock and other apps, and a banner that names the viewing device. Design: `reports/keyboard-and-apps-design.md`, ACs rewritten for D-17):
+
+- [ ] AC-32: D-17 is recorded in this spec before any gate change ships.
+- [ ] AC-33: With a browser in front, a password field focused, macOS secure input on, or a system prompt up, keys and clicks reach the machine. A test in CI on macOS proves it on the helper's own decision.
+- [ ] AC-34: A lock is never missed: an unreadable login session, another user switched in, or the login window in front with no system prompt on screen counts as locked.
+- [ ] AC-35: Superseded by D-17 (it was the keep-D-04 option).
+- [ ] AC-36: While the machine is locked, every key-down, click and named action except `release` is blocked.
+- [ ] AC-37: With Accessibility on the viewing Mac and capture on, Cmd+Tab, Cmd+Shift+Tab, Cmd+`, Cmd+Space, Ctrl+Up/Down/Left/Right, Cmd+Opt+Esc, Cmd+Q, Cmd+W, Cmd+H and Cmd+M act on the machine and not on the viewing Mac.
+- [ ] AC-38: The capture tap disarms within 200 ms of blur, the window losing key status, Stop, End, Control+Option+Escape or a missed 1 s heartbeat, and the viewing Mac's own shortcuts then work.
+- [ ] AC-39: Without Accessibility on the viewing Mac, the chip says shortcuts stay on it, Cmd+Q in the viewer never quits the app there, and Option+Tab switches apps on the machine.
+- [ ] AC-40: After Cmd+C is released on the viewer, neither the viewer's nor the helper's held set contains KeyC within one input record.
+- [ ] AC-41: A modifier held for 10 s with no other input stays held on the machine.
+- [ ] AC-42: With Caps Lock on at the viewer, letters reach the machine in upper case; with it off, lower case.
+- [ ] AC-43: A held key arrives as one press followed by events with the autorepeat field set.
+- [ ] AC-44: Posted events keep their own flags (numeric pad, Fn) and carry left/right modifier bits.
+- [ ] AC-45: The new key codes are in both key tables, a test compares the tables, and a viewer never sends a new code, field or record to a machine that did not announce the feature (old and new skew tests pass).
+- [ ] AC-46: When the machine's input source differs from the viewing Mac's, the bar names both.
+- [ ] AC-47: "Dock" shows the machine's auto-hidden Dock, and its auto-hide setting is unchanged after it.
+- [ ] AC-48: Moving the pointer off the picture's bottom sends a move on the machine's last row; a continued push sends moves with a positive deltaY.
+- [ ] AC-49: The Apps strip lists the machine's regular apps with icons, updates within 1 s of a launch or quit, and a click brings the app forward or says it did not.
+- [ ] AC-50: Each named action runs only from the allow-list, releases every modifier it pressed, and an unknown name is ignored without ending the session.
+- [ ] AC-51: A display connected to the machine during a session appears in the display picker within 2 s.
+- [ ] AC-52: The machine's banner names the viewing machine when the link succeeds; otherwise it shows the approved name plus the claimed name; the announce outcome is logged with its failed step.
+- [ ] AC-53: Docs, the consent text, the viewer notes and the code comments match D-17.
+- [ ] AC-54: Before merge, an adversarial security review on the project's reviewer order (not Claude) finds no open blocker or major.
 
 ## Approach
 
@@ -119,8 +145,9 @@ Risks: the measurement depends on m1 installing the release; until then M5 can o
 ## Decisions
 
 ### Asked
-- D-01 to D-04: 1490, unchanged.
+- D-01 to D-03: 1490, unchanged. D-04 is replaced by D-17.
 - D-05 Control grant → separate grant; first time "Always allow control" with Touch ID at the machine, then unattended until 30 days after last use; a view grant never implies control (owner, November 28, 2026).
+- D-17 D-04 removed (owner, card answer, November 30, 2026): "We must be able to do everything, even typing in the password field, so remove that rule. Go ahead and complete the job. The keyboard must be fully functional." Under control every key and click reaches the controlled Mac: browsers, web and native password fields, macOS secure input and system prompts included (clicks at a system prompt confirmed the same day). Only a locked Mac stops input (D-02). The machine's "Always allow control" dialog now says "It can type anywhere, password fields included."; grants given under the old wording keep working, with no new ask. Replaces the November 25 answers "nothing typed into any secure field" and "No typing into browsers".
 
 ### Defaulted (change any before sw-do)
 - D-06 One native window per machine on the desktop app; "View in this window" kept; no tabs or grid in this increment.
@@ -183,3 +210,9 @@ Risks: the measurement depends on m1 installing the release; until then M5 can o
 
 ### T-12 Keyboard: secure input holder, focus fixture, findings
 - AC: AC-30, AC-31 | Files: repositories/anton-abyzov/specwithcode/native/screen-control/main.swift, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlHelper.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewer.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/screen-share/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/screen-share/verify.mjs, .specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/reports/speed-and-keyboard.md | Test: STUDIO_PLAYWRIGHT_MODULE=... node repositories/anton-abyzov/specwithcode/apps/web/tests/screen-share/verify.mjs <report-dir>
+
+### T-13 D-17: every key and click reaches the machine, only a lock stops input
+- AC: AC-32, AC-33, AC-34, AC-36, AC-53 | Files: .specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/spec.md, repositories/anton-abyzov/specwithcode/native/screen-control/Gate.swift, repositories/anton-abyzov/specwithcode/native/screen-control/GateTests.swift, repositories/anton-abyzov/specwithcode/native/screen-control/main.swift, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/, repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShare.ts, repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md | Test: cd repositories/anton-abyzov/specwithcode && bash native/screen-control/test.sh && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/
+
+### T-14 Keyboard and apps (design tasks T-03 to T-12 and T-14 of `reports/keyboard-and-apps-design.md`)
+- AC: AC-37, AC-38, AC-39, AC-40, AC-41, AC-42, AC-43, AC-44, AC-45, AC-46, AC-47, AC-48, AC-49, AC-50, AC-51, AC-52, AC-54 | Files: repositories/anton-abyzov/specwithcode/native/screen-control/, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/, repositories/anton-abyzov/specwithcode/apps/web/tests/screen-share/, repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShare.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/ apps/web/src/components/screenShare/
