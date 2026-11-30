@@ -65,6 +65,8 @@ m1 installed 1.1.2 at a quiet moment at 05:21 UTC on November 30 (held install, 
 
 November 29, 2026, 1:45 AM EST (06:45 UTC): Release macOS run 46234927410 dispatched with `version=1.1.0` from main `685025e9b3`; newest 1.0.x was 1.0.473 (merged, Windows and Linux done), no run queued or running. In 1.1.0: #1056 (`db55ba42d0`), #1059, #1061, #1063 (`57c24bbb36`), #1064 (`1a5cbcbeab`), #1066 and everything through 1.0.473. Not in 1.1.0: #1062 (held for owner, auth). On M5 the dispatch needs the owner login (`GH_TOKEN=$(gh auth token --user anton-abyzov)`); the active login got HTTP 403. Run 46234927410 was cancelled at 06:53 UTC in stage 1 when the M1 runner lost DNS (`Failed to CreateArtifact: Unable to make request: ENOTFOUND`); the runner came back online and `release/1.1.0` was already pushed, so 1.1.0 was resumed as run 46236165900 (`version=1.1.0 resume=true`).
 
+Both machines on Stable: m4 1.1.2 and m1 1.1.2 (read 06:01 UTC, November 30), each installed through its held, quiet-moment install with no running work stopped.
+
 ## Decisions
 
 ### Asked
