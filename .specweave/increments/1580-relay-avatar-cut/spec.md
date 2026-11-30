@@ -16,6 +16,7 @@ Out: Russian, the 3.5-minute YouTube segment (its M5 number and captures don't e
 - [ ] AC-02: `reports/out/relay-avatar-en.mp4` is 1080x1920, 60 s, 30 fps, with an AAC audio track: voice, music ducked under the voice, and sound effects on the film's beats.
 - [ ] AC-03: the avatar is the HeyGen look "Anton Abyzov Winston500 - 1", lip-synced to the uploaded voice stem, checked at the start, middle and end.
 - [ ] AC-04: each character gets a name chip with its provider's official mark when it enters; a guess prompt runs before the first handoff and a question closes the reel; "demo: limit simulated", the not-affiliated disclaimer and an AI-avatar disclosure are on screen.
+- [ ] AC-06: v2 after the owner's review: no "Clawd" or "Jolly" in any line or label; under 45 s; new sounds at the limit and handoff moments; animated captions and meme beats; the avatar re-rendered on the new voice stem.
 - [ ] AC-05: `reports/credits.md` lists every HeyGen and ElevenLabs credit spent and the licence of the music and sound effects.
 
 ## Approach
@@ -27,7 +28,7 @@ Line-by-line TTS with the owner's ElevenLabs clone "Anton Abyzov best voice", la
 ### Asked
 - D-01 Avatar or the owner's own recording → HeyGen avatar plus cloned voice for now (owner, November 30, 2026).
 ### Defaulted (change any before sw-do)
-- D-02 Character names → keep the official Clawd, Jolly and Gigi with the provider name on each chip; the label text is one parameter, so "Musy" is a one-line change.
+- D-02 Character names → Claude (not "Clawd"), Musey (not "Jolly") and Gigi, each with its provider's mark (owner, November 30, 2026).
 - D-03 Language → English first; Russian reuses the same build once English is approved.
 ### Open
 - none
@@ -42,3 +43,6 @@ Line-by-line TTS with the owner's ElevenLabs clone "Anton Abyzov best voice", la
 
 ### T-03 Music, sound, labels and assembly
 - AC: AC-02, AC-04, AC-05 | Files: [.specweave/increments/1580-relay-avatar-cut/reports/build.py, .specweave/increments/1580-relay-avatar-cut/reports/credits.md] | Test: python3 -I .specweave/increments/1580-relay-avatar-cut/reports/build.py --check-final
+
+### T-04 v2: rename, shorter cut, new sounds, animated text and memes
+- AC: AC-06 | Files: [.specweave/increments/1580-relay-avatar-cut/reports/build.py, .specweave/increments/1580-relay-avatar-cut/reports/build_v2.py, .specweave/increments/1580-relay-avatar-cut/reports/overlay.mjs, .specweave/increments/1580-relay-avatar-cut/reports/script.md] | Test: python3 -I .specweave/increments/1580-relay-avatar-cut/reports/build.py --check-v2
