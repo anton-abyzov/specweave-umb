@@ -25,6 +25,7 @@ In: name Claude sessions by their transcript's session owner; learn and keep the
 - [ ] AC-04: The unknown card no longer says the provider reports no limit; it says these sessions have no account, so no limit or estimate applies.
 - [ ] AC-05: Usage > Machines opens with a grid, one row per machine and one column per provider (one column when the provider filter is set): each cell shows the signed-in account email and plan, signed in or signed out, and the period's usage on that machine. Six machines fit on one screen without scrolling. An offline machine shows its last known account and when it was read.
 - [ ] AC-06: Reports from older machines and clients still decode both ways: new fields are optional and no rule literal is added.
+- [ ] AC-07: An owner id one machine saw signed in names that owner's sessions on every paired machine: paired servers swap owner hash and Claude account key (no token, no raw account id, no vote) over the existing fleet exchange (management token, settings-write scope), relay what they received, and a machine's own sign-in still outranks a shared one, which outranks its own session votes.
 
 ## Approach
 
@@ -59,6 +60,9 @@ Rejected: bumping the scan cache to carry the owner per record (a full transcrip
 
 ### T-04 Machine account grid
 - AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/machines/MachineAccountGrid.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/machines/machineAccountGridModel.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/machines/machineAccountGridModel.test.ts, repositories/anton-abyzov/specwithcode/apps/web/tests/machine-account-grid/verify.mjs, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/machines/UsageMachinesSection.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/usage/machines/machineAccountGridModel.test.ts
+
+### T-05 Share learned owners across the owner's machines
+- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/usage/claudeSharedOwners.ts, repositories/anton-abyzov/specwithcode/apps/server/src/usage/claudeSharedOwners.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/ClaudeOwnerSync.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/ClaudeOwnerSync.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/usage/UsageMachineReport.ts, repositories/anton-abyzov/specwithcode/apps/server/src/server.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/usage/claudeSharedOwners.test.ts apps/server/src/fleet/ClaudeOwnerSync.test.ts
 
 ## Progress (November 30, 2026)
 
