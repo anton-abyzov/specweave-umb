@@ -24,9 +24,8 @@ v1.1.3 (pre-release) also contains #1085, #1089 and #1090.
 | m1 | macOS | 1.1.2 | Its card in Settings > Machines names any step left |
 | m4 | macOS | 1.1.2 | Its card names any step left |
 | m3 | macOS | 1.1.2 | Its card names any step left |
-| PRCTY-AABYZOV | not read | not read | Version could not be read. If it runs Windows or Linux it cannot share its screen (AC-25). |
-| minisforum | Linux | unreachable | Cannot share its screen. Not reached. |
-| win | Windows | | Cannot share its screen. Its card says so. |
+| win (PRCTY-AABYZOV) | Windows | version not read | Cannot share its screen (AC-25). Its card says so on 1.1.2 or later. |
+| linux-mini (minisforum) | Linux | unreachable | Cannot share its screen. Not reached. |
 
 ## Steps
 
