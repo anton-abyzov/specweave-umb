@@ -33,7 +33,7 @@ Everything is written under `.specweave/increments/1573-no-lock-in-video-series/
 1. Facts first. Captions through yt-dlp, the Anthropic pages through a fetch, the SpecWeave and SpecWithCode claims through a read of both repositories on their main branches (`git show origin/main:<path>`; the shared app checkout sits on another branch and is not switched).
 2. The explainer leads with the like-for-like table: a Claude app against a SpecWithCode installed page on the five rows the video uses (usage draw, tie to a hosted artifact, offline, file size, provider switch). The `spec.md` plus `ledger.jsonl` record is the second half. "Still tied" is a full section, not a footnote.
 3. Framing: keep Claude Code, keep the work portable. Value-first opening (plans you already pay for, one coordinator, Claude Code). No loser, no escape story, no price or savings line.
-4. Blender: one script, `reports/blender/no_lock_in_scenes.py`, built on the 1562 insert's helpers and the official SVG marks, rendered locally on M5 with Cycles on Metal. Drafts cost 0 Higgsfield credits; a quote for finals goes in `credits.md`.
+4. Blender: one script, `reports/blender/no_lock_in_scenes.py`, built on the 1562 insert's helpers and the official SVG marks, rendered locally on M5: Cycles on Metal for `record`, EEVEE for `owned` and `shelf`, because M5 was under load. Drafts cost 0 Higgsfield credits; a quote for finals goes in `credits.md`.
 5. Animatics: `reports/production/animatic.py`, adapted from 1561, reads the storyboard tables in `series-plan.md` and uses the new scene frames as stand-ins.
 6. `reports/check.py` is the test for every task: it checks files, required sections, banned wording, external requests in the HTML and the gallery's path list.
 
