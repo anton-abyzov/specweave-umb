@@ -32,9 +32,9 @@ Out:
 ## Approach
 
 1. **Capture rig** (scratch, not committed): Playwright headless against the live `specwithcode.com` page.
-   - Hero: the `.wv-stage` element (`FlowStage.tsx`), widened to 680 CSS px, recorded with Chrome virtual time so every frame is exact, 2x pixels, transparent corners. Both scenes play ("Plans you pay for" first, then "Free accounts"), about 25 s. Encoded with ffmpeg `libwebp_anim`.
-   - Feature drawings: four of the site's benefit drawings (`benefits/visuals.tsx`: coordinator, limits, machines, one window) as stills at their complete state, on one fixed canvas size so a 2 by 2 grid lines up.
-   - The site's light theme draws the white Codex and Copilot marks on a light plate (a site bug). The rig forces the dark plate the component intends, so the marks show in both themes.
+   - Hero: the `.wv-stage` element (`FlowStage.tsx`), widened to 700 CSS px, recorded in real time at 2x pixels with transparent corners. Each frame keeps its own timestamp, so the loop plays at the page's true speed (about 30 frames a second). Both scenes play ("Plans you pay for" first, then "Free accounts"), 25 s. Encoded lossless with ffmpeg `libwebp_anim`. Chrome virtual time was tried first and dropped: the scene clock reads the frame timestamp, which virtual time does not move.
+   - Feature drawings: four of the site's benefit drawings (`benefits/visuals.tsx`: coordinator, limits, machines, one window) as stills at their complete state, each 590 CSS px wide at 2x pixels. In the README they alternate right and left beside their text (`align`), and stack on a phone. A 2 by 2 table was dropped because GitHub draws borders on every table.
+   - Two faults in the live site's stylesheet are corrected in the rig, not on the site: the white Codex and Copilot marks lose their dark plate (`.logo` wins over `.logoDark`), and the limits drawing's "continued on Codex" line never shows (`.fallback` wins over `.fallbackOn`). The captures show what the components intend.
 2. **README**: icon, name, value line, hero, badges, value-first section, feature grid, "See it running" (real run and real screenshot), install in three steps, comparison table, collapsed "Built with itself", build from source and status, privacy, contributing, license.
 3. **Docs**: move "Use it" and "Details" to `docs/user/using-the-app.md` unchanged in meaning; link it from the README and from `docs/README.md` if that file indexes user pages.
 4. **Check**: render the Markdown through GitHub's own API into a local page for iteration, then screenshot the pushed branch on github.com in both themes.
@@ -47,6 +47,8 @@ Rejected:
 Risks:
 - GitHub's dark dimmed theme has a different canvas colour. Transparent images avoid a mismatch.
 - The loop restarts from an empty frame. The first scene is trimmed so the opening frame already shows the coordinator and the goal.
+
+Changed while doing the work: AC-05 first capped `README.md` at 130 lines. `<picture>` blocks alone take 20 lines, so line count says nothing about what a visitor reads. The limit is now the words shown before anything is expanded.
 
 ## Decisions
 
