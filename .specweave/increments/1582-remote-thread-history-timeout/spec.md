@@ -16,7 +16,7 @@ What the app did wrong with it:
 
 In: the client's "Load earlier steps" and "Load earlier turns" paths for any thread (local or remote): a longer deadline, retries for failures a retry can fix, a calm "slow" line while the page is late, a plain error with no URL after the last attempt, and the rows already shown kept throughout. The m4 log reading that confirms the cause.
 
-Out: why m4's load reached 100 (machine-level work, reported separately); the bounded snapshot's 6 s budget (it already falls back to the socket); translating the final error lines (history errors were English-only before this change too).
+Out: why m4's load reached 100 (the polling rates are a named follow-up in `reports/m4-cause.md`); the bounded snapshot's 6 s budget (m4 cancelled two `/bounded` requests at 6.1 s, but a failed bounded load falls back to the socket subscription, so the thread still opens; older pages have no such fallback); translating the final error lines (history errors were English-only before this change too).
 
 ## Acceptance Criteria
 
