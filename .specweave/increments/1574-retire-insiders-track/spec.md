@@ -1,0 +1,63 @@
+# Retire the Insiders track: one Stable channel, released as soon as ready
+
+## Problem
+
+Since 1.1.0 every SpecWithCode build is published as an Insiders build (a GitHub prerelease) and reaches Stable only through the daily Release train, after a 24-hour soak or by the hotfix path. Few people use Insiders, and it slows every fix down by a day. The owner decided on November 30, 2026, 1:35 PM EST (verbatim): "Think if we really need this insiders track for now, because not so many people are using it. Maybe we could go with just one track for now, no insiders. We are releasing everything as soon as it's ready. Ideally, it could be once a day, but sometimes we need to do it faster. Go ahead and do this."
+
+## Scope
+
+In:
+- One Stable channel. A build becomes Latest as soon as it is complete, meaning all 4 update manifests are attached. There is no soak, no 20-hour limit and no hotfix bar.
+- Cadence: one automatic release a day when main has unreleased commits, plus a plain request at any time.
+- The Insiders choice is removed from the app's Settings. A saved `nightly` desktop channel or `preview` agent channel is read as Stable.
+- Insiders is removed from the release tooling, the docs, the umbrella runbook and the website download page.
+- The memory files and 1566's decision log are updated.
+- Every machine moves to Stable without being downgraded or forced.
+
+Out:
+- The editor "VS Code Insiders" (Open in, editor labels, Copilot sign-ins). That is a different product.
+- Suffixed `-nightly` developer builds.
+- The `hold` command. It stays, and it works only before a build is promoted.
+
+## Acceptance Criteria
+
+- [ ] AC-01: A release requested after the merge becomes GitHub Latest, not a prerelease, as soon as its Windows and Linux run has attached all 4 manifests. No soak and no manual step are needed. npm publishes it exactly once.
+- [ ] AC-02: A scheduled job requests a release of main once a day when main has commits not yet released. `request-release.sh` with no flags releases at any time, and `--hotfix` is gone or is a no-op alias.
+- [ ] AC-03: The desktop Settings have no Update track control and no Insiders phrase in any language. A saved `updateChannel: nightly` is read as Stable, and the service agent is told `stable` at startup.
+- [ ] AC-04: The desktop app and the update agent never offer an older build. When the installed build is newer than Latest and the channel is Stable, nothing is offered. Tests cover the app and the agent.
+- [ ] AC-05: The spec-weave.com download page shows no Insiders button or offer, and the deployed page is checked live.
+- [ ] AC-06: The runbook `.specweave/release/README.md`, `docs/studio/release-train.md` and `releasing.md` describe one channel and the cadence. The memories decision_install_path, decision_release_1_1_go and decision_retire_1_0, and 1566's decision log, record the change.
+- [ ] AC-07: Each reachable machine is on Stable, with versions reported. Unreachable machines are named as not read.
+
+## Approach
+
+- **Release flow:** keep "published as a prerelease until complete, then promoted". A Mac-only Latest would make the website's `releases/latest/download/` links for Windows and Linux return 404 for about 20 minutes.
+  - `release-train.yml` is triggered at the end of Release Windows and Linux (`workflow_dispatch` from the attach job, with an hourly schedule as a fallback).
+  - It promotes the newest complete, unheld build above Latest, with no soak and no daily limit.
+- **App:** change `release_train.py`, `release-flags.mjs` comments, `release_plan.py`, `request-release.sh`, `release-train.yml`, `release-windows-linux.yml`, `DesktopUpdates.ts`, `platformFeed.ts`, `DesktopAppSettings.ts`, `studioServiceUpdates.ts`, `serviceUpdates.ts`, `SettingsPanels.tsx` and the 8 phrase files, `update_agent_recovery.py`, `cliRelease.ts`, `install.sh`, `install.ps1` and the docs. Stable clients keep skipping prereleases, because an unpromoted build is still incomplete.
+- **Website:** specweave `docs-site/src/data/specwithcodeLiveRelease.ts`, its tests and the download page.
+- **Rejected:** publishing as Latest straight from the macOS run, which would break Windows and Linux latest links during the build. Also rejected: keeping Insiders as an opt-in, which the owner declined.
+
+## Decisions
+
+### Asked
+- D-01: One channel → yes. Stable only, released as soon as ready, daily by default and faster when needed (owner, November 30, 2026, 1:35 PM EST, via the coordinator).
+### Defaulted (change any before sw-do)
+- D-02: "Ready" means complete, with all 4 manifests attached. Promotion runs automatically when the Windows and Linux attach finishes.
+- D-03: A saved Insiders choice is read as Stable. Downgrades are refused, so a machine with a newer build stays on it until Stable catches up.
+### Open
+- none
+
+## Tasks
+
+### T-01 App: one channel in the app, the update agent and the release tooling
+- AC: AC-01, AC-02, AC-03, AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/scripts/release/release_train.py, repositories/anton-abyzov/specwithcode/scripts/release/request-release.sh, repositories/anton-abyzov/specwithcode/scripts/release/release_plan.py, repositories/anton-abyzov/specwithcode/scripts/studio-projects/release-flags.mjs, repositories/anton-abyzov/specwithcode/.github/workflows/release-train.yml, repositories/anton-abyzov/specwithcode/.github/workflows/release-windows-linux.yml, repositories/anton-abyzov/specwithcode/apps/desktop/src/updates/, repositories/anton-abyzov/specwithcode/apps/desktop/src/settings/DesktopAppSettings.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SettingsPanels.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/update_agent_recovery.py, repositories/anton-abyzov/specwithcode/packages/shared/src/cliRelease.ts, repositories/anton-abyzov/specwithcode/scripts/install.sh, repositories/anton-abyzov/specwithcode/scripts/install.ps1, repositories/anton-abyzov/specwithcode/docs/studio/ | Test: PR CI green with the `windows-tests` label
+
+### T-02 Website: no Insiders offer on the download page
+- AC: AC-05 | Files: repositories/anton-abyzov/specweave/docs-site/src/data/specwithcodeLiveRelease.ts, repositories/anton-abyzov/specweave/docs-site/src/data/__tests__/specwithcodeLiveRelease.test.ts | Test: `curl -fsSL https://spec-weave.com/code/download/ | grep -ci insiders` prints 0
+
+### T-03 Runbook, memory and decision logs
+- AC: AC-06 | Files: .specweave/release/README.md, .specweave/increments/1566-release-specwithcode-1-1-0/spec.md | Test: `grep -ci insiders .specweave/release/README.md` prints 0
+
+### T-04 Machines on Stable, and the first release after the merge
+- AC: AC-01, AC-07 | Files: none | Test: `gh release view vX -R anton-abyzov/specwithcode --json isPrerelease` false for the first release after the merge, plus each machine's `serverVersion`
