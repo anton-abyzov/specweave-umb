@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T06:13:42.452Z",
-  "updated": "2026-11-23T06:21:58.887Z",
-  "lastActivity": "2026-11-23T06:21:58.887Z",
+  "updated": "2026-11-30T23:29:06.250Z",
+  "lastActivity": "2026-11-30T23:29:06.250Z",
   "title": "Prevent runaway SpecWithCode database snapshots",
   "project": "specweave"
 }
