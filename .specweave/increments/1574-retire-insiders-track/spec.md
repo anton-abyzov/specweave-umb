@@ -64,4 +64,4 @@ Out:
 
 ## Release notes
 
-The first 1.1.x released after the one-channel change also carries #1104 (increment 1572, Usage > Machines account attribution; merged as `4298507e59`). The machine-by-provider grid PR from 1572 will join if it merges before the release request.
+The first 1.1.x released after the one-channel change also carries #1104 (increment 1572, Usage > Machines account attribution; merged as `4298507e59`). It also carries #1105 (increment 1571, Usage provider filter names GitHub Copilot and Gemini CLI, provider logos; merged as `bcce869bff`). The machine-by-provider grid PR from 1572 will join if it merges before the release request.
