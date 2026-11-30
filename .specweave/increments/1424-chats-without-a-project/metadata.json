@@ -1,13 +1,15 @@
 {
   "id": "1424-chats-without-a-project",
   "uuid": "9fe0aea8-e44a-4c23-89ce-036f71a1dd26",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-19T16:14:15.063Z",
-  "updated": "2026-11-30T23:06:20.907Z",
-  "lastActivity": "2026-11-30T23:06:20.907Z",
+  "updated": "2026-11-30T23:51:50.243Z",
+  "lastActivity": "2026-11-30T23:51:50.243Z",
   "title": "Chats without a project: no project settings, chat settings instead",
   "project": "specweave-umb",
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-30T23:51:38.211Z",
+  "approvedAt": "2026-11-30T23:51:38.213Z"
 }
