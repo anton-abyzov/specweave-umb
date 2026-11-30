@@ -63,6 +63,8 @@ Rejected: bumping the scan cache to carry the owner per record (a full transcrip
 ## Progress (November 30, 2026)
 
 - PR 1 (T-01 to T-03): https://github.com/anton-abyzov/specwithcode/pull/1104, merged as `4298507e59840af82c58c4b6e69d68aef979f1aa`, sent to the 1.1 release thread.
-- PR 2 (T-04): https://github.com/anton-abyzov/specwithcode/pull/1112.
+- Follow-up to PR 1: https://github.com/anton-abyzov/specwithcode/pull/1114, merged as `ca02895ebcb07e9368cd7e5b99e5f1307f404106`. A sign-in span holding at the time outranks the session owner (a session resumed after an account switch runs on the new account); readings are kept hourly so history attribution does not decay.
+- PR 2 (T-04): https://github.com/anton-abyzov/specwithcode/pull/1112, merged as `fcb2e2b7314a412f1f720636384365e0b09aa914`. Grid columns are the Providers filter keys from 1571 (one column per registry agent).
+- All three merge commits sent to the 1.1 release thread. Not closed: closing runs on m4 (verify does not complete on M5).
 - Evidence in `reports/` (gitignored, local): `before-m5-unknown-card.png` (released 1.1.4 on a scratch copy of M5's data), `after-m5-named-card.png` and `grid-m5-live-data.png` (branch build, same data), `grid-six-machines-fixture.png`, `grid-claude-filter-fixture.png`.
 - m4 transcripts: owner lines from November 10 (Claude Code 2.1.322+); November 1 to 9 have none (about 160,000 requests), so that use stays "account not known" unless a span or reading names it. Owner ids are learned per machine; an id used on m4 that only M5 has seen signed in stays unnamed on m4 (follow-up: share learned owners across machines).
