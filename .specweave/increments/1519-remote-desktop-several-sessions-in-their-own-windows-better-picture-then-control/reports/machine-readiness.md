@@ -11,7 +11,7 @@ Agents cannot read another machine's screen sharing readiness. AC-18 refuses eve
 | #1064 readiness | `1a5cbcbea` | v1.0.473 (Latest), v1.1.0 and v1.1.1 (pre-releases) |
 | #1085 speed and keyboard | `a06e73561` | tonight's 1.1.x cut (11:00 PM EST) |
 | #1089 readiness fixes | `3c7114a17` | tonight's 1.1.x cut |
-| #1090 card wording, refusal tests | pending | tonight's cut if merged by 10:30 PM EST, else the next 1.1.x |
+| #1090 card wording, refusal tests | `bf72a43e3` | tonight's 1.1.x cut |
 
 ## Machines
 
@@ -36,3 +36,4 @@ Agents cannot read another machine's screen sharing readiness. AC-18 refuses eve
 - No agent read a Mac's actual Screen Recording, Accessibility or switch state. That is by design.
 - A Screen Recording grant followed by "reopen to apply" was proved only in the headless fixture. It was not tried on a signed Mac.
 - The first press of "Open System Settings" does not show the macOS prompt. Chromium never reports `not-determined`. This predates #1064, and the pane and drag helper still let the owner grant access.
+- The setup-route refusal tests cover the management key in its bearer form only, not the proof-bound form (review of #1090). The production guard refuses a coordinator principal either way.
