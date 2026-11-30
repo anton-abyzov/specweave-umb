@@ -15,3 +15,7 @@
 {"t":"*","e":"session","by":"claude@macbookpro-167","at":"2026-11-30T22:55:32.835Z","note":"session c4118bf6-55b1-4398-9039-30f427facc37","model":"claude-opus-5-5[1m]"}
 {"t":"T-06","e":"claim","by":"claude@macbookpro-167","at":"2026-11-30T22:55:32.838Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-06","e":"done","by":"claude@macbookpro-167","at":"2026-11-30T22:55:33.652Z","evidence":"PR #1139 head 4174ec17e: swift test --package-path apps/ios/SWCKit, 497 + 301 + 154 + 83 tests pass; simulator screenshots reports/iphone-*.png\nHEAD fb71f64c","line":"iPhone shows machine colors, nicknames and a plain status","link":"https://github.com/anton-abyzov/specwithcode/pull/1139","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"codex@macbookpro-167","at":"2026-11-30T23:08:08.936Z","note":"review by gpt-6.2-sol (openai) at 4174ec17e57a: fix first · reports/reviews/review-gpt-6.2-sol-6.md"}
+{"t":"*","e":"note","by":"codex@macbookpro-167","at":"2026-11-30T23:14:22.376Z","note":"review by gpt-6.2-sol (openai) at 2ae1115b3edf: fix first · reports/reviews/review-gpt-6.2-sol-7.md"}
+{"t":"*","e":"note","by":"codex@macbookpro-167","at":"2026-11-30T23:20:38.435Z","note":"review by gpt-6.2-sol (openai) at 14fd6dfefa0c: fix first · reports/reviews/review-gpt-6.2-sol-8.md"}
+{"t":"*","e":"note","by":"codex@macbookpro-167","at":"2026-11-30T23:26:43.235Z","note":"review by gpt-6.2-sol (openai) at c2c2d4fd88b3: ship · reports/reviews/review-gpt-6.2-sol-9.md"}
