@@ -1,0 +1,12 @@
+{
+  "id": "1575-composer-usage-ring",
+  "uuid": "8e1ea5ee-7367-45c7-b626-6cad5022e55e",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T18:40:51.811Z",
+  "updated": "2026-11-30T18:40:51.811Z",
+  "lastActivity": "2026-11-30T18:40:51.811Z",
+  "title": "Usage ring in thread and coordinator composers for every provider, reading the account's limit from any machine",
+  "project": "specweave-umb"
+}
