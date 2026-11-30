@@ -1,0 +1,12 @@
+{
+  "id": "1572-usage-account-attribution",
+  "uuid": "9d70a5df-30b4-4549-af29-eb64e7e785e2",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-11-30T18:27:15.643Z",
+  "updated": "2026-11-30T18:27:15.643Z",
+  "lastActivity": "2026-11-30T18:27:15.643Z",
+  "title": "Usage by machine names the Claude account of every session it can, and an account grid per machine",
+  "project": "specweave-umb"
+}
