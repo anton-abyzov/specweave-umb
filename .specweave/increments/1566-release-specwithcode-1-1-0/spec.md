@@ -57,6 +57,8 @@ The first 1.1.2 build (Release macOS run 46348032643) failed in stage 1: #1081's
 
 Stable, November 30, 12:13 AM EST (05:13 UTC): v1.1.2 (tag target `bd2b9afc1c`, holds `059e8ee24e`, `bf72a43e3` and `faa7a2ce8`) built in runs 46351072147 and 46355909092 with all 4 manifests and was promoted by Release train run 46358060897 (`hotfix_pr=1082`). It is Latest and not a prerelease; `releases/latest/download/SpecWithCode-arm64.dmg` serves it and the website Mac button links through `releases/latest`. `upgrade-check.sh 1.0.473 1.1.2` passes. npm: published at 05:14 UTC, not yet served by the registry at 05:31 UTC. m4 (1.0.469) and m1 (1.0.468) install it at a quiet moment through their held-install routines. Evidence: `reports/verify.md`.
 
+npm: `specwithcode` latest is 1.1.2 (Release npm run 46358100525 `success`); a fresh `npx -y specwithcode@1.1.2 --version` prints `specwithcode v1.1.2` (05:41 UTC).
+
 m1 installed 1.1.2 at a quiet moment at 05:21 UTC on November 30 (held install, service idle, no threads stopped; receipt `~/.specwithcode/m1/updates/receipts/update-1.1.2-20261130T052100868690Z.json` on m1). m4 still serves 1.0.469.
 
 ## Cut record
