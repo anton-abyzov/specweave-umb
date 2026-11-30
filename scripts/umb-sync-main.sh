@@ -1,0 +1,295 @@
+#!/bin/bash
+# umb-sync-main.sh: bring the umbrella checkout's main level with origin/main
+# without stashing, resetting --hard or discarding anyone's uncommitted files.
+#
+#   bash scripts/umb-sync-main.sh [--push] [--dry-run] [--repo DIR]
+#   bash scripts/umb-sync-main.sh --install-hook [--repo DIR]
+#   bash scripts/umb-sync-main.sh --self-test
+#
+# 1. Rebase main's own commits onto origin/main in a scratch worktree and
+#    check every file they touched keeps its content. A conflict stops here.
+# 2. --push sends the result to origin main (owner login via gh on GitHub).
+# 3. Move main in place: back up every dirty and untracked file, mixed reset,
+#    restore the clean paths upstream changed, 3-way merge dirty files upstream
+#    also changed (metadata.json conflicts take upstream plus local-only keys,
+#    *.jsonl takes the union), carry edits across upstream renames, and keep
+#    local files that upstream added or deleted. Empty folders left are removed.
+set -euo pipefail
+
+SELF=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
+HOOK_SRC=$(dirname "$SELF")/hooks/umb-pre-commit
+PUSH=0; DRY=0; REPO=""; MODE=sync
+
+die() { echo "umb-sync: $*" >&2; exit 1; }
+log() { echo "umb-sync: $*"; }
+
+while [ $# -gt 0 ]; do
+  case $1 in
+    --push) PUSH=1 ;;
+    --dry-run) DRY=1 ;;
+    --repo) REPO=${2:?--repo needs a folder}; shift ;;
+    --self-test) MODE=self-test ;;
+    --install-hook) MODE=install-hook ;;
+    -h|--help) sed -n '2,17p' "$SELF"; exit 0 ;;
+    *) die "unknown argument: $1" ;;
+  esac
+  shift
+done
+
+push_main() { # push_main SHA
+  local url; url=$(git remote get-url origin)
+  if [[ $url == https://github.com/* ]] && command -v gh >/dev/null &&
+     UMB_TOKEN=$(gh auth token --user "${UMB_PUSH_USER:-anton-abyzov}" 2>/dev/null); then
+    export UMB_TOKEN
+    git -c credential.helper= \
+      -c 'credential.helper=!f() { echo username=x-access-token; echo "password=$UMB_TOKEN"; }; f' \
+      push -q origin "$1:refs/heads/main"
+  else
+    git push -q origin "$1:refs/heads/main"
+  fi
+}
+
+exists() { git cat-file -e "$1:$2" 2>/dev/null; }
+dirty_list() { git status --porcelain -z -uall --no-renames | tr '\0' '\n' | cut -c4- | sort; }
+
+json_union() { # json_union OURS THEIRS OUT
+  python3 -I - "$1" "$2" "$3" <<'PY'
+import json, sys
+ours, theirs, out = sys.argv[1:4]
+o = json.load(open(ours)); t = json.load(open(theirs))
+for k in o:
+    if k not in t:
+        t[k] = o[k]
+raw = open(theirs).read()
+open(out, "w").write(json.dumps(t, indent=2, ensure_ascii=False) + ("\n" if raw.endswith("\n") else ""))
+PY
+}
+
+merge3() { # merge3 OURS BASE THEIRS OUT LABEL -> 0 merged, 1 conflict
+  local ours=$1 base=$2 theirs=$3 out=$4 label=$5
+  if [[ $label == *.jsonl ]]; then
+    git merge-file -p --union "$ours" "$base" "$theirs" > "$out" || true; return 0
+  fi
+  git merge-file -p "$ours" "$base" "$theirs" > "$out" && return 0
+  if [[ $label == */metadata.json ]] && json_union "$ours" "$theirs" "$out" 2>/dev/null; then
+    log "merged $label by JSON keys"; return 0
+  fi
+  return 1
+}
+
+sync_main() {
+  cd "${REPO:-.}"; cd "$(git rev-parse --show-toplevel)"
+  [ "$(git symbolic-ref -q HEAD)" = refs/heads/main ] || die "main is not checked out here"
+  local STAGED=0
+  if ! git diff --cached --quiet; then
+    git diff --cached --name-only --no-renames -z | xargs -0 git diff --quiet -- ||
+      die "some staged files also have unstaged edits; commit or unstage them first"
+    STAGED=1
+  fi
+  [ -d "$(git rev-parse --git-path rebase-merge)" ] && die "a rebase is in progress here"
+  GIT_TERMINAL_PROMPT=0 git fetch -q --no-tags origin main
+  local OLD ORIG NEW MB W
+  OLD=$(git rev-parse main); ORIG=$(git rev-parse refs/remotes/origin/main)
+  if git merge-base --is-ancestor "$ORIG" "$OLD"; then
+    if [ "$OLD" != "$ORIG" ] && [ $PUSH = 1 ] && [ $DRY = 0 ]; then
+      push_main "$OLD"; log "pushed $(git rev-list --count "$ORIG..$OLD") commits"
+    fi
+    log "main is not behind origin/main; nothing to move"; return 0
+  fi
+
+  W=${UMB_SYNC_DIR:-$HOME/.specwithcode/scratch}/$(date +%Y-%m-%d)-umb-sync-$$
+  mkdir -p "$W/merged"
+  log "work folder $W"
+
+  if git merge-base --is-ancestor "$OLD" "$ORIG"; then
+    NEW=$ORIG
+  else
+    MB=$(git merge-base "$OLD" "$ORIG")
+    git worktree add -q --detach "$W/wt" "$OLD"
+    if ! git -C "$W/wt" -c core.hooksPath=/dev/null rebase -q "$ORIG" >"$W/rebase.log" 2>&1; then
+      git -C "$W/wt" rebase --abort 2>/dev/null || true
+      git worktree remove --force "$W/wt"
+      die "rebasing main's $(git rev-list --count "$ORIG..$OLD") commits onto origin/main conflicts; see $W/rebase.log and resolve by hand"
+    fi
+    NEW=$(git -C "$W/wt" rev-parse HEAD)
+    git update-ref refs/umb-sync/new "$NEW"
+    git worktree remove --force "$W/wt"
+    # Every file main's commits touched must keep main's content; nothing else may differ from origin.
+    git diff --name-only --no-renames "$MB" "$OLD" | sort > "$W/local.txt"
+    while IFS= read -r f; do
+      [ "$(git rev-parse -q --verify "$OLD:$f" || true)" = "$(git rev-parse -q --verify "$NEW:$f" || true)" ] ||
+        die "rebased content differs from main for $f; nothing moved (rebased tip $NEW)"
+    done < "$W/local.txt"
+    if git diff --name-only --no-renames "$ORIG" "$NEW" | sort | comm -23 - "$W/local.txt" | grep -q .; then
+      die "rebased tip changes files main never touched; nothing moved"
+    fi
+    log "rebased $(git rev-list --count "$ORIG..$NEW") commits onto origin/main as $(git rev-parse --short "$NEW")"
+  fi
+
+  # Plan the move before touching anything.
+  dirty_list > "$W/dirty.txt"
+  git diff --name-only --no-renames "$OLD" "$NEW" | sort > "$W/changed.txt"
+  git diff -M --name-status "$OLD" "$NEW" | awk -F'\t' '$1 ~ /^R/ {print $2 "\t" $3}' > "$W/renames.txt"
+  comm -23 "$W/changed.txt" "$W/dirty.txt" > "$W/clean-changed.txt"
+  comm -12 "$W/changed.txt" "$W/dirty.txt" > "$W/overlap.txt"
+  if [ -s "$W/dirty.txt" ]; then
+    rsync -a --files-from="$W/dirty.txt" ./ "$W/backup/" 2>/dev/null || true
+    log "backed up $(wc -l < "$W/dirty.txt" | tr -d ' ') uncommitted files to $W/backup"
+  fi
+  : > "$W/plan.txt"
+  local conflicts=0 f out newpath n=0
+  while IFS= read -r f; do
+    n=$((n + 1)); out="$W/merged/$n"
+    if exists "$OLD" "$f" && exists "$NEW" "$f"; then
+      git show "$OLD:$f" > "$W/base"; git show "$NEW:$f" > "$W/theirs"
+      if merge3 "$f" "$W/base" "$W/theirs" "$out" "$f"; then
+        cp "$f" "$out.ours"; printf 'MERGE\t%s\t%s\n' "$f" "$out" >> "$W/plan.txt"
+      else echo "CONFLICT $f"; conflicts=$((conflicts + 1)); fi
+    elif exists "$OLD" "$f"; then
+      newpath=$(awk -F'\t' -v p="$f" '$1 == p {print $2}' "$W/renames.txt")
+      if [ -z "$newpath" ] || [ -e "$newpath" ]; then
+        printf 'KEEP\t%s\tdeleted upstream\n' "$f" >> "$W/plan.txt"; continue
+      fi
+      git show "$OLD:$f" > "$W/base"; git show "$NEW:$newpath" > "$W/theirs"
+      if merge3 "$f" "$W/base" "$W/theirs" "$out" "$f"; then
+        cp "$f" "$out.ours"; printf 'RENAME\t%s\t%s\t%s\n' "$f" "$newpath" "$out" >> "$W/plan.txt"
+      else echo "CONFLICT $f -> $newpath"; conflicts=$((conflicts + 1)); fi
+    else
+      printf 'KEEP\t%s\tadded upstream, local copy kept\n' "$f" >> "$W/plan.txt"
+    fi
+  done < "$W/overlap.txt"
+  log "plan: $(wc -l < "$W/clean-changed.txt" | tr -d ' ') clean paths to refresh, $(wc -l < "$W/overlap.txt" | tr -d ' ') uncommitted paths upstream also changed, $conflicts conflicts"
+  grep '^KEEP' "$W/plan.txt" | cut -f2,3 | sed 's/^/umb-sync: kept /' || true
+  [ $conflicts = 0 ] || die "uncommitted files conflict with upstream; nothing moved"
+  if [ $DRY = 1 ]; then
+    git update-ref -d refs/umb-sync/new 2>/dev/null || true
+    log "dry run: nothing pushed or moved"; return 0
+  fi
+
+  if [ $PUSH = 1 ] && [ "$NEW" != "$ORIG" ]; then
+    push_main "$NEW" || die "push rejected (origin moved?); run again"
+    log "pushed $(git rev-list --count "$ORIG..$NEW") commits to origin main"
+  fi
+
+  # Re-check nothing moved while planning, then move in one go.
+  [ "$(git rev-parse main)" = "$OLD" ] || die "main moved during the sync; run again"
+  dirty_list | cmp -s - "$W/dirty.txt" || die "uncommitted files changed during the sync; run again"
+  while IFS=$'\t' read -r kind a b c; do
+    case $kind in
+      MERGE) cmp -s "$a" "$b.ours" || die "$a changed during the sync; run again" ;;
+      RENAME) cmp -s "$a" "$c.ours" || die "$a changed during the sync; run again" ;;
+    esac
+  done < "$W/plan.txt"
+
+  git reset -q "$NEW"
+  : > "$W/restore.txt"; : > "$W/removed-dirs.txt"
+  while IFS= read -r f; do
+    if exists "$NEW" "$f"; then printf '%s\n' "$f" >> "$W/restore.txt"
+    else rm -f -- "$f"; dirname "$f" >> "$W/removed-dirs.txt"; fi
+  done < "$W/clean-changed.txt"
+  [ -s "$W/restore.txt" ] && GIT_LITERAL_PATHSPECS=1 git restore --worktree --pathspec-from-file="$W/restore.txt"
+  while IFS=$'\t' read -r kind a b c; do
+    case $kind in
+      MERGE) cp "$b" "$a" ;;
+      RENAME) mkdir -p "$(dirname "$b")"; cp "$c" "$b"; rm -f -- "$a"; dirname "$a" >> "$W/removed-dirs.txt" ;;
+    esac
+  done < "$W/plan.txt"
+  # Remove folders left empty, deepest first; rmdir refuses anything non-empty.
+  local d
+  while IFS= read -r d; do
+    while [ "$d" != . ] && [ -n "$d" ] && rmdir "$d" 2>/dev/null; do d=$(dirname "$d"); done
+  done < <(awk '{print length "\t" $0}' "$W/removed-dirs.txt" | sort -rn | cut -f2- | uniq)
+  git update-ref -d refs/umb-sync/new 2>/dev/null || true
+  [ $STAGED = 1 ] && log "staged changes are now unstaged, with their content kept on disk; add them again"
+  log "main moved to $(git rev-parse --short HEAD); ahead/behind origin: $(git rev-list --left-right --count main...refs/remotes/origin/main | tr '\t' '/')"
+}
+
+install_hook() {
+  cd "${REPO:-.}"
+  [ -z "$(git config core.hooksPath || true)" ] || die "core.hooksPath is set; install the hook there by hand"
+  local dest; dest=$(git rev-parse --git-common-dir)/hooks/pre-commit
+  mkdir -p "$(dirname "$dest")"
+  if [ -e "$dest" ] && ! cmp -s "$dest" "$HOOK_SRC"; then die "$dest exists and differs; merge it by hand"; fi
+  cp "$HOOK_SRC" "$dest"; chmod +x "$dest"
+  log "installed $dest"
+}
+
+self_test() {
+  local T fails=0
+  T=$(mktemp -d)
+  trap 'rm -rf "$T"' RETURN
+  export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 UMB_SYNC_DIR=$T/sync
+  export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
+  check() { if eval "$2"; then echo "ok   $1"; else echo "FAIL $1"; fails=$((fails + 1)); fi; }
+  local I=.specweave/increments
+  git init -q --bare -b main "$T/origin.git"
+  git clone -q "$T/origin.git" "$T/a" 2>/dev/null
+  (
+    cd "$T/a"; git symbolic-ref HEAD refs/heads/main
+    mkdir -p $I/0001-x $I/0002-old .specweave/metrics
+    printf '{\n  "id": "0001-x",\n  "status": "active",\n  "project": "p"\n}' > $I/0001-x/metadata.json
+    printf '# spec\n\nline\n' > $I/0001-x/spec.md
+    printf '{\n  "id": "0002-old",\n  "title": "old",\n  "project": "p"\n}' > $I/0002-old/metadata.json
+    printf 'a\nb\nc\n' > $I/0002-old/spec.md
+    printf '{"r":1}\n' > .specweave/metrics/t.jsonl
+    printf 'notes v1\n' > notes.md
+    git add -A; git commit -qm seed; git push -q origin main
+  )
+  git clone -q "$T/origin.git" "$T/b"
+  (
+    cd "$T/b"
+    printf '{\n  "id": "0001-x",\n  "status": "completed",\n  "project": "p",\n  "approvedAt": "now"\n}\n' > $I/0001-x/metadata.json
+    git mv $I/0002-old $I/0003-old
+    printf '{\n  "id": "0003-old",\n  "title": "old",\n  "project": "p"\n}' > $I/0003-old/metadata.json
+    mkdir -p $I/0004-new; printf 'upstream 0004\n' > $I/0004-new/spec.md
+    printf '{"r":2}\n' >> .specweave/metrics/t.jsonl
+    printf 'notes v2\n' > notes.md
+    git add -A; git commit -qm upstream; git push -q origin main
+  )
+  (
+    cd "$T/a"
+    printf '# spec\n\nline\nlocal decision\n' > $I/0001-x/spec.md
+    git commit -qam "local: decision"
+    printf '{\n  "id": "0001-x",\n  "status": "active",\n  "project": "p",\n  "externalLinks": {}\n}' > $I/0001-x/metadata.json
+    printf '{\n  "id": "0002-old",\n  "title": "old",\n  "project": "p",\n  "externalLinks": {}\n}' > $I/0002-old/metadata.json
+    mkdir -p $I/0004-new; printf 'local 0004, newer\n' > $I/0004-new/spec.md
+    printf '{"r":1}\n{"r":3}\n' > .specweave/metrics/t.jsonl
+    printf 'scratch\n' > scratch.txt
+  )
+  bash "$SELF" --repo "$T/a" --dry-run > "$T/dry.log" 2>&1 || true
+  check "dry run moves nothing" '[ "$(git -C "$T/a" rev-list --count origin/main..main)" = 1 ] && grep -q "dry run" "$T/dry.log"'
+  bash "$SELF" --repo "$T/a" --push > "$T/sync.log" 2>&1 || { cat "$T/sync.log"; }
+  local A=$T/a
+  check "main level with origin" '[ "$(git -C "$A" rev-list --left-right --count main...origin/main)" = "0	0" ]'
+  check "local commit reached origin" 'git -C "$T/origin.git" log --format=%s main | grep -x "local: decision" >/dev/null'
+  check "committed content kept" 'grep -q "local decision" "$A/$I/0001-x/spec.md"'
+  check "metadata keeps upstream and local keys" 'python3 -I -c "import json,sys;d=json.load(open(sys.argv[1]));sys.exit(0 if d[\"status\"]==\"completed\" and \"externalLinks\" in d and \"approvedAt\" in d else 1)" "$A/$I/0001-x/metadata.json"'
+  check "edit carried across rename" 'grep -q externalLinks "$A/$I/0003-old/metadata.json" && grep -q 0003-old "$A/$I/0003-old/metadata.json"'
+  check "renamed-away folder removed" '[ ! -e "$A/$I/0002-old" ]'
+  check "local copy of upstream add kept" 'grep -q "local 0004" "$A/$I/0004-new/spec.md"'
+  check "jsonl keeps both sides" 'grep -q "\"r\":2" "$A/.specweave/metrics/t.jsonl" && grep -q "\"r\":3" "$A/.specweave/metrics/t.jsonl"'
+  check "clean file refreshed" 'grep -q "notes v2" "$A/notes.md" && git -C "$A" diff --quiet -- notes.md'
+  check "untracked file kept" '[ -f "$A/scratch.txt" ]'
+  check "no conflict markers" '! grep -rqE "^(<<<<<<<|>>>>>>>)" "$A/.specweave"'
+  check "backup written" '[ -f "$(ls -d "$UMB_SYNC_DIR"/*/backup | head -1)/scratch.txt" ]'
+
+  # Hook: blocks a stale main, lets other branches and failed fetches through.
+  bash "$SELF" --repo "$A" --install-hook > /dev/null
+  (cd "$T/b"; git pull -q --rebase; echo more >> notes.md; git commit -qam upstream2; git push -q origin main)
+  (cd "$A"; echo x > h1.txt; git add h1.txt)
+  check "hook blocks commit on stale main" '! git -C "$A" commit -qm stale 2>"$T/hook.log" && grep -q "behind origin/main" "$T/hook.log"'
+  check "hook passes after sync" 'bash "$SELF" --repo "$A" >/dev/null 2>&1 && git -C "$A" add h1.txt && git -C "$A" commit -qm fresh 2>/dev/null'
+  (cd "$T/b"; echo more2 >> notes.md; git commit -qam upstream3; git push -q origin main)
+  check "hook skips other branches" 'git -C "$A" checkout -q -b side && echo y > "$A/h2.txt" && git -C "$A" add h2.txt && git -C "$A" commit -qm side 2>/dev/null && git -C "$A" checkout -q main'
+  git -C "$A" remote set-url origin "$T/missing.git"
+  check "hook lets a failed fetch through" 'echo z > "$A/h3.txt" && git -C "$A" add h3.txt && git -C "$A" commit -qm offline 2>"$T/hook2.log" && grep -q "commit allowed unchecked" "$T/hook2.log"'
+
+  [ $fails = 0 ] && { echo "self-test passed"; return 0; }
+  echo "self-test: $fails failed"; sed 's/^/  sync.log: /' "$T/sync.log"; return 1
+}
+
+case $MODE in
+  self-test) self_test ;;
+  install-hook) install_hook ;;
+  sync) sync_main ;;
+esac

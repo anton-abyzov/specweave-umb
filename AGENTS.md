@@ -11,6 +11,7 @@ Work is planned as SpecWeave increments in `.specweave/increments/NNNN-slug/` (`
 - Usage readings never stop work here: no handoff at any threshold (owner's rule, October 10, 2026).
 - Merge green PRs, release, deploy and verify without asking. Ask before discarding work that exists nowhere else, and for data migrations, auth changes and payment flows. `claude-review` and `E2E Live (nightly)` never block.
 - Releases: `bash scripts/release/release.sh status|ship|verify|cleanup <track>`; runbook `.specweave/release/README.md`. App releases: `bash scripts/release/request-release.sh --by "<thread>"` in the app repository; never pick or dispatch a version.
+- Umbrella `main` behind origin (the pre-commit guard refuses the commit): run `bash scripts/umb-sync-main.sh --push`, which keeps everyone's uncommitted files, then commit again; install the guard with `--install-hook`.
 - Waits: never hold a call on CI or a registry for more than 540s; use `bash scripts/release/ci-wait.sh` (exit 2 means call again).
 - SpecWithCode is an independent product: never market it as a fork, keep third-party notices and existing license grants, add no project-wide license grant.
 - Files stay under 1,500 lines. Use Node 22 and SpecWeave 3.1.21 or newer.
