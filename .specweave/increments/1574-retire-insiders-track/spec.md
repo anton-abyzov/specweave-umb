@@ -61,3 +61,7 @@ Out:
 
 ### T-04 Machines on Stable, and the first release after the merge
 - AC: AC-01, AC-07 | Files: none | Test: `gh release view vX -R anton-abyzov/specwithcode --json isPrerelease` false for the first release after the merge, plus each machine's `serverVersion`
+
+## Release notes
+
+The first 1.1.x released after the one-channel change also carries #1104 (increment 1572, Usage > Machines account attribution; merged as `4298507e59`). The machine-by-provider grid PR from 1572 will join if it merges before the release request.
