@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-01T06:20:53.522Z",
-  "updated": "2026-12-01T06:43:17.812Z",
-  "lastActivity": "2026-12-01T06:43:17.812Z",
+  "updated": "2026-12-01T06:51:47.976Z",
+  "lastActivity": "2026-12-01T06:51:47.976Z",
   "title": "Claude sessions compact at the selected context window and the popover shows the real window",
   "project": "specweave-umb",
   "repositories": [
