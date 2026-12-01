@@ -1,15 +1,18 @@
 {
   "id": "1590-claude-selected-context-window",
   "uuid": "9c851e4e-5641-486b-ad05-865aec890440",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-01T06:20:53.522Z",
-  "updated": "2026-12-01T06:51:47.976Z",
-  "lastActivity": "2026-12-01T06:51:47.976Z",
+  "updated": "2026-12-01T08:01:01.010Z",
+  "lastActivity": "2026-12-01T08:01:01.010Z",
   "title": "Claude sessions compact at the selected context window and the popover shows the real window",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-01T08:01:01.009Z",
+  "approvedAt": "2026-12-01T08:01:01.010Z"
 }
