@@ -66,3 +66,21 @@ Risk: the live M5 app hosts this thread, so no restart of it is used as a test. 
 
 ### T-03 PR, CI, merge and hand the merge commit to the release thread
 - AC: AC-06 | Files: .specweave/increments/1591-window-and-page-restore/reports/delivery.md | Test: `gh pr checks <n> --repo anton-abyzov/specwithcode`
+
+### T-04 Protect fallback maximize and enter-full-screen transition state
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.test.ts | Test: `pnpm --dir apps/desktop exec vp test run src/window/windowPlacement.test.ts src/window/DesktopWindow.test.ts`
+
+### T-05 Keep waiting for a saved monitor until the fallback is superseded
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.test.ts | Test: `pnpm --dir apps/desktop exec vp test run src/window/windowPlacement.test.ts src/window/DesktopWindow.test.ts`
+
+### T-06 Preserve window placement during quit teardown
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.test.ts | Test: `pnpm --dir apps/desktop exec vp test run src/window/windowPlacement.test.ts src/window/DesktopWindow.test.ts`
+
+### T-07 Normalize restored pathnames and remove stale restore markers
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/lib/lastSessionLocation.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/lastSessionLocation.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/main.tsx | Test: `pnpm --dir apps/web exec vp test run src/lib/lastSessionLocation.test.ts`
+
+### T-08 Avoid remote-host fallback redirects before offline snapshots load
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspace.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMachine.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMachine.test.ts | Test: `pnpm --dir apps/web exec vp test run src/studio/projectCoordinatorMachine.test.ts src/lib/lastSessionLocation.test.ts`
+
+### T-09 Fall back restored Design and Design System routes when deleted
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/routes/design.$designKey.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/routes/design.systems.$systemKey.tsx | Test: `pnpm --dir apps/web exec vp test run src/lib/lastSessionLocation.test.ts`
