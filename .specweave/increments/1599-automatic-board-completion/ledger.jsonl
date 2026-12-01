@@ -2,3 +2,4 @@
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:03:26.753Z"}
 {"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:07:28.240Z","evidence":"App commit 71482c392, PR https://github.com/anton-abyzov/specwithcode/pull/1190, 202 focused tests passed (7 suites).\nHEAD 7ce5e67bce"}
 {"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:19:50.688Z","note":"PR 1190 head 1e2833094 addressed six review findings. All 228 focused tests passed across eight suites."}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:30:00.088Z","note":"PR 1190 head 4888b666b fixes the second review. Atomic dispatch integration test, 231 Board and closure tests, and 97 runtime and closure tests passed; suites overlap."}
