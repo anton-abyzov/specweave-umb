@@ -1,0 +1,12 @@
+{
+  "id": "1591-window-and-page-restore",
+  "uuid": "8f5891e4-537e-44cb-9d90-a46dd00fa363",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-01T14:07:16.576Z",
+  "updated": "2026-12-01T14:07:16.576Z",
+  "lastActivity": "2026-12-01T14:07:16.576Z",
+  "title": "Window state and the last open page come back after an update restart",
+  "project": "specweave-umb"
+}
