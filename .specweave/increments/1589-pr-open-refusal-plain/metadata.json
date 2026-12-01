@@ -1,0 +1,12 @@
+{
+  "id": "1589-pr-open-refusal-plain",
+  "uuid": "7842b5bf-b1ac-47bd-96e8-8c0c095ec54d",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-01T06:12:23.848Z",
+  "updated": "2026-12-01T06:12:23.848Z",
+  "lastActivity": "2026-12-01T06:12:23.848Z",
+  "title": "A pull request the app cannot open says why and how to fix it in plain words",
+  "project": "specweave-umb"
+}
