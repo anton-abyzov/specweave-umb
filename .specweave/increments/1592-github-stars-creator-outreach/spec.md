@@ -18,7 +18,9 @@ Evidence read on December 1, 2026 (owner login, GET only):
 
 In: diagnosis report; creator and venue research; README and repo metadata fixes merged when green; awesome-list submissions that need no star minimum; launch drafts (Show HN, Reddit, dev.to, Product Hunt) for the owner; personalised creator outreach messages, sent through the owner's outreach email when the app's Gmail tools are connected, otherwise drafted; outreach log; paid sponsorship shortlist with prices and a recommended budget.
 
-Out: paying anyone; posting on HN, Reddit or Product Hunt or the owner's personal accounts (owner posts); Instagram DMs; in-app star prompt (product change, proposed as a follow-up increment).
+Out: paying anyone; posting on HN, Reddit or Product Hunt (owner posts); posts on the owner's accounts beyond the public replies approved in D-05; DMs on any platform; in-app star prompt (product change, proposed as a follow-up increment).
+
+Added December 1, 2026 (D-05): a list of 100 or more YouTube videos and X posts with link, audience and comment fit; public replies from the owner's YouTube channel and X @aabyzov, each specific to its post, disclosing that he makes SpecWithCode, at 10 to 20 a day per platform, stopping if a platform limits the account; a ranked paid shortlist for the engagement phase.
 
 ## Acceptance Criteria
 
@@ -29,6 +31,8 @@ Out: paying anyone; posting on HN, Reddit or Product Hunt or the owner's persona
 - [ ] AC-05: Awesome-list submissions without a star gate are filed, each with its URL in `reports/outreach-log.md`.
 - [ ] AC-06: Launch drafts for Show HN, two subreddits, dev.to and Product Hunt exist in `reports/launch-drafts.md`, each following the verified venue rules and the value-first positioning.
 - [ ] AC-07: A personalised message exists for each creator with a public business contact; every message sent is logged in `reports/outreach-log.md` with date, recipient route and status; unsent drafts are marked as drafts with the reason.
+- [ ] AC-09: `reports/engagement-targets.md` lists 100 or more YouTube videos and X posts, each with link, audience and a comment-fit mark.
+- [ ] AC-10: Every public reply is logged in `reports/outreach-log.md` with its target, its own link and visibility status; `reports/report.md` states counts, account warnings and a ranked paid shortlist.
 - [ ] AC-08: `reports/report.md` gives the diagnosis, what shipped and what was sent, and a paid shortlist with prices and a recommended budget for the owner's decision.
 
 ## Approach
@@ -50,6 +54,7 @@ Risks: list maintainers closing self-submissions (one closed already, Engineerin
 - D-02 Paid sponsorship → shortlist only, no spend without the owner.
 - D-03 Gmail not connected for this project → draft every message, report the setup step.
 - D-04 In-app star prompt → proposed as a follow-up increment, not built here.
+- D-05 Public replies on YouTube and X → approved by the owner on December 1, 2026 (relayed by the coordinator): disclosed, specific to each post, true claims only, no "premium support", public replies only, 10 to 20 a day per platform, stop if limited.
 ### Open
 - none
 
@@ -78,3 +83,9 @@ Risks: list maintainers closing self-submissions (one closed already, Engineerin
 
 ### T-08 Report and paid shortlist
 - AC: AC-08 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/report.md | Test: grep -n "Recommended budget" .specweave/increments/1592-github-stars-creator-outreach/reports/report.md
+
+### T-09 Engagement targets
+- AC: AC-09 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/engagement-targets.md | Test: test $(grep -cE '^\| \[' .specweave/increments/1592-github-stars-creator-outreach/reports/engagement-targets.md) -ge 100
+
+### T-10 Public replies, log and engagement report
+- AC: AC-10 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md, .specweave/increments/1592-github-stars-creator-outreach/reports/report.md | Test: grep -c "x.com/aabyzov/status/" .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md
