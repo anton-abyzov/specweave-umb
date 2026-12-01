@@ -18,3 +18,4 @@
 {"t":"T-08","e":"done","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:41:00.175Z","evidence":"PR #1177 merged 4bc67676311f416d12d25cd45def18763c0094f7; web lifecycle 56 focused tests pass\nHEAD 0bf1e74386"}
 {"t":"T-09","e":"claim","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:41:02.110Z"}
 {"t":"T-09","e":"done","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:41:02.112Z","evidence":"PR #1177 merged 4bc67676311f416d12d25cd45def18763c0094f7; web 56 focused tests pass\nHEAD 0bf1e74386"}
+{"t":"*","e":"note","by":"copilot@antons-macbook-m4max","at":"2026-12-01T15:49:08.544Z","note":"review by gemini-4-neon (google) at 4bc67676311f: fix first · reports/reviews/review-gemini-4-neon-3.md"}

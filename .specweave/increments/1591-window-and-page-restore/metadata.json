@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-01T14:07:16.576Z",
-  "updated": "2026-12-01T15:41:02.112Z",
-  "lastActivity": "2026-12-01T15:41:02.112Z",
+  "updated": "2026-12-01T15:49:08.544Z",
+  "lastActivity": "2026-12-01T15:49:08.544Z",
   "title": "Window state and the last open page come back after an update restart",
   "project": "specweave-umb",
   "repositories": [
