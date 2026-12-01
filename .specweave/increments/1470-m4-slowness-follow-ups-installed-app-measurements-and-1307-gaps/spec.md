@@ -73,3 +73,6 @@ Measurements first (T-01), so the code work in T-02 targets what still misses on
 
 ### T-03 Verify and close 1470
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08 | Files: .specweave/increments/1470-m4-slowness-follow-ups-installed-app-measurements-and-1307-gaps/spec.md | Test: specweave verify 1470-m4-slowness-follow-ups-installed-app-measurements-and-1307-gaps
+
+### T-04 Package the native search and Linux watch dependencies
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/package.json, repositories/anton-abyzov/specwithcode/pnpm-workspace.yaml, repositories/anton-abyzov/specwithcode/pnpm-lock.yaml, repositories/anton-abyzov/specwithcode/patches/@ff-labs__fff-node@0.9.4.patch, repositories/anton-abyzov/specwithcode/patches/@ff-labs__fff-node@0.11.1-nightly.eb58401.patch, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.ts, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchRoots.ts | Test: cd repositories/anton-abyzov/specwithcode/scripts && node ../node_modules/vite-plus/bin/vp test run --config ../vite.config.ts --dir . build-desktop-artifact.test.ts
