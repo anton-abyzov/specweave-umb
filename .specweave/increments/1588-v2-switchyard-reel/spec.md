@@ -6,15 +6,15 @@ The Relay (1580) is live; the owner wants the next mascot reel. V2's draft (`rep
 
 ## Scope
 
-In: a fixed script; a new Blender switchyard scene in the 1554 desk world with the official cast; a real coordinator capture with four worker threads; the final render on a rented Higgsfield GPU; ten voice lines in the owner's clone and one HeyGen avatar render; overlays, memes, sound and the 1080x1920 reel; posts on the six SpecWithCode channels.
+In: a fixed script; a new Blender switchyard scene in the 1554 desk world with the official cast; a real coordinator capture with three worker threads (Muse cut, D-06); the final render on a rented Higgsfield GPU; ten voice lines in the owner's clone and one HeyGen avatar render; overlays, memes, sound and the 1080x1920 reel; posts on the six SpecWithCode channels.
 
 Out: YouTube Shorts (AI label), Russian, new character designs (Codex stays a sign with the OpenAI mark), any claim about provider quality.
 
 ## Acceptance Criteria
 
 - [ ] AC-01: `reports/script.md` fixes every finding in `reports/draft-checks.md`: each line fits its slot at 2.6 words per second, the hook question ends by 2.0 s, "plans you already pay for" covers only Claude and ChatGPT, the disclaimers are the exact strings, and an X caption of 280 characters or less exists.
-- [ ] AC-02: `reports/blender/switchyard.py` builds the scene from the 1554 desk and `official_chars.py`: rails, wagons with task cards, a switch tower with Claude at the lever, four lit station signs (Claude Code, Codex with the OpenAI mark, Muse with Musey and the Meta mark, Gemini with Gigi), and the five shots in the script. An EEVEE draft renders on M5.
-- [ ] AC-03: a real screen recording (at least 6 s) shows one coordinator request starting Claude Code, Codex, Muse and Gemini threads, with staged names; the Gemini CLI on the owner's API key. If they ran in turn or needed more than one message, the script's wording follows what the recording shows.
+- [ ] AC-02: `reports/blender/switchyard.py` builds the scene from the 1554 desk and `official_chars.py`: rails, wagons with task cards, a switch tower with Claude at the lever, three lit station signs (Claude Code, Codex with the OpenAI mark, Gemini with Gigi) and a dark Muse station with the Meta mark and an idle Musey (D-06), and the five shots in the script. An EEVEE draft renders on M5.
+- [ ] AC-03: a real screen recording (at least 6 s) shows one coordinator request starting Claude Code, Codex and Gemini threads (no Muse, D-06), with staged names; the Gemini CLI on the owner's API key. If they ran in turn or needed more than one message, the script's wording follows what the recording shows.
 - [ ] AC-04: the Cycles frames render on Higgsfield within 250 credits, logged in `reports/credits.md`, keeping the 1554 mascot budget under 1,000.
 - [ ] AC-05: `reports/out/v2-switchyard.mp4` is 1080x1920, under 40 s, AAC, -14 LUFS ±1, the voice at least 12 dB above music and effects on every line, the avatar in sync, no "Clawd", "Jolly" or "built all of this".
 - [ ] AC-06: posted on Instagram, Threads, Facebook and the LinkedIn page (Postiz) and on X and TikTok with the AI label (Blotato), each read back with its live link in `reports/publish.md`.
@@ -26,6 +26,7 @@ Reuse the 1580 pipeline: `build_v2.py`'s cut, overlay (`overlay.mjs`) and mix, w
 ## Decisions
 
 ### Asked
+- D-06 Muse → cut from V2 (owner, December 1, 2026): Meta refuses Muse threads on M5 with "402 Billing verification failed" (usage: no_allowance). Three working threads; the Muse station stays dark with Musey idle; no line or caption says Muse works.
 - D-05 Gemini route → the Gemini CLI on the owner's Gemini API key (Google startup credits), approved by the owner for this capture on December 1, 2026; replaces the GitHub Copilot route picked earlier that day. One short staged task only; never a fallback.
 - D-01 Footage → a new Blender switchyard scene on a rented Higgsfield GPU, not a cut of old footage (owner, December 1, 2026).
 - D-02 Narration → the HeyGen avatar "Anton Abyzov Winston500 - 1" and the ElevenLabs clone; AI label on, no Shorts (owner, November 30, 2026).
@@ -43,7 +44,7 @@ Reuse the 1580 pipeline: `build_v2.py`'s cut, overlay (`overlay.mjs`) and mix, w
 ### T-02 Blender switchyard scene and EEVEE draft
 - AC: AC-02 | Files: [.specweave/increments/1588-v2-switchyard-reel/reports/blender/switchyard.py] | Test: python3 -I .specweave/increments/1588-v2-switchyard-reel/reports/build.py --check-scene
 
-### T-03 Four-thread coordinator capture
+### T-03 Three-thread coordinator capture
 - AC: AC-03 | Files: [.specweave/increments/1588-v2-switchyard-reel/reports/capture.md] | Test: python3 -I .specweave/increments/1588-v2-switchyard-reel/reports/build.py --check-capture
 
 ### T-04 Cycles render on Higgsfield
