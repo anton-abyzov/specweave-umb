@@ -84,3 +84,15 @@ Risk: the live M5 app hosts this thread, so no restart of it is used as a test. 
 
 ### T-09 Fall back restored Design and Design System routes when deleted
 - AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/routes/design.$designKey.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/routes/design.systems.$systemKey.tsx | Test: `pnpm --dir apps/web exec vp test run src/lib/lastSessionLocation.test.ts`
+
+### T-10 Keep fallback maximize guarded until maximize and reveal settle
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.test.ts | Test: `pnpm --dir apps/desktop exec vp test run src/window/windowPlacement.test.ts src/window/DesktopWindow.test.ts`
+
+### T-11 Replace timer-only full-screen deferral with event-bounded transition handling
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.test.ts | Test: `pnpm --dir apps/desktop exec vp test run src/window/windowPlacement.test.ts src/window/DesktopWindow.test.ts`
+
+### T-12 Wait for bootstrap before restored Design System fallbacks
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/routes/design.systems.$systemKey.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/lib/lastSessionLocation.test.ts | Test: `pnpm --dir apps/web exec vp test run src/lib/lastSessionLocation.test.ts`
+
+### T-13 Distinguish deleted, moved, and transient Design restore results
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/routes/design.$designKey.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/lib/lastSessionLocation.test.ts | Test: `pnpm --dir apps/web exec vp test run src/lib/lastSessionLocation.test.ts`
