@@ -26,7 +26,7 @@ Out (later slices): desktop powers for pages (notifications, tray, global shortc
 - [ ] AC-05: An installed-page window has role `artifact-app`, uses the same sandbox, context isolation and preload as project windows, sends any navigation away from its route and any new window to the system browser, and is titled with the app name; on Windows it carries the install's AppUserModelID.
 - [ ] AC-06: The window's route resolves the install through the bridge, shows the newest completed html_render page in that thread with the same title (falling back to the attachment id from install time) full-window in the existing sandboxed page frame, and shows a plain message when the install, thread or page is not available.
 - [ ] AC-07: In the desktop app, a report's header offers Install as app; the shell asks the person to confirm in a native dialog (Cancel is the default), writes the launcher, records the install and opens the window. Installing the same page again says it is already installed. Web and phone clients show no install control.
-- [ ] AC-08: Uninstall (from the installed-page window) removes the launcher (macOS bundle to the Trash, Windows shortcuts and the Linux entry deleted), forgets the record and closes the window; reveal shows the launcher in the file manager.
+- [ ] AC-08: Uninstall (from the installed-page window) removes the launcher (macOS bundle to the Trash, Windows shortcuts and the Linux entry deleted), forgets the record and closes the window; Show App in Finder, in the macOS page app's own menu, shows the launcher in Finder (amended December 1, 2026: app PR 995 removed Show in folder from the page window on every system).
 
 ## Approach
 
