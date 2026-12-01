@@ -1,12 +1,15 @@
 {
   "id": "1538-prevent-runaway-specwithcode-database-snapshots",
   "uuid": "a4a7c70f-b1e3-42b7-ba43-d4bcbd9a57a9",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T06:13:42.452Z",
-  "updated": "2026-11-30T23:29:06.250Z",
-  "lastActivity": "2026-11-30T23:29:06.250Z",
+  "updated": "2026-12-01T02:36:41.116Z",
+  "lastActivity": "2026-12-01T02:36:41.116Z",
   "title": "Prevent runaway SpecWithCode database snapshots",
-  "project": "specweave"
+  "project": "specweave",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-01T02:36:41.115Z",
+  "approvedAt": "2026-12-01T02:36:41.116Z"
 }
