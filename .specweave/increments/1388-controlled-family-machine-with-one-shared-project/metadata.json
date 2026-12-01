@@ -1,13 +1,15 @@
 {
   "id": "1388-controlled-family-machine-with-one-shared-project",
   "uuid": "248c243e-6ae2-4fa1-b0d6-893b478bf360",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-18T05:44:28.633Z",
-  "updated": "2026-11-18T06:16:37.166Z",
-  "lastActivity": "2026-11-18T06:16:37.166Z",
+  "updated": "2026-12-01T18:15:37.301Z",
+  "lastActivity": "2026-12-01T18:15:37.301Z",
   "title": "Controlled family machine with one shared project",
   "project": "specweave-umb",
-  "externalLinks": {}
+  "externalLinks": {},
+  "pausedReason": "The controlled-family-machine design needs Anton's approval before implementation.",
+  "pausedAt": "2026-12-01T18:15:37.301Z"
 }
