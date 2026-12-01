@@ -12,13 +12,13 @@ In: one "No vendor lock-in" section on `/code/` with four claims, each checked i
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `https://spec-weave.com/code/` shows a section with id `no-lock-in` whose heading says "No vendor lock-in", with four claims: open file formats, every major agent on your own sign-in (with each provider's own logo), Mac, Windows and Linux apps, and work kept on your machines and in your repo.
-- [ ] AC-02: Every format and platform the section names is backed by code in the released app (v1.1.4): `.xlsx` and `.csv` for sheets, `.docx` with PDF and Markdown export for documents, `.excalidraw` for whiteboards, `.pptx`, `.pdf`, `.svg`, `.png` and `.html` for design exports. The evidence is in `reports/claims.md`.
-- [ ] AC-03: The section keeps the claim limits: no savings or resale wording, the cloud-provider qualification stays, the Excel caveat (charts, pivot tables and comments are not kept on save) is on the page, no fork or T3 wording, no named competitor.
-- [ ] AC-04: A FAQ entry "Can I leave SpecWithCode and keep my work?" is on the page and in the FAQPage JSON-LD.
-- [ ] AC-05: Every new string exists in all 8 locale `code.json` files; `code-landing.test.ts` passes and the docs-site build succeeds.
-- [ ] AC-06: A reviewer from another model family checks each claim against the app source before merge; findings are fixed or answered.
-- [ ] AC-07: The change is merged, deployed, and verified live with headless before and after screenshots at 1440 and 375 width.
+- [x] AC-01: `https://spec-weave.com/code/` shows a section with id `no-lock-in` whose heading says "No vendor lock-in", with four claims: open file formats, every major agent on your own sign-in (with each provider's own logo), Mac, Windows and Linux apps, and work kept on your machines and in your repo.
+- [x] AC-02: Every format and platform the section names is backed by code in the released app (v1.1.4): `.xlsx` and `.csv` for sheets, `.docx` with PDF and Markdown export for documents, `.excalidraw` for whiteboards, `.pptx`, `.pdf`, `.svg`, `.png` and `.html` for design exports. The evidence is in `reports/claims.md`.
+- [x] AC-03: The section keeps the claim limits: no savings or resale wording, the cloud-provider qualification stays, the Excel caveat (charts, pivot tables and comments are not kept on save) is on the page, no fork or T3 wording, no named competitor.
+- [x] AC-04: A FAQ entry "Can I leave SpecWithCode and keep my work?" is on the page and in the FAQPage JSON-LD.
+- [x] AC-05: Every new string exists in all 8 locale `code.json` files; `code-landing.test.ts` passes and the docs-site build succeeds.
+- [x] AC-06: A reviewer from another model family checks each claim against the app source before merge; findings are fixed or answered.
+- [x] AC-07: The change is merged, deployed, and verified live with headless before and after screenshots at 1440 and 375 width.
 
 ## Approach
 
@@ -34,7 +34,7 @@ Rejected: naming Claude Code Projects on the page (the hook frames the section's
 ### Asked
 - none
 ### Defaulted (change any before sw-do)
-- D-01 README: not touched here; #1113 owns the README rewrite. The suggested line goes to its thread.
+- D-01 README: not touched here; PR anton-abyzov/specwithcode#1113 owns the README rewrite and is open with conflicts. Suggested line for it: "No vendor lock-in: documents are .docx, whiteboards .excalidraw, sheets export to .xlsx and .csv, and work runs on your own accounts and machines."
 - D-02 Placement: after the benefit rows, before "Set it up in three steps".
 ### Open
 - none
