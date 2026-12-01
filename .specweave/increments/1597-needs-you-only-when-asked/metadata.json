@@ -1,0 +1,12 @@
+{
+  "id": "1597-needs-you-only-when-asked",
+  "uuid": "016c21d4-bfb9-48ec-bb58-d005cb7a3a03",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-01T15:58:22.044Z",
+  "updated": "2026-12-01T15:58:22.044Z",
+  "lastActivity": "2026-12-01T15:58:22.044Z",
+  "title": "Needs you only when a person must act: held queues and stale subagent requests stop counting",
+  "project": "specweave-umb"
+}
