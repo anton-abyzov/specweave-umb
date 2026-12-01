@@ -79,3 +79,6 @@ Measurements first (T-01), so the code work in T-02 targets what still misses on
 
 ### T-05 Batch remote-worker reads and correct clone command help
 - AC: AC-04, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/studioFleetHttp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/cli/clones.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/studioFleet.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/studio/remoteWorkerRequests.test.ts
+
+### T-06 Fence native search roots and align finder test spies
+- AC: AC-02, AC-03, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceEntries.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchFinder.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchFinder.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/workspace/WorkspaceEntries.test.ts src/workspace/WorkspaceSearchFinder.test.ts
