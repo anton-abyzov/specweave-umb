@@ -14,7 +14,7 @@ Out: YouTube Shorts (AI label), Russian, new character designs (Codex stays a si
 
 - [ ] AC-01: `reports/script.md` fixes every finding in `reports/draft-checks.md`: each line fits its slot at 2.6 words per second, the hook question ends by 2.0 s, "plans you already pay for" covers only Claude and ChatGPT, the disclaimers are the exact strings, and an X caption of 280 characters or less exists.
 - [ ] AC-02: `reports/blender/switchyard.py` builds the scene from the 1554 desk and `official_chars.py`: rails, wagons with task cards, a switch tower with Claude at the lever, four lit station signs (Claude Code, Codex with the OpenAI mark, Muse with Musey and the Meta mark, Gemini with Gigi), and the five shots in the script. An EEVEE draft renders on M5.
-- [ ] AC-03: a real screen recording (at least 6 s) shows one coordinator request starting Claude Code, Codex, Muse and Gemini threads, with staged names; Gemini signed in with an API key or Agent Platform. If they ran in turn or needed more than one message, the script's wording follows what the recording shows.
+- [ ] AC-03: a real screen recording (at least 6 s) shows one coordinator request starting Claude Code, Codex, Muse and Gemini threads, with staged names; the Gemini CLI on the owner's API key. If they ran in turn or needed more than one message, the script's wording follows what the recording shows.
 - [ ] AC-04: the Cycles frames render on Higgsfield within 250 credits, logged in `reports/credits.md`, keeping the 1554 mascot budget under 1,000.
 - [ ] AC-05: `reports/out/v2-switchyard.mp4` is 1080x1920, under 40 s, AAC, -14 LUFS ±1, the voice at least 12 dB above music and effects on every line, the avatar in sync, no "Clawd", "Jolly" or "built all of this".
 - [ ] AC-06: posted on Instagram, Threads, Facebook and the LinkedIn page (Postiz) and on X and TikTok with the AI label (Blotato), each read back with its live link in `reports/publish.md`.
@@ -26,10 +26,11 @@ Reuse the 1580 pipeline: `build_v2.py`'s cut, overlay (`overlay.mjs`) and mix, w
 ## Decisions
 
 ### Asked
+- D-05 Gemini route → the Gemini CLI on the owner's Gemini API key (Google startup credits), approved by the owner for this capture on December 1, 2026; replaces the GitHub Copilot route picked earlier that day. One short staged task only; never a fallback.
 - D-01 Footage → a new Blender switchyard scene on a rented Higgsfield GPU, not a cut of old footage (owner, December 1, 2026).
 - D-02 Narration → the HeyGen avatar "Anton Abyzov Winston500 - 1" and the ElevenLabs clone; AI label on, no Shorts (owner, November 30, 2026).
 ### Defaulted (change any before sw-do)
-- D-03 Gemini runs on an API key or Agent Platform in the capture; Google's terms treat delegated threads on a subscription sign-in as a breach (1450 research). "Plans you already pay for" is said over Claude and ChatGPT only.
+- D-03 The Gemini thread runs the Gemini CLI on an API key (D-05), not a Google subscription sign-in (Google treats delegated threads there as a breach, 1450 research). The reel says "your Gemini key", never that Gemini runs on a plan the viewer already pays for.
 - D-04 Muse's chips and station sign use the Meta mark (brand rule); Musey keeps the Muse "m" on its body.
 ### Open
 - none
