@@ -1,16 +1,18 @@
 {
   "id": "1534-overview-readable-task-rows-understandable-machines-projects-before-the-assistant",
   "uuid": "70bd2876-32b4-4783-a0d7-115fef8c4841",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-15T03:53:20.578Z",
-  "updated": "2026-11-30T23:26:43.235Z",
-  "lastActivity": "2026-11-30T23:26:43.235Z",
+  "updated": "2026-12-01T05:18:19.522Z",
+  "lastActivity": "2026-12-01T05:18:19.522Z",
   "title": "Overview: readable task rows, understandable machines, projects before the assistant",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-01T05:18:19.521Z",
+  "approvedAt": "2026-12-01T05:18:19.522Z"
 }
