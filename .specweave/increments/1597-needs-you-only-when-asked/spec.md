@@ -61,3 +61,5 @@ Rejected: counting only stale held queues. The owner and coordinator asked that 
 - AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/projectAttention.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectWorkspaceModel.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/shellModel.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/overviewModel.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/threadCards.css, tests beside each | Test: node node_modules/vite-plus/bin/vp test run packages/client-runtime/src/state/projectAttention.test.ts apps/web/src/studio (1,875 pass). The web components and studio suites, 14,649 tests, also pass.
 
 PR: https://github.com/anton-abyzov/specwithcode/pull/1187
+
+Merged on December 1, 2026 as `bb0c7d46875c72b5674d1fa9041562bc0d98cb3c` (all 27 checks green) and sent to the "Release SpecWithCode 1.1" thread. The stale held message on `rd-multi-session-1` was cancelled. The m3 popup (`outside_grant_scope`) was not checked.
