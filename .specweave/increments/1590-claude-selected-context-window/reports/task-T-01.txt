@@ -1,0 +1,15 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.contextWindow.test.ts
+# exit 0 — 2026-12-01T06:29:15.343Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/claude-selected-context-window/repositories/anton-abyzov/specwithcode
+
+(node:30160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  01:29:11
+   Duration  3.57s (import 56%, transform 43%, setup 1%, tests 1%)
+
