@@ -1,12 +1,12 @@
 {
   "id": "1383-say-a-different-machine-answers-instead-of-host-offline",
   "uuid": "2c1181f6-95fa-44ed-98cf-3df5fd84d69b",
-  "status": "active",
+  "status": "backlog",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-17T22:24:29.947Z",
-  "updated": "2026-11-30T22:08:50.221Z",
-  "lastActivity": "2026-11-30T22:08:50.221Z",
+  "updated": "2026-12-01T18:14:22.902Z",
+  "lastActivity": "2026-12-01T18:14:22.902Z",
   "title": "Say a different machine answers instead of Host offline",
   "project": "specweave-umb",
   "externalLinks": {}
