@@ -16,9 +16,9 @@ Out: a tour on the phone, saved tour progress, a forced first-run stage, changes
 
 - [x] AC-01: The tour has 14 steps, in this order:
   1. Welcome: what the tour covers, on Overview.
-  2. Projects: the sidebar Projects heading.
+  2. Projects: the sidebar Projects heading; in the two optional sidebars, the Projects heading or tab, the project tools beside an active search, or the "No projects yet" block.
   3. Project settings: the settings sidebar's Project group.
-  4. App settings: the settings sidebar's App group, and the scope line on each section (This project, This machine, This device).
+  4. App settings: the settings sidebar's App group; the sentence names the scope labels each section shows (This project, This machine, This device).
   5. Skills: the Skills section header.
   6. Find and install: the skill search.
   7. Per-agent switches and "Also add on": the skills table, or the empty skills message.
