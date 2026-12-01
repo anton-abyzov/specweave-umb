@@ -1,15 +1,18 @@
 {
   "id": "1586-no-vendor-lock-in-landing",
   "uuid": "70375cf0-0184-49dd-8758-669e3d5f0998",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-30T23:49:25.438Z",
-  "updated": "2026-12-01T00:47:12.821Z",
-  "lastActivity": "2026-12-01T00:47:12.821Z",
+  "updated": "2026-12-01T04:46:08.248Z",
+  "lastActivity": "2026-12-01T04:46:08.248Z",
   "title": "No vendor lock-in section on the SpecWithCode landing page",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specweave"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-01T04:46:08.247Z",
+  "approvedAt": "2026-12-01T04:46:08.248Z"
 }
