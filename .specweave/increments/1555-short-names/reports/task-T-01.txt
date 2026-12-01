@@ -1,0 +1,14 @@
+$ cd /Users/antonabyzov/.specwithcode/m4/verify/specweave && npx vitest run --config vitest.unit.config.ts tests/unit/utils/short-name.test.ts tests/unit/cli/commands/create-increment-auto-id.test.ts
+# exit 0 — 2026-11-28T22:11:38.878Z
+
+
+ RUN  v4.1.12 /Users/antonabyzov/.specwithcode/m4/verify/specweave
+
+ ✓ tests/unit/utils/short-name.test.ts (9 tests) 3ms
+ ✓ tests/unit/cli/commands/create-increment-auto-id.test.ts (14 tests) 428ms
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  17:11:38
+   Duration  523ms (transform 135ms, setup 45ms, import 27ms, tests 431ms, environment 0ms)
+

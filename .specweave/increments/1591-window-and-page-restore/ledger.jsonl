@@ -1,0 +1,20 @@
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-01T14:33:02.319Z","note":"session b3146431-92d7-40e8-809f-d2cca1739b1c","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-01T14:33:02.320Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-01T14:33:02.321Z","evidence":"PR #1175 merged d8cea89c3; reports/delivery.md\nHEAD c02f38fc9d","link":"https://github.com/anton-abyzov/specwithcode/pull/1175","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-01T14:33:03.224Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-01T14:33:03.227Z","evidence":"PR #1175 merged d8cea89c3; reports/delivery.md\nHEAD c02f38fc9d","link":"https://github.com/anton-abyzov/specwithcode/pull/1175","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-01T14:33:04.162Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-01T14:33:04.163Z","evidence":"PR #1175 merged d8cea89c3; reports/delivery.md\nHEAD c02f38fc9d","link":"https://github.com/anton-abyzov/specwithcode/pull/1175","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"copilot@antons-macbook-m4max","at":"2026-12-01T14:44:10.757Z","note":"review by gemini-4-neon (google) at d8cea89c328a: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-04","e":"claim","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:40:52.367Z"}
+{"t":"T-04","e":"done","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:40:52.370Z","evidence":"PR #1177 merged 4bc67676311f416d12d25cd45def18763c0094f7; desktop 71 tests pass; pnpm --dir apps/desktop typecheck\nHEAD 0bf1e74386"}
+{"t":"T-05","e":"claim","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:40:54.086Z"}
+{"t":"T-05","e":"done","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:40:54.088Z","evidence":"PR #1177 merged 4bc67676311f416d12d25cd45def18763c0094f7; desktop 71 tests pass\nHEAD 0bf1e74386"}
+{"t":"T-06","e":"claim","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:40:56.149Z"}
+{"t":"T-06","e":"done","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:40:56.150Z","evidence":"PR #1177 merged 4bc67676311f416d12d25cd45def18763c0094f7; desktop 71 tests pass\nHEAD 0bf1e74386"}
+{"t":"T-07","e":"claim","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:40:58.370Z"}
+{"t":"T-07","e":"done","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:40:58.372Z","evidence":"PR #1177 merged 4bc67676311f416d12d25cd45def18763c0094f7; web 56 focused tests pass; pnpm --dir apps/web typecheck\nHEAD 0bf1e74386"}
+{"t":"T-08","e":"claim","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:41:00.174Z"}
+{"t":"T-08","e":"done","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:41:00.175Z","evidence":"PR #1177 merged 4bc67676311f416d12d25cd45def18763c0094f7; web lifecycle 56 focused tests pass\nHEAD 0bf1e74386"}
+{"t":"T-09","e":"claim","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:41:02.110Z"}
+{"t":"T-09","e":"done","by":"cli@antons-macbook-m4max","at":"2026-12-01T15:41:02.112Z","evidence":"PR #1177 merged 4bc67676311f416d12d25cd45def18763c0094f7; web 56 focused tests pass\nHEAD 0bf1e74386"}

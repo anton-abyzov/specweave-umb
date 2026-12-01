@@ -1,0 +1,19 @@
+{
+  "id": "1555-short-names",
+  "uuid": "3ab800b2-add8-4b4f-886c-cd477ca39762",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-28T21:21:11.208Z",
+  "updated": "2026-11-28T22:42:38.430Z",
+  "lastActivity": "2026-11-28T22:42:38.430Z",
+  "title": "Short, consistent names for increments, branches, worktrees and reports",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-28T22:42:38.429Z",
+  "approvedAt": "2026-11-28T22:42:38.430Z"
+}

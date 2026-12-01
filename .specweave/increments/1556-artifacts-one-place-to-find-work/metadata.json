@@ -1,0 +1,15 @@
+{
+  "id": "1556-artifacts-one-place-to-find-work",
+  "uuid": "cf234a54-80fa-454a-ae2c-37d2842b02cf",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-28T21:37:23.794Z",
+  "updated": "2026-11-28T21:47:39.185Z",
+  "lastActivity": "2026-11-28T21:47:39.185Z",
+  "title": "Artifacts: one place to find work (whiteboards, slides, sheets, docs, forms, apps, designs)",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "1579-model-limit-continues",
+  "uuid": "2264de17-f401-4766-891d-4ae78632b720",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T19:43:26.061Z",
+  "updated": "2026-11-30T23:16:16.826Z",
+  "lastActivity": "2026-11-30T23:16:16.826Z",
+  "title": "A model limit continues on the next model instead of blocking the thread",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

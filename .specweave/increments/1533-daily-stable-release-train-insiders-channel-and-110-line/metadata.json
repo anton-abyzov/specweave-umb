@@ -1,0 +1,15 @@
+{
+  "id": "1533-daily-stable-release-train-insiders-channel-and-110-line",
+  "uuid": "6560c151-2230-48e9-b57c-c574f32c5bfa",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-13T16:23:16.294Z",
+  "updated": "2026-12-01T11:10:54.292Z",
+  "lastActivity": "2026-12-01T11:10:54.292Z",
+  "title": "Daily stable release train, insiders channel and 1.1.0 line",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-01T11:10:54.291Z",
+  "approvedAt": "2026-12-01T11:10:54.292Z"
+}

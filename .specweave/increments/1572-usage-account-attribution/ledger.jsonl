@@ -1,0 +1,11 @@
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:19.829Z","note":"session 0d55d5cd-b62f-4914-b8e0-9d55b90550d1","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:19.838Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:19.848Z","evidence":"PR #1104 merged as 4298507e5, follow-up PR #1114 merged as ca02895eb (specwithcode main); recorded at close on m4\nHEAD 81aa063865","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:21.752Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:21.775Z","evidence":"PR #1104 merged as 4298507e5, follow-up PR #1114 merged as ca02895eb (specwithcode main); recorded at close on m4\nHEAD 81aa063865","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:23.289Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:23.295Z","evidence":"PR #1104 merged as 4298507e5, follow-up PR #1114 merged as ca02895eb (specwithcode main); recorded at close on m4\nHEAD 81aa063865","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:25.091Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:25.093Z","evidence":"PR #1112 merged as fcb2e2b73 (specwithcode main); recorded at close on m4\nHEAD 81aa063865","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:26.654Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:26.667Z","evidence":"PR #1120 merged as 3f15fe4f3 (specwithcode main); fleet-data measurement waits for both machines to run it; recorded at close on m4\nHEAD 81aa063865","model":"claude-opus-5-5[1m]"}

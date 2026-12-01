@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-24T04:01:43.236Z",
-  "updated": "2026-11-24T07:58:09.515Z",
-  "lastActivity": "2026-11-24T07:58:09.515Z",
+  "updated": "2026-11-30T22:09:06.183Z",
+  "lastActivity": "2026-11-30T22:09:06.183Z",
   "title": "Connect sign-in returns to a spec-weave.com page instead of leaving the Google tab loading",
   "project": "specweave-umb",
   "repositories": [

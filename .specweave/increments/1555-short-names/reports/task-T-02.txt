@@ -1,0 +1,8 @@
+$ cd /Users/antonabyzov/.specwithcode/m4/verify/specweave && npm run lint:skills
+# exit 0 — 2026-11-28T22:11:43.113Z
+
+
+> specweave@3.2.5 lint:skills
+> node scripts/lint-skills.mjs
+
+lint-skills: 35 files clean

@@ -1,0 +1,15 @@
+{
+  "id": "1592-android-transcript-rendering",
+  "uuid": "a74e1d25-a14b-4a01-8432-868175a1cb25",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-29T01:25:05.102Z",
+  "updated": "2026-11-29T02:52:56.497Z",
+  "lastActivity": "2026-11-29T02:52:56.497Z",
+  "title": "Android chat transcript rendering parity with iPhone",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-29T02:52:56.495Z",
+  "approvedAt": "2026-11-29T02:52:56.497Z"
+}

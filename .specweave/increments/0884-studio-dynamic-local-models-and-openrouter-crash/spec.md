@@ -35,7 +35,7 @@ catalog responses.
 User-reported, direct-quote direction: *"for all Llama, it seems like there are some
 hard codes, so you must use dynamic … have a real list of models that are available on
 local machines. Also, when I hover over OpenRouter, it just crashes."* Root causes were
-verified at the line level (see plan.md). Increment 0875 explicitly left the model-picker
+verified at the line level (see plan.md). Increment 1530 explicitly left the model-picker
 selection logic out of scope; this increment closes that gap.
 
 ## User Stories
@@ -91,7 +91,7 @@ even when the OpenRouter catalog response is malformed,
 
 - Adding new providers/runtimes (llama.cpp, Jan, vLLM, GPT4All).
 - Redesigning the picker UI or the OpenRouter pricing/caching pipeline.
-- Changes to the publish drawer (covered by 0875).
+- Changes to the publish drawer (covered by 1530).
 
 ## Success Metrics
 

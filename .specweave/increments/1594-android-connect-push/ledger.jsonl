@@ -1,0 +1,19 @@
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:41.562Z","note":"session dfdfb448-c756-4f0b-be2a-6849c96d0113","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:41.564Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:41.565Z","evidence":"46e8d1a12 wire 75 tests pass\nHEAD 54005874d0","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:46.362Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:46.368Z","evidence":"81f3fbae9 transport 95 tests pass\nHEAD 54005874d0","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:50.012Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:50.018Z","evidence":"16943f585 sync 127 tests pass incl ConnectEngineTest\nHEAD 54005874d0","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:55.142Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:55.144Z","evidence":"a735ebb16 app ConnectUiTest 4 pass\nHEAD 54005874d0","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:58.199Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:58.201Z","evidence":"cccf77f4a f00b1cb9a AgentAlertRulesTest 6 pass, app 56 pass, config parse checked with a dummy file\nHEAD 54005874d0","model":"claude-opus-5-5[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:07:02.389Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-06","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:07:02.391Z","evidence":"e1c3c4f8c test assembleDebug lintDebug bundleRelease green, smoke 5/5 on a headless API 36 emulator\nHEAD 54005874d0","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T02:18:50.140Z","note":"review by gpt-6.2-sol (openai) at 92e63974545c: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T02:19:39.640Z","note":"review by gpt-6.2-sol (openai) at 92e63974545c: fix first · reports/reviews/review-pr-1072-1.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T02:28:54.147Z","note":"review by gpt-6.2-sol (openai) at 76977b62fcf8: fix first · reports/reviews/review-pr-1072-2.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T02:42:41.328Z","note":"review by gpt-6.2-sol (openai) at 92c1a39a57c4: fix first · reports/reviews/review-pr-1072-3.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T02:49:39.270Z","note":"review by gpt-6.2-sol (openai) at 6d4a5d0bbc84: ship · reports/reviews/review-pr-1072-4.md"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-11-29T04:16:28.791Z","note":"review by codex (openai): ship · reports/reviews/review-codex-1.md","model":"claude-opus-5-5[1m]"}

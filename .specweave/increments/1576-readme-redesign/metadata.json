@@ -1,0 +1,16 @@
+{
+  "id": "1576-readme-redesign",
+  "uuid": "904c549d-1831-4d7a-8cd8-503fe0f80f90",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T18:51:40.356Z",
+  "updated": "2026-11-30T19:48:33.201Z",
+  "lastActivity": "2026-11-30T19:48:33.201Z",
+  "title": "Redesign the SpecWithCode README: an animated hero that explains it at a glance, value-first copy, download and store badges, feature blocks with one visual each",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {}
+}

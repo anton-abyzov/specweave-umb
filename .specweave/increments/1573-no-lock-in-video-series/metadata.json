@@ -1,0 +1,15 @@
+{
+  "id": "1573-no-lock-in-video-series",
+  "uuid": "c6162950-2b40-44c9-936a-ea10524797e5",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T18:37:30.603Z",
+  "updated": "2026-11-30T19:35:17.030Z",
+  "lastActivity": "2026-11-30T19:35:17.030Z",
+  "title": "No lock-in: an open-format explainer and a video series on what stays portable with Claude Code, SpecWeave and SpecWithCode",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-30T19:35:17.029Z",
+  "approvedAt": "2026-11-30T19:35:17.030Z"
+}

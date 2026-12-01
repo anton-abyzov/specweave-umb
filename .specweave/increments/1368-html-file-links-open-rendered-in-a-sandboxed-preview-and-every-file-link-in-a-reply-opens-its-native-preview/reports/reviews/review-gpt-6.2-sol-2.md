@@ -1,0 +1,25 @@
+<!-- specweave review: reviewer=gpt-6.2-sol model=gpt-6.2-sol family=openai author=xai depth=standard repo=. base=ed9fff7ce5e9c02ea43e3126c37f18fc1e5ac139 head=daab97f1a91b5f5cb442a2485ce74f8c17c9c1bb at=2026-12-01T06:27:03.919Z -->
+# Review: 1368-html-file-links-open-rendered-in-a-sandboxed-preview-and-every-file-link-in-a-reply-opens-its-native-preview HTML file links open rendered in a sandboxed preview, and every file link in a reply opens its native preview
+Verdict: ship · risk: medium · 32 files · 6 findings (0 critical, 0 high, 6 medium)
+
+Reviewed specwithcode at `daab97f1a91b5f5cb442a2485ce74f8c17c9c1bb` in a fresh Codex context. The file count is for the original implementation patch. The review followed changes to the feature through the pinned commit. The prior high is closed. `AssetAccess.ts:575–577,1222–1224,1244–1250` checks suffix agreement at issuance and in both workspace serving branches. An image-named symlink to HTML is rejected even if retargeted after issuance. Existing coverage includes issuance and retargeting at `AssetAccess.test.ts:1019–1053`. The ledger's last passing verification is for `f3ce25682`. This pass used source inspection and synthetic Node probes, with no new build, test suite or browser run.
+
+## [medium] apps/web/src/components/files/LinkedFileBody.tsx:105 Workspace audio and video fail in the linked-file pane
+AC-03. Open a project-local `clip.mp4` or `voice.mp3` through the linked-file pane. It selects `workspace-file` based on location, then issuance rejects it at `apps/server/src/assets/AssetAccess.ts:550`. `packages/shared/src/filePreview.ts:223` allows only browser documents and images as workspace preview entries. The pane shows “Unable to load file preview.” Route audio and video through the existing exact `media-file` path and keep the HTML folder scope for HTML.
+
+## [medium] apps/server/src/assets/AssetAccess.ts:976 Parent-relative media escapes the signed URL path
+AC-05. In workspace `docs/page.html`, `../media/clip.mp4` should resolve to workspace `media/clip.mp4`. The browser resolves it against `/api/assets/<token>/page.html`, dropping the token. The route at `apps/server/src/http.ts:545–554` then sees the wrong token and returns 404. The server also rejects dot segments at `AssetAccess.ts:114–118,1232`. This limitation predates 1368 and remains in scope because AC-05 promises relative in-workspace media. Resolve parent-relative media against the actual HTML path and issue exact signed URLs after canonical workspace containment checks.
+
+## [medium] apps/server/src/assets/HtmlFilePreview.ts:54 Top-level HTTP LAN pages lose scripts and remote assets
+AC-09. Open an interactive HTML file as its own tab on a non-trustworthy HTTP LAN origin. Fetch Metadata is absent on that connection, so the bare asset URL gets the locked CSP and the page's scripts and external assets stop working. The branch was confirmed with an omitted-header Node probe. The spec's Risks section anticipates this behavior. The regression is medium because it affects top-level opens without Fetch Metadata and leaves the app's explicitly marked frame on the restrictive path. If LAN tabs must preserve the old behavior, use a dedicated top-level route with a browser-enforced framing prohibition. [W3C Fetch Metadata](https://www.w3.org/TR/fetch-metadata/#integration)
+
+## [medium] apps/web/src/components/ViewerOverlayHost.tsx:420 A second link to the same HTML file ignores its line number
+AC-02. With `page.html` showing in the focused viewer, open `page.html:25` without closing that viewer. The outer provider survives. `LinkedFileBody.tsx:65–69` resets only when the path changes, so the new target opens with the old rendered mode even though the pane itself is keyed by path and line at `ViewerLinkedPane.tsx:77–88`. Key the provider by the file-open target or track line reveal changes in its reset logic.
+
+## [medium] apps/web/src/components/chat/ViewerLinkedPane.tsx:125 Windows absolute paths are joined to the working directory
+AC-01 and AC-03 on Windows. A linked-file target with `C:\scratch\page.html` and cwd `C:\work` gives the new preview loader `C:\work/C:\scratch\page.html`. The source RPC gets the original target at lines 118–122, so the failure is specific to the path passed to the native preview at lines 259–261. `ChatMarkdown.tsx:2965–2970` passes absolute targets through. Use the shared Windows-aware absolute-path check and path resolver to build the preview path.
+
+## [medium] scripts/studio-verify/html-file-sandbox.mjs:761 The screenshot harness substitutes mock viewers for the app
+AC-10. The supplied increment has no `reports/` directory with the before and after screenshots. The capture harness builds its own viewer HTML. For example, the PowerPoint screenshot uses a static card at line 767 and the capture list at lines 771–782 has no before shot. Capture the original and current app at the normal reply-link entry point and retain the screenshots for each requested kind in the increment reports.
+
+Nits: None.
