@@ -1,0 +1,3 @@
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-01T01:34:58.655Z","note":"session 78e87db8-9957-461e-9eb3-53c8f4dc3b8e","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-01T01:34:58.663Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-01T01:34:58.670Z","evidence":"PR #1155 merged as d286d0616; xlsxThreadedComments.test.ts 5/5 pass, 4/5 fail without the fix; CI green on 25 checks\nHEAD 94462ddb60","model":"claude-opus-5-5[1m]"}
