@@ -71,7 +71,23 @@ Round 2 of the review (GPT-6.2 Sol, "fix first") was dispositioned in `reports/r
 - b3 no longer claims dispatch;
 - a LinkedIn draft for b4.
 
-Two items still need a paid re-render: b3's token marks and b4's opener. The fixed masters have not been re-reviewed. A third review is the gate before posting.
+After round 2, b3's token marks were re-rendered (23.76 credits).
+
+Round 3 (GPT-6.2 Sol, "fix first") was dispositioned in `reports/review/resolutions.md`. Its fixes were applied:
+- a paid-render gate (`factory.py gate`, `review/shot-gate.json`);
+- an encoded true-peak ceiling of -1.0 dBTP in master QA;
+- b3's opener, with a tag and a solid disclaimer;
+- b8 and b10 hooks kept off the panel labels;
+- b12's hook and its two settings.
+
+b4 and b11 were cut.
+
+Batch 2 is rendered:
+- b9: the `desks` render cost 41.10 credits, after the gate;
+- b10 and b12;
+- b13 is a script for the owner.
+
+Spend is about 484 credits; 19,366.42 were left on December 1, 00:03 UTC. Nothing is posted or scheduled.
 
 ## Tasks
 
