@@ -1,12 +1,12 @@
 {
   "id": "1305-m4-slowness-app-side-fixes-indexer-loop-window-cpu-trace-volume-idle-clis-slow-queries-check-gate-clone-cleanup",
   "uuid": "a6eba8b4-e976-4615-9ae1-ca0e5d47860f",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-12T02:28:18.214Z",
-  "updated": "2026-11-30T20:58:34.453Z",
-  "lastActivity": "2026-11-30T20:58:34.453Z",
+  "updated": "2026-12-01T05:53:27.883Z",
+  "lastActivity": "2026-12-01T05:53:27.883Z",
   "title": "M4 slowness: app-side fixes (indexer loop, window CPU, trace volume, idle CLIs, slow queries, check gate, clone cleanup)",
   "project": "specweave-umb",
   "externalLinks": {},
@@ -14,5 +14,7 @@
   "coverageTarget": 80,
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-01T05:53:27.882Z",
+  "approvedAt": "2026-12-01T05:53:27.883Z"
 }
