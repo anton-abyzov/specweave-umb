@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-01T15:23:44.646Z",
-  "updated": "2026-12-01T15:23:44.646Z",
-  "lastActivity": "2026-12-01T15:23:44.646Z",
+  "updated": "2026-12-01T16:00:10.737Z",
+  "lastActivity": "2026-12-01T16:00:10.737Z",
   "title": "Grow GitHub stars on SpecWithCode with creator outreach and a launch",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

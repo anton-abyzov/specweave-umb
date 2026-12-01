@@ -8,7 +8,7 @@ Evidence read on December 1, 2026 (owner login, GET only):
 
 - Views November 17 to 30: 311 views, 162 unique visitors. Repo home: 134 unique.
 - Referrers: t.co 67 unique, Google 17, github.com 11, spec-weave.com 4, raindrop 1.
-- Stars in the same 14 days: 21 (from 5 to 26). Visitors convert at roughly 1 star per 6 to 8 unique visitors, so the page converts; the problem is that too few people arrive.
+- Stars in the same 14 days: 22 (from 4 to 26). Visitors convert at roughly 1 star per 6 to 8 unique visitors, so the page converts; the problem is that too few people arrive.
 - Hacker News: 0 hits for `specwithcode` on Algolia. The Show HN planned for November 29 in the November 24 plan never happened.
 - No in-app path to the repo (no star or GitHub link in `apps/web` or `apps/desktop`).
 - README still has the wording the November 24 plan flagged ("Never stuck on a limit", "free ChatGPT account" alt text).
@@ -37,7 +37,7 @@ Out: paying anyone; posting on HN, Reddit or Product Hunt or the owner's persona
 2. Two research subagents: creators (contacts, rates) and venues (comparable repos, awesome lists, venue rules).
 3. README edit in a worktree of `repositories/anton-abyzov/specwithcode` on a branch, PR, merge when checks pass.
 4. Awesome-list PRs from the owner login; one entry per list in the list's own style.
-5. Outreach: Gmail tools first (`studio_google_status`); on December 1, 2026 Gmail was disconnected for this project, so messages are drafted.
+5. Outreach: Gmail tools first (`studio_google_status`); on December 1, 2026 Gmail was disconnected for this project, so messages are drafted. Creators who review T3 Code wait for the owner's provenance wording, and rate inquiries wait for paid approval.
 6. Report and paid shortlist.
 
 Risks: list maintainers closing self-submissions (one closed already, Engineering4AI #70); creator fatigue from cold email (keep each short, specific, one ask).
@@ -65,7 +65,7 @@ Risks: list maintainers closing self-submissions (one closed already, Engineerin
 - AC: AC-03 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/venues-and-comparables.md | Test: test -s .specweave/increments/1592-github-stars-creator-outreach/reports/venues-and-comparables.md
 
 ### T-04 README fixes
-- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/README.md | Test: ! grep -nE "Never stuck on a limit|free ChatGPT account" repositories/anton-abyzov/specwithcode/README.md
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/README.md | Test: test -z "$(git -C repositories/anton-abyzov/specwithcode show origin/main:README.md | grep -E 'Never stuck on a limit|free ChatGPT account')"
 
 ### T-05 Awesome-list submissions
 - AC: AC-05 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md | Test: grep -c "github.com/.*/pull/" .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md
