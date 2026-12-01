@@ -83,5 +83,5 @@ Measurements first (T-01), so the code work in T-02 targets what still misses on
 ### T-06 Fence native search roots and align finder test spies
 - AC: AC-02, AC-03, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceEntries.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchFinder.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchFinder.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/workspace/WorkspaceEntries.test.ts src/workspace/WorkspaceSearchFinder.test.ts
 
-### T-07 Verify the check gate with slower process-start lookups
-- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cli/heavyCheckLock.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/cli/heavyCheckLock.test.ts
+### T-07 Make Windows contention and finder fixtures portable
+- AC: AC-02, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cli/heavyCheckLock.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchFinder.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/cli/heavyCheckLock.test.ts src/workspace/WorkspaceSearchFinder.test.ts
