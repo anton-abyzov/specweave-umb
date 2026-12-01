@@ -1,0 +1,5 @@
+{"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:14:58.759Z","note":"session 01a23289-e684-7a42-bee9-ad2f964e67e5"}
+{"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:14:58.761Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:14:58.763Z","evidence":"App PR https://github.com/anton-abyzov/specwithcode/pull/1116 merged as 1eae2f70d. Source tests cover usage-limit attention, clear on new run, ownership exclusions and one desktop alert.\nHEAD 0a2958bc11"}
+{"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:14:59.544Z"}
+{"t":"T-02","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:14:59.547Z","evidence":"App PR 1116 merged after green web checks. The headless fixture report records the header control, chip count, usage-limit row and Show all assertions.\nHEAD 0a2958bc11"}
