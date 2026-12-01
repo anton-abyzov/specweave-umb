@@ -1,16 +1,19 @@
 {
   "id": "1557-sign-in-to-remote-mcp-servers-from-each-ai-tool-in-integrations",
   "uuid": "7084f3a1-5485-47ab-8d35-dbade1ae36fe",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-28T21:41:12.933Z",
-  "updated": "2026-11-29T03:23:59.591Z",
-  "lastActivity": "2026-11-29T03:23:59.591Z",
+  "updated": "2026-12-01T18:17:17.829Z",
+  "lastActivity": "2026-12-01T18:17:17.829Z",
   "title": "Sign in to remote MCP servers from each AI tool in Integrations",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-01T18:17:17.827Z",
+  "closeReason": "App PR #1053 (9a42336ad) and fix PR #1178 (a8826d117) merged with green CI; GPT-6.1 Sol round 2 SHIP at a8826d117; on m4 verify:pr passed at a8826d117 and the full server suite passed at 38b48cc3e; the last sharded rerun was contaminated by a mid-run checkout of the worktree.",
+  "approvedAt": "2026-12-01T18:17:17.830Z"
 }

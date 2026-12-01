@@ -1,11 +1,11 @@
 # Verify — 1557-sign-in-to-remote-mcp-servers-from-each-ai-tool-in-integrations
 
-PASS · 2026-11-29T03:23:44.798Z · commands from config testing.commands
+FAIL · 2026-12-01T18:16:45.252Z · commands from config testing.commands
 
 ## Commands
 
 - Working directory: . (config testing.commands)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (13s)
+### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (14s)
 
 ```
 test_absent_and_idempotent (__main__.SafetyTests.test_absent_and_idempotent) ... ok
@@ -23,7 +23,7 @@ test_unpushed_commit_preserved (__main__.SafetyTests.test_unpushed_commit_preser
 test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests.test_unsafe_paths_urls_and_symlinks) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 13.142s
+Ran 13 tests in 13.818s
 
 OK
 ```
@@ -34,7 +34,7 @@ OK
 ```
 ..............................................
 ----------------------------------------------------------------------
-Ran 46 tests in 0.585s
+Ran 46 tests in 0.365s
 
 OK
 ```
@@ -45,62 +45,99 @@ OK
 ```
 .................
 ----------------------------------------------------------------------
-Ran 17 tests in 0.142s
+Ran 17 tests in 0.112s
 
 OK
 recorded
 ```
 
 - Working directory: repositories/anton-abyzov/specwithcode (config testing.ownerCommands)
-### `npm run verify:pr -- --jobs 1 --no-server` → exit 0 (1094s)
+### `npm run verify:pr -- --jobs 1 --no-server` → exit 0 (878s)
 
 ```
 
 > verify:pr
 > bash scripts/studio-verify/pr-gate.sh --jobs 1 --no-server
 
-PR gate: HEAD 38b48cc3e against origin/main (merge base 38b48cc3e); logs in /var/folders/js/x0hbrvjj2rl7hsgjy5955_r40000gn/T//studio-pr-gate.5I9REN
+PR gate: HEAD a8826d117 against origin/main (merge base a8826d117); logs in /var/folders/js/x0hbrvjj2rl7hsgjy5955_r40000gn/T//studio-pr-gate.oa3eLt
 Stage 1: 18 jobs, 1 at a time
 STAGE 1                                      RESULT     SECS
-contrast                                     pass          6
-typecheck                                    pass         41
-fleet                                        pass        446
+contrast                                     pass          5
+typecheck                                    pass         44
+fleet                                        pass        256
 apps/chrome-extension                        pass          2
-apps/desktop                                 pass         28
-apps/marketing                               pass          1
-apps/mobile                                  pass         52
-apps/web                                     pass        407
-infra/relay                                  pass         21
-oxlint-plugin-studio                         pass         11
-packages/client-runtime                      pass         16
-packages/contracts                           pass          5
-packages/effect-acp                          pass          3
-packages/effect-codex-app-server             pass          1
-packages/shared                              pass         13
-packages/ssh                                 pass          8
+apps/desktop                                 pass         24
+apps/marketing                               pass          0
+apps/mobile                                  pass         22
+apps/web                                     pass        397
+infra/relay                                  pass         27
+oxlint-plugin-studio                         pass         12
+packages/client-runtime                      pass         20
+packages/contracts                           pass          7
+packages/effect-acp                          pass          4
+packages/effect-codex-app-server             pass          0
+packages/shared                              pass         20
+packages/ssh                                 pass          7
 packages/tailscale                           pass          1
-scripts                                      pass         31
+scripts                                      pass         29
 Stage 2: not run here (--no-server); the server suite runs in jobs of its own
-PR gate: stage 1 passed, server passed, 1094s
+PR gate: stage 1 passed, server passed, 878s
 ```
 
 - Working directory: repositories/anton-abyzov/specwithcode (config testing.ownerCommands)
-### `npm run test:server:sharded -- --shards 6 --out "$(mktemp -d)"` → exit 0 (1120s)
+### `npm run test:server:sharded -- --shards 6 --out "$(mktemp -d)"` → exit 1 (1423s)
 
 ```
-
-> test:server:sharded
-> node scripts/release/test-sharded.mjs --shards 6 --out /var/folders/js/x0hbrvjj2rl7hsgjy5955_r40000gn/T/tmp.lH0hdvAKFU
-
-Running the server suite as 6 shards; logs in /var/folders/js/x0hbrvjj2rl7hsgjy5955_r40000gn/T/tmp.lH0hdvAKFU
-SHARD  EXIT  SECONDS  FILES  TESTS  FAILED
-1      0       705.2    243    3203        0
-2      0       848.9    257    3906        0
-3      0         976    259    3351        0
-4      0       696.9    258    3288        0
-5      0      1119.5    259    4089        0
-6      0       765.2    260    3351        0
-Server shards: passed in 1119.5s
+1      0       568.3    247    3298        0
+2      1        1423    261    3737        7
+3      1      1099.2    262    3484       23
+4      1      1042.4    262    3562        2
+5      1      1409.5    263    3982        2
+6      1      1202.2    264    3691        1
+failed: src/secrets/SecretRequests.test.ts
+failed: src/scheduledTasks/ScheduledTaskOwnThread.test.ts
+failed: src/project/ProjectActionRequests.test.ts
+failed: src/mcp/toolkits/project/createOnMachine.test.ts
+failed: src/provision/runner.test.ts
+failed: src/mcp/toolkits/orchestrator/personalBoundary.test.ts
+failed: src/assets/AssetAccess.test.ts
+failed: src/design/import/OfficeDocumentEdit.test.ts
+  src/secrets/SecretRequests.test.ts > only a person can save: code, Full access and missing provenance store nothing (1550): undefined
+  src/secrets/SecretRequests.test.ts > a refused save names this machine as its owner knows it: undefined
+  src/secrets/SecretRequests.test.ts > a person's save records who saved it on the card's record: AssertionError: expected undefined to deeply equal { Object (presence, route) }
+  src/secrets/SecretRequests.test.ts > anyone can decline, and the record says who declined: AssertionError: expected undefined to deeply equal { presence: 'code', …(3) }
+  src/scheduledTasks/ScheduledTaskOwnThread.test.ts > syncOwnThreadMode (1550 AC-10) records who raised the thread to Full access: TypeError: yield* (intermediate value)(intermediate value) is not iterable
+  src/scheduledTasks/ScheduledTaskOwnThread.test.ts > syncOwnThreadMode (1550 AC-10) lowers without asking who: TypeError: yield* (intermediate value)(intermediate value) is not iterable
+  src/scheduledTasks/ScheduledTaskOwnThread.test.ts > syncOwnThreadMode (1550 AC-10) changes nothing when the thread is already in the routine's mode: TypeError: yield* (intermediate value)(intermediate value) is not iterable
+  src/project/ProjectActionRequests.test.ts > an approved folder change re-points the project and tells the agent: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:408cae8a-7fb2-4ad8-858c-d45cc7e29960).
+  src/project/ProjectActionRequests.test.ts > a folder change card and outcome say which threads stay in the old folder: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:1c806aa2-ea5d-437e-84ea-cf5849eb298c).
+  src/project/ProjectActionRequests.test.ts > a folder change card counts threads rebound to the same checkout: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:41e4585e-aaa5-4cc5-9cae-7ce621b7c1cb).
+  src/project/ProjectActionRequests.test.ts > archiving another project applies first, then reports: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:fac9707a-1c08-40f8-acef-80405e80df9c).
+  src/project/ProjectActionRequests.test.ts > archiving the asking thread's own project answers before archiving: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:49e303ca-8979-4105-9238-4c074381b334).
+  src/project/ProjectActionRequests.test.ts > delete runs only on approval, with the card exempt from the active-work check: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:41897a1c-f602-4bb8-be58-8d210ef94734).
+  src/project/ProjectActionRequests.test.ts > deleting the asking thread's own project leaves no card to resolve: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:093c0696-5d95-4284-a70f-9a3ad52941a6).
+  src/project/ProjectActionRequests.test.ts > an approved change that fails says why and records the failure: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:f675771d-3aed-4f38-a565-c62ebc85944c).
+  src/project/ProjectActionRequests.test.ts > add_folder approved adds the folder's real path: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:41c8434d-ab93-4dab-bdf1-ddb8ead06863).
+  src/project/ProjectActionRequests.test.ts > a secret transfer approval names the file and works once, for its thread: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:00158d00-34dc-4083-92cf-bb2107ead642).
+  src/project/ProjectActionRequests.test.ts > a secret transfer approval lapses after an hour: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:39d3951f-bc60-46fc-8d69-d4b81d6c02be).
+  src/project/ProjectActionRequests.test.ts > add_folder changes nothing when the folder's real path moved before approval: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:9290fffe-f5f4-44ef-a40e-6cf3e2904c11).
+  src/project/ProjectActionRequests.test.ts > a model change shows what is replaced and saves exactly what was approved: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:068eb395-1c23-462a-8493-f69c88d0e988).
+  src/project/ProjectActionRequests.test.ts > a coordinator model change is revision-checked and a declined one changes nothing: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:d7b07d94-c613-4c36-bbbe-dce0e63d7ec6).
+  src/project/ProjectActionRequests.test.ts > an approval changes nothing when the saved model changed after the card: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:2639eaf8-5e13-461b-bd07-7ad3585da2fe).
+  src/project/ProjectActionRequests.test.ts > a Project settings override is the saved thread model the card and approval use: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:845b5b9d-0dbf-4300-a30d-b33bff7d7bab).
+  src/project/ProjectActionRequests.test.ts > a coordinator card goes stale when its model changed, and names a first model: OrchestratorDispatchError: Failed to dispatch orchestration command runtime-request.respond (answer:project-action:748f2449-c200-4077-b4b9-f1f0cc03a06b).
+  src/mcp/toolkits/project/createOnMachine.test.ts > studio_project_create on another machine 'local' creates it here: UnimplementedError: specweave-studio/project/ManagedProjectFolders: Unimplemented method "isScratch"
+  src/mcp/toolkits/project/createOnMachine.test.ts > studio_project_create's specweave (1396 AC-17) a new project starts with SpecWeave by default, and specweave:false leaves it out: UnimplementedError: specweave-studio/project/ManagedProjectFolders: Unimplemented method "isScratch"
+  src/mcp/toolkits/project/createOnMachine.test.ts > studio_project_create's specweave (1396 AC-17) a folder the create used as it is says it already existed: UnimplementedError: specweave-studio/project/ManagedProjectFolders: Unimplemented method "isScratch"
+  src/mcp/toolkits/project/createOnMachine.test.ts > studio_project_create's specweave (1396 AC-17) a folder used as it is says SpecWeave is set up only where it is on: UnimplementedError: specweave-studio/project/ManagedProjectFolders: Unimplemented method "isScratch"
+  src/mcp/toolkits/project/createOnMachine.test.ts > studio_project_create's specweave (1396 AC-17) a failed setup keeps the project and says why: UnimplementedError: specweave-studio/project/ManagedProjectFolders: Unimplemented method "isScratch"
+  src/mcp/toolkits/project/createOnMachine.test.ts > studio_project_create's specweave (1396 AC-17) a personal assistant is never given SpecWeave: UnimplementedError: specweave-studio/project/ManagedProjectFolders: Unimplemented method "isScratch"
+  src/provision/runner.test.ts > runProvision reads an fnm codex script's version with the agents' PATH, not a per-shell folder: AssertionError: expected 'user-action' to be 'kept-newer' // Object.is equality
+  src/mcp/toolkits/orchestrator/personalBoundary.test.ts > project and worktree tools guard the personal assistant studio_project_read serves Percy's own thread, a local client and code projects: Error: Service not found: specweave-studio/project/ManagedProjectFolders
+  src/assets/AssetAccess.test.ts > AssetAccess issues exact URLs for media and browser documents outside the workspace: Error: Test timed out in 120000ms.
+  src/assets/AssetAccess.test.ts > AssetAccess resolves home-relative media paths independently of the workspace: Error: Test timed out in 120000ms.
+  src/design/import/OfficeDocumentEdit.test.ts > document editor RPCs creates, opens, saves with a revision check and refuses a stale save: Error: Test timed out in 120000ms.
+Server shards: shard 2, 3, 4, 5, 6 failed in 1423s
 ```
 
 ## Acceptance criteria

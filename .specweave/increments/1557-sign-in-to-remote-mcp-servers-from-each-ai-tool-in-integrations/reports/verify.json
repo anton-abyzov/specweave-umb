@@ -1,9 +1,9 @@
 {
-  "ok": true,
+  "ok": false,
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2026-11-29T03:23:44.798Z",
+  "ranAt": "2026-12-01T18:16:45.252Z",
   "increment": "1557-sign-in-to-remote-mcp-servers-from-each-ai-tool-in-integrations",
   "commands": [
     {
@@ -32,7 +32,7 @@
     },
     {
       "cmd": "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\"",
-      "exit": 0,
+      "exit": 1,
       "cwd": "repositories/anton-abyzov/specwithcode",
       "source": "config testing.ownerCommands"
     }
