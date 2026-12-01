@@ -61,7 +61,7 @@ Out: anything that adds or loosens an auth path (held: `dd512d86c5`, pairing-lin
 - [ ] AC-15: On Windows, uninstall cleanup runs `%SystemRoot%\System32\cmd.exe` and `PING.EXE` by absolute path with cwd System32 and passes the runtime folder through the environment, not the command text; `taskkill` and `powershell` in group A's files run from System32 by absolute path.
 - [ ] AC-16: An MCP launch into an existing worktree starts in the registered worktree path that passed the check, not the caller's spelling (a symlink to it); a non-worktree path is still refused.
 - [ ] AC-17: An atomic save keeps the replaced file's mode (`0600` stays `0600`, `0644` stays `0644`) with owner read and write always kept (`0000` becomes `0600`), creates a missing file as `0600`, syncs the data before the rename and the folder after it (a folder sync that the platform refuses is ignored); Windows behaviour is unchanged.
-- [ ] AC-18: Moved to 1476 (the mode limit against the running turn needs group B's files).
+- Moved out: the former AC-18 (mode limit against the running turn, row `0d6fe2141a`) is 1476 AC-20; it needs group B's files.
 - [ ] AC-19: The local device hub starts with a token, and our proxy and hub calls send it; a request to the hub without it is refused. The embedded dashboard, its WebSockets and device actions keep working through our proxy, and the token never reaches a log.
 - [ ] AC-20: A request from a loopback peer carrying `X-Forwarded-For` records the socket address in client metadata (regression; already stricter than upstream).
 - [ ] AC-21: The binary atomic writer keeps the replaced file's mode, creates a missing file as `0600` and syncs data before the rename and the folder after it, as the text writer does.
