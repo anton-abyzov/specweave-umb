@@ -20,7 +20,7 @@ Out: the model manifest's defaults (Sonnet 5.5 keeps 200K as its default choice)
 
 - [ ] AC-01: A Claude session whose selected context window is 200K (Sonnet 5.5 by default, or 200K chosen on Opus 5.5) is opened with `autoCompactWindow` 200,000, so Claude Code compacts before 200K instead of at 400K.
 - [ ] AC-02: With 1M selected or default (Opus 5.5, Fable 5.2, Sonnet 5.5 with 1M), the app still passes its setting (400,000 by default), and a custom setting above the selected window is capped at that window.
-- [ ] AC-03: The context meter's window and "Compacts automatically at" figure equal the window and compaction point the session was opened with, on both the assistant-usage and the compaction-boundary updates.
+- [ ] AC-03: The context meter's window and "Compacts automatically at" figure equal the window and compaction point the session was opened with, on both the assistant-usage and the compaction-boundary updates. Known exceptions left as they are: `CLAUDE_CODE_AUTO_COMPACT_WINDOW` set in the environment above a 200K choice (Claude Code follows the variable), and "auto" with 200K chosen on a native-1M model (Claude Code picks its own point; the meter shows no threshold).
 - [ ] AC-04: Windows come from the catalog: Opus 4.8 and 4.7 show 1M, Opus 4.6 shows the chosen 200K or 1M, and a model the catalog does not size gets no enforced window ("auto" still passes nothing).
 
 ## Approach
@@ -53,4 +53,4 @@ Risk: default Sonnet 5.5 threads now compact near 200K instead of 400K. More com
 - AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.contextWindow.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.contextWindow.test.ts
 
 ### T-02 Merge and hand to the release
-- AC: AC-01, AC-02, AC-03, AC-04 | Files: none | Test: gh pr view --repo anton-abyzov/specwithcode --json state,mergeCommit
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: none | Test: GH_TOKEN="$(gh auth token --user anton-abyzov)" gh pr view 1164 --repo anton-abyzov/specwithcode --json state --jq '.state' | grep -qx MERGED
