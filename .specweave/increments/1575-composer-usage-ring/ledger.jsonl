@@ -1,4 +1,3 @@
 {"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:29.517Z","note":"session 0d55d5cd-b62f-4914-b8e0-9d55b90550d1","model":"claude-opus-5-5[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:29.535Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-01T01:49:29.553Z","evidence":"PR #1108 merged as 13db89200 (specwithcode main); recorded at close on m4\nHEAD 81aa063865","model":"claude-opus-5-5[1m]"}
-{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-01T04:46:04.012Z","note":"review by gemini-4-neon (google) at 13db892009: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-opus-5-5[1m]"}
