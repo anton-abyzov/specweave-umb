@@ -1,0 +1,15 @@
+{
+  "id": "1594-android-connect-push",
+  "uuid": "594f8ea9-0a10-4a6e-a4be-55a05e06aa6d",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-29T01:31:15.804Z",
+  "updated": "2026-11-29T04:16:38.540Z",
+  "lastActivity": "2026-11-29T04:16:38.540Z",
+  "title": "Android Connect account, phone approval and push",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-29T04:16:38.539Z",
+  "approvedAt": "2026-11-29T04:16:38.540Z"
+}
