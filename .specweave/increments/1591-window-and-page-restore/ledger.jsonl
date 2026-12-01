@@ -5,3 +5,4 @@
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-01T14:33:03.227Z","evidence":"PR #1175 merged d8cea89c3; reports/delivery.md\nHEAD c02f38fc9d","link":"https://github.com/anton-abyzov/specwithcode/pull/1175","model":"claude-opus-5-5[1m]"}
 {"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-01T14:33:04.162Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-01T14:33:04.163Z","evidence":"PR #1175 merged d8cea89c3; reports/delivery.md\nHEAD c02f38fc9d","link":"https://github.com/anton-abyzov/specwithcode/pull/1175","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"copilot@antons-macbook-m4max","at":"2026-12-01T14:44:10.757Z","note":"review by gemini-4-neon (google) at d8cea89c328a: fix first · reports/reviews/review-gemini-4-neon-1.md"}
