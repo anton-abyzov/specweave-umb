@@ -1,12 +1,15 @@
 {
   "id": "1588-v2-switchyard-reel",
   "uuid": "a5460603-9999-40f8-a9c2-66d7181cab17",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-01T06:04:43.755Z",
-  "updated": "2026-12-01T14:20:04.864Z",
-  "lastActivity": "2026-12-01T14:20:04.864Z",
+  "updated": "2026-12-01T14:34:42.353Z",
+  "lastActivity": "2026-12-01T14:34:42.353Z",
   "title": "V2 One coordinator, all your plans: Blender switchyard reel with the owner's avatar",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-01T14:34:42.352Z",
+  "approvedAt": "2026-12-01T14:34:42.353Z"
 }
