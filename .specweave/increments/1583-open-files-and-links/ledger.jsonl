@@ -11,3 +11,6 @@
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-01T00:22:31.484Z","evidence":"67943d553: MissingFileNotice.test 9 pass; screenshot reports/pr-b/3-file-not-found-open-from.png\nHEAD 84dafadf40","model":"claude-opus-5-5[1m]"}
 {"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-01T00:22:34.208Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-01T00:22:34.214Z","evidence":"grep -q opening-files-and-links /Users/anton/.specwithcode/m5/scratch/2026-11-30-open-files-and-links/specwithcode/docs/README.md → exit 0\nlog: .specweave/increments/1583-open-files-and-links/reports/task-T-06.txt\n67943d553 docs/user/opening-files-and-links.md\nHEAD 84dafadf40","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T00:27:52.567Z","note":"review by gpt-6.2-sol (openai) at 67943d553365: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T00:37:46.093Z","note":"review by gpt-6.2-sol (openai) at b40d831c0752: fix first · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T00:49:09.231Z","note":"review by gpt-6.2-sol (openai) at 078cb625545b: ship · reports/reviews/review-gpt-6.2-sol-3.md"}
