@@ -1,16 +1,18 @@
 {
   "id": "1589-pr-open-refusal-plain",
   "uuid": "7842b5bf-b1ac-47bd-96e8-8c0c095ec54d",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-01T06:12:23.848Z",
-  "updated": "2026-12-01T15:02:21.682Z",
-  "lastActivity": "2026-12-01T15:02:21.682Z",
+  "updated": "2026-12-01T16:07:45.916Z",
+  "lastActivity": "2026-12-01T16:07:45.916Z",
   "title": "A pull request the app cannot open says why and how to fix it in plain words",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-01T16:07:45.914Z",
+  "approvedAt": "2026-12-01T16:07:45.916Z"
 }
