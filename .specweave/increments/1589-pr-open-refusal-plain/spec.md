@@ -70,3 +70,15 @@ Rejected: rewriting `SourceControlProviderError.message` in contracts (shared by
 
 ### T-02 Plain cause and fix for a refused pull request
 - AC: AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/pullRequestOpenFailure.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/pullRequestOpenFailure.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadFinishActionService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadFinishActionService.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/sourceControl/GitHubCli.test.ts | Test: `cd repositories/anton-abyzov/specwithcode/apps/server && npx vp test run src/orchestration-v2/pullRequestOpenFailure.test.ts src/orchestration-v2/ThreadFinishActionService.test.ts src/sourceControl/GitHubCli.test.ts`
+
+### T-05 Name and never re-send the refused login behind a stale login list
+- AC: AC-01, AC-02, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/sourceControl/GitHubApi.ts, repositories/anton-abyzov/specwithcode/apps/server/src/sourceControl/GitHubApi.refusal.test.ts | Test: `cd repositories/anton-abyzov/specwithcode/apps/server && npx vp test run src/sourceControl/GitHubApi.test.ts src/sourceControl/GitHubApi.refusal.test.ts`
+
+### T-06 System notice rows wrap
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.test.tsx | Test: `cd repositories/anton-abyzov/specwithcode/apps/web && npx vp test run src/components/chat/MessagesTimeline.test.tsx src/session-logic.runtime-diagnostics.test.ts`
+
+### T-07 Retry a 404 write to the owner's private repository as the owner login
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/sourceControl/GitHubApi.ts, repositories/anton-abyzov/specwithcode/apps/server/src/sourceControl/GitHubApi.refusal.test.ts | Test: `cd repositories/anton-abyzov/specwithcode/apps/server && npx vp test run src/sourceControl/GitHubApi.refusal.test.ts`
+
+### T-08 Fresh login read drops owner tokens; plain "Resource not accessible" counts
+- AC: AC-02, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/sourceControl/GitHubCredentials.ts, repositories/anton-abyzov/specwithcode/apps/server/src/sourceControl/GitHubCredentials.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/sourceControl/gitHubWriteRefusal.ts, repositories/anton-abyzov/specwithcode/apps/server/src/sourceControl/GitHubApi.refusal.test.ts | Test: `cd repositories/anton-abyzov/specwithcode/apps/server && npx vp test run src/sourceControl/GitHubCredentials.test.ts src/sourceControl/GitHubApi.refusal.test.ts`
