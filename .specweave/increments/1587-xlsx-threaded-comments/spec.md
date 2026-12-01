@@ -26,7 +26,7 @@ Out: keeping comments through a save (see D-01); the landing-page wording (1586)
 
 1. `apps/server/src/design/import/xlsxImport.ts`: add "Threaded comments" when a part sits under `xl/threadedComments/`, or when `[Content_Types].xml` declares the threaded-comments content type (`application/vnd.ms-excel.threadedcomments+xml`) for a part elsewhere.
 2. `apps/server/src/design/import/fixtures/threaded-comments.xlsx`: Excel 365 output from JuliaData/XLSX.jl (MIT, `test/data/threaded_comments.xlsx`, commit `390662dfc`), with `threaded-comments.NOTICE.md` carrying the source and license.
-3. `apps/server/src/design/import/xlsxThreadedComments.test.ts`: reads the fixture as-is, a variant with the legacy comments and VML parts removed, and a persons-only variant, through `readXlsxWorkbook` and through `previewWorkbook` (what the editor reads), and checks `workbookEditState` gates the editor.
+3. `apps/server/src/design/import/xlsxThreadedComments.test.ts`: reads the fixture as-is, a variant with the legacy comments and VML parts removed, and a persons-only variant, through `readXlsxWorkbook` and through `previewWorkbook`, whose non-empty `unsupportedFeatures` is what keeps `HostWorkbookEditor` read-only until "Edit anyway".
 
 ## Decisions
 
@@ -41,4 +41,4 @@ Out: keeping comments through a save (see D-01); the landing-page wording (1586)
 ## Tasks
 
 ### T-01 Detect threaded comments in the xlsx loss check
-- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/design/import/xlsxImport.ts, repositories/anton-abyzov/specwithcode/apps/server/src/design/import/xlsxThreadedComments.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/design/import/fixtures/threaded-comments.xlsx, repositories/anton-abyzov/specwithcode/apps/server/src/design/import/fixtures/threaded-comments.NOTICE.md | Test: cd repositories/anton-abyzov/specwithcode/apps/server && npx vitest run src/design/import/xlsxThreadedComments.test.ts
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/design/import/xlsxImport.ts, repositories/anton-abyzov/specwithcode/apps/server/src/design/import/xlsxThreadedComments.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/design/import/fixtures/threaded-comments.xlsx, repositories/anton-abyzov/specwithcode/apps/server/src/design/import/fixtures/threaded-comments.NOTICE.md | Test: cd repositories/anton-abyzov/specwithcode/apps/server && corepack pnpm exec vp test run src/design/import/xlsxThreadedComments.test.ts
