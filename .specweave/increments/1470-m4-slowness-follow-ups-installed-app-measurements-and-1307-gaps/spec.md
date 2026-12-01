@@ -57,11 +57,11 @@ Measurements first (T-01), so the code work in T-02 targets what still misses on
 ## Decisions
 
 ### Asked
-- none
+- D-01: Validate upstream per-finder `extraIgnore` against the actual index walk, rescans and ignore precedence before adopting it. The owner accepted this approach on December 1, 2026. The app pins 0.9.4, stable 0.11.0 lacks the option, and the upstream nightly exposes it with zlob.
 ### Defaulted (change any before sw-do)
 - none
 ### Open
-- D-01: how to keep the index walk out of un-ignored folders: host fff in a child process with a private global ignore file, an upstream exclude option, or an in-tree `.ignore` (carried from 1307 D-01 and 1305 D-06).
+- none
 
 ## Tasks
 
