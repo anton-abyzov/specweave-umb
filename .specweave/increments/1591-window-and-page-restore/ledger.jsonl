@@ -39,3 +39,4 @@
 {"t":"T-17","e":"done","by":"cli@antons-macbook-m4max","at":"2026-12-01T20:41:20.119Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1196 merged as e6c82ace998419d7e4fecea5a213911551dbb1bd\nHEAD 9cc380fe3b"}
 {"t":"T-18","e":"claim","by":"cli@antons-macbook-m4max","at":"2026-12-01T20:41:21.004Z"}
 {"t":"T-18","e":"done","by":"cli@antons-macbook-m4max","at":"2026-12-01T20:41:21.005Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1196 merged as e6c82ace998419d7e4fecea5a213911551dbb1bd; targeted web tests passed 17/17\nHEAD 9cc380fe3b"}
+{"t":"*","e":"note","by":"copilot@antons-macbook-m4max","at":"2026-12-02T05:04:59.417Z","note":"review by gemini-4-neon (google) at e6c82ace9984: ship · reports/reviews/review-gemini-4-neon-5.md"}

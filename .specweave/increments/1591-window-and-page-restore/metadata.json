@@ -1,16 +1,18 @@
 {
   "id": "1591-window-and-page-restore",
   "uuid": "8f5891e4-537e-44cb-9d90-a46dd00fa363",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-01T14:07:16.576Z",
-  "updated": "2026-12-01T20:41:21.005Z",
-  "lastActivity": "2026-12-01T20:41:21.005Z",
+  "updated": "2026-12-02T05:05:30.181Z",
+  "lastActivity": "2026-12-02T05:05:30.181Z",
   "title": "Window state and the last open page come back after an update restart",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-02T05:05:30.180Z",
+  "approvedAt": "2026-12-02T05:05:30.181Z"
 }
