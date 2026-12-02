@@ -1,0 +1,12 @@
+{
+  "id": "1601-claude-400k-autocompact-default",
+  "uuid": "8ff24cb4-713e-4763-90f9-677f792d9779",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-02T05:10:44.420Z",
+  "updated": "2026-12-02T05:10:44.420Z",
+  "lastActivity": "2026-12-02T05:10:44.420Z",
+  "title": "Claude Code's 400K auto-compact default: honest wording and a working opt-out to the full 1M",
+  "project": "specweave-umb"
+}
