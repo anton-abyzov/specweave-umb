@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-02T18:56:48.760Z",
-  "updated": "2026-12-02T19:21:10.833Z",
-  "lastActivity": "2026-12-02T19:21:10.833Z",
+  "updated": "2026-12-02T19:42:51.850Z",
+  "lastActivity": "2026-12-02T19:42:51.850Z",
   "title": "Quieter notice when project folders are behind origin",
   "project": "specweave-umb",
   "repositories": [
