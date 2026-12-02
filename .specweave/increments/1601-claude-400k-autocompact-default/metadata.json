@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-02T05:10:44.420Z",
-  "updated": "2026-12-02T05:24:07.585Z",
-  "lastActivity": "2026-12-02T05:24:07.585Z",
+  "updated": "2026-12-02T05:28:52.936Z",
+  "lastActivity": "2026-12-02T05:28:52.936Z",
   "title": "Claude Code's 400K auto-compact default: honest wording and a working opt-out to the full 1M",
   "project": "specweave-umb",
   "repositories": [
