@@ -42,6 +42,7 @@ Out:
 
 ### Asked
 - D-01: One channel → yes. Stable only, released as soon as ready, daily by default and faster when needed (owner, November 30, 2026, 1:35 PM EST, via the coordinator).
+- D-04: T-01's test "PR CI green with the `windows-tests` label" was not met on #1109: 7 Windows jobs failed. Owner's answer on the decision card, December 2, 2026: "Accept and close". The 187 failing tests also failed on `main` before the merge (run 46595031650, matched by file and full test name), so they are accepted as failures #1109 did not cause. They stay broken on `main`. The two npm-retry findings are not covered by this approval and stay open as follow-ups.
 ### Defaulted (change any before sw-do)
 - D-02: "Ready" means complete, with all 4 manifests attached. Promotion runs automatically when the Windows and Linux attach finishes.
 - D-03: A saved Insiders choice is read as Stable. Downgrades are refused, so a machine with a newer build stays on it until Stable catches up.
