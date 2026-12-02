@@ -3,3 +3,16 @@
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T19:10:39.472Z","note":"review by gpt-6.2-sol (openai) at aba852611ac6: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T19:11:10.565Z","note":"review by gpt-6.2-sol (openai) at aba852611ac6: fix first · reports/reviews/review-gpt-6.2-sol-2.md"}
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:11:35.970Z","evidence":"PR anton-abyzov/specweave#2334 merged f6c3969a5; deploy run 46490276360; live grep insiders = 0 on /code/download/, /code/, /; reports/t02-website-live-check.md\nHEAD 073446dda8","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T19:15:43.438Z","note":"review by gpt-6.2-sol (openai) at aba852611ac6: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T06:20:58.396Z","note":"review by gpt-6.2-sol (openai) at 89acb5969e61: fix first · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T06:48:53.484Z","note":"review by gpt-6.2-sol (openai) at 641f4e9e238c: fix first · reports/reviews/review-gpt-6.2-sol-5.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T07:00:31.808Z","note":"review by gpt-6.2-sol (openai) at 371a12b8a5c9: fix first · reports/reviews/review-gpt-6.2-sol-6.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T07:10:56.981Z","note":"review by gpt-6.2-sol (openai) at 50bd7553b846: fix first · reports/reviews/review-gpt-6.2-sol-7.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T07:18:15.430Z","note":"review by gpt-6.2-sol (openai) at 984d42fd1f1e: ship · reports/reviews/review-gpt-6.2-sol-8.md"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-02T15:27:26.269Z","note":"session 06511651-0dfa-49ca-b883-a0c7ce385d44","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-02T15:27:26.271Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-02T15:27:27.103Z","evidence":"PR anton-abyzov/specwithcode#1109 merged 1b238fcfc3 (head 984d42fd1f, review-8 ship); 25 checks pass, 7 Windows jobs fail on tests that also fail on main before the merge; desktop update tests 88 pass on the merge commit; released v1.1.11\nHEAD 210c574eff","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-02T15:27:27.927Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-02T15:27:28.800Z","evidence":"grep -ci insiders .specweave/release/README.md = 0; 1566 D-07; decision_one_release_channel and 3 memories updated\nHEAD 210c574eff","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-02T15:27:29.649Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-02T15:37:44.368Z","evidence":"v1.1.11 isPrerelease false, promoted by train run 46613092754; M5 1.1.17, m1 1.1.16 stable, linux-mini server 1.1.17; m4, m3, win not read\nHEAD a2b8327e80","model":"claude-opus-5-5[1m]"}

@@ -5,12 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-30T18:39:49.272Z",
-  "updated": "2026-11-30T19:11:35.970Z",
-  "lastActivity": "2026-11-30T19:11:35.970Z",
+  "updated": "2026-12-02T15:37:44.368Z",
+  "lastActivity": "2026-12-02T15:37:44.368Z",
   "title": "Retire the Insiders track: one Stable channel, released as soon as ready",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specweave",
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {}
 }
