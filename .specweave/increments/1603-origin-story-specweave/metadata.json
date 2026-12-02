@@ -1,0 +1,12 @@
+{
+  "id": "1603-origin-story-specweave",
+  "uuid": "b23faca9-0db0-4371-84b4-04586935778d",
+  "status": "active",
+  "type": "refactor",
+  "priority": "P1",
+  "created": "2026-12-02T18:40:22.298Z",
+  "updated": "2026-12-02T18:40:22.298Z",
+  "lastActivity": "2026-12-02T18:40:22.298Z",
+  "title": "SpecWithCode's origin story is SpecWeave: remove every statement that it started from T3 Code",
+  "project": "specweave-umb"
+}
