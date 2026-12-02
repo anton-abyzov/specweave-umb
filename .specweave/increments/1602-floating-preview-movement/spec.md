@@ -30,6 +30,7 @@ Out: the right panel itself and its tabs; the separate-window (native picture-in
 - [ ] AC-06: With the bar's handle focused, arrow keys move the panel 16 px, Shift plus arrows resize it 16 px, and both stop at the same limits as the pointer. Double-click on the bar returns the default size and place.
 - [ ] AC-07: Dock, pop out to a separate window and Close keep working from the bar, with their accessible names unchanged.
 - [ ] AC-08: A headless check drives real drags, resizes and keys through the production layout and store at chat widths on both sides of the old limit, with landscape and portrait sources, in light and dark, and saves screenshots. Unit tests cover the layout rules.
+- [ ] AC-09: "Jump to latest" does not sit under the panel: it moves into the wider free part of the chat lane, or just above the panel when neither side has room, and stays above every card attached to the message box while a preview floats.
 
 ## Approach
 
@@ -40,7 +41,7 @@ Out: the right panel itself and its tabs; the separate-window (native picture-in
 
 Rejected: keeping the chat-lane stop and only fixing the narrow case (the panel would still refuse half the window with no visible reason); a hover-only toolbar (an earlier version hid Dock that way and people lost the way back).
 
-Risk: the real Electron guest cannot be driven headless here. The shield and capture handling are checked against DOM content only; whether a guest page ever took the pointer in the desktop app is not proven either way.
+Proof limit: the full desktop app was not driven. A real Electron 44 `<webview>` with a PDF, placed by the production positioning function in a window never shown, proves alignment under the bar, the drag over the guest and Escape after guest focus (`reports/evidence-electron-guest/`). The production `HostedBrowserWebview` component itself, and whether a guest's own listeners see moves during a drag, are not proven.
 
 ## Decisions
 
@@ -51,6 +52,7 @@ Risk: the real Electron guest cannot be driven headless here. The shield and cap
 - D-02: One design for every source: a 28 px title bar above the content. Device players get the bar too; the Android phone radius now rounds the content, not the whole frame.
 - D-03: No snapping to corners. Double-click on the bar is the one "put it back" gesture.
 - D-04: "Jump to latest" under the panel is left alone; the panel can now be moved off it.
+- D-05: Chat reflows live during a drag. Holding the chat lane until release was tried and removed after review: it made the panel either jump on release or cover the message box mid-drag.
 ### Open
 - none
 
@@ -67,3 +69,6 @@ Risk: the real Electron guest cannot be driven headless here. The shield and cap
 
 ### T-04 Headless fixture on the real layout and store
 - AC: AC-08 | Files: [repositories/anton-abyzov/specwithcode/apps/web/tests/floating-preview/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/floating-preview/verify.mjs] | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp build --config apps/web/tests/floating-preview/vite.config.ts && node apps/web/tests/floating-preview/verify.mjs
+
+### T-05 Jump to latest moves clear of the panel
+- AC: AC-09 | Files: [repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/jumpToLatestPlacement.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/jumpToLatestPlacement.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/JumpToLatestButton.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/composerFooterLayout.ts] | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/chat/jumpToLatestPlacement.test.ts src/components/composerFooterLayout.test.ts

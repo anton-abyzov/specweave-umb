@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-02T18:35:26.089Z",
-  "updated": "2026-12-02T18:35:26.089Z",
-  "lastActivity": "2026-12-02T18:35:26.089Z",
+  "updated": "2026-12-02T20:04:06.616Z",
+  "lastActivity": "2026-12-02T20:04:06.616Z",
   "title": "Floating preview: move, resize, dock and pop out without getting stuck",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
