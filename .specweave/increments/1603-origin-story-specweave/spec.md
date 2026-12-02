@@ -44,6 +44,10 @@ Out: rewriting git history; editing or deleting published posts, releases, video
 
 Rejected: keeping `UPSTREAM.md` with softer wording (still a root file whose name and content state the origin); deleting the bundle file too (breaks updates from older installers); moving the port lists into the umbrella (it is a public repository).
 
+Brand audit note (December 2, 2026): the audit's one failing check, "Reviewed fixture bytes changed: apps/server/src/orchestration-v2/testkit/fixtures/delegated_task_status/codex_transcript.ndjson", is not caused by this increment. The reviewer ran the audit on the commit before PR 1199 and it already failed there (`reports/reviews/review-gpt-6.2-sol-1.md`). It needs its own fix.
+
+Review follow-up (December 2, 2026): project memory `project_product_identity.md` line 77 said the product has "no roots to T3 in its history or its text", a false opposite. Reworded to a rule about how new changes are made (revision 3). The other memory files were searched and hold no such denial.
+
 Risk: `patches/dbus-next@0.10.2.patch` has a code comment naming T3 Code. It is byte-pinned to the reference tree and hashed in the lockfile. Left as is and listed for the owner.
 
 ## Decisions
@@ -56,7 +60,8 @@ Risk: `patches/dbus-next@0.10.2.patch` has a code comment naming T3 Code. It is 
 - D-03 Past increment records, reports and vault notes are listed, not edited (coordinator's default).
 - D-04 Unsent 1592 drafts are edited because agents would reuse them (my default).
 ### Open
-- D-05 What to answer when someone asks "Isn't this T3 Code?" (owner). No approved answer exists that is neither a mention nor a false denial.
+- D-05 What to answer when someone asks "Isn't this T3 Code?": default set by the coordinator on December 2, 2026: keep "ask the owner first". Accelerator drafts and sent emails are left alone.
+- D-07 Old published posts and the public umbrella records (owner; pending on a card in the coordinator). The increment stays open until answered.
 - D-06 The umbrella repository is public and 36 increment folders name the origin in titles and reports (owner).
 
 ## Tasks
