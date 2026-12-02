@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-02T18:56:48.760Z",
-  "updated": "2026-12-02T18:56:48.761Z",
-  "lastActivity": "2026-12-02T18:56:48.761Z",
+  "updated": "2026-12-02T19:21:10.833Z",
+  "lastActivity": "2026-12-02T19:21:10.833Z",
   "title": "Quieter notice when project folders are behind origin",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
