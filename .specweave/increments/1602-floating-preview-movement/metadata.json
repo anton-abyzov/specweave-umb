@@ -1,0 +1,12 @@
+{
+  "id": "1602-floating-preview-movement",
+  "uuid": "7d63de3e-d709-4673-9028-d12d469f355a",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-02T18:35:26.089Z",
+  "updated": "2026-12-02T18:35:26.089Z",
+  "lastActivity": "2026-12-02T18:35:26.089Z",
+  "title": "Floating preview: move, resize, dock and pop out without getting stuck",
+  "project": "specweave-umb"
+}
