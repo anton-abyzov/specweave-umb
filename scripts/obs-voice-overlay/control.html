@@ -1,0 +1,12 @@
+<!doctype html><meta charset=utf-8><title>Voice overlay</title><style>
+body{margin:0;padding:10px;background:#1f2126;color:#eee;font:13px -apple-system,sans-serif}
+button{display:block;width:100%;margin:0 0 6px;padding:9px;border:1px solid #4a4d55;border-radius:7px;background:#30333a;color:#eee;font:inherit;text-align:left;cursor:pointer}
+button.on{background:#d9622f;border-color:#ff9a68;font-weight:600}#s{color:#b9bcc4;margin-top:6px}</style>
+<button data-m=off>Off</button><button data-m=glow>Glow only</button>
+<button data-m=dictation>Captions while dictating</button><button data-m=always>Captions always</button><div id=s></div><script>
+const S=document.getElementById('s'),B=[...document.querySelectorAll('button')];
+B.forEach(x=>x.onclick=()=>fetch('/mode?'+x.dataset.m,{method:'POST',headers:{'X-Overlay':'1'}}));
+const e=new EventSource('/events');e.onmessage=m=>{const s=JSON.parse(m.data);B.forEach(x=>x.classList.toggle('on',x.dataset.m===s.mode));
+S.textContent=s.error||(s.dictating?'Dictating. ':'')+(s.mic?'Microphone open. '+(s.speaking?'Hearing you.':'Quiet.'):'Microphone closed.')};
+e.onerror=()=>{S.textContent='Helper is not running.';B.forEach(x=>x.classList.remove('on'))};
+</script>
