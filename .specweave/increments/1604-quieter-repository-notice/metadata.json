@@ -1,0 +1,15 @@
+{
+  "id": "1604-quieter-repository-notice",
+  "uuid": "3f78adc3-d08d-47aa-a8a5-c02a122e8f46",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-02T18:56:48.760Z",
+  "updated": "2026-12-02T21:51:31.068Z",
+  "lastActivity": "2026-12-02T21:51:31.068Z",
+  "title": "Quieter notice when project folders are behind origin",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
