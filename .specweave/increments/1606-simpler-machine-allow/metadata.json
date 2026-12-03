@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-03T05:48:30.155Z",
-  "updated": "2026-12-03T05:48:30.155Z",
-  "lastActivity": "2026-12-03T05:48:30.155Z",
+  "updated": "2026-12-03T06:30:31.941Z",
+  "lastActivity": "2026-12-03T06:30:31.941Z",
   "title": "Allowing a machine to start work takes two presses and says what happened",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
