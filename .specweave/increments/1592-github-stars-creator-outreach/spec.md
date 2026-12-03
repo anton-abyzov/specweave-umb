@@ -33,6 +33,8 @@ Added December 1, 2026 (D-05): a list of 100 or more YouTube videos and X posts 
 - [ ] AC-07: A personalised message exists for each creator with a public business contact; every message sent is logged in `reports/outreach-log.md` with date, recipient route and status; unsent drafts are marked as drafts with the reason.
 - [ ] AC-09: `reports/engagement-targets.md` lists 100 or more YouTube videos and X posts, each with link, audience and a comment-fit mark.
 - [ ] AC-10: Every public reply is logged in `reports/outreach-log.md` with its target, its own link and visibility status; `reports/report.md` states counts, account warnings and a ranked paid shortlist.
+- [ ] AC-11: `reports/strategy-100-stars.md` matches every star burst to dated events, separates likely from proven causes, and gives each bet a date, an owner and a star estimate with checkpoints.
+- [ ] AC-12: The steps that need no approval are started and logged in `reports/outreach-log.md`; the held items are finished in `reports/launch/` and put to the owner in one question card.
 - [ ] AC-08: `reports/report.md` gives the diagnosis, what shipped and what was sent, and a paid shortlist with prices and a recommended budget for the owner's decision.
 
 ## Approach
@@ -50,6 +52,7 @@ Risks: list maintainers closing self-submissions (one closed already, Engineerin
 
 ### Asked
 - D-01 Outreach to creators → approved by the owner on December 1, 2026 (personal, logged, no mass blasts, no Instagram DMs).
+- D-06 Goal of 100 stars → asked by the owner on December 3, 2026: start unpaid, unposted work without asking; new public posts and videos, Show HN, paid promotion and contact with Theo or the T3 Code team each wait for the owner's yes.
 ### Defaulted (change any before sw-do)
 - D-02 Paid sponsorship → shortlist only, no spend without the owner.
 - D-03 Gmail not connected for this project → draft every message, report the setup step.
@@ -89,3 +92,9 @@ Risks: list maintainers closing self-submissions (one closed already, Engineerin
 
 ### T-10 Public replies, log and engagement report
 - AC: AC-10 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md, .specweave/increments/1592-github-stars-creator-outreach/reports/report.md | Test: grep -c "x.com/aabyzov/status/" .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md
+
+### T-11 Strategy to 100 stars
+- AC: AC-11 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/strategy-100-stars.md | Test: grep -c "Expected stars" .specweave/increments/1592-github-stars-creator-outreach/reports/strategy-100-stars.md
+
+### T-12 Start the unpaid steps and prepare the held ones
+- AC: AC-12 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md, .specweave/increments/1592-github-stars-creator-outreach/reports/launch/posts.md, repositories/anton-abyzov/specwithcode/README.zh-CN.md | Test: grep -c "ruanyf/weekly/issues/14227" .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md
