@@ -1,0 +1,12 @@
+{
+  "id": "1606-simpler-machine-allow",
+  "uuid": "631bc6eb-242f-4113-a2e2-cc3c8d8c968d",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-03T05:48:30.155Z",
+  "updated": "2026-12-03T05:48:30.155Z",
+  "lastActivity": "2026-12-03T05:48:30.155Z",
+  "title": "Allowing a machine to start work takes two presses and says what happened",
+  "project": "specweave-umb"
+}
