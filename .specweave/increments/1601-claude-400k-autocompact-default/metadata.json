@@ -1,17 +1,19 @@
 {
   "id": "1601-claude-400k-autocompact-default",
   "uuid": "8ff24cb4-713e-4763-90f9-677f792d9779",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-02T05:10:44.420Z",
-  "updated": "2026-12-02T15:35:16.316Z",
-  "lastActivity": "2026-12-02T15:35:16.316Z",
+  "updated": "2026-12-03T02:29:09.049Z",
+  "lastActivity": "2026-12-03T02:29:09.049Z",
   "title": "Claude Code's 400K auto-compact default: honest wording and a working opt-out to the full 1M",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specweave",
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-03T02:29:09.047Z",
+  "approvedAt": "2026-12-03T02:29:09.049Z"
 }
