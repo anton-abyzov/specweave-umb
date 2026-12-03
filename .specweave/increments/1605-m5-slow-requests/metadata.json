@@ -1,0 +1,15 @@
+{
+  "id": "1605-m5-slow-requests",
+  "uuid": "cc9c1705-a243-47b2-982e-45aa339ec588",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-02T19:28:44.838Z",
+  "updated": "2026-12-03T04:55:49.688Z",
+  "lastActivity": "2026-12-03T04:55:49.688Z",
+  "title": "M5 slow to answer: the service spawns fewer Git processes and re-reads less while the machine is busy",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
