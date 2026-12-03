@@ -10,10 +10,10 @@ In: a local helper on M5, an overlay page, an OBS dock with an off switch, brows
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The glow turns on while Wispr Flow has the microphone open, and off after, without any text leaving Wispr's data.
-- [ ] AC-02: Captions are off whenever the helper starts or OBS disconnects; when on, words appear live from the Shure mic through Apple's on-device recognition, and the mic is closed in the off and glow modes.
-- [ ] AC-03: Each listed webcam scene has a glow and a caption source placed against its real camera frame.
-- [ ] AC-04: OBS scene collection and profile are backed up and the restore step is written down.
+- [x] AC-01: The glow turns on while Wispr Flow has the microphone open, and off after, without any text leaving Wispr's data.
+- [x] AC-02: Captions are off whenever the helper starts or OBS disconnects; when on, words appear live from the Shure mic through Apple's on-device recognition, and the mic is closed in the off and glow modes.
+- [x] AC-03: Each listed webcam scene has a glow and a caption source placed against its real camera frame.
+- [x] AC-04: OBS scene collection and profile are backed up and the restore step is written down.
 
 ## Approach
 

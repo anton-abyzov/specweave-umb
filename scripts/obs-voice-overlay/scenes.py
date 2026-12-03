@@ -1,47 +1,83 @@
 # /// script
-# dependencies=["websockets"]
+# dependencies=["websockets","pillow"]
 # ///
-"""Add the voice overlay to the webcam scenes of a running, idle OBS.
-uv run scenes.py           add or update    --remove  take them out    --check  verify
-Stores no screenshots. Rectangles are the visible camera frames on the 4096x2304 canvas."""
+"""Place the glow and captions from each scene's own camera settings (OBS open and idle).
+uv run scenes.py  rebuild    --plan  show    --check  verify    --remove  take out
+Reads position, scale, bounds, crop and enabled Crop and Mask filters. Saves no screenshots."""
 import sys
+from urllib.parse import urlencode
+from PIL import Image
 from obsws import O
-PIP=(3320,1326,651,801,48); BASE='http://127.0.0.1:47811/overlay?'
-# scene: (glow x,y,w,h,radius or None for full frame), (caption x,y,w,h,align)
-S={n:(PIP,(1640,1927,1600,200,'right')) for n in('M4 + iPhone16','M1 + iPhone16','Minisforum + iPhone16','M5 + iPhone16','M4 Built-in + iPhone16','StudioDisplay')}
-S.update({'StudioDisplay ScreenSharing':((3394,1166,702,852,0),(1714,1818,1600,200,'right')),
- 'Studio_Face':((3388,940,620,880,0),(1248,2064,1600,200,'center')),
- 'Scene':((3361,1560,333,593,28),(1681,1953,1600,200,'right')),
- 'PS5 Remote Window':((3147,1749,901,507,0),(1467,2056,1600,200,'right')),
- 'All 4 Screens':((2150,1152,1843,1152,0),(2271,2084,1600,200,'center')),
- # 'Vertical Screen Share' nests this scene, so it inherits both.
- 'iPhone16':(None,(1248,2064,1600,200,'center'))})
-def plan():
-    for sc,(g,c) in S.items():
-        if g:
-            x,y,w,h,r=g; yield sc,f'Voice Glow {w}x{h}',f'part=glow&r={r}',w+80,h+80,x-40,y-40
-        else: yield sc,'Voice Glow Full','part=glow&full=1',4096,2304,0,0
-        x,y,w,h,a=c; yield sc,f'Voice Caption {a}',f'part=caption&align={a}',w,h,x,y
+CW,CH=4096,2304; PAD=70; BASE='http://127.0.0.1:47811/overlay?'
+CAMERA=(1920,1080) # a closed camera reports 0x0; every camera used here is 1080p
+SCENES={n:'Video Capture Device' for n in('M4 + iPhone16','M1 + iPhone16','Minisforum + iPhone16','M5 + iPhone16','M4 Built-in + iPhone16')}
+SCENES.update({'StudioDisplay':'Video Capture StudioDisplay','StudioDisplay ScreenSharing':'Studio Display','Studio_Face':'Studio Display',
+ 'Scene':'Macbook Capture Device','PS5 Remote Window':'Camera Quadrant','All 4 Screens':'Camera Quadrant',
+ 'iPhone16':'Video Capture Device Full','Vertical Screen Share':'iPhone16'})
+def mask(path):
+    """Visible rectangle and corner radius of a mask image."""
+    m=Image.open(path).convert('L').point(lambda v:255*(v>127)); x0,y0,x1,y1=m.getbbox()
+    k=next(k for k in range(400) if m.getpixel((x0+k,y0+k)))
+    return (x0,y0,x1,y1),round(k/0.2929),m.size
+def frame(o,scene,src):
+    item=[i for i in o('GetSceneItemList',sceneName=scene)['sceneItems'] if i['sourceName']==src and i['sceneItemEnabled']][-1]
+    t=item['sceneItemTransform']; assert t['rotation']==0 and t['alignment']==5,(scene,'unsupported rotation or alignment')
+    sw,sh=(CW,CH) if src in SCENES else CAMERA
+    vis,r,off=(0,0,sw,sh),0,(0,0)
+    for f in o('GetSourceFilterList',sourceName=src)['filters']:
+        s=f['filterSettings']
+        if not f['filterEnabled']: continue
+        if f['filterKind'].startswith('crop_filter'):
+            assert not any(s.get(k) for k in('left','top','right','bottom','cx','cy')),(src,'crop filter needs support')
+        if f['filterKind'].startswith('mask_filter') and s.get('image_path'):
+            vis,r,size=mask(s['image_path']); assert size==(sw,sh),(src,'mask size differs from camera')
+    # Crop to what the scene item shows; corners stay round only where the crop leaves the mask edge.
+    c=(t['cropLeft'],t['cropTop'],sw-t['cropRight'],sh-t['cropBottom'])
+    v=(max(vis[0],c[0]),max(vis[1],c[1]),min(vis[2],c[2]),min(vis[3],c[3]))
+    if any(abs(a-b)>2 for a,b in zip(v,vis)): r=0
+    w,h=c[2]-c[0],c[3]-c[1]; x,y,sx,sy=t['positionX'],t['positionY'],t['scaleX'],t['scaleY']
+    if t['boundsType']=='OBS_BOUNDS_SCALE_INNER':
+        sx=sy=min(t['boundsWidth']/w,t['boundsHeight']/h); x+=(t['boundsWidth']-w*sx)/2; y+=(t['boundsHeight']-h*sy)/2
+    else: assert t['boundsType']=='OBS_BOUNDS_NONE',(scene,t['boundsType'])
+    q=[x+(v[0]-c[0])*sx,y+(v[1]-c[1])*sy,x+(v[2]-c[0])*sx,y+(v[3]-c[1])*sy]
+    q=[round(a) for a in(max(q[0],0),max(q[1],0),min(q[2],CW),min(q[3],CH))]
+    return q[0],q[1],q[2]-q[0],q[3]-q[1],round(r*sx)
+def plan(o):
+    for sc,src in SCENES.items():
+        x,y,w,h,r=frame(o,sc,src); only={'only':sc} if sc in('iPhone16','Vertical Screen Share') else {}
+        l,t,rr,bb=max(x-PAD,0),max(y-PAD,0),min(x+w+PAD,CW),min(y+h+PAD,CH)
+        g=dict(part='glow',x=x-l,y=y-t,w=w,h=h,r=r,**only)
+        yield sc,f'Voice Glow {w}x{h} r{r}'+(' '+sc if only else ''),g,rr-l,bb-t,l,t,(x,y,w,h,r)
+        W,H=1700,200
+        if w>1800: cx,cy,a=x+(w-W)//2,y+h-H-40,'center'      # large frame: inside, low
+        elif sc=='Studio_Face': cx,cy,a=(CW-W)//2-400,CH-H-40,'center'
+        elif sc=='Vertical Screen Share': cx,cy,a=x+(w-W)//2,y+h+30,'center'
+        else: cx,cy,a=x-W-40,y+h-H+20,'right'                # small frame: beside it, bottoms level
+        yield sc,f'Voice Caption {a}'+(' '+sc if only else ''),dict(part='caption',align=a,**only),W,H,cx,cy,None
 def main():
     o=O(); arg=(sys.argv[1:] or [''])[0]
     if o('GetStreamStatus')['outputActive'] or o('GetRecordStatus')['outputActive']: sys.exit('OBS is streaming or recording; nothing changed')
-    inputs={i['inputName'] for i in o('GetInputList',inputKind='browser_source')['inputs']}
-    if arg=='--remove':
+    if arg=='--idle': return
+    if arg=='--plan':
+        for p in plan(o):
+            if p[-1]: print(p[0],p[-1])
+        return
+    P=list(plan(o)); inputs={i['inputName'] for i in o('GetInputList',inputKind='browser_source')['inputs']}
+    if arg!='--check':
         for n in inputs:
             if n.startswith('Voice '): o('RemoveInput',inputName=n)
-        return print('removed')
-    bad=0
-    for sc,n,u,w,h,x,y in plan():
-        items={i['sourceName']:i for i in o('GetSceneItemList',sceneName=sc)['sceneItems']}
+        if arg=='--remove': return print('removed')
+        import time; time.sleep(2)
+    made=set(); bad=0
+    for sc,n,u,w,h,x,y,_ in P:
+        url=BASE+urlencode(u)
         if arg=='--check':
-            t=items.get(n,{}).get('sceneItemTransform',{}); ok=n in items and items[n]['sceneItemEnabled'] and (t['positionX'],t['positionY'])==(x,y)
+            its=[i for i in o('GetSceneItemList',sceneName=sc)['sceneItems'] if i['sourceName']==n]
+            ok=len(its)==1 and its[0]['sceneItemEnabled'] and (its[0]['sceneItemTransform']['positionX'],its[0]['sceneItemTransform']['positionY'])==(x,y) and o('GetInputSettings',inputName=n)['inputSettings']['url']==url
             bad+=not ok; print('ok  ' if ok else 'FAIL',sc,'|',n); continue
-        # Closed when hidden, so only the scene on screen holds connections.
-        st=dict(url=BASE+u,width=w,height=h,fps_custom=True,fps=30,shutdown=True,restart_when_active=False,css='',reroute_audio=False)
-        if n in items: i=items[n]['sceneItemId']; o('SetInputSettings',inputName=n,inputSettings=st)
-        elif n in inputs: i=o('CreateSceneItem',sceneName=sc,sourceName=n)['sceneItemId']
-        else: i=o('CreateInput',sceneName=sc,inputName=n,inputKind='browser_source',inputSettings=st)['sceneItemId']; inputs.add(n)
+        st=dict(url=url,width=w,height=h,fps_custom=True,fps=30,shutdown=True,restart_when_active=False,css='',reroute_audio=False)
+        i=(o('CreateSceneItem',sceneName=sc,sourceName=n) if n in made else o('CreateInput',sceneName=sc,inputName=n,inputKind='browser_source',inputSettings=st))['sceneItemId']; made.add(n)
         o('SetSceneItemTransform',sceneName=sc,sceneItemId=i,sceneItemTransform=dict(positionX=x,positionY=y))
     if bad: sys.exit(f'{bad} wrong')
     print('checked' if arg else 'applied')
-main()
+if __name__=='__main__': main()

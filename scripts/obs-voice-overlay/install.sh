@@ -44,6 +44,8 @@ if [ "${1:-}" = --self-test ]; then
   grep -q '"mode":"glow"' "$t/end"
   echo "self-test passed"; exit 0
 fi
+# Never restart the helper under a live stream or recording.
+if pgrep -xq OBS; then uv run -q "$here/scenes.py" --idle || { echo "OBS is live or could not be checked; nothing changed"; exit 1; }; fi
 launchctl bootout "gui/$UID/$label" 2>/dev/null || true
 build "$app"
 cat > "$plist" <<P
