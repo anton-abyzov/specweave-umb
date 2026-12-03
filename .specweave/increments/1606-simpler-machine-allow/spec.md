@@ -48,19 +48,21 @@ Risk: the row press now leads to a grant dialog, so a stray press shows a dialog
 ### Defaulted (change any before sw-do)
 - D-02 The row press uses the level selected in the step, Full access unless changed there. The confirm dialog names the level.
 - D-03 The outgoing Set up… and Change… stay focus-only: they open a step with choices to make.
+- D-04 (from review round 1) The grants are read again when one ends by itself and when the window comes back into view, so an open card never keeps "until" a date already passed. Reads after the first back off (5 s, 30 s, 2 min, 10 min) and stop, per grant.
+- D-05 The owner approved a fourth review round on December 3, 2026 ("Run round 4, then merge").
 ### Open
-- none
+- Follow-ups from review, low, not in this increment: English bodies inside failure toasts in other languages; a failure announced by both the inline alert and the toast; `nextGrantEndIn` is used only by its test.
 
 ## Tasks
 
 ### T-01 Row Allow… runs the allow step
-- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineCardDirections.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings.allowPress.test.tsx | Test: cd apps/web && pnpm exec vitest run src/components/settings/MachinesSettings.allowPress.test.tsx
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineCardDirections.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings.test.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && env -u ELECTRON_RUN_AS_NODE corepack pnpm exec vp test run --project unit src/components/settings/MachinesSettings.test.tsx
 
 ### T-02 Toast after the grant succeeds or fails
-- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/IncomingWorkerSetup.tsx | Test: cd apps/web && pnpm exec vitest run src/components/settings/MachinesSettings.allowPress.test.tsx
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/IncomingWorkerSetup.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && env -u ELECTRON_RUN_AS_NODE corepack pnpm exec vp test run --project unit src/components/settings/MachinesSettings.test.tsx src/components/settings/IncomingWorkerSetup.test.tsx
 
 ### T-03 Lines say when access ends or that it renews
-- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machineDirections.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machineDirections.logic.test.ts | Test: cd apps/web && pnpm exec vitest run src/components/settings/machineDirections.logic.test.ts
+- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machineDirections.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machineDirections.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/useGrantExpiryRefresh.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/useGrantExpiryRefresh.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && env -u ELECTRON_RUN_AS_NODE corepack pnpm exec vp test run --project unit src/components/settings/machineDirections.logic.test.ts src/components/settings/useGrantExpiryRefresh.test.ts
 
 ### T-04 Phrases, typecheck, lint, review, merge and release
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases | Test: the app's PR checks are green on the merged head
