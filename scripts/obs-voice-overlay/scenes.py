@@ -53,7 +53,7 @@ def plan(o):
         elif sc=='Studio_Face': cx,cy,a=(CW-W)//2-400,CH-H-40,'center'
         elif sc=='Vertical Screen Share': cx,cy,a=x+(w-W)//2,y+h+30,'center'
         else: cx,cy,a=x-W-40,y+h-H+20,'right'                # small frame: beside it, bottoms level
-        yield sc,f'Voice Caption {a}'+(' '+sc if only else ''),dict(part='caption',align=a,**only),W,H,cx,cy,None
+        yield sc,f'Voice Words {a}'+(' '+sc if only else ''),dict(part='caption',align=a,**only),W,H,cx,cy,None
 def main():
     o=O(); arg=(sys.argv[1:] or [''])[0]
     if o('GetStreamStatus')['outputActive'] or o('GetRecordStatus')['outputActive']: sys.exit('OBS is streaming or recording; nothing changed')
@@ -63,12 +63,16 @@ def main():
             if p[-1]: print(p[0],p[-1])
         return
     P=list(plan(o)); inputs={i['inputName'] for i in o('GetInputList',inputKind='browser_source')['inputs']}
+    names={(p[0],p[1]) for p in P}; keep={n for _,n in names}
     if arg!='--check':
-        for n in inputs:
-            if n.startswith('Voice '): o('RemoveInput',inputName=n)
+        # RemoveInput clears only the scene on screen, so take items out scene by scene.
+        for sc in [x['sceneName'] for x in o('GetSceneList')['scenes']]:
+            for i in o('GetSceneItemList',sceneName=sc)['sceneItems']:
+                if i['sourceName'].startswith('Voice ') and (arg=='--remove' or (sc,i['sourceName']) not in names): o('RemoveSceneItem',sceneName=sc,sceneItemId=i['sceneItemId'])
         if arg=='--remove': return print('removed')
-        import time; time.sleep(2)
-    made=set(); bad=0
+        inputs={i['inputName'] for i in o('GetInputList',inputKind='browser_source')['inputs']}
+        inputs&=keep
+    bad=0
     for sc,n,u,w,h,x,y,_ in P:
         url=BASE+urlencode(u)
         if arg=='--check':
@@ -76,8 +80,16 @@ def main():
             ok=len(its)==1 and its[0]['sceneItemEnabled'] and (its[0]['sceneItemTransform']['positionX'],its[0]['sceneItemTransform']['positionY'])==(x,y) and o('GetInputSettings',inputName=n)['inputSettings']['url']==url
             bad+=not ok; print('ok  ' if ok else 'FAIL',sc,'|',n); continue
         st=dict(url=url,width=w,height=h,fps_custom=True,fps=30,shutdown=True,restart_when_active=False,css='',reroute_audio=False)
-        i=(o('CreateSceneItem',sceneName=sc,sourceName=n) if n in made else o('CreateInput',sceneName=sc,inputName=n,inputKind='browser_source',inputSettings=st))['sceneItemId']; made.add(n)
+        its=[i for i in o('GetSceneItemList',sceneName=sc)['sceneItems'] if i['sourceName']==n]
+        if n in inputs: o('SetInputSettings',inputName=n,inputSettings=st)
+        if its: i=its[0]['sceneItemId']
+        elif n in inputs: i=o('CreateSceneItem',sceneName=sc,sourceName=n)['sceneItemId']
+        else: i=o('CreateInput',sceneName=sc,inputName=n,inputKind='browser_source',inputSettings=st)['sceneItemId']; inputs.add(n)
         o('SetSceneItemTransform',sceneName=sc,sceneItemId=i,sceneItemTransform=dict(positionX=x,positionY=y))
+    if arg=='--check':
+        for sc in [x['sceneName'] for x in o('GetSceneList')['scenes']]:
+            for i in o('GetSceneItemList',sceneName=sc)['sceneItems']:
+                if i['sourceName'].startswith('Voice ') and (sc,i['sourceName']) not in names: bad+=1; print('LEFTOVER',sc,i['sourceName'])
     if bad: sys.exit(f'{bad} wrong')
     print('checked' if arg else 'applied')
 if __name__=='__main__': main()
