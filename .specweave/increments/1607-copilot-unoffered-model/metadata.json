@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-03T14:04:44.510Z",
-  "updated": "2026-12-03T14:35:20.262Z",
-  "lastActivity": "2026-12-03T14:35:20.262Z",
+  "updated": "2026-12-03T16:31:50.437Z",
+  "lastActivity": "2026-12-03T16:31:50.437Z",
   "title": "Copilot model the signed-in account does not offer: say so in the picker and at the refusal",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
