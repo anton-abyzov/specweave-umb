@@ -11,3 +11,6 @@
 {"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-04T16:19:23.446Z","note":"review by gemini-4-neon (google) at 349674dfdb86: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-04T16:29:47.851Z","note":"review by gemini-4-neon (google) at 06566586f6ca: fix first · reports/reviews/review-gemini-4-neon-2.md"}
 {"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-04T16:35:33.800Z","note":"review by gemini-4-neon (google) at 1e3b4dbca3ac: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-04T16:45:24.169Z","note":"review by gemini-4-neon (google) at 1e3b4dbca3ac: ship · reports/reviews/review-gemini-4-neon-4.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-04T16:45:24.911Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-04T16:45:24.912Z","status":"completed","model":"claude-fable-5-2[1m]"}
