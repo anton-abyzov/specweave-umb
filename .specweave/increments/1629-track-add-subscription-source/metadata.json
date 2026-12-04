@@ -1,0 +1,12 @@
+{
+  "id": "1629-track-add-subscription-source",
+  "uuid": "05e96e35-071f-4f20-bfef-a4f624254d24",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-04T14:42:30.352Z",
+  "updated": "2026-12-04T14:42:30.352Z",
+  "lastActivity": "2026-12-04T14:42:30.352Z",
+  "title": "Adding a model to a track uses its subscription source instead of refusing on a per-use one",
+  "project": "specweave-umb"
+}
