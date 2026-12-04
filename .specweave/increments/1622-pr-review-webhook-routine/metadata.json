@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T14:13:50.278Z",
-  "updated": "2026-12-04T14:13:50.278Z",
-  "lastActivity": "2026-12-04T14:13:50.278Z",
+  "updated": "2026-12-04T14:58:40.561Z",
+  "lastActivity": "2026-12-04T14:58:40.561Z",
   "title": "Cross-model PR review webhook routine for allowed repositories and authors",
   "project": "specweave-umb"
 }
