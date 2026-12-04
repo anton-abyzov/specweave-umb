@@ -1,16 +1,18 @@
 {
   "id": "1469-fix-folder-copy-approval-binding-and-snapshot-review-defects",
   "uuid": "98537660-4af2-43fc-8584-00439368e5a9",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-24T16:30:58.023Z",
-  "updated": "2026-12-04T17:28:17.750Z",
-  "lastActivity": "2026-12-04T17:28:17.750Z",
+  "updated": "2026-12-04T17:30:41.342Z",
+  "lastActivity": "2026-12-04T17:30:41.342Z",
   "title": "Fix folder-copy approval binding and snapshot review defects",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-04T17:30:41.340Z",
+  "approvedAt": "2026-12-04T17:30:41.342Z"
 }
