@@ -1,0 +1,12 @@
+{
+  "id": "1621-growth-launch-kit",
+  "uuid": "126e955a-c83b-4413-869f-602fa34b1e81",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T14:06:58.307Z",
+  "updated": "2026-12-04T14:06:58.307Z",
+  "lastActivity": "2026-12-04T14:06:58.307Z",
+  "title": "Growth launch kit to 1,000 GitHub stars: one-line install, Discord, compare pages, founder essay, launch drafts and repo hygiene",
+  "project": "specweave-umb"
+}
