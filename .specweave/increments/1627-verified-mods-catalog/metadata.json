@@ -1,0 +1,13 @@
+{
+  "id": "1627-verified-mods-catalog",
+  "uuid": "d59cd765-c64c-4468-9b41-db764829c746",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T14:25:56.133Z",
+  "updated": "2026-12-04T14:25:56.133Z",
+  "lastActivity": "2026-12-04T14:25:56.144Z",
+  "title": "Verified Mods catalog on verified-skill.com with starter mods",
+  "project": "specweave-umb",
+  "parent": "1626-mods-chat-to-panel"
+}
