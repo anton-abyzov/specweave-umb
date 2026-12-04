@@ -1,0 +1,12 @@
+{
+  "id": "1638-office-1451-followups",
+  "uuid": "b6ae30f0-d5d9-4415-8196-4920283788a4",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P2",
+  "created": "2026-12-04T17:41:26.200Z",
+  "updated": "2026-12-04T17:41:26.200Z",
+  "lastActivity": "2026-12-04T17:41:26.200Z",
+  "title": "Office clipboard, whiteboard tools, parity, cross-platform and security moved out of 1451",
+  "project": "specweave-umb"
+}
