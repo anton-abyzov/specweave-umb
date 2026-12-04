@@ -1,16 +1,18 @@
 {
   "id": "1578-needs-you-count-usage-limit",
   "uuid": "fd900b62-280a-4fa8-b13c-77fd53a78b27",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-30T19:32:50.767Z",
-  "updated": "2026-12-04T17:20:29.990Z",
-  "lastActivity": "2026-12-04T17:20:29.990Z",
+  "updated": "2026-12-04T17:29:01.338Z",
+  "lastActivity": "2026-12-04T17:29:01.338Z",
   "title": "Needs you count matches its list, and usage-limit stops need you",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-04T17:29:01.336Z",
+  "approvedAt": "2026-12-04T17:29:01.338Z"
 }
