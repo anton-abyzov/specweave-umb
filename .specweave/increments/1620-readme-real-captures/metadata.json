@@ -1,16 +1,19 @@
 {
   "id": "1620-readme-real-captures",
   "uuid": "f464207d-c02a-4173-844a-1c7693070998",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T13:55:38.504Z",
-  "updated": "2026-12-04T15:17:48.320Z",
-  "lastActivity": "2026-12-04T15:17:48.320Z",
+  "updated": "2026-12-04T17:18:22.355Z",
+  "lastActivity": "2026-12-04T17:18:22.355Z",
   "title": "Rework the SpecWithCode README with real app captures: animated coordinator hero, one-line install, feature grid, sourced comparison table",
   "project": "specweave-umb",
   "supersedes": "1576-readme-redesign",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-04T17:18:22.350Z",
+  "approvedAt": "2026-12-04T17:18:22.355Z"
 }
