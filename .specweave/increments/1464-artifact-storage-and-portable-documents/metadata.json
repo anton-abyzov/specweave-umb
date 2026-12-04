@@ -1,13 +1,15 @@
 {
   "id": "1464-artifact-storage-and-portable-documents",
   "uuid": "1fe2bdf5-d266-432d-a3a8-368c37667d84",
-  "status": "backlog",
+  "status": "abandoned",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-20T18:58:26.529Z",
-  "updated": "2026-12-01T17:11:43.015Z",
-  "lastActivity": "2026-12-01T17:11:43.015Z",
+  "updated": "2026-12-04T17:26:08.392Z",
+  "lastActivity": "2026-12-04T17:26:08.392Z",
   "title": "Artifact storage and portable documents",
   "project": "specweave-umb",
-  "externalLinks": {}
+  "externalLinks": {},
+  "abandonedReason": "Nov 20 read-only research stub superseded by 1451 (Office), 1480 (Live collaboration), 1515 (Form) and decision_office_editors.md",
+  "abandonedAt": "2026-12-04T17:26:08.392Z"
 }
