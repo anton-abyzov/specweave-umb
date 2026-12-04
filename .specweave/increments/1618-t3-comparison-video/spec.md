@@ -42,7 +42,7 @@ Risks: the film could read as an attack (answered by receipts on screen and by n
 - D-11 Reel count and gallery layout → seven reel concepts, each in English and Russian (the locked script has seven and the first wave is R1, R2, R5), instead of three to five; the gallery is split into self-contained pages under 25 MiB each, with the first wave playable in `publish.html` (December 4, 2026, after review round 1).
 - D-01 Narration → the owner records it himself (standing rule); drafts carry a timed scratch track labelled as scratch, never the cloned voice presented as final.
 - D-02 Language → the long film in English; reels in English and Russian (the trigger was a Russian post and the Telegram and @antonaipower audience is Russian).
-- D-03 Length → film 8 to 10 minutes; reels 25 to 40 s each.
+- D-03 Length → film 10 to 12 minutes (the locked script has 15 segments and the speed segment carries every measured lead on both sides); reels 20 to 35 s each, as the script states (revised December 4, 2026, after review round 2).
 - D-04 Tone → respectful and receipt-driven: T3 Code's strengths are named, every gap shows version, date and a capture. No mockery of its logo or its authors.
 - D-05 Cast → the provider mascots Claude, Musey and Gigi appear only where their provider is named; T3 Code gets no character, only its real app and name.
 - D-06 Higgsfield spend → open by the owner's word ("as many credits as you need"); still priced before each rental and logged. Soft checkpoint at 1,500 credits: report the total and continue.
