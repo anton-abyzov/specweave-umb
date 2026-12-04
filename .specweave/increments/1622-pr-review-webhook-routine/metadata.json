@@ -1,15 +1,18 @@
 {
   "id": "1622-pr-review-webhook-routine",
   "uuid": "009cd527-4a1a-4e4d-b380-7bd03a4a5b31",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T14:13:50.278Z",
-  "updated": "2026-12-04T15:22:34.105Z",
-  "lastActivity": "2026-12-04T15:22:34.105Z",
+  "updated": "2026-12-04T15:41:50.276Z",
+  "lastActivity": "2026-12-04T15:41:50.276Z",
   "title": "Cross-model PR review webhook routine for allowed repositories and authors",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-04T15:41:50.274Z",
+  "approvedAt": "2026-12-04T15:41:50.276Z"
 }

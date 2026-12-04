@@ -36,14 +36,39 @@
       "python3 scripts/release/timing.py --self-test"
     ],
     "ownerCommands": {
-      "repositories/anton-abyzov/specweave": ["npm run test:unit:fast"],
-      "repositories/anton-abyzov/vskill": ["npm test"],
-      "repositories/anton-abyzov/vskill-platform": ["npm test"],
-      "repositories/anton-abyzov/specweave-status": ["npm test", "npm run build"],
+      "repositories/anton-abyzov/specweave": [
+        "npm run test:unit:fast"
+      ],
+      "repositories/anton-abyzov/vskill": [
+        "npm test"
+      ],
+      "repositories/anton-abyzov/vskill-platform": [
+        "npm test"
+      ],
+      "repositories/anton-abyzov/specweave-status": [
+        "npm test",
+        "npm run build"
+      ],
       "repositories/anton-abyzov/specwithcode": [
         "npm run verify:pr -- --jobs 1 --no-server",
         "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\""
       ]
+    },
+    "ciProofChecks": {
+      "repositories/anton-abyzov/specwithcode": {
+        "npm run verify:pr -- --jobs 1 --no-server": [
+          "PR Gate (typecheck)",
+          "PR Gate (packages)",
+          "PR Gate (web 1/2)",
+          "PR Gate (web 2/2)"
+        ],
+        "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\"": [
+          "PR Gate",
+          "PR Gate (server 1/3)",
+          "PR Gate (server 2/3)",
+          "PR Gate (server 3/3)"
+        ]
+      }
     }
   },
   "limits": {
