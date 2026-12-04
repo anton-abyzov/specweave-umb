@@ -10,6 +10,8 @@ Split from 1402 on November 24, 2026, during the Board triage. Anton answered "d
 
 In: the guided add (paste box, catalog, tools and other machines), device setup steps with open-on-machine and the SDK folder, phrases and the layout gate, the release and installed check. Out: everything 1402 delivered; 1402's Out list still applies.
 
+AC-25, AC-26, AC-27, AC-28, AC-29, AC-30, AC-31, AC-32, AC-34 moved to [1636](../1636-devices-1472-followups/spec.md) on December 4, 2026 (Board triage, owner: acceptance criteria were too many to close under the 8-AC cap). Their code merged in specwithcode PRs 1052 and 1063; the last GPT-6.2 Sol round on PR 1063 (November 28, 2026) said fix first with fixes in `4d10ca83d` and no later round, so they need a fresh review on current main.
+
 ## Acceptance Criteria
 
 - [ ] AC-13: One paste box accepts a web address, a command line (`npx …`, `claude mcp add …`, `codex mcp add …`) or a JSON or TOML settings block, and fills a readable summary: name, kind ("Web address" or "Program on this machine"), and secret values as masked fields. Input it cannot use (SSE servers, tool-only keys, a command-line flag outside the accepted list for that CLI, unreadable text) is refused with the reason, naming the flag or key, and "Enter details by hand".
@@ -20,15 +22,6 @@ In: the guided add (paste box, catalog, tools and other machines), device setup 
 - [ ] AC-18: Every write goes through the file-by-file review with masked values. A machine on a version that cannot preview does not offer the guided add; it says "Update SpecWithCode on <machine> to add servers from here."
 - [ ] AC-19: After saving, the row says "Added" and never "Connected" or "Needs sign-in": SpecWithCode cannot see sign-in state. A "Sign in once" step shows what T-02 proves: an in-app button if one works, otherwise the exact command per tool with Copy, built from the server's final name (`claude mcp login <name>`, `codex mcp login <name>`).
 - [ ] AC-20: Pasting or picking a server that overlaps a built-in tool shows "This overlaps with something built in", says in one sentence what the built-in does and what the server adds, links to the built-in, and offers "Add anyway".
-- [ ] AC-25: Each code shows one step from the table under Approach: a title, one sentence, the in-app path where one exists, one primary action and "Check again", which always runs a fresh check. The iOS line never says "Xcode is installed" unless Xcode.app was found and its `simctl` answered.
-- [ ] AC-26: An action runs on the machine being set up. From another machine the label names it ("Open App Store on M5"). Where that machine cannot open a window, or the sign-in lacks the right, the step reads "Do this on M5" with a Copy link button in place of the action. "Choose SDK folder" from another machine uses the app's folder browser for that machine.
-- [ ] AC-27: The server opens only a fixed list of named targets; the client never sends a URL or path to open.
-- [ ] AC-28: "Choose SDK folder" saves the folder for that machine in SpecWithCode settings and the Android check uses it. No shell profile is edited.
-- [ ] AC-29: Raw tool output shows only under "Details" for that platform.
-- [ ] AC-30: "Agent device access" keeps today's switch rules in the settings tab and the setup wizard. Beside it: "Turn on Device hub first" when the hub is off; "Turning this on installs its tools" in place of "Not installed" when its tools are missing. When no simulator is ready, a line under the row says agents cannot use a device until one is set up. With Device hub off, the simulator steps are replaced by one line, "Turn on Device hub to set up simulators.", and the remaining rows stay.
-- [ ] AC-31: A headless check at 360, 390, 560, 728, 1100 and 1600 px, light and dark, in English, German and Russian, reports: no element wider than its container, no clipped label, no text under 12 px, text contrast of at least 4.5 to 1, buttons and links in rows at least 32 px tall, and every control reachable and operable by keyboard. Disabled controls are exempt from the contrast and reach checks, must carry the real disabled state so Enter and Space do nothing, and are the only exemption. The same check asserts the AC-09 height budget.
-- [ ] AC-32: All new copy has phrases in every shipped locale.
-- [ ] AC-34: Released through `scripts/release/request-release.sh`; the released build shows the tabs, the add of one catalog entry and one device step on M5.
 
 ## Approach
 
@@ -60,7 +53,8 @@ As in 1402's Approach (files, MCP and Devices bullets, risks), from the umbrella
 
 ## Review
 
-- Reviewer: cross-family, by the project's reviewer order at the time of each PR (Gemini 4 Neon first, GPT-6.2 Sol second, never Grok).
+- Reviewer: cross-family
+- Order: the project's reviewer order at the time of each PR (Gemini 4 Neon first, GPT-6.2 Sol second, never Grok).
 - Depth: deep
 - Required: yes
 
@@ -70,10 +64,10 @@ As in 1402's Approach (files, MCP and Devices bullets, risks), from the umbrella
 - AC: AC-13, AC-14, AC-15, AC-16, AC-17, AC-18, AC-19, AC-20 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/, repositories/anton-abyzov/specwithcode/packages/contracts/src/nativeConnections.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/connections/NativeConnectionEdit.ts | Test: parser unit tests for a web address, three command forms, JSON, TOML, a refused SSE block, one refused flag per CLI and a name that overlaps a built-in; snapshot tests of the sign-in command per tool for a renamed server; a fixture where an old-version second machine and a no-write second machine receive no call before or after Save, and a refused machine is shown in Review; a catalog test that every entry has a checked date and source page; a test that the client's tool-capability table equals the writer's; a headless run that adds a fixture server to two fixture machines, shows each machine's files before Save and a result and Undo per machine; a component test for the older-machine message and for the AC-16 line
 
 ### T-02 Device setup steps, open on the machine, SDK folder, details (1402 T-08)
-- AC: AC-25, AC-26, AC-27, AC-28, AC-29, AC-30 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/, repositories/anton-abyzov/specwithcode/apps/web/src/components/device/DeviceSetup.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/integrations/DevicesTab.tsx, repositories/anton-abyzov/specwithcode/apps/server/src/device/ | Test: component tests per code for local, remote and cannot-open; a server test refuses an unlisted target; a test that a remote host's status never changes the machine's steps
+- AC: none (moved to 1636) | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/, repositories/anton-abyzov/specwithcode/apps/web/src/components/device/DeviceSetup.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/integrations/DevicesTab.tsx, repositories/anton-abyzov/specwithcode/apps/server/src/device/ | Test: component tests per code for local, remote and cannot-open; a server test refuses an unlisted target; a test that a remote host's status never changes the machine's steps
 
 ### T-03 Phrases and layout gate (1402 T-09)
-- AC: AC-31, AC-32 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/, repositories/anton-abyzov/specwithcode/apps/web/tests/integrations-layout/ | Test: the headless layout check passes at all six widths in three languages with the contrast, target and keyboard checks, and asserts each tab is at most 1,800 px tall at 560 × 800
+- AC: none (moved to 1636) | Files: repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/, repositories/anton-abyzov/specwithcode/apps/web/tests/integrations-layout/ | Test: the headless layout check passes at all six widths in three languages with the contrast, target and keyboard checks, and asserts each tab is at most 1,800 px tall at 560 × 800
 
 ### T-04 Release and installed check (1402 T-10)
-- AC: AC-34 | Files: none | Test: `bash scripts/release/request-release.sh --by "<thread>"`, then a headless check of the released build on M5
+- AC: none (moved to 1636) | Files: none | Test: `bash scripts/release/request-release.sh --by "<thread>"`, then a headless check of the released build on M5

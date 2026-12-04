@@ -1,12 +1,18 @@
 {
   "id": "1465-chaos-rig-usage-limit-fallback-and-subagent-storm-on-fake-providers",
   "uuid": "c24a6c9f-4650-429f-b141-ffe5d92871f6",
-  "status": "active",
+  "status": "paused",
   "type": "experiment",
   "priority": "P1",
   "created": "2026-11-24T15:57:13.218Z",
-  "updated": "2026-11-24T15:57:13.218Z",
-  "lastActivity": "2026-11-24T15:57:13.218Z",
+  "updated": "2026-12-04T17:31:28.077Z",
+  "lastActivity": "2026-12-04T17:31:28.077Z",
   "title": "Chaos rig: usage-limit fallback and subagent storm on fake providers",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "pausedReason": "Fix first: Neon closing review found 3 false-pass highs (fallback-storm.mjs:247 cap expiry reports pass; check.mjs:245 disposed deliveries pass; ping-pong never asserts m1 reached c); AC-02 to AC-04; reports/review-closing.md",
+  "pausedAt": "2026-12-04T17:31:28.077Z"
 }

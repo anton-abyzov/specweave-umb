@@ -1,15 +1,17 @@
 {
   "id": "1293-pause-stale-sweep-rejection-of-unscanned-crawler-submissions",
   "uuid": "abb7c07d-b090-48ef-99b3-8d19fe580f13",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-11T07:08:18.892Z",
-  "updated": "2026-11-11T07:14:35.318Z",
-  "lastActivity": "2026-11-11T07:14:35.318Z",
+  "updated": "2026-12-04T17:16:45.848Z",
+  "lastActivity": "2026-12-04T17:16:45.848Z",
   "title": "Pause stale-sweep rejection of unscanned crawler submissions",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "pausedReason": "Long-horizon: T-01 sweep fix done November 11; T-02 idle since then",
+  "pausedAt": "2026-12-04T17:16:45.848Z"
 }

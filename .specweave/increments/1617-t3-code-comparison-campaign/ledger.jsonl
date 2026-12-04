@@ -13,3 +13,5 @@
 {"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T14:13:35.494Z","evidence":"test -s .specweave/increments/1617-t3-code-comparison-campaign/reports/feature-matrix.md → exit 0\nlog: .specweave/increments/1617-t3-code-comparison-campaign/reports/task-T-06.txt\nHEAD a16ebeab69","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T14:13:37.708Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T14:13:37.710Z","evidence":"test -s .specweave/increments/1617-t3-code-comparison-campaign/reports/campaign-plan.md → exit 0\nlog: .specweave/increments/1617-t3-code-comparison-campaign/reports/task-T-07.txt\nHEAD a16ebeab69","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-04T17:08:13.920Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-04T17:08:13.923Z","status":"completed","model":"claude-fable-5-2[1m]"}

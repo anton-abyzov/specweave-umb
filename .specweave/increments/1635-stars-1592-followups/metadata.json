@@ -1,0 +1,12 @@
+{
+  "id": "1635-stars-1592-followups",
+  "uuid": "8c824f73-580c-4d77-9afa-7ea709f4af6c",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P2",
+  "created": "2026-12-04T17:41:20.667Z",
+  "updated": "2026-12-04T17:41:20.667Z",
+  "lastActivity": "2026-12-04T17:41:20.667Z",
+  "title": "GitHub stars outreach execution moved out of 1592",
+  "project": "specweave-umb"
+}

@@ -1,13 +1,15 @@
 {
   "id": "1535-specwithcode-icon-prompt-and-lines-mark-on-every-platform",
   "uuid": "826dcd96-d4e0-431f-8f80-b93cb02a96c4",
-  "status": "backlog",
+  "status": "abandoned",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-15T05:53:12.993Z",
-  "updated": "2026-12-01T18:15:34.851Z",
-  "lastActivity": "2026-12-01T18:15:34.851Z",
+  "updated": "2026-12-04T17:25:27.961Z",
+  "lastActivity": "2026-12-04T17:25:27.961Z",
   "title": "SpecWithCode icon: prompt-and-lines mark on every platform",
   "project": "specweave-umb",
-  "externalLinks": {}
+  "externalLinks": {},
+  "abandonedReason": "Stale duplicate draft of completed 1354 (per reference_increment_renumber_1261_1264.md)",
+  "abandonedAt": "2026-12-04T17:25:27.961Z"
 }

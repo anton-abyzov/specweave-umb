@@ -1,15 +1,17 @@
 {
   "id": "1135-audit-github-actions-costs-and-alerts",
   "uuid": "21d49d63-a074-41ca-a03f-d52a7ca9311c",
-  "status": "backlog",
+  "status": "abandoned",
   "type": "feature",
   "priority": "P1",
   "created": "2026-10-28T22:08:24.529Z",
-  "updated": "2026-12-01T17:11:43.015Z",
-  "lastActivity": "2026-12-01T17:11:43.015Z",
+  "updated": "2026-12-04T17:25:51.967Z",
+  "lastActivity": "2026-12-04T17:25:51.967Z",
   "title": "Audit GitHub Actions costs and alerts",
   "project": "specweave",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "abandonedReason": "One-shot Oct 28 billing audit; Gmail receipts captured in reports/audit.md (preserved on disk)",
+  "abandonedAt": "2026-12-04T17:25:51.967Z"
 }

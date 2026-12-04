@@ -1,0 +1,18 @@
+{
+  "id": "1633-board-parked-drawer",
+  "uuid": "613ffeaf-ff62-4e5b-a720-39eef00c54aa",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T17:38:45.741Z",
+  "updated": "2026-12-04T19:12:21.536Z",
+  "lastActivity": "2026-12-04T19:12:21.536Z",
+  "title": "Board Parked drawer and Needs fix pill",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-04T19:12:21.522Z",
+  "approvedAt": "2026-12-04T19:12:21.536Z"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "1636-devices-1472-followups",
+  "uuid": "1ba33fd4-974d-4dc3-9d75-99af1de8de19",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P2",
+  "created": "2026-12-04T17:41:22.645Z",
+  "updated": "2026-12-04T17:41:22.645Z",
+  "lastActivity": "2026-12-04T17:41:22.645Z",
+  "title": "Device setup steps, phrases, layout and release moved out of 1472",
+  "project": "specweave-umb"
+}

@@ -1,12 +1,18 @@
 {
   "id": "1623-cli-thread-control",
   "uuid": "554c749e-fb72-414c-bea2-ee858704a6d9",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T14:19:49.651Z",
-  "updated": "2026-12-04T14:19:49.651Z",
-  "lastActivity": "2026-12-04T14:19:49.651Z",
+  "updated": "2026-12-04T16:21:50.729Z",
+  "lastActivity": "2026-12-04T16:21:50.729Z",
   "title": "SpecWithCode CLI controls threads, worktrees and routines",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-04T16:21:50.727Z",
+  "approvedAt": "2026-12-04T16:21:50.729Z"
 }

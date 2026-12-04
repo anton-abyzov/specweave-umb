@@ -1,12 +1,12 @@
 {
   "id": "1059-library-resizable-columns-and-find",
   "uuid": "1440cb0d-258f-423f-bd9e-b1b0b3110cf7",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-10-24T19:32:18.320Z",
-  "updated": "2026-11-24T17:53:20.806Z",
-  "lastActivity": "2026-11-24T17:53:20.806Z",
+  "updated": "2026-12-04T17:12:20.626Z",
+  "lastActivity": "2026-12-04T17:12:20.626Z",
   "title": "Library resizable columns and find",
   "project": "specweave-umb",
   "externalLinks": {},
@@ -14,5 +14,7 @@
   "coverageTarget": 80,
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "pausedReason": "Long-horizon (Board triage December 4, 2026): owner approved the proposal November 24, no implementation started",
+  "pausedAt": "2026-12-04T17:12:20.626Z"
 }

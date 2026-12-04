@@ -1,0 +1,15 @@
+{
+  "id": "1619-speed-benchmarks-t3-claude",
+  "uuid": "205445e0-91ae-4a56-b2a5-31ed9970726c",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T13:42:18.841Z",
+  "updated": "2026-12-04T19:42:49.270Z",
+  "lastActivity": "2026-12-04T19:42:49.270Z",
+  "title": "SpecWithCode vs T3 Code and Claude Code desktop speed benchmarks",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-04T19:42:49.261Z",
+  "approvedAt": "2026-12-04T19:42:49.270Z"
+}

@@ -1,12 +1,18 @@
 {
   "id": "1565-bundled-codex-01720-so-gpt-62-and-gpt-61-models-keep-tool-search",
   "uuid": "5a1f6b6f-1205-4bb4-a0c0-2f029254aa46",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-29T00:13:10.805Z",
-  "updated": "2026-11-29T00:13:10.805Z",
-  "lastActivity": "2026-11-29T00:13:10.805Z",
+  "updated": "2026-12-04T17:45:03.355Z",
+  "lastActivity": "2026-12-04T17:45:03.355Z",
   "title": "Bundled Codex 0.172.0 so GPT-6.2 and GPT-6.1 models keep tool search",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-04T17:45:03.352Z",
+  "approvedAt": "2026-12-04T17:45:03.355Z"
 }

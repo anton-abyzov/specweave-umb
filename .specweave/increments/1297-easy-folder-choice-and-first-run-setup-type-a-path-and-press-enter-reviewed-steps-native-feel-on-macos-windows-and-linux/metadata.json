@@ -1,15 +1,17 @@
 {
   "id": "1297-easy-folder-choice-and-first-run-setup-type-a-path-and-press-enter-reviewed-steps-native-feel-on-macos-windows-and-linux",
   "uuid": "90199603-4439-4f68-b282-2d4dd8cacb12",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-11T14:56:52.482Z",
-  "updated": "2026-11-12T20:42:52.250Z",
-  "lastActivity": "2026-11-12T20:42:52.250Z",
+  "updated": "2026-12-04T17:16:47.869Z",
+  "lastActivity": "2026-12-04T17:16:47.869Z",
   "title": "Easy folder choice and first-run setup: type a path and press Enter, reviewed steps, native feel on macOS, Windows and Linux",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "pausedReason": "Long-horizon: 25 of 30 tasks merged (last PR 268); remaining 5 idle since November 13; first-run setup continued in 1387 to 1398",
+  "pausedAt": "2026-12-04T17:16:47.869Z"
 }

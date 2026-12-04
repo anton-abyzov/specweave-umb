@@ -1,12 +1,12 @@
 {
   "id": "1328-folder-copy-carries-a-safe-git-config-and-flags-tracked-secrets",
   "uuid": "3bcdbe3b-ac46-4817-8f90-354b12023cdb",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-13T22:25:29.783Z",
-  "updated": "2026-11-30T21:16:16.720Z",
-  "lastActivity": "2026-11-30T21:16:16.720Z",
+  "updated": "2026-12-04T17:23:28.266Z",
+  "lastActivity": "2026-12-04T17:23:28.266Z",
   "title": "Folder copy carries a safe git config and flags tracked secrets",
   "project": "specweave-umb",
   "externalLinks": {},
@@ -14,5 +14,7 @@
   "coverageTarget": 80,
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "pausedReason": "Fix first: Sol closing review highs at 2b126b3241 (portableGit.ts:669 copies .git config with credentials; sourceSummary.ts:29 misses deleted tracked secrets)",
+  "pausedAt": "2026-12-04T17:23:28.266Z"
 }
