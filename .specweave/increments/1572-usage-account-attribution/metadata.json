@@ -1,12 +1,15 @@
 {
   "id": "1572-usage-account-attribution",
   "uuid": "9d70a5df-30b4-4549-af29-eb64e7e785e2",
-  "status": "active",
+  "status": "paused",
   "type": "bug",
   "priority": "P1",
   "created": "2026-11-30T18:27:15.643Z",
-  "updated": "2026-11-30T18:27:15.643Z",
-  "lastActivity": "2026-11-30T18:27:15.643Z",
+  "updated": "2026-12-04T17:29:21.478Z",
+  "lastActivity": "2026-12-04T17:29:21.478Z",
   "title": "Usage by machine names the Claude account of every session it can, and an account grid per machine",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "pausedReason": "Fix first: Neon closing review highs (UsageMachineReport.ts:164 owner learning only on a report read, AC-02/AC-07; UsageMachinesSection.tsx:259 grid uses the 30-day fetch window, AC-05); reports/review-closing.md",
+  "pausedAt": "2026-12-04T17:29:21.478Z"
 }
