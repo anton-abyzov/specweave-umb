@@ -19,8 +19,8 @@ Out: publishing anything; the research and benchmarks themselves (1617, 1619); a
 - [ ] AC-03: `reports/claims.json` holds every claim the script makes, each with its source file in 1617 or 1619, the date checked, the T3 Code version or commit, and the shot that proves it; the script check fails on any narration line or caption with a competitor statement that has no claim ID.
 - [ ] AC-04: every product claim in the film sits over a real capture of that app (SpecWithCode from an isolated server, T3 Code from its own released build), recorded headless, with private names staged and the capture date on screen.
 - [ ] AC-05: the Cycles frames render on Higgsfield GPU, each rental priced before it starts and logged in `reports/credits.md` with a running total and a `gpu_my` check that nothing is left running.
-- [ ] AC-06: drafts exist in `reports/out/`: the landscape film (3840x2160 or 1920x1080, with the owner's narration or a timed scratch track marked as scratch) and three to five 1080x1920 reels, each scrubbed with a contact sheet (no plain black stretch, correct provider logos, no "Clawd" or "Jolly", no origin statement).
-- [ ] AC-07: `reports/gallery/publish.html` shows the drafts inline and plays headless; nothing is posted.
+- [ ] AC-06: drafts exist in `reports/out/`: the landscape film (3840x2160 or 1920x1080, with the owner's narration or a timed scratch track marked as scratch) and seven 1080x1920 reel concepts in English and Russian (D-11), each scrubbed with a contact sheet (no plain black stretch, correct provider logos, no "Clawd" or "Jolly", no origin statement).
+- [ ] AC-07: `reports/gallery/publish.html` plays the first-wave drafts inline and names the sibling pages that play the rest (D-11), checked headless; nothing is posted.
 
 ## Approach
 
@@ -39,6 +39,7 @@ Risks: the film could read as an attack (answered by receipts on screen and by n
 - D-09 Headline → "the app that finishes the job", led by four claims (limit continuation on another provider, standing coordinator, cross-family review, plan and proof in git), per the 1617 campaign plan; relayed by the coordinator on December 4, 2026. The owner can still change it.
 - D-08 Format → the owner records the film himself, as a live demo or narrated screen recording; the recording script is the first deliverable, and Blender and Higgsfield work is intros, transitions and B-roll around it (owner, December 4, 2026).
 ### Defaulted (change any before sw-do)
+- D-11 Reel count and gallery layout → seven reel concepts, each in English and Russian (the locked script has seven and the first wave is R1, R2, R5), instead of three to five; the gallery is split into self-contained pages under 25 MiB each, with the first wave playable in `publish.html` (December 4, 2026, after review round 1).
 - D-01 Narration → the owner records it himself (standing rule); drafts carry a timed scratch track labelled as scratch, never the cloned voice presented as final.
 - D-02 Language → the long film in English; reels in English and Russian (the trigger was a Russian post and the Telegram and @antonaipower audience is Russian).
 - D-03 Length → film 8 to 10 minutes; reels 25 to 40 s each.
