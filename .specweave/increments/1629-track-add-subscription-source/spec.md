@@ -16,12 +16,12 @@ Out: the model picker, provider setup and Gemini CLI sign-in (owned by the "New 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Adding a model whose picked source is per-token or unknown-billing, while another enabled source that is neither lists the same model, saves the entry on that other source (first by the Sources order) and shows no refusal. Covers Daily, Complex and Review.
-- [ ] AC-02: The new row lists the held sources after the automatic ones, marked never automatic, exactly as a built-in row does.
-- [ ] AC-03: A picked source that is not held is saved as picked, unchanged.
-- [ ] AC-04: When every source that lists the model is held, the add is still refused, and the message says no subscription source serves the model on this machine.
-- [ ] AC-05: Duplicate, full-list and free-model refusals are judged before the source, as today; an open-model route is still added by hand to Daily or Complex and refused on Review.
-- [ ] AC-06: On track rows a Gemini CLI whose `auth.type` is a Google login (`oauth-personal` or `oauth-business`) reads "Billing unknown", not "Billed per use", and is still never picked on its own. A Gemini API key, Vertex, Agent Platform or an unset sign-in stays per-token.
+- [x] AC-01: Adding a model whose picked source is per-token or unknown-billing, while another enabled source that is neither lists the same model, saves the entry on that other source (first by the Sources order) and shows no refusal. Covers Daily, Complex and Review.
+- [x] AC-02: The new row lists the held sources after the automatic ones, marked never automatic, exactly as a built-in row does.
+- [x] AC-03: A picked source that is not held is saved as picked, unchanged.
+- [x] AC-04: When every source that lists the model is held, the add is still refused, and the message says no subscription source serves the model on this machine.
+- [x] AC-05: Duplicate, full-list and free-model refusals are judged before the source, as today; an open-model route is still added by hand to Daily or Complex and refused on Review.
+- [x] AC-06: On track rows a Gemini CLI whose `auth.type` is a Google login (`oauth-personal` or `oauth-business`) reads "Billing unknown", not "Billed per use", and is still never picked on its own. A Gemini API key, Vertex, Agent Platform or an unset sign-in stays per-token.
 
 ## Approach
 
