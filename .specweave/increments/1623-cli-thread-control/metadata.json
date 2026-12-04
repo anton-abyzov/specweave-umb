@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T14:19:49.651Z",
-  "updated": "2026-12-04T15:05:42.934Z",
-  "lastActivity": "2026-12-04T15:05:42.934Z",
+  "updated": "2026-12-04T15:52:07.459Z",
+  "lastActivity": "2026-12-04T15:52:07.459Z",
   "title": "SpecWithCode CLI controls threads, worktrees and routines",
   "project": "specweave-umb",
   "repositories": [
