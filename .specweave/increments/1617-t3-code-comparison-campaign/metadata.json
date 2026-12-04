@@ -1,0 +1,12 @@
+{
+  "id": "1617-t3-code-comparison-campaign",
+  "uuid": "fc6416c6-0bf2-4de8-bc58-1226fe5c729d",
+  "status": "active",
+  "type": "experiment",
+  "priority": "P1",
+  "created": "2026-12-04T13:41:47.985Z",
+  "updated": "2026-12-04T13:41:47.985Z",
+  "lastActivity": "2026-12-04T13:41:47.985Z",
+  "title": "SpecWithCode vs T3 Code, Orca and bb: source of the Nikita Vels post, feature matrix and campaign plan",
+  "project": "specweave-umb"
+}
