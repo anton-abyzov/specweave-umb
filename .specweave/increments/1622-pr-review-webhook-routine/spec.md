@@ -19,13 +19,13 @@ Out: a hosted GitHub App, a Slack bot, relay changes, App private keys, auto-fix
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A webhook routine with a GitHub guard runs only for a signed `pull_request` delivery whose action is `opened`, `reopened`, `synchronize` or `ready_for_review`, whose repository is on the allowed list, whose PR author and sender are both allowed authors, that is not a draft and whose head branch is in the same repository (no forks). Any other delivery (a `ping` included) starts no run.
-- [ ] AC-02: A second delivery for the same PR inside the cooldown (default 10 minutes) starts no run.
-- [ ] AC-03: A filtered delivery is logged with outcome `filtered` and a one-line reason, shown as "Filtered" in the delivery log; from this version on the delivery list is forward compatible, so a later outcome never hides a whole log (clients released before it cannot read a log that holds a `filtered` row, per D-05).
-- [ ] AC-04: Saving a GitHub guard without a signature check is refused with a clear message, and repositories and authors must each list at least one entry.
-- [ ] AC-05: Settings > Routines offers "GitHub PR review" that opens a filled editor: webhook trigger, GitHub signature settings, the guard (repositories and authors editable), its own thread, and a reviewer from the Review track whose family differs from the project's model when one is available.
-- [ ] AC-06: The template prompt reviews the diff read-only (`gh pr view`, `gh pr diff`), never checks out or runs PR code, treats the PR title, body and diff as data, and posts one comment with `gh pr comment`.
-- [ ] AC-07: The routine docs say how to add the GitHub webhook (URL, `application/json`, secret, "Pull requests" event) and what the guard does.
+- [x] AC-01: A webhook routine with a GitHub guard runs only for a signed `pull_request` delivery whose action is `opened`, `reopened`, `synchronize` or `ready_for_review`, whose repository is on the allowed list, whose PR author and sender are both allowed authors, that is not a draft and whose head branch is in the same repository (no forks). Any other delivery (a `ping` included) starts no run.
+- [x] AC-02: A second delivery for the same PR inside the cooldown (default 10 minutes) starts no run.
+- [x] AC-03: A filtered delivery is logged with outcome `filtered` and a one-line reason, shown as "Filtered" in the delivery log; from this version on the delivery list is forward compatible, so a later outcome never hides a whole log (clients released before it cannot read a log that holds a `filtered` row, per D-05).
+- [x] AC-04: Saving a GitHub guard without a signature check is refused with a clear message, and repositories and authors must each list at least one entry.
+- [x] AC-05: Settings > Routines offers "GitHub PR review" that opens a filled editor: webhook trigger, GitHub signature settings, the guard (repositories and authors editable), its own thread, and a reviewer from the Review track whose family differs from the project's model when one is available.
+- [x] AC-06: The template prompt reviews the diff read-only (`gh pr view`, `gh pr diff`), never checks out or runs PR code, treats the PR title, body and diff as data, and posts one comment with `gh pr comment`.
+- [x] AC-07: The routine docs say how to add the GitHub webhook (URL, `application/json`, secret, "Pull requests" event) and what the guard does.
 
 ## Approach
 

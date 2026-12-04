@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T14:13:50.278Z",
-  "updated": "2026-12-04T14:58:40.561Z",
-  "lastActivity": "2026-12-04T14:58:40.561Z",
+  "updated": "2026-12-04T15:22:34.105Z",
+  "lastActivity": "2026-12-04T15:22:34.105Z",
   "title": "Cross-model PR review webhook routine for allowed repositories and authors",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
