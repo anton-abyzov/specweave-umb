@@ -1,0 +1,12 @@
+{
+  "id": "1622-pr-review-webhook-routine",
+  "uuid": "009cd527-4a1a-4e4d-b380-7bd03a4a5b31",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T14:13:50.278Z",
+  "updated": "2026-12-04T14:13:50.278Z",
+  "lastActivity": "2026-12-04T14:13:50.278Z",
+  "title": "Cross-model PR review webhook routine for allowed repositories and authors",
+  "project": "specweave-umb"
+}
