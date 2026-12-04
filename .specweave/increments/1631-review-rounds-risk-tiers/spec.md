@@ -58,7 +58,7 @@ Risk: a rebase makes earlier commits unreachable, so their rounds stop counting 
 
 ## Review
 
-- reviewer: google/gemini-4-neon
+- reviewer: google (gemini-4-neon)
 - required: true
 
 ## Tasks
