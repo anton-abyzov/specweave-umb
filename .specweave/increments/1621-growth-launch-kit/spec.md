@@ -45,7 +45,7 @@ Risks: the desktop path cannot be run end to end on M5, where the live app is in
 
 ### Asked
 - D-01 Start all six items, each public post approved individually → yes (owner, December 4, 2026, relayed by the coordinator).
-- D-02 Who creates the Discord server → an agent does it in the owner's Chrome (owner, December 4, 2026). Which server (repurpose AI Power, a separate product server, or a category inside AI Power) → asked December 4, 2026 with a recommendation for a separate server (`reports/discord-server.md` section 0), waiting. Nothing in Discord is edited before the pick.
+- D-02 Who creates the Discord server → an agent does it in the owner's Chrome (owner, December 4, 2026). Which server → (c) a SpecWithCode category inside AI Power (owner, December 4, 2026); built the same day, invite `discord.gg/eFTvhqMbY8`, linked on the site only after the owner has seen it (`reports/discord-server.md` section 0).
 - D-03 Homebrew tap now (Phase 2 of the install path) → yes, add the tap (owner, December 4, 2026). Tap: `anton-abyzov/homebrew-tap`, cask `specwithcode`, bumped hourly by the tap's own workflow.
 ### Defaulted (change any before sw-do)
 - D-04 The site PR with the compare pages is opened and held for the owner's yes; the install script and docs merge when green.
