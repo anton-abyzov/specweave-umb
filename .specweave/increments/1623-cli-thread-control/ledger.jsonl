@@ -1,0 +1,13 @@
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-04T15:05:33.689Z","note":"session bbd96d31-aa22-4858-aea0-c686089e431f","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:33.691Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:33.694Z","evidence":"c1c91b67f studioMcpClient.ts, 59 CLI tests pass\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:35.441Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:35.444Z","evidence":"c1c91b67f toolCommand.ts, mcp.ts, agentContext.ts\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:37.124Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:37.127Z","evidence":"c1c91b67f, b110e5973 thread.ts and thread.test.ts\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:38.971Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:38.973Z","evidence":"c1c91b67f, b110e5973 worktreeCreate.ts, routine.ts, project list, binCli.ts\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:41.067Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:41.069Z","evidence":"55026447f docs/user/command-line.md and README.md\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:42.932Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:42.934Z","evidence":"reports/live-run.md, reports/cli-demo.gif, assets/readme/cli.gif in PR 1246\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
