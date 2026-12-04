@@ -27,7 +27,7 @@ Out: community submissions, publisher accounts and a database table for mods (th
 
 **App** (`repositories/anton-abyzov/specwithcode`). Starter mods live in `examples/mods/` beside the five that exist, written against the 1626 elements and powers. The install link uses the registered `studio://` scheme: a parser beside `ArtifactAppUrl.ts`, a server handler `apps/server/src/mods/ModInstallLink.ts` that fetches only `https://verified-skill.com/api/v1/mods/<slug>`, checks size and hash, writes the pending folder and raises the 1626 approval card in a system notice (no thread is needed).
 
-Starter mods (final list settled while writing them): agent graph, agent trace timeline, PR review radar, quota burn gauge, standup digest, test flake tracker, focus timer, review queue, ready to close, AC trace lint, increment standup, branch hygiene, artifact shelf index, stale thread sweeper, release countdown, cost per increment, blocked tasks, waiting on me.
+Starter mods, ranked by demand in `reports/starter-mods-ranked.md` (December 4, 2026): quota-gauge, needs-me, pr-radar, headroom, morning-brief, increment-standup, fleet-board, quota-trend, reset-countdown, branch-hygiene, blocked-tasks, ready-to-close, checks-watch, stale-sessions, increment-progress, project-pulse, ac-trace-lint, verify-watch, focus-timer, artifact-shelf. The first five are the demo set. Agent graph, agent trace timeline, test flake tracker and cost per increment are not buildable in the sandbox (they need turn timing, links between sessions, test results or cost data) and are listed under "Not possible yet" in that report as roadmap input.
 
 Order: starter mods need 1626 T-01 merged. The platform pages can be built against the five existing mods first. The install link needs 1626 T-02 merged.
 
@@ -46,6 +46,7 @@ Adversarial review of every pull request on Gemini 4 Neon (GitHub Copilot Enterp
 - D-01 First catalog is file-backed and holds only mods we author. Community submissions wait for demand.
 - D-02 The install link uses `studio://install-mod`, not a new `specwithcode://` scheme.
 - D-03 The app downloads mods only from `verified-skill.com`.
+- D-05 The starter list follows measured demand (limits and resets, which agent needs me, project and increment status), not the names in the first draft.
 - D-04 Mod sources stay in the app repository's `examples/mods/`; the platform pins a commit.
 
 ### Open

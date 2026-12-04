@@ -5,8 +5,12 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T14:25:50.939Z",
-  "updated": "2026-12-04T14:25:50.939Z",
-  "lastActivity": "2026-12-04T14:25:50.939Z",
+  "updated": "2026-12-04T17:10:38.501Z",
+  "lastActivity": "2026-12-04T17:10:38.501Z",
   "title": "Mods 2.0: ask an agent for a panel and it appears, shared with the team",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode",
+    "repositories/anton-abyzov/vskill"
+  ]
 }
