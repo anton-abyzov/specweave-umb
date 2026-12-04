@@ -1,0 +1,4 @@
+{"t":"*","e":"session","by":"claude@minisforum","at":"2026-12-04T17:11:43.171Z","note":"session 53a2b96f-cf1f-41e1-a4ca-45aea5ef27a6","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@minisforum","at":"2026-12-04T17:11:43.172Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@minisforum","at":"2026-12-04T17:11:43.174Z","evidence":"specwithcode PR #1059 merged November 29, 2026 as f109ab8aeb (bundle Codex 0.172.0); retry fix PR #1066 merged as 42b7d3033c\nHEAD 6a3c7342","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"skip","by":"claude@minisforum","at":"2026-12-04T17:11:44.672Z","note":"Good enough (Board triage December 4, 2026): shipped in the 1.1 releases; the recorded installed check on M5 was never logged. Follow-up only if GPT-6.2 tool search fails on M5","model":"claude-opus-5-5[1m]"}

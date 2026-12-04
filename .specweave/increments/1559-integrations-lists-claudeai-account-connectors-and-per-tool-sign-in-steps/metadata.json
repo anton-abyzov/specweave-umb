@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-28T22:22:27.363Z",
-  "updated": "2026-11-29T07:55:48.281Z",
-  "lastActivity": "2026-11-29T07:55:48.281Z",
+  "updated": "2026-12-04T17:11:46.123Z",
+  "lastActivity": "2026-12-04T17:11:46.123Z",
   "title": "Integrations lists claude.ai account connectors and per-tool sign-in steps",
   "project": "specweave-umb",
   "repositories": [

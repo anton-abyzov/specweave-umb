@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-29T00:03:14.272Z",
-  "updated": "2026-11-29T00:03:14.272Z",
-  "lastActivity": "2026-11-29T00:03:14.272Z",
+  "updated": "2026-12-04T17:11:41.699Z",
+  "lastActivity": "2026-12-04T17:11:41.699Z",
   "title": "Replace a model on every track and machine in one step",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

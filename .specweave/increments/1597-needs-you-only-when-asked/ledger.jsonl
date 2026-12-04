@@ -1,0 +1,3 @@
+{"t":"*","e":"session","by":"claude@minisforum","at":"2026-12-04T17:08:53.204Z","note":"session 53a2b96f-cf1f-41e1-a4ca-45aea5ef27a6","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@minisforum","at":"2026-12-04T17:08:53.204Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@minisforum","at":"2026-12-04T17:08:53.205Z","evidence":"specwithcode PR #1187 merged December 1, 2026 as bb0c7d46875c72b5674d1fa9041562bc0d98cb3c, all 27 checks green\nHEAD 6a3c7342","model":"claude-opus-5-5[1m]"}

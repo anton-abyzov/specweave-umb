@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-29T00:13:10.805Z",
-  "updated": "2026-11-29T00:13:10.805Z",
-  "lastActivity": "2026-11-29T00:13:10.805Z",
+  "updated": "2026-12-04T17:11:44.672Z",
+  "lastActivity": "2026-12-04T17:11:44.672Z",
   "title": "Bundled Codex 0.172.0 so GPT-6.2 and GPT-6.1 models keep tool search",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
