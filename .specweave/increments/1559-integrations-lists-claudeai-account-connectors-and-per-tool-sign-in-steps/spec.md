@@ -54,7 +54,8 @@ From the umbrella root under `repositories/anton-abyzov/specwithcode/`.
 
 ## Review
 
-- Reviewer: cross-family, by the project's reviewer order at the time of each PR (Gemini 4 Neon first, GPT-6.2 Sol second, never Grok).
+- Reviewer: cross-family
+- Order: the project's reviewer order at the time of each PR (Gemini 4 Neon first, GPT-6.2 Sol second, never Grok).
 - Depth: deep
 - Required: yes
 
