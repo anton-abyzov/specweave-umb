@@ -1,0 +1,15 @@
+{
+  "id": "1597-android-engine-play-ready",
+  "uuid": "9dabb6ab-22e9-455e-8f94-53dd372057b6",
+  "status": "paused",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T20:43:23.417Z",
+  "updated": "2026-12-04T17:16:57.147Z",
+  "lastActivity": "2026-12-04T17:16:57.147Z",
+  "title": "Android live-engine gaps and Google Play readiness",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "pausedReason": "Fix first: Sol review of PR 1130 head is fix first (November 30); Play publishing not started",
+  "pausedAt": "2026-12-04T17:16:57.147Z"
+}

@@ -7,3 +7,9 @@
 {"t":"T-03","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-11-20T13:46:54.017Z"}
 {"t":"*","e":"note","by":"copilot@antons-macbook-m4max","at":"2026-11-20T13:48:06.172Z","note":"review by gemini-4-neon (google) at 3ed57025ec23: ship · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-20T13:50:18.482Z","note":"review by gpt-6.2-sol (openai) at 3ed57025ec23: ship · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-04T17:18:29.791Z","note":"session dc4f4d76-cf77-4dbb-ac86-cf94943689bf","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-04T17:18:29.792Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-04T17:18:29.792Z","evidence":"PR 790 merged as dd577da11 (on main), shipped in v1.0.406; Neon and Sol ship at 3ed57025ec23; delivery reports/delivery.md. Board triage m4, December 4, 2026\nHEAD 4a59753eef","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-04T17:19:49.458Z","note":"review by gpt-6.2-sol (openai) at 3ed57025ec23: ship · reports/reviews/review-gpt-6.2-sol-2.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-04T17:19:50.504Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-04T17:19:50.506Z","status":"completed","model":"claude-opus-5-5[1m]"}

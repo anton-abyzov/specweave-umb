@@ -5,8 +5,12 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-24T16:30:58.023Z",
-  "updated": "2026-11-25T02:14:19.685Z",
-  "lastActivity": "2026-11-25T02:14:19.685Z",
+  "updated": "2026-12-04T17:22:01.851Z",
+  "lastActivity": "2026-12-04T17:22:01.851Z",
   "title": "Fix folder-copy approval binding and snapshot review defects",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
