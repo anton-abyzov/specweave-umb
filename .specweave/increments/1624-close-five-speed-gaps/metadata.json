@@ -1,0 +1,12 @@
+{
+  "id": "1624-close-five-speed-gaps",
+  "uuid": "23b1c54d-a2dc-4bfe-b5d0-3fa58c95c080",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T14:23:08.954Z",
+  "updated": "2026-12-04T14:23:08.954Z",
+  "lastActivity": "2026-12-04T14:23:08.954Z",
+  "title": "Close the five speed gaps against T3 Code: server start, web cold load, shell snapshot, Claude first token and project create",
+  "project": "specweave-umb"
+}
