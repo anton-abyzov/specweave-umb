@@ -5,9 +5,12 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T13:55:38.504Z",
-  "updated": "2026-12-04T13:55:38.505Z",
-  "lastActivity": "2026-12-04T13:55:38.512Z",
+  "updated": "2026-12-04T15:17:48.320Z",
+  "lastActivity": "2026-12-04T15:17:48.320Z",
   "title": "Rework the SpecWithCode README with real app captures: animated coordinator hero, one-line install, feature grid, sourced comparison table",
   "project": "specweave-umb",
-  "supersedes": "1576-readme-redesign"
+  "supersedes": "1576-readme-redesign",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
