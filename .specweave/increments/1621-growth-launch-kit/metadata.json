@@ -1,16 +1,19 @@
 {
   "id": "1621-growth-launch-kit",
   "uuid": "126e955a-c83b-4413-869f-602fa34b1e81",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T14:06:58.307Z",
-  "updated": "2026-12-04T15:06:37.228Z",
-  "lastActivity": "2026-12-04T15:06:37.228Z",
+  "updated": "2026-12-04T17:38:14.525Z",
+  "lastActivity": "2026-12-04T17:38:14.525Z",
   "title": "Growth launch kit to 1,000 GitHub stars: one-line install, Discord, compare pages, founder essay, launch drafts and repo hygiene",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specweave",
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-04T17:38:14.519Z",
+  "approvedAt": "2026-12-04T17:38:14.525Z"
 }
