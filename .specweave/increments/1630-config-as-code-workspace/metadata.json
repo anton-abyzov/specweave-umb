@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T15:53:21.857Z",
-  "updated": "2026-12-04T16:40:30.695Z",
-  "lastActivity": "2026-12-04T16:40:30.695Z",
+  "updated": "2026-12-04T16:55:56.982Z",
+  "lastActivity": "2026-12-04T16:55:56.982Z",
   "title": "Config as code: plan, apply and export over a checked-in .specwithcode/workspace.yaml",
   "project": "specweave-umb",
   "repositories": [
