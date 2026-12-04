@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T17:38:45.741Z",
-  "updated": "2026-12-04T17:38:45.741Z",
-  "lastActivity": "2026-12-04T17:38:45.741Z",
+  "updated": "2026-12-04T18:54:09.304Z",
+  "lastActivity": "2026-12-04T18:54:09.304Z",
   "title": "Board Parked drawer and Needs fix pill",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
