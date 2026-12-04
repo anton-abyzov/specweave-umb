@@ -1,6 +1,10 @@
 {"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-11-13T23:02:52.585Z","note":"session 6daf1dd1-c029-47e5-b6e3-f3ae4a86a7c9","model":"claude-opus-5-5[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-13T23:02:52.592Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-13T23:02:54.088Z","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-24T16:34:12.140Z","note":"review by gpt-6.2-sol (openai) at e9df09187d8f: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-24T17:14:07.775Z","note":"review by gpt-6.2-sol (openai) at 13ccee292eee: fix first · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-24T17:33:32.212Z","note":"review by gpt-6.2-sol (openai) at 4cd99cc8ae56: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-24T17:50:23.043Z","note":"review by gpt-6.2-sol (openai) at eb694eab4601: ship · reports/reviews/review-gpt-6.2-sol-4.md"}
 {"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-11-30T19:50:16.365Z","note":"session 104b79e1-19d4-4470-b67e-989ce529373d","model":"claude-opus-5-5[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-30T19:50:16.366Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-30T19:50:16.367Z","evidence":"specwithcode PR #354 merged b8903366592e0985f2086a851514a703e671f467 (folderTransfer/safeGitConfig.ts), released v1.0.321\nHEAD bb19e2c2","model":"claude-opus-5-5[1m]"}

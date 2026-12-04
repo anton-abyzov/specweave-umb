@@ -1,15 +1,17 @@
 {
   "id": "1213-fix-pop-up-display-and-audit-presentation",
   "uuid": "b7f7c275-47f4-4be4-b268-0b901a42fccc",
-  "status": "active",
+  "status": "abandoned",
   "type": "bug",
   "priority": "P1",
   "created": "2026-11-03T17:09:30.335Z",
-  "updated": "2026-11-03T17:25:57.757Z",
-  "lastActivity": "2026-11-03T17:25:57.757Z",
+  "updated": "2026-12-04T17:17:19.118Z",
+  "lastActivity": "2026-12-04T17:17:19.118Z",
   "title": "Fix pop-up display and audit presentation",
   "project": "specweave",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "abandonedReason": "Superseded by specwithcode PR 587 (one popup standard, November 18); the November 3 work predates the current repository; idle a month",
+  "abandonedAt": "2026-12-04T17:17:19.118Z"
 }

@@ -19,7 +19,7 @@ Read-only investigation first. Coordinate exact overlap with 1432 and reconcile 
 - D-01: Metadata/catalog visibility is not proof of inference entitlement; report unverified access honestly.
 - D-02: 1277 Cursor billing and credits stay with their owner; this increment reconciles only Gemini catalog overlap.
 ### Open
-- Exact shared-file overlap pending owner response.
+- None. 1432 explicitly confirmed no provider/discovery overlap; user designated 1433 sole Gemini catalog implementation lane and authorized the 1277 cross-reference.
 
 ## Tasks
 ### T-01 Investigate CLI and availability
