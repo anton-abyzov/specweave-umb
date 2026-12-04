@@ -1,12 +1,18 @@
 {
   "id": "1639-grok-build-one-provider",
   "uuid": "0c93c946-ebb6-4c23-b66b-fd2dad1d3ed9",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T20:35:36.167Z",
-  "updated": "2026-12-04T20:35:36.167Z",
-  "lastActivity": "2026-12-04T20:35:36.167Z",
+  "updated": "2026-12-04T22:09:10.559Z",
+  "lastActivity": "2026-12-04T22:09:10.559Z",
   "title": "Cursor and Grok show as one provider, Grok Build",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/specwithcode",
+    "repositories/anton-abyzov/vskill",
+    "repositories/anton-abyzov/vskill-platform"
+  ]
 }
