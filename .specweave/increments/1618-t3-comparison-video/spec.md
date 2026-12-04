@@ -35,6 +35,7 @@ Risks: the film could read as an attack (answered by receipts on screen and by n
 ## Decisions
 
 ### Asked
+- D-10 Who records and the Higgsfield spend → this thread records every screen itself, the phone through iPhone Mirroring, and finishes the job; Higgsfield credits need no approval from the owner; a free idle machine may take a task when it is not 10 to 20 times slower (owner, December 4, 2026, 11:53 AM EST). Replaces D-08 for the screens. Narration stays under D-01: drafts carry a stock scratch voice labelled scratch.
 - D-09 Headline → "the app that finishes the job", led by four claims (limit continuation on another provider, standing coordinator, cross-family review, plan and proof in git), per the 1617 campaign plan; relayed by the coordinator on December 4, 2026. The owner can still change it.
 - D-08 Format → the owner records the film himself, as a live demo or narrated screen recording; the recording script is the first deliverable, and Blender and Higgsfield work is intros, transitions and B-roll around it (owner, December 4, 2026).
 ### Defaulted (change any before sw-do)
