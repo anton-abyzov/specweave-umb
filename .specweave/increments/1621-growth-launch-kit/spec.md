@@ -16,7 +16,7 @@ The owner approved starting all of it on December 4, 2026, with each public post
 
 In: a short one-line command that installs and opens the desktop app on an Apple silicon Mac; a prepared Discord server structure and the one owner step it needs; five comparison pages on the site, every competitor claim sourced and dated; a founder essay draft; an updated Show HN fact sheet, Reddit and Product Hunt drafts and a schedule; good-first-issues; a check of topics, description and social preview.
 
-Out: `README.md` of the app (owned by the README redesign thread, which gets the final install line); speed numbers (increment 1619 has not reported; pages carry none until it does); publishing any post; a rename; pruning branches; paid promotion; a Homebrew tap unless the owner says yes (D-03).
+Out: `README.md` of the app (owned by the README redesign thread, which gets the final install line); speed numbers (increment 1619 has not reported; pages carry none until it does); publishing any post; a rename; pruning branches; paid promotion.
 
 ## Acceptance Criteria
 
@@ -45,8 +45,8 @@ Risks: the desktop path cannot be run end to end on M5, where the live app is in
 
 ### Asked
 - D-01 Start all six items, each public post approved individually → yes (owner, December 4, 2026, relayed by the coordinator).
-- D-02 Who creates the Discord server → asked December 4, 2026, waiting.
-- D-03 Homebrew tap now (Phase 2 of the install path) → asked December 4, 2026, waiting.
+- D-02 Who creates the Discord server → an agent does it in the owner's Chrome (owner, December 4, 2026). Which server (repurpose AI Power, a separate product server, or a category inside AI Power) → asked December 4, 2026 with a recommendation for a separate server (`reports/discord-server.md` section 0), waiting. Nothing in Discord is edited before the pick.
+- D-03 Homebrew tap now (Phase 2 of the install path) → yes, add the tap (owner, December 4, 2026). Tap: `anton-abyzov/homebrew-tap`, cask `specwithcode`, bumped hourly by the tap's own workflow.
 ### Defaulted (change any before sw-do)
 - D-04 The site PR with the compare pages is opened and held for the owner's yes; the install script and docs merge when green.
 - D-05 Good-first-issues are filed on the public repository without a separate approval (repo hygiene, not a post).

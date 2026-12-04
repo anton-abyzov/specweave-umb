@@ -1,0 +1,12 @@
+{
+  "id": "1630-config-as-code-workspace",
+  "uuid": "4ce49368-4c4d-4191-b59e-dbf8e57b1193",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T15:53:21.857Z",
+  "updated": "2026-12-04T15:53:21.857Z",
+  "lastActivity": "2026-12-04T15:53:21.857Z",
+  "title": "Config as code: plan, apply and export over a checked-in .specwithcode/workspace.yaml",
+  "project": "specweave-umb"
+}
