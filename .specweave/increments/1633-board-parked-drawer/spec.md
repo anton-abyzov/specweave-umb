@@ -32,7 +32,7 @@ Out: Phase 2 (a `specweave complete --settle` flag, `horizon: "long-term"`, a Ro
 ## Approach
 
 1. `packages/shared/src/specweaveIncrement.ts`: pure rules shared by server and client. `isFixFirstPause({ pauseKind, pausedReason })` and `incrementShelf(status, fixFirst)` returning `"parked"`, `"needs-fix"` or null. `isParkedIncrementStatus` keeps its meaning (explicit parking beats inferred progress) because copy choice and thread promotion rely on it.
-2. `packages/contracts/src/projectBoard.ts`: optional `parked` and `needsFix` on the card, optional `parked` and `needsFix` in `counts`. A shelved card keeps `column: "planned"` and stays inside `counts.planned`, so an older client shows it where it always did.
+2. `packages/contracts/src/projectBoard.ts`: one optional `shelf: "parked" | "needsFix"` on the card, optional `parked` and `needsFix` in `counts`. A shelved card keeps `column: "planned"` and stays inside `counts.planned`, so an older client shows it where it always did.
 3. `apps/server/src/project/IncrementCopies.ts`: `CopyMeta` gains `uuid` and `pauseKind`. `chooseCopy` returns null for a worktree-only id that the settled copies (project folder, remote branch) hold under another name. The index of settled uuids and names is built once per board read, from metadata the read already caches.
 4. `apps/server/src/project/ProjectBoard.ts`: set the two card fields and counts, `blocked` only from blocked tasks, ledger promotion only on `active > 0 || blocked > 0`.
 5. `apps/web/src/studio/projectBoardModel.ts`: `BoardGroupId` grows `needsFix` and `parked`. Group, counts, Blocked, chip, health filter, drop rules. Falls back to status and `pausedReason` when the server sends no field.
@@ -55,6 +55,9 @@ Risk: version skew between machines. Covered by AC-08 and by keeping every new f
 - D-04 Wire compatibility → shelved cards keep `column: "planned"` and count in `counts.planned`; the client subtracts.
 - D-05 Paused cards keep the "Paused" chip and reason, in a neutral tone, and leave the Blocked filter.
 
+- D-06 `apps/web/tests/project-board/verify.mjs` is not brought up to date → it already fails on `origin/main` (it asserts the Blocked band the four-column Board removed); the fixture's cards are updated and a scratch headless script takes the captures. Stated as a proof limit in PR 1268.
+- D-07 A card dropped on Parked is paused; nothing can be dropped on Needs fix (that is a review's word).
+
 ### Open
 - none
 
@@ -76,4 +79,4 @@ Risk: version skew between machines. Covered by AC-08 and by keeping every new f
 - AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/BoardPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/BoardCard.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/BoardGroupSection.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/BoardIncrementView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/board.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/BoardPane.test.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/studio/shell src/themeContrastClasses.test.ts
 
 ### T-06 Headless fixture, screenshot, review, merge and release request
-- AC: AC-01, AC-02, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/project-board/mocks.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/project-board/verify.mjs | Test: test -s .specweave/increments/1633-board-parked-drawer/reports/board-parked-drawer.png
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/project-board/mocks.tsx | Test: test -s .specweave/increments/1633-board-parked-drawer/reports/board-parked-drawer.png
