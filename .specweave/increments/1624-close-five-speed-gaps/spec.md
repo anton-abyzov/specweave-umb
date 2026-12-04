@@ -1,0 +1,82 @@
+# Close the five speed gaps against T3 Code: server start, web cold load, shell snapshot, Claude first token and project create
+
+## Problem
+
+The December 4, 2026 benchmark (`.specweave/increments/1619-speed-benchmarks-t3-claude/reports/benchmark-report.md`, SpecWithCode 1.1.28 vs T3 Code 0.1.13 on the M5) shows SpecWithCode ahead on 500-thread load and switching, worktrees, model switch, sync and app size, and behind on five measurements:
+
+| # | Benchmark | SpecWithCode 1.1.28 | T3 Code 0.1.13 |
+|---|---|---:|---:|
+| B1b | Server cold start, warm empty DB | 1,894.9 ms | 925.5 ms |
+| B2a | Web cold load, empty DB | 889.4 ms (5.89 MB) | 604.8 ms (3.52 MB) |
+| B7a / B10b | 500-thread shell snapshot / server RAM | 129.6 ms / 399.8 MB | 60.9 ms / 301.0 MB |
+| B9 | Claude time to first token | 1,742 ms | 1,365 ms |
+| B3a | `project.create` | 16.42 ms | 5.52 ms |
+
+The owner's target (December 4, 2026): "We must gain, and the target is to have even better performance, or roughly compared to it." Every one of the five has to match or beat T3 Code, or land within noise of it.
+
+## Scope
+
+In: code changes in `repositories/anton-abyzov/specwithcode` that close the five gaps, a re-run of the 1619 harness against the new build with before and after numbers, a Gemini 4 Neon review, merge and release.
+
+Out: removing any tool, editor or feature; changes to coordinator behaviour; the benchmarks SpecWithCode already wins; T3 Code nightlies; Windows-specific startup work.
+
+## Acceptance Criteria
+
+Each number is the median from the 1619 harness on the M5, interleaved with T3 Code 0.1.13, same sample counts as the original run. "Matches" means at most 10% slower than T3 Code's median in the same run.
+
+- [ ] AC-01: Server cold start on a warm empty DB (B1b) matches or beats T3 Code, and the fresh-DB and 500-thread variants (B1a, B1c) improve by at least 35% against 1.1.28.
+- [ ] AC-02: Empty-DB web cold load (B2a) matches or beats T3 Code on time to ready, and initial HTTP transfer drops from 5.89 MB to 3.6 MB or less; the 500-thread load (B2b) stays ahead of T3 Code.
+- [ ] AC-03: The 500-thread shell snapshot (B7a) matches or beats T3 Code, and idle server memory at 500 threads (B10b) is no more than 10% above T3 Code's.
+- [ ] AC-04: Claude time to first token and end-to-end completion (B9) match or beat T3 Code, with every studio-code tool still callable by the thread, and coordinator threads still starting with their orchestration tools loaded.
+- [ ] AC-05: `project.create` (B3a) matches or beats T3 Code, with project name ownership and new-project settings unchanged.
+- [ ] AC-06: The benchmarks SpecWithCode won in 1619 (B2b, B4, B5, B6, B8, B11) do not regress by more than 10%.
+- [ ] AC-07: Each change is reviewed on Gemini 4 Neon, merged on green CI, released, and the released build re-measured; the report gives before and after for all five.
+
+## Approach
+
+All work is in `repositories/anton-abyzov/specwithcode` on branches cut from `origin/main` (`4ea709b8b`, the 1.1.28 release commit the benchmark measured), one PR per gap so each can be reviewed and reverted alone.
+
+1. **Server cold start** (`apps/server/vite.config.ts`, `apps/server/src/bin.ts`, `apps/server/src/server.ts`, `apps/server/src/os-jank.ts`, release packaging). Profile the 22.74 MB `binCli` bundle first (`--cpu-prof`) to split parse and compile cost from module evaluation cost. Then, in order of measured payoff: ship a V8 compile cache with the bundle (`module.enableCompileCache`, the same thing T3 Code ships as `server-compile-cache`); split the bundle into chunks outside `STUDIO_PACK_EXE=1` and load subsystems that are not needed to answer HTTP after `listen()` or on first use; stop `fixPath()` from blocking the listener, awaited before the first child process spawn. Risk: the SEA build needs one chunk, so chunking stays off there; lazy layers must not change service wiring, so only leaf imports move.
+2. **Web cold load** (`apps/web/vite.config.ts`, route and panel entry points). Visualise `utils-*.js` (4.94 MB) and `main-*.js` (2.14 MB), then move editors and heavy libraries behind `React.lazy` boundaries and manual chunk rules so an empty workspace does not download them. The 500-thread path keeps its current chunks warm.
+3. **Shell snapshot** (`apps/server/src/ws.ts:1107`, `apps/server/src/orchestration-v2/ProjectionStore.ts`, `ShellSnapshotCache`). Serve the subscribe snapshot from the cache keyed by `snapshotSequence`, replace per-row Effect Schema decoding with a trusted mapper for rows this server wrote, and find what retains the extra 100 MB at 500 threads with a heap profile. `ws.ts` sits at the type checker's limit: no new imports there.
+4. **Claude first token** (`apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts`, `apps/server/src/mcp/McpToolMeta.ts`). Measure what the turn actually sends (tool count loaded up front against deferred, system prompt size, MCP handshake time, prompt-suggestion timing). Keep every tool reachable: reduce the up-front set through the existing `anthropic/alwaysLoad` mechanism and tool search, keep the coordinator's orchestration tools loaded, make the MCP handshake not block the first request, and keep prompt suggestions after completion. Rejected: dropping tools per role, because threads need them.
+5. **`project.create`** (`apps/server/src/project/ProjectService.ts:500-760`). Cache repository identity per workspace root and skip the settings write when the seeded values are already implied.
+6. **Proof**. Copy the 1619 harness into this increment's `reports/harness/`, point it at a build of each branch and then at the released build, and write `reports/speed-fix-report.md` with before and after.
+
+## Decisions
+
+### Asked
+- none
+### Defaulted (change any before sw-do)
+- D-01: "Matches" is at most 10% slower than T3 Code's median in the same interleaved run (the 1619 run-to-run spread on these metrics is about that wide).
+- D-02: One increment, one PR per gap, each from `origin/main`; merged and released as they go green.
+- D-03: No tool is removed from any thread. Fewer tools load up front; the rest stay reachable through tool search.
+- D-04: Review on Gemini 4 Neon (project rule of November 20, 2026).
+### Open
+- none
+
+## Tasks
+
+### T-01 Baseline: build origin/main and reproduce the five losses with the 1619 harness
+- AC: AC-07 | Files: .specweave/increments/1624-close-five-speed-gaps/reports/harness/ | Test: test -s .specweave/increments/1624-close-five-speed-gaps/reports/raw/baseline.json
+
+### T-02 Server cold start
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/vite.config.ts, repositories/anton-abyzov/specwithcode/apps/server/src/bin.ts, repositories/anton-abyzov/specwithcode/apps/server/src/server.ts, repositories/anton-abyzov/specwithcode/apps/server/src/os-jank.ts | Test: test -s .specweave/increments/1624-close-five-speed-gaps/reports/raw/after-server-start.json
+
+### T-03 Web cold load
+- AC: AC-02, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/vite.config.ts, repositories/anton-abyzov/specwithcode/apps/web/src/ | Test: test -s .specweave/increments/1624-close-five-speed-gaps/reports/raw/after-web-load.json
+
+### T-04 Shell snapshot and 500-thread memory
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/ws.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ShellSnapshotCache.ts | Test: test -s .specweave/increments/1624-close-five-speed-gaps/reports/raw/after-shell-snapshot.json
+
+### T-05 Claude time to first token
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/McpToolMeta.ts | Test: test -s .specweave/increments/1624-close-five-speed-gaps/reports/raw/after-claude-ttft.json
+
+### T-06 project.create
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectService.ts | Test: test -s .specweave/increments/1624-close-five-speed-gaps/reports/raw/after-project-create.json
+
+### T-07 Neon review, merge and release
+- AC: AC-07 | Files: .specweave/increments/1624-close-five-speed-gaps/reports/ | Test: test -s .specweave/increments/1624-close-five-speed-gaps/reports/review-neon.md
+
+### T-08 Re-run the full harness on the released build and report
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07 | Files: .specweave/increments/1624-close-five-speed-gaps/reports/speed-fix-report.md | Test: test -s .specweave/increments/1624-close-five-speed-gaps/reports/speed-fix-report.md

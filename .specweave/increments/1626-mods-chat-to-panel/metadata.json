@@ -1,0 +1,12 @@
+{
+  "id": "1626-mods-chat-to-panel",
+  "uuid": "1875d576-3241-4476-a9ca-306b7a8da58f",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T14:25:50.939Z",
+  "updated": "2026-12-04T14:25:50.939Z",
+  "lastActivity": "2026-12-04T14:25:50.939Z",
+  "title": "Mods 2.0: ask an agent for a panel and it appears, shared with the team",
+  "project": "specweave-umb"
+}

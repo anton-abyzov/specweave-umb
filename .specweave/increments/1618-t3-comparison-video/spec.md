@@ -35,6 +35,7 @@ Risks: the film could read as an attack (answered by receipts on screen and by n
 ## Decisions
 
 ### Asked
+- D-09 Headline → "the app that finishes the job", led by four claims (limit continuation on another provider, standing coordinator, cross-family review, plan and proof in git), per the 1617 campaign plan; relayed by the coordinator on December 4, 2026. The owner can still change it.
 - D-08 Format → the owner records the film himself, as a live demo or narrated screen recording; the recording script is the first deliverable, and Blender and Higgsfield work is intros, transitions and B-roll around it (owner, December 4, 2026).
 ### Defaulted (change any before sw-do)
 - D-01 Narration → the owner records it himself (standing rule); drafts carry a timed scratch track labelled as scratch, never the cloned voice presented as final.
@@ -56,7 +57,7 @@ Risks: the film could read as an attack (answered by receipts on screen and by n
 - AC: AC-02 | Files: [.specweave/increments/1618-t3-comparison-video/reports/blender/proving_ground.py, .specweave/increments/1618-t3-comparison-video/reports/charts/chart.py, .specweave/increments/1618-t3-comparison-video/reports/look/lookboard.html, .specweave/increments/1618-t3-comparison-video/reports/build.py] | Test: python3 -I .specweave/increments/1618-t3-comparison-video/reports/build.py --check-look
 
 ### T-03 Lock the script to verified claims
-- AC: AC-03 | Files: [.specweave/increments/1618-t3-comparison-video/reports/script.md, .specweave/increments/1618-t3-comparison-video/reports/claims.json] | Test: python3 -I .specweave/increments/1618-t3-comparison-video/reports/build.py --check-script
+- AC: AC-03 | Files: [.specweave/increments/1618-t3-comparison-video/reports/recording-script.md, .specweave/increments/1618-t3-comparison-video/reports/claims.json, .specweave/increments/1618-t3-comparison-video/reports/storyboard.md] | Test: python3 -I .specweave/increments/1618-t3-comparison-video/reports/build.py --check-script
 
 ### T-04 Capture both apps
 - AC: AC-04 | Files: [.specweave/increments/1618-t3-comparison-video/reports/capture.md] | Test: python3 -I .specweave/increments/1618-t3-comparison-video/reports/build.py --check-capture
