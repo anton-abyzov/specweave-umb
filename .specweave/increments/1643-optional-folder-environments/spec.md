@@ -33,8 +33,9 @@ In: the design. A project with no root folder. Environments a project or thread 
 ### Defaulted from the design (change any before build)
 - D-05: Artifacts made before a folder is attached stay in the managed workspace, with a "Move into the folder" action, and are never auto-moved into a repository (design D-04).
 - D-06: Percy (`kind: "personal"`) stays separate from folderless projects (design D-05).
+- D-07: The folderless core changes `projection_projects.workspace_root` to nullable with a partial unique index → Approved (owner, December 4, 2026, via ask_user). Existing projects keep their folders. 1645 tests it on a scratch data folder before release.
 ### Open
-- D-07: The folderless core changes `projection_projects.workspace_root` to nullable, which is a data migration. Asked before it ships, per the repository rules.
+- none
 
 ## Design summary (Gemini 4 Neon, December 4, 2026; checked by Opus 5.5)
 
@@ -58,7 +59,7 @@ Report: `reports/environments-design.md`.
 
 Each follows the design report's phase ACs (`reports/environments-design.md`, section 4.2).
 
-- 1645 Folderless project core: contracts, migration, managed workspace (needs D-07).
+- 1645 Folderless project core: contracts, migration, managed workspace (D-07 approved).
 - 1646 New project with no folder by default; attach or detach a folder or repository.
 - 1647 Fleet linking for folderless projects; SSH bootstrap into a fleet worker.
 - 1648 Hetzner cloud environments: create, idle sleep, wake, destroy.
