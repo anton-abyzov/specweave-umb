@@ -1,0 +1,1 @@
+[{'occupying': 114, 'free_pool': 108, 'granted': 6, 'unlinked_with_tunnel': 2, 'max_per_user': 6}]
