@@ -21,8 +21,8 @@ In: the design and the owner's policy decisions. The attachment model (folder = 
 ## Acceptance Criteria
 
 - [x] AC-01: A design report answers "is a folder mandatory" from the code and live fleet data, names every folder consumer and every folder-independent asset with file citations, and specifies the attachment model, mixed linking, migration review cards, environment cleanup and settings layout. (`reports/folders-optional-design.md`)
-- [ ] AC-02: An adversarial review on Gemini 4 Neon is recorded in `reports/`, and every accepted finding is folded into the design and this spec.
-- [ ] AC-03: The spec records the owner's decisions D-01 to D-05 (or their standing recommended defaults) and the ACs for the build increments that follow.
+- [x] AC-02: An adversarial review on Gemini 4 Neon is recorded in `reports/`, and every accepted finding is folded into the design and this spec. (Done: `reports/review-gemini-4-neon.md`, fix-first, 8 findings, all accepted and folded in on December 5, 2026.)
+- [ ] AC-03: The spec records the owner's decisions D-01 to D-06 (or their standing recommended defaults) and the ACs for the build increments that follow.
 
 ## Approach
 
@@ -42,15 +42,17 @@ Recommended options for the owner; each default stands until changed. No schema 
 
 ### Asked
 - D-01: Adopt the attachment model: a project is its identity; a folder is an optional per-machine attachment, required only where code runs → recommended **yes**. (Owner: pending)
-- D-02: Allow mixed linking: a folderless copy may link to a folder-backed project as a "no folder here" member, replacing 1647 D-02's `repository_mismatch` refusal for this case → recommended **yes**. (Owner: pending)
-- D-03: Migration by review card, never automatic: each machine shows "Folders this project does not need" (scratch/cache roots, no-repo-no-specweave folders, idle mirror machines) and detaching is the person's click; code projects are kept and per-machine path disagreements are flagged, not changed → recommended **yes**. (Owner: pending)
-- D-04: Retire the project-settings Environment tab: its lists fold into a per-machine "Also available" disclosure on General, with a one-click stale-entry cleanup (person's click); "Environment" then means only machines and cloud VMs → recommended **yes**. (Owner: pending)
-- D-05: Board on a machine with no folder → recommended: ship the 1646 empty state naming the machine that has the files first; read-only Board over the fleet link is a follow-up, not a blocker. (Owner: pending)
+- D-02: Allow mixed linking behind a new `mixedFolderProjectLink` capability (older 1647 peers get `needs_update`): a folderless copy may link to a folder-backed project as a "no folder here" member; linking pre-existing projects stays explicit and user-confirmed with a keep/lose preview; attaching a folder later re-runs the fingerprint check against folder-backed members → recommended **yes**. (Owner: pending)
+- D-03: Migration by review card, never automatic: each machine shows "Folders this project does not need" (scratch/cache roots, no-repo-no-specweave folders via a gitignore-blind walk, unused copies judged on that machine itself); hard exclusions are the system scratch project, Percy, `origin: "automated"` projects and any folder with worktree-bound threads (running or idle); detaching is the person's click; code projects are kept and differing repository identities (never raw paths) are flagged, not changed → recommended **yes**. (Owner: pending)
+- D-04: Retire the project-settings Environment tab for ordinary projects: "Approved extra folders (agent access)" stays a visible, clearly named per-machine group (these are live access grants), "Repositories to clone" keeps prepare and moved-path re-pointing, cleanup is re-point-aware (Update path offered before removal; person's click); Percy keeps its folder-access surface; "Environment" then means only machines and cloud VMs → recommended **yes**. (Owner: pending)
+- D-05: Folder-local artifacts on detach (1646's deferred gap): a folder whose `.specweave/artifacts/` or `.specweave/design/` is non-empty is excluded from plain detach; the card shows the artifact count and offers "Copy artifacts to the managed workspace, then detach" → recommended **yes**. (Owner: pending)
+- D-06: Board on a machine with no folder → recommended: ship the 1646 empty state naming the folder-backed machines first; a read-only Board that reads from a deterministically chosen connected folder-backed member (user-set source, else first with `.specweave/` in `projectWorkerMachines` order; coordinators are equals, there is no main machine) is a follow-up, not a blocker. (Owner: pending)
 
 ### Defaulted (change any before sw-do)
-- D-06: General-tab layout per report section 7: identity first, then "Where it runs" with one row per machine (Attach… / Change… / Detach), disagreement flags, and Use worktrees shown only for machines with a folder.
-- D-07: Copy-to-another-machine gains "No folder on {machine}" (link identity only) beside "Download from GitHub" and "Copy files".
-- D-08: Detach semantics stay 1646 AC-04: files kept on disk, threads/goal/memory preserved, refused while threads run.
+- D-07: General-tab layout per report section 7: identity first, then "Where it runs" with one row per machine (Attach… / Change… / Detach), repository-identity difference notes with no baseline machine, and Use worktrees applying to this machine's attached folder (hidden when this machine has none).
+- D-08: Copy-to-another-machine gains "No folder on {machine}" (link identity only, fresh folderless member) beside "Download from GitHub" and "Copy files".
+- D-09: Detach semantics stay 1646 AC-04 (files kept, threads/goal/memory preserved, refused while threads run), tightened by D-03's worktree-bound-thread exclusion and D-05's artifact handling. A joiner with its own non-empty goal/instructions keeps them on link (extends 1647 D-03); nothing is overwritten.
+- D-10: Scripts: plain scripts run in the managed workspace when no folder is attached; `runOnWorktreeCreate` is skipped there; repository-dependent scripts are labelled as needing a folder on that machine.
 
 ### Open
 - none
@@ -61,8 +63,8 @@ Report: `reports/folders-optional-design.md`.
 
 - **Is a folder mandatory? No.** Since 1645-1647 a project exists, runs threads in `<baseDir>/project-workspaces/<projectId>/`, keeps memory and links across machines with `workspaceRoot: null`. A folder is needed only, per machine, for Git/PRs, worktrees, Board/SpecWeave, file search and file copies.
 - **Per machine, not per project.** The settings screenshot's folder-per-machine rows are each machine's own projection; they already disagree harmlessly. The design makes that honest: each machine row is an attachment or "No folder — managed workspace".
-- **Migration**: review cards, owner clicks; live candidates today are Bean & Brew, plain-notes, firstproject, No project, and specweave's idle m1 copy.
-- **Environment cleanup**: the tab's lists are empty on every live project; fold them into General and offer stale-entry removal.
+- **Migration**: review cards, owner clicks; live candidates today are plain-notes, firstproject and specweave's unused m1 copy (the system scratch project and the automated Bean & Brew fixture are excluded).
+- **Environment cleanup**: the tab's lists are empty on every live project; its access grants stay visible on General and stale entries get re-point-aware cleanup.
 
 ## Tasks
 
@@ -77,7 +79,7 @@ Report: `reports/folders-optional-design.md`.
 
 ## Build increments (after the owner's decisions)
 
-- Mixed linking: folderless member joins a folder-backed logical project; fingerprint checks only between folder-backed members; "No folder on {machine}" in the copy dialog (D-02, D-07).
-- Settings: General "Where it runs" per-machine rows, Environment tab folded in, stale-entry cleanup card, disagreement flags (D-04, D-06).
-- Migration review cards per machine with the four candidate classes and person-click detach (D-03).
-- Follow-up: read-only Board over the fleet link for no-folder machines (D-05).
+- Mixed linking: `mixedFolderProjectLink` capability, folderless member joins a folder-backed logical project, fingerprint re-check on later attach, "No folder on {machine}" in the copy dialog (D-02, D-08).
+- Settings: General "Where it runs" per-machine rows, Environment tab folded in with visible access grants, re-point-aware cleanup card, repository-identity difference notes (D-04, D-07).
+- Migration review cards per machine with the exclusion rules, artifact handling and person-click detach (D-03, D-05).
+- Follow-up: read-only Board from a deterministically chosen folder-backed member for no-folder machines (D-06).
