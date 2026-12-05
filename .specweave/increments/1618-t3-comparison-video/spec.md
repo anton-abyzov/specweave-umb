@@ -19,7 +19,7 @@ Out: publishing anything; the research and benchmarks themselves (1617, 1619); a
 - [ ] AC-03: `reports/claims.json` holds every claim the script makes, each with its source file in 1617 or 1619, the date checked, the T3 Code version or commit, and the shot that proves it; the script check fails on any narration line or caption with a competitor statement that has no claim ID.
 - [ ] AC-04: every product claim in the film sits over a real capture of that app (SpecWithCode from an isolated server, T3 Code from its own released build), recorded headless, with private names staged and the capture date on screen.
 - [ ] AC-05: the Cycles frames render on Higgsfield GPU, each rental priced before it starts and logged in `reports/credits.md` with a running total and a `gpu_my` check that nothing is left running.
-- [ ] AC-06: drafts exist in `reports/out/`: the landscape film (3840x2160 or 1920x1080, with the owner's narration or a timed scratch track marked as scratch) and seven 1080x1920 reel concepts in English and Russian (D-11), each scrubbed with a contact sheet (no plain black stretch, correct provider logos, no "Clawd" or "Jolly", no origin statement).
+- [ ] AC-06: drafts exist in `reports/out/`: the landscape film (3840x2160 or 1920x1080, with the owner's recorded narration or a labelled ElevenLabs draft voice) and seven 1080x1920 reel concepts in English and Russian (D-11), each scrubbed with a contact sheet (no plain black stretch, correct provider logos, no "Clawd" or "Jolly", no origin statement).
 - [ ] AC-07: `reports/gallery/publish.html` plays the first-wave drafts inline and names the sibling pages that play the rest (D-11), checked headless; nothing is posted.
 
 ## Approach
@@ -35,8 +35,9 @@ Risks: the film could read as an attack (answered by receipts on screen and by n
 ## Decisions
 
 ### Asked
+- D-13 Narration for review drafts → use ElevenLabs, audition professional voices for the format and language, and consider the owner’s ElevenLabs voice (December 4, 2026). Replaces the scratch-track decision in D-01 for the review drafts.
 - D-12 Closing → the owner chose to close as drafts after the round 4 repair without a fifth review (December 4, 2026). The repository's strict close refuses that: it needs a review with a ship verdict made after verification, and does not accept a reason in its place. So one more review runs on the repaired drafts and the increment closes on its ship verdict.
-- D-10 Who records and the Higgsfield spend → this thread records every screen itself, the phone through iPhone Mirroring, and finishes the job; Higgsfield credits need no approval from the owner; a free idle machine may take a task when it is not 10 to 20 times slower (owner, December 4, 2026, 11:53 AM EST). Replaces D-08 for the screens. Narration stays under D-01: drafts carry a stock scratch voice labelled scratch.
+- D-10 Who records and the Higgsfield spend → this thread records every screen itself, the phone through iPhone Mirroring, and finishes the job; Higgsfield credits need no approval from the owner; a free idle machine may take a task when it is not 10 to 20 times slower (owner, December 4, 2026, 11:53 AM EST). Replaces D-08 for the screens. Narration follows D-13.
 - D-09 Headline → "the app that finishes the job", led by four claims (limit continuation on another provider, standing coordinator, cross-family review, plan and proof in git), per the 1617 campaign plan; relayed by the coordinator on December 4, 2026. The owner can still change it.
 - D-08 Format → the owner records the film himself, as a live demo or narrated screen recording; the recording script is the first deliverable, and Blender and Higgsfield work is intros, transitions and B-roll around it (owner, December 4, 2026).
 ### Defaulted (change any before sw-do)
