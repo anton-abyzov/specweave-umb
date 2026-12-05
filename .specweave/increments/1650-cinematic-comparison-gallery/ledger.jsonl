@@ -1,0 +1,6 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-05T05:45:08.213Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-05T05:45:08.218Z","note":"session 01a24491-7406-7610-86ce-2bdb79eff908"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-05T05:45:08.220Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-05T05:45:11.195Z","evidence":".specweave/increments/1650-cinematic-comparison-gallery/reports/cinematic/check.log: 655.83 s film, original audio packets and chapters, full decode.\nHEAD 89a06cc946"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-05T05:45:13.753Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-05T05:45:15.738Z","evidence":".specweave/increments/1650-cinematic-comparison-gallery/reports/gallery/browser-check.json: 16 embeds played, no horizontal overflow.\nHEAD 89a06cc946"}

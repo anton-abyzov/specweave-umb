@@ -1,0 +1,12 @@
+{
+  "id": "1650-cinematic-comparison-gallery",
+  "uuid": "16c6bd24-62d5-4a09-81b3-ce0d7164cb27",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T05:30:37.078Z",
+  "updated": "2026-12-05T05:45:15.738Z",
+  "lastActivity": "2026-12-05T05:45:15.738Z",
+  "title": "Cinematic opening and gallery for the SpecWithCode comparison",
+  "project": "specweave-umb"
+}
