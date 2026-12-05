@@ -1,12 +1,16 @@
 {
   "id": "1641-sign-in-or-up-first",
   "uuid": "300d95ca-2650-4761-b479-88c09a0a6afb",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T01:54:02.352Z",
-  "updated": "2026-12-05T01:54:02.352Z",
-  "lastActivity": "2026-12-05T01:54:02.352Z",
+  "updated": "2026-12-05T03:10:52.523Z",
+  "lastActivity": "2026-12-05T03:10:52.523Z",
   "title": "Sign in or sign up in one step and a first run that works on a brand-new machine",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

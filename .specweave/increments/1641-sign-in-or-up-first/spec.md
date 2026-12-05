@@ -21,12 +21,14 @@ Out: the new-project dialog (another worker owns it); Clerk instance settings, s
 - [ ] AC-02: Opening sign-in again after a Google or Apple return that never reached the app does not show "Account not found". A transferable attempt this window started in the last 15 minutes is finished (the account is created and signed in); an older one, or any other failed attempt, is replaced by an empty one so the modal opens clean.
 - [ ] AC-03: The return page says "Almost done. Return to SpecWithCode" for `external_account_not_found` and still forwards to `studio://app/` with the same query; other failures keep "Sign-in did not finish".
 - [ ] AC-04: The setup's sign-in row tells a new person the same button creates the account, in all nine languages.
+- [ ] AC-06: In the desktop app the sign-up step never leaves the modal: its "Already have an account? Sign in" link (to Clerk's hosted page, which the window hands to the system browser) is hidden.
 - [ ] AC-05: A headless walk of the released app on a scratch home (offscreen Electron, explicit non-default `STUDIO_HOME`, auto-update off, never the live app or its database) goes from first launch through every setup stage to the main window; screenshots and results are in `reports/`.
 
 ## Approach
 
 1. `authRedirect.ts`: `resolveClerkSignInProps` returns `withSignUp: true`; both callers use it.
-2. `settleStaleSignIn.ts`, called by `useStudioConnectAuthPrompt` before `openSignIn`. "Recent" is the existing sign-in-started note (15 minutes), read before the new note replaces it, so an abandoned attempt by someone else on a shared machine is never finished.
+2. `settleStaleSignIn.ts`, called by `useStudioConnectAuthPrompt` before `openSignIn`. It reloads the attempt first (a lost return leaves the copy in memory `unverified`). "Recent" is the existing sign-in-started note (15 minutes), read before a new note is written, and never for a renew. One open at a time in the window. The note is written after settling, or just before `setActive` for a finished sign-up. A failed reset ("stuck") leaves no note, so the next press never counts the old attempt as recent. The `/connect` CLI page settles with `recent: false`.
+5. `desktopClerkAppearance` hides `footerAction__signUp` in the Electron shell. Rejected after review round 2: a relative `signInUrl` on the provider, which keeps that link in the modal but makes clerk-js send OAuth failures to `studio://app/sign-in`, reloading the window.
 3. Return page in `repositories/anton-abyzov/specweave/docs-site/static/connect/return/index.html`, deployed by `deploy-docs.yml` on push to `develop`.
 4. Setup row text plus the eight phrase catalogs.
 
