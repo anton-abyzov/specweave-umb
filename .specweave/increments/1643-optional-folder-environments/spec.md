@@ -27,10 +27,23 @@ In: the design. A project with no root folder. Environments a project or thread 
 
 ### Asked
 - D-01: Root folder optional? → Yes, remove the mandatory folder (owner, December 4, 2026, via 1642 D-01).
-### Defaulted (change any before sw-do)
-- none
-### Open
-- D-02: Which environment model, and whether the app provisions VMs itself.
+### Defaulted from the design (change any before build)
+- D-05: Artifacts made before a folder is attached stay in the managed workspace, with a "Move into the folder" action, and are never auto-moved into a repository (design D-04).
+- D-06: Percy (`kind: "personal"`) stays separate from folderless projects (design D-05).
+### Open (asked December 4, 2026)
+- D-02: Environment model. Recommended: fleet machines running the app (VPS included) plus a thin bring-your-own-cloud VM layer over them (create, idle sleep, wake, destroy). Plain SSH only as a bootstrap helper. No SpecWithCode-hosted VMs.
+- D-03: New project default. Recommended: no folder, with "Folder or repository" expandable.
+- D-04: First cloud provider for the VM layer. Recommended: Hetzner Cloud.
+
+## Design summary (Gemini 4 Neon, December 4, 2026; checked by Opus 5.5)
+
+Report: `reports/environments-design.md`.
+
+- `workspaceRoot` becomes `string | null`. The SQLite column `projection_projects.workspace_root` is `NOT NULL` today (`apps/server/src/persistence/Migrations/005_Projections.ts:11`), so it needs a migration with a partial unique index. That makes the build a data migration, which needs the owner's approval before it ships.
+- Threads of a folderless project run in `<baseDir>/project-workspaces/<projectId>/`, never `~`. `exposesProtectedFolder` (`apps/server/src/project/ProjectEnvironmentPaths.ts:85`) already refuses home, the filesystem root and credential folders. Claude Desktop's home-folder fallback would break that rule.
+- Attaching a folder or repository turns on Git, Board/SpecWeave, worktrees and file search.
+- Environments reuse the fleet: any remote computer runs the SpecWithCode server and joins through Connect. A cloud VM is the same thing, created by the app with cloud-init. Rented VMs default to API keys, because `docs/user/linux-worker.md:25` warns against signing subscriptions in from datacenter IPs.
+- Build plan, four increments: (1) folderless core with contracts, migration and managed workspace; (2) New project dialog and folder attach or detach; (3) fleet linking for folderless projects and an SSH bootstrap into a fleet worker; (4) the bring-your-own-cloud VM lifecycle, Hetzner first.
 
 ## Tasks
 
