@@ -1,16 +1,17 @@
 {
   "id": "1390-sync-projects-across-machines-and-hand-off-work",
   "uuid": "1ab3af08-3a1d-4e1f-8958-eca61f59a8f4",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-18T06:48:34.227Z",
-  "updated": "2026-11-30T22:43:42.015Z",
-  "lastActivity": "2026-11-30T22:43:42.015Z",
+  "updated": "2026-12-05T18:24:14.000Z",
+  "lastActivity": "2026-12-05T18:24:14.000Z",
   "title": "Sync projects across machines and hand off work, without Main and Copy",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "pauseReason": "Owner-only blocker: requires Anton to run two-machine acceptance test (m4 + M5)."
 }

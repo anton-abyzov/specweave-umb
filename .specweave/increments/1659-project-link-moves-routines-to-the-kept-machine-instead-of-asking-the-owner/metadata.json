@@ -1,0 +1,18 @@
+{
+  "id": "1659-project-link-moves-routines-to-the-kept-machine-instead-of-asking-the-owner",
+  "uuid": "2f8c6761-8b5c-4ed7-aaf6-e25adc713cbc",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-24T19:02:06.234Z",
+  "updated": "2026-11-25T04:51:57.945Z",
+  "lastActivity": "2026-11-25T04:51:57.945Z",
+  "title": "Project link moves routines to the kept machine instead of asking the owner",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-25T04:51:57.944Z",
+  "approvedAt": "2026-11-25T04:51:57.945Z"
+}

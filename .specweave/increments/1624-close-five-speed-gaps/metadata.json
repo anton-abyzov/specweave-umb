@@ -1,15 +1,16 @@
 {
   "id": "1624-close-five-speed-gaps",
   "uuid": "23b1c54d-a2dc-4bfe-b5d0-3fa58c95c080",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T14:23:08.954Z",
-  "updated": "2026-12-04T19:57:54.599Z",
-  "lastActivity": "2026-12-04T19:57:54.599Z",
+  "updated": "2026-12-05T18:24:14.000Z",
+  "lastActivity": "2026-12-05T18:24:14.000Z",
   "title": "Close the five speed gaps against T3 Code: server start, web cold load, shell snapshot, Claude first token and project create",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "pauseReason": "Closing review FIX FIRST (GPT-6.2-Sol at 670354c74) \u2014 needs follow-up fix PR."
 }

@@ -1,15 +1,16 @@
 {
   "id": "1073-show-only-active-projects-in-pickers",
   "uuid": "252f4604-8e0d-45a0-b593-b162a12c9051",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-10-25T05:50:24.558Z",
-  "updated": "2026-11-30T23:29:09.596Z",
-  "lastActivity": "2026-11-30T23:29:09.596Z",
+  "updated": "2026-12-05T18:24:14.000Z",
+  "lastActivity": "2026-12-05T18:24:14.000Z",
   "title": "Show only active projects in pickers",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "pauseReason": "Closing review FIX FIRST (Claude Opus 5.5 at daab97f1a) \u2014 needs follow-up fix PR."
 }

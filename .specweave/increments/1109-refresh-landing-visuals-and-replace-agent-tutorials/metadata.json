@@ -1,12 +1,12 @@
 {
   "id": "1109-refresh-landing-visuals-and-replace-agent-tutorials",
   "uuid": "f75e2847-90a2-4054-9e09-e8f3b7101895",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-10-28T02:36:13.249Z",
-  "updated": "2026-12-04T17:11:49.094Z",
-  "lastActivity": "2026-12-04T17:11:49.094Z",
+  "updated": "2026-12-05T18:24:46.472Z",
+  "lastActivity": "2026-12-05T18:24:46.472Z",
   "title": "Refresh landing visuals and replace agent tutorials",
   "project": "specweave-umb",
   "externalLinks": {},
@@ -14,5 +14,7 @@
   "coverageTarget": 80,
   "repositories": [
     "repositories/anton-abyzov/specweave"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-05T18:24:46.468Z",
+  "approvedAt": "2026-12-05T18:24:46.472Z"
 }

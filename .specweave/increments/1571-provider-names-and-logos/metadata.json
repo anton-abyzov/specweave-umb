@@ -1,16 +1,17 @@
 {
   "id": "1571-provider-names-and-logos",
   "uuid": "07bdf530-dd81-44fd-963e-c73465349801",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-30T18:23:07.874Z",
-  "updated": "2026-12-04T17:37:01.717Z",
-  "lastActivity": "2026-12-04T17:37:01.717Z",
+  "updated": "2026-12-05T18:24:14.000Z",
+  "lastActivity": "2026-12-05T18:24:14.000Z",
   "title": "Provider lists name the real provider behind ACP Registry and show its logo",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "pauseReason": "Closing review FIX FIRST (Gemini 4 Neon at b0e3368f8: 3 high, 1 medium) \u2014 needs follow-up fix PR."
 }

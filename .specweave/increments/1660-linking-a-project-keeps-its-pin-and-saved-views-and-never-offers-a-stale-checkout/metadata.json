@@ -1,0 +1,18 @@
+{
+  "id": "1660-linking-a-project-keeps-its-pin-and-saved-views-and-never-offers-a-stale-checkout",
+  "uuid": "7364520e-af9f-417e-a171-ca063e6bb975",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-11-24T19:16:06.181Z",
+  "updated": "2026-11-25T00:52:06.289Z",
+  "lastActivity": "2026-11-25T00:52:06.289Z",
+  "title": "Linking a project keeps its pin and saved views, and never offers a stale checkout",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-25T00:52:06.288Z",
+  "approvedAt": "2026-11-25T00:52:06.289Z"
+}
