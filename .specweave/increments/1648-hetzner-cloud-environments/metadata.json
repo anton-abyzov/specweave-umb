@@ -1,12 +1,18 @@
 {
   "id": "1648-hetzner-cloud-environments",
   "uuid": "094dd895-6fad-422f-90e0-e7f3c114f507",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T04:13:14.344Z",
-  "updated": "2026-12-05T04:13:14.344Z",
-  "lastActivity": "2026-12-05T04:13:14.344Z",
+  "updated": "2026-12-05T08:58:59.684Z",
+  "lastActivity": "2026-12-05T08:58:59.684Z",
   "title": "Hetzner cloud environments",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T08:58:59.682Z",
+  "approvedAt": "2026-12-05T08:58:59.684Z"
 }
