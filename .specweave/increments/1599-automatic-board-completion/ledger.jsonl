@@ -1,0 +1,8 @@
+{"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:03:26.743Z","note":"session 01a2328a-26b1-7692-b00b-db9056244aab"}
+{"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:03:26.753Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:07:28.240Z","evidence":"App commit 71482c392, PR https://github.com/anton-abyzov/specwithcode/pull/1190, 202 focused tests passed (7 suites).\nHEAD 7ce5e67bce"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:19:50.688Z","note":"PR 1190 head 1e2833094 addressed six review findings. All 228 focused tests passed across eight suites."}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:30:00.088Z","note":"PR 1190 head 4888b666b fixes the second review. Atomic dispatch integration test, 231 Board and closure tests, and 97 runtime and closure tests passed; suites overlap."}
+{"t":"*","e":"note","by":"copilot@antons-macbook-m4max","at":"2026-12-01T17:35:19.710Z","note":"review by gemini-4-neon (google) at 4888b666bd2b: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:43:56.174Z","note":"PR 1190 head fdf8dd06d updates only BoardPane.test.tsx to exercise explicit parking and unknown status promotion. All 123 affected web tests passed from apps/web."}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-01T17:57:16.591Z","note":"PR 1190 head 461fad0bc changes only the expected Start prompt in BoardIncrementView.test.tsx. All 178 affected web tests passed across four suites."}
