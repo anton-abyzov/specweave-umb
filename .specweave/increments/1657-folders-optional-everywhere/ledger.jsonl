@@ -6,3 +6,5 @@
 {"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T18:28:56.505Z","evidence":"ls .specweave/increments/1657-folders-optional-everywhere/reports/ | grep -qi review → exit 0\nlog: .specweave/increments/1657-folders-optional-everywhere/reports/task-T-02.txt\nHEAD a50a18caf3"}
 {"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T19:09:39.062Z"}
 {"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T19:09:39.064Z","evidence":"! grep -q \"Owner[:] pending\" .specweave/increments/1657-folders-optional-everywhere/spec.md → exit 0\nlog: .specweave/increments/1657-folders-optional-everywhere/reports/task-T-03.txt\nHEAD 6d39b0ee49"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T19:12:34.160Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T19:12:34.164Z","status":"completed"}

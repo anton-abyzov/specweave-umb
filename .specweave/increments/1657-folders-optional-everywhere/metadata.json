@@ -1,12 +1,15 @@
 {
   "id": "1657-folders-optional-everywhere",
   "uuid": "d40ecc28-f1b5-426e-84ef-1fc79ee1921c",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T18:15:00.124Z",
-  "updated": "2026-12-05T19:09:39.064Z",
-  "lastActivity": "2026-12-05T19:09:39.064Z",
+  "updated": "2026-12-05T19:12:34.164Z",
+  "lastActivity": "2026-12-05T19:12:34.164Z",
   "title": "Make project folders optional everywhere: migrate existing projects, per-machine folders only where code runs, environment cleanup",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T19:12:34.160Z",
+  "approvedAt": "2026-12-05T19:12:34.164Z"
 }
