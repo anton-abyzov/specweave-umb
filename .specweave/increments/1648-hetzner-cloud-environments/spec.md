@@ -42,7 +42,7 @@ Design:
 3. **Sleep** checks the VM is idle (no runs, queued work, requests, routines or folder copies), stops its service so it releases its tunnel, snapshots, waits for the snapshot to be available, deletes the server (its auto Primary IP goes with it), then unlinks the environment to free the slot.
 4. **Wake** recreates the server from the snapshot with the same name, so `/etc/machine-id`, keys and fleet files come back. Fresh user-data carries a new enrolment code. The VM clears only its stored link and relinks through the broker, so its fleet identity and Connect hostname are unchanged.
 5. **Destroy** unlinks, removes the fleet machine, and deletes the server, labelled snapshots and labelled Primary IPs.
-6. **Token** is stored only in the broker machine's private secret store (`<stateDir>/secrets`, mode 0600) through a write-only RPC. It never leaves that machine, is not in settings, logs or user-data, and agents cannot read it through the app. Proof limits: the app does not write the OS keychain, and an agent shell running as the same OS user could read the file, as for every app secret.
+6. **Token** goes through a write-only RPC into the macOS login Keychain (`/usr/bin/security`, token on stdin, read back to confirm). On Linux, or when the Keychain refuses, it goes into the broker machine's private secret store (`<stateDir>/secrets`, folder mode 0700). It never leaves that machine, is not in settings, logs or user-data, and agents cannot read it through the app. Proof limit: a shell running as the same OS user could still read it (`security find-generic-password`, or the file).
 
 ## Decisions
 
@@ -64,16 +64,16 @@ Design:
 - AC: AC-01, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cloudEnvironments/** | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/cloudEnvironments/hetzner
 
 ### T-03 Environment service, token store, broker and RPC
-- AC: AC-01, AC-02, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cloudEnvironments/**, repositories/anton-abyzov/specwithcode/packages/contracts/src/cloudEnvironment.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/rpc.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/cloudEnvironments
+- AC: AC-01, AC-02, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cloudEnvironments/**, repositories/anton-abyzov/specwithcode/packages/contracts/src/**, repositories/anton-abyzov/specwithcode/apps/server/src/observability/RpcInstrumentation.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/cloudEnvironments
 
 ### T-04 VM side: broker link, connect broker command, cloud-init
 - AC: AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cloud/**, repositories/anton-abyzov/specwithcode/apps/server/src/cli/** | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/cloud/CloudLinkBroker.test.ts
 
 ### T-05 Idle sleep, wake on launch, destroy
-- AC: AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cloudEnvironments/**, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/cloudEnvironments
+- AC: AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cloudEnvironments/**, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/thisMachineLoad.ts, repositories/anton-abyzov/specwithcode/apps/server/src/server.ts, repositories/anton-abyzov/specwithcode/apps/server/src/environment/ServerEnvironment.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/cloudEnvironments
 
 ### T-06 Machines settings card and picker state
-- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/CloudEnvironments*.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/cloud/** | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/CloudEnvironmentsSection.test.tsx
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/CloudEnvironments*.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings*.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/DraftMachinePicker.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/cloud/**, repositories/anton-abyzov/specwithcode/apps/web/src/state/cloudEnvironments.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/** | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/CloudEnvironmentsSection.test.tsx
 
 ### T-07 Docs, release and verification
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/docs/user/cloud-environments.md, .specweave/increments/1648-hetzner-cloud-environments/reports/** | Test: test -f .specweave/increments/1648-hetzner-cloud-environments/reports/verification.md
