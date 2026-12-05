@@ -1,0 +1,12 @@
+{
+  "id": "1641-sign-in-or-up-first",
+  "uuid": "300d95ca-2650-4761-b479-88c09a0a6afb",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T01:54:02.352Z",
+  "updated": "2026-12-05T01:54:02.352Z",
+  "lastActivity": "2026-12-05T01:54:02.352Z",
+  "title": "Sign in or sign up in one step and a first run that works on a brand-new machine",
+  "project": "specweave-umb"
+}
