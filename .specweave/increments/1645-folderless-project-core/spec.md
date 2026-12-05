@@ -6,7 +6,7 @@ Part of 1643 (projects without a mandatory folder, with computer environments). 
 
 Goal: A project can exist with `workspaceRoot: null` on the server, run threads safely in a managed workspace, and keep all existing folder-backed projects unchanged.
 
-This increment includes a data migration (`projection_projects.workspace_root` becomes nullable). Per the repository rules it waits for the owner's approval (1643 D-07) before it ships.
+This increment includes a data migration (`projection_projects.workspace_root` becomes nullable). The owner approved it on December 4, 2026 (1643 D-07). Test it on a scratch data folder before release, never the live app.
 
 ## Scope
 
@@ -29,8 +29,9 @@ Follow the design report, phase 1. Check every claim it makes against the code b
 
 ### Asked
 - See 1643 D-01 to D-04 (owner, December 4, 2026).
+- D-07 (from 1643): the `workspace_root` migration → Approved (owner, December 4, 2026).
 ### Open
-- D-07 (from 1643): approval for the `workspace_root` migration.
+- none
 
 ## Tasks
 
