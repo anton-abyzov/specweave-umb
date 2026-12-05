@@ -1,0 +1,12 @@
+{
+  "id": "1646-new-project-no-folder",
+  "uuid": "03425812-6cd0-42f8-8bfe-566b3e5d0d81",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T04:13:13.344Z",
+  "updated": "2026-12-05T04:13:13.344Z",
+  "lastActivity": "2026-12-05T04:13:13.344Z",
+  "title": "New project with no folder by default",
+  "project": "specweave-umb"
+}

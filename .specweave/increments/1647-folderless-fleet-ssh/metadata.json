@@ -1,0 +1,12 @@
+{
+  "id": "1647-folderless-fleet-ssh",
+  "uuid": "7fda97e6-8eef-4d56-9178-2a9aebb69578",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T04:13:13.814Z",
+  "updated": "2026-12-05T04:13:13.814Z",
+  "lastActivity": "2026-12-05T04:13:13.814Z",
+  "title": "Fleet linking for folderless projects and SSH setup",
+  "project": "specweave-umb"
+}
