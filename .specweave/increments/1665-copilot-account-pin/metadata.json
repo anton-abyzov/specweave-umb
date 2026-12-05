@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T19:20:32.639Z",
-  "updated": "2026-12-05T19:20:32.639Z",
-  "lastActivity": "2026-12-05T19:20:32.639Z",
+  "updated": "2026-12-05T20:06:51.715Z",
+  "lastActivity": "2026-12-05T20:06:51.715Z",
   "title": "Copilot instances keep their GitHub account when gh's active account changes",
   "project": "specweave-umb"
 }
