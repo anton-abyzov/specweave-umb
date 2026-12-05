@@ -1,0 +1,22 @@
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:40:12.562Z","note":"review by gpt-6.2-sol (openai) at 85802baf09df: ship · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:40:12.775Z","note":"review by gpt-6.2-sol (openai) at 393ef3ffe7af: ship · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:40:12.974Z","note":"review by gpt-6.2-sol (openai) at 031f7c5cd130: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:40:13.190Z","note":"review by gpt-6.2-sol (openai) at aded74f110e0: fix first · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:40:13.394Z","note":"review by gpt-6.2-sol (openai) at fcbbc28f4863: fix first · reports/reviews/review-gpt-6.2-sol-5.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:49:43.968Z","note":"review by gpt-6.2-sol (openai) at d816fdc69e6e: fix first · reports/reviews/review-gpt-6.2-sol-6.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:49:44.143Z","note":"review by gpt-6.2-sol (openai) at 21a947cad17d: ship · reports/reviews/review-gpt-6.2-sol-7.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:49:44.322Z","note":"review by gpt-6.2-sol (openai) at d72bb138e977: ship · reports/reviews/review-gpt-6.2-sol-8.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:54:55.265Z","note":"review by gpt-6.2-sol (openai) at 1b1c52d4b351: fix first · reports/reviews/review-gpt-6.2-sol-9.md"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T19:26:44.818Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T19:26:44.820Z"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T19:26:48.753Z"}
+{"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T19:26:51.464Z"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T19:26:53.874Z"}
+{"t":"T-05","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T19:26:56.802Z"}
+{"t":"T-06","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T19:27:00.065Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T19:27:02.536Z","evidence":"anton-abyzov/specwithcode#1305 merged 9916c99b4eae7c40688f0e7b9f451062afc1068d (27/27 checks green on 11e73d18)\nHEAD 281395d478"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T19:27:05.122Z","evidence":"anton-abyzov/specweave#2351 merged 2184c527; live post-merge Docs Build 737s->110s (6.7x), Deploy Docs 724s->209s (3.5x)\nHEAD 281395d478"}
+{"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T19:27:07.400Z","evidence":"anton-abyzov/vskill#258 merged 49302c09; CI 14.25m->7.10m (2.01x mins, 2.7x cost)\nHEAD 281395d478"}
+{"t":"T-04","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T19:27:09.925Z","evidence":"anton-abyzov/vskill-platform#232 merged abb17e0d; prepared node_modules + Playwright caches; 0826 226s->198s, 0896 248s->180s\nHEAD 281395d478"}
+{"t":"T-05","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T19:27:12.299Z","evidence":"anton-abyzov/anymodel#8 merged e82984bb; PR concurrency added; CI 18s->15-16s\nHEAD 281395d478"}
+{"t":"T-06","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T19:27:14.470Z","evidence":"Report saved at .specweave/increments/1662-ci-cd-pipeline-optimization/reports/ci-optimization-report.md; 3 cross-family review rounds completed\nHEAD 281395d478"}

@@ -64,9 +64,9 @@
         ],
         "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\"": [
           "PR Gate",
-          "PR Gate (server 1/3)",
-          "PR Gate (server 2/3)",
-          "PR Gate (server 3/3)"
+          "PR Gate (server 1)",
+          "PR Gate (server 2)",
+          "PR Gate (server 3)"
         ]
       }
     }

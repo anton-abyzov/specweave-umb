@@ -1,0 +1,12 @@
+{
+  "id": "1664-usage-limit-early-room",
+  "uuid": "add4ad78-e8e8-4f0e-878f-00c4e04b0924",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T19:14:21.945Z",
+  "updated": "2026-12-05T19:14:21.945Z",
+  "lastActivity": "2026-12-05T19:14:21.945Z",
+  "title": "Resume a usage-limit stop as soon as a fresh read shows room",
+  "project": "specweave-umb"
+}

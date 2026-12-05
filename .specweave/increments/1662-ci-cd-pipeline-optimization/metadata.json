@@ -1,0 +1,19 @@
+{
+  "id": "1662-ci-cd-pipeline-optimization",
+  "uuid": "26ffbdc1-b197-418f-a28f-7f9e962c6d9e",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T18:25:31.517Z",
+  "updated": "2026-12-05T19:27:14.470Z",
+  "lastActivity": "2026-12-05T19:27:14.470Z",
+  "title": "Optimize GitHub Actions CI/CD pipelines across 5 repos",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/anymodel",
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/specwithcode",
+    "repositories/anton-abyzov/vskill",
+    "repositories/anton-abyzov/vskill-platform"
+  ]
+}
