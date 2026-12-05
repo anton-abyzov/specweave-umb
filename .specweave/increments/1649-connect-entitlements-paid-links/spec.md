@@ -59,6 +59,15 @@ Rejected:
 - A hosted sleep scheduler. It would hold the user's Hetzner token.
 - Clerk organization entitlements. The Hobby plan caps organizations, and teams belong to 0897.
 
+## Findings (December 5, 2026)
+
+- Cloudflare bills tunnel capacity, not live tunnels: 1,000 tunnels are included per account, inactive tunnels count, and creation fails at the limit until more capacity is bought in advance (Dashboard > Tunnels > Buy more tunnels, $4.50 per tunnel a month). Usage billing is Enterprise only. So the margin table holds only while paid links fill bought capacity, and capacity is bought in steps.
+- The `spec-weave.com` zone is on Pro: 3,500 DNS records, so the record limit is not the binding cap. The DNS record count itself could not be read (wrangler token lacks DNS read, 403).
+- Production before this change: global cap `1500` (above Cloudflare's hard 1,000), cleanup `dry-run`, 119 tunnels on the account, 114 allocations, 112 live managed links, founders 99 of 300 granted.
+- Set: global cap `950`, free pool `800`, cleanup `enabled`. Dry run of the new predicate on production D1: 114 slots occupied, 108 in the free pool, 6 granted, 2 unlinked tunnels for the reaper; most links on one account is 6.
+- Install hash (deviation from the fifth criterion): the install hash is peppered (a relay-held random secret), not unsalted, so the stored value cannot be matched against a hardware id outside the relay. It is compared only across accounts.
+- At-limit choice (partial on the seventh criterion): the at-limit choices ship with the extra-link choice hidden. The checkout, portal and entitlement webhook wait on D-05; manual grants use the admin machine-limit route or an entitlement row (`docs/operations/connect-launch.md`, Extra machine links).
+
 ## Decisions
 
 ### Asked
@@ -73,16 +82,16 @@ Rejected:
 ## Tasks
 
 ### T-01 Count every live tunnel; enforced cleanup
-- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/infra/relay/src/environments/ManagedEndpointProvider.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/ManagedEndpointAllocations.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/ManagedEndpointReaper.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/Config.ts, repositories/anton-abyzov/specwithcode/.github/workflows/deploy-relay.yml | Test: npm --prefix repositories/anton-abyzov/specwithcode/infra/relay test
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/infra/relay/src/environments/ManagedEndpointProvider.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/ManagedEndpointAllocations.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/ManagedEndpointReaper.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/Config.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/TunnelCensus.ts, repositories/anton-abyzov/specwithcode/.github/workflows/deploy-relay.yml, repositories/anton-abyzov/specwithcode/docs/operations/connect-launch.md | Test: npm --prefix repositories/anton-abyzov/specwithcode/infra/relay test
 
 ### T-02 Free pool with founders, entitlements and expiry
-- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/infra/relay/src/environments/ManagedTunnelLimits.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/persistence/schema.ts, repositories/anton-abyzov/specwithcode/infra/relay/migrations/d1, repositories/anton-abyzov/specwithcode/infra/relay/src/account/AccountDeletion.ts | Test: npm --prefix repositories/anton-abyzov/specwithcode/infra/relay test
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/infra/relay/src/environments/ManagedTunnelLimits.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/persistence/schema.ts, repositories/anton-abyzov/specwithcode/infra/relay/migrations/d1, repositories/anton-abyzov/specwithcode/infra/relay/src/account/AccountDeletion.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/ConnectGuardrails.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/admin/ConnectAdminQueries.ts | Test: npm --prefix repositories/anton-abyzov/specwithcode/infra/relay test
 
 ### T-03 Multi-account guard and alerts
-- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/infra/relay/src/environments/HardwareIdentity.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/EnvironmentLinker.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/worker.ts | Test: npm --prefix repositories/anton-abyzov/specwithcode/infra/relay test
+- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/infra/relay/src/environments/HardwareIdentity.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/EnvironmentLinker.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/worker.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/LinkEligibility.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/EnvironmentLinks.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/relay.ts, repositories/anton-abyzov/specwithcode/apps/server/src/cloud/CloudLink.ts | Test: npm --prefix repositories/anton-abyzov/specwithcode/infra/relay test
 
 ### T-04 At-limit choice and checkout behind a flag (checkout blocked on D-01 and payment approval)
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/packages/client-runtime/src/relay/errorPresentation.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/http/Api.ts | Test: node node_modules/vite-plus/bin/vp test run packages/client-runtime/src/relay/errorPresentation.test.ts
 
 ### T-05 Pricing copy
-- AC: AC-08 | Files: repositories/anton-abyzov/specweave/docs-site/src/pages/pricing.tsx, repositories/anton-abyzov/specwithcode/README.md | Test: grep -q "never resells" repositories/anton-abyzov/specweave/docs-site/src/pages/pricing.tsx
+- AC: AC-08 | Files: repositories/anton-abyzov/specweave/docs-site/src/pages/pricing.tsx, repositories/anton-abyzov/specwithcode/README.md | Test: grep -q "\$8 a month" repositories/anton-abyzov/specweave/docs-site/src/pages/pricing.tsx
