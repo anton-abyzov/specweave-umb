@@ -1,0 +1,18 @@
+{
+  "id": "1652-connect-account-mismatch",
+  "uuid": "a32efc84-e460-4126-85eb-13c7588e96eb",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T05:44:03.650Z",
+  "updated": "2026-12-05T06:32:51.598Z",
+  "lastActivity": "2026-12-05T06:32:51.598Z",
+  "title": "A machine linked to one Connect account is never relinked or relabelled by another account's sign-in",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T06:32:51.596Z",
+  "approvedAt": "2026-12-05T06:32:51.598Z"
+}
