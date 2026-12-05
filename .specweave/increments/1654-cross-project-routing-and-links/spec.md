@@ -80,7 +80,10 @@ When the owner asks a project coordinator about work belonging to a different pr
 ## Decisions
 
 ### Asked
-- none (design-and-plan turn; owner-only decisions listed under Open below)
+- **D-05 Directory lookup (`studio_project_directory`)** → Require a non-empty project name `query` (targeted lookup by name, avoiding broad inventory enumeration across machines) (user, December 5, 2026).
+- **D-06 Cross-project thread visibility for code coordinators** → Metadata-only directory + clickable `coordinatorLink`; code coordinators never read another project's threads or memory, and cross-project reports stay in Percy (user, December 5, 2026).
+- **D-07 Percy remote routing destination gate** → Enforce the destination machine's Percy approved folders (`grantingFolder`) plus `own` work grant and `personalAssistantShared` enabled, matching local Percy routing parity (user, December 5, 2026).
+- **D-08 Phase 2 one-click forwarding card** → Yes: ship discovery, Percy remote routing, and clickable links in `1654`, then plan a separate follow-up increment for the person-only `studio_project_handoff_request` card (user, December 5, 2026).
 
 ### Defaulted (change any before sw-do)
 - **D-01 Blanket cross-project sync vs. on-demand directory** → On-demand 1-hop directory (`studio_project_directory`); no blanket sync of projects, memory, or threads (reversible; keeps least privilege and avoids DB bloat).
@@ -88,20 +91,8 @@ When the owner asks a project coordinator about work belonging to a different pr
 - **D-03 Link binding for linked projects** → Machine-bound (`environmentId` exact match); `logicalProjectId` groups copies in directory output only and never causes an M4 link to silently open an M5 copy (reversible).
 - **D-04 One-click forwarding card from code coordinators** → Split into a separate Phase 2 increment (`studio_project_handoff_request`, person-only card bound to exact message/project/machine) rather than bundling write-forwarding with read-only discovery and Percy routing (reversible).
 
-### Open (owner decisions — recommended option first)
-- **D-05 Should `studio_project_directory` require a name `query` (lookup) or allow unfiltered listing of all projects?**
-  - **Option A (Recommended):** Require a non-empty `query` string (targeted lookup by project name, avoiding broad inventory enumeration across machines).
-  - **Option B:** Allow optional `query` so a coordinator can list every grant-allowed code project across local and connected fleet machines.
-- **D-06 Should a code project coordinator be able to read another project's thread transcripts, or stay metadata-only?**
-  - **Option A (Recommended):** Metadata-only directory + clickable `coordinatorLink`. Code coordinators never read another project's threads or memory; cross-project status/reports stay in Percy.
-  - **Option B:** Allow read-only `studio_thread_list` (titles/statuses only, no transcripts) for local and `own`-grant remote code projects.
-  - **Option C:** Allow full read-only `studio_thread_read` across `own`-grant code projects.
-- **D-07 For Percy cross-machine routing, how should destination project eligibility be gated on the remote machine?**
-  - **Option A (Recommended):** Enforce the destination machine's Percy approved folders (`grantingFolder` on that machine) plus `own` work grant + `personalAssistantShared` enabled (strict parity with local Percy routing).
-  - **Option B:** Allow Percy to route to any non-personal project covered by the `own` work grant on the destination machine without requiring folder approval on that machine.
-- **D-08 Do you want the Phase 2 one-click forwarding card (`studio_project_handoff_request` from a code coordinator) planned right after this increment?**
-  - **Option A (Recommended):** Yes — ship discovery + Percy remote routing + clickable links first in `1654`, then open a small follow-up increment for the person-only forwarding card.
-  - **Option B:** No — clickable `coordinatorLink` + Percy cross-machine routing is enough; skip forwarding from code coordinators.
+### Open
+- none
 
 ## Tasks
 
