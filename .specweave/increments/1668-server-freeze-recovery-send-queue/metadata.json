@@ -1,0 +1,16 @@
+{
+  "id": "1668-server-freeze-recovery-send-queue",
+  "uuid": "b0991e99-4790-42a7-9edf-897ff7b5d789",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T21:31:43.675Z",
+  "updated": "2026-12-05T22:24:52.297Z",
+  "lastActivity": "2026-12-05T22:24:52.297Z",
+  "title": "A frozen server is detected, recorded and restarted, and sends wait instead of failing",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
