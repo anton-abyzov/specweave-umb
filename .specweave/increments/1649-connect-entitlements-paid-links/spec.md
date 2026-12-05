@@ -62,16 +62,13 @@ Rejected:
 ## Decisions
 
 ### Asked
-- D-01: Sell extra managed links, the price, free and founder limits, and the payment provider. To be asked with ask_user.
-  - Recommended: yes; $8 a month or $80 a year; 3 free links.
-  - Founders keep 10 while the free pool has room.
-  - A merchant of record once checkout turns on; manual grants until then.
+- D-01: Sell extra managed links? → Yes, $8 a month or $80 a year (owner, December 4, 2026, via ask_user). 3 free links; founders keep 10 while the free pool has room; a merchant of record handles VAT when checkout turns on; manual grants until then. Checkout itself still needs the owner's approval of the payment flow.
 ### Defaulted (change any before sw-do)
 - D-02: Checkout stays off until the owner approves a payment flow. Manual grants through the existing admin route test demand first.
 - D-03: If D-01 is yes, 0897's four conflicting lines (`spec.md:15`, `:26`, `:30`, `:33`) are amended to allow charging for extra hosted relay hostnames only.
 - D-04: AC-01, AC-02, AC-03 and AC-05 ship whatever D-01 says. They stop free use from costing money.
 ### Open
-- D-01 above.
+- D-05: Approval of the payment flow (merchant of record and checkout) before AC-07's flag is turned on.
 
 ## Tasks
 
