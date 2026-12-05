@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:21:04.256Z","note":"review by gpt-6.2-sol (openai) at 3aa1eb63a6bc: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T18:28:47.668Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T18:28:47.671Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T18:28:47.677Z","evidence":"test -s .specweave/increments/1657-folders-optional-everywhere/reports/folders-optional-design.md → exit 0\nlog: .specweave/increments/1657-folders-optional-everywhere/reports/task-T-01.txt\nHEAD a50a18caf3"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T18:28:56.503Z"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T18:28:56.505Z","evidence":"ls .specweave/increments/1657-folders-optional-everywhere/reports/ | grep -qi review → exit 0\nlog: .specweave/increments/1657-folders-optional-everywhere/reports/task-T-02.txt\nHEAD a50a18caf3"}
