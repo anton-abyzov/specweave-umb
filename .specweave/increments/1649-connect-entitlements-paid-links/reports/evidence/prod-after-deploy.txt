@@ -1,0 +1,9 @@
+## founders
+{"seatCap":300,"seatsGranted":99,"seatsLeft":201,"grantsOpen":true} HTTP 200
+## health
+openapi HTTP 200
+## d1
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+KeyError: 0
+d1 after deploy: allocations 114, granted 6, tunnel_recorded_at backfilled 114, live links 112, census pending first cron, entitlements 0
