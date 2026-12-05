@@ -33,7 +33,9 @@ Follow the design report, phase 2. Check every claim it makes against the code b
 - none
 
 ### Deferred
-- AC-03, clone part: cloning a repository straight onto an existing project with no folder is not built. A person clones to a folder, then attaches it with Project settings > General > Project folder. Reported to the owner on December 5, 2026; Gemini 4 Neon rounds 1 to 3 list it as open.
+- Clone onto a project (part of the third criterion): cloning a repository straight onto an existing project with no folder is not built. A person clones to a folder, then attaches it with Project settings > General > Project folder. The New project dialog still says "attach a folder or clone a repository anytime". Reported to the owner on December 5, 2026; Gemini 4 Neon rounds 1 to 3 list it as open.
+- Artifacts across attach and detach: sheets, documents and whiteboards are files under the project's folder, so ones saved with no folder stay in the app folder and do not show after attach, and ones saved in an attached folder do not show after detach (nothing is deleted). Goal, instructions and memory stay. Seen in the v1.1.42 check on December 5, 2026.
+- Smaller follow-ups: the CLI prints the internal app folder for a project with no folder; suggested first threads ("Write a README", "Explore the codebase") assume a folder; the fleet rehearsal test never runs 078's column rebuild; a symlinked `project-workspaces` folder slips past the app-folder guard.
 
 ## Tasks
 
