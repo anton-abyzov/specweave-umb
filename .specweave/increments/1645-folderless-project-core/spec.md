@@ -37,3 +37,21 @@ Follow the design report, phase 1. Check every claim it makes against the code b
 
 ### T-01 Plan the tasks against the code
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06 | Files: .specweave/increments/1645-folderless-project-core/spec.md | Test: grep -q "### T-02" .specweave/increments/1645-folderless-project-core/spec.md
+
+### T-02 Contracts, wire form and the workspace_root migration
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/project.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/orchestrationProject.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/projectFolderWire.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/projectFolderWire.test.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/applicationEvent.ts, repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations/078_ProjectWorkspaceRootOptional.ts, repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations/078_ProjectWorkspaceRootOptional.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations.ts | Test: node node_modules/vite-plus/bin/vp test run packages/contracts/src/projectFolderWire.test.ts apps/server/src/persistence/Migrations/078_ProjectWorkspaceRootOptional.test.ts
+
+### T-03 ProjectService and ProjectStore without a folder
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectCommands.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectService.folderless.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ProjectService.folderless.test.ts
+
+### T-04 Threads run in the project's app folder, never home
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectRuntimeRoot.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/RuntimePolicy.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadLaunchService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/RuntimePolicy.folderless.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/RuntimePolicy.folderless.test.ts
+
+### T-05 Goal, memory, connections and artifacts in the app folder
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectWorkspaceService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/OfficeArtifactService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/design/DesignService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectConnectionService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectRuntimeRoot.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectWorkspaceService.folderless.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ProjectRuntimeRoot.test.ts apps/server/src/project/ProjectWorkspaceService.folderless.test.ts
+
+### T-06 Git, pull requests, knowledge, handoff and clients treat no folder as off
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/, repositories/anton-abyzov/specwithcode/packages/shared/src/, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/, repositories/anton-abyzov/specwithcode/apps/web/src/, repositories/anton-abyzov/specwithcode/apps/mobile/src/ | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ProjectLink.test.ts apps/server/src/mcp/WorktreeMcpService.test.ts
+
+### T-07 Lossless migration on a copy of real data
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/persistence/liveDatabaseSnapshot.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/persistence/liveDatabaseSnapshot.test.ts apps/server/src/persistence/Migrations/078_ProjectWorkspaceRootOptional.test.ts

@@ -1,12 +1,18 @@
 {
   "id": "1645-folderless-project-core",
   "uuid": "b5b31591-0f0c-4c19-bb4b-4921d20cb223",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T04:13:12.885Z",
-  "updated": "2026-12-05T04:13:12.885Z",
-  "lastActivity": "2026-12-05T04:13:12.885Z",
+  "updated": "2026-12-05T08:29:18.641Z",
+  "lastActivity": "2026-12-05T08:29:18.641Z",
   "title": "Folderless project core",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T08:29:18.638Z",
+  "approvedAt": "2026-12-05T08:29:18.641Z"
 }
