@@ -1,12 +1,18 @@
 {
   "id": "1642-new-project-creation",
   "uuid": "c44d914d-692c-458c-9ef4-8436e98ef9f0",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T02:00:47.795Z",
-  "updated": "2026-12-05T02:00:47.795Z",
-  "lastActivity": "2026-12-05T02:00:47.795Z",
+  "updated": "2026-12-05T03:59:07.590Z",
+  "lastActivity": "2026-12-05T03:59:07.590Z",
   "title": "New project creation works for every folder and Git case",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T03:59:07.589Z",
+  "approvedAt": "2026-12-05T03:59:07.590Z"
 }
