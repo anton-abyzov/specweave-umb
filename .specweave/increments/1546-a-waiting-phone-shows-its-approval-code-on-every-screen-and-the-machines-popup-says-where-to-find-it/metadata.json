@@ -1,16 +1,18 @@
 {
   "id": "1546-a-waiting-phone-shows-its-approval-code-on-every-screen-and-the-machines-popup-says-where-to-find-it",
   "uuid": "e81513b9-5feb-4548-b9bc-187b6a35ec3a",
-  "status": "paused",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T06:51:35.464Z",
-  "updated": "2026-12-05T18:24:14.000Z",
-  "lastActivity": "2026-12-05T18:24:14.000Z",
+  "updated": "2026-12-05T23:48:01.457Z",
+  "lastActivity": "2026-12-05T23:48:01.457Z",
   "title": "A waiting phone shows its approval code on every screen, and the machine's popup says where to find it",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "pauseReason": "Owner-only blocker: spec Review requires Anton's physical iPhone approval-code check."
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T23:48:01.456Z",
+  "approvedAt": "2026-12-05T23:48:01.457Z"
 }
