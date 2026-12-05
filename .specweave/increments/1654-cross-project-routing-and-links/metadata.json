@@ -1,0 +1,12 @@
+{
+  "id": "1654-cross-project-routing-and-links",
+  "uuid": "c885b73f-2bd2-4ac4-8417-30e9afd67e4d",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T17:56:33.276Z",
+  "updated": "2026-12-05T17:56:33.276Z",
+  "lastActivity": "2026-12-05T17:56:33.276Z",
+  "title": "Cross-project discovery, Percy remote routing, and clickable coordinator links",
+  "project": "specweave-umb"
+}
