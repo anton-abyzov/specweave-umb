@@ -1,12 +1,15 @@
 {
   "id": "1665-copilot-account-pin",
   "uuid": "74308ee9-31a8-408a-a26a-973e4179dc81",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T19:20:32.639Z",
-  "updated": "2026-12-05T20:06:51.715Z",
-  "lastActivity": "2026-12-05T20:06:51.715Z",
+  "updated": "2026-12-05T21:24:20.644Z",
+  "lastActivity": "2026-12-05T21:24:20.644Z",
   "title": "Copilot instances keep their GitHub account when gh's active account changes",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
