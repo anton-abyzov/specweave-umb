@@ -1,0 +1,12 @@
+{
+  "id": "1649-connect-entitlements-paid-links",
+  "uuid": "9f08c208-eee8-480e-ac65-bf01e3703c40",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T04:32:35.696Z",
+  "updated": "2026-12-05T04:32:35.696Z",
+  "lastActivity": "2026-12-05T04:32:35.696Z",
+  "title": "Connect entitlements and paid managed links",
+  "project": "specweave-umb"
+}
