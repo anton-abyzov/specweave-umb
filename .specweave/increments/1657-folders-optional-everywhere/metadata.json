@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T18:15:00.124Z",
-  "updated": "2026-12-05T18:28:56.505Z",
-  "lastActivity": "2026-12-05T18:28:56.505Z",
+  "updated": "2026-12-05T19:09:39.064Z",
+  "lastActivity": "2026-12-05T19:09:39.064Z",
   "title": "Make project folders optional everywhere: migrate existing projects, per-machine folders only where code runs, environment cleanup",
   "project": "specweave-umb"
 }

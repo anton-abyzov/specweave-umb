@@ -1,0 +1,12 @@
+{
+  "id": "1663-mixed-folder-folderless-project-linking",
+  "uuid": "0a466a36-636c-46e3-bda4-73a4890d1a22",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T19:09:50.607Z",
+  "updated": "2026-12-05T19:09:50.607Z",
+  "lastActivity": "2026-12-05T19:09:50.607Z",
+  "title": "Mixed folder and folderless project linking",
+  "project": "specweave-umb"
+}
