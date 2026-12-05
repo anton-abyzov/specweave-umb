@@ -1,0 +1,12 @@
+{
+  "id": "1671-new-chat-says-why",
+  "uuid": "e9be1bfc-cb87-4eaa-952b-dfd66bc9c835",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-05T23:50:06.417Z",
+  "updated": "2026-12-05T23:50:06.417Z",
+  "lastActivity": "2026-12-05T23:50:06.417Z",
+  "title": "New chat says why it cannot start and waits for a busy machine",
+  "project": "specweave-umb"
+}
