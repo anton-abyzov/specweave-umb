@@ -1,12 +1,15 @@
 {
   "id": "1618-t3-comparison-video",
   "uuid": "67854fab-da00-40f6-9698-36f92915b5e7",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T13:42:15.242Z",
-  "updated": "2026-12-05T01:58:17.241Z",
-  "lastActivity": "2026-12-05T01:58:17.241Z",
+  "updated": "2026-12-05T05:34:36.968Z",
+  "lastActivity": "2026-12-05T05:34:36.968Z",
   "title": "SpecWithCode vs T3 Code comparison video: long landscape film and vertical reels",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T05:34:36.955Z",
+  "approvedAt": "2026-12-05T05:34:36.968Z"
 }
