@@ -1,0 +1,12 @@
+{
+  "id": "1648-hetzner-cloud-environments",
+  "uuid": "094dd895-6fad-422f-90e0-e7f3c114f507",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T04:13:14.344Z",
+  "updated": "2026-12-05T04:13:14.344Z",
+  "lastActivity": "2026-12-05T04:13:14.344Z",
+  "title": "Hetzner cloud environments",
+  "project": "specweave-umb"
+}

@@ -14,8 +14,8 @@ In: the design. A project with no root folder. Environments a project or thread 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A design report compares three or more environment models (fleet machine running the app, plain SSH host with no app, cloud VM the app provisions) on setup, security, cost and what works offline. It cites the code paths that assume `workspaceRoot` today.
-- [ ] AC-02: The spec records the owner's choice and the ACs for the build increments that follow.
+- [x] AC-01: A design report compares three or more environment models (fleet machine running the app, plain SSH host with no app, cloud VM the app provisions) on setup, security, cost and what works offline. It cites the code paths that assume `workspaceRoot` today.
+- [x] AC-02: The spec records the owner's choice and the ACs for the build increments that follow.
 
 ## Approach
 
@@ -27,13 +27,14 @@ In: the design. A project with no root folder. Environments a project or thread 
 
 ### Asked
 - D-01: Root folder optional? → Yes, remove the mandatory folder (owner, December 4, 2026, via 1642 D-01).
+- D-02: Environment model → your machines (fleet, VPS included) plus app-made cloud VMs in your own account (create, idle sleep, wake, destroy). Plain SSH only to set a server up. No SpecWithCode-hosted VMs. (Owner, December 4, 2026.)
+- D-03: New project default → no folder. "Folder or repository" expands. (Owner, December 4, 2026.)
+- D-04: First cloud → Hetzner. (Owner, December 4, 2026.)
 ### Defaulted from the design (change any before build)
 - D-05: Artifacts made before a folder is attached stay in the managed workspace, with a "Move into the folder" action, and are never auto-moved into a repository (design D-04).
 - D-06: Percy (`kind: "personal"`) stays separate from folderless projects (design D-05).
-### Open (asked December 4, 2026)
-- D-02: Environment model. Recommended: fleet machines running the app (VPS included) plus a thin bring-your-own-cloud VM layer over them (create, idle sleep, wake, destroy). Plain SSH only as a bootstrap helper. No SpecWithCode-hosted VMs.
-- D-03: New project default. Recommended: no folder, with "Folder or repository" expandable.
-- D-04: First cloud provider for the VM layer. Recommended: Hetzner Cloud.
+### Open
+- D-07: The folderless core changes `projection_projects.workspace_root` to nullable, which is a data migration. Asked before it ships, per the repository rules.
 
 ## Design summary (Gemini 4 Neon, December 4, 2026; checked by Opus 5.5)
 
@@ -52,3 +53,12 @@ Report: `reports/environments-design.md`.
 
 ### T-02 Owner decision and build plan
 - AC: AC-02 | Files: .specweave/increments/1643-optional-folder-environments/spec.md | Test: grep -q "D-02" .specweave/increments/1643-optional-folder-environments/spec.md
+
+## Build increments
+
+Each follows the design report's phase ACs (`reports/environments-design.md`, section 4.2).
+
+- 1645 Folderless project core: contracts, migration, managed workspace (needs D-07).
+- 1646 New project with no folder by default; attach or detach a folder or repository.
+- 1647 Fleet linking for folderless projects; SSH bootstrap into a fleet worker.
+- 1648 Hetzner cloud environments: create, idle sleep, wake, destroy.
