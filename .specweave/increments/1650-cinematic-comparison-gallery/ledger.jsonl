@@ -4,3 +4,6 @@
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-05T05:45:11.195Z","evidence":".specweave/increments/1650-cinematic-comparison-gallery/reports/cinematic/check.log: 655.83 s film, original audio packets and chapters, full decode.\nHEAD 89a06cc946"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-05T05:45:13.753Z"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-05T05:45:15.738Z","evidence":".specweave/increments/1650-cinematic-comparison-gallery/reports/gallery/browser-check.json: 16 embeds played, no horizontal overflow.\nHEAD 89a06cc946"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T05:52:02.088Z","note":"review by claude-opus-5-5 (claude) at 80d516a68aa6: ship · reports/reviews/review-claude-opus-5-5-1.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-05T05:52:07.462Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-05T05:52:07.466Z","status":"completed"}
