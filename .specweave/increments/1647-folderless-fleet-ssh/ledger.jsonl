@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-05T09:55:42.532Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-05T09:55:42.533Z","note":"session b51fffdd-82a1-460b-a2da-7385f5aa5f51","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-05T09:55:42.534Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-05T09:56:18.990Z","evidence":"grep -q \"### T-02\" .specweave/increments/1647-folderless-fleet-ssh/spec.md → exit 0\nlog: .specweave/increments/1647-folderless-fleet-ssh/reports/task-T-01.txt\nHEAD 2c8b5bea62","model":"claude-opus-5-5[1m]"}
