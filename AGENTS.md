@@ -1,6 +1,6 @@
 # specweave umbrella
 
-Work is planned as SpecWeave increments in `.specweave/increments/NNNN-slug/` (`spec.md`, `ledger.jsonl`). `specweave pickup` prints the next task; the sw-* skills carry the loop (plan, do, review, done, handoff).
+Work is planned as SpecWeave increments in `.specweave/increments/NNNN-slug/` (`spec.md`, `ledger.jsonl`). A feature or a change across several files gets an increment; research, a review, a release, an ops step or a small fix does not. `specweave pickup` prints the next task; the sw-* skills carry the loop (plan, do, review, done, handoff).
 
 ## Rules
 
@@ -16,7 +16,7 @@ Work is planned as SpecWeave increments in `.specweave/increments/NNNN-slug/` (`
 - Never run `gh auth switch`: gh's active account is machine-wide, and Copilot instances without their own sign-in run as it. For another login use it per command: `GH_TOKEN="$(gh auth token --user <login>)" gh ...`.
 - Waits: never hold a call on CI or a registry for more than 540s; use `bash scripts/release/ci-wait.sh` (exit 2 means call again).
 - SpecWithCode is an independent product: never market it as a fork, keep third-party notices and existing license grants, add no project-wide license grant.
-- Files stay under 1,500 lines. Use Node 22 and SpecWeave 3.1.21 or newer.
+- Files stay under 1,500 lines. Use Node 22 and SpecWeave 3.2.8 or newer.
 
 ## Commands
 
