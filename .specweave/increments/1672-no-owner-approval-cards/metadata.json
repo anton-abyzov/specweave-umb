@@ -1,0 +1,18 @@
+{
+  "id": "1672-no-owner-approval-cards",
+  "uuid": "fb5d36e7-017b-4b77-8785-11be33b76f61",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-06T00:22:09.117Z",
+  "updated": "2026-12-06T02:16:05.131Z",
+  "lastActivity": "2026-12-06T02:16:05.131Z",
+  "title": "Review rounds and other obvious process steps never ask the owner",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-06T02:16:05.129Z",
+  "approvedAt": "2026-12-06T02:16:05.131Z"
+}
