@@ -12,3 +12,6 @@
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-06T07:39:11.453Z","evidence":"PR 1352 merged as 76a75e3051; nine language files reworded; banner and i18n tests pass; PR Gate web green on a2a2b420c\nHEAD 17bff7efbf","link":"https://github.com/anton-abyzov/specwithcode/pull/1352","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-06T07:39:12.282Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-06T07:39:12.283Z","evidence":"Gemini 4 Neon round 2: Verdict ship on a2a2b420c; all 28 checks passed; merged as 76a75e3051\nHEAD 17bff7efbf","link":"https://github.com/anton-abyzov/specwithcode/pull/1352","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T07:42:30.678Z","note":"review by gemini-4-neon (google) at 76a75e3051db: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-06T07:42:47.451Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-06T07:42:47.453Z","status":"completed","model":"claude-fable-5-2[1m]"}

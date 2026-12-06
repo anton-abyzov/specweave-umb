@@ -1,15 +1,18 @@
 {
   "id": "1684-limit-reconnect-retry",
   "uuid": "0605a90a-f17a-45d1-9e5d-aa26166dd409",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-06T06:39:49.793Z",
-  "updated": "2026-12-06T07:39:12.283Z",
-  "lastActivity": "2026-12-06T07:39:12.283Z",
+  "updated": "2026-12-06T07:42:47.453Z",
+  "lastActivity": "2026-12-06T07:42:47.453Z",
   "title": "Retry usage-limit stops when an account reconnects, and try the same model on another harness first",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-06T07:42:47.451Z",
+  "approvedAt": "2026-12-06T07:42:47.453Z"
 }
