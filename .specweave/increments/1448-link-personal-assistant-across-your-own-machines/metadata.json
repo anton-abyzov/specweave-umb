@@ -1,15 +1,16 @@
 {
   "id": "1448-link-personal-assistant-across-your-own-machines",
   "uuid": "9a2b57e8-fcf8-4cdd-bf2d-2966cf17c350",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T07:00:05.652Z",
-  "updated": "2026-11-24T05:46:06.125Z",
-  "lastActivity": "2026-11-24T05:46:06.125Z",
+  "updated": "2026-12-05T18:24:14.000Z",
+  "lastActivity": "2026-12-05T18:24:14.000Z",
   "title": "Link personal assistant across your own machines",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "pauseReason": "Closing review FIX FIRST (GPT-6.2-Sol at 348a42359) \u2014 needs follow-up fix PR."
 }

@@ -1,13 +1,14 @@
 {
   "id": "1561-viral-reels-series-frame-by-frame-analysis-of-eight-instagram-references-and-a-mascot-led-specwithcode-series-plan",
   "uuid": "77c858b0-8049-49c8-a3ba-a2da1e365035",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-28T22:44:44.546Z",
-  "updated": "2026-12-04T17:39:47.359Z",
-  "lastActivity": "2026-12-04T17:39:47.359Z",
+  "updated": "2026-12-05T18:24:14.000Z",
+  "lastActivity": "2026-12-05T18:24:14.000Z",
   "title": "Viral reels series: frame-by-frame analysis of eight Instagram references and a mascot-led SpecWithCode series plan",
   "project": "specweave-umb",
-  "externalLinks": {}
+  "externalLinks": {},
+  "pauseReason": "Closing review FIX FIRST (Gemini 4 Neon round 2: 6 findings / 3 high) \u2014 needs follow-up edits."
 }

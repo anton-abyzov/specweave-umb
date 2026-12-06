@@ -1,0 +1,18 @@
+{
+  "id": "1670-no-ssh-guidance-settings-search",
+  "uuid": "a1929b98-dd1a-48fe-abdf-68a5a0742f1a",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T22:05:27.342Z",
+  "updated": "2026-12-05T23:09:35.476Z",
+  "lastActivity": "2026-12-05T23:09:35.476Z",
+  "title": "No-SSH file transfer guidance, one-click macOS System Settings links, and forgiving settings search",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-05T23:09:35.473Z",
+  "approvedAt": "2026-12-05T23:09:35.476Z"
+}

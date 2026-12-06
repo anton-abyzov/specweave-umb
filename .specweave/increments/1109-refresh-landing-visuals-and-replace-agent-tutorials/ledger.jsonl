@@ -14,3 +14,6 @@
 {"t":"T-04","e":"skip","by":"claude@anton-m5max-proled","at":"2026-11-24T17:55:24.400Z","note":"Moved to 1468-re-record-the-five-first-task-agent-tutorials (owner, November 24, 2026: \"yes, do what's recommended\"); stale claim by tutorial-refresh from October 28","model":"claude-opus-5-5[1m]"}
 {"t":"T-05","e":"skip","by":"claude@minisforum","at":"2026-12-04T17:11:47.598Z","note":"Good enough (Board triage December 4, 2026): the landing half shipped in specweave PR #2181 (51fc50a9); the tutorial half moved to 1468-re-record-the-five-first-task-agent-tutorials","model":"claude-opus-5-5[1m]"}
 {"t":"T-06","e":"skip","by":"claude@minisforum","at":"2026-12-04T17:11:49.094Z","note":"Closure goes through the Ready to close sweep; landing shipped in PR #2181, tutorials in 1468","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T18:22:21.672Z","note":"review by gemini-4-neon (google) at 3aa1eb63a6bc: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T18:24:46.468Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T18:24:46.472Z","status":"completed"}

@@ -1,12 +1,15 @@
 {
   "id": "1462-adversarial-review-of-stream-clips-wave-3-scripts",
   "uuid": "7103868e-401e-445e-a77d-37a08c760e83",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-24T08:43:18.928Z",
-  "updated": "2026-12-04T17:11:33.489Z",
-  "lastActivity": "2026-12-04T17:11:33.489Z",
+  "updated": "2026-12-05T18:14:31.088Z",
+  "lastActivity": "2026-12-05T18:14:31.088Z",
   "title": "Adversarial review of stream clips wave 3 scripts",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T18:14:31.087Z",
+  "approvedAt": "2026-12-05T18:14:31.088Z"
 }

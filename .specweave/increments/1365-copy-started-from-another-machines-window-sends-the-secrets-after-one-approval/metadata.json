@@ -1,15 +1,16 @@
 {
   "id": "1365-copy-started-from-another-machines-window-sends-the-secrets-after-one-approval",
   "uuid": "c0104574-7c25-44c6-9aaf-89e752ea6776",
-  "status": "active",
+  "status": "paused",
   "type": "bug",
   "priority": "P1",
   "created": "2026-11-16T07:13:09.541Z",
-  "updated": "2026-11-30T23:29:10.191Z",
-  "lastActivity": "2026-11-30T23:29:10.191Z",
+  "updated": "2026-12-05T18:24:14.000Z",
+  "lastActivity": "2026-12-05T18:24:14.000Z",
   "title": "Copy started from another machine's window sends the secrets after one approval",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "pauseReason": "Closing review FIX FIRST (GPT-6.2-Sol at daab97f1a) \u2014 needs follow-up fix PR."
 }

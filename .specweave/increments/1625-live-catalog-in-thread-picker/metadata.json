@@ -1,12 +1,12 @@
 {
   "id": "1625-live-catalog-in-thread-picker",
   "uuid": "7fc4dad0-c8d0-4668-b115-0fc997310c70",
-  "status": "active",
+  "status": "planned",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T14:25:05.797Z",
-  "updated": "2026-12-04T15:18:09.477Z",
-  "lastActivity": "2026-12-04T15:18:09.477Z",
+  "updated": "2026-12-05T18:22:02.000Z",
+  "lastActivity": "2026-12-05T18:22:02.000Z",
   "title": "Every thread's model picker shows the provider's live catalog, and the picker explains a provider that is not set up on this machine",
   "project": "specweave-umb"
 }

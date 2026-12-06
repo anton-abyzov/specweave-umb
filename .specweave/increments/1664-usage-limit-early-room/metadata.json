@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T19:14:21.945Z",
-  "updated": "2026-12-05T19:14:21.945Z",
-  "lastActivity": "2026-12-05T19:14:21.945Z",
+  "updated": "2026-12-05T19:58:54.741Z",
+  "lastActivity": "2026-12-05T19:58:54.741Z",
   "title": "Resume a usage-limit stop as soon as a fresh read shows room",
   "project": "specweave-umb"
 }
