@@ -1,0 +1,12 @@
+{
+  "id": "1686-simpler-process-agent-rules",
+  "uuid": "4f16b085-0e0f-408f-a873-f2041c694565",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-06T07:01:23.959Z",
+  "updated": "2026-12-06T07:32:17.936Z",
+  "lastActivity": "2026-12-06T07:32:17.936Z",
+  "title": "Simplify our processes after the ClaudeDevs post: SpecWeave need, CLAUDE.md files, desktop app study",
+  "project": "specweave-umb"
+}
