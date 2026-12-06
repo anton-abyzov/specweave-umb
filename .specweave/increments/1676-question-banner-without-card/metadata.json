@@ -1,0 +1,18 @@
+{
+  "id": "1676-question-banner-without-card",
+  "uuid": "9e076f8d-4aec-4aed-ae28-14e8d0fdf028",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-06T05:05:23.949Z",
+  "updated": "2026-12-06T06:36:18.921Z",
+  "lastActivity": "2026-12-06T06:36:18.921Z",
+  "title": "The coordinator question banner and Input needed alerts show only while a question card is open",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-06T06:36:18.919Z",
+  "approvedAt": "2026-12-06T06:36:18.921Z"
+}
