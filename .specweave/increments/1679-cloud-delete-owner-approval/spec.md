@@ -61,7 +61,7 @@ Wording (short, since every turn pays for it): never delete, shut down or close 
 - A phrase rule: a destructive verb (delete, shut down, remove, close, destroy, terminate) followed within two words, none a preposition and none "service", by a guarded resource (project, billing account, account, organization, domain, zone, site, team, OAuth client or app, application, app).
 - The label is tested first. A label that is only a destructive verb other than "close" is tested against `context`, the text of the dialog that holds the button. "Cancel" and "Close" never match on context.
 - Google Cloud only: a label starting with "Shut down" matches as "Shut down project" with no context needed, since the project settings button carries no noun.
-- `key` is `host` plus the normalized verb and resource, so the page button and the confirm button of one deletion share an approval.
+- `key` is `host` plus the kind of resource (not the verb), so the page button and the confirm button of one deletion share an approval even when the console words them differently. The card says the Allow covers that action on that host for 10 minutes.
 
 ### 4. The guard in `chrome_click`
 
@@ -100,7 +100,7 @@ Wording (short, since every turn pays for it): never delete, shut down or close 
 
 ## Review
 
-- Reviewer: Gemini 4 Neon first (project rule, November 20, 2026). The review runs on the app pull request.
+- Reviewer: Gemini 4 Neon first (project rule, November 20, 2026). The review runs on the app pull request, https://github.com/anton-abyzov/specwithcode/pull/1347.
 
 ## Tasks
 
