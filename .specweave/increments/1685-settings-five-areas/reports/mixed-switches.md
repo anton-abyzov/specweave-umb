@@ -17,9 +17,9 @@ Before this change a mixed switch showed only a centred thumb on a muted track, 
 | Background activity (profile and advanced switches) | Machines > Updates | machines differ | Removed: page is per machine |
 | 7 retention rules | Machines > Storage | machines differ | Removed: page is per machine; a mixed click used to overwrite custom day counts |
 | 4 worktree cleanup switches | Machines > Storage | machines differ | Removed: page is per machine |
-| Agent computer access | Agents | never reachable (single-machine page) | Dead state, no change needed |
+| Agent computer access | Agents, Project page | never on Agents; copies differ on the Project page | Labelled where reachable |
 | Device hub, agent device access | Agents > Integrations > Devices | never reachable | Dead state, no change needed |
-| Provider limit and advisor switches | Agents > Models | never reachable | Dead state, no change needed |
+| Provider limit and advisor switches | Agents > Models | never reachable there (single-machine page); the same switches on a project's workspace settings can be mixed and are labelled (rows below) | No change on Models |
 | Start from origin | Projects > Threads (all machines) | machines differ | Kept, labelled |
 | Auto-settle, auto-resume, snooze | Projects > Threads | machines differ | Kept, labelled |
 | Use worktrees for new projects | Projects > Threads | machines differ | Kept, labelled |
@@ -38,3 +38,5 @@ Before this change a mixed switch showed only a centred thumb on a muted track, 
 Why keep the rest: a page that writes every machine at once must not pretend the value is on or off when only some machines have it, and the person needs to see which machines differ before one click overwrites them.
 
 Not changed here: TaskRouting saves its whole object, so a mixed field there shows on the Select it belongs to, not on a switch; Selects that read "Mixed" keep that word.
+
+Round 1 of the Gemini 4 Neon review found 12 reachable switches still on the generic "Differs" label; all now name the machines or copies (commit `64fc874ae`).
