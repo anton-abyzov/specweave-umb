@@ -67,6 +67,7 @@ def norm(url):
     return url.split("#")[0].rstrip("/")
 
 
+REPO_LINK = re.compile(r"^https://(github\.com|raw\.githubusercontent\.com)/[^/]+/[^/]+/")
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -93,8 +94,13 @@ class Head(html.parser.HTMLParser):
                     self._box += 1
                 elif tag == "div" and not self._box_done:
                     self._box = 1
-            if tag == "a" and a.get("href") and not self._box:
-                self.readme_note_links.append(a["href"].strip())
+            if tag == "a" and a.get("href"):
+                if not self._box:
+                    self.readme_note_links.append(a["href"].strip())
+                elif not REPO_LINK.match(a["href"].strip()):
+                    # A link's destination is content too. Links into a GitHub repository are left
+                    # out: the renderer resolves relative links against each copy's own repository.
+                    self.readme.append(f" <{a['href'].strip()}> ")
         elif tag == "section" and a.get("aria-labelledby") == "skill-readme":
             self._section = 1
         if tag == "link" and "canonical" in a.get("rel", "").lower().split() and a.get("href"):
