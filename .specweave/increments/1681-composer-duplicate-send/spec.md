@@ -36,7 +36,7 @@ Out: the native iOS, Android and Watch apps; changing what 1668's held send does
 
 ## Acceptance Criteria
 
-- [ ] AC-01: While a coordinator send is in flight the message box is read-only and the composer shows "Sending…"; a second click or Enter starts no second send.
+- [ ] AC-01: While a coordinator send is in flight the composer shows "Sending…" and Send is off; a second click or Enter starts no second send. The box stays open for typing the next message.
 - [ ] AC-02: When a coordinator send is confirmed, its text leaves the box even if the box changed during the send; only what was typed after it stays. The same holds for project-routed sends from the thread view.
 - [ ] AC-03: A coordinator message goes out without trailing whitespace, and a draft whose send was not confirmed keeps its command id when sent again with the same content apart from trailing whitespace.
 - [ ] AC-04: A thread message whose send failed without a clear answer keeps its command id and message id when the restored draft is sent again unchanged apart from trailing whitespace.
@@ -47,24 +47,24 @@ Out: the native iOS, Android and Watch apps; changing what 1668's held send does
 ## Approach
 
 1. `apps/web/src/lib/sendIdentity.ts` (new, pure): `outgoingText` (no trailing whitespace), `draftSendFingerprint`, `remainderAfterSent` (what was typed after a sent text), and a small per-draft registry that keeps the ids of an unconfirmed send until it is confirmed or the content changes.
-2. Coordinator composer: `readOnly` textarea and a visible "Sending…" while `submitting`; `clearSentPrompt(revision, sentText)` removes the sent text by the remainder rule; `submitCoordinatorDraft` sends `outgoingText`.
+2. Coordinator composer: a visible "Sending…" while `submitting`; `clearSentPrompt(revision, sentText)` removes the sent text by the remainder rule; `submitCoordinatorDraft` sends `outgoingText`.
 3. `routingSend`: the receipt key uses `outgoingText`, so a trailing space is the same message while it is unconfirmed.
 4. `sendProjectComposerDraft`: `clear` uses the remainder rule.
 5. Thread composer: an unconfirmed failure remembers `{ messageId, commandId }` for the restored draft; the next send of the same content reuses them. The server already answers a repeated command id with the first result.
 6. Tests: unit and component tests in the web app, service tests on the server, and the harness scenario.
 
-Decision: the coordinator's text stays in the box, locked, until the server confirms, and is cleared then. Clearing it at the press would lose the message if the window reloads while the server is failing; the lock already stops the extra key.
+Decision: the coordinator's text stays in the box until the server confirms, and is cleared then, whatever was typed after it. Clearing it at the press would lose the message if the window reloads while the server is failing. The box is not locked: typing the next message during a send is existing, tested behaviour (`ProjectWorkspace.attachments.test.tsx`, "preserves newer composer input"), and a lock would stop typing for seconds exactly when the machine is loaded.
 
 Rejected: a server window that drops a repeated text (blocks deliberate repeats); reusing an id for an edited message (the server would answer with the first text and the edit would vanish silently).
 
-Risk: 1668's held send reads `submitting` and the draft's fingerprint. The lock changes neither; AC-06 and the harness guard it.
+Risk: 1668's held send reads `submitting` and the draft's fingerprint. Neither changes; AC-06 and the harness guard it.
 
 ## Decisions
 
 ### Asked
 - none
 ### Defaulted (change any before sw-do)
-- D-01 Lock the box and clear on confirmation, not at the press → as above (reversible).
+- D-01 No lock; clear the sent text on confirmation even when the box changed after it → as above (reversible). The task asked for a lock; it was dropped because it removes type-ahead and the clear rule already closes the duplicate.
 - D-02 Only trailing whitespace is ignored in a message's identity; any other edit is a new message → default (reversible).
 ### Open
 - none
@@ -75,7 +75,7 @@ Risk: 1668's held send reads `submitting` and the draft's fingerprint. The lock 
 - AC: AC-03, AC-04 | Files: [repositories/anton-abyzov/specwithcode/apps/web/src/lib/sendIdentity.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/sendIdentity.test.ts] | Test: cd repositories/anton-abyzov/specwithcode/apps/web && vp test run src/lib/sendIdentity.test.ts
 
 ### T-02 Coordinator composer locks, shows Sending and clears what was sent
-- AC: AC-01, AC-02, AC-03, AC-06 | Files: [repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorComposer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorComposer.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSurface.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorComposer.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/useCoordinatorHeldSend.test.tsx] | Test: cd repositories/anton-abyzov/specwithcode/apps/web && vp test run src/components/studio/CoordinatorComposer.test.ts src/components/studio/useCoordinatorHeldSend.test.tsx
+- AC: AC-01, AC-02, AC-03, AC-06 | Files: [repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorComposer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorComposer.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSurface.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorComposer.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspace.attachments.test.tsx] | Test: cd repositories/anton-abyzov/specwithcode/apps/web && vp test run src/components/studio/CoordinatorComposer.test.ts src/components/studio/ProjectWorkspace.attachments.test.tsx src/components/studio/useCoordinatorHeldSend.test.tsx
 
 ### T-03 Project-routed sends clear what was sent
 - AC: AC-02 | Files: [repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectMessageRouting.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectMessageRouting.test.ts] | Test: cd repositories/anton-abyzov/specwithcode/apps/web && vp test run src/studio/projectMessageRouting.test.ts

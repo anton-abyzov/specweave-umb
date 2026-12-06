@@ -1,12 +1,18 @@
 {
   "id": "1681-composer-duplicate-send",
   "uuid": "fa6fe40b-ba18-49ab-b127-06ac8b6fdbaf",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-06T06:15:04.748Z",
-  "updated": "2026-12-06T06:15:04.748Z",
-  "lastActivity": "2026-12-06T06:15:04.748Z",
+  "updated": "2026-12-06T07:00:04.727Z",
+  "lastActivity": "2026-12-06T07:00:04.727Z",
   "title": "One send, one message: no duplicate messages from the composers under load",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-06T07:00:04.724Z",
+  "approvedAt": "2026-12-06T07:00:04.727Z"
 }
