@@ -1,0 +1,26 @@
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T06:59:12.691Z","note":"review by gemini-4-neon (google) at 5e618a1066fa: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T07:14:04.336Z","note":"review by gemini-4-neon (google) at e7f95a8ebbe7: fix first · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T07:21:24.953Z","note":"review by gemini-4-neon (google) at 4fc6003a0c0a: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-06T07:50:29.616Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-06T07:50:29.618Z","note":"session 01a24a53-d1f8-7870-8cde-18b422d3870d"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-06T07:50:29.620Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-06T07:52:04.511Z","evidence":"add68daa3; projectMemoryMeta.test.ts passes in 127-test targeted run at 68302ee2b; https://github.com/anton-abyzov/specwithcode/actions/runs/47623367208\nHEAD 91f4ef7b91"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-06T07:52:05.228Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-06T07:52:05.935Z","evidence":"add68daa3; ProjectWorkspaceService, ProjectContextBudget and ProjectContextDelivery tests passed in the targeted run; https://github.com/anton-abyzov/specwithcode/actions/runs/47623367208\nHEAD 91f4ef7b91"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-06T07:52:06.647Z"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-06T07:52:07.396Z","evidence":"ecadbf9f2 and 68302ee2b; projectMemory handler and migration 079 tests passed; https://github.com/anton-abyzov/specwithcode/actions/runs/47623367208\nHEAD 91f4ef7b91"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-06T07:52:08.108Z"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-06T07:52:08.892Z","evidence":"ecadbf9f2 and e7f95a8eb; project knowledge and ranking tests passed; https://github.com/anton-abyzov/specwithcode/actions/runs/47623367208\nHEAD 91f4ef7b91"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-06T07:52:09.718Z"}
+{"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-06T07:52:10.620Z","evidence":"ff91ce4c2 and 4fc6003a0; MemoryDreamSetup and routineTemplates tests passed; https://github.com/anton-abyzov/specwithcode/actions/runs/47623367208\nHEAD 91f4ef7b91"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-06T07:52:11.362Z"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-06T07:52:11.912Z","evidence":"5e618a106; PR Gate (typecheck) succeeded at 68302ee2b; https://github.com/anton-abyzov/specwithcode/actions/runs/47623367208\nHEAD 91f4ef7b91"}
+{"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-06T07:52:12.385Z"}
+{"t":"T-07","e":"done","by":"codex@antonm5axproled","at":"2026-12-06T07:52:12.985Z","evidence":"PR #1351 merged as c57c23d49; Gemini 4 Neon ship verdict at 4fc6003a0; final CI head 68302ee2b green; https://github.com/anton-abyzov/specwithcode/actions/runs/47623367208\nHEAD 91f4ef7b91"}
+{"t":"T-08","e":"claim","by":"codex@antonm5axproled","at":"2026-12-06T07:52:13.730Z"}
+{"t":"T-08","e":"done","by":"codex@antonm5axproled","at":"2026-12-06T07:52:44.260Z","evidence":"test -s .specweave/increments/1683-two-tier-project-memory/reports/migration.md → exit 0\nlog: .specweave/increments/1683-two-tier-project-memory/reports/task-T-08.txt\nHEAD 91f4ef7b91"}
+{"t":"T-09","e":"claim","by":"codex@antonm5axproled","at":"2026-12-06T07:52:44.806Z"}
+{"t":"T-09","e":"done","by":"codex@antonm5axproled","at":"2026-12-06T07:53:15.133Z","evidence":"All five verification commands passed, including both owner checks by CI proof at 68302ee2b. Re-run verifies AC-07 and AC-08 after this closure task is recorded.\nHEAD 91f4ef7b91"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T07:53:53.703Z","note":"review by gemini-4-neon (google) at 4fc6003a0c0a: ship · reports/reviews/review-gemini-4-neon-6.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-06T07:53:54.588Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-06T07:53:54.590Z","status":"completed"}
