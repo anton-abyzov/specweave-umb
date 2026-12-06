@@ -39,7 +39,7 @@ Out: the native iOS, Android and Watch apps; changing what 1668's held send does
 - [ ] AC-01: While a coordinator send is in flight the composer shows "Sending…" and Send is off; a second click or Enter starts no second send. The box stays open for typing the next message.
 - [ ] AC-02: When a coordinator send is confirmed, its text leaves the box even if the box changed during the send; only what was typed after it stays. The same holds for project-routed sends from the thread view.
 - [ ] AC-03: A coordinator message goes out without trailing whitespace, and a draft whose send was not confirmed keeps its command id when sent again with the same content apart from trailing whitespace.
-- [ ] AC-04: A thread message whose send failed without a clear answer keeps its command id and message id when the restored draft is sent again unchanged apart from trailing whitespace.
+- [ ] AC-04: A thread message whose send failed without a clear answer keeps its command id and message id when the restored draft is sent again unchanged apart from trailing whitespace. This holds for a message with files or context cards too, as long as they are the same (follow-up PR 1353, after the independent review of `fc7f16fb3`).
 - [ ] AC-05: The server answers a repeated coordinator command id, one after another or at the same time, with success and one stored message.
 - [ ] AC-06: 1668's held send is unchanged: a held message is replayed once, and a press at the moment of the replay adds no second message.
 - [ ] AC-07: The headless scenario `coordinator-slow-edit` delivers each message once on a build of this branch (1.1.55 delivers two).
