@@ -12,7 +12,8 @@ different pages. Prints one line per problem and exits 1 when there is any.
 
 Known and accepted: on verified-skill.com a byte-identical skill copy points at
 the most-starred copy (same last path segment under /skills/); on spec-weave.com
-an untranslated locale page (/de/..., /pt-BR/...) points at the English page.
+an untranslated locale page (/de/..., /pt-BR/...) points at the English page. Both
+only on that site, and only when the named page itself answers 200.
 """
 import collections
 import concurrent.futures
@@ -46,7 +47,10 @@ def fetch(url, follow=True):
     for _ in range(6):
         try:
             with opener.open(urllib.request.Request(url, headers=UA), timeout=30) as r:
-                return r.status, url, r.read().decode("utf8", "replace"), r.headers
+                kind = (r.headers.get("Content-Type") or "").lower()
+                textual = any(t in kind for t in ("html", "xml", "text/")) or not kind
+                # A download (installer, archive) is not read: only its status matters.
+                return r.status, url, r.read().decode("utf8", "replace") if textual else "", r.headers
         except urllib.error.HTTPError as e:
             target = e.headers.get("Location") if e.headers else None
             if follow and e.code in (301, 302, 303, 307, 308) and target:
@@ -67,13 +71,16 @@ class Head(html.parser.HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.canon, self.robots, self.hrefs = [], [], []
+        self.canon, self.robots, self.hrefs, self.base = [], [], [], None
 
     def handle_starttag(self, tag, attrs):
         a = {k.lower(): (v or "") for k, v in attrs}
         if tag == "link" and "canonical" in a.get("rel", "").lower().split() and a.get("href"):
             self.canon.append(a["href"].strip())
-        elif tag == "meta" and a.get("name", "").lower() in ("robots", "bingbot", "googlebot"):
+        elif tag == "base" and a.get("href") and self.base is None:
+            self.base = a["href"].strip()
+        # Only directives every crawler obeys, or Bing's own: a googlebot-only noindex still leaves the page to Bing.
+        elif tag == "meta" and a.get("name", "").lower() in ("robots", "bingbot"):
             self.robots.append(a.get("content", "").lower())
         elif tag == "a" and a.get("href"):
             self.hrefs.append(a["href"].strip())
@@ -85,29 +92,56 @@ def same_origin(url, site):
 
 
 def page_facts(url):
-    status, final, body, _ = fetch(url)
+    status, final, body, headers = fetch(url)
     if status == 0 or status >= 500:  # one cold render or timeout is not a finding
         time.sleep(3)
-        status, final, body, _ = fetch(url)
+        status, final, body, headers = fetch(url)
+    kind = ((headers.get("Content-Type") if headers else "") or "").lower()
     head = Head()
     try:
         head.feed(body)
     except Exception:
         pass
-    canon = [urllib.parse.urljoin(final, c) for c in head.canon]
-    links = {urllib.parse.urljoin(final, h).split("#")[0] for h in head.hrefs if not h.startswith(("mailto:", "tel:", "javascript:", "#"))}
-    return {"url": url, "status": status, "final": final, "canon": canon, "noindex": "noindex" in " ".join(head.robots), "links": links}
+    base = urllib.parse.urljoin(final, head.base) if head.base else final
+    canon = [urllib.parse.urljoin(base, c) for c in head.canon]
+    links = {urllib.parse.urljoin(base, h).split("#")[0] for h in head.hrefs if not h.startswith(("mailto:", "tel:", "javascript:", "#"))}
+    return {"url": url, "status": status, "final": final, "canon": canon, "noindex": "noindex" in " ".join(head.robots), "links": links,
+            "html": "html" in kind}
+
+
+SKILL_COPY_SITES = {"verified-skill.com"}  # byte-identical skill copy -> most-starred copy
+LOCALE_COPY_SITES = {"spec-weave.com"}  # untranslated locale page -> English page
+_target_status = {}
+
+
+def target_ok(url):
+    """The page a canonical names must itself answer 200 without redirecting."""
+    if url not in _target_status:
+        status, final, _, _ = fetch(url)
+        _target_status[url] = status == 200 and exact(final) == exact(url)
+    return _target_status[url]
+
+
+def exact(url):
+    """URL without fragment; only the bare origin and origin + "/" are the same address."""
+    p = urllib.parse.urlparse(url.split("#")[0])
+    return urllib.parse.urlunparse(p._replace(path=p.path or "/"))
 
 
 def accepted_duplicate(url, canon, site):
-    """The two documented cases where a page rightly names another page."""
+    """The two documented cases where a page rightly names another page, each on its own site."""
+    host = urllib.parse.urlparse(site).netloc.lower()
     up, cp = urllib.parse.urlparse(url).path.rstrip("/"), urllib.parse.urlparse(canon).path.rstrip("/")
-    skill = re.compile(r"^/skills/[^/]+/[^/]+/([^/]+)$")
-    a, b = skill.match(up), skill.match(cp)
-    if a and b and a.group(1) == b.group(1):
-        return True  # byte-identical skill copy -> most-starred copy
-    locale = re.match(r"^/[a-z]{2}(-[A-Za-z]{2,4})?(/.*|$)", up)
-    return bool(locale) and (locale.group(2).rstrip("/") == cp)  # untranslated locale page -> English page
+    if urllib.parse.urlparse(canon).query:
+        return False
+    if host in SKILL_COPY_SITES:
+        skill = re.compile(r"^/skills/[^/]+/[^/]+/([^/]+)$")
+        a, b = skill.match(up), skill.match(cp)
+        return bool(a and b and a.group(1) == b.group(1)) and target_ok(canon)
+    if host in LOCALE_COPY_SITES:
+        locale = re.match(r"^/[a-z]{2}(-[A-Za-z]{2,4})?(/.*|$)", up)
+        return bool(locale) and locale.group(2).rstrip("/") == cp and target_ok(canon)
+    return False
 
 
 def audit(site, sample):
@@ -159,10 +193,12 @@ def audit(site, sample):
                 problems.append(f"HTTP {f['status']}: {url}" + (" (in sitemap)" if listed else " (linked from a page)"))
             continue
         redirected = norm(f["final"]) != norm(url)
-        if redirected and listed:
+        if listed and exact(f["final"]) != exact(url):  # a trailing-slash hop is a redirect too
             problems.append(f"sitemap URL redirects: {url} -> {f['final']}")
         if redirected and not same_origin(f["final"], site):
             continue  # a link that leaves the site
+        if not f["html"]:
+            continue  # a file, not a page: canonical rules do not apply
         page = f["final"] if redirected else url  # judge the page that was actually served
         if len(set(f["canon"])) > 1:
             problems.append(f"several canonicals: {page} -> {sorted(set(f['canon']))}")
