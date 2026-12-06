@@ -1,0 +1,12 @@
+{
+  "id": "1687-percy-all-projects-access",
+  "uuid": "62caa373-6ef2-4e75-a0aa-25b3b73308d3",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-06T07:11:18.645Z",
+  "updated": "2026-12-06T07:11:18.645Z",
+  "lastActivity": "2026-12-06T07:11:18.645Z",
+  "title": "Percy reaches every project: route guards, no-shell conversations, all-projects default",
+  "project": "specweave-umb"
+}
