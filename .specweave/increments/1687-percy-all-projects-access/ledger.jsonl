@@ -1,0 +1,15 @@
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T07:42:50.995Z","note":"review by gemini-4-neon (google) at d242d4c2e469: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T07:51:35.436Z","note":"review by gemini-4-neon (google) at c8db44c1e950: fix first · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T08:04:05.776Z","note":"review by gemini-4-neon (google) at a9ad521a7117: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:28.567Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:28.569Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:29.097Z","evidence":"PR anton-abyzov/specwithcode#1355 merged as 5f660150b; review ship round 3 (reports/reviews/review-gemini-4-neon-5.md); 111 vp tests green\nHEAD 4500ec6827","link":"https://github.com/anton-abyzov/specwithcode/pull/1355"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:29.623Z"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:30.113Z","evidence":"PR anton-abyzov/specwithcode#1355 merged as 5f660150b; review ship round 3 (reports/reviews/review-gemini-4-neon-5.md); 111 vp tests green\nHEAD 4500ec6827","link":"https://github.com/anton-abyzov/specwithcode/pull/1355"}
+{"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:30.690Z"}
+{"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:31.237Z","evidence":"PR anton-abyzov/specwithcode#1355 merged as 5f660150b; review ship round 3 (reports/reviews/review-gemini-4-neon-5.md); 111 vp tests green\nHEAD 4500ec6827","link":"https://github.com/anton-abyzov/specwithcode/pull/1355"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:31.757Z"}
+{"t":"T-04","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:32.289Z","evidence":"PR anton-abyzov/specwithcode#1355 merged as 5f660150b; review ship round 3 (reports/reviews/review-gemini-4-neon-5.md); 111 vp tests green\nHEAD 4500ec6827","link":"https://github.com/anton-abyzov/specwithcode/pull/1355"}
+{"t":"T-05","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:32.829Z"}
+{"t":"T-05","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:33.385Z","evidence":"PR anton-abyzov/specwithcode#1355 merged as 5f660150b; review ship round 3 (reports/reviews/review-gemini-4-neon-5.md); 111 vp tests green\nHEAD 4500ec6827","link":"https://github.com/anton-abyzov/specwithcode/pull/1355"}
+{"t":"T-06","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:46.125Z"}
