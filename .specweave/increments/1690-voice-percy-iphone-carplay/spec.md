@@ -20,7 +20,7 @@ The owner's car has no CarPlay. No real-car CarPlay test can be counted on, so e
 - An `AudioRecordingIntent` with a Live Activity.
 - A narrow voice credential that works on a locked phone.
 - The free built-in engine (Apple speech on the phone).
-- GPT-Live as the first live engine, on the owner's own OpenAI key: WebRTC from the phone, and a voice bridge on the Mac on the sideband.
+- GPT-Live as the first live engine, on the owner's own OpenAI key: the Mac holds the GPT-Live connection and relays audio to the phone over its machine connection (D-08).
 - A spend limit.
 - The CarPlay voice-based conversation scene, behind the entitlement.
 - Phone-side voice settings.
@@ -39,7 +39,7 @@ The owner's car has no CarPlay. No real-car CarPlay test can be counted on, so e
 
 - [ ] AC-01: On an unlocked iPhone, the Talk button on Percy's drawer row and the App Shortcut "Ask SpecWithCode" both start a voice turn on the built-in engine. Percy's answer is spoken through `speakableText` rules, and a Live Activity shows while the microphone is open.
 - [ ] AC-02: On a locked iPhone, "Ask SpecWithCode" runs a voice turn with a narrow voice credential. The credential uses AfterFirstUnlock storage and its own `voice:converse` scope. It can send utterances to Percy and receive spoken replies. It cannot answer cards, read threads or change settings: the server and relay refuse those calls, and tests show each refusal.
-- [ ] AC-03: With GPT-Live chosen and an OpenAI key saved on the Mac, a voice turn runs live. The phone holds WebRTC audio and no key. The Mac bridge attaches on the sideband, sends requests to Percy and speaks results. Results for a request the driver corrected are dropped. Playback stops within 300 ms of the driver speaking over it.
+- [ ] AC-03: With GPT-Live chosen and an OpenAI key saved on the Mac, a voice turn runs live. The phone holds no key: the Mac owns the GPT-Live WebSocket and relays 24 kHz PCM16 audio to and from the phone over the paired machine connection. The Mac bridge sends requests to Percy and speaks results. Results for a request the driver corrected are dropped. Playback stops within 300 ms of the driver speaking over it.
 - [ ] AC-04: The Mac enforces a monthly spend limit (default $10) and a per-session time limit. When either is reached, the turn ends with a spoken notice, voice falls back to the built-in engine, and nothing more is billed.
 - [ ] AC-05: The CarPlay scene uses the voice-based conversation entitlement and is gated by `if #available(iOS 26.4, *)`. Its main template is a Talk action. While listening it shows `CPVoiceControlTemplate`. Templates are at most 3 deep. Answers are spoken, never shown as text. The audio session is active only during a voice turn, and the scene has no Approve action.
 - [ ] AC-06: The CarPlay scene works on a cold launch with no phone window. With the phone window in the background, a voice hold keeps the machine connection up, and voice setup no longer runs from the WindowGroup `.task`.
@@ -88,7 +88,7 @@ The server allows that scope only the voice RPCs: send an utterance to Percy, re
 
 ### GPT-Live
 
-The Mac creates the session through `POST /v1/live/sessions`, with `client.data_channel.allowed_client_events: []`, then returns the SDP answer to the phone through a new voice RPC. The bridge on the server attaches the sideband (`SidebandWS`), rebuilds requests from transcript deltas, sends them to Percy and speaks results with `session.commentary.append`.
+The Mac opens the GPT-Live WebSocket itself (D-08) and relays audio frames to and from the phone through a new voice RPC stream over the paired connection; the phone sends mic frames, receives answer frames, and drops queued playback on local voice activity. The bridge on the server owns the primary connection, so it sees every event without a sideband, rebuilds requests from transcript deltas, sends them to Percy and speaks results with `session.commentary.append`.
 
 The bridge tracks which request is the active one and drops results for superseded requests. The Mac test showed both engines speaking a stale result. Barge-in flush runs on the phone: when local voice activity detection fires during playback, the phone drops its queued audio. The Mac test measured about 1 s of overhang without this.
 
@@ -131,6 +131,7 @@ The phone settings go next to the dictation language in `GlobalSettingsSheet`. T
 - D-05: The deployment target stays iOS 26.0. CarPlay code is gated by `#available(iOS 26.4, *)`.
 - D-06: The voice bridge never reuses the Codex/ChatGPT OpenAI credential. It uses a separate voice key with its own spend limit.
 - D-07: Spend limit defaults: $10 a month and 20 minutes a session.
+- D-08: Phone transport for GPT-Live is a relay through the Mac (option C in `reports/device-spike.md`): no key and no third-party package on the phone. GPT-Live documents no short-lived client secret, and WebRTC on the phone needs Google's framework. If the drive shows the extra hop is too slow, WebRTC with that framework is the fallback and needs the owner's approval of the dependency (December 6, 2026).
 
 ### Open
 
@@ -156,7 +157,7 @@ The phone settings go next to the dictation language in `GlobalSettingsSheet`. T
 ### T-06 Spend limit and fallback
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/VoiceSpend.ts, repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/VoiceSpend.test.ts | Test: cd repositories/anton-abyzov/specwithcode && npx vitest run apps/server/src/voice/live/VoiceSpend.test.ts
 
-### T-07 Phone WebRTC client, barge-in flush and engine switch
+### T-07 Phone live-audio client over the machine connection, barge-in flush and engine switch
 - AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/LiveEngine/, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/ | Test: cd repositories/anton-abyzov/specwithcode/apps/ios && make test-core
 
 ### T-08 CarPlay scene and template planner
