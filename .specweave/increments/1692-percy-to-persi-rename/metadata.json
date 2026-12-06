@@ -1,0 +1,12 @@
+{
+  "id": "1692-percy-to-persi-rename",
+  "uuid": "29c938d9-7c8a-4bf5-a179-e6ac6fa1cc4b",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-06T20:13:34.190Z",
+  "updated": "2026-12-06T20:13:34.190Z",
+  "lastActivity": "2026-12-06T20:13:34.190Z",
+  "title": "Rename Percy to Persi everywhere",
+  "project": "specweave-umb"
+}
