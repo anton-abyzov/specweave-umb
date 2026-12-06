@@ -16,6 +16,8 @@ an untranslated locale page (/de/..., /pt-BR/...) points at the English page.
 """
 import collections
 import concurrent.futures
+import html
+import html.parser
 import random
 import re
 import sys
@@ -27,6 +29,9 @@ import urllib.request
 DEFAULT_SITES = ["https://verified-skill.com", "https://anymodel.dev", "https://spec-weave.com"]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)"}
 ASSET = re.compile(r"\.(png|jpe?g|svg|webp|avif|gif|ico|css|js|mjs|woff2?|webmanifest|xml|txt|json|pdf|mp4|webm|zip|dmg)$|^/(_next|api|cdn-cgi)/")
+# Parameters that select a view or a position on the same served page (tracking, tab, video time,
+# client-side filter of a static page), so a canonical to the bare path is right.
+BENIGN_QUERY = re.compile(r"^(utm_.+|ref|from|source|tab|v|t|product)$")
 MANY = 5  # distinct pages claiming one canonical before it is reported
 
 
@@ -36,18 +41,47 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def fetch(url, follow=True):
-    opener = urllib.request.build_opener() if follow else urllib.request.build_opener(NoRedirect)
-    try:
-        with opener.open(urllib.request.Request(url, headers=UA), timeout=30) as r:
-            return r.status, r.geturl(), r.read().decode("utf8", "replace"), r.headers
-    except urllib.error.HTTPError as e:
-        return e.code, url, "", e.headers
-    except Exception as e:  # DNS, TLS, timeout
-        return 0, url, str(e)[:80], {}
+    """Status, final URL, body, headers. Follows redirects itself: urllib skips 308 on older Pythons."""
+    opener = urllib.request.build_opener(NoRedirect)
+    for _ in range(6):
+        try:
+            with opener.open(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                return r.status, url, r.read().decode("utf8", "replace"), r.headers
+        except urllib.error.HTTPError as e:
+            target = e.headers.get("Location") if e.headers else None
+            if follow and e.code in (301, 302, 303, 307, 308) and target:
+                url = urllib.parse.urljoin(url, target)
+                continue
+            return e.code, url, "", e.headers
+        except Exception as e:  # DNS, TLS, timeout
+            return 0, url, str(e)[:80], {}
+    return 0, url, "too many redirects", {}
 
 
 def norm(url):
     return url.split("#")[0].rstrip("/")
+
+
+class Head(html.parser.HTMLParser):
+    """Canonical links, robots meta and anchors, whatever the quoting or attribute order."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.canon, self.robots, self.hrefs = [], [], []
+
+    def handle_starttag(self, tag, attrs):
+        a = {k.lower(): (v or "") for k, v in attrs}
+        if tag == "link" and "canonical" in a.get("rel", "").lower().split() and a.get("href"):
+            self.canon.append(a["href"].strip())
+        elif tag == "meta" and a.get("name", "").lower() in ("robots", "bingbot", "googlebot"):
+            self.robots.append(a.get("content", "").lower())
+        elif tag == "a" and a.get("href"):
+            self.hrefs.append(a["href"].strip())
+
+
+def same_origin(url, site):
+    u, s = urllib.parse.urlparse(url), urllib.parse.urlparse(site)
+    return (u.scheme, u.netloc.lower()) == (s.scheme, s.netloc.lower())
 
 
 def page_facts(url):
@@ -55,12 +89,25 @@ def page_facts(url):
     if status == 0 or status >= 500:  # one cold render or timeout is not a finding
         time.sleep(3)
         status, final, body, _ = fetch(url)
-    canon = re.findall(r'<link[^>]*rel="canonical"[^>]*href="([^"]*)"', body) + re.findall(
-        r'<link[^>]*href="([^"]*)"[^>]*rel="canonical"', body
-    )
-    robots = " ".join(re.findall(r'<meta[^>]*name="robots"[^>]*content="([^"]*)"', body)).lower()
-    links = {h.replace("&amp;", "&") for h in re.findall(r'href="(/[^"#]*)"', body)}
-    return {"url": url, "status": status, "final": final, "canon": canon, "noindex": "noindex" in robots, "links": links}
+    head = Head()
+    try:
+        head.feed(body)
+    except Exception:
+        pass
+    canon = [urllib.parse.urljoin(final, c) for c in head.canon]
+    links = {urllib.parse.urljoin(final, h).split("#")[0] for h in head.hrefs if not h.startswith(("mailto:", "tel:", "javascript:", "#"))}
+    return {"url": url, "status": status, "final": final, "canon": canon, "noindex": "noindex" in " ".join(head.robots), "links": links}
+
+
+def accepted_duplicate(url, canon, site):
+    """The two documented cases where a page rightly names another page."""
+    up, cp = urllib.parse.urlparse(url).path.rstrip("/"), urllib.parse.urlparse(canon).path.rstrip("/")
+    skill = re.compile(r"^/skills/[^/]+/[^/]+/([^/]+)$")
+    a, b = skill.match(up), skill.match(cp)
+    if a and b and a.group(1) == b.group(1):
+        return True  # byte-identical skill copy -> most-starred copy
+    locale = re.match(r"^/[a-z]{2}(-[A-Za-z]{2,4})?(/.*|$)", up)
+    return bool(locale) and (locale.group(2).rstrip("/") == cp)  # untranslated locale page -> English page
 
 
 def audit(site, sample):
@@ -80,10 +127,10 @@ def audit(site, sample):
     if status != 200:
         problems.append(f"robots.txt: HTTP {status}")
     status, _, sitemap, _ = fetch(site + "/sitemap.xml")
-    locs = re.findall(r"<loc>([^<]+)</loc>", sitemap)
+    locs = [html.unescape(u.strip()) for u in re.findall(r"<loc>([^<]+)</loc>", sitemap)]
     if status != 200 or not locs:
         problems.append(f"sitemap.xml: HTTP {status}, {len(locs)} URLs")
-    wrong_host = [u for u in locs if not u.startswith(site)]
+    wrong_host = [u for u in locs if not same_origin(u, site)]
     if wrong_host:
         problems.append(f"sitemap: {len(wrong_host)} URLs on another host form, e.g. {wrong_host[0]}")
 
@@ -95,7 +142,7 @@ def audit(site, sample):
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
         facts = list(pool.map(page_facts, dict.fromkeys(pages)))
     seen = {norm(f["url"]) for f in facts}
-    linked = {site + l for f in facts for l in f["links"] if not ASSET.search(l.split('?')[0])}
+    linked = {l for f in facts for l in f["links"] if same_origin(l, site) and not ASSET.search(urllib.parse.urlparse(l).path)}
     linked = [u for u in linked if norm(u) not in seen]
     rng.shuffle(linked)
     with concurrent.futures.ThreadPoolExecutor(8) as pool:
@@ -107,35 +154,42 @@ def audit(site, sample):
         url, canon = f["url"], (f["canon"][0] if f["canon"] else None)
         listed = norm(url) in in_sitemap
         if f["status"] != 200:
-            if listed or f["status"] >= 500 or f["status"] == 0:
-                problems.append(f"HTTP {f['status']}: {url}" + (" (in sitemap)" if listed else ""))
+            # A sign-in wall on a linked page is expected; anything else is a broken link or page.
+            if listed or f["status"] not in (401, 403):
+                problems.append(f"HTTP {f['status']}: {url}" + (" (in sitemap)" if listed else " (linked from a page)"))
             continue
+        redirected = norm(f["final"]) != norm(url)
+        if redirected and listed:
+            problems.append(f"sitemap URL redirects: {url} -> {f['final']}")
+        if redirected and not same_origin(f["final"], site):
+            continue  # a link that leaves the site
+        page = f["final"] if redirected else url  # judge the page that was actually served
         if len(set(f["canon"])) > 1:
-            problems.append(f"several canonicals: {url} -> {sorted(set(f['canon']))}")
+            problems.append(f"several canonicals: {page} -> {sorted(set(f['canon']))}")
         if listed and f["noindex"]:
             problems.append(f"noindex page in sitemap: {url}")
         if canon is None:
-            if not f["noindex"] and norm(f["final"]) == norm(url):
-                problems.append(f"no canonical: {url}")
+            if not f["noindex"]:
+                problems.append(f"no canonical: {page}")
             continue
-        if not canon.startswith(site):
-            problems.append(f"canonical on another host form: {url} -> {canon}")
-        if norm(canon) == norm(url) or norm(canon) == norm(f["final"]):
+        if not same_origin(canon, site):
+            problems.append(f"canonical on another host form: {page} -> {canon}")
             continue
-        same_skill = "/skills/" in url and canon.rsplit("/", 1)[-1] == url.split("?")[0].rsplit("/", 1)[-1]
-        path = urllib.parse.urlparse(url).path
-        same_page_other_locale = norm(canon) == norm(site + re.sub(r"^/[a-z]{2}(-[A-Za-z]{2,4})?(?=/)", "", path))
-        if not same_skill and not same_page_other_locale:
-            claimed[norm(canon)].add(url)
-            if f["noindex"]:
-                problems.append(f"noindex page with a canonical to another URL: {url} -> {canon}")
+        if norm(canon) == norm(page) or accepted_duplicate(page, canon, site):
+            continue
+        if f["noindex"]:
+            problems.append(f"noindex page with a canonical to another URL: {page} -> {canon}")
+            continue
+        parsed = urllib.parse.urlparse(page)
+        keys = set(urllib.parse.parse_qs(parsed.query, keep_blank_values=True))
+        own_path = norm(canon) == norm(urllib.parse.urlunparse(parsed._replace(query="")))
+        if own_path and keys and all(BENIGN_QUERY.match(k) for k in keys):
+            continue  # tracking or view parameter -> its own page
+        claimed[norm(canon)].add(page)
+        problems.append(f"canonical points elsewhere: {page} -> {canon}")
     for canon, sources in claimed.items():
         if len(sources) >= MANY:
             problems.append(f"{len(sources)} different pages claim {canon} as canonical, e.g. {sorted(sources)[0]}")
-        elif not any("noindex page with a canonical" in p and canon in p for p in problems):
-            for s in sorted(sources):
-                if "?" not in s:
-                    problems.append(f"canonical points elsewhere: {s} -> {canon}")
 
     print(f"{site}: {len(locs)} sitemap URLs, {len(facts)} pages fetched, {len(problems)} problems")
     for p in sorted(set(problems)):
