@@ -1,12 +1,15 @@
 {
   "id": "1678-quick-popup-percy-chats",
   "uuid": "cb3ab0a4-abc3-4383-896c-cebe54076f0f",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-06T05:20:13.919Z",
-  "updated": "2026-12-06T05:51:14.364Z",
-  "lastActivity": "2026-12-06T05:51:14.364Z",
+  "updated": "2026-12-06T07:33:59.150Z",
+  "lastActivity": "2026-12-06T07:33:59.150Z",
   "title": "System-wide quick pop-up for Percy and chats",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
