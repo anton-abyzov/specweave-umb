@@ -22,3 +22,6 @@
 {"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-12-06T07:33:58.279Z","evidence":"Settings > Quick ask with recorder, search and scope; settings suites pass (2,772 with quick-ask and i18n); fixture opens the page and toggles glass and the switch; merged in 121b95e1b\nHEAD 206665683a","link":"https://github.com/anton-abyzov/specwithcode/pull/1350","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"claim","by":"claude@antonm5axproled","at":"2026-12-06T07:33:58.709Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"done","by":"claude@antonm5axproled","at":"2026-12-06T07:33:59.150Z","evidence":"check.mjs passes on the built app; docs/studio/quick-ask.md; Gemini 4 Neon rounds: fix first, then ship; 27 checks green on c2fb10cc5; merged as 121b95e1b\nHEAD 206665683a","link":"https://github.com/anton-abyzov/specwithcode/pull/1350","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T07:38:39.591Z","note":"review by gemini-4-neon (google) at c2fb10cc586a: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-06T07:39:08.533Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-06T07:39:08.535Z","status":"completed","model":"claude-fable-5-2[1m]"}
