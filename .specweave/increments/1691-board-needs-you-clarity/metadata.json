@@ -1,0 +1,15 @@
+{
+  "id": "1691-board-needs-you-clarity",
+  "uuid": "dab453f8-9ca6-48e4-8e7f-47cbca0b5a39",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-06T19:08:48.258Z",
+  "updated": "2026-12-06T19:37:42.075Z",
+  "lastActivity": "2026-12-06T19:37:42.075Z",
+  "title": "Board: Needs you only when the owner must act",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
