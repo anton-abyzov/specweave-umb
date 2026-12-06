@@ -39,8 +39,8 @@ Out:
 - [ ] AC-01: A server process whose exit hangs is gone within 10 s of its `exit` event. Drill: an isolated server with an `exit` listener that never returns is still alive after 60 s on 1.1.43 and gone within 10 s on this build.
 - [ ] AC-02: A server asked to stop (SIGTERM or SIGINT) that has not exited after 120 s is ended, and the record says so.
 - [ ] AC-03: A fatal error leaves a line in `userdata/logs/server-lifecycle.ndjson` with time, pid, error name, message and stack, with crash reports on or off. The file never grows past 1 MiB.
-- [ ] AC-04: An event loop stalled for 10 s is recorded while still stalled (a lifecycle line, and on macOS a process sample under `userdata/logs/stalls/`, newest 10 kept). After 60 s stalled the process ends itself. A machine sleep, a paused process, a heap snapshot and an attached debugger do not count.
-- [ ] AC-05: The desktop app ends and restarts a ready backend that fails 9 readiness checks in a row (10 s apart, 5 s timeout each), keeps its last output, and does not count checks missed while the machine slept.
+- [ ] AC-04: An event loop stalled for 10 s is recorded while still stalled (a lifecycle line, and on macOS a process sample under `userdata/logs/stalls/`, newest 10 kept). With `STUDIO_STALL_EXIT_MS` set, the process ends itself after a stall that long; without it the watchdog only records (D-09). A machine sleep, a paused process, a heap snapshot and an attached debugger do not count.
+- [ ] AC-05: The desktop app reports a ready backend that fails 9 readiness checks in a row (10 s apart, 5 s timeout each), once per outage, and does not count checks missed while the machine slept. With `STUDIO_BACKEND_LIVENESS=restart` it also ends and restarts that backend and keeps its last output (D-09).
 - [ ] AC-06: In a thread, Send while this machine's server is out keeps the draft, says the message will be sent, and sends it once when the connection is back. Editing the draft or pressing Cancel stops it. Leaving the thread stops it and says so.
 - [ ] AC-07: The coordinator composer never shows text matching a transport error (`SocketReadError`, `ping timeout`, `RpcClientError`). A send that could not be confirmed says so in plain words and keeps the text and files.
 - [ ] AC-08: `specwithcode doctor --since <window>` lists fatal errors, stalls and forced exits from the lifecycle file, and fails when any exist in the window.
@@ -89,9 +89,11 @@ Risks:
 - D-03 The busy wording stays; only the held-send status and the failure sentences are new. A wording change touches 8 languages and belongs with an owner decision.
 - D-04 The lifecycle file stays on the machine. Nothing new is uploaded.
 - D-05 A held send lives in the window's memory, not on disk: a reload keeps the draft and drops the hold.
-- D-06 A held send is dropped after 10 minutes with a message, so it never arrives as a surprise long after it was typed. With this fix the server is back in about two minutes at worst.
+- D-06 A held send is dropped after 10 minutes with a message, so it never arrives as a surprise long after it was typed. A server that began to exit is back within seconds.
 - D-07 A heap snapshot write holds the desktop check through a marker file instead of a longer limit: a multi-gigabyte heap can take minutes, and a longer limit would leave a dead backend unnoticed for as long.
 - D-08 `doctor` fails on a stall that ended as well as on one that ended the server: either way every send waited at least 10 s.
+
+- D-09 The two kills that act on a symptom ship as settings, off by default: the watchdog's exit after a long stall (`STUDIO_STALL_EXIT_MS`) and the desktop app's restart of a silent backend (`STUDIO_BACKEND_LIVENESS=restart`). Both only record until then. Reason (advisor review, December 5, 2026): a silent event loop is also what long synchronous work looks like, not every synchronous path was audited for a 60 s block on a large database, and a wrong kill at start would loop. The exit deadline stays on: it acts only on a process that already began to exit, which is what happened on December 5. Turn the two on by default once the lifecycle records from real use show no stall near the thresholds.
 
 ### Open
 - The error that started the December 5 exit. The relay logged it at 21:03:38 UTC (Workers Logs, `log = crash_report`).
