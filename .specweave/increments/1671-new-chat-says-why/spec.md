@@ -20,6 +20,8 @@ Three more ways to get the same false sentence, found by reading the gate:
 
 `chat.newWithoutProject` has the same check and fails with no message at all.
 
+A fifth way showed up in the headless check: for about a minute after a server stops answering, the window still reads it as connected, so the request is sent and never answered, and the toast was "Could not start without a project" with the text `SocketReadError: An error occurred during Read`.
+
 ## Scope
 
 In: the New chat action of the sidebar (row and Chats plus) and the `chat.new` and `chat.newWithoutProject` shortcuts: one function that decides, waits a bounded time where waiting helps, and names the real cause when it cannot start. A guard test and a headless check with a stopped server.
@@ -28,14 +30,14 @@ Out: the server hang itself (increment 1668, app PR #1319). Starting the chat on
 
 ## Acceptance Criteria
 
-- [ ] AC-01: With the current machine connected and offering a chat folder, New chat starts even when this window's permission record for that machine is not loaded (never fetched, or dropped after five idle minutes): the record is loaded first, for at most 6 seconds, instead of being read as no permission.
-- [ ] AC-02: With this window's own machine not connected (its service is busy or not answering), the toast title is "SpecWithCode on this machine is busy", its text says the chat was not started and to try again once it catches up, and it contains none of "without a project", "Open a folder" or "No connected machine".
-- [ ] AC-03: With another machine as the current machine and not connected, the toast names that machine with the app's existing words for its state (for example "Can't reach m4") and says a new chat starts on the machine you are working on.
-- [ ] AC-04: A current machine that is connecting or reconnecting is waited for, up to 6 seconds; the chat starts if it connects in time, and leaving the page during the wait starts nothing and shows no toast.
-- [ ] AC-05: A connected current machine that cannot start a chat says which it is: this connection may not change threads there (or is signed out there), or that machine offers no folder for chats without a project.
-- [ ] AC-06: With no current machine, no offering machine gives "No machine is connected" (or the one machine's own reason), and two or more offering machines give wording that asks to open a chat or project on the wanted machine, never a claim that none can.
-- [ ] AC-07: The sidebar New chat row, the Chats plus, `chat.new` and `chat.newWithoutProject` go through one function, and `chat.newWithoutProject` no longer fails without a message.
-- [ ] AC-08: Guard: a table test runs every `EnvironmentConnectionPhase` through an exhaustive switch (a new phase fails the typecheck) and asserts no outcome contains "without a project"; the headless check `apps/web/tests/chats-new-chat/verify.mjs` stops a real server with SIGSTOP, presses New chat, asserts the busy toast, then resumes the server and asserts a chat opens.
+- [x] AC-01: With the current machine connected and offering a chat folder, New chat starts even when this window's permission record for that machine is not loaded (never fetched, or dropped after five idle minutes): the record is loaded first, for at most 6 seconds, instead of being read as no permission.
+- [x] AC-02: With this window's own machine not connected (its service is busy or not answering), the toast title is "SpecWithCode on this machine is busy", its text says the chat was not started and to try again once it catches up, and it contains none of "without a project", "Open a folder" or "No connected machine". The same holds for a request that was sent while the window still read the machine as connected and was never answered: no toast shows the transport error's own text.
+- [x] AC-03: With another machine as the current machine and not connected, the toast names that machine with the app's existing words for its state (for example "Can't reach m4") and says a new chat starts on the machine you are working on.
+- [x] AC-04: A current machine that is connecting or reconnecting is waited for, up to 6 seconds; the chat starts if it connects in time, and leaving the page during the wait (also away and back to the same address) starts nothing and shows no toast. The 6 seconds include loading the permission record, and pressing New chat again keeps the first press's clock, so the reason arrives on time however often the control is pressed.
+- [x] AC-05: A connected current machine that cannot start a chat says which it is: this connection may not change threads there (or is signed out there), or that machine offers no folder for chats without a project.
+- [x] AC-06: With no current machine, no offering machine gives "No machine is connected" (or the one machine's own reason), and two or more offering machines give wording that asks to open a chat or project on the wanted machine, never a claim that none can. Unknown permissions are loaded for every connected machine in one step, and a machine that is still connecting never keeps a connected one from being asked or from starting the chat.
+- [x] AC-07: The sidebar New chat row, the Chats plus, `chat.new` and `chat.newWithoutProject` go through one function, and `chat.newWithoutProject` no longer fails without a message. The shortcuts take the machine from the page's address, so a thread page whose machine is away keeps the chat on that machine.
+- [x] AC-08: Guard: a table test names every `EnvironmentConnectionPhase` in a typed record and the decision's switch is exhaustive (a new phase fails the typecheck), and it asserts that no outcome for a machine that is not connected contains "without a project", "Open a folder" or "No connected machine"; the headless check `apps/web/tests/chats-new-chat/verify.mjs` stops a real server with SIGSTOP, presses New chat, asserts the busy toast and that no toast on screen blames a project, then resumes the server and asserts a chat opens.
 
 ## Approach
 
