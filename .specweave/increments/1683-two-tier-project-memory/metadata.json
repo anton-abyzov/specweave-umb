@@ -1,0 +1,12 @@
+{
+  "id": "1683-two-tier-project-memory",
+  "uuid": "d07376dd-0e2a-47c1-8f11-804e9219e1e6",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-06T06:31:03.842Z",
+  "updated": "2026-12-06T06:31:03.842Z",
+  "lastActivity": "2026-12-06T06:31:03.842Z",
+  "title": "Two-tier project memory: CORE.md, search-first topic files and a weekly Dream",
+  "project": "specweave-umb"
+}
