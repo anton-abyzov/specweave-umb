@@ -125,6 +125,8 @@ The phone settings go next to the dictation language in `GlobalSettingsSheet`. T
 - D-02: A voice credential that works on a locked phone → approved, narrow scope (owner, December 6, 2026).
 - D-03: CarPlay testing → the owner's car has no CarPlay. Agents test every CarPlay code path themselves. A friend's CarPlay car is an optional extra, never a gate (owner, December 6, 2026).
 
+- D-09: The locked-phone voice login (scope `voice:converse` only) lasts 7 days before the phone must be unlocked to renew it; removing the phone ends it at once; normal phone sessions stay at 1 hour (owner, December 6, 2026).
+
 ### Defaulted (change any before sw-do)
 
 - D-04: CarPlay has no Approve action. Cards are spoken as "needs you on the phone" and approved by a tap on the phone. CarPlay taps would count as a person's answer (`apps/server/src/auth/personDevice.ts:2`), so allowing them is a separate owner decision.
