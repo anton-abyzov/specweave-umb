@@ -1,0 +1,20 @@
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T21:33:03.384Z"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T21:36:31.239Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T21:36:45.027Z","evidence":"8e77fa295; 82/82 server browserExtension tests pass\nHEAD 522ba8d34c"}
+{"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T21:41:00.827Z"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T21:41:02.195Z","evidence":"40/40 extension tests pass (background.test.js + extension.test.js)\nHEAD 522ba8d34c"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T21:42:50.458Z"}
+{"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T21:42:51.938Z","evidence":"40/40 extension tests pass; popup shows real state, inline rename and collapsible re-pairing\nHEAD 522ba8d34c"}
+{"t":"T-04","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T21:46:03.117Z","evidence":"Built 1.0.8 zip (17 files), build --check green, 40/40 extension + 82/82 server tests pass, 18/18 headless Chromium checks pass\nHEAD 522ba8d34c"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T21:49:23.848Z","note":"review by gpt-6.2-sol (openai) at 9393e3ef5633: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T22:05:45.828Z","note":"review by gpt-6.2-sol (openai) at d6bc1c72b70c: fix first · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T22:17:03.171Z","note":"review by gpt-6.2-sol (openai) at d314350d9c75: fix first · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T22:28:33.563Z","note":"review by gpt-6.2-sol (openai) at c07ba9db1c10: fix first · reports/reviews/review-gpt-6.2-sol-5.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T04:07:01.936Z","note":"review by gpt-6.2-sol (openai) at 36a33aa2b0f6: fix first · reports/reviews/review-gpt-6.2-sol-6.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T04:13:10.461Z","note":"review by gpt-6.2-sol (openai) at d52f6c5f9acf: fix first · reports/reviews/review-gpt-6.2-sol-7.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T04:17:47.449Z","note":"review by gpt-6.2-sol (openai) at 9a5e7fbeae2d: fix first · reports/reviews/review-gpt-6.2-sol-8.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T04:22:32.327Z","note":"review by gpt-6.2-sol (openai) at 533fe85763d8: fix first · reports/reviews/review-gpt-6.2-sol-9.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T04:25:27.811Z","note":"review by gpt-6.2-sol (openai) at 5372fed9a713: ship · reports/reviews/review-gpt-6.2-sol-11.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T07:18:21.802Z","note":"review by gpt-6.2-sol (openai) at 5372fed9a713: ship · reports/reviews/review-gpt-6.2-sol-12.md"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-06T07:18:25.862Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-06T07:18:25.867Z","status":"completed"}
