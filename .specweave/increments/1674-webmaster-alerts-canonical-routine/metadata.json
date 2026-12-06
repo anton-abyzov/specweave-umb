@@ -1,0 +1,16 @@
+{
+  "id": "1674-webmaster-alerts-canonical-routine",
+  "uuid": "da02bfc6-0385-41ad-8fe8-9956ccd69655",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-06T04:48:52.527Z",
+  "updated": "2026-12-06T05:17:58.969Z",
+  "lastActivity": "2026-12-06T05:17:58.969Z",
+  "title": "Search engine webmaster alerts: canonical fixes and a daily check",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/vskill-platform"
+  ]
+}
