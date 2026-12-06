@@ -10,3 +10,8 @@
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-06T06:54:39.911Z","evidence":"specwithcode PR 1347 merged as 60896b409; CI 28/28 green on 0b05e8ad9; Gemini 4 Neon review verdict ship\nHEAD 8c8ac47b39","link":"https://github.com/anton-abyzov/specwithcode/pull/1347","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-06T06:54:41.068Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-06T06:54:41.069Z","evidence":"specwithcode PR 1347 merged as 60896b409; CI 28/28 green on 0b05e8ad9; Gemini 4 Neon review verdict ship\nHEAD 8c8ac47b39","link":"https://github.com/anton-abyzov/specwithcode/pull/1347","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-06T07:27:13.303Z","note":"review by gemini-4-neon (google) at 0c40c45ab1e0: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T07:32:21.344Z","note":"review by gemini-4-neon (google) at 0b05e8ad94bd: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-06T07:32:44.897Z","note":"review by gemini-4-neon (google) at 0b05e8ad94bd: ship · reports/reviews/review-gemini-4-neon-3.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-06T07:32:47.317Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-06T07:32:47.320Z","status":"completed","model":"claude-fable-5-2[1m]"}
