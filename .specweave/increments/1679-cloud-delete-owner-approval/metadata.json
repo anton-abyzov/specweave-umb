@@ -1,0 +1,12 @@
+{
+  "id": "1679-cloud-delete-owner-approval",
+  "uuid": "804d7db9-427a-4007-9d0e-3d782eda1204",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-06T06:13:12.949Z",
+  "updated": "2026-12-06T06:13:12.949Z",
+  "lastActivity": "2026-12-06T06:13:12.949Z",
+  "title": "Agents never delete or shut down a cloud project or account without the owner's approval",
+  "project": "specweave-umb"
+}
