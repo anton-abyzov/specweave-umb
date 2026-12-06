@@ -1,12 +1,15 @@
 {
   "id": "1675-header-reply-view-icon",
   "uuid": "ba39fdef-13f4-4b0d-ae89-93fa333027fd",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P2",
   "created": "2026-12-06T04:49:56.627Z",
-  "updated": "2026-12-06T05:03:01.726Z",
-  "lastActivity": "2026-12-06T05:03:01.726Z",
+  "updated": "2026-12-06T05:19:21.056Z",
+  "lastActivity": "2026-12-06T05:19:21.056Z",
   "title": "Thread header reply and view control is one icon",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
