@@ -185,9 +185,9 @@
       "repo": "specweave-studio",
       "release": ["bash", "scripts/release/request-release.sh"],
       "run_script_from": "origin",
-      "default_args": ["--by", "umbrella ship studio", "--wait"],
-      "args_help": "[--by NAME] [--wait] [--dry-run]",
-      "release_note": "Asks the app repository's Release macOS workflow for a release. The workflow picks the version and queues every request, so nothing here computes one; a request that finds main already released ends green.",
+      "default_args": ["--by", "umbrella ship studio"],
+      "args_help": "[--by NAME] [--urgent REASON [--wait]] [--dry-run]",
+      "release_note": "The app releases main by itself every 6 hours (05:07, 11:07, 17:07, 23:07 UTC), so a plain ship starts nothing: it prints the next window, and ship stops there without verify or cleanup. Only for an urgent fix: ship studio -- --by NAME --urgent REASON --wait. The workflow picks the version, so nothing here computes one.",
       "dry_run_flag": "--dry-run",
       "expect_version": "latest_tag:v",
       "env": {
