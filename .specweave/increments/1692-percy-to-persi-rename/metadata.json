@@ -1,12 +1,19 @@
 {
   "id": "1692-percy-to-persi-rename",
   "uuid": "29c938d9-7c8a-4bf5-a179-e6ac6fa1cc4b",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-06T20:13:34.190Z",
-  "updated": "2026-12-06T20:13:34.190Z",
-  "lastActivity": "2026-12-06T20:13:34.190Z",
+  "updated": "2026-12-06T23:54:10.561Z",
+  "lastActivity": "2026-12-06T23:54:10.561Z",
   "title": "Rename Percy to Persi everywhere",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-06T23:54:10.560Z",
+  "approvedAt": "2026-12-06T23:54:10.561Z"
 }
