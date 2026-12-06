@@ -49,6 +49,9 @@
         "npm test",
         "npm run build"
       ],
+      "repositories/anton-abyzov/anymodel": [
+        "npm test"
+      ],
       "repositories/anton-abyzov/specwithcode": [
         "npm run verify:pr -- --jobs 1 --no-server",
         "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\""
@@ -64,9 +67,7 @@
         ],
         "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\"": [
           "PR Gate",
-          "PR Gate (server 1)",
-          "PR Gate (server 2)",
-          "PR Gate (server 3)"
+          "PR Gate (server 1)"
         ]
       }
     }

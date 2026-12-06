@@ -1,0 +1,18 @@
+{
+  "id": "1666-fast-mode-across-providers",
+  "uuid": "71aae2f1-51ab-46c2-9b99-29e9172c764e",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T20:28:00.637Z",
+  "updated": "2026-12-06T01:33:17.339Z",
+  "lastActivity": "2026-12-06T01:33:17.339Z",
+  "title": "Fast mode across providers: real mechanisms only, cost impact shown, hidden where unsupported",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-06T01:33:17.334Z",
+  "approvedAt": "2026-12-06T01:33:17.339Z"
+}
