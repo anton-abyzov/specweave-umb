@@ -1,16 +1,19 @@
 {
   "id": "1686-simpler-process-agent-rules",
   "uuid": "4f16b085-0e0f-408f-a873-f2041c694565",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-06T07:01:23.959Z",
-  "updated": "2026-12-06T07:33:48.624Z",
-  "lastActivity": "2026-12-06T07:33:48.624Z",
+  "updated": "2026-12-06T09:08:10.448Z",
+  "lastActivity": "2026-12-06T09:08:10.448Z",
   "title": "Simplify our processes after the ClaudeDevs post: SpecWeave need, CLAUDE.md files, desktop app study",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode",
     "repositories/anton-abyzov/vskill"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-06T09:08:10.446Z",
+  "approvedAt": "2026-12-06T09:08:10.448Z"
 }
