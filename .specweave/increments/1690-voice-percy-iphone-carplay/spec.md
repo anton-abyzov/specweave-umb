@@ -125,6 +125,7 @@ The phone settings go next to the dictation language in `GlobalSettingsSheet`. T
 - D-02: A voice credential that works on a locked phone → approved, narrow scope (owner, December 6, 2026).
 - D-03: CarPlay testing → the owner's car has no CarPlay. Agents test every CarPlay code path themselves. A friend's CarPlay car is an optional extra, never a gate (owner, December 6, 2026).
 
+- D-10: T-01 adds the shared `SWCVoice` module beside the Watch path and `SpeechDictation`; moving those two onto it is later work, not part of 1690 (December 6, 2026).
 - D-09: The locked-phone voice login (scope `voice:converse` only) lasts 7 days before the phone must be unlocked to renew it; removing the phone ends it at once; normal phone sessions stay at 1 hour (owner, December 6, 2026).
 
 ### Defaulted (change any before sw-do)
