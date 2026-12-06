@@ -1,0 +1,12 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-06T07:37:20.172Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-06T07:37:20.173Z","note":"session 85f770b2-f81a-4c05-9150-5b336b7e04ce","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-06T07:37:20.174Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-06T07:37:20.175Z","evidence":"PR #1345 merged at 7e831f76; release.sh generates with project-watch.yml (m4 worker report)\nHEAD 0db33f6121","link":"https://github.com/anton-abyzov/specwithcode/pull/1345","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-06T07:37:21.307Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-06T07:37:21.308Z","evidence":"watch-build and watch-roundtrip passed on a watchOS 27.2 simulator pair on m4; roundtrip.json in the m4 worktree build/watch/roundtrip\nHEAD 0db33f6121","link":"https://github.com/anton-abyzov/specwithcode/pull/1345","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-06T07:37:22.259Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-06T07:37:22.260Z","evidence":"both watch bundle ids registered (m4 worker, asc)\nHEAD 0db33f6121","link":"https://github.com/anton-abyzov/specwithcode/pull/1345","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-06T07:37:23.081Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-06T07:37:23.082Z","evidence":"0.1.11 (62) VALID in Internal TestFlight; build bundles list the watch app and widgets (m4 worker, asc)\nHEAD 0db33f6121","link":"https://github.com/anton-abyzov/specwithcode/pull/1345","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-06T07:37:23.920Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-06T07:37:23.923Z","evidence":"PR #1345 MERGED December 6, 2026 07:04 UTC, PR Gate green, Gemini 4 Neon verdict SHIP\nHEAD 0db33f6121","link":"https://github.com/anton-abyzov/specwithcode/pull/1345","model":"claude-fable-5-2[1m]"}

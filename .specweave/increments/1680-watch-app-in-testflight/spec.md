@@ -19,12 +19,12 @@ Out: an App Store submission for review (the watch app reaches the store with th
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `Tools/release.sh` generates the project from `project-watch.yml`, so the archive it builds embeds `SpecWithCodeWatch.app` (with the `SpecWithCodeWatchWidgets` extension) under `SpecWithCode.app/Watch/`, and the watch app and extension carry the same version and build number as the iPhone app.
-- [ ] AC-02: `com.specwithcode.ios.watchkitapp` and `com.specwithcode.ios.watchkitapp.widgets` are registered for team `NMCB2JZ7QG`, and the exported `.ipa` is signed for App Store distribution for all three bundles.
-- [ ] AC-03: Before the upload, `make watch-build` and `make watch-roundtrip` pass on a paired iPhone and Watch simulator, with the screenshots and `roundtrip.json` kept as evidence.
-- [ ] AC-04: A build above 60 is uploaded, reaches `VALID`, is in the Internal TestFlight group, and `asc build-bundles list` for it shows the iPhone app and the watch app.
-- [ ] AC-05: `apps/ios/README.md` and the comments in `project-watch.yml` and the `Makefile` say that the release build includes the watch app and `make project` alone does not.
-- [ ] AC-06: The change is merged through a pull request reviewed by Gemini 4 Neon, and nothing is submitted for App Store review.
+- [x] AC-01: `Tools/release.sh` generates the project from `project-watch.yml`, so the archive it builds embeds `SpecWithCodeWatch.app` (with the `SpecWithCodeWatchWidgets` extension) under `SpecWithCode.app/Watch/`, and the watch app and extension carry the same version and build number as the iPhone app.
+- [x] AC-02: `com.specwithcode.ios.watchkitapp` and `com.specwithcode.ios.watchkitapp.widgets` are registered for team `NMCB2JZ7QG`, and the exported `.ipa` is signed for App Store distribution for all three bundles.
+- [x] AC-03: Before the upload, `make watch-build` and `make watch-roundtrip` pass on a paired iPhone and Watch simulator, with the screenshots and `roundtrip.json` kept as evidence.
+- [x] AC-04: A build above 60 is uploaded, reaches `VALID`, is in the Internal TestFlight group, and `asc build-bundles list` for it shows the iPhone app and the watch app.
+- [x] AC-05: `apps/ios/README.md` and the comments in `project-watch.yml` and the `Makefile` say that the release build includes the watch app and `make project` alone does not.
+- [x] AC-06: The change is merged through a pull request reviewed by Gemini 4 Neon, and nothing is submitted for App Store review.
 
 ## Approach
 

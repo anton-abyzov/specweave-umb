@@ -1,12 +1,15 @@
 {
   "id": "1680-watch-app-in-testflight",
   "uuid": "ca3711c9-0499-458e-a140-369c314d8487",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-06T06:14:21.770Z",
-  "updated": "2026-12-06T06:14:21.770Z",
-  "lastActivity": "2026-12-06T06:14:21.770Z",
+  "updated": "2026-12-06T07:37:23.923Z",
+  "lastActivity": "2026-12-06T07:37:23.923Z",
   "title": "Apple Watch app in the TestFlight build",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
