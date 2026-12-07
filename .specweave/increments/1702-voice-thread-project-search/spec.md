@@ -75,3 +75,9 @@ Built-in is the default. Speech uses the Apple client, and the answer uses the o
 
 ### T-13 Pass the desktop accessibility and settings integration checks
 - AC: AC-01, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/FinderDictation.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings.test.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vp test run src/themeContrastClasses.test.ts src/components/settings/MachinesSettings.test.tsx
+
+### T-14 Keep unrelated active projects out of topic searches
+- AC: AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/finderSearch.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/finderSearch.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vp test run src/components/finderSearch.test.ts
+
+### T-15 Honor changes to locked Watch access and report interruptions accurately
+- AC: AC-06, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/LockedWatchPersi.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/LockedPercyLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/ | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter 'LockedWatchPersi|WatchLiveRelay|LockedPercyLink'
