@@ -1,0 +1,15 @@
+{
+  "id": "1697-quota-banner-spent-dismiss",
+  "uuid": "00cee9eb-8bb5-4e8f-89e6-d1758e423192",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-07T03:04:00.758Z",
+  "updated": "2026-12-07T03:09:48.155Z",
+  "lastActivity": "2026-12-07T03:09:48.155Z",
+  "title": "Quota banner: dismiss, spent limits, Copilot accounts and labels",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
