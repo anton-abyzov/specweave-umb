@@ -1,12 +1,18 @@
 {
   "id": "1700-folder-optional-settings",
   "uuid": "cab88345-bea9-4013-bb79-fc88a11bfbd2",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-07T15:11:55.304Z",
-  "updated": "2026-12-07T15:11:55.304Z",
-  "lastActivity": "2026-12-07T15:11:55.304Z",
+  "updated": "2026-12-07T16:59:57.852Z",
+  "lastActivity": "2026-12-07T16:59:57.852Z",
   "title": "Project settings show the folder as optional on every machine",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-07T16:59:57.851Z",
+  "approvedAt": "2026-12-07T16:59:57.852Z"
 }

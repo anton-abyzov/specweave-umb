@@ -10,9 +10,9 @@ In: the General tab's folder section (web only), the other-machine rows, the Env
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Project settings > General shows "Where it runs" with a line saying a folder is optional and what it adds; this machine's row names the machine and shows its folder or "No folder · app-managed workspace".
-- [ ] AC-02: The path box (input, Choose…, Check) is closed by default and opens from Attach folder… (no folder) or Change… (folder), with Close; Detach sits in this machine's row.
-- [ ] AC-03: Other machines' rows offer Attach folder… for a copy with no folder; handoff machine status, the Environment tab and the Board and Diff empty states no longer say "Project folder" or "yet"; settings search finds the row under "project folder" and "optional".
+- [x] AC-01: Project settings > General shows "Where it runs" with a line saying a folder is optional and what it adds; this machine's row names the machine and shows its folder or "No folder · app-managed workspace".
+- [x] AC-02: The path box (input, Choose…, Check) is closed by default and opens from Attach folder… (no folder) or Change… (folder), with Close; Detach sits in this machine's row.
+- [x] AC-03: Other machines' rows offer Attach folder… for a copy with no folder; handoff machine status, the Environment tab and the Board and Diff empty states no longer say "Project folder" or "yet"; settings search finds the row under "project folder" and "optional".
 
 ## Approach
 
