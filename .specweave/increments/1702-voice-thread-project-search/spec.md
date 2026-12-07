@@ -1,0 +1,42 @@
+# Voice search for threads and projects
+
+## Problem
+Remembering what a conversation did is easier than remembering its title. Exact phrase matching misses descriptions like “the thread where we fixed the iPhone notifications last week.”
+
+## Scope
+Desktop sidebar, project scope and thread/project finders, native iPhone finders, and the existing thread search service.
+
+## Acceptance Criteria
+- [ ] AC-01 Desktop finders accept editable speech using composer dictation. Closing a finder stops its recording.
+- [ ] AC-02 Spoken sentences and short queries retrieve relevant threads from their titles and messages and projects from their names or related work. Paraphrases and time clues distinguish distractors.
+- [ ] AC-03 iPhone users can dictate into existing project and thread finders using native composer speech support.
+- [ ] AC-04 Exact typed searches, visibility boundaries, navigation and unsupported microphone fallback continue to work.
+- [ ] AC-05 Evidence includes ranked examples with distractors, a headless desktop interaction, native checks, independent review and green required PR checks.
+
+- [ ] AC-06 With Talk while locked enabled, a daily question or find request can enter through Siri without opening a finder. The answer names the best match or asks one clarifying question. Disabled or expired access gives a recovery instruction.
+- [ ] AC-07 Apple Watch offers quick questions and concise answers by default, including when playback is muted. A user can still request detail.
+
+## Approach
+Use the existing desktop dictation bridge and iPhone SpeechDictation. Use identical retrieval for typed and spoken queries. Extend the existing scoped search instead of indexing private conversations in another service. Keep exact matches and expose the original transcript for correction.
+
+## Decisions
+### Defaulted
+- Results require explicit selection. A microphone action never navigates or sends a message.
+- Evaluate ranking with synthetic thread histories and frozen dates.
+
+## Review
+Adversarial design and implementation review by Gemini 4 Neon. Check cold start, lock state, consent, lost connectivity, ambiguity and time to first useful response.
+
+## Tasks
+
+### T-01 Retrieve related thread content
+- AC: AC-02, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadSearch*, repositories/anton-abyzov/specwithcode/packages/shared/src/*Search*, repositories/anton-abyzov/specwithcode/packages/shared/package.json | Test: cd repositories/anton-abyzov/specwithcode/apps/server && pnpm exec vitest run src/orchestration-v2/ThreadSearch.test.ts
+
+### T-02 Desktop voice and finder results
+- AC: AC-01, AC-02, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/**, repositories/anton-abyzov/specwithcode/apps/web/tests/** | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vitest run src/components/Sidebar.logic.test.ts
+
+### T-03 Native iPhone voice and finder results
+- AC: AC-02, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/ios/** | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter Search
+
+### T-04 Daily questions from the Lock Screen and Apple Watch
+- AC: AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/ios/App/Intents/, repositories/anton-abyzov/specwithcode/apps/ios/Watch/, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/, repositories/anton-abyzov/specwithcode/apps/server/src/ | Test: cd repositories/anton-abyzov/specwithcode/apps/ios && make test-core
