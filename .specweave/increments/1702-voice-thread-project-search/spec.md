@@ -81,3 +81,9 @@ Built-in is the default. Speech uses the Apple client, and the answer uses the o
 
 ### T-15 Honor changes to locked Watch access and report interruptions accurately
 - AC: AC-06, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/LockedWatchPersi.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/LockedPercyLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/ | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter 'LockedWatchPersi|WatchLiveRelay|LockedPercyLink'
+
+### T-16 Keep voice setup translations and saved assistant names current
+- AC: AC-02, AC-04, AC-05, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/settingsAreas/, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/StudioOverview.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/StudioOverview.test.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vp test run src/i18n/i18n.test.ts src/components/studio/StudioOverview.test.tsx
+
+### T-17 Make desktop calendar-week regressions repeatable
+- AC: AC-02, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/StudioOverview.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/design/editor/ImplementFrameDialog.test.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vp test run src/components/studio/StudioOverview.test.tsx src/components/design/editor/ImplementFrameDialog.test.tsx
