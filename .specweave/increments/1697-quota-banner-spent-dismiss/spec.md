@@ -24,7 +24,7 @@ In: a spent-limit line, Copilot account keys for alerts, the dismiss rule and it
 
 ## Acceptance Criteria
 
-- [ ] AC-01: An on-track account with a spent window (account-wide or model-scoped, reset ahead) shows one line naming the window and when it comes back, e.g. "Claude Max: Fable weekly limit used up, back in 5 days"; Copilot's spent premium requests add "included models still run". No OS notification is sent for it.
+- [ ] AC-01: An on-track account with a spent weekly or monthly window (100% used; account-wide, else a model family; reset at least an hour ahead; never Cursor's combined Overall) shows one line naming the window and when it comes back, e.g. "Claude Max: Fable weekly limit used up, back in 5 days"; Copilot's spent premium requests add "included models still run". No OS notification is sent for it.
 - [ ] AC-02: A GitHub Copilot account (login and `subscriptionKey`, no email) raises unused-quota and spent-limit lines and counts as on-track, keyed `<driver>:subscription:<subscriptionKey>`; `limitAccountKey` itself is unchanged.
 - [ ] AC-03: The X dismisses every line in the banner (shown and counted), has a visible tooltip "Hide until these reset", and each dismissal holds until that line's period ends; a new period, another window or another account shows again; a reload keeps it hidden.
 - [ ] AC-04: The label drops a trailing "account" or "subscription" and any plan words the provider name already holds: "Grok Build" for Grok Build with "Grok account"; "Claude Max", "Codex Pro", "GitHub Copilot Enterprise" stay as they are.
@@ -45,6 +45,7 @@ In: a spent-limit line, Copilot account keys for alerts, the dismiss rule and it
 - D-01 A spent limit gets a banner line, not an OS notification (the person cannot act on it; a notification for a month-long spent Copilot quota is noise).
 - D-02 The X hides every line until each line's own reset; nothing hides a future period.
 - D-03 Copilot and Copilot Enterprise reading the same login is reported, not changed: the Enterprise instance is pinned to that login, so its reading is correct for what it runs as.
+- D-04 Two instances on one subscription (same login) show one line, named by the first instance read (review round 1).
 ### Open
 - none
 
