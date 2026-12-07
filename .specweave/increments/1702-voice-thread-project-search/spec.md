@@ -69,3 +69,6 @@ Built-in is the default. Speech uses the Apple client, and the answer uses the o
 
 ### T-11 Explain the owner's locked-voice choice
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/VoiceSettings.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCTransport/VoiceCredential.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift build --target SWCVoice
+
+### T-12 Apply date clues in the remaining desktop finders
+- AC: AC-01, AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/finderSearch*, repositories/anton-abyzov/specwithcode/apps/web/src/components/Sidebar.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/StudioOverview*, repositories/anton-abyzov/specwithcode/apps/web/src/components/design/editor/ImplementFrameDialog*, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machineRemoteSheetModel*, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineRemoteControl* | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vp test run src/components/finderSearch.test.ts src/components/studio/StudioOverview.test.tsx src/components/design/editor/ImplementFrameDialog.test.tsx src/components/settings/machineRemoteSheetModel.test.ts
