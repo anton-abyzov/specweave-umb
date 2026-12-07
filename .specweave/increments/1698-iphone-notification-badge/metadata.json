@@ -1,0 +1,12 @@
+{
+  "id": "1698-iphone-notification-badge",
+  "uuid": "f68fda9a-ebcc-4c41-87d9-1fbc1097e774",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-07T04:25:11.575Z",
+  "updated": "2026-12-07T04:25:11.575Z",
+  "lastActivity": "2026-12-07T04:25:11.575Z",
+  "title": "iPhone notifications match Needs you",
+  "project": "specweave-umb"
+}
