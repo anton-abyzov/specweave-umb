@@ -1,15 +1,18 @@
 {
   "id": "1687-percy-all-projects-access",
   "uuid": "62caa373-6ef2-4e75-a0aa-25b3b73308d3",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-06T07:11:18.645Z",
-  "updated": "2026-12-07T00:12:37.931Z",
-  "lastActivity": "2026-12-07T00:12:37.931Z",
+  "updated": "2026-12-07T02:04:52.818Z",
+  "lastActivity": "2026-12-07T02:04:52.818Z",
   "title": "Percy reaches every project: route guards, no-shell conversations, all-projects default",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-07T02:04:52.817Z",
+  "approvedAt": "2026-12-07T02:04:52.818Z"
 }
