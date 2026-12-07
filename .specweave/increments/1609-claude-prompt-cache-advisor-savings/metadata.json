@@ -1,0 +1,18 @@
+{
+  "id": "1609-claude-prompt-cache-advisor-savings",
+  "uuid": "79d1af4f-7438-4ec9-881c-8a7980f86e09",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-03T15:25:35.220Z",
+  "updated": "2026-12-07T02:06:22.509Z",
+  "lastActivity": "2026-12-07T02:06:22.509Z",
+  "title": "Claude prompt caching and advisor token savings",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-07T02:06:22.507Z",
+  "approvedAt": "2026-12-07T02:06:22.509Z"
+}
