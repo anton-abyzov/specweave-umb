@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-07T18:20:34.648Z",
-  "updated": "2026-12-07T18:41:39.675Z",
-  "lastActivity": "2026-12-07T18:41:39.675Z",
+  "updated": "2026-12-07T18:43:23.062Z",
+  "lastActivity": "2026-12-07T18:43:23.062Z",
   "title": "Limit desktop notifications to projects on this machine",
   "project": "specweave-umb",
   "repositories": [
