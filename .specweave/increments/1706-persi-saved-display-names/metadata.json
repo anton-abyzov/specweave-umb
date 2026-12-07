@@ -1,0 +1,15 @@
+{
+  "id": "1706-persi-saved-display-names",
+  "uuid": "d5f38fc8-9bb2-46cd-9635-edd5fd71aa0a",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-07T20:10:15.031Z",
+  "updated": "2026-12-07T20:12:26.564Z",
+  "lastActivity": "2026-12-07T20:12:26.564Z",
+  "title": "Show Persi for saved assistant names",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
