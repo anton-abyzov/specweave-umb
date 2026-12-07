@@ -1,0 +1,13 @@
+{
+  "id": "1704-google-colab-video-pilot",
+  "uuid": "85e2f672-090c-4a80-b635-37189c2ffc88",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-07T19:17:06.646Z",
+  "updated": "2026-12-07T19:17:20.915Z",
+  "lastActivity": "2026-12-07T19:17:20.915Z",
+  "title": "Evaluate Google Colab for video production",
+  "project": "specweave-umb",
+  "externalLinks": {}
+}
