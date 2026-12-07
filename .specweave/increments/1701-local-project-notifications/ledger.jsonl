@@ -1,0 +1,9 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-07T18:21:47.793Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-07T18:21:47.794Z","note":"session 754aa1a9-b894-4860-a63a-d7ce2144e2b2","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-07T18:21:47.794Z","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-07T18:40:53.088Z","note":"review by claude-opus-5-5 (claude) at 5ef437fc5dba: ship · reports/reviews/review-claude-opus-5-5-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-07T18:41:22.506Z","note":"session 01a251bb-d1ef-7321-ba87-65fd310d360f"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T18:41:22.507Z"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T18:41:39.239Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-07T18:41:39.240Z","evidence":"5ef437fc5; independent review ran 215 focused tests successfully\nHEAD 02fcd34ac0"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-07T18:41:39.675Z","evidence":"git -C repositories/anton-abyzov/specwithcode diff --check → exit 0\nlog: .specweave/increments/1701-local-project-notifications/reports/task-T-02.txt\nHEAD 02fcd34ac0"}

@@ -1,12 +1,15 @@
 {
   "id": "1701-local-project-notifications",
   "uuid": "981a7461-38d3-447c-bf41-5d5c8f2c192a",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-07T18:20:34.648Z",
-  "updated": "2026-12-07T18:20:34.648Z",
-  "lastActivity": "2026-12-07T18:20:34.648Z",
+  "updated": "2026-12-07T18:41:39.675Z",
+  "lastActivity": "2026-12-07T18:41:39.675Z",
   "title": "Limit desktop notifications to projects on this machine",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
