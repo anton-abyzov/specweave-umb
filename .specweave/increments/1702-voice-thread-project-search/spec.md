@@ -4,7 +4,7 @@
 Remembering what a conversation did is easier than remembering its title. Exact phrase matching misses descriptions like “the thread where we fixed the iPhone notifications last week.”
 
 ## Scope
-Desktop sidebar, project scope and thread/project finders, native iPhone finders, and the existing thread search service.
+Desktop and native iPhone finders, Watch finder and daily questions, Siri on a locked iPhone, and their existing search and voice services.
 
 ## Acceptance Criteria
 - [ ] AC-01 Desktop finders accept editable speech using composer dictation. Closing a finder stops its recording.
@@ -23,7 +23,7 @@ Use the existing desktop dictation bridge and iPhone SpeechDictation. Use identi
 
 ## Decisions
 ### Defaulted
-- Results require explicit selection. A microphone action never navigates or sends a message.
+- In a finder, dictation edits the query and users select a result. In Ask Persi, a completed voice question goes to the selected assistant.
 - Evaluate ranking with synthetic thread histories and frozen dates.
 
 ## Review
@@ -44,10 +44,13 @@ Built-in is the default. Speech uses the Apple client, and the answer uses the o
 - AC: AC-02, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/ios/** | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter Search
 
 ### T-04 Daily questions from the Lock Screen and Apple Watch
-- AC: AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/ios/App/Intents/, repositories/anton-abyzov/specwithcode/apps/ios/Watch/, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/, repositories/anton-abyzov/specwithcode/apps/server/src/ | Test: cd repositories/anton-abyzov/specwithcode/apps/ios && make test-core
+- AC: AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/ios/App/Intents/, repositories/anton-abyzov/specwithcode/apps/ios/Watch/, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/, repositories/anton-abyzov/specwithcode/apps/server/src/ | Test: cd repositories/anton-abyzov/specwithcode/apps/ios && make test-core && make watch-build && cd ../server && pnpm exec vp test run src/voice/live/VoiceBridge.test.ts
 
 ### T-05 Recover stalled dictation and pin the Watch destination
 - AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/ios/Watch/HomeView.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchSettings.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/PhoneLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/SessionView.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchStore.swift, repositories/anton-abyzov/specwithcode/apps/ios/App/WatchTranscriber.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCWatchCore/, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCWatchCoreTests/ | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter WatchRecognition
 
 ### T-06 Set up optional paid live voice
 - AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/, repositories/anton-abyzov/specwithcode/packages/client-runtime/, repositories/anton-abyzov/specwithcode/apps/web/src/ | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vp test run -t 'live voice key' --passWithNoTests=false
+
+### T-07 Rank within permitted projects
+- AC: AC-02, AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadSearch*, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/thread/, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/ | Test: cd repositories/anton-abyzov/specwithcode/apps/server && pnpm exec vp test run src/orchestration-v2/ThreadSearch.test.ts
