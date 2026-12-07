@@ -1,0 +1,13 @@
+{
+  "id": "1703-persi-watch-project-demo",
+  "uuid": "c54198fc-d5c5-4b34-b285-ae16fe921fbf",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-07T19:03:18.552Z",
+  "updated": "2026-12-07T19:09:11.377Z",
+  "lastActivity": "2026-12-07T19:09:11.377Z",
+  "title": "Persi Apple Watch project demo",
+  "project": "specweave-umb",
+  "externalLinks": {}
+}

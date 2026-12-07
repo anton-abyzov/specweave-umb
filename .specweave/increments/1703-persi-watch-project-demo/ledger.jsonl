@@ -1,0 +1,8 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-07T19:03:35.534Z","status":"active"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-07T19:09:07.500Z","note":"session 01a251e3-1859-7ec0-946f-24d1aaa7afc4"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T19:09:07.502Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-07T19:09:07.504Z","evidence":"test -s .specweave/increments/1703-persi-watch-project-demo/reports/research.md && test -s .specweave/increments/1703-persi-watch-project-demo/reports/reference.en-orig.vtt → exit 0\nlog: .specweave/increments/1703-persi-watch-project-demo/reports/task-T-01.txt\nHEAD 2b93c0cb3e"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T19:09:09.257Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-07T19:09:09.259Z","evidence":"test -s .specweave/increments/1703-persi-watch-project-demo/reports/script.md && test -s .specweave/increments/1703-persi-watch-project-demo/reports/obs.md → exit 0\nlog: .specweave/increments/1703-persi-watch-project-demo/reports/task-T-02.txt\nHEAD 2b93c0cb3e"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T19:09:11.376Z"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-07T19:09:11.377Z","evidence":"test -s .specweave/increments/1703-persi-watch-project-demo/reports/voice.png && test -s .specweave/increments/1703-persi-watch-project-demo/reports/voice.html → exit 0\nlog: .specweave/increments/1703-persi-watch-project-demo/reports/task-T-03.txt\nHEAD 2b93c0cb3e"}
