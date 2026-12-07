@@ -22,6 +22,9 @@ Desktop and native iPhone finders, Watch finder and daily questions, Siri on a l
 Use the existing desktop dictation bridge and iPhone SpeechDictation. Use identical retrieval for typed and spoken queries. Extend the existing scoped search instead of indexing private conversations in another service. Keep exact matches and expose the original transcript for correction.
 
 ## Decisions
+### Owner decision
+- D-01 On December 7, 2026, the owner selected “Full personalized conversation” when Talk while locked is enabled. Siri and Watch may ask the usual Persi agent about the user’s work and request actions it already has permission to take. Approval cards continue to require a tap. Keep the existing opt-in, voice-only device credential, expiry, revocation and selected-machine gates.
+
 ### Defaulted
 - In a finder, dictation edits the query and users select a result. In Ask Persi, a completed voice question goes to the selected assistant.
 - Evaluate ranking with synthetic thread histories and frozen dates.
@@ -54,3 +57,15 @@ Built-in is the default. Speech uses the Apple client, and the answer uses the o
 
 ### T-07 Rank within permitted projects
 - AC: AC-02, AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadSearch*, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/thread/, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/ | Test: cd repositories/anton-abyzov/specwithcode/apps/server && pnpm exec vp test run src/orchestration-v2/ThreadSearch.test.ts
+
+### T-08 Settle cold Watch requests and handle loss of background time
+- AC: AC-06, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/ios/App/, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/, repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchLiveView.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios && make test-core && make watch-build
+
+### T-09 Preserve detail requested by voice
+- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/voice.ts, repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/percyLink.ts, repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/VoiceBridge.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/VoiceBridge.testkit.ts, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/PercyVoiceController.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCWatchCore/VoiceText.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchStore.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCWatchCoreTests/VoiceTextTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/server && pnpm exec vp test run src/voice/live/VoiceBridge.test.ts
+
+### T-10 Find active projects by spoken date alone
+- AC: AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/finderSearch.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/finderSearch.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/CommandPalette.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vp test run src/components/finderSearch.test.ts
+
+### T-11 Explain the owner's locked-voice choice
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/VoiceSettings.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCTransport/VoiceCredential.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift build --target SWCVoice
