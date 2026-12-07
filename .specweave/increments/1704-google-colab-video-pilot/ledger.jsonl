@@ -4,3 +4,4 @@
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-07T19:21:04.609Z","evidence":"test -s .specweave/increments/1704-google-colab-video-pilot/reports/findings.md → exit 0\nlog: .specweave/increments/1704-google-colab-video-pilot/reports/task-T-01.txt\nHEAD c9cc7dd773"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T19:21:05.849Z"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-07T19:26:34.620Z","evidence":"test -s .specweave/increments/1704-google-colab-video-pilot/reports/hosted-receipt.json → exit 0\nlog: .specweave/increments/1704-google-colab-video-pilot/reports/task-T-02.txt\nHEAD c9cc7dd773"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-07T19:28:05.032Z","note":"review by claude-opus-5-5 (claude) at ed203761701b: ship · reports/reviews/review-claude-opus-5-5-1.md","model":"claude-opus-5-5[1m]"}
