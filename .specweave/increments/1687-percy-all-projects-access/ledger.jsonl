@@ -13,3 +13,11 @@
 {"t":"T-05","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:32.829Z"}
 {"t":"T-05","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:33.385Z","evidence":"PR anton-abyzov/specwithcode#1355 merged as 5f660150b; review ship round 3 (reports/reviews/review-gemini-4-neon-5.md); 111 vp tests green\nHEAD 4500ec6827","link":"https://github.com/anton-abyzov/specwithcode/pull/1355"}
 {"t":"T-06","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T08:18:46.125Z"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T20:37:44.177Z","note":"review by gemini-4-neon (google) at 40d85b167665: fix first · reports/reviews/review-gemini-4-neon-11.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T21:10:40.871Z","note":"review by gemini-4-neon (google) at 76bae84cbc9d: fix first · reports/reviews/review-gemini-4-neon-12.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T21:44:17.507Z","note":"review by gemini-4-neon (google) at 4c9b2c78190c: fix first · reports/reviews/review-gemini-4-neon-14.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T22:10:08.152Z","note":"review by gpt-6.2-sol (openai) at 11623da0fa9a: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"T-06","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-07T00:12:37.230Z"}
+{"t":"T-06","e":"done","by":"copilot@antonm5axproled","at":"2026-12-07T00:12:37.231Z","evidence":"PR anton-abyzov/specwithcode#1360 merged (main a1bad585b): narrow no-shell conversations for Percy on Claude; 8 review rounds, final fixes c6c01a002\nHEAD abd2846674"}
+{"t":"T-07","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-07T00:12:37.930Z"}
+{"t":"T-07","e":"done","by":"copilot@antonm5axproled","at":"2026-12-07T00:12:37.931Z","evidence":"PR anton-abyzov/specwithcode#1360 merged (main a1bad585b): narrow-mode guard tests green (narrowMode, ThreadLaunchService, TaskRouting, RuntimePolicy, WorktreeMcp); full server suite passed\nHEAD abd2846674"}
