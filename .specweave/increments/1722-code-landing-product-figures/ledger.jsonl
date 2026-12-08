@@ -7,3 +7,5 @@
 {"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-08T22:05:16.678Z","evidence":"PR #2362 merged 5b026c8a3; live https://spec-weave.com/code/ has no Codex usage figures (curl December 8, 2026)\nHEAD 54fcc9de34","model":"claude-opus-5-5[1m]"}
 {"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-08T22:05:18.759Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-08T22:05:18.761Z","evidence":"8 locales translated; code-landing.test.ts 24/24; Build Documentation green on dc72fdda3; deploy run 48170842764 success\nHEAD 54fcc9de34","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-08T22:05:20.729Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-08T22:05:20.730Z","evidence":"Screenshots before/after/live desktop+phone light+dark in reports/; review rounds by Gemini 4 Neon, final verdict ship (reports/review-gemini-4-neon.md); merged 5b026c8a3, deployed run 48170842764\nHEAD 54fcc9de34","model":"claude-opus-5-5[1m]"}
