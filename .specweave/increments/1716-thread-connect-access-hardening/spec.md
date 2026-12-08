@@ -39,3 +39,7 @@ High risk. Gemini 4 Neon on Copilot, with Gemini CLI on Startup Credits as fallb
 
 ### T-05 Provider isolation, per-call audit and launch budgets
 - AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/, repositories/anton-abyzov/specwithcode/apps/server/src/scheduledTasks/ | Test: cd repositories/anton-abyzov/specwithcode/apps/server && bun run test -- AgentProtectedPaths
+
+### T-06 Complete thread project enforcement and shared-provider CLI coverage before T-02
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cli/, repositories/anton-abyzov/specwithcode/apps/server/src/provider/, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/ | Test: cd repositories/anton-abyzov/specwithcode/apps/server && bun run test -- studioMcpClient
+- Give Cursor and OpenCode 2 shells a per-thread capability without sharing identity between concurrent threads. Scope CLI calls to their thread project at server dispatch, including reads, delegated operations and explicit target overrides. Preserve the coordinator's authorized native workflows. Cover simultaneous MCP sessions, scoped workspace commands and changes to thread permissions with inert functional tests.
