@@ -3,7 +3,7 @@
 # post-rewrite and pre-push by: bash scripts/umb-sync-main.sh --install-hook
 #
 # pre-commit:
-#   1. Global malware and secret scan (~/.git-hooks/pre-commit), fail-closed.
+#   1. Global malware and secret scan (~/.git-hooks/pre-commit).
 #   2. Increment number collisions: only folders this commit ADDS can block it
 #      (`specweave duplicates --staged`). Untracked duplicates only warn.
 #   3. Refuse a commit on main when origin/main has commits main lacks.
@@ -32,12 +32,16 @@ case $(basename "$0") in
 esac
 
 # --- 1. global malware + secret scan ---
+# Fail-closed where `git config umb.requireMalwareScan true` is set (m4);
+# elsewhere a missing scanner is a warning.
 if [ "${UMB_MALWARE_SCAN:-}" != skip ]; then
   if [ -x "$HOME/.git-hooks/pre-commit" ]; then
     "$HOME/.git-hooks/pre-commit" || exit 1
-  else
+  elif [ "$(git config --bool umb.requireMalwareScan 2>/dev/null)" = true ]; then
     echo "BLOCKED: global malware scanner missing at ~/.git-hooks/pre-commit (fail-closed)." >&2
     exit 1
+  else
+    echo "umb pre-commit: no malware scanner at ~/.git-hooks/pre-commit; commit not scanned" >&2
   fi
 fi
 

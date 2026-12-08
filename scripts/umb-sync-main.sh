@@ -172,6 +172,7 @@ sync_main() {
   fi
 
   if [ $PUSH = 1 ] && [ "$NEW" != "$ORIG" ]; then
+    claim_sync
     push_main "$NEW" || die "push rejected (origin moved?); run again"
     log "pushed $(git rev-list --count "$ORIG..$NEW") commits to origin main"
   fi
@@ -210,16 +211,21 @@ sync_main() {
   log "main moved to $(git rev-parse --short HEAD); ahead/behind origin: $(git rev-list --left-right --count main...refs/remotes/origin/main | tr '\t' '/')"
 }
 
+# Remote claims (when on): push pending increment-number claims and renumber
+# what lost, so the pre-push gate lets main through.
+claim_sync() {
+  local sw=${UMB_SPECWEAVE:-specweave} out
+  command -v "${sw%% *}" >/dev/null 2>&1 && [ "$($sw ids --probe 2>/dev/null | tail -n 1)" = ids-v1 ] || return 0
+  out=$($sw ids sync 2>&1) || log "ids sync exit $?: a pending claim waits for the remote"
+  [ -n "$out" ] && printf '%s\n' "$out" | grep -v '^remote claims are off' | sed 's/^/umb-sync: ids: /' || true
+}
+
 # The mixed reset never fires post-merge, so the sync heals explicitly.
 heal_duplicates() {
   local sw=${UMB_SPECWEAVE:-specweave} rc=0 out
   command -v "${sw%% *}" >/dev/null 2>&1 && [ "$($sw renumber --probe 2>/dev/null | tail -n 1)" = renumber-v1 ] || {
     log "heal skipped: this specweave has no renumber command (update it)"; return 0; }
-  # Remote claims (when on): push pending claims, renumber what lost.
-  if [ "$($sw ids --probe 2>/dev/null | tail -n 1)" = ids-v1 ]; then
-    out=$($sw ids sync 2>&1) || log "ids sync exit $?: a pending claim waits for the remote"
-    [ -n "$out" ] && printf '%s\n' "$out" | grep -v '^remote claims are off' | sed 's/^/umb-sync: ids: /' || true
-  fi
+  claim_sync
   out=$($sw renumber --fix-duplicates --local-losers --quiet 2>&1) || rc=$?
   [ -n "$out" ] && printf '%s\n' "$out" | sed 's/^/umb-sync: heal: /'
   case $rc in
