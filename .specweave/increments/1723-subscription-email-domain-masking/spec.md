@@ -1,37 +1,26 @@
-# Mask company domains in subscription account emails
+# 1723 Mask company domains in subscription account emails
 
 ## Problem
-
-Mask company domains in subscription account emails
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+A screenshot of a subscription limit banner reveals an employer through the full email domain.
 
 ## Scope
-
-In: [what this increment ships]. Out: [what it does not include].
+Account labels in banners, subscriptions, usage reports, notifications and mobile views. Preserve underlying account identity and sign-in data.
 
 ## Acceptance Criteria
-
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Known public mailbox domains remain readable on exact, case-insensitive matches. EasyChamp and Olympus display as ea••••mp.com and ol••••us.com.
+- [ ] AC-02: Short company names stay hidden, subdomains cannot reveal a team, and common compound public suffixes such as co.uk remain readable.
+- [ ] AC-03: Distinct accounts with identical masked labels remain distinguishable without exposing extra email characters. The same account across machines keeps its identity.
+- [ ] AC-04: Subscription account displays on desktop and mobile share the rule, including notification text. Capture the banner before and after.
 
 ## Approach
-
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Extend the shared maskEmail formatter. Trace its direct consumers and accountIdentity consumers through each requested display, including tooltip and accessibility text. Keep grouping keyed on real identities. Exercise representative addresses and collisions with focused tests, then review and verify the visible banner.
 
 ## Decisions
-
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Match public providers by complete host. Hide subdomains as a group. Hide one- and two-character company names entirely. Preserve recognized compound suffixes. Resolve collisions using an opaque account identifier without exposing additional address characters.
 
 ## Tasks
+### T-01 Mask domains and cover edge cases
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/maskEmail.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/maskEmail.test.ts | Test: bun run test packages/shared/src/maskEmail.test.ts
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
-
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Distinguish accounts and verify display surfaces
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/accountIdentity.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/accountIdentity.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/QuotaAlertBanner.tsx | Test: bun run test packages/shared/src/accountIdentity.test.ts
