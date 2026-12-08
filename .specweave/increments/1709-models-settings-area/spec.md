@@ -18,6 +18,10 @@ Out: any change to which models a track holds, fallback, review rules or permiss
 - [ ] AC-04: Usage shows the usage limits of the picked machine and links to the full Usage sheet
 - [ ] AC-06: In a track and in Sources, a row moves by drag (a lifted copy, a line where it will land, a spring settle, none when the system asks for reduced motion), by ⌥↑ and ⌥↓ (⌥⇧ for the top or bottom) and by Move to top, Move up and Move down in the row's menu; after each move a toast names the new position with Undo, and Undo restores the order before the move
 - [ ] AC-07: A track row shows its first source with its state (Ready, Limit until a time) and the other sources as small icons with a state dot; expanding them lists the sources in order with the same moves. Only the first source is saved per model, so moving another source to the top runs the model there (with Undo) and other moves say the rest follow the Sources order
+- [ ] AC-08: Under an "AI" heading the sidebar lists Models, Providers, Instructions, Integrations, Skills and Mods as their own entries (owner request, December 8, 2026); Agents is gone as an entry; Models opens the Tracks page, which starts with each provider's sign-in and usage, and lists Tracks, Defaults and Usage beside it; Instructions (`/settings/agents`) keeps global instructions and response style
+- [ ] AC-09: Default model and Text generation model move to Models > Defaults (`/settings/model-defaults`) with the same scope choices as before; search finds them there, and `/settings/agents#default-model`, `#text-generation` and `/settings/model-overview` open their new places
+- [ ] AC-10: Where Default model or Text generation model differ between machines, the row names each machine's value and offers "Use this on all machines" (one per value) and "This machine only" (switches the page to this machine); machines that are offline are named as not updated
+- [ ] AC-11: The guided tour, labels and new phrases are translated in all 9 languages; component tests cover the source chain with several sources per model and the machine-difference note with two machines
 - [ ] AC-05: New labels are translated in all 9 languages; the guided tour names six areas; web typecheck, lint and the settings and tour tests pass
 
 ## Approach
@@ -37,6 +41,10 @@ All code is in `repositories/anton-abyzov/specwithcode/apps/web/src`. Layouts co
 - D-02 The Models page keeps its address and becomes the Tracks tab; Overview is the area's first page, so the sidebar entry opens it.
 - D-03 Overview reads only; editing stays on Tracks and Providers.
 
+- D-04 Default model and Text generation get their own Models page, Defaults, instead of joining the single-machine Tracks page: they keep the all-machines and project scopes they had on Agents, so the machine-difference note has something to resolve (December 8, 2026).
+- D-05 Overview folds into the Tracks page (provider sign-in and usage at its top); `/settings/model-overview` redirects there.
+- D-06 "Use this on all machines" is a scoped settings write to every connected machine, not a new shared section of 1711's model setup sync.
+
 ### Open
 - none
 
@@ -48,5 +56,8 @@ All code is in `repositories/anton-abyzov/specwithcode/apps/web/src`. Layouts co
 ### T-03 Reorder rows: drag, keys, row menu, Undo, compact source chain
 - AC: AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SortableOrderList.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/sortableOrder.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/sortableOrder.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelTracksSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/settingsAreas | Test: cd apps/web && npx vp test run src/components/settings
 
+### T-04 AI group in the sidebar, Defaults page, machine-difference note
+- AC: AC-08, AC-09, AC-10, AC-11 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/apps/web/src/routes, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/guidedTour, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases, repositories/anton-abyzov/specwithcode/apps/web/src/routeTree.gen.ts | Test: cd apps/web && npx vp test run src/components/settings src/components/studio/guidedTour src/i18n
+
 ### T-02 Pull request, review on Gemini 4 Neon, merge
-- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode | Test: gh pr checks --repo anton-abyzov/specwithcode --required
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09, AC-10, AC-11 | Files: repositories/anton-abyzov/specwithcode | Test: gh pr checks --repo anton-abyzov/specwithcode --required
