@@ -1,12 +1,18 @@
 {
   "id": "1711-copy-tracks-to-machines",
   "uuid": "39431f51-8073-4ff5-b72c-b1625c726db5",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T14:59:32.548Z",
-  "updated": "2026-12-08T16:32:51.835Z",
-  "lastActivity": "2026-12-08T16:32:51.835Z",
+  "updated": "2026-12-08T16:49:57.987Z",
+  "lastActivity": "2026-12-08T16:49:57.987Z",
   "title": "Copy model tracks to other machines",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-08T16:49:57.986Z",
+  "approvedAt": "2026-12-08T16:49:57.987Z"
 }
