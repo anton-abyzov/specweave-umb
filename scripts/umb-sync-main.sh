@@ -93,6 +93,9 @@ sync_main() {
   fi
   [ -d "$(git rev-parse --git-path rebase-merge)" ] && die "a rebase is in progress here"
   GIT_TERMINAL_PROMPT=0 git fetch -q --no-tags origin main
+  # Before anything is planned or pushed: promote pending claims and commit any
+  # renumber they cause, so the plan sees the final tree and pre-push passes.
+  [ $DRY = 1 ] || claim_sync
   local OLD ORIG NEW MB W
   OLD=$(git rev-parse main); ORIG=$(git rev-parse refs/remotes/origin/main)
   if git merge-base --is-ancestor "$ORIG" "$OLD"; then
@@ -172,7 +175,6 @@ sync_main() {
   fi
 
   if [ $PUSH = 1 ] && [ "$NEW" != "$ORIG" ]; then
-    claim_sync
     push_main "$NEW" || die "push rejected (origin moved?); run again"
     log "pushed $(git rev-list --count "$ORIG..$NEW") commits to origin main"
   fi
