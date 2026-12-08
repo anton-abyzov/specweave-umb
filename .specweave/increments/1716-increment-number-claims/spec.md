@@ -54,6 +54,9 @@ Rejected: claim commits on main (noise, conflicts with branch protection), heal-
 ### Defaulted (change any before sw-do)
 - D-02 Remote claims ship opt-in (`remoteClaim: "off"` by default; the umbrella sets `"auto"`) → reversible
 - D-03 The committed folder keeps the number and the local or uncommitted one moves, as in the December 1 rule → reversible
+- D-04 The pre-push gate refuses a pending or lost increment, and claims one an older CLI made (no local ticket) at push time, so the rollout never blocks a push of legacy work → reversible
+- D-05 The umbrella hook runs the malware scan when present; it fails closed only where `git config umb.requireMalwareScan true` is set (m4), so machines without the scanner can still commit → reversible
+- D-06 The behind-origin guard keeps refusing a stale `main` (design 5 suggested a warning); its self-test covers it → reversible
 ### Open
 - none
 
@@ -69,7 +72,7 @@ Rejected: claim commits on main (noise, conflicts with branch protection), heal-
 - AC: AC-06, AC-07 | Files: src/core/increment/renumber.ts, src/cli/commands/renumber.ts, src/utils/resolve-increment-id.ts, src/utils/increment-id-validator.ts, src/templates/git-hooks/, src/cli/helpers/init/git-hooks-installer.ts | Test: npx vitest run tests/unit/increment-identity
 
 ### T-04 Remote claim refs with pending mode and pre-push gate
-- AC: AC-04, AC-05 | Files: src/core/increment/remote-claim.ts, src/core/increment/number-reservation.ts, src/cli/commands/ids.ts, src/templates/git-hooks/pre-push.template | Test: npx vitest run tests/unit/increment-identity tests/integration/remote-claim
+- AC: AC-04, AC-05 | Files: src/core/increment/remote-claim.ts, src/core/increment/number-reservation.ts, src/cli/commands/ids.ts, src/templates/git-hooks/pre-push.template | Test: npx vitest run tests/unit/increment-identity
 
 ### T-05 Umbrella hook, sync heal step and agent rules
 - AC: AC-06, AC-08 | Files: scripts/umb-sync-main.sh, scripts/hooks/umb-pre-commit, CLAUDE.md, AGENTS.md, .specweave/config.json | Test: bash scripts/umb-sync-main.sh --self-test
