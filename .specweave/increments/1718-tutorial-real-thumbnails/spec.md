@@ -12,11 +12,11 @@ Out: re-recording any video; changing `video.poster` (kept for social cards, str
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Every published tutorial has `video.thumbnail`, a first-party 1280x720 JPEG cut from its own recording (no text-only slide), checked by `verify-tutorials.mjs` and the catalogue unit test.
-- [ ] AC-02: The hub hero shows three guide cards in a non-overlapping layout with equal radius, shadow and spacing; no title is covered or clipped at 1440 px and 390 px widths.
-- [ ] AC-03: Hub path rails, the All guides list and guide-page Related and Previous/Next all render the same `GuideCard`: 16:9 thumbnail, topic label and duration overlaid, chapter count and duration in the meta line, and a hover and focus state.
-- [ ] AC-04: The guide page player and `TutorialEmbed` use the thumbnail as the video poster.
-- [ ] AC-05: Light and dark mode both read correctly (card surfaces, overlays and text from `--wv-*` tokens); headless screenshots of the live site at desktop and phone widths, light and dark, are saved in this increment's `reports/`.
+- [x] AC-01: Every published tutorial has `video.thumbnail`, a first-party 1280x720 JPEG cut from its own recording (no text-only slide), checked by `verify-tutorials.mjs` and the catalogue unit test.
+- [x] AC-02: The hub hero shows three guide cards in a non-overlapping layout with equal radius, shadow and spacing; no title is covered or clipped at 1440 px and 390 px widths.
+- [x] AC-03: Hub path rails, the All guides list and guide-page Related and Previous/Next all render the same `GuideCard`: 16:9 thumbnail, topic label and duration overlaid, chapter count and duration in the meta line, and a hover and focus state.
+- [x] AC-04: The guide page player and `TutorialEmbed` use the thumbnail as the video poster.
+- [x] AC-05: Light and dark mode both read correctly (card surfaces, overlays and text from `--wv-*` tokens); headless screenshots of the live site at desktop and phone widths, light and dark, are saved in this increment's `reports/`.
 
 ## Approach
 
