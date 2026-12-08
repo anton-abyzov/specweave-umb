@@ -1,15 +1,18 @@
 {
   "id": "1714-provider-sign-in-actions",
   "uuid": "49993c39-5705-4abc-9e63-33f7e6ecacdf",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T17:17:29.242Z",
-  "updated": "2026-12-08T17:52:51.318Z",
-  "lastActivity": "2026-12-08T17:52:51.318Z",
+  "updated": "2026-12-08T20:37:10.590Z",
+  "lastActivity": "2026-12-08T20:37:10.590Z",
   "title": "Clarify provider sign-in actions",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-08T20:37:10.588Z",
+  "approvedAt": "2026-12-08T20:37:10.590Z"
 }
