@@ -1,0 +1,12 @@
+{
+  "id": "1713-usage-alert-account-mask",
+  "uuid": "7b09b27c-134b-45bc-a413-5b241e3f86ad",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-08T16:56:39.411Z",
+  "updated": "2026-12-08T16:56:39.411Z",
+  "lastActivity": "2026-12-08T16:56:39.411Z",
+  "title": "Usage alerts name the account with a masked identity",
+  "project": "specweave-umb"
+}
