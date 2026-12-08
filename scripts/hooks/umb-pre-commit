@@ -1,10 +1,74 @@
 #!/bin/bash
-# Umbrella pre-commit guard: refuse a commit on main when origin/main has
-# commits that main lacks, so main never drifts behind origin.
-# Install: bash scripts/umb-sync-main.sh --install-hook
-# Fix when it fires: bash scripts/umb-sync-main.sh --push, then commit again.
-# Other branches, detached HEADs and a failed or slow fetch are let through.
+# Umbrella Git hook delegate. Installed as pre-commit, post-merge and
+# post-rewrite by: bash scripts/umb-sync-main.sh --install-hook
+#
+# pre-commit:
+#   1. Global malware and secret scan (~/.git-hooks/pre-commit), fail-closed.
+#   2. Increment number collisions: only folders this commit ADDS can block it
+#      (`specweave duplicates --staged`). Untracked duplicates only warn.
+#   3. Refuse a commit on main when origin/main has commits main lacks.
+#      Fix: bash scripts/umb-sync-main.sh --push, then commit again.
+#      Other branches, detached HEADs and a failed or slow fetch pass.
+# post-merge, post-rewrite: renumber folders that exist only on this machine
+#   and now collide with upstream (`specweave renumber --fix-duplicates
+#   --local-losers`). Never blocks Git.
+#
+# UMB_SPECWEAVE overrides the specweave command (tests). An older CLI without
+# `duplicates` falls back to a staged-only shell check.
 
+SW=${UMB_SPECWEAVE:-specweave}
+sw_has() { command -v "${SW%% *}" >/dev/null 2>&1 && [ "$($SW "$1" --probe 2>/dev/null | tail -n 1)" = "$1-v1" ]; }
+
+case $(basename "$0") in
+  post-merge|post-rewrite)
+    sw_has renumber && $SW renumber --fix-duplicates --local-losers --quiet || true
+    exit 0 ;;
+esac
+
+# --- 1. global malware + secret scan ---
+if [ "${UMB_MALWARE_SCAN:-}" != skip ]; then
+  if [ -x "$HOME/.git-hooks/pre-commit" ]; then
+    "$HOME/.git-hooks/pre-commit" || exit 1
+  else
+    echo "BLOCKED: global malware scanner missing at ~/.git-hooks/pre-commit (fail-closed)." >&2
+    exit 1
+  fi
+fi
+
+# --- 2. staged increment collisions ---
+if sw_has duplicates; then
+  $SW duplicates --staged --quiet || exit 1
+elif [ -d .specweave/increments ]; then
+  key() { sed -E 's/^0*([0-9]+[A-Za-z]?)-.*/\1/' | tr '[:lower:]' '[:upper:]'; }
+  names_in() { # names_in REF: increment folder names in a tree
+    for d in "" _archive/ _abandoned/ _paused/ _backlog/; do
+      git ls-tree -d --name-only "$1" -- ".specweave/increments/$d" 2>/dev/null
+    done | sed 's|.*/||' | grep -E '^[0-9]{3,}[A-Za-z]?-' | sort -u
+  }
+  folder() { sed -nE 's#^\.specweave/increments/(_[a-z]+/)?([0-9]{3,}[A-Za-z]?-[^/]+)/.*#\2#p' | sort -u; }
+  head_names=$(names_in HEAD)
+  index_names=$(git ls-files -- .specweave/increments | folder)
+  remote_names=""
+  git rev-parse -q --verify refs/remotes/origin/main >/dev/null && remote_names=$(names_in refs/remotes/origin/main)
+  found=0
+  for new in $(git diff --cached --name-only --diff-filter=AR -- .specweave/increments | folder); do
+    echo "$head_names" | grep -qxF "$new" && continue
+    k=$(echo "$new" | key)
+    for other in $(printf '%s\n%s\n' "$index_names" "$remote_names" | sort -u); do
+      [ -z "$other" ] || [ "$other" = "$new" ] && continue
+      if echo "$head_names" | grep -qxF "$other" && ! echo "$index_names" | grep -qxF "$other"; then continue; fi
+      if [ "$(echo "$other" | key)" = "$k" ]; then
+        echo "DUPLICATE INCREMENT NUMBER $k: staged $new collides with $other" >&2; found=1
+      fi
+    done
+  done
+  if [ $found = 1 ]; then
+    echo "Renumber the new folder with specweave renumber; never pick a number by hand." >&2
+    exit 1
+  fi
+fi
+
+# --- 3. main must not be behind origin/main ---
 branch=$(git symbolic-ref -q --short HEAD) || exit 0
 [ "$branch" = main ] || exit 0
 [ "${UMB_GUARD_SKIP:-}" = 1 ] && exit 0
@@ -16,7 +80,7 @@ pid=$!
 ticks=0
 while kill -0 "$pid" 2>/dev/null; do
   if [ "$ticks" -ge $((limit * 10)) ]; then
-    pkill -P "$pid" 2>/dev/null; kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null
+    kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null
     echo "umb pre-commit: fetching origin/main took over ${limit}s; commit allowed unchecked" >&2
     exit 0
   fi

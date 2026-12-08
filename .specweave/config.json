@@ -250,5 +250,8 @@
     "guards": {
       "bash": true
     }
+  },
+  "git": {
+    "autoCommitIncrement": true
   }
 }

@@ -73,3 +73,9 @@ Rejected: claim commits on main (noise, conflicts with branch protection), heal-
 
 ### T-05 Umbrella hook, sync heal step and agent rules
 - AC: AC-06, AC-08 | Files: scripts/umb-sync-main.sh, scripts/hooks/umb-pre-commit, CLAUDE.md, AGENTS.md, .specweave/config.json | Test: bash scripts/umb-sync-main.sh --self-test
+
+### T-06 CLI registration and shell completions
+- AC: AC-01, AC-06, AC-08 | Files: bin/specweave.js, scripts/completions/ | Test: npm run build && node bin/specweave.js duplicates --probe && node bin/specweave.js renumber --probe
+
+### T-07 Startup duplicate warning stays off stdout
+- AC: AC-01, AC-06 | Files: bin/startup-check.js, tests/unit/increment-identity/ | Test: npx vitest run tests/unit/increment-identity
