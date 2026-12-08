@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-08T17:24:26.335Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-08T17:24:26.336Z","note":"session 6eb725fc-d5f1-4712-82be-f9cb2e68875e","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-08T17:24:26.336Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-08T17:38:09.053Z","evidence":"specwithcode f6e858271 + 9c2795ad9; vp test 13 files 789 passed in verify copy under checks gate; report reports/t01-thread-cli-credentials.md\nHEAD 7279882f7d","model":"claude-opus-5-5[1m]"}

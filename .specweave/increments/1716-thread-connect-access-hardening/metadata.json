@@ -1,12 +1,15 @@
 {
   "id": "1716-thread-connect-access-hardening",
   "uuid": "2f96a77c-643a-4b15-a1c2-ea3061a8838f",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T17:23:42.494Z",
-  "updated": "2026-12-08T17:23:42.494Z",
-  "lastActivity": "2026-12-08T17:23:42.494Z",
+  "updated": "2026-12-08T17:38:09.053Z",
+  "lastActivity": "2026-12-08T17:38:09.053Z",
   "title": "Harden thread credentials and Connect access",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
