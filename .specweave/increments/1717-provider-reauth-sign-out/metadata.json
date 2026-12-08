@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T18:06:17.081Z",
-  "updated": "2026-12-08T18:31:26.253Z",
-  "lastActivity": "2026-12-08T18:31:26.253Z",
+  "updated": "2026-12-08T19:11:37.214Z",
+  "lastActivity": "2026-12-08T19:11:37.214Z",
   "title": "Fresh provider reauthentication and sign-out",
   "project": "specweave-umb",
   "repositories": [
