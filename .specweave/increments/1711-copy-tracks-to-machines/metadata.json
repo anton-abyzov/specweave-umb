@@ -1,0 +1,12 @@
+{
+  "id": "1711-copy-tracks-to-machines",
+  "uuid": "39431f51-8073-4ff5-b72c-b1625c726db5",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-08T14:59:32.548Z",
+  "updated": "2026-12-08T14:59:32.548Z",
+  "lastActivity": "2026-12-08T14:59:32.548Z",
+  "title": "Copy model tracks to other machines",
+  "project": "specweave-umb"
+}
