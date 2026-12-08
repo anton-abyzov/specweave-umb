@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-08T23:08:04.524Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-08T23:08:04.526Z","note":"session 01a257e6-466d-71d1-9a4a-27cc7900c4fe"}
+{"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-08T23:08:04.526Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-08T23:08:04.528Z","evidence":"Inspected four headless Chrome mockups at 390 and 1280 px in light and dark; no horizontal overflow.\nHEAD 35b9b6fc41"}
