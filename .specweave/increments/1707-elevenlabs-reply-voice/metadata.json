@@ -1,12 +1,15 @@
 {
   "id": "1707-elevenlabs-reply-voice",
   "uuid": "98134254-394b-4123-b507-51222e4d9d69",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T04:28:22.731Z",
-  "updated": "2026-12-08T04:28:22.731Z",
-  "lastActivity": "2026-12-08T04:28:22.731Z",
+  "updated": "2026-12-08T04:33:34.837Z",
+  "lastActivity": "2026-12-08T04:33:34.837Z",
   "title": "Persi speaks iPhone and Watch replies in the owner's ElevenLabs voice",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
