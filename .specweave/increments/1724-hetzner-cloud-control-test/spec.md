@@ -1,37 +1,23 @@
 # Test Hetzner cloud machine provisioning and cross-machine control
 
 ## Problem
-
-Test Hetzner cloud machine provisioning and cross-machine control
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Anton needs to know whether two paired computers can control a real cloud worker and run a thread there using the EasyChamp Claude subscription.
 
 ## Scope
-
-In: [what this increment ships]. Out: [what it does not include].
+One smallest compatible Hetzner server, two distinct controllers, credential custody, and a recommendation for a second provider. Keep the server running until Anton decides its disposition.
 
 ## Acceptance Criteria
-
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01 Document provisioning, transport, credential locations and controller trust with source evidence.
+- [ ] AC-02 Record a real server, successful pairing, the EasyChamp Claude thread result and a separate control receipt from each controller.
+- [ ] AC-03 Compare provider reach, API, regions and prices and evaluate generic VPS support.
+- [ ] AC-04 Obtain Anton’s keep or delete decision after the live test.
 
 ## Approach
-
-[Files that change, in order; key decisions; rejected alternatives; risks.]
-
-## Decisions
-
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Check the running broker’s prerequisites before spending. Disable idle sleep for the test. Use a harmless distinct action from each controller. Record only non-secret identifiers. Investigate any failed step before changing source.
 
 ## Tasks
+### T-01 Trace the design and compare providers
+- AC: AC-01, AC-03 | Files: .specweave/increments/1724-hetzner-cloud-control-test/reports/findings.md | Test: test -s .specweave/increments/1724-hetzner-cloud-control-test/reports/findings.md
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
-
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Exercise both controllers and record owner disposition
+- AC: AC-02, AC-04 | Files: .specweave/increments/1724-hetzner-cloud-control-test/reports/live.md | Test: test -s .specweave/increments/1724-hetzner-cloud-control-test/reports/live.md
