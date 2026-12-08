@@ -11,3 +11,6 @@
 {"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-08T15:10:18.158Z","note":"review by gemini-4-neon (google) at 2ae5d4e29d26: ship · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-08T16:07:02.853Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-08T16:07:02.857Z","evidence":"Gemini 4 Neon (Gemini CLI) Verdict: ship, findings fixed in a8ad616a9; PR 1405 merged fd2080c9a with required CI green; deploy-relay run 48100684282 success; live relay hides /v1/admin/accounts?machinesMin=2 as an empty 404; screenshots in reports/screens\nHEAD 4197ce6b38","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-08T17:13:14.226Z","note":"review by gemini-4-neon (google) at 2ae5d4e29d26: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-08T17:13:15.295Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-08T17:13:15.296Z","status":"completed","model":"claude-opus-5-5[1m]"}
