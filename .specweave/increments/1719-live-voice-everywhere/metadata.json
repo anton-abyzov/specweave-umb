@@ -1,15 +1,18 @@
 {
   "id": "1719-live-voice-everywhere",
   "uuid": "e4d9fb56-0a06-4535-ad17-6770bae6ca86",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T21:19:37.993Z",
-  "updated": "2026-12-08T22:50:38.580Z",
-  "lastActivity": "2026-12-08T22:50:38.580Z",
+  "updated": "2026-12-08T23:28:32.266Z",
+  "lastActivity": "2026-12-08T23:28:32.266Z",
   "title": "Live voice on every machine and one tap away",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-08T23:28:32.264Z",
+  "approvedAt": "2026-12-08T23:28:32.266Z"
 }
