@@ -1,12 +1,15 @@
 {
   "id": "1716-increment-number-claims",
   "uuid": "b6d4293e-9636-468e-94af-669c8a8fc935",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T17:30:07.506Z",
-  "updated": "2026-12-08T17:59:25.672Z",
-  "lastActivity": "2026-12-08T17:59:25.672Z",
+  "updated": "2026-12-08T19:23:37.646Z",
+  "lastActivity": "2026-12-08T19:23:37.646Z",
   "title": "Increment numbers never collide across machines",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-08T19:23:37.645Z",
+  "approvedAt": "2026-12-08T19:23:37.646Z"
 }
