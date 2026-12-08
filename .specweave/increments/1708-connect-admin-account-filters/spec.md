@@ -10,13 +10,13 @@ In: server-side filters on the relay's account list and search (machine count, p
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `GET /v1/admin/accounts` takes optional filters (`machinesMin`, `machinesMax`, `phonesMin`, `phonesMax`, `founder` yes/no, `founderMin`, `founderMax`, `plan` override/founder/free, `limitMin`, `limitMax`, `firstSeenFrom`, `firstSeenBefore`, `lastSeenFrom`, `lastSeenBefore`) and `sort` + `order`, applies them in SQL over every account (not the loaded page), and returns `total`, the number of matching accounts.
-- [ ] AC-02: Paging with "Load more" keeps the filters and sort; a cursor made for another sort ends the list instead of restarting it; an invalid filter value is ignored, never an error that exposes data.
-- [ ] AC-03: The search endpoint takes the same filters in its body, so a search is narrowed by them; emails still never travel in a URL.
-- [ ] AC-04: The machine limit and plan the filter uses agree with the limit each row shows (override, founder, free plus paid links; unlimited counts above any number).
-- [ ] AC-05: The Accounts section has one Filters row: active filters as removable chips, an "Add filter" control, a sort control and "N accounts match"; "Clear filters" resets.
-- [ ] AC-06: The filters and sort live in the `/settings/connect-admin` URL search (`machines=2-`, `seen=7d` style), so reopening the URL shows the same view; relative day ranges stay relative.
-- [ ] AC-07: The admin routes stay behind the existing `RelayAdminAuth` gate; no new route, auth path or log line carries an email.
+- [x] AC-01: `GET /v1/admin/accounts` takes optional filters (`machinesMin`, `machinesMax`, `phonesMin`, `phonesMax`, `founder` yes/no, `founderMin`, `founderMax`, `plan` override/founder/free, `limitMin`, `limitMax`, `firstSeenFrom`, `firstSeenBefore`, `lastSeenFrom`, `lastSeenBefore`) and `sort` + `order`, applies them in SQL over every account (not the loaded page), and returns `total`, the number of matching accounts.
+- [x] AC-02: Paging with "Load more" keeps the filters and sort; a cursor made for another sort ends the list instead of restarting it; an invalid filter value is ignored, never an error that exposes data.
+- [x] AC-03: The search endpoint takes the same filters in its body, so a search is narrowed by them; emails still never travel in a URL.
+- [x] AC-04: The machine limit and plan the filter uses agree with the limit each row shows (override, founder, free plus paid links; unlimited counts above any number).
+- [x] AC-05: The Accounts section has one Filters row: active filters as removable chips, an "Add filter" control, a sort control and "N accounts match"; "Clear filters" resets.
+- [x] AC-06: The filters and sort live in the `/settings/connect-admin` URL search (`machines=2-`, `seen=7d` style), so reopening the URL shows the same view; relative day ranges stay relative.
+- [x] AC-07: The admin routes stay behind the existing `RelayAdminAuth` gate; no new route, auth path or log line carries an email.
 
 ## Approach
 
