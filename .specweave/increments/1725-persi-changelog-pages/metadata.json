@@ -1,0 +1,12 @@
+{
+  "id": "1725-persi-changelog-pages",
+  "uuid": "f5cec187-8f0c-4950-adbd-b44b4069bb3b",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-08T22:07:56.527Z",
+  "updated": "2026-12-08T22:07:56.527Z",
+  "lastActivity": "2026-12-08T22:07:56.527Z",
+  "title": "Persi changelog: short entries, generator, unlisted pages, RSS and daily approval",
+  "project": "specweave-umb"
+}
