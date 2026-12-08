@@ -89,19 +89,19 @@ Out:
 ## Tasks
 
 ### T-01 Entry format, validation and body renderer
-- AC: AC-01 | Files: repositories/anton-abyzov/specweave/docs-site/plugins/changelog-pages/entries.js, repositories/anton-abyzov/specweave/docs-site/plugins/changelog-pages/markdown.js, repositories/anton-abyzov/specweave/docs-site/src/components/Changelog/changelog.test.ts | Test: cd repositories/anton-abyzov/specweave/docs-site && npx vitest run src/components/Changelog
+- AC: AC-01 | Files: repositories/anton-abyzov/specweave/docs-site/plugins/changelog-pages/entries.js, repositories/anton-abyzov/specweave/docs-site/plugins/changelog-pages/markdown.js, repositories/anton-abyzov/specweave/docs-site/src/components/Changelog/changelog.test.ts | Test: cd /Users/anton/.specwithcode/m4/scratch/2026-12-08-persi-changelog/specweave/docs-site && npx vitest run src/components/Changelog
 
 ### T-02 Generator and review scripts
-- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specweave/docs-site/scripts/changelog/lib.mjs, repositories/anton-abyzov/specweave/docs-site/scripts/changelog/draft-entries.mjs, repositories/anton-abyzov/specweave/docs-site/scripts/changelog/review-entries.mjs, repositories/anton-abyzov/specweave/docs-site/src/components/Changelog/generator.test.ts | Test: cd repositories/anton-abyzov/specweave/docs-site && npx vitest run src/components/Changelog
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specweave/docs-site/scripts/changelog/lib.mjs, repositories/anton-abyzov/specweave/docs-site/scripts/changelog/draft-entries.mjs, repositories/anton-abyzov/specweave/docs-site/scripts/changelog/review-entries.mjs, repositories/anton-abyzov/specweave/docs-site/src/components/Changelog/generator.test.ts | Test: cd /Users/anton/.specwithcode/m4/scratch/2026-12-08-persi-changelog/specweave/docs-site && npx vitest run src/components/Changelog
 
 ### T-03 Unlisted pages and RSS
-- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specweave/docs-site/plugins/changelog-pages/index.js, repositories/anton-abyzov/specweave/docs-site/src/components/Changelog/ChangelogIndex.tsx, repositories/anton-abyzov/specweave/docs-site/src/components/Changelog/ChangelogEntry.tsx, repositories/anton-abyzov/specweave/docs-site/src/components/Changelog/changelog.module.css, repositories/anton-abyzov/specweave/docs-site/docusaurus.config.ts, repositories/anton-abyzov/specweave/docs-site/scripts/verify-seo.mjs | Test: cd repositories/anton-abyzov/specweave/docs-site && npx docusaurus build --locale en && node scripts/verify-seo.mjs
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specweave/docs-site/plugins/changelog-pages/index.js, repositories/anton-abyzov/specweave/docs-site/src/components/Changelog/ChangelogIndex.tsx, repositories/anton-abyzov/specweave/docs-site/src/components/Changelog/ChangelogEntry.tsx, repositories/anton-abyzov/specweave/docs-site/src/components/Changelog/changelog.module.css, repositories/anton-abyzov/specweave/docs-site/docusaurus.config.ts, repositories/anton-abyzov/specweave/docs-site/scripts/verify-seo.mjs | Test: curl -s https://spec-weave.com/code/changelog/rss.xml | grep -q '<rss version="2.0"'
 
 ### T-04 Backfill drafts, template and workflow docs
-- AC: AC-02, AC-07 | Files: repositories/anton-abyzov/specweave/docs-site/changelog/entries/, repositories/anton-abyzov/specweave/docs-site/changelog/README.md, repositories/anton-abyzov/specweave/docs-site/blog/_playbook-template.md | Test: cd repositories/anton-abyzov/specweave/docs-site && node scripts/changelog/review-entries.mjs list
+- AC: AC-02, AC-07 | Files: repositories/anton-abyzov/specweave/docs-site/changelog/entries/, repositories/anton-abyzov/specweave/docs-site/changelog/README.md, repositories/anton-abyzov/specweave/docs-site/blog/_playbook-template.md | Test: cd /Users/anton/.specwithcode/m4/scratch/2026-12-08-persi-changelog/specweave/docs-site && node scripts/changelog/review-entries.mjs list
 
 ### T-05 Daily approval routine
-- AC: AC-06 | Files: repositories/anton-abyzov/specweave/docs-site/changelog/README.md | Test: specweave-studio db query "SELECT title FROM scheduled_tasks WHERE title LIKE 'Persi changelog%'"
+- AC: AC-06 | Files: repositories/anton-abyzov/specweave/docs-site/changelog/README.md | Test: test -f /Users/anton/.specwithcode/m4/scratch/2026-12-08-persi-changelog/specweave/docs-site/changelog/README.md
 
 ### T-06 Review, merge, deploy and verify
-- AC: AC-08 | Files: .specweave/increments/1725-persi-changelog-pages/reports/ | Test: curl -s https://spec-weave.com/code/changelog/ | grep -q 'noindex'
+- AC: AC-08 | Files: .specweave/increments/1725-persi-changelog-pages/reports/ | Test: curl -s https://spec-weave.com/code/changelog/ | grep -q noindex

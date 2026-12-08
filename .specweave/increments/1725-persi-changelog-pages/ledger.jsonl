@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-08T22:41:34.702Z","note":"review by gemini-4-neon (google) at d22b09b4b36c: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-08T22:53:50.251Z","note":"review by gemini-4-neon (google) at f339e1f2ad61: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-08T22:59:48.553Z","note":"review by gemini-4-neon (google) at fdbf803f9640: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-08T23:26:35.935Z","note":"session c26beabd-7c22-483a-8e7d-8f4997880477","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-08T23:26:35.937Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-08T23:26:35.938Z","evidence":"merged in anton-abyzov/specweave dad4f8c36 (#2363); review-gemini-4-neon-3.md Verdict: ship\nHEAD ff5642487a","model":"claude-opus-5-5[1m]"}
