@@ -1,15 +1,18 @@
 {
   "id": "1725-persi-changelog-pages",
   "uuid": "f5cec187-8f0c-4950-adbd-b44b4069bb3b",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T22:07:56.527Z",
-  "updated": "2026-12-08T23:26:46.260Z",
-  "lastActivity": "2026-12-08T23:26:46.260Z",
+  "updated": "2026-12-08T23:33:23.725Z",
+  "lastActivity": "2026-12-08T23:33:23.725Z",
   "title": "Persi changelog: short entries, generator, unlisted pages, RSS and daily approval",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specweave"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-08T23:33:23.722Z",
+  "approvedAt": "2026-12-08T23:33:23.725Z"
 }

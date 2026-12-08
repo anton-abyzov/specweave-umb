@@ -1,0 +1,61 @@
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=unknown depth=standard repo=. base=35b9b6fc4123f658b3084adb9c70d3b23e5e1a4b head=d22b09b4b36c13ac59fbe0bd1545144ed1da5720 at=2026-12-08T22:41:34.702Z -->
+# Review: 1725 Persi changelog pages (PR #2363)
+Verdict: fix first · risk: high · 56 files · 6 findings (3 high, 3 medium)
+Reviewer context: cross-model fresh session (Gemini 4 Neon on Gemini CLI reviewing Claude Opus 5.5)
+Reviewed commit: `d22b09b4b36c13ac59fbe0bd1545144ed1da5720` (`cw/1725-persi-changelog`, PR #2363 against `develop`)
+
+## Evidence
+- `cd docs-site && npx vitest run src/components/Changelog`: 2 test files, 19 passed.
+- PR #2363 CI (`Documentation Build`, run `48175169599`): green across all 9 locales (`Changelog verified: 0 approved entries, feed matches, unlisted.`).
+- Live repository check against `anton-abyzov/specwithcode`: 435 GitHub releases (415 promoted, oldest `v1.0.92` on October 26, 2026); 259 bullets under `## Unreleased`.
+
+## [high] `docs-site/scripts/changelog/draft-entries.mjs:49,75-84` release list `--limit 400` already truncates history and misattributes 90 of 259 bullets; `--check` without `--since` always wakes on 219 uncaptured bullets
+`anton-abyzov/specwithcode` already has 435 GitHub releases (`gh api "repos/anton-abyzov/specwithcode/releases?per_page=1" -i` returns `page=435`), and ships roughly four releases per day. `draft-entries.mjs:49` queries `gh release list --limit 400`, which stops at `v1.0.128` (October 30, 2026) and drops the 35 older releases. Because `firstPromoted(tagsContaining(commit), promoted)` (`draft-entries.mjs:80`, `lib.mjs:134-137`) returns the earliest promoted tag in `promoted` that contains `commit`, every commit shipped before `v1.0.128` is still an ancestor of `v1.0.128` and gets silently attributed to `version: 1.0.128`, `date: '2026-10-30'`. Verified against the full 435-release list: 90 of the 259 Unreleased bullets are misattributed by `--limit 400` (for example line 176 `v1.0.127`, line 178 `v1.0.124`, and line 180 `v1.0.121` all map to `v1.0.128`). None of the 40 backfilled entries in PR #2363 are affected yet because all 40 fall on or after November 13, 2026, but the bug triggers immediately on older bullets and will hit newer ones within ~100 days.
+
+Separately, running the documented routine command (`node scripts/changelog/draft-entries.mjs --repo <checkout> --check`, `docs-site/changelog/README.md:47`) exits `0` with `219 new draft(s) waiting; 0 bullet(s) not yet in a Latest release.` (and even with `--since 2026-11-13` exits `0` with `14 new draft(s) waiting`) because 219 older Unreleased bullets are neither captured nor excluded by a default cutoff. Without a cutoff or captured/dropped records, the daily routine wakes on every run even with zero new releases. Also, `draft-entries.mjs:77` does not add each newly drafted bullet's hash to `captured` inside the loop, so duplicate bullets in `CHANGELOG.md` write two files with the same `source.hash`, which then breaks `loadEntries` (`entries.js:104`).
+
+Fix: paginate releases with `gh api --paginate "repos/${APP_REPO}/releases?per_page=100"` (and fail or warn if a commit predates the oldest fetched release), add `captured.add(hash)` inside the draft loop at `draft-entries.mjs:77`, and set/document a `--since` baseline in the daily check command (or capture/drop the remaining bullets since November 13, 2026).
+
+## [high] `docs-site/plugins/changelog-pages/index.js:103` and `docs-site/scripts/verify-seo.mjs:86-103` `CHANGELOG_INCLUDE_DRAFTS=1` can ship all 40 drafts into production and `verify-seo.mjs` reports them as approved and exits 0; unlisted checks have blind spots
+`plugins/changelog-pages/index.js:103` checks `process.env.CHANGELOG_INCLUDE_DRAFTS === '1'` with no guard against `CI` or production builds (`docusaurus build`). In `scripts/verify-seo.mjs:86-103`, the verifier reads `entryLinks` from the already-built HTML and checks only that `rss.xml` matches it, printing `Changelog verified: ${entryLinks.length} approved entries, feed matches, unlisted.` without checking the source entry statuses in `docs-site/changelog/entries/`. Verified directly on the scratch checkout's existing `docs-site/build/`: all 40 files in `docs-site/changelog/entries/` have `status: draft` and 0 are `approved`, yet `build/code/changelog/` contains all 40 draft entry pages and 40 RSS items, and `node docs-site/scripts/verify-seo.mjs` exited `0` claiming `40 approved entries`.
+
+In addition, `verify-seo.mjs` would miss several unlisted regressions:
+- Lines 99-101 check only four hardcoded paths (`/`, `/code/`, `/code/download/`, `/docs/overview/introduction/`) and only `a[href^="/code/changelog"]`, missing absolute links (`https://spec-weave.com/code/changelog/`) in navbar/footer or links added on any other sitemap page.
+- Lines 96-98 iterate over `readdirSync(build).filter(n => /^search-index.*\.json$/.test(n))` without asserting that at least one search index file was found (passes vacuously if the filename changes).
+- Line 94 only checks `!indexablePaths.has(path)` for `/code/changelog/` and `entryLinks`; while 0 entries are approved, removing `'/code/changelog/**'` from `docusaurus.config.ts:252` still passes.
+
+Fix: disallow `CHANGELOG_INCLUDE_DRAFTS=1` in CI/production builds, have `verify-seo.mjs` load `docs-site/changelog/entries/` and assert exact parity between built routes/feed items and `status: approved` slugs (and absence of any draft/dropped slug on disk), assert `searchIndices.length > 0`, assert no sitemap URL contains `/code/changelog`, and check every sitemap page's `a[href]` (resolved via `new URL`) for links to `/code/changelog`.
+
+## [high] `docs-site/src/data/englishOnlyPaths.ts:9` and `docs-site/plugins/changelog-pages/index.js:120` 9-locale build emits 8 broken `hreflang` alternates and 8 broken navbar language links (404s) on `/code/changelog/`, breaking `verify-seo.mjs` at launch
+`plugins/changelog-pages/index.js:120` skips all 8 non-default locales (`if (!isDefaultLocale) return;`), so `/de/code/changelog/` through `/zh-CN/code/changelog/` are never generated. Unlike `code/compare` and `tutorials/<slug>`, `code/changelog` was not added to `isEnglishOnlyPath` in `docs-site/src/data/englishOnlyPaths.ts:9`. As a result, `docs-site/src/theme/SiteMetadata/index.tsx:72,85` renders `<AlternateLangHeaders />` on `/code/changelog/` and every entry page.
+
+In single-locale builds (`docusaurus build --locale en`), Docusaurus disables locale baseUrl prefixes (`buildUtils.js:15`), hiding the defect by pointing all `hreflang` tags at `/code/changelog/`. In the 9-locale CI and GitHub Pages build (`npm run build`), `useAlternatePageUtils` resolves each locale's `baseUrl` (`/<locale>/`), emitting 8 `<link rel="alternate" href="https://spec-weave.com/<locale>/code/changelog/" hreflang="...">` headers and 8 navbar `LocaleDropdown` links (`<a href="/<locale>/code/changelog/">`) that all 404. PR #2363's 9-locale CI passed only because `/code/changelog/` is currently excluded from `sitemap.xml` (so `verify-seo.mjs:70-76` does not crawl its links), unreachable from `/` (so `linkinator` does not visit it), and `LocaleDropdownNavbarItem` uses `pathname://` (bypassing `onBrokenLinks: 'throw'`). As soon as `/code/changelog/` enters the sitemap at launch (`changelog/README.md:13-18`), `verify-seo.mjs:74` will fail the build on `Broken internal link: https://spec-weave.com/code/changelog/ -> https://spec-weave.com/de/code/changelog/`.
+
+Fix: add `(first === 'code' && second === 'changelog')` to `isEnglishOnlyPath` in `docs-site/src/data/englishOnlyPaths.ts` to suppress invalid `hreflang` tags, and handle the navbar locale switcher on `/code/changelog/**` (either emit English-canonicalized locale stubs like `plugins/tutorial-pages` with `noindex` + locale-aware `ignoreFiles`/`ignorePatterns`, or target `/<locale>/code/` in the locale dropdown when on an English-only route without localized stubs).
+
+## [medium] `docs-site/plugins/changelog-pages/markdown.js:10,17-23` and `docs-site/plugins/changelog-pages/entries.js:22` protocol-relative URLs bypass link validation and post-link bold replacement corrupts `href` HTML
+No XSS or arbitrary HTML/script injection was found across entry titles, bodies, React components, or `rss.xml`: `escapeHtml` runs on `& < > " '` before tag insertion, React escapes JSX text, and `buildFeed` escapes `<title>`, `<description>`, and `<category>`. However, two concrete link/renderer bugs survive:
+- `SAFE_HREF` (`markdown.js:10`) and `isHref` (`entries.js:22`) match `/[^\s"'<>]*`, which accepts protocol-relative external URLs such as `//evil.com/phish`. Verified: `renderBody('[phish](//evil.com/x)')` produces `<p><a href="//evil.com/x">phish</a></p>` (also omitting `rel="noopener"`), and `validateEntry` accepts `docs: [{label: 'Phish', href: '//evil.com/x'}]` with zero errors.
+- `markdown.js:23` applies `/\*\*([^*]+)\*\*/g` after link tags have already been rendered on lines 17-22. Verified: `renderBody('[a](https://example.com/**foo**)')` produces `<p><a href="https://example.com/<strong>foo</strong>" rel="noopener">a</a></p>`, and `renderBody('[a](https://example.com/**x) and **y')` produces malformed nesting `<p><a href="https://example.com/<strong>x" rel="noopener">a</a> and </strong>y</p>`. In addition, `markdown.js:18` unescapes only `&amp;` after `escapeHtml(part)` on line 16, so an apostrophe in a URL (`https://example.com/a'b`) becomes `&#39;`, slips past `SAFE_HREF`, and gets double-escaped to `href="https://example.com/a&amp;#39;b"`.
+
+Fix: change the site-relative pattern in `markdown.js:10` and `entries.js:22` to `\/(?!\/)[^\s"'<>]*`, and parse links before bold formatting (validating the unescaped URL before `escapeHtml`).
+
+## [medium] `docs-site/scripts/changelog/lib.mjs:109-115` and 4 draft entries misclassify `platforms`
+`guessPlatforms()` (`lib.mjs:109-115`) checks only for `iPhone|iOS|CarPlay`, `Android`, and `Watch` and defaults everything else to `['mac', 'windows', 'linux']`, with no macOS-only rule and no desktop-UI check. Four of the 40 committed drafts carry wrong `platforms` metadata against their own source bullets:
+- `docs-site/changelog/entries/easier-targets-in-settings-integrations.md:9-10`: `platforms: [android]`, though the change is desktop **Settings > Integrations** button sizing ("Android Studio" is only an example button label).
+- `docs-site/changelog/entries/optional-full-disk-access-for-agents-on-a-mac.md:9-12`: `platforms: [mac, windows, linux]`, though the entry body states `"Windows and Linux need none of this and show nothing."`
+- `docs-site/changelog/entries/devices-settings-say-what-to-do-next.md:9-11`: `platforms: [ios, android]`, missing desktop `mac`, `windows`, `linux` for **Settings > Integrations > Devices**.
+- `docs-site/changelog/entries/agents-can-tap-type-and-scroll-on-your-iphone.md:9-10`: `platforms: [ios]`, missing `mac` (runs via macOS iPhone Mirroring).
+
+The other 36 drafts' titles, summaries, versions, dates, PRs, commits, and bodies accurately match their source bullets in `specwithcode/CHANGELOG.md`.
+
+Fix: correct `platforms` on those 4 drafts and update `guessPlatforms()` in `lib.mjs` to detect macOS-only cues and retain desktop platforms for `Settings >` changes.
+
+## [medium] `docs-site/package.json` missing direct `gray-matter` dependency
+`docs-site/plugins/changelog-pages/entries.js:8`, `docs-site/scripts/changelog/draft-entries.mjs:15`, and `docs-site/scripts/changelog/review-entries.mjs:11` directly import `gray-matter`, but `gray-matter` is absent from `docs-site/package.json`. It currently resolves only through transitive hoisting from `@docusaurus/utils` and will break under strict resolution or a Docusaurus parser change.
+
+Fix: add `gray-matter` to `docs-site/package.json`.
+
+Nits: `entries.js:21` accepts rolled-over calendar dates like `2026-02-31` (round-trip ISO check fixes it); `review-entries.mjs:35` omits `{staticDir}` when calling `validateEntry`, allowing `approve` on a missing image; `draft-entries.mjs:55` does not skip `_`-prefixed files unlike `entries.js:96`; `fast-and-ultrafast-on-managed-codex-sign-ins.md:14` summary opens with the fragment `"Wherever the model lists them."` which reads awkwardly standalone in RSS.
+
+Verdict: fix
