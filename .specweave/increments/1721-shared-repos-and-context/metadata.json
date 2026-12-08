@@ -1,15 +1,18 @@
 {
   "id": "1721-shared-repos-and-context",
   "uuid": "56eeb31c-26da-4599-90ff-e071d05958fa",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T21:25:41.781Z",
-  "updated": "2026-12-08T23:21:40.444Z",
-  "lastActivity": "2026-12-08T23:21:40.444Z",
+  "updated": "2026-12-08T23:22:19.533Z",
+  "lastActivity": "2026-12-08T23:22:19.533Z",
   "title": "Projects that share a repository or shared context stay separate and store nothing twice",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-08T23:22:19.531Z",
+  "approvedAt": "2026-12-08T23:22:19.533Z"
 }
