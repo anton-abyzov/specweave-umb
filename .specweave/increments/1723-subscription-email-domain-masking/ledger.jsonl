@@ -4,3 +4,5 @@
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-08T21:29:24.198Z","evidence":"Focused formatter suite passed all 11 tests\nHEAD 50779e48fc"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-08T21:29:26.545Z"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-08T21:34:54.118Z","evidence":"App 1a27d053a. 217 focused tests passed across 21 suites. Both banner captures are in reports.\nHEAD df06ee380e"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-08T21:46:53.409Z","note":"review by gemini-4-neon (google) at 1a27d053a97e: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-08T21:56:10.947Z","note":"review by gemini-4-neon (google) at b9d96361633d: ship · reports/reviews/review-gemini-4-neon-3.md"}
