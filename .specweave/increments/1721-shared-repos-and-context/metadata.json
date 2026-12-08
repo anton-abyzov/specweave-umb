@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T21:25:41.781Z",
-  "updated": "2026-12-08T23:21:37.284Z",
-  "lastActivity": "2026-12-08T23:21:37.284Z",
+  "updated": "2026-12-08T23:21:38.793Z",
+  "lastActivity": "2026-12-08T23:21:38.793Z",
   "title": "Projects that share a repository or shared context stay separate and store nothing twice",
   "project": "specweave-umb",
   "repositories": [
