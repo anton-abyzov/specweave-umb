@@ -1,15 +1,18 @@
 {
   "id": "1712-finish-persi-title-display",
   "uuid": "b0bb558f-74ac-4a3f-8a58-4a3962263662",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-08T15:11:43.821Z",
-  "updated": "2026-12-08T15:32:28.892Z",
-  "lastActivity": "2026-12-08T15:32:28.892Z",
+  "updated": "2026-12-08T15:51:47.336Z",
+  "lastActivity": "2026-12-08T15:51:47.336Z",
   "title": "Finish saved Persi title display",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-08T15:51:47.334Z",
+  "approvedAt": "2026-12-08T15:51:47.336Z"
 }
