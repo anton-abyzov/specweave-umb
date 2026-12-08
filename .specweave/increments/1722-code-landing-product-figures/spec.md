@@ -10,10 +10,10 @@ In: the heading and the three tiles of the figures band on `/code/` (`docs-site/
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The band shows no Codex usage figure and no OpenAI promotion; every figure describes SpecWithCode and links to or states its source: 9 supported harnesses (`docs/studio/harnesses.md` table), $0 for SpecWithCode under the MIT license (`LICENSE` in `anton-abyzov/specwithcode`), 99% default handoff point settable from 50% to 100% (`DEFAULT_PROVIDER_LIMIT_SWITCH_AT_PERCENT = 99`, `PROVIDER_LIMIT_SWITCH_AT_PERCENT_MIN = 50` in `packages/contracts/src/settings.ts`).
-- [ ] AC-02: Copy says subscriptions and API keys bill the user directly and that SpecWithCode resells no tokens; nothing calls SpecWithCode a fork; agent marks use the official logos already in `static/img/logos`.
-- [ ] AC-03: All 8 locales carry translated strings for the new keys and none for the removed keys; `npm run build` in `docs-site` passes.
-- [ ] AC-04: Headless screenshots at 1440 px and 390 px, light and dark, show the band legible and unclipped; saved in `reports/`.
+- [x] AC-01: The band shows no Codex usage figure and no OpenAI promotion; every figure describes SpecWithCode and links to or states its source: 9 supported harnesses (`docs/studio/harnesses.md` table), $0 for SpecWithCode under the MIT license (`LICENSE` in `anton-abyzov/specwithcode`), 99% default handoff point settable from 50% to 100% (`DEFAULT_PROVIDER_LIMIT_SWITCH_AT_PERCENT = 99`, `PROVIDER_LIMIT_SWITCH_AT_PERCENT_MIN = 50` in `packages/contracts/src/settings.ts`).
+- [x] AC-02: Copy says subscriptions and API keys bill the user directly and that SpecWithCode resells no tokens; nothing calls SpecWithCode a fork; agent marks use the official logos already in `static/img/logos`.
+- [x] AC-03: All 8 locales carry translated strings for the new keys and none for the removed keys; `npm run build` in `docs-site` passes.
+- [x] AC-04: Headless screenshots at 1440 px and 390 px, light and dark, show the band legible and unclipped; saved in `reports/`.
 
 ## Approach
 
@@ -39,3 +39,10 @@ In: the heading and the three tiles of the figures band on `/code/` (`docs-site/
 
 ### T-03 Screenshots, review, merge and deploy
 - AC: AC-04 | Files: .specweave/increments/1722-code-landing-product-figures/reports/ | Test: headless screenshots at 1440 and 390 px, light and dark
+
+## Evidence
+
+- PR https://github.com/anton-abyzov/specweave/pull/2362 merged as `5b026c8a3` on December 8, 2026; all 8 required checks green on `dc72fdda3`.
+- Deploy run https://github.com/anton-abyzov/specweave/actions/runs/48170842764 succeeded; https://spec-weave.com/code/ serves the new band.
+- Reviews: Gemini 4 Neon on Copilot and on Gemini CLI, round 1 fix first (OpenCode plate, German du, Korean tone, locale test), round 2 ship; `reports/reviews/`.
+- Screenshots: `reports/before-*`, `reports/after-*` (local), `reports/live-*` (production), desktop 1440 px and phone 390 px, light and dark.
