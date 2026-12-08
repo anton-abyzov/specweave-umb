@@ -1,12 +1,18 @@
 {
   "id": "1723-subscription-email-domain-masking",
   "uuid": "c7a7edd6-dcfc-420b-b3c4-31b6b96f87dd",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T21:26:58.966Z",
-  "updated": "2026-12-08T21:26:58.966Z",
-  "lastActivity": "2026-12-08T21:26:58.966Z",
+  "updated": "2026-12-08T22:17:58.603Z",
+  "lastActivity": "2026-12-08T22:17:58.603Z",
   "title": "Mask company domains in subscription account emails",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-08T22:17:58.599Z",
+  "approvedAt": "2026-12-08T22:17:58.603Z"
 }
