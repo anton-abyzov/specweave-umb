@@ -27,3 +27,7 @@ Reuse the dispatch-free project title helper at presentation boundaries. Keep th
 ### T-02 Exercise Telegram’s saved-name pairing and status replies
 
 - AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/channels/TelegramChannel.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && pnpm exec vp test src/channels/TelegramChannel.test.ts
+
+### T-03 Show Persi in the standalone chat header
+
+- AC: AC-01, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ChatHeader.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vp test src/components/chat/ChatHeader.test.ts
