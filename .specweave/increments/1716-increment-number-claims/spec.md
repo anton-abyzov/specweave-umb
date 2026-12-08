@@ -79,3 +79,9 @@ Rejected: claim commits on main (noise, conflicts with branch protection), heal-
 
 ### T-07 Startup duplicate warning stays off stdout
 - AC: AC-01, AC-06 | Files: bin/startup-check.js, tests/unit/increment-identity/ | Test: npx vitest run tests/unit/increment-identity
+
+### T-08 Register ids, install the pre-push gate
+- AC: AC-04, AC-05 | Files: bin/specweave.js, bin/startup-check.js, scripts/completions/, src/cli/helpers/init/git-hooks-installer.ts, tests/unit/increment-identity/ | Test: npm run build && node bin/specweave.js ids --probe && npx vitest run tests/unit/increment-identity
+
+### T-09 Umbrella turns remote claims on
+- AC: AC-05, AC-08 | Files: .specweave/config.json, scripts/hooks/umb-pre-commit, scripts/umb-sync-main.sh | Test: bash scripts/umb-sync-main.sh --self-test
