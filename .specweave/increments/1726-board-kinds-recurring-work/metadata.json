@@ -1,0 +1,12 @@
+{
+  "id": "1726-board-kinds-recurring-work",
+  "uuid": "ea542e5e-b8f0-4839-ba81-96ada6bb90da",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-08T23:04:47.117Z",
+  "updated": "2026-12-08T23:04:47.117Z",
+  "lastActivity": "2026-12-08T23:04:47.117Z",
+  "title": "Board card kinds, filters and recurring work",
+  "project": "specweave-umb"
+}
