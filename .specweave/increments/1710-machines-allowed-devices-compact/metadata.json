@@ -1,15 +1,18 @@
 {
   "id": "1710-machines-allowed-devices-compact",
   "uuid": "cfd95787-9e43-457f-9455-9a0ad1b90672",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T14:55:18.914Z",
-  "updated": "2026-12-08T15:14:43.732Z",
-  "lastActivity": "2026-12-08T15:14:43.732Z",
+  "updated": "2026-12-08T16:37:36.416Z",
+  "lastActivity": "2026-12-08T16:37:36.416Z",
   "title": "Compact allowed devices list in Settings > Machines",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-08T16:37:36.414Z",
+  "approvedAt": "2026-12-08T16:37:36.416Z"
 }

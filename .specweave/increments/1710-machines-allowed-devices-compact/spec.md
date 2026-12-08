@@ -10,14 +10,14 @@ In: the Allowed list (summary, collapse, one-line rows, order, Remove placement)
 
 ## Acceptance Criteria
 
-- [ ] AC-01: "Allowed" is one line that names the count by type and how many need a check, for example "10 devices: 6 Macs, 2 iPhones, 1 Linux, 1 Windows · 4 need a check", and expands or collapses on click (`aria-expanded`).
-- [ ] AC-02: The list starts open while any device needs a check or when it has 3 devices or fewer, and starts closed otherwise; a click overrides that for the session.
-- [ ] AC-03: Each allowed device is one row: type icon, name, short ID, then OS, app, first seen and approval (or "Kept by the update. Check this list.") as one muted line that truncates with the full text in a tooltip.
-- [ ] AC-04: Devices that need a check come first, then Macs, phones, tablets, Linux, Windows and others, each by name.
-- [ ] AC-05: Remove shows on row hover or keyboard focus and is always visible on touch screens and narrow windows; it keeps its confirm dialog and is hidden from a caller that may not change the list.
-- [ ] AC-06: The kept-by-update notice and "The list is right" sit on one line.
-- [ ] AC-07: Without a saved Hetzner token, Cloud environments shows one line with "Set up"; the guide and token field open on click. The SSH row's second sentence shows only once its form is open.
-- [ ] AC-08: The real app, headless at 1512 x 945 with the same 10 seeded devices, shows a shorter section and tab than before; before and after screenshots are in reports/.
+- [x] AC-01: "Allowed" is one line that names the count by type and how many need a check, for example "10 devices: 6 Macs, 2 iPhones, 1 Linux, 1 Windows · 4 need a check", and expands or collapses on click (`aria-expanded`).
+- [x] AC-02: The list starts open while any device needs a check or when it has 3 devices or fewer, and starts closed otherwise; a click overrides that for the session.
+- [x] AC-03: Each allowed device is one row: type icon, name, short ID, then OS, app, first seen and approval (or "Kept by the update. Check this list.") as one muted line that truncates with the full text in a tooltip.
+- [x] AC-04: Devices that need a check come first, then Macs, phones, tablets, Linux, Windows and others, each by name.
+- [x] AC-05: Remove shows on row hover or keyboard focus and is always visible on touch screens and narrow windows; it keeps its confirm dialog and is hidden from a caller that may not change the list.
+- [x] AC-06: The kept-by-update notice and "The list is right" sit on one line.
+- [x] AC-07: Without a saved Hetzner token, Cloud environments shows one line with "Set up"; the guide and token field open on click. The SSH row's second sentence shows only once its form is open.
+- [x] AC-08: The real app, headless at 1512 x 945 with the same 10 seeded devices, shows a shorter section and tab than before; before and after screenshots are in reports/.
 
 ## Approach
 
