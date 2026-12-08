@@ -1,12 +1,15 @@
 {
   "id": "1722-code-landing-product-figures",
   "uuid": "4b9aeb2c-024d-4cff-8205-882042275a66",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T21:26:41.859Z",
-  "updated": "2026-12-08T21:43:48.715Z",
-  "lastActivity": "2026-12-08T21:43:48.715Z",
+  "updated": "2026-12-08T22:05:16.678Z",
+  "lastActivity": "2026-12-08T22:05:16.678Z",
   "title": "Replace the Codex usage figures on the SpecWithCode landing page with product figures",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specweave"
+  ]
 }
