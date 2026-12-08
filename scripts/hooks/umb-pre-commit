@@ -1,6 +1,6 @@
 #!/bin/bash
-# Umbrella Git hook delegate. Installed as pre-commit, post-merge and
-# post-rewrite by: bash scripts/umb-sync-main.sh --install-hook
+# Umbrella Git hook delegate. Installed as pre-commit, post-merge,
+# post-rewrite and pre-push by: bash scripts/umb-sync-main.sh --install-hook
 #
 # pre-commit:
 #   1. Global malware and secret scan (~/.git-hooks/pre-commit), fail-closed.
@@ -12,6 +12,9 @@
 # post-merge, post-rewrite: renumber folders that exist only on this machine
 #   and now collide with upstream (`specweave renumber --fix-duplicates
 #   --local-losers`). Never blocks Git.
+# pre-push: with increment.numbering.remoteClaim on, claim each increment the
+#   push adds, and refuse the push when a claim cannot be made or another
+#   increment holds the number (`specweave ids check --pre-push`).
 #
 # UMB_SPECWEAVE overrides the specweave command (tests). An older CLI without
 # `duplicates` falls back to a staged-only shell check.
@@ -23,6 +26,9 @@ case $(basename "$0") in
   post-merge|post-rewrite)
     sw_has renumber && $SW renumber --fix-duplicates --local-losers --quiet || true
     exit 0 ;;
+  pre-push)
+    sw_has ids || exit 0
+    exec $SW ids check --pre-push "$1" "$2" ;;
 esac
 
 # --- 1. global malware + secret scan ---

@@ -253,5 +253,11 @@
   },
   "git": {
     "autoCommitIncrement": true
+  },
+  "increment": {
+    "numbering": {
+      "remoteClaim": "auto",
+      "remote": "origin"
+    }
   }
 }

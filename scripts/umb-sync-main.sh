@@ -14,8 +14,9 @@
 #    also changed (metadata.json conflicts take upstream plus local-only keys,
 #    *.jsonl takes the union), carry edits across upstream renames, and keep
 #    local files that upstream added or deleted. Empty folders left are removed.
-# 4. Heal: an increment folder that exists only here and now shares its number
-#    with an upstream folder is renumbered (`specweave renumber --fix-duplicates
+# 4. Heal: push pending increment-number claims (`specweave ids sync`), then
+#    renumber an increment folder that exists only here and now shares its
+#    number with an upstream folder (`specweave renumber --fix-duplicates
 #    --local-losers`); the old id stays in metadata.previousIds. A loser a live
 #    session still holds is deferred and reported, never forced.
 set -euo pipefail
@@ -214,6 +215,11 @@ heal_duplicates() {
   local sw=${UMB_SPECWEAVE:-specweave} rc=0 out
   command -v "${sw%% *}" >/dev/null 2>&1 && [ "$($sw renumber --probe 2>/dev/null | tail -n 1)" = renumber-v1 ] || {
     log "heal skipped: this specweave has no renumber command (update it)"; return 0; }
+  # Remote claims (when on): push pending claims, renumber what lost.
+  if [ "$($sw ids --probe 2>/dev/null | tail -n 1)" = ids-v1 ]; then
+    out=$($sw ids sync 2>&1) || log "ids sync exit $?: a pending claim waits for the remote"
+    [ -n "$out" ] && printf '%s\n' "$out" | grep -v '^remote claims are off' | sed 's/^/umb-sync: ids: /' || true
+  fi
   out=$($sw renumber --fix-duplicates --local-losers --quiet 2>&1) || rc=$?
   [ -n "$out" ] && printf '%s\n' "$out" | sed 's/^/umb-sync: heal: /'
   case $rc in
@@ -224,7 +230,7 @@ heal_duplicates() {
   esac
 }
 
-# Install the delegate as pre-commit, post-merge and post-rewrite in the hooks
+# Install the delegate as pre-commit, post-merge, post-rewrite and pre-push in the hooks
 # folder Git uses (core.hooksPath or the common dir). A different existing
 # hook is kept as <name>.bak-<date> before it is replaced.
 install_hook() {
@@ -233,7 +239,7 @@ install_hook() {
   dir=$(git rev-parse --git-path hooks)
   case $dir in /*) ;; *) dir=$(pwd)/$dir ;; esac
   mkdir -p "$dir"
-  for name in pre-commit post-merge post-rewrite; do
+  for name in pre-commit post-merge post-rewrite pre-push; do
     dest=$dir/$name
     if [ -e "$dest" ] && ! cmp -s "$dest" "$HOOK_SRC"; then
       cp -p "$dest" "$dest.bak-$(date +%Y%m%d%H%M%S)"; log "kept the old $name as $dest.bak-*"
