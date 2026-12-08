@@ -6,3 +6,6 @@
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-08T21:34:54.118Z","evidence":"App 1a27d053a. 217 focused tests passed across 21 suites. Both banner captures are in reports.\nHEAD df06ee380e"}
 {"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-08T21:46:53.409Z","note":"review by gemini-4-neon (google) at 1a27d053a97e: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-08T21:56:10.947Z","note":"review by gemini-4-neon (google) at b9d96361633d: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-08T22:17:03.655Z","note":"review by gemini-4-neon (google) at 7c897583a263: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-08T22:17:58.599Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-08T22:17:58.603Z","status":"completed"}
