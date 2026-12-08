@@ -1,0 +1,15 @@
+{
+  "id": "1708-connect-admin-account-filters",
+  "uuid": "5c4e59a5-fdf2-4098-8f6e-df5004afcf37",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-08T14:45:03.731Z",
+  "updated": "2026-12-08T15:00:18.743Z",
+  "lastActivity": "2026-12-08T15:00:18.743Z",
+  "title": "Advanced filtering for the Connect admin Accounts list",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

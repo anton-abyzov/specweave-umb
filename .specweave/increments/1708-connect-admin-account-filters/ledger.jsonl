@@ -1,0 +1,10 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-08T15:00:15.448Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-08T15:00:15.450Z","note":"session 6bf0c1cc-4947-466c-8389-c147db69770a","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-08T15:00:15.451Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-08T15:00:15.452Z","evidence":"specwithcode cf2b60192 (PR 1405): relay src/admin 79 tests, client-runtime relayAdmin 23, web ConnectAdmin and i18n 465 passed on M5; typecheck and lint clean\nHEAD 50fb5edcc4","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-08T15:00:16.493Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-08T15:00:16.494Z","evidence":"specwithcode cf2b60192 (PR 1405): relay src/admin 79 tests, client-runtime relayAdmin 23, web ConnectAdmin and i18n 465 passed on M5; typecheck and lint clean\nHEAD 50fb5edcc4","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-08T15:00:17.651Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-08T15:00:17.652Z","evidence":"specwithcode cf2b60192 (PR 1405): relay src/admin 79 tests, client-runtime relayAdmin 23, web ConnectAdmin and i18n 465 passed on M5; typecheck and lint clean\nHEAD 50fb5edcc4","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-08T15:00:18.742Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-08T15:00:18.743Z","evidence":"specwithcode cf2b60192 (PR 1405): relay src/admin 79 tests, client-runtime relayAdmin 23, web ConnectAdmin and i18n 465 passed on M5; typecheck and lint clean\nHEAD 50fb5edcc4","model":"claude-opus-5-5[1m]"}
