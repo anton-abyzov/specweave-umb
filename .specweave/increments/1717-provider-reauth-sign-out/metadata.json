@@ -1,0 +1,12 @@
+{
+  "id": "1717-provider-reauth-sign-out",
+  "uuid": "1248ce5e-e046-46ce-9d76-b7b6ae566948",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-08T18:06:17.081Z",
+  "updated": "2026-12-08T18:06:17.081Z",
+  "lastActivity": "2026-12-08T18:06:17.081Z",
+  "title": "Fresh provider reauthentication and sign-out",
+  "project": "specweave-umb"
+}
