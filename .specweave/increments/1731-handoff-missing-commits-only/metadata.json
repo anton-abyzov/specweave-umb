@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-09T06:28:21.692Z",
-  "updated": "2026-12-09T06:28:21.692Z",
-  "lastActivity": "2026-12-09T06:28:21.692Z",
+  "updated": "2026-12-09T07:39:02.991Z",
+  "lastActivity": "2026-12-09T07:39:02.991Z",
   "title": "Handoff sends only what the target lacks",
   "project": "specweave-umb"
 }
