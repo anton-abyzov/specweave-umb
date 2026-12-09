@@ -18,7 +18,7 @@ In: the one-time choice (`ShareSetupChoice`) and the names `machineSetupDiff.ts`
 ## Acceptance Criteria
 
 - [ ] AC-01: Collapsed, a machine that differs shows one sentence and one chip per part that changes (Daily, Complex, Sources order, Review, Fallback order, Never continue on, each changed switch or number). A list chip carries counts with signs (+2 −1) and words for reordered and changed options; no model name shows until "Show changes" is pressed.
-- [ ] AC-02: "Show changes" lists each part's rows grouped as Adds, Removes, Reorders and Changes effort or Ultracode, one row per line. A group longer than 6 rows shows 6 and "Show all N". "Never continue on" shows counts only until its own "Show all N" is pressed.
+- [ ] AC-02: "Show changes" lists each part's rows grouped as Adds, Removes, Reorders and Changes effort or Ultracode, one row per line. A group longer than 6 rows shows 6 and "Show all N". "Never continue on" shows counts only until its own "Show models" is pressed. A changed advisor model shows as "changed" in its chip and by name in the detail.
 - [ ] AC-03: A row is named by its display name and its source's display name whenever any connected machine's catalog knows them: the receiving machine's first, then the chosen machine's, then the others. An entry of "Never continue on" without a source is named from any catalog that lists the model. A raw id shows only when no machine knows the name.
 - [ ] AC-04: "Never continue on" never reports a reorder.
 - [ ] AC-05: An added row that cannot run on the receiving machine says why (the reasons 1711 already has, and "this source has another id there" when that machine has a source of the same name under another id), and the collapsed line says how many such rows there are.
