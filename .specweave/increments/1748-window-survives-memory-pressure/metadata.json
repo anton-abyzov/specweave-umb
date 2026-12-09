@@ -1,0 +1,12 @@
+{
+  "id": "1748-window-survives-memory-pressure",
+  "uuid": "e49c8c89-7e4b-4ea5-9cf5-7d38cfbaa149",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-09T19:45:49.089Z",
+  "updated": "2026-12-09T19:45:49.089Z",
+  "lastActivity": "2026-12-09T19:45:49.089Z",
+  "title": "Window survives memory pressure and keeps the view",
+  "project": "specweave-umb"
+}
