@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/MemoryDreamSetup.test.ts		does nothing while no project's memory is large	1	delete	duplicate	591 already runs with a project at the threshold and asserts no routine for it	creates one weekly routine in its own thread for a large memory, then never again
+apps/server/src/project/PersonalAssistantDefaultName.test.ts		renames a personal assistant still called by the old default	1	trim	trivial	drop line 68 (asserts the DEFAULT_PERSONAL_ASSISTANT_NAME constant equals Persi)	

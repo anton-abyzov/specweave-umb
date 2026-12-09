@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/IncrementIndex.test.ts	queryProjectIncrements	answers again from the metadata cache, and sees a changed file	1	fix		Wall-clock bound performance.now under 2s; also rewrites 2999 metadata in the shared beforeAll fixture (order dependence)	
+apps/server/src/project/IncrementIndex.test.ts	queryProjectIncrements	keeps the old unpaged answer for older clients	1	delete	dead-export	listProjectIncrements has no production caller; it only wraps queryProjectIncrements	

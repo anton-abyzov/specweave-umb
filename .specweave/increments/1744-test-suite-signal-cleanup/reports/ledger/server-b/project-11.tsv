@@ -1,0 +1,6 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/SkillCatalogNote.test.ts	the generated Skills catalog note	does nothing on a machine without a vault	1	delete	trivial	Null vault early return with no other branch	
+apps/server/src/project/SkillSearch.test.ts	SkillSearch	answers nothing for a query shorter than two characters	1	delete	copy-style	Two-character query threshold is search polish; results stay bounded by the kept limit cases	
+apps/server/src/project/SkillUpdate.test.ts	skillReadiness	reads each agent's readiness from that agent's own list	1	delete	duplicate	Same all-ok readiness expectation as the update case asserts on the same snapshot shape	runs vskill with a fixed argv and reads version and commit back from the lock
+apps/server/src/project/SkillUpdate.test.ts	SkillUpdates install > install scope (1440)	names no scope on a failed install	1	delete	duplicate	Every failed install returns through the same settle-without-scope branch that 1686 asserts	reports a failure when the lock entry came from another repo
+apps/server/src/project/SpecweaveSetup.test.ts	SpecweaveSetup	gives advice that needs no sudo and no reinstall when Node is missing	1	delete	copy-style	Asserts advice wording only (sudo, npm i -g, nodejs.org strings)	

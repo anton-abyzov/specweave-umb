@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/provider/CursorProvider.test.ts	buildInitialCursorProviderSnapshot	uses SDK-specific pending status copy	1	delete	copy-style	asserts the exact pending status message of the enabled Cursor snapshot; constant copy, the enabled branch adds no logic	
