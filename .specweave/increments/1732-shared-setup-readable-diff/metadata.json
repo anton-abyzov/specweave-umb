@@ -1,15 +1,18 @@
 {
   "id": "1732-shared-setup-readable-diff",
   "uuid": "f1733fb2-f4e7-4dd1-a629-d4e2a961c9f0",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T06:30:27.754Z",
-  "updated": "2026-12-09T07:22:25.246Z",
-  "lastActivity": "2026-12-09T07:22:25.246Z",
+  "updated": "2026-12-09T08:58:48.730Z",
+  "lastActivity": "2026-12-09T08:58:48.730Z",
   "title": "Shared model setup choice: readable machine differences",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-09T08:58:48.725Z",
+  "approvedAt": "2026-12-09T08:58:48.730Z"
 }
