@@ -7,7 +7,7 @@ Since M5's Gemini CLI moved to Vertex AI (December 8, 2026, 12:19 PM EST), every
 Cause, reproduced outside the app (`~/.specwithcode/m4/evidence/gemini-vertex-image-tool-result-400/`):
 
 - Gemini CLI (0.70.0, and 0.73.0 unchanged) sends an image tool result as a `functionResponse` part followed by a sibling `inlineData` part, unless it believes the model takes multimodal function responses. That check is the regex `/^gemini-3(\.|-|$)/`, so `gemini-4-neon` gets the old shape.
-- Vertex AI rejects any tool-result turn in which a non-`functionResponse` part follows the function responses: HTTP 400 "Requests ending with a model turn are not supported." The same turn with the image inside `functionResponse.parts` is accepted.
+- Vertex AI rejects a tool-result turn that does not end on a `functionResponse` part: HTTP 400 "Requests ending with a model turn are not supported." The same turn with the image inside `functionResponse.parts` is accepted.
 - The CLI switches to the accepted shape when its settings hold `experimental.dynamicModelConfiguration: true` and a model definition with `features.multimodalToolUse: true`. Verified in ACP mode on M5: without the setting the run fails, with it the model answers.
 
 The app then mislabels the failure. `acpHistoryError.ts` matches the error text alone and reports "The provider could not restore this conversation's saved history", even for a session created with `session/new` seconds earlier. Nothing was restored, and sending the message again fails identically, so the notice points the user at the wrong cause and a useless action.
@@ -20,9 +20,9 @@ Out: changes to Gemini CLI itself (an upstream report is recommended to the owne
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Before a Gemini CLI (`agentId` `gemini`) session process starts, the settings file `$GEMINI_CLI_HOME/.gemini/settings.json` (home when unset) holds `experimental.dynamicModelConfiguration: true` and `modelConfigs.modelDefinitions.<model>.features.multimodalToolUse: true` for the selected model and the app's listed Gemini models whose family number is 4 or higher. Everything else in the file, comments included, is kept.
+- [ ] AC-01: Before a Gemini CLI (`agentId` `gemini`) session process starts on a Vertex AI sign-in (the file's `security.auth.selectedType` is `vertex-ai`; when the file names no sign-in, the instance's auth method is `vertex-ai` or `GOOGLE_GENAI_USE_VERTEXAI` is true), the settings file `$GEMINI_CLI_HOME/.gemini/settings.json` (home when unset) holds `experimental.dynamicModelConfiguration: true` and `modelConfigs.modelDefinitions.<model>.features.multimodalToolUse: true` for the selected model and the app's listed Gemini models whose family number is 4 or higher. Everything else in the file, comments included, is kept.
 - [ ] AC-02: The edit respects the user's own choices: an explicit `experimental.dynamicModelConfiguration: false` leaves the file untouched, an existing `features.multimodalToolUse` value for a model is never changed, and a file that already holds the values is not rewritten.
-- [ ] AC-03: Models the CLI already handles (`gemini-3*`), older families and non-Gemini ids get no definition; a missing file is created with only these keys; an unreadable or invalid file is left alone and the session still starts.
+- [ ] AC-03: Any other sign-in (API key, Google account) leaves the file untouched. Models the CLI already handles (`gemini-3*`), older families and non-Gemini ids get no definition; a missing file is created with only these keys; an unreadable or invalid file is left alone and the session still starts.
 - [ ] AC-04: When the model rejects the history of a session this runtime created fresh (never loaded or resumed), the failure notice says the model rejected the request built in this turn and does not mention restoring saved history; a loaded or resumed session keeps today's notice. Both keep the `native_history_invalid` code, so the next turn still opens a fresh session with a handoff.
 - [ ] AC-05: On M5 (Vertex AI), an ACP Gemini CLI session on `gemini-4-neon` reads two PNG files with `read_file` and answers, with the settings written by the app's edit function.
 
@@ -34,7 +34,7 @@ Out: changes to Gemini CLI itself (an upstream report is recommended to the owne
 
 Rejected: `GEMINI_CLI_SYSTEM_SETTINGS_PATH`/`GEMINI_CLI_SYSTEM_DEFAULTS_PATH` on the spawn (the CLI skips system files that are not root-owned, verified); workspace `.gemini/settings.json` (needs a trusted folder and dirties repositories); retrying in a fresh session (the retry reads the image again and fails again); telling the agent to avoid image reads.
 
-Risks: `dynamicModelConfiguration` is an experimental CLI flag and also changes the model list the CLI advertises over ACP (it lists more models). Verified on M5 in ACP mode for an image prompt and a tool-only prompt on `gemini-4-neon`. m3 is on Vertex AI too (CLI 0.72.1) and fails and recovers the same way, so the earlier "works on m3" was a text-only chat. No Gemini API key is reachable on M5 or m3, so the API-key route with `functionResponse.parts` on Gemini 4 is not verified; the CLI already sends that shape to it for every `gemini-3*` model.
+Risks: `dynamicModelConfiguration` is an experimental CLI flag and also changes the model list the CLI advertises over ACP (it lists more models). Verified on M5 in ACP mode for an image prompt and a tool-only prompt on `gemini-4-neon`. m3 is on Vertex AI too (CLI 0.72.1) and fails and recovers the same way, so the earlier "works on m3" was a text-only chat. No Gemini API key is reachable on M5 or m3, so the API-key route with `functionResponse.parts` on Gemini 4 is not verified. The edit is therefore limited to Vertex AI sign-ins; the API-key route worked with the old shape (48 of 48 image turns on M5 before the switch).
 
 ## Decisions
 
@@ -44,6 +44,7 @@ Risks: `dynamicModelConfiguration` is an experimental CLI flag and also changes 
 - D-01 Where the setting goes → the user's Gemini settings file, where the app already edits `skills.disabled` (reversible: remove the two keys).
 - D-02 Which models → the selected model and listed Gemini models with family number 4 or higher; `gemini-3*` is left to the CLI's own check.
 - D-03 An explicit `dynamicModelConfiguration: false` wins over the app.
+- D-04 Which sign-ins → Vertex AI only; the file's own `selectedType` decides, the instance setting and `GOOGLE_GENAI_USE_VERTEXAI` only when the file names none.
 ### Open
 - none
 
