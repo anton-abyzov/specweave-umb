@@ -4,3 +4,4 @@
 {"t":"T-01","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:32.305Z","evidence":"21e3f0d09; swift test --filter EngineLiveAudio 3 pass; crash reproduced in scratch with the Watch reports' stack; watchOS and iOS builds succeed\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:33.960Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:35.713Z","evidence":"78feeda91; swift test --filter WatchLive 25 pass (start limit, link code, Mac timeout)\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:37.377Z","model":"claude-fable-5-2[1m]"}
