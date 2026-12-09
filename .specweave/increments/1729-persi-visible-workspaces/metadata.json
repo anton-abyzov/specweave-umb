@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T04:47:16.794Z",
-  "updated": "2026-12-09T05:49:11.598Z",
-  "lastActivity": "2026-12-09T05:49:11.598Z",
+  "updated": "2026-12-09T05:49:13.004Z",
+  "lastActivity": "2026-12-09T05:49:13.004Z",
   "title": "App-managed project workspaces move to a visible Persi folder",
   "project": "specweave-umb",
   "repositories": [
