@@ -7,13 +7,14 @@
 Evidence (full tables in `reports/strategy.md`):
 
 - No launch has run. Show HN and Reddit were approved on December 3 for December 6 to 8 and were not posted; hn.algolia.com has no story for "specwithcode". Increment 1592 found the same on December 1 for the November 24 plan.
-- 198 unique visitors in 14 days (November 25 to December 8). 18 of the 30 stars coincide with two X posts by one curator (@jaywcjlove, November 24 and 27). Since December 1: 5 stars from 123 visitor-days.
-- Archived pages show Orca's and bb's jumps do not coincide with launch sites (Hacker News 21 and 23 points, Product Hunt #45). bb went from under 500 to 2,355 stars in two weeks after one founder X Article (549,471 views) and one curator's recommendation. Orca climbed 60 to 100 stars a day for 12 weeks on daily founder posts in two languages, then about 500 a day from its first GitHub Trending day.
+- 198 unique visitors in 14 days (November 25 to December 8). 18 of the 30 stars coincide with two X posts by one curator (@jaywcjlove, November 24 and 27). Since December 1: 5 stars from 123 visitor-days. @aabyzov has 292 followers.
+- The two items an agent posted after the owner's yes (X, LinkedIn) ran; the three the owner was to post himself did not.
+- Archived pages show Orca's and bb's jumps do not coincide with launch sites (Hacker News 21 and 23 points, Product Hunt #45). bb's jump (473 stars ten hours after, 2,355 two weeks after) coincides with one founder X Article with 549,471 views, by an author with 18,991 followers. Orca climbed 60 to 100 stars a day for 12 weeks beside daily founder posts in two languages, then about 500 a day from late June with no identified trigger.
 - The product is being renamed Persi (increments 1740 and 1738). A launch under the old name now would use up the launch venues five weeks before the new name exists.
 
 ## Scope
 
-In: the diagnosis and the two star curves with sources; the strategy and a dated action list; fact sheets and drafts for the launch as Persi; repository topics; a weekly traffic snapshot; the Persi README first screen and a Japanese README after 1740's text change; a "Conductor alternative" page and three "switch from" guides on persi.dev after 1738 ships; the owner's decisions on date, hook and each public item; one adversarial review of the strategy.
+In: the diagnosis and the two star curves with sources; the strategy and a dated action list; fact sheets and drafts for the launch as Persi; repository topics; a weekly traffic snapshot; the Persi README first screen and a Japanese README after 1740's text change; a sourced Conductor compare page on the live site now and three "switch from" guides on persi.dev after 1738 ships; the owner's decisions on date, hook and each public item; one adversarial review of the strategy.
 
 Out: posting anything without the owner's yes for that item; writing the Show HN text (the owner writes it); paid promotion; the app rename (1740); the persi.dev site build (1738); renaming social pages; the criteria of increment 1635, which stay there.
 
@@ -26,7 +27,7 @@ Out: posting anything without the owner's yes for that item; writing the Show HN
 - [ ] AC-05: An adversarial review by another model family ran on the Review track; each finding is answered in `reports/review.md` as fixed or declined with the evidence.
 - [ ] AC-06: The repository's topics include `agent-ide`, `ade` and `worktrees`, and GitHub traffic is saved weekly under `reports/raw/<date>/` until February 28, 2027.
 - [ ] AC-07: After 1740's text pull request merges, the README first screen carries the chosen hook, the real-run clip above the install line and links to Chinese and Japanese READMEs; merged with required CI green.
-- [ ] AC-08: After persi.dev is live, `/compare/conductor/` and three `/guides/switch-from-*` pages are published, every competitor claim with a source link and a "Last verified" date.
+- [ ] AC-08: A Conductor compare page is published on the live site, and after persi.dev is live three `/guides/switch-from-*` pages, every competitor claim with a source link and a "Last verified" date.
 
 ## Approach
 
@@ -38,7 +39,7 @@ Out: posting anything without the owner's yes for that item; writing the Show HN
 
 Rejected: launching SpecWithCode now and Persi in January (two half launches); making Show HN or Product Hunt the centre (neither moved Orca or bb); a paid creator test before the free route has run once (Orca's CEO denies paying, bb shows none; our two quotes were $900 to $3,000); more short brand videos (no measurable star in 1592).
 
-Risks: the owner's own posts are the engine and did not happen twice before, so the plan keeps the owner's part to three sittings (pick, write, post); the rename may slip past January 5 (the date moves by a week, checked on January 5); @aabyzov's reach is small (curator notes and the ship log are there to offset it, with no promise).
+Risks: the owner's own posts are the engine and did not happen twice before, so the plan keeps the owner's part to four sittings (pick, a voice memo, one approval sitting, launch morning) and has an agent post approved text where the venue allows; the rename may slip past January 5 (the date moves by a week, checked on January 5); @aabyzov's reach is small (curator notes and the ship log are there to offset it, with no promise).
 
 ## Decisions
 
@@ -47,8 +48,10 @@ Risks: the owner's own posts are the engine and did not happen twice before, so 
 - D-02 Never say the product started from or was built on T3 Code; never imply token resale (owner rules).
 ### Defaulted (change any before sw-do)
 - D-03 Launch date → Tuesday, January 12, 2027, as Persi; put to the owner on a card.
-- D-04 Hook → candidate A in `reports/drafts.md`; put to the owner on a card.
-- D-05 Targets → 100 stars by January 19, 300 by February 28, 2027; 1,000 stays the goal with no date.
+- D-04 Hook → candidate C in `reports/drafts.md` (review round 1); put to the owner on a card.
+- D-07 Product Hunt → dropped; Show HN optional and only in the owner's own words.
+- D-08 Ship log → starts with the first release that says Persi, three posts a week.
+- D-05 Targets → three cases in `reports/strategy.md` section 5 (base 45 to 60 by January 19); pivot rule at under 60 stars and under 800 visitors; 1,000 stays the goal with no date.
 - D-06 Paid test of up to $2,150 (1592) → not run before the January 19 checkpoint.
 ### Open
 - none
@@ -73,14 +76,20 @@ Risks: the owner's own posts are the engine and did not happen twice before, so 
 ### T-06 Weekly traffic snapshots
 - AC: AC-06 | Files: .specweave/increments/1741-persi-star-growth-playbook/reports/raw | Test: a folder exists for each Wednesday from December 16, 2026 to the current week
 
-### T-07 Curator list of 12 with one note each
-- AC: AC-03, AC-04 | Files: .specweave/increments/1741-persi-star-growth-playbook/reports/curators.md | Test: 12 rows, each with the post that shows the person shares new tools and a note whose first line is specific to them
+### T-07 List of six to eight people with an audience, one email each
+- AC: AC-03, AC-04 | Files: .specweave/increments/1741-persi-star-growth-playbook/reports/curators.md | Test: 6 to 8 rows, each with the post that shows the person shares new tools and a note whose first line is specific to them
 
 ### T-08 Persi README first screen and Japanese README
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/README.ja.md, repositories/anton-abyzov/specwithcode/README.zh-CN.md | Test: gh pr view <number> --repo anton-abyzov/specwithcode --json state shows MERGED and the rendered first screen is saved in reports/
 
-### T-09 Conductor page and switch-from guides on persi.dev
-- AC: AC-08 | Files: repositories/anton-abyzov/persi-site/src/content/compare/conductor.md, repositories/anton-abyzov/persi-site/src/content/guides | Test: each page answers 200 on persi.dev and every competitor claim has a link
+### T-09 Conductor compare page on the live site
+- AC: AC-08 | Files: repositories/anton-abyzov/specweave/docs-site/src/pages/code/compare/conductor.md, repositories/anton-abyzov/specweave/docs-site/src/pages/code/compare/index.md | Test: curl -sf https://spec-weave.com/code/compare/conductor/ and every claim about Conductor has a source link
+
+### T-11 Switch-from guides on persi.dev
+- AC: AC-08 | Files: repositories/anton-abyzov/persi-site/src/content/guides | Test: each page answers 200 on persi.dev and every competitor claim has a link
+
+### T-12 Five watched first installs
+- AC: AC-03 | Files: .specweave/increments/1741-persi-star-growth-playbook/reports/first-installs.md | Test: five rows, each with where the person stopped and the issue filed
 
 ### T-10 Launch log
 - AC: AC-03 | Files: .specweave/increments/1741-persi-star-growth-playbook/reports/launch-log.md | Test: every item posted has its link, its approval and the star count before and 24 hours after
