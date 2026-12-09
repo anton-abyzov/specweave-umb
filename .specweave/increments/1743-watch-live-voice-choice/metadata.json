@@ -1,5 +1,5 @@
 {
-  "id": "1736-watch-live-voice-choice",
+  "id": "1743-watch-live-voice-choice",
   "uuid": "f77b76dd-0cfa-4981-b06e-9738543a2f54",
   "status": "completed",
   "type": "feature",
@@ -13,6 +13,7 @@
   "readyForReviewAt": "2026-12-09T17:11:53.467Z",
   "approvedAt": "2026-12-09T17:11:53.470Z",
   "previousIds": [
-    "1705-watch-live-voice-choice"
+    "1705-watch-live-voice-choice",
+    "1736-watch-live-voice-choice"
   ]
 }
