@@ -1,0 +1,12 @@
+{
+  "id": "1732-shared-setup-readable-diff",
+  "uuid": "f1733fb2-f4e7-4dd1-a629-d4e2a961c9f0",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T06:30:27.754Z",
+  "updated": "2026-12-09T06:30:27.754Z",
+  "lastActivity": "2026-12-09T06:30:27.754Z",
+  "title": "Shared model setup choice: readable machine differences",
+  "project": "specweave-umb"
+}
