@@ -49,9 +49,9 @@ Risks: a sole guard is deleted (mitigated by AC-05 and the restore list); a pack
 ## Decisions
 
 ### Asked
-- D-01 Use Gemini 4 Neon per token for audit lanes, beyond reviews → open, asked December 9, 2026.
+- D-01 Use Gemini 4 Neon per token for audit lanes, beyond reviews → no: Claude audits, Neon reviews (Anton, December 9, 2026).
 ### Defaulted (change any before sw-do)
-- D-02 Audit lanes run on Claude models until D-01 is answered; over-cut review runs on the Review track (Gemini 4 Neon).
+- D-02 Over-cut review runs on the Review track (Gemini 4 Neon on Gemini CLI, Startup Credits; Copilot is at 100% until January 1, 2027).
 - D-03 Target is signal, not a number: nothing is cut to reach a percentage.
 - D-04 Proof harnesses that no workflow or documented command runs are deleted; their evidence already lives in increment reports.
 ### Open
