@@ -1,0 +1,12 @@
+{
+  "id": "1729-machine-repository-resolution",
+  "uuid": "244734d8-d093-47c2-a2e8-404c458d5ffc",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T04:47:36.203Z",
+  "updated": "2026-12-09T04:47:36.203Z",
+  "lastActivity": "2026-12-09T04:47:36.203Z",
+  "title": "Resolve project repositories on each machine",
+  "project": "specweave-umb"
+}
