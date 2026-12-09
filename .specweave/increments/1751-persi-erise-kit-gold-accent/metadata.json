@@ -1,15 +1,18 @@
 {
   "id": "1751-persi-erise-kit-gold-accent",
   "uuid": "6a4471e4-ef6c-453a-b1b9-d5658865803c",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T20:06:58.709Z",
-  "updated": "2026-12-09T20:48:16.256Z",
-  "lastActivity": "2026-12-09T20:48:16.256Z",
+  "updated": "2026-12-09T21:12:20.701Z",
+  "lastActivity": "2026-12-09T21:12:20.701Z",
   "title": "Persi E-rise brand kit and gold accent in Weave",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specweave"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-09T21:12:20.691Z",
+  "approvedAt": "2026-12-09T21:12:20.701Z"
 }
