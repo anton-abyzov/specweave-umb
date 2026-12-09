@@ -1,0 +1,12 @@
+{
+  "id": "1729-persi-visible-workspaces",
+  "uuid": "7cac77bb-80f7-42fe-b09a-8a3c612b1fae",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T04:47:16.794Z",
+  "updated": "2026-12-09T04:47:16.794Z",
+  "lastActivity": "2026-12-09T04:47:16.794Z",
+  "title": "App-managed project workspaces move to a visible Persi folder",
+  "project": "specweave-umb"
+}
