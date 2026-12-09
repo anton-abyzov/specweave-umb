@@ -1,0 +1,12 @@
+{
+  "id": "1752-docs-site-persi-rename",
+  "uuid": "e2050ff9-1cc7-4439-b3ea-73c26b03dcbf",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T20:19:33.005Z",
+  "updated": "2026-12-09T20:19:33.005Z",
+  "lastActivity": "2026-12-09T20:19:33.005Z",
+  "title": "Rename SpecWithCode to Persi across the spec-weave.com docs site",
+  "project": "specweave-umb"
+}
