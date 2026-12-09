@@ -1,12 +1,15 @@
 {
   "id": "1733-project-models-follow-global",
   "uuid": "bd253a1b-67eb-46d3-92a5-a815bb102691",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T06:36:42.674Z",
-  "updated": "2026-12-09T06:49:47.443Z",
-  "lastActivity": "2026-12-09T06:49:47.443Z",
+  "updated": "2026-12-09T06:58:53.982Z",
+  "lastActivity": "2026-12-09T06:58:53.982Z",
   "title": "Project model settings follow the global setup unless customized",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
