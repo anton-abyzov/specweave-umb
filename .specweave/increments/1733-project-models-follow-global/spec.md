@@ -82,7 +82,7 @@ Coordination. 1732 ("Readable model setup picker") edits the shared setup card, 
 ## Decisions
 
 ### Asked
-- none yet. The owner asked for a design to approve before any build.
+- D-08: Build this design → approved by the owner in the worker thread, December 9, 2026 ("Let's go ahead and complete the job").
 
 ### Defaulted (change any before sw-do)
 - D-01: One Customize switch for the page plus Customize and Reset per part (frames A and B). The default view stays a short read-only summary, which is the main gain.
@@ -93,8 +93,10 @@ Coordination. 1732 ("Readable model setup picker") edits the shared setup card, 
 - D-06: No saved setting is changed by the release. Parts the project already owns show as "This project" and wait for the owner's reset.
 - D-07: A project part is owned on every connected machine or none (AC-04), so "Use this on all N machines" is only needed for what exists before this ships and for machines that were offline.
 
-### Open (owner)
-- D-08: Approve this design to build.
+### Open
+- none
+
+### For the owner, outside this build
 - D-09: Should automatic review be on everywhere? Today it is on for M5 and m4 and off for win, linux-mini, m1 and m3. Recommended: turn on the shared setup (1711) from M5, which makes Review one value on all six. That is the owner's click in Settings > Models > Tracks.
 - D-10: Should the automatic switch also cover work a coordinator hands to workers (1418 AC-01)? Today it covers only threads the owner starts, so in this project the reviews come from workers asking for them. Recommended: yes, as its own increment, so the switch means what its label says.
 - D-11: specweave's own parts. Keep the cheaper Daily track (Opus 5.5, Sonnet 5.5) and the Neon-only reviewer order as project choices, or reset them to global once the shared setup holds the same lists? Recommended: make the Neon-only reviewer order the global one (it is a standing rule for every project) and reset the project's copy; keep Daily as the project's own.
