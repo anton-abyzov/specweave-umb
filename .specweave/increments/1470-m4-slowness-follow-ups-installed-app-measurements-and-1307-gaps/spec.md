@@ -91,3 +91,6 @@ Measurements first (T-01), so the code work in T-02 targets what still misses on
 
 ### T-09 Match lsof paths with Unix path rules
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mergedCloneSweep.ts, repositories/anton-abyzov/specwithcode/apps/server/src/scratchPrune.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/mergedCloneSweep.test.ts src/scratchPrune.test.ts
+
+### T-10 Preserve project ID types in worker summaries
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/remoteWorkerDescription.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/fleet/RemoteWorkers.test.ts
