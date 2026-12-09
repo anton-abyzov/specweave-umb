@@ -18,6 +18,10 @@ Applied rows by category: copy-style 128, each-row 106, duplicate 86, trivial 71
 
 Held rows by category: duplicate 81, each-row 55, exotic-edge 29, trivial 13, copy-style 7, one-off-fix 5, type-redundant 2.
 
+## Exports the removed tests were the last users of
+
+knip's export check reported 13 more unused exports in `packages/shared` than on main (1,477 against 1,464; the 1,464 already on main are out of scope). 11 are still used inside their own file and lost only `export`: `capAsk`, `chartHeight`, `cssLengthToPx`, `decisionTaskState`, `fromYamlString`, `getProviderOptionBooleanSelectionValue`, `getProviderOptionStringSelectionValue`, `isPlaceholderStepText`, `machineShortLabelCandidates`, `modelSizeClass`, `stemSearchWord`. 2 had no user at all and were deleted: `suggestPreferenceKeywords` in `modelLanes.ts`, and `dateTime.ts` with its `./dateTime` package export. No production behaviour changes.
+
 ## Rows that wait
 
 Every row in the 16 `*.over-cut-review.tsv` files. They sit in auth and OAuth scope, permissions and shell elevation, team rules, storage and settings files, cross-machine sync and merge, redaction, and usage cost totals.
