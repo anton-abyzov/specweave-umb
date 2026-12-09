@@ -1,0 +1,12 @@
+{
+  "id": "1739-scrollcraft-skill-v2-layers",
+  "uuid": "26b18e56-bab8-45de-89bd-944366b539da",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T17:54:51.242Z",
+  "updated": "2026-12-09T17:54:51.242Z",
+  "lastActivity": "2026-12-09T17:54:51.242Z",
+  "title": "ScrollCraft skill v2.0.0 with the Nano Banana 3 layer workflow, usable on M5",
+  "project": "specweave-umb"
+}
