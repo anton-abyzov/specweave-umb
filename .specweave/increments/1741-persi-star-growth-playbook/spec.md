@@ -37,9 +37,9 @@ Out: posting anything without the owner's yes for that item; writing the Show HN
 4. Work that waits on other increments (README after 1740, pages after 1738) stays as tasks here and is not started in their files before they merge.
 5. Launch-week items run only from approved drafts; results go to `reports/launch-log.md` with the star count before and 24 hours after each.
 
-Rejected: launching SpecWithCode now and Persi in January (two half launches); making Show HN or Product Hunt the centre (neither moved Orca or bb); a paid creator test before the free route has run once (Orca's CEO denies paying, bb shows none; our two quotes were $900 to $3,000); more short brand videos (no measurable star in 1592).
+Rejected: launching SpecWithCode now and Persi in January (two half launches); making Show HN or Product Hunt the centre (neither moved Orca or bb); a paid creator test before the free route has run once (Orca's CEO denies paying, bb shows none; the two priced replies were $300 to $3,000 and $1,500 and up); more short brand videos (no measurable star in 1592).
 
-Risks: the owner's own posts are the engine and did not happen twice before, so the plan keeps the owner's part to four sittings (pick, a voice memo, one approval sitting, launch morning) and has an agent post approved text where the venue allows; the rename may slip past January 5 (the date moves by a week, checked on January 5); @aabyzov's reach is small (curator notes and the ship log are there to offset it, with no promise).
+Risks: the owner's own posts are the engine and did not happen twice before, so the plan keeps the owner's part to a short list of sittings, counted in `reports/strategy.md` section 6, and has an agent post approved text where the venue allows; the rename may slip past January 5 (the date moves by a week, checked on January 5); @aabyzov's reach is small (curator notes and the ship log are there to offset it, with no promise).
 
 ## Decisions
 
@@ -50,7 +50,8 @@ Risks: the owner's own posts are the engine and did not happen twice before, so 
 - D-03 Launch date → Tuesday, January 12, 2027, as Persi; put to the owner on a card.
 - D-04 Hook → candidate C in `reports/drafts.md` (review round 1); put to the owner on a card.
 - D-07 Product Hunt → dropped; Show HN optional and only in the owner's own words.
-- D-08 Ship log → starts with the first release that says Persi, three posts a week.
+- D-08 Ship log → starts on launch day, three posts a week.
+- D-09 Install line on launch day → `specwithcode.com/install.sh` unless a persi.dev one exists.
 - D-05 Targets → three cases in `reports/strategy.md` section 5 (base 45 to 60 by January 19); pivot rule at under 60 stars and under 800 visitors; 1,000 stays the goal with no date.
 - D-06 Paid test of up to $2,150 (1592) → not run before the January 19 checkpoint.
 ### Open
@@ -85,11 +86,15 @@ Risks: the owner's own posts are the engine and did not happen twice before, so 
 ### T-09 Conductor compare page on the live site
 - AC: AC-08 | Files: repositories/anton-abyzov/specweave/docs-site/src/pages/code/compare/conductor.md, repositories/anton-abyzov/specweave/docs-site/src/pages/code/compare/index.md | Test: curl -sf https://spec-weave.com/code/compare/conductor/ and every claim about Conductor has a source link
 
-### T-11 Switch-from guides on persi.dev
-- AC: AC-08 | Files: repositories/anton-abyzov/persi-site/src/content/guides | Test: each page answers 200 on persi.dev and every competitor claim has a link
+### T-11 Conductor page ported and switch-from guides on persi.dev
+- AC: AC-08 | Files: repositories/anton-abyzov/persi-site/src/content/compare/conductor.md, repositories/anton-abyzov/persi-site/DEPLOY.md, repositories/anton-abyzov/persi-site/src/content/guides | Test: each page answers 200 on persi.dev and every competitor claim has a link
 
 ### T-12 Five watched first installs
 - AC: AC-03 | Files: .specweave/increments/1741-persi-star-growth-playbook/reports/first-installs.md | Test: five rows, each with where the person stopped and the issue filed
 
 ### T-10 Launch log
 - AC: AC-03 | Files: .specweave/increments/1741-persi-star-growth-playbook/reports/launch-log.md | Test: every item posted has its link, its approval and the star count before and 24 hours after
+
+
+### T-13 persi.dev production cutover
+- AC: AC-03 | Files: repositories/anton-abyzov/persi-site/DEPLOY.md, .specweave/increments/1741-persi-star-growth-playbook/reports/launch-log.md | Test: curl -sI https://persi.dev/ answers 200 from the new site after the owner's yes on the preview; the old pages 301 to their new addresses
