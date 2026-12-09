@@ -1,5 +1,5 @@
 <!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=unknown depth=standard repo=../../../.specwithcode/m5/scratch/2026-12-09-persi-workspaces/specwithcode base=9f31e20aea79f0b3ab2cef9581375d935c2bc961 head=1eb747b8889149d4a333bab7ec1ecbad5cf9e7a5 at=2026-12-09T05:09:07.623Z -->
-# Review: 1729-persi-visible-workspaces (PR #1428)
+# Review: 1730-persi-visible-workspaces (PR #1428)
 Verdict: fix first · risk: high · 9 files · 8 findings (4 high, 3 medium, 1 low)
 Reviewer context: fresh session (Gemini 4 Neon on Gemini CLI, reviewing Claude Opus 5.5)
 Reviewed commit: `1eb747b8889149d4a333bab7ec1ecbad5cf9e7a5` (branch `1729-persi-workspaces`, diff vs `origin/main` `9f31e20ae`)

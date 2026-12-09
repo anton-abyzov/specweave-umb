@@ -1,5 +1,5 @@
 {
-  "id": "1729-persi-visible-workspaces",
+  "id": "1730-persi-visible-workspaces",
   "uuid": "7cac77bb-80f7-42fe-b09a-8a3c612b1fae",
   "status": "active",
   "type": "feature",
@@ -11,5 +11,8 @@
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
+  ],
+  "previousIds": [
+    "1729-persi-visible-workspaces"
   ]
 }
