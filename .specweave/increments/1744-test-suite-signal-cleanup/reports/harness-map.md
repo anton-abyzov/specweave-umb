@@ -2,6 +2,8 @@
 
 **Result.** `apps/web/tests/`: 196 folders and 1,315 files before, 7 folders and 89 files after. `scripts/`: 502 files before, 403 after (92 verifier files removed, `scripts/studio-verify` down to the gate, first-run walk, shard coverage and a handful of kept live checks). Ledger rows: 191 web (`reports/ledger/harness/web.tsv`) and 92 script (`reports/ledger/harness/scripts.tsv`), category `proof-harness`.
 
+**Merged:** specwithcode PR #1457, squash `63546add68bd15676855157525fd0b42a9bc65bd` (PR run green with 44 checks, full `checks.yml` dispatch green). One PR, not alphabetical ranges, because it merged green the same day. `project-workspace` stays until open PR #1354 (Persi agenda, edits that folder) merges; delete it in a follow-up.
+
 ## Decisions in short
 
 - **keep-ci (run by a workflow):** web `first-run-walk`, `access-recommendation` (checks.yml "First-run fixtures"), `load-bench` (load-bench.yml, label or dispatch); `pr-gate.sh`, `jobs.sh`, `typecheck-gate.*`, shard coverage, `first-run-walk.mjs`, `studio-google/verify.mjs`, all of `studio-chaos/` (nightly, green since November 25), all of `desktop-e2e/` (desktop-windows-linux.yml nightly), the `scripts/studio-*/**/*.test.mjs` unit tests (260 tests, 256 pass, 4 skipped, run by the scripts package).
