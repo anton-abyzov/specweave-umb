@@ -22,7 +22,7 @@ Out: queueing messages at a blocked thread (see D-01); a Dismiss control on iOS 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A thread whose report has a Blockers paragraph that asks the person keeps that `reportedBlocker` after any later message (the person's, a coordinator's, a routine's, a worker wake, a queued message) and the turn it starts, when that turn's reports have no Blockers part. With the Persi thread's runs 48 to 50 as input, the shell still reports the run 48 blocker after run 49 and after run 50.
+- [ ] AC-01: A thread whose report has a Blockers paragraph that asks the person keeps that `reportedBlocker` after any later message (the person's, a coordinator's, a routine's, a worker wake, a queued message) and the turn it starts, when that turn's reports have no Blockers part. With the Persi thread's runs 48 to 50 as input, the shell still reports the run 48 blocker after run 49 and after run 50. A thread whose report an agent reads (a provider subagent, or a child of a thread that is not a project coordinator) is the exception: its blocker ends at the next message, as before, so it can settle.
 - [ ] AC-02: A later report's own Blockers part is the verdict. New text replaces the open decision. "none" in any form `reportBlocker` already reads as no blocker closes it.
 - [ ] AC-03: A blocker that names a wait on something else (`reportWaitReason`: CI, a review, a merge, other threads) still ends at the next user-role message, as before.
 - [ ] AC-04: The person can dismiss an open decision. The dismissal is stored on the thread, clears `reportedBlocker` on every surface and machine that reads the shell, and a Blockers paragraph reported after it shows again.
@@ -30,7 +30,7 @@ Out: queueing messages at a blocked thread (see D-01); a Dismiss control on iOS 
 - [ ] AC-06: The server message that tells a limit-blocked thread its usage limit is gone (1301 AC-05) still ends that blocker: the dismissal is stored with the send.
 - [ ] AC-07: `studio_thread_send` to another thread that has an open decision returns it as `waitingOnUser`, and the tool description says a message does not answer it.
 - [ ] AC-08: No old blocker comes back. A report from before December 10, 2026 00:00 UTC counts only under the previous rule (it is the last report and no message followed it). The thread list queries and the in-memory shell give the same answer for the same thread.
-- [ ] AC-09: The thread view shows the open decision above the composer ("Waiting on you" and the ask) with a Dismiss button, including while a later turn runs. It is not shown for a wait, an archived or resolved thread, or a thread whose report goes to a parent agent.
+- [ ] AC-09: The thread view keeps the open decision in its note above the transcript, reading "Waiting on you:" with a Dismiss button, including while a later turn runs. A wait keeps reading "Blocked:" with no button. Nothing is shown for an archived or resolved thread or one whose report goes to a parent agent, and Dismiss is offered only where the person can operate the thread.
 
 ## Approach
 
