@@ -27,7 +27,7 @@ Pure matcher `apps/server/src/project/sharedRepositories.ts` (own found reposito
 ### Asked
 - D-01 Read-only related projects (owner-set per project; memory and Library only; never the personal assistant, transcripts, instructions or secrets) → recommended yes; owner: pending
 - D-02 DCFC as its own context project, existing DCFC facts moved with pointers left → recommended yes after D-01 ships; owner: pending
-- D-06 Persi data folder (data migration): A keep `~/.specwithcode` as the hidden data root and add a visible `~/Persi` for files people open (app-managed project workspaces), moved by the app with a link left at the old path; B rename the whole root to `~/.persi` at startup before the database opens; C keep everything as is → recommended A; owner: pending. Nothing moves before the owner's answer.
+- D-06 Persi data folder (data migration): A keep `~/.specwithcode` as the hidden data root and add a visible `~/Persi` for files people open (app-managed project workspaces), moved by the app with a link left at the old path; B rename the whole root to `~/.persi` at startup before the database opens; C keep everything as is → recommended A; owner: **A** (decision card, December 8, 2026). Built in increment 1729-persi-visible-workspaces.
 
 ### Defaulted (change any before sw-do)
 - D-03 Facts about a shared repository's code live in that repository (`AGENTS.md`, `docs/`), not in project memory (reversible working rule).
