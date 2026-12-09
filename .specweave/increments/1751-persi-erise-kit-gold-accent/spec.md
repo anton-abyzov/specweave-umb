@@ -16,14 +16,14 @@ Out: applying the kit inside the app repository (app rebrand thread), changing t
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The kit folder holds every file listed in Scope, all drawn from vector sources by the generator (no generated images in the mark), and its README lists each file, its size and its destination path in the app or site.
-- [ ] AC-02: The 64, 32 and 16 cuts are drawn on the pixel grid (not downscaled from the master), and a pixel read-back shows the chevron and the underscore as separate shapes, each clear of the ring and the gold body, at 16 and 32 on light and dark grounds.
-- [ ] AC-03: `.icns` passes `iconutil` round-trip, the `.ico` holds 16, 24, 32, 48, 64, 128 and 256 entries that decode, and the Icon Composer `icon.json` matches the shape of the app's current `assets/prod/app-icon.icon/icon.json`.
-- [ ] AC-04: The social avatars keep the whole mark, gold body included, inside a circular mask, and the Android foreground keeps it inside the central 66 of 108 dp.
-- [ ] AC-05: A contact sheet PNG and a Dock mock at 48 pt among real app icons exist in the kit; the Dock mock is marked private.
-- [ ] AC-06: Weave has light and dark gold accent tokens in `tokens.json` and in every theme block of `weave.css`, the gold is visibly distinct from `wv-warn` in both themes, every allowed text and background pair is measured (4.5:1 text, 3:1 markers and large shapes) in a contrast table, and the README states the rule: iris for primary actions, links and focus; gold for active, selected and highlighted states, badges and markers.
-- [ ] AC-07: `checksums.json`, `docs-site/src/css/weave.css` and the version are updated, the docs-site copy test passes, and the PR is reviewed (Gemini 4 Neon on Copilot, then Gemini 4 Neon on Gemini CLI) and merged when required CI is green.
-- [ ] AC-08: The four threads received the kit path before the Weave PR is merged.
+- [x] AC-01: The kit folder holds every file listed in Scope, all drawn from vector sources by the generator (no generated images in the mark), and its README lists each file, its size and its destination path in the app or site.
+- [x] AC-02: The 64, 32 and 16 cuts are drawn on the pixel grid (not downscaled from the master), and a pixel read-back shows the chevron and the underscore as separate shapes, each clear of the ring and the gold body, at 16 and 32 on light and dark grounds.
+- [x] AC-03: `.icns` passes `iconutil` round-trip, the `.ico` holds 16, 24, 32, 48, 64, 128 and 256 entries that decode, and the Icon Composer `icon.json` matches the shape of the app's current `assets/prod/app-icon.icon/icon.json`.
+- [x] AC-04: The social avatars keep the whole mark, gold body included, inside a circular mask, and the Android foreground keeps it inside the central 66 of 108 dp.
+- [x] AC-05: A contact sheet PNG and a Dock mock at 48 pt among real app icons exist in the kit; the Dock mock is marked private.
+- [x] AC-06: Weave has light and dark gold accent tokens in `tokens.json` and in every theme block of `weave.css`, the gold is visibly distinct from `wv-warn` in both themes, every allowed text and background pair is measured (4.5:1 text, 3:1 markers and large shapes) in a contrast table, and the README states the rule: iris for primary actions, links and focus; gold for active, selected and highlighted states, badges and markers.
+- [x] AC-07: `checksums.json`, `docs-site/src/css/weave.css` and the version are updated, the docs-site copy test passes, and the PR is reviewed (Gemini 4 Neon on Copilot, then Gemini 4 Neon on Gemini CLI) and merged when required CI is green.
+- [x] AC-08: The four threads received the kit path before the Weave PR is merged.
 
 ## Approach
 
