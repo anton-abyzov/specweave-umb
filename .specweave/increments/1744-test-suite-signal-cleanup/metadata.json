@@ -5,8 +5,8 @@
   "type": "refactor",
   "priority": "P1",
   "created": "2026-12-09T19:28:30.621Z",
-  "updated": "2026-12-09T21:33:50.477Z",
-  "lastActivity": "2026-12-09T21:33:50.477Z",
+  "updated": "2026-12-09T21:39:12.840Z",
+  "lastActivity": "2026-12-09T21:39:12.840Z",
   "title": "Test suite cleanup: remove flaky and low-value tests, keep real coverage",
   "project": "specweave-umb",
   "repositories": [
