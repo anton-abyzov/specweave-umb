@@ -1,0 +1,12 @@
+{
+  "id": "1753-visual-first-agent-guidance",
+  "uuid": "23144adc-ed9c-4cb6-a635-9017f3c09583",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T20:52:46.194Z",
+  "updated": "2026-12-09T20:52:46.194Z",
+  "lastActivity": "2026-12-09T20:52:46.194Z",
+  "title": "Visual-first agent output guidance (Karpathy ladder)",
+  "project": "specweave-umb"
+}
