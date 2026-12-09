@@ -54,19 +54,19 @@ Risks: background behaviour on watchOS and on a backgrounded iPhone can only be 
 ## Tasks
 
 ### T-01 Stop the Watch live audio crash
-- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCLiveAudio/EngineLiveAudio.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCLiveAudioTests/EngineLiveAudioIsolationTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter EngineLiveAudio
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCLiveAudio/EngineLiveAudio.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCLiveAudioTests/EngineLiveAudioIsolationTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Package.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter EngineLiveAudio
 
 ### T-02 Bounded start and the failing step on the Watch
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchLiveChannel.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchLiveView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCWatchCore/WatchLiveChannel.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/WatchLiveRelayTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCWatchCoreTests/WatchLiveChannelTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter WatchLive
 
 ### T-03 Say and log why a session ended
-- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchLiveView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCLiveAudio/LiveVoiceTransport.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter WatchLive
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchLiveView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCLiveAudio/LiveVoiceTransport.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCLiveAudioTests/LiveEndCauseTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/WatchLiveRelayTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter WatchLive
 
 ### T-04 Two-minute quiet window on the Mac
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/liveSession.ts, repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/VoiceBridge.test.ts | Test: cd repositories/anton-abyzov/specwithcode && npx vitest run apps/server/src/voice/live
 
 ### T-05 Keep the session when the wrist drops
-- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/ios/project-watch.yml, repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchLiveView.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios && make project WATCH=1 && xcodebuild -scheme SpecWithCodeWatch -destination 'generic/platform=watchOS Simulator' build
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/ios/project-watch.yml, repositories/anton-abyzov/specwithcode/apps/ios/.gitignore, repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchLiveView.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios && make project WATCH=1 && xcodebuild -scheme SpecWithCodeWatch -destination 'generic/platform=watchOS Simulator' build
 
 ### T-06 Two top buttons on Watch Home
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/Watch/HomeView.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios && make project WATCH=1 && xcodebuild -scheme SpecWithCodeWatch -destination 'generic/platform=watchOS Simulator' build
