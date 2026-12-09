@@ -1,15 +1,18 @@
 {
   "id": "1727-persi-cross-machine-access",
   "uuid": "d55d474d-1d2f-4180-8f29-616421b21352",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T00:00:54.843Z",
-  "updated": "2026-12-09T07:11:02.358Z",
-  "lastActivity": "2026-12-09T07:11:02.358Z",
+  "updated": "2026-12-09T17:48:34.692Z",
+  "lastActivity": "2026-12-09T17:48:34.692Z",
   "title": "Persi cross-machine access",
   "project": "specweave-umb",
   "previousIds": [
     "1632-persi-cross-machine-access"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-09T17:48:34.690Z",
+  "approvedAt": "2026-12-09T17:48:34.692Z"
 }
