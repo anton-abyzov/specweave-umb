@@ -6,3 +6,4 @@
 {"t":"T-02","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:35.713Z","evidence":"78feeda91; swift test --filter WatchLive 25 pass (start limit, link code, Mac timeout)\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:37.377Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:39.022Z","evidence":"78feeda91; LiveEndCause and relay lastEnded tests pass; Watch and iPhone log cause and length\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:40.716Z","model":"claude-fable-5-2[1m]"}
