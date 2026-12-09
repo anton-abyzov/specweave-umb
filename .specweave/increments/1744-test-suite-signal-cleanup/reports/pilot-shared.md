@@ -79,3 +79,50 @@ An `each-row` cut is applied only when the table is an inline array with no spre
 6. Split copy-style from labels that gate logic (a label a later branch compares against is behaviour).
 7. Allow a `trim` verdict for a case that mixes one keeper assertion with several low-signal ones. Today it is keep or delete.
 8. Wall-clock guards against catastrophic backtracking fit both `fix` and "documented performance guard". Pick one: the pilot used `fix`.
+
+## Review round 1 applied
+
+PR [#1478](https://github.com/anton-abyzov/specwithcode/pull/1478), from the over-cut review in `reports/over-cut-review.md`.
+
+| `packages/shared` | Before (main `56431e55c`) | After | Change |
+|---|---|---|---|
+| Test files | 205 | 205 | 0 |
+| Static cases | 2,464 | 2,368 | -96 |
+| Executed tests (JSON reporter) | 3,076 | 2,926 | -150 |
+| Test lines | 49,364 | 48,402 | -962 |
+
+Since the start of the pilot: 211 files and 3,578 executed tests, now 205 files and 2,926.
+
+### Applied cuts re-read
+
+All 449 applied cuts were read again against the source they guard, in 10 batches. 20 were restored from `21f104c42` as possible sole guards. One is the review's finding, `favicon.test.ts` "accepts provider-supplied image URLs but rejects extension URLs" (the protocol allowlist in `favicon.ts`). The other 19 are medium or low confidence and were restored because keeping a case costs less than losing a guard. The list is `reports/ledger/pilot-shared/restored-after-recheck.tsv`.
+
+Error rate of the first pass on applied cuts: 20 of 449 by this stricter reading, against 1 of 40 in the review's sample.
+
+### Held rows, two review passes
+
+Rule: a held row is cut only when both passes cleared it.
+
+| 192 held rows | Count |
+|---|---|
+| Cleared by both, cut | 167 (115 cases, 52 table rows) |
+| Kept by pass A only | 13 |
+| Kept by pass B only | 11 |
+| Kept by both | 1 |
+
+The cut rows are `reports/ledger/pilot-shared/cleared-by-both.tsv`. The 25 kept rows stay as whole cases, except the 5 pass A marked `restore-trim`, which keep the assertions it named:
+
+- `assistantCitations.test.ts`: the rendered-quote assertions stay, the "ordinary text" line is gone.
+- `favicon.test.ts` "rejects an invalid or unsupported origin %s": `undefined` and `""` are gone, the other four origins stay.
+- `gitPatchPath.test.ts`: the bell-character line is gone.
+- `htmlRender.test.ts`: the eight refused names stay, with two accepted names.
+- `providerFallback.savedUnavailable.test.ts`: the four `providerSetupProblem` checks stay as problem or none, the exact wording and the `coordinatorUnavailableDetail` line are gone.
+
+The 5 rows pass B asked to fold into a neighbouring table stay as whole cases instead, which keeps the same guard.
+
+### Checks
+
+- Typecheck gate: 15 packages, 0 new diagnostics.
+- Export check against base: 6 exports only the removed tests used are no longer exported (`ASSISTANT_ICON_SUGGESTIONS`, `suggestAssistantIcon`, `LINKED_PAIR_BACKOFF_MAX_MS`, `RECOMMENDED_LABEL_SUFFIX`, `recommendationOptionLetter`, `formatComposerContextProviderMarker`).
+- Package suite: 2,926 tests. Two fail under machine load with a 5 s timeout (`toolOutput.test.ts` paging, `usageOutsideEstimate.test.ts` generated series), both already carry a `fix` row, and both pass when run alone. The base tree fails the same two.
+- `check-refs.mjs --git`: 0 references to removed files.
