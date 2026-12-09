@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T06:52:39.494Z","note":"review by gemini-4-neon (google) at da0657adeb96: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T07:02:47.614Z","note":"review by gemini-4-neon (google) at 7abc915bc28c: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-09T07:22:14.988Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-09T07:22:14.993Z","note":"session 4ba211b4-7967-44c0-bb02-53296f86020e","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T07:22:14.995Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T07:22:14.997Z","evidence":"PR 1432 merged as 17f3876145 (head 91696da6b). vp test run apps/web/src/components/settings/SharedModelSetupCard.test.tsx apps/web/src/i18n in the scratch worktree: 421 passed. CI PR Gate (packages), PR Gate (web 1/2), PR Gate (web 2/2) and PR Gate (typecheck) passed on 91696da6b.\nHEAD 84fcd3c1d4","link":"https://github.com/anton-abyzov/specwithcode/pull/1432","model":"claude-fable-5-2[1m]"}
