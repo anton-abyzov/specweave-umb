@@ -25,6 +25,7 @@ Out: any DNS or redirect change; any Vercel account, project or production deplo
 - [ ] AC-11: First-load JS per route is recorded, and GSAP is not in the initial chunks of any route (it loads only inside the scroll island after hydration and idle).
 - [ ] AC-12: Security headers (CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame-ancestors) are served by `next start` and declared for Vercel; `DEPLOY.md` covers linking the repository, the Cloudflare DNS records with proxy off, and the later 301 table.
 - [ ] AC-13: A PR is open with CI (build, typecheck, lint, tests) green, one review round by Gemini 4 Neon is run, blockers are fixed and the PR is merged.
+- [ ] AC-14: Every page has a light and a dark theme built from the Weave tokens: the system setting decides by default, a header switch saves the choice, a saved choice is applied before the first paint, and Lighthouse passes its thresholds in both themes (owner decision, December 9, 2026).
 
 ## Approach
 
@@ -82,3 +83,6 @@ Risks: the design source may not land in time (home ships with provisional beats
 
 ### T-08 PR, review round and merge
 - AC: AC-13 | Files: repositories/anton-abyzov/persi-site/ | Test: GH_TOKEN="$(gh auth token --user anton-abyzov)" gh pr view --repo anton-abyzov/persi-site --json state,statusCheckRollup
+
+### T-09 Light and dark themes on every page
+- AC: AC-14 | Files: repositories/anton-abyzov/persi-site/src/site/theme.ts, repositories/anton-abyzov/persi-site/src/components/, repositories/anton-abyzov/persi-site/src/styles/persi.css, repositories/anton-abyzov/persi-site/scripts/gates.mjs | Test: cd repositories/anton-abyzov/persi-site && npm test && node scripts/gates.mjs
