@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"claude@macbookpro-344","at":"2026-12-09T19:22:09.481Z","note":"session 278fe3ad-072f-4ea7-8355-acb3b41f1571","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:22:09.482Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:32.305Z","evidence":"21e3f0d09; swift test --filter EngineLiveAudio 3 pass; crash reproduced in scratch with the Watch reports' stack; watchOS and iOS builds succeed\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:33.960Z","model":"claude-fable-5-2[1m]"}
