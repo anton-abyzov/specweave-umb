@@ -97,4 +97,4 @@ Risks: the owner's own posts are the engine and did not happen twice before, so 
 
 
 ### T-13 persi.dev production cutover
-- AC: AC-03 | Files: repositories/anton-abyzov/persi-site/DEPLOY.md, .specweave/increments/1741-persi-star-growth-playbook/reports/launch-log.md | Test: curl -sI https://persi.dev/ answers 200 from the new site after the owner's yes on the preview; the old pages 301 to their new addresses
+- AC: AC-03 | Files: repositories/anton-abyzov/persi-site/DEPLOY.md, .specweave/increments/1741-persi-star-growth-playbook/reports/launch-log.md | Test: curl -sI https://persi.dev/ answers 200 from the new site after the owner's yes on the preview; the old pages 301 to their new addresses; the install line printed in the README still returns the script. This is rebrand stage 2 work with no owner yet; it is listed here so the launch gate has one, and moves to the stage 2 increment when that exists
