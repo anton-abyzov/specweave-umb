@@ -14,11 +14,11 @@ Out: CORE.md and project memory (already updated December 9, 2026); new tools; t
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `<presentation>` keeps one-line answers plain and tells agents to lead anything longer with the visual that explains it fastest, then 1-3 sentences; it no longer contains "never add a visual for its own sake".
-- [ ] AC-02: `<presentation>` widens diagrams to plans, findings, comparisons and status ("prefer a diagram to a paragraph whenever the result has more than one part"), names `whiteboard_write` for an editable Excalidraw board, offers an animated HTML diagram for how something works, and asks agents to check every arrow, number and label against the source.
-- [ ] AC-03: `<writing>` adds rung 1 (short sentences, one idea each, common words, active voice); the concise style lists a diagram among real structure and the detailed style leads long answers with a diagram or table.
-- [ ] AC-04: `RuntimeInstructions.test.ts` asserts the new text, asserts the old "never add a visual for its own sake" is gone, and the per-turn budgets are raised by the measured amount with a dated note.
-- [ ] AC-05: `html-report` SKILL.md: a one-line result stays plain, every longer report puts a diagram or short-cell table right after the lead, the example shows a Mermaid diagram, and "diagram" or an animated explainer is an HTML trigger; the vskill skill lints pass.
+- [x] AC-01: `<presentation>` keeps one-line answers plain and tells agents to lead anything longer with the visual that explains it fastest, then 1-3 sentences; it no longer contains "never add a visual for its own sake".
+- [x] AC-02: `<presentation>` widens diagrams to plans, findings, comparisons and status ("prefer a diagram to a paragraph whenever the result has more than one part"), names `whiteboard_write` for an editable Excalidraw board, offers an animated HTML diagram for how something works, and asks agents to check every arrow, number and label against the source.
+- [x] AC-03: `<writing>` adds rung 1 (short sentences, one idea each, common words, active voice); the concise style lists a diagram among real structure and the detailed style leads long answers with a diagram or table.
+- [x] AC-04: `RuntimeInstructions.test.ts` asserts the new text, asserts the old "never add a visual for its own sake" is gone, and the per-turn budgets are raised by the measured amount with a dated note.
+- [x] AC-05: `html-report` SKILL.md: a one-line result stays plain, every longer report puts a diagram or short-cell table right after the lead, the example shows a Mermaid diagram, and "diagram" or an animated explainer is an HTML trigger; the vskill skill lints pass.
 
 ## Approach
 
