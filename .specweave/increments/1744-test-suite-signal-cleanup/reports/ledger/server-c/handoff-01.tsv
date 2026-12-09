@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/handoff/ExtrasReceiver.test.ts	the Git commands the extras code runs	runs only reads, private-index snapshots, hidden refs, bundles and arrival branches	1	fix		Order dependent: reads Git commands recorded by every earlier test and fails run alone (-t); move the allowlist check into afterEach or afterAll	
+apps/server/src/handoff/HandoffBatch.test.ts	the batch's own capability, with machines on other builds (EC2-04, EC2-09)	names its own capability, beside the transfer record's and the plan's	1	keep-unsure		Pins the wire string older peers compare against; nothing else pins handoff.batch literally	
+apps/server/src/handoff/HandoffBatch.test.ts	project folder work (AC-20)	says why files stayed a branch, and names the next step	1	keep-unsure		Only case driving makeFolderWorkSender with applied false: tells the user the files are a branch, not in the working folder	

@@ -1,0 +1,1 @@
+packages/ssh/src/tunnel.test.ts	ssh tunnel scripts	accepts pretty-printed pairing JSON from the remote CLI	1	delete	duplicate	subset of the pairing JSON case with shell startup noise; same parser	accepts pretty-printed pairing JSON after remote shell startup noise

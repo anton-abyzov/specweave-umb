@@ -1,0 +1,87 @@
+# Lane server-b: `apps/server/src/project/`, `apps/server/src/provider/`
+
+Task T-07, December 9, 2026. Audited at `anton-abyzov/specwithcode` `529580a60`, applied on `main` after #1449, #1450, #1454 and #1455 merged.
+
+## Counts
+
+| Folder | Files before | Files after | Static before | Static after | Executed est. before | Executed est. after |
+|---|---|---|---|---|---|---|
+| `project/` | 207 | 206 | 2,494 | 2,464 | 2,636 | 2,587 |
+| `provider/` | 171 | 171 | 2,295 | 2,280 | 2,637 | 2,621 |
+| Lane | 378 | 377 | 4,789 | 4,744 | 5,273 | 5,208 |
+
+The executed estimates come from the inventory. `.each` rows are counted, and loops and helpers count once.
+
+CI_COUNTS
+
+## What was applied
+
+| | `project/` | `provider/` |
+|---|---|---|
+| Cases deleted | 30 | 15 |
+| Table rows deleted | 19 | 1 |
+| Whole files deleted | 1 (`projectWorkspaceIosText.test.ts`, source-grep) | 0 |
+| Hand trims (wording, constants, pinned version) | 7 cases | 6 cases |
+
+Deleted rows by category:
+
+- `project/`: each-row 19, duplicate 16, copy-style 5, heuristic 3, dead-export 2, trivial 1, stale 1, source-grep 1, exotic-edge 1.
+- `provider/`: copy-style 6, duplicate 4, each-row 1, type-redundant 1, trivial 1, one-off-fix 1, heuristic 1, exotic-edge 1.
+
+Fixed: `ProjectBoard.test.ts` had two cases with millisecond budgets (`426 < 375` failed once in CI). They now count file reads with a `readFile` spy. On a cold read, each increment file is read at most once. On a warm read, nothing is read again. With the Board's detail cache switched off, both cases fail.
+
+Added coverage:
+
+- `McpSignInRpc.test.ts` now covers the refusal of `mcpSignInStatus` and `mcpSignInCancel` without the settings scope.
+- `CodexProvider.test.ts` has three custom OpenAI route keys that no test set before. Mutation checked.
+
+Un-exported because only removed tests used them, with no behaviour change:
+
+- `project/`: `rankChangedFiles`, `specHeadingTitle`, `sumGrepCounts`.
+- `provider/`: `museModelName`, `grokModelDisplayName`, `stillOutdatedMessage`, `writeBatchedMessages`, `folderOf` (`commandWatch.ts`), `checkedProviderBinary`, `withCheckedBinary`.
+
+Knip `--exports` on `apps/server` lists 1,101 unused exports on `main` and 1,101 on the lane branches. Typecheck gate on `apps/server`: 0 new diagnostics.
+
+## Held
+
+311 delete or fold rows are in `ledger/server-b/*.over-cut-review.tsv`: 100 in `project/` and 211 in `provider/`. None is applied. They come from three sources:
+
+- Readers marked 230 rows as high-consequence.
+- A path backstop moved 60 more. It matched file names for worktree, repository, git, grants, guards, migration, outbox, sync, peer, share, link, secret, auth, credentials, login, elicitation, ACP, drivers, usage, installation, spawn and the agent instruction text.
+- After the first over-cut review, all 86 applied deletes were re-read against its four patterns. 21 were doubtful and were restored and moved here:
+  - `project/`: the blockers cap, the problem cut, never-set versus removed context, the `outdated --global` argv, the starter denylist classes, planned versus active, the skill catalog table, schema-invalid versus malformed files, the unfinished-setup count, the connector negation regex, DST and half-hour offsets, three knowledge ranking weights, and the trailing-slash system folder row.
+  - `provider/`: two subscription label branches, the Console sign-in without a login, the SpecWithCode server rename, the logo type row, and the direct test of `isLocalModelSlug`.
+
+Not changed, listed as `fix` in the ledger: 16 wall-clock or sleep bounds.
+
+- `project/`: `IncrementIndex`, `ProjectContextAdapters`, `ProjectFaviconResolver`, `ProjectConnectionTransport`, `knowledgeText`, `memorySecretScan`.
+- `provider/`: `CodexInstallation`, `AcpRegistryProbe`, `AcpSessionRuntime.processTree`, `commandWatch`, `cursorUsageLimits`, `loginWatch` (2), `makeManagedServerProvider.installProbe`, `makeManagedServerProvider`.
+
+Not audited: `provider/acp/AcpRegistrySupport.test.ts` (23 cases), held back while #1455 was open.
+
+Declined trims, kept whole because the text is agent guidance the owner tunes, or a permissions gap record:
+
+- 4 in `RuntimeInstructions.test.ts`.
+- `ProjectWorkspaceService.test.ts` (the never-"Studio" guard).
+- `ProjectRepositoryDiscovery.test.ts` (the repository list agents read).
+- `AgentProtectedPaths.test.ts` (the known-gap asserts).
+
+Their `RuntimeInstructions` deletes are held, not applied.
+
+## Cross-checks
+
+- A random sample of 48 cut rows (20% of the unheld, 10% of the held) was re-read by a second reader per 5 batches. It agreed with 47 (98%). The reversal, a `codexUsageLimits` row that is the only guard of the `workspace_member_usage_limit_reached` billing denial, is kept.
+- The pattern re-check after the pilot review held 21 of the 86 applied rows (24%). Most fall under pattern 2 (shared branch, separate predicate) or pattern 3 (sole row of a class), or are the sole guard of a user-visible branch.
+
+## Missing coverage
+
+See `reports/missing-coverage-server-b.md`. Two tests were added in the PRs. Six are left for T-13: the `TemporaryProjects` sweep, the `/logout` predicate, `readGhToken` `--user`, the Grok binary preference, the resting briefing seat, and the portable favicon path.
+
+## Pull requests
+
+PRS
+
+## Paths
+
+- Ledger: `.specweave/increments/1744-test-suite-signal-cleanup/reports/ledger/server-b/`
+- Scratch: inventory, batches, verdicts, cross-check results and knip outputs are in `~/.specwithcode/m4/scratch/2026-12-09-test-cleanup/server-b/`.

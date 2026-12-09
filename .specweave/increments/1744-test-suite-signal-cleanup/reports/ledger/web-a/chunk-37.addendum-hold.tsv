@@ -1,0 +1,9 @@
+apps/web/src/components/studio/NewProjectFolderPicker.test.tsx		takes a pasted path anywhere in the browser	1	delete	duplicate	same cleanPastedPath path	pathField.logic.test.ts cleanPastedPath
+apps/web/src/components/studio/NewProjectFolderPicker.test.tsx		keeps the listing's answer when an older server sends no outcome	1	delete	duplicate	same folderChoiceState path	says when the folder shown is used as the project instead
+apps/web/src/components/studio/PathField.test.tsx		completes the name being typed and selects the added part	1	delete	duplicate	logic covered by completeTypedPath	pathField.logic.test.ts completeTypedPath
+apps/web/src/components/studio/PathField.test.tsx		does not complete again after the completion is deleted	1	delete	duplicate	logic covered by completeTypedPath	pathField.logic.test.ts completeTypedPath
+apps/web/src/components/studio/PathField.test.tsx		leaves a name with no match alone	1	delete	duplicate	logic covered by completeTypedPath	pathField.logic.test.ts completeTypedPath
+apps/web/src/components/studio/ProjectCoordinatorDetails.test.tsx		Escape dismisses review and restores the originating control	1	delete	copy-style	focus polish	
+apps/web/src/components/studio/ProjectExecutionHistory.test.tsx		adds the network hint only when the relay itself could not be reached	1	delete	copy-style	hint wording	
+apps/web/src/components/studio/ProjectExecutionHistory.test.tsx		says why a %s machine is down and when it last answered	1	delete	copy-style	3-row each, state wording	
+apps/web/src/components/studio/ProjectExecutionHistory.test.tsx		keeps a %s machine calm: no offline word and no Try again	1	delete	copy-style	3-row each, absence of words	

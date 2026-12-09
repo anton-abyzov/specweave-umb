@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/FoundationPersistence.test.ts		keeps claiming new work after repeated idle periods	1	fix		it.live with real 125ms sleeps and a 2s wall-clock timeout per wave; move to TestClock so CI load cannot false-fail it	

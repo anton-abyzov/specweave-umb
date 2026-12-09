@@ -33,5 +33,4 @@ apps/web/src/components/chat/ThreadRelationshipsControl.agents.test.tsx		shows t
 apps/web/src/components/chat/ThreadRelationshipsControl.agents.test.tsx		keeps the end of look-alike agent names visible and marks failures	1	delete	copy-style	Asserts truncate/shrink-0/colour class names on spans.	
 apps/web/src/components/chat/threadMachine.test.ts	threadMachinePresentation	names a remote machine and its OS	1	delete	copy-style	Asserts the exact tip sentence and label; the handoff gate is covered by the greyed-out case.	
 apps/web/src/components/chat/threadMachine.test.ts	threadMachinePresentation	keeps the host name beside a nickname	1	delete	copy-style	Tip sentence wording with host label and OS name.	
-apps/web/src/components/chat/threadMachine.test.ts	threadMachinePresentation	warns when a remote machine cannot be reached	1	delete	duplicate	Status words come from machineStatus; this only checks the strings passed through.	apps/web/src/lib/machineStatus.test.ts
 apps/web/src/components/chat/threadDetailsCardLayout.test.ts		*	1	delete	copy-style	Pixel placement, fold thresholds and drag polish of the workspace card.	

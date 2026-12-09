@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/GrokOrchestratorV2.live.test.ts		*	1	delete	stale	Opt-in live test (STUDIO_GROK_LIVE_ORCHESTRATOR); no workflow, script or gate sets it, so it never runs	
+apps/server/src/orchestration-v2/InactiveThreadArchive.test.ts		protects %s	1	trim	each-row	Drop rows L85 queued, L86 stopped, L87 failed (same status clause as running) and L104 legacy imported (same historyOrigin clause)	1/row1, 1/row20
+apps/server/src/orchestration-v2/InactiveThreadArchive.test.ts		the cap protects %s	1	trim	each-row	Drop rows L230 queued, L231 waiting, L232 stopped (same status clause as running) and L244 waiting on a merge (same reportedWait clause)	1/row1, 1/row15
+apps/server/src/orchestration-v2/InactiveThreadArchive.test.ts		the cap protects a provider-native subagent that is %s	1	trim	each-row	Drop rows L293 failed, L294 stopped, L296 no receipt: same nativeSubagentStatus !== completed check as running	1/row1

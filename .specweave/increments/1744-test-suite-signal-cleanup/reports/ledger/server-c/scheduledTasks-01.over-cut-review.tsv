@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/scheduledTasks/ScheduledTaskRunner.test.ts		the list a screen subscribes to carries each routine's revision and runner	1	delete	duplicate	subscribeList decoration via shown() is covered by the revision push test; runner here/label on list() by concurrent edits.	a screen hears the new revision of a change it just saved

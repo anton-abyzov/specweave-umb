@@ -1,0 +1,2 @@
+packages/client-runtime/src/connection/registry.test.ts	EnvironmentRegistry	publishes network status changes independently of connection state	1	delete	trivial	Sets the harness ref and reads the registry passthrough back; no registry logic	-
+packages/client-runtime/src/connection/routes.test.ts	connection routes	classifies direct routes by address	1	trim	copy-style	Drop the connectionRouteLabel assertions (display wording); keep the kind classification	-

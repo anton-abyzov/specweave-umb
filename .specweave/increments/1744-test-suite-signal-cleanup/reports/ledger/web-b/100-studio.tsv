@@ -1,0 +1,13 @@
+apps/web/src/studio/machineIdentity.test.ts	machines known only from a fleet list	never draws one default color twice while eight are free	1	delete	copy-style	Default chip color polish; no user data or gate depends on distinctness	
+apps/web/src/studio/machineIdentity.test.ts	machines known only from a fleet list	keeps each machine's color the same wherever it is resolved	1	delete	trivial	Pure deterministic function called twice with the same input	
+apps/web/src/studio/machineIdentity.test.ts	machineColorProps	names the palette id, never a hex	1	delete	trivial	Two-line pass-through to a data attribute	
+apps/web/src/studio/machineLabels.test.ts	the window and the coordinator name their machines (1427 AC-05)	shows only the machine's name in the sidebar pill, with the full sentence as its tip	1	delete	copy-style	Asserts label wording only	
+apps/web/src/studio/machineLabels.test.ts	the window and the coordinator name their machines (1427 AC-05)	keeps the longer words beside another machine's coordinator	1	delete	copy-style	Asserts one label string with no branch	
+apps/web/src/studio/machineLabels.test.ts	the window and the coordinator name their machines (1427 AC-05)	tags another machine's coordinator by name, with the window's machine beside it	1	delete	copy-style	Asserts tag wording only	
+apps/web/src/studio/machineLabels.test.ts	coordinator messages name their machines (1427 AC-06)	lists each phrase it shows once, for the catalogs	1	delete	trivial	Uniqueness of a constant map; i18n phrase checks cover catalogs	
+apps/web/src/studio/machineNickname.test.ts		explains why a rename is unavailable	1	delete	copy-style	Regex on help text wording	
+apps/web/src/studio/machineRowState.test.ts	machineRowState	never names a role on any row	1	delete	copy-style	Regex ban on label wording across rows; no behaviour	
+apps/web/src/studio/modelAvailability.test.ts	modelAvailability	says how old a trusted read is once it is worth saying	1	delete	copy-style	Wording and a checked-Xm-ago display threshold	
+apps/web/src/studio/modelAvailability.test.ts	modelAvailability	keeps native Claude and GitHub Copilot Claude apart	1	delete	duplicate	Both branches covered by the exhausted case and the honest missing telemetry case	blocks every model when an account-wide window is spent, naming its reset
+apps/web/src/studio/modelAvailability.test.ts	modelAvailability	writes the absolute reset time when a formatter is given	1	delete	copy-style	Formatter pass-through wording	
+apps/web/src/studio/nextNeedsYou.test.ts	nextNeedsYouKey	walks every waiting thread once before repeating	1	delete	duplicate	Repeats skip-current and wrap steps	skips the current thread and moves on in waiting order

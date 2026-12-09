@@ -1,0 +1,7 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/git/GitManager.test.ts	GitManager	status detects cross-repo PRs from the upstream remote URL owner	1	fix		Per-test timeout override GIT_ACTION_TIMEOUT_MS (20s, 60s on Windows); remove it or make the shared rig cheaper	
+apps/server/src/git/GitManager.test.ts	GitManager	status preserves a fork PR whose head is named after the default branch	1	fix		Per-test timeout override GIT_ACTION_TIMEOUT_MS (20s, 60s on Windows); remove it or make the shared rig cheaper	
+apps/server/src/git/GitManager.test.ts	GitManager	status ignores synthetic local branch aliases when the upstream remote name contains slashes	1	fix		Per-test timeout override GIT_ACTION_TIMEOUT_MS (20s, 60s on Windows); remove it or make the shared rig cheaper	
+apps/server/src/git/GitManager.test.ts	GitManager	returns the correct existing PR when a slash remote checks out to a synthetic local alias	1	fix		Per-test timeout override GIT_ACTION_TIMEOUT_MS (20s, 60s on Windows); remove it or make the shared rig cheaper	
+apps/server/src/git/GitManager.test.ts	GitManager	does not reuse a cross-repo PR when GitHub omits head identity metadata	1	fix		Per-test timeout override GIT_ACTION_TIMEOUT_MS (20s, 60s on Windows); remove it or make the shared rig cheaper	
+apps/server/src/git/GitManager.test.ts	GitManager	a pass of PR lookups over 40 worktrees starts at least 40% fewer git processes	1	fix		Documented process-count guard; keep, but its 120s per-test timeout override marks a slow 40-worktree rig to shrink	

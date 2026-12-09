@@ -1,0 +1,4 @@
+packages/client-runtime/src/state/threadSort.test.ts	generateSpreadPinOrderKeys	leaves unique, insertable keys for %i threads	1/row2	delete	each-row	Count row takes the same branch as a kept boundary row	1/row1
+packages/client-runtime/src/state/threadSort.test.ts	generateSpreadPinOrderKeys	leaves unique, insertable keys for %i threads	1/row4	delete	each-row	Count row takes the same branch as a kept boundary row	1/row3
+packages/client-runtime/src/state/threadSort.test.ts	generateSpreadPinOrderKeys	leaves unique, insertable keys for %i threads	1/row6	delete	each-row	Count row takes the same branch as a kept boundary row	1/row5
+packages/client-runtime/src/state/threadSort.test.ts	sortActiveThreadsByOrderKey	materializes a large active list without changing the requested order	1	delete	duplicate	Same keyless-to-ordered materialization branch as the mixed keyless and keyed test	applies every move across a mixed keyless and keyed section

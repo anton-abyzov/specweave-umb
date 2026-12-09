@@ -1,0 +1,1 @@
+apps/mobile/src/features/agent-awareness/remoteRegistration.test.ts	makeRelayDeviceRegistrationRequest	overrides persisted preferences for an in-flight registration	1	delete	trivial	Asserts a plain object spread in mergeAgentAwarenessRegistrationPreferences; no branch	

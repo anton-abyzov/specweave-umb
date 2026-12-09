@@ -1,0 +1,2 @@
+apps/web/src/terminalUiStateStore.test.ts	terminalUiStateStore actions	returns an empty default terminal UI state for unknown threads	1	delete	duplicate	Default shape also asserted by the open-empty-drawer case	materializes the default terminal when opening an empty drawer
+apps/web/src/terminalUiStateStore.test.ts	terminalUiStateStore actions	is a no-op when clearing terminal UI state for a thread with no state	1	delete	trivial	Reference-equality no-op, no user-visible effect	

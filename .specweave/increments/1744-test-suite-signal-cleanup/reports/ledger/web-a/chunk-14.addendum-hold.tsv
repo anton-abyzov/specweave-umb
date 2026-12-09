@@ -1,0 +1,1 @@
+apps/web/src/components/chat/threadMachine.test.ts	threadMachinePresentation	warns when a remote machine cannot be reached	1	delete	duplicate	Status words come from machineStatus; this only checks the strings passed through.	apps/web/src/lib/machineStatus.test.ts

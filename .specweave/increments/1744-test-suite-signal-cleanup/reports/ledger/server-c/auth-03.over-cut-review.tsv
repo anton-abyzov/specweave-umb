@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/auth/utils.test.ts	deriveAuthClientMetadata	labels Electron user agents as Electron instead of Chrome	1	delete	duplicate	Same inferBrowser Electron branch and ::ffff: strip are asserted by the presented-identity case in the same describe.	applies client-presented display identity without replacing transport metadata
+apps/server/src/auth/voiceScope.test.ts	a voice:converse session	is allowed exactly the seven voice calls	1	delete	duplicate	Pins the same VOICE_CONVERSE_RPC_METHODS constant as the contracts test (other lane); server refusal cases stay.	packages/contracts/src/voice.test.ts > voice:converse scope (1690 AC-02) > allows exactly the seven conversation calls, by exact name

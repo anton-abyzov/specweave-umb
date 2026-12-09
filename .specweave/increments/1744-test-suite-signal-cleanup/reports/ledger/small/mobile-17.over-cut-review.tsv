@@ -1,0 +1,4 @@
+apps/mobile/src/state/use-composer-drafts.test.ts	mobile composer drafts	hydrates generic file attachments from their saved local paths	1	delete	duplicate	same legacy-chip decode as the legacy drafts case	restores visible file chips from legacy drafts
+apps/mobile/src/state/use-composer-drafts.test.ts	mobile composer drafts	hydrates the global sticky model selection	1	delete	trivial	pass-through decode of one field	
+apps/mobile/src/state/use-composer-drafts.test.ts	mobile composer drafts	decodes model option memory from the composer document	1	delete	type-redundant	schema decode pass-through already covered by merge test	merges persisted option memory without replacing newer choices
+apps/mobile/src/state/use-composer-drafts.test.ts	mobile composer drafts	removes $name after its last reference is deleted, while retaining native images	1/row2	delete	each-row	png file row takes same release branch as txt row	1/row1

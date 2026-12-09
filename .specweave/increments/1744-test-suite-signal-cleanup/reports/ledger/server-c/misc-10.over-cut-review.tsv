@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/telemetry/Identify.test.ts	telemetry identity	falls back quietly when Codex authenticates with $login	1	delete	stale	Identify no longer reads Codex auth.json at all; the no-reads case already proves the id ignores provider files.	never reads or derives the id from Codex or Claude accounts

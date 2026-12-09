@@ -1,0 +1,1 @@
+apps/web/src/components/office/document/documentModel.test.ts	document model <-> editor content	never splits a character between two runs	1	delete	exotic-edge	Surrogate pair at the 32000 run boundary is rare; run splitting is kept by the hard break test	keeps a hard break inside the run beside it and splits long runs

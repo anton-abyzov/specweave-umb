@@ -1,0 +1,4 @@
+file	title	occurrence	ledger	verdict_original	agree	note
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.advisor.test.ts	*	1	chunk-06.tsv	delete	yes	Display-only consult title; wake-turn each table runs claudeAdvisorModelFromUsage and claudeAdvisorItemTitle end to end for known, settings and absent model
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	moves past the limit to the app's advisor and back only under half of it	1	chunk-07.over-cut-review.tsv	delete	yes	Routing thresholds asserted in claudeModelOptions.test.ts; disable->env var kept by advisor-child case, model->advisorModel by sibling case
+apps/server/src/orchestration-v2/Adapters/ClaudeReadOnlyConnectors.test.ts	follows the tool list alone	1	chunk-09.over-cut-review.tsv	delete	yes	claudeAiConnectorEnvironment has one ternary; both branches asserted via makeClaudeQueryOptions by the two sibling cases

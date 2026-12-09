@@ -1,0 +1,1 @@
+apps/web/src/hooks/useSettings.test.ts	updateStoredClientSetting	keeps the GitHub star notice answered when a tab with an older copy saves something else	1	delete	duplicate	same merge-with-stored-copy branch as the pending queue test	keeps the stored queue when another tab with an older copy saves something else

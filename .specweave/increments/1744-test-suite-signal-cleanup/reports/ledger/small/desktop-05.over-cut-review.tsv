@@ -1,0 +1,2 @@
+apps/desktop/src/backend/localServiceAttach.test.ts	reservedServicePorts	collects the recorded ports	1	delete	trivial	one-line filter; embeddedBackendRefusal cases cover the port refusal	
+apps/desktop/src/backend/localServiceAttach.test.ts	parseWindowsCommandLine	applies the backslash-before-quote and doubled-quote rules	1	delete	exotic-edge	rare Windows quoting edge; the first case covers quoted paths	groups quoted paths and keeps backslashes literal

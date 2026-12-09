@@ -1,0 +1,4 @@
+apps/desktop/src/settings/DesktopSavedEnvironments.test.ts	DesktopSavedEnvironments	treats empty saved environment documents as empty	1	delete	trivial	empty document returns an empty registry and no secret	reads saved environment metadata
+apps/desktop/src/snapShot/CaptureShortcutConfig.test.ts		notices an optional include created while the diff is open	1	delete	exotic-edge	optional include created during the diff window; same stale check as edits after preview	does not overwrite edits made after preview
+apps/desktop/src/snapShot/CaptureShortcutConfig.test.ts		refuses a symlink retargeted since preview	1	delete	exotic-edge	symlink swapped between preview and apply; same stale check as plain edits	does not overwrite edits made after preview
+apps/desktop/src/snapShot/CaptureShortcutConfig.test.ts		preserves a UTF-8 BOM through preview and apply	1	delete	exotic-edge	UTF-8 BOM in a kdl config	reads without writing, then applies only the approved diff with a backup

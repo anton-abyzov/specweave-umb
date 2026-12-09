@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/ProviderFallbackWorker.test.ts	sweep over threads with nothing to do	opens no span per thread once each thread's way back is known	1	keep-unsure		Sweep cost guard overlapping the sweepCost run-read count; the per-thread span check is extra and may be the only tracing-overhead guard.	apps/server/src/orchestration-v2/ProviderFallbackWorker.sweepCost.test.ts ::  > a sweep over idle threads takes no lock and re-reads no thread

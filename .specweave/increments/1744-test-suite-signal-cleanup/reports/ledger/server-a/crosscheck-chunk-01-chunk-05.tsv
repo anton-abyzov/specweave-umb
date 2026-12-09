@@ -1,0 +1,4 @@
+file	title	occurrence	ledger	verdict_original	agree	note
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.limitReply.test.ts	completes a turn whose reply only talks about quotas	1	chunk-01.over-cut-review.tsv	delete	yes	Sample i=0. Quota-talking negatives are in isUsageLimitReply's kept table; non-limit reply to completed path runs in every adapter turn test
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	drops the patch for a rewrite too large to diff cheaply	1	chunk-02.over-cut-review.tsv	delete	yes	Extra sample i=5 to reach 3 rows. acpToolCallDiffPatch has no production caller; twin asserts the capped diff has no diffStr and carries the note
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	does not offer filtered monitor chatter	1	chunk-05.over-cut-review.tsv	delete	yes	Sample i=10. Offer evidence returns false whenever wake evidence does; twin asserts the same monitor-ended text false at the wake gate

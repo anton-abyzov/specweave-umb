@@ -1,0 +1,1 @@
+apps/web/src/nativeArtifacts.test.ts	nativeArtifactFromItem	drops a result whose link is not https	1	delete	duplicate	Same url rules asserted on isClaudeArtifactUrl.	accepts only the two claude.ai page forms, normalized

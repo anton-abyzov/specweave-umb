@@ -1,0 +1,4 @@
+infra/relay/src/Config.test.ts		rejects a grace override of %s minutes	1/row2	delete	each-row	-10 fails the same greater-than-zero check as 0	1/row1
+infra/relay/src/Config.test.ts		rejects a global tunnel cap of %s	1/row2	delete	each-row	-1 fails the same positive check as 0	1/row1
+infra/relay/src/admin/ConnectAdminQueries.test.ts	the Connect admin's read of the relay database	reads usage of an empty database as zeros for every window and week	1	delete	trivial	Zero rows give zero counts; the windowed usage test covers the counting code	1
+infra/relay/src/admin/usageWindows.test.ts	sign-ups counted from Clerk	is not complete when the activity read ends on people never seen active	1	delete	exotic-edge	Owner-only count flag for a rare Clerk read shape	says so when a read stops inside the windows

@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/ProjectCommands.test.ts	planProjectCommand	limits monograms to two graphemes	1	keep-unsure	heuristic	Display limit, but the only guard that grapheme counting (not code units) accepts Korean and Devanagari monograms	
+apps/server/src/orchestration-v2/ProjectionSettlement.test.ts		%s: a report that names a blocker marks the thread until someone writes	1	keep-unsure	heuristic	Blocker text heuristic, but the only SQL-vs-memory parity check that a user reply and a none. report clear it	
+apps/server/src/orchestration-v2/ProjectionSettlement.test.ts		%s: latest dependency report is summarized and clears on follow-up	1	keep-unsure	heuristic	reportedWait summary heuristic; only projection test that a follow-up clears it in both stores	

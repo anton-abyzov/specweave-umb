@@ -1,0 +1,2 @@
+apps/web/src/localApi.test.ts	LocalApi	uses the themed confirmation host when it is available	1	delete	mock-mirror	Asserts the mocked confirm host got the test's args; fail-closed test is the real gate	fails closed in a browser when no themed host is available
+apps/web/src/localApi.test.ts	LocalApi	delegates host capabilities and persistence to the desktop bridge	1	delete	mock-mirror	Asserts bridge mocks were called with the args the test passed; browser storage test keeps the settings round trip	persists client settings in browser storage

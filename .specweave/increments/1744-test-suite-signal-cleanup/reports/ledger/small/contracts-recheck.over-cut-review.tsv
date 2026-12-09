@@ -1,0 +1,7 @@
+packages/contracts/src/screenShareControlList.test.ts	screen control list name (1519)	reads a live state with or without the list	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings window capture	defaults capture off while keeping its feedback enabled	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ClientSettings window capture	accepts capture preference updates	1	delete	type-redundant		rejects a capture shortcut with no modifier
+packages/contracts/src/settings.test.ts	ClientSettings proactive panels	is opt-in and accepts client-local updates	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ClientSettings recording input overlays	defaults both overlays off and accepts independent opt-ins	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ClientSettings composer collapse	drops the retired blur trigger key	1	delete	one-off-fix		drops the retired sidebar v2 beta keys, resetting everyone to the default
+packages/contracts/src/settings.test.ts	ClientSettings external browser target	round-trips a browser profile target	1	delete	type-redundant		keeps unknown browser ids decodable for newer builds

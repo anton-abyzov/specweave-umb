@@ -1,0 +1,1 @@
+79-lib	apps/web/src/lib/transientSendRetry.test.ts	keeps a refusal from this machine's host	Named twin tests composerFailureText, a different function; the isThisMachine=true passthrough of hostSendFailureText (a real refusal not rewritten to a not-sent/maybe-sent claim) has no other guard

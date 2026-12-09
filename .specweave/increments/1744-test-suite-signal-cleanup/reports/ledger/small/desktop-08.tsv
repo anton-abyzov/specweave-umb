@@ -1,0 +1,7 @@
+apps/desktop/src/install/macSelfInstall.test.ts	copy	has every string, non-empty, in all nine languages with the same placeholders	1	delete	copy-style	Language coverage and placeholder check of UI wording; not behaviour	
+apps/desktop/src/install/macSelfInstall.test.ts	decideSelfInstall	lists the legacy names that the product name replaces	1	delete	trivial	Asserts a constant list; decideSelfInstall tests already use the legacy name	
+apps/desktop/src/ipc/methods/computerUse.test.ts	first-run resume marker	a second take returns nothing	1	delete	duplicate	Concurrent take test already allows exactly one winner	two windows asking at once get it once
+apps/desktop/src/ipc/methods/computerUse.test.ts	first-run resume marker	no marker returns nothing	1	delete	trivial	Empty-folder null return; the unreadable-marker test hits the same return	an unreadable marker is deleted and returns nothing
+apps/desktop/src/ipc/methods/keepAwake.test.ts	makeKeepAwakeController on battery (1457)	keeps holding on battery with Always	1	delete	duplicate	Always branch is also asserted in the any-window choice test	holds when any window's choice allows it
+apps/desktop/src/ipc/methods/notificationBadge.test.ts	alert owner	is nobody when no app window is open	1	delete	trivial	Empty-list null return for display-only alert owner	
+apps/desktop/src/ipc/methods/notificationBadge.test.ts	alert owner	is the oldest project window when the main window is closed	1	delete	duplicate	Main-closed branch is also asserted in answers each window for itself	answers each window for itself

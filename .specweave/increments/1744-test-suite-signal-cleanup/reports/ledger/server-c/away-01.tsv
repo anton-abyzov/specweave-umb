@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/away/AwayRunner.test.ts	awaySessionOf	reads a saved session and drops one it cannot read	1	keep-unsure	type-redundant	Mostly a schema decode, but the only guard that an unreadable saved session is dropped rather than crashing resume	
+apps/server/src/away/AwayIntents.layer.test.ts	an acting intent is settled only from state that reads	a thread whose launch here is in doubt leaves it acting, whatever it took	1	keep-unsure	duplicate	Overlaps the route case on an acting intent with an unresolved thread, but is the only check of the layer wiring continuation	an acting intent that launched a thread but took no project ends done
+apps/server/src/away/awaySleepSession.test.ts	handoffOffFor (#13)	reads the thread's mode, else the project's, else the default	1	keep-unsure		Decides which threads a lid close lists as having no copy on the target; precedence bug would mislabel them	

@@ -1,0 +1,5 @@
+apps/web/src/components/usage/usagePriceForm.test.ts	model price entry	rejects invalid required prices: %j	1/row2	delete	each-row	Blank string takes the same regex-reject branch as empty	1/row1
+apps/web/src/components/usage/usagePriceForm.test.ts	model price entry	rejects invalid required prices: %j	1/row5	delete	each-row	NaN fails the same regex as Infinity	1/row4
+apps/web/src/components/usage/usagePriceForm.test.ts	model price entry	rejects invalid required prices: %j	1/row7	delete	each-row	$2 fails the same regex as 0x10	1/row8
+apps/web/src/components/usage/usagePriceTable.test.ts	price table edits	handles an exact model ID named %s	1/row2	delete	each-row	toString takes the same own-property branch as constructor	1/row1
+apps/web/src/components/usage/usagePriceTable.test.ts	price table edits	does not let %s destinations block a valid edit elsewhere	1/row3	delete	each-row	Same unavailable-destination branch as the other reasons	1/row1

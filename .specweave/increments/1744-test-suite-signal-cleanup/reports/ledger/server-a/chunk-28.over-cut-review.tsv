@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/Orchestrator.migration.test.ts		links and unlinks a pull request through thread.metadata.update (#8160)	1	delete	type-redundant	Only decodes the command schema and reads the field back; no orchestrator fold runs	
+apps/server/src/orchestration-v2/OrphanedRuns.test.ts		needs a session this process holds open to call a run live but silent	1	delete	duplicate	Body identical to the line 128 test: same live state, same at(600), same null assertion	apps/server/src/orchestration-v2/OrphanedRuns.test.ts ::  > never settles a run this process still reads events for while its session is open
+apps/server/src/orchestration-v2/OrphanedRuns.test.ts		leaves the old finished-answer rule unable to close this orphan	1	delete	proof-harness	Asserts StaleRunWatchdog.staleFinishedRun ignores the orphan; documents why OrphanedRuns exists, guards no behaviour	

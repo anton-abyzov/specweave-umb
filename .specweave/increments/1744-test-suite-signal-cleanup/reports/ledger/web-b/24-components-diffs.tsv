@@ -1,0 +1,5 @@
+apps/web/src/components/diffs/DiffCommentAnnotation.test.tsx	DiffCommentAnnotation	renders the shared draft composer directly in the selected diff	1	delete	copy-style	Asserts class names, placeholder and button wording only	
+apps/web/src/components/diffs/DiffCommentAnnotation.test.tsx	DiffCommentAnnotation	renders a saved comment without a nested card or redundant range label	1	delete	copy-style	Static markup: classes, icon and label presence, no branch	
+apps/web/src/components/diffs/DiffCommentAnnotation.test.tsx	DiffCommentAnnotation	renders draft text owned by the annotation wrapper	1	delete	trivial	Passes text prop through to markup	DiffCommentAnnotation.test.tsx::lets a pull-request diff configure actions without replacing the composer
+apps/web/src/components/diffs/diffFileTree.logic.test.ts	diff tree reading order	places folders and files where their first diff appears	1	delete	copy-style	Asserts display order of tree rows, not data or gating	
+apps/web/src/components/diffs/diffFileTree.logic.test.ts	buildDiffFileTreeUpdates	produces nothing when the paths are unchanged	1	delete	trivial	Empty diff of equal inputs; no branch beyond the kept update tests	

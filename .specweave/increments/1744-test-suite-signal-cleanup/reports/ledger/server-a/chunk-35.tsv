@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/ProviderRuntimeRecoveryPerformance.test.ts		restart recovery scales with active threads, not settled history	1	keep-unsure		Opt-in STUDIO_BENCH_RECOVERY benchmark matrix; documented performance guard, skipped in CI by design	

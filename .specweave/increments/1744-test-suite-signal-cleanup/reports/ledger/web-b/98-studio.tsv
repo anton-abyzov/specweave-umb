@@ -1,0 +1,8 @@
+apps/web/src/studio/coordinatorProgress.test.ts	coordinatorProgress	answers a send at once, before the provider has written anything	1	delete	duplicate	Same Starting the coordinator label as the continuation test asserts	names an automatic continuation after a limit instead of a new message
+apps/web/src/studio/coordinatorProgress.test.ts	formatProgressElapsed	counts seconds, then minutes	1	delete	copy-style	Elapsed-time text format only	
+apps/web/src/studio/coordinatorQuestionAnswers.test.ts	questionAskerLabel	names the coordinator, else the thread, never the person	1	delete	copy-style	Display label wording for the asker	
+apps/web/src/studio/coordinatorRunningModel.test.ts	coordinatorModelDisplay	follows the thread itself before its runs are loaded	1	delete	duplicate	Thread-model fallback already shown by the Copilot display cases	shows what the coordinator is on, not a guess about its next turn
+apps/web/src/studio/copyProgress.test.ts	copy progress phases	names each phase by the machine doing it	1	delete	copy-style	Phase label wording only	
+apps/web/src/studio/copyProgress.test.ts	copy speed and time left	rounds the time left so it does not flicker	1	delete	copy-style	Time-left text wording and rounding polish	
+apps/web/src/studio/copyRoute.test.ts	the route a copy took	names the local network, Connect, or both	1	delete	copy-style	Route label wording only	
+apps/web/src/studio/duplicateProjectLink.test.ts		skips two single copies on other machines, and two linked projects	1	delete	duplicate	Two linked projects skip already covered	offers two unlinked copies to join one linked project, and skips two linked projects

@@ -1,0 +1,6 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/device/DeviceHubOperations.test.ts	simulatorModels	returns no models for output it cannot read	1	delete	type-redundant	Option decode of simctl JSON already yields an empty map; only feeds an optional 3D frame model	
+apps/server/src/device/DeviceActions.test.ts	runDeviceAction	maps shared text sizes onto Android font_scale	1	delete	trivial	Constant text-size lookup; adb argument shape is already checked by the rotation test	rotates emulators through the accelerometer and physical devices through the lock
+apps/server/src/device/DeviceActions.test.ts	runDeviceAction	fails clearly when the helper is missing	1	delete	type-redundant	The nullable helper type forces the null branch; only checks an error tag and message for a bundled helper	
+apps/server/src/device/DeviceService.test.ts		publishes update detail for the correct host	1	delete	trivial	Pass-through of a progress phase string into host status; no user stops work over a missing progress line	
+apps/server/src/device/LocalDeviceHost.test.ts	Android SDK availability	reports an absent SDK without running or installing tools	1	delete	duplicate	Same no-SDK branch and text as the Android setup codes test, which also checks the codes	tells a missing Android Studio from a missing SDK

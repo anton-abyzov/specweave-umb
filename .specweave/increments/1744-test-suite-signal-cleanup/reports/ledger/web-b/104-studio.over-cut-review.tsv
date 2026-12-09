@@ -1,0 +1,2 @@
+apps/web/src/studio/projectUsageInsights.test.ts	model names	normalizes %s to %s	1/row6	delete	each-row	Dated snapshot suffix takes the same branch as the kept dated row	1/row3
+apps/web/src/studio/projectUsageModel.test.ts	project usage model	maps Studio drivers to the CLI they run	1	delete	duplicate	Pass-through rows; claude and ACP mapping covered by harness names and the provider rows case	names the ACP instance %s as %s

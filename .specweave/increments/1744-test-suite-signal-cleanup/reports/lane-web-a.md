@@ -4,15 +4,15 @@ Audited commit `529580a60` of `anton-abyzov/specwithcode`. PR: https://github.co
 
 | | Before | After |
 |---|---|---|
-| Test files | 604 | 557 |
-| Static cases | 6,733 | 4,777 |
-| Executed (inventory estimate) | 7,451 | 5,294 |
+| Test files | 604 | 564 |
+| Static cases | 6,733 | 5,129 |
+| Executed (inventory estimate) | 7,451 | 5,716 |
 
 Executed counts from CI and wall seconds: not measured separately (inventory estimates only; see the CI run on the branch).
 
-Applied deletes by category: copy-style 1,047, duplicate 342, trivial 165, exotic-edge 99, mock-mirror 95, each-row 82, one-off-fix 42, heuristic 6, source-grep 4, type-redundant 2, stale 2. 47 whole files went. By hand: 52 trim rows, 1 fold (`ThreadPlanReview` reviewSummary unit test), 2 fix rows (`documentReadability` no wall clock, `ProjectWorkspace.updateSend` fake timers). 10 keep-unsure rows.
+Applied deletes before the addendum re-check: copy-style 1,047, duplicate 342, trivial 165, exotic-edge 99, mock-mirror 95, each-row 82, one-off-fix 42, heuristic 6, source-grep 4, type-redundant 2, stale 2 (1,848 deletes remain applied after the 373 holds). By hand: 52 trim rows, 1 fold (`ThreadPlanReview` reviewSummary unit test), 2 fix rows (`documentReadability` no wall clock, `ProjectWorkspace.updateSend` fake timers). 10 keep-unsure rows.
 
-Held: 334 rows in `ledger/web-a/chunk-NN.over-cut-review.tsv` (not applied; T-12 clears them).
+Addendum re-check (December 9, 2026, four over-cut patterns): 373 of the 2,221 delete rows were moved out of the PR into `ledger/web-a/chunk-NN.addendum-hold.tsv` (original rows in `*.pre-addendum`). Held for the over-cut review: 334 rows in `ledger/web-a/chunk-NN.over-cut-review.tsv` (not applied; T-12 clears them).
 
 Cross-check (10 readers, ~10% of deletes each): agreement 93-100% per group; 5 reversed rows were removed from the ledgers before applying (`useConversationFollow` resize, `settingsScopeAxis` unavailable scope, `BrowserLinkTargetSetting` reset, `UsageLimitRecoveryBanner` excluded row, `MachineColor` no nickname).
 

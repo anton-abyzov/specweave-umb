@@ -1,0 +1,9 @@
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	drops lone surrogates	1	delete	exotic-edge	Lone surrogates in a page title; sanitize is already covered by the table and idempotent test	
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	composes characters that invisible characters separated	1	delete	exotic-edge	Rare combining sequence trick; same NFKC step as the fullwidth test	normalizes with NFKC before stripping, so fullwidth separators are caught
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	resolveArtifactAppName	compares taken names composed	1	delete	exotic-edge	Composed vs decomposed taken name; fold path is covered by the case-insensitive counter test	counts up from 2 to keep names unique, case-insensitively
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	resolveArtifactAppName	uses the look-alike suffix	1	delete	trivial	Asserts one constant string	
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	%j -> %j	1/row6	delete	each-row	Same sanitize branch as the surviving row	1/row5
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	%j -> %j	1/row10	delete	each-row	Same sanitize branch as the surviving row	1/row9
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	%j -> %j	1/row12	delete	each-row	Same sanitize branch as the surviving row	1/row11
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	%j -> %j	1/row17	delete	each-row	Same sanitize branch as the surviving row	1/row11
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	%j -> %j	1/row20	delete	each-row	Same sanitize branch as the surviving row	1/row18

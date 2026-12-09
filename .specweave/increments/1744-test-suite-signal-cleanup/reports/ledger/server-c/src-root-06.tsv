@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/ws.shellResume.test.ts	shellResumeSequence	gives a client that holds nothing the snapshot	1	keep-unsure		Only guard that a client at sequence 0 gets a snapshot, not an event replay without one (lost shell state); one-line helper.	
+apps/server/src/wsServerRpcGroup.test.ts	the group /ws serves (1550 AC-05)	is the group ws.ts hands to the RPC server	1	keep-unsure	source-grep	Source grep, but the only guard that ws.ts serves the middleware group the server: id refusal relies on; kept until a behavioural ws test replaces it.	
