@@ -44,15 +44,16 @@ Risks: the owner's own posts are the engine and did not happen twice before, so 
 ## Decisions
 
 ### Asked
+- D-03 Launch date → as soon as the app says Persi, no fixed date (owner, December 9, 2026). persi.dev is not a gate.
+- D-04 Hook → "Your coding agents, on all your machines, from your phone." (owner, December 9, 2026).
+- D-10 Who posts → an agent posts the text the owner approved; Show HN optional and in his own words (owner, December 9, 2026).
 - D-01 Every public post, reply, DM, comment or launch submission needs the owner's yes, one per item; no new spend (owner, December 9, 2026).
 - D-02 Never say the product started from or was built on T3 Code; never imply token resale (owner rules).
 ### Defaulted (change any before sw-do)
-- D-03 Launch date → Tuesday, January 12, 2027, as Persi; put to the owner on a card.
-- D-04 Hook → candidate C in `reports/drafts.md` (review round 1); put to the owner on a card.
 - D-07 Product Hunt → dropped; Show HN optional and only in the owner's own words.
 - D-08 Ship log → starts on launch day, three posts a week.
 - D-09 Install line on launch day → `specwithcode.com/install.sh` unless a persi.dev one exists.
-- D-05 Targets → three cases in `reports/strategy.md` section 5 (base 45 to 60 by January 19); pivot rule at under 60 stars and under 800 visitors; 1,000 stays the goal with no date.
+- D-05 Targets → three cases in `reports/strategy.md` section 5 (base 45 to 60 a week after launch); pivot rule at under 60 stars and under 800 visitors; 1,000 stays the goal with no date.
 - D-06 Paid test of up to $2,150 (1592) → not run before the January 19 checkpoint.
 ### Open
 - none
@@ -98,3 +99,6 @@ Risks: the owner's own posts are the engine and did not happen twice before, so 
 
 ### T-13 persi.dev production cutover
 - AC: AC-03 | Files: repositories/anton-abyzov/persi-site/DEPLOY.md, .specweave/increments/1741-persi-star-growth-playbook/reports/launch-log.md | Test: curl -sI https://persi.dev/ answers 200 from the new site after the owner's yes on the preview; the old pages 301 to their new addresses; the install line printed in the README still returns the script. This is rebrand stage 2 work with no owner yet; it is listed here so the launch gate has one, and moves to the stage 2 increment when that exists
+
+### T-14 Capture for the chosen hook
+- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/assets/readme/hero.webp, repositories/anton-abyzov/specwithcode/assets/readme/hero.mp4, .specweave/increments/1741-persi-star-growth-playbook/reports/capture.md | Test: a real 15-second run shows a thread started on the phone running on a Mac with a second machine listed; recorded on the Persi build
