@@ -1,15 +1,18 @@
 {
   "id": "1729-machine-repository-resolution",
   "uuid": "244734d8-d093-47c2-a2e8-404c458d5ffc",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T04:47:36.203Z",
-  "updated": "2026-12-09T06:49:08.422Z",
-  "lastActivity": "2026-12-09T06:49:08.422Z",
+  "updated": "2026-12-09T07:45:16.996Z",
+  "lastActivity": "2026-12-09T07:45:16.996Z",
   "title": "Resolve project repositories on each machine",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-09T07:45:16.992Z",
+  "approvedAt": "2026-12-09T07:45:16.996Z"
 }
