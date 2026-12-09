@@ -10,60 +10,61 @@ Today there is no way to do this. Evidence (specwithcode `origin/main` `99a32f4a
 - **Another account cannot be a client of his machine, by design.** A machine mints a Connect session only when the proof's `sub` is its linked account (`apps/server/src/cloud/CloudLink.ts:1892`). Increment 1736 (decision A, December 9, 2026) keeps one instance per Connect account and rejects a guest seat: hiding rows inside one instance stops no terminal, agent or file read.
 - **The only cross-account path hands over the whole machine.** A join line gives the redeemer every standard scope plus `access:write`, `fleet:update` and `fleet:skills` (`apps/server/src/fleet/fleetRedemption.ts:24-29`), and the redeem checks no account.
 - **A plain folder copy leaks.** Its default selection sends the repository, tracked, untracked and ignored data (`apps/server/src/fleet/folderTransfer/classify.ts:26-31`). The content check reads only the first 64 KB of at most 2,000 untracked files and never a tracked file (`apps/server/src/handoff/snapshotSecrets.ts:3-8`). `.mcp.json` and `.claude/settings.local.json` are not on the secret path list (`apps/server/src/workspace/WorkspaceSensitivePaths.ts:415`).
-- **A project is more than its folder.** Memory lives in the app database, not in the folder, so Git does not carry it. Goal and instructions live in the project record. Threads live in the database and are never redacted. Connections keep their values in the machine's secret store.
-- **The relay stores no files.** Its bindings are a database, queues, DNS and tunnels (`infra/relay/src/worker.ts:183-211`). Delivery while the owner's machine is off would be new storage and new spend.
+- **A project is more than its folder.** The app's project memory lives in its database, so Git does not carry it. Goal and instructions live in the project record. Threads live in the database and are never redacted. Connections keep their values in the machine's secret store.
+- **A provider reads a project's own settings and hooks by itself.** Claude threads start with `settingSources: ["user", "project", "local"]` unless `noShell` is set (`apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts:1347`), so a tracked `.claude/settings.json` hook in a received folder would run in her first thread.
+- **The relay stores no files.** Its bindings are a database, queues, DNS and tunnels (`infra/relay/src/worker.ts:183-211`).
 - **No principal exists for another person.** Principals are `device` or `coordinator` (`packages/contracts/src/auth.ts:405-408`).
 
-Design, options compared and diagrams: `reports/project-share-design.md`.
+Design, options compared, diagrams and the phase 2 design: `reports/project-share-design.md`.
 
 ## Scope
 
-In:
-- A share package: an owner-approved, frozen, filtered copy of one project, signed by the owner's machine.
-- Phase 1, no auth change: "Share project…" writes the package to a file; "Import shared project" on the other person's machine creates her own independent project from it. Updates and returned changes travel the same way, or through Git when she has access to the repository.
-- Phase 2, an auth change that needs Anton's approval: shares bound to the other person's Connect account. An invite code, an approval on the owner's machine, her machine pulling frozen package versions from the owner's machine, an update notice and revoke.
-- A Sharing list (who has what, which version, revoke) and a guide.
+In (phase 1, no auth change):
+- A share package: an owner-approved, frozen, filtered and checked copy of one project, signed with a key made for that share.
+- "Share project…" writes the package to a file. "Import shared project" on the other person's machine creates her own independent project from it.
+- Updates from the owner and changes sent back by her travel as further packages, or through Git when she has access to the repository.
+- A trust step on the receiving side, a Sharing list and a guide.
 
 Out:
-- Any session, seat, role or read access for another account on the owner's machine (1736 decision A, 1296 guest session). The share route serves only frozen package bytes.
+- Shares bound to the other person's Connect account (invite code, approval, pull, update notice, revoke). This is phase 2, an auth change. It is designed in the report and becomes its own increment once Anton answers D-01.
+- Any session, seat, role or read access for another account on the owner's machine (1736 decision A, 1296 guest session).
 - Linking the two copies, live two-way sync, shared threads or a shared coordinator.
 - Thread history, transcripts and attachments in a package.
-- Returned changes sent over the network into the owner's machine (phase 3, a follow-up after phase 2 is accepted). In this increment they come back as a file or a Git branch.
-- Hosted storage for packages, so delivery while the owner's machine is off (new spend, not proposed).
+- Hosted storage for packages (D-10).
 - Managing repository collaborators on GitHub or another host from the app.
 - The controlled machine role (1388), joining machines across accounts (1296), anonymous artifact share links and their viewer (1747), Team plans and seats (0897), mobile apps.
 - Personal assistant projects. They are never shared.
 
 ## Acceptance Criteria
 
-Phase 1: share package by file
+Export
 
-- [ ] AC-01: "Share project…" on a project opens a review that lists, per category, what will travel: project title, icon, goal and instructions; each repository (with a choice per repository); increments, reports and artifacts; memory files; connection names. The owner picks, sees the file count and size, and must confirm before anything is written. A personal assistant project has no such action and the server refuses it.
-- [ ] AC-02: Repository content in a package is taken only from Git at the commit shown in the review. Untracked, ignored and rebuildable files, `.git/config`, hooks, stashes, worktrees and other branches never travel. Default is the files of that commit with no history. "Include history" is a separate choice that runs the content check over every commit it would send. A repository with a remote can travel as a reference instead (its credential-free URL and commit): the review then states that the other person needs her own access to that repository and that everything tracked there, history included, is hers to read once she has it.
-- [ ] AC-03: Memory is opt-in per file, none ticked by default. Files marked local-only and files the memory secret scan flags are not offered. The review warns that notes can describe where credentials are kept even when they hold none.
-- [ ] AC-04: Never in a package, whatever is ticked: the secret store, provider sign-ins, settings and per-project overrides, Google account bindings, connection values, files matching the secret path rules or the project's own `secretFiles`, `.mcp.json`, `.claude/settings.local.json`, `.env*`, thread history, attachments, routines, grants, link members, other projects, and any absolute path, environment id, machine name or account id of the owner.
-- [ ] AC-05: Every file that travels is content-checked in full, tracked files included, with the union of the app's secret patterns. A hit shows the file, line number and kind, never the value, and blocks the export until the owner removes the file from the share or confirms that one hit. A file that could not be checked blocks too. The export result says what was checked and never claims the package holds no secret.
-- [ ] AC-06: The package is one file with a manifest (format version, share id, version number, the owner's chosen display label, a SHA-256 per entry) signed by a key of the owner's machine. The owner may set a passphrase that encrypts it. A package with planted secrets of each kind in tracked files, memory, history and config, and with the owner's home path in a tracked file's content left alone but in no manifest field, passes its test only when every planted item is blocked or absent.
-- [ ] AC-07: "Import shared project" on another machine verifies the signature and every hash, shows who it says it is from (the label, marked "not verified" in phase 1), what it contains and its size, and asks for a folder. It refuses an existing non-empty folder, entries outside the target, symbolic links, more than 20,000 files or 512 MB, and an unknown format version. The result is her own project with a new id, not linked to anything.
-- [ ] AC-08: A received project is untrusted until she says otherwise. Until "Trust this project" is confirmed, the app runs none of its scripts, worktree setup, hooks, mods or connection definitions, and does not install its pages as apps. Received instructions and memory are shown for review before the first thread and are marked as received in thread context. Received files are marked in the knowledge index. The project starts with the personal assistant kept out.
-- [ ] AC-09: A later version of the same share (same share id, same signing key, higher version) imports as an update: repository content arrives on a branch named `swc/shared/<label>/v<N>` and never moves her branches; memory merges three ways against the last received version, her text wins and a conflict is kept as a separate file; goal and instructions show a diff she accepts or declines. A package with the same share id and another key is refused.
-- [ ] AC-10: She can send changes back as a return package made with the same filter and checks. On the owner's machine it imports only as a proposal: a branch `swc/from-share/<label>/…` and memory files as proposals beside his own. Nothing merges, runs or reaches a thread's context before he accepts it.
-- [ ] AC-11: Every share, export and import is in a Sharing list with the label, what was included, the version and date. The list says plainly that a copy already given cannot be taken back.
+- [ ] AC-01: "Share project…" opens a review that lists what will travel, by category and by file: project title, icon, goal and instructions; each repository (a choice per repository); increments; agent instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`); app memory; connection names. Under `.specweave/` only an allowlist travels: `increments/` and `docs/`. Reports and artifacts that Git ignores are listed as left behind and can be ticked one by one. Everything else there (state, logs, metrics, backups, scratch, handoffs, tmp, cards, `_abandoned`, `design/`, `project/hub.json`) is listed as left behind. From the project record only title, icon, goal and instructions travel; every other workspace setting stays. The owner sees the file count and size and must confirm before anything is written. A personal assistant project has no such action and the server refuses it. A project folder with no Git repository is shared through the same categories and checks, file by file. A project with no folder shares only its title, icon, goal, instructions and ticked memory.
+- [ ] AC-02: Repository content is built from the raw blobs of the one commit shown in the review, with no Git attributes, filters, `export-subst` or replace objects applied. Untracked and rebuildable files, `.git/config`, hooks, stashes, worktrees, other branches, tags and notes never travel. Symbolic links and submodules are not carried and are listed as left behind. A path whose attributes name a filter (git-crypt, transcrypt, LFS) is listed and left out unless the owner ticks it. Default is the files of that commit with no history.
+- [ ] AC-03: "Include history" is a separate choice. It sends one ref at the reviewed commit, runs the path rules and the content check over every tree and every commit and tag message it would send, and shows the distinct author names and addresses in the review. A hit offers "send without history". A repository with a remote can travel by reference instead (an https or scp-style URL with no user part, and the commit): the review then states that the other person needs her own access on the host and that everything tracked there, history included, is hers to read once she has it.
+- [ ] AC-04: Unticked by default and offered one by one, with a warning that notes can say where credentials are kept without holding one: app memory files, `.specweave/memory/**`, `.specweave/skill-memories/**` and `.specweave/reports/threads/**`. Memory files marked local-only or flagged by the memory secret scan are not offered.
+- [ ] AC-05: Never in a package, whatever is ticked: the secret store, provider sign-ins, settings and per-project overrides, project scripts kept in the project record, Google account bindings, connection values, files matching the secret path rules or the project's own `secretFiles`, `.env*`, agent and editor config that can run code or hold values (`.claude/**`, `.codex/**`, `.cursor/**`, `.gemini/**`, `.agents/**`, any `mcp.json` or `.mcp.json`, `opencode.json*`, `.vscode/**`, `specweave-studio.json`), `*.har`, packet captures, shell history files, `.specweave/state/**`, `.specweave/logs/**`, `.specweave/metrics/**`, thread history, attachments, routines, grants, link members and other projects. The manifest and every other field the app writes hold no absolute path, environment id, machine name or account id of the owner.
+- [ ] AC-06: Everything that travels is checked in full on the exact bytes written into the package: every file, the title, goal and instructions, ticked memory, and commit messages when history is sent. The patterns are the union of the app's three secret pattern sets plus URLs with a password, JWTs, webhook URLs and further token formats. A hit shows the place, line number and kind, never the value, and blocks the export until the owner removes that item or confirms that one hit. A file that cannot be checked as text (images, audio, video, PDF, archives, office files, other binaries) or cannot be read is unticked by default and listed by name as "not checked". The result says what was checked and never claims the package holds no secret.
+- [ ] AC-07: The review also reports, without blocking, where tracked text names the owner's home folder, OS user, host name, machine names or Git addresses, and states that tracked files travel as written.
+- [ ] AC-08: The package is one file with a manifest (format version, a random 128-bit share id, version number, the owner's chosen display label, the source commit of each repository, a SHA-256 per entry), signed with a key made for that share and never a device or fleet key. A passphrase is optional. A test plants one secret per pattern family in a tracked file, in memory, in history, in a commit message, in goal text, in `.mcp.json`, in `.claude/settings.local.json`, in a `secretFiles` path, in a `.gitmodules` URL, behind a git-crypt style filter and in a zipped report, plus an `export-subst` file; with no confirmations, every planted item is blocked, absent or listed as not checked. A second case confirms one hit and exactly that item travels.
 
-Phase 2: shares bound to a Connect account (auth change, behind D-01)
+Import
 
-- [ ] AC-12: The owner invites with a one-time code (8 characters, 10 minutes, 5 misses lock it). The other person enters it in her own app, signed in to her own Connect account. The owner's machine then shows an approval with her account as attested by the relay, a "Different Connect account" mark and three words that match the ones on her screen. Nothing is granted before the owner approves. Decline and expiry grant nothing and say so on her side.
-- [ ] AC-13: The relay attests identity and holds the share record (owner account, recipient account, owner machine, share id, state). No relay response contains a credential that a machine accepts, and the relay never receives package bytes.
-- [ ] AC-14: Her machine pulls package versions from the owner's machine over a route that answers only a request proved with the key approved in AC-12 and a fresh relay attestation for a share that is not revoked. The route serves only frozen package files from the app's data folder. It mints no session and carries no scope: a test walks every method in `CLIENT_GUARDED_RPC_SCOPES`, every MCP tool and every other HTTP route with the share proof and each is refused.
-- [ ] AC-15: The owner publishes a new version with the same review as AC-01 to AC-05. Her app shows "Update available" and applies it as in AC-09. When the owner's machine is off she is told so and the pull retries; nothing else is offered.
-- [ ] AC-16: Revoke on the owner's machine takes effect at once on that machine: the share route refuses the key even when the relay cannot be reached. Her copy stays and is marked "Sharing ended". The owner's Sharing list reminds him to remove her repository access on the host if he gave it.
-- [ ] AC-17: Failed proofs are rate limited per share and per address, and logged without the code or proof. Team rules that turn off Connect reach turn off shares too.
-- [ ] AC-18: Manual acceptance on two real Connect accounts and two machines: invite, approve, pull, update, revoke, with a transcript of what each side saw and a check that the recipient's machine holds nothing the review did not list.
+- [ ] AC-09: "Import shared project" verifies the signature and every hash, shows who it says it is from (the label, marked "not verified"), what it contains and its size, and asks for a folder. It refuses: an existing non-empty folder; entries outside the target; symbolic links, hard links, special files and submodule entries, also inside a history bundle; any path segment that is or folds to `.git`; device names; two entries that collide on the target volume; more than 20,000 files or 512 MB after unpacking, counted while unpacking and before anything is written past the limit; an unknown format version. The import shows the share key's fingerprint, which the sender can read out, and pins it for later versions. The importer creates the repository itself with a fresh config, hooks off, and one first commit that records the source commit. It does so for a folder that had no Git repository too, so updates work the same way for every project. The result is her own project with a new id, linked to nothing, and a key pair of her own for this share.
+- [ ] AC-10: A received project is untrusted until she confirms "Trust this project". Before that the app starts no thread or terminal in it, runs no script, worktree setup or submodule step, reads no `specweave-studio.json`, connection config, agent config or project skills from its folder, delivers none of its goal, instructions or knowledge into any context, installs none of its pages as apps and keeps its files out of the knowledge index. The trust review shows the received goal, instructions, memory and agent instruction files in full and lists every hook, script and agent config file found in the folder, which matters for a repository she cloned by reference. A test plants a `.claude/settings.json` hook and a `.mcp.json` server in an untrusted project and a `.agents/skills` skill in an untrusted project, and no provider adapter, skill scan, connection discovery or context delivery loads them. The project starts with the personal assistant kept out.
 
-Both phases
+Updates and returns
 
-- [ ] AC-19: A guide, "Share a project with someone", covers both sides, what travels, what never does, what the app cannot control (a host's repository access, a copy already given) and how to end sharing. It shows no real email address or account id.
-- [ ] AC-20: New strings are in every catalog, files stay under 1,500 lines, and the app's CI checks pass.
+- [ ] AC-11: A later version of the same share (same share id, same signing key, higher version) imports as an update. Repository content arrives as a commit on `swc/shared/<shareId>/v<N>` whose parent is the commit she received for the previous version, so she merges it without special flags, and her branches never move. A package with the same share id and another key is refused.
+- [ ] AC-12: Memory in an update merges against the bytes last received, kept per share in her data folder. A file missing from the new version never deletes hers. A file with no base, and every index or core memory file, arrives as a proposal. A clash leaves her file unchanged and writes the incoming text beside it. Goal and instructions show a diff she accepts or declines.
+- [ ] AC-13: She can send changes back as a return package made with the same selection and checks, signed with her key for the share and naming the version it is based on. On the owner's machine the first return from a key asks him to confirm three words with her; later returns must use that key. A return for an unknown share id or key is not imported.
+- [ ] AC-14: A return is only a proposal on the owner's machine: a commit on `swc/from-share/<shareId>/r<N>` parented on his own source commit (refused when he no longer has it), and memory files as proposals beside his own. He reviews it as a diff without a checkout; the review lists changes to hooks, scripts and agent or editor config first. The app starts no thread or worktree on such a ref and runs no setup for it until he accepts. Nothing merges or reaches a thread's context before that.
+- [ ] AC-15: Every export, import, update and return is in a Sharing list with the label, what was included, the version and date. The list says plainly that a copy already given cannot be taken back, and links to 1747's artifact link list on `/gallery`.
+
+Both sides
+
+- [ ] AC-16: A guide, "Share a project with someone", covers both sides, what travels, what never does, what the app cannot control (a host's repository access, a copy already given, text that names his machine) and how to stop. It shows no real email address or account id.
+- [ ] AC-17: New strings are in every catalog, no file passes 1,500 lines, team rules that place a hold refuse an export, and the app's CI checks pass.
 
 ## Approach
 
@@ -71,46 +72,44 @@ Both phases
 
 **Options compared** (detail in the report):
 
-| Option | Auth change | Passes the four limits | Verdict |
-|---|---|---|---|
-| A. Copy by file (phase 1) | None | Yes | Build first |
-| B. Git clone of a shared repository | None in the app | Yes, but the app cannot filter tracked files or history, and Git carries no memory, goal or instructions | Part of the package as "repository by reference" |
-| C. Account-bound share, pull of frozen versions (phase 2) | Yes: relay record, new narrow route | Yes | Recommended after A |
-| D. Live sync, linked copies across accounts | Yes, large: a peer route and merge between two owners | No: linking merges memory both ways under same-owner trust | Rejected |
-| E. Shared or read-only role on the owner's machine | Yes, largest | No: an other-account session on his machine | Rejected by 1736 |
-| F. Hosted package storage | Yes, plus new spend | Yes | Not proposed; only if offline delivery is wanted |
-
-The four limits: no other-account session on the owner's machine; no all-projects grant on hers; no link and no automatic merge; no relay byte storage.
+| Option | Auth change | Verdict |
+|---|---|---|
+| A. Copy by file (this increment) | None | Build first |
+| B. Git clone of a shared repository | None in the app | Inside A as "repository by reference": the app cannot filter tracked files or history, and Git carries no app memory, goal or instructions |
+| C. Account-bound share, pull of frozen versions (phase 2) | Yes: relay record, one narrow route | Recommended after A, as its own increment |
+| D. Live sync, linked copies across accounts | Yes, large | Rejected: linking merges memory both ways under same-owner trust |
+| E. Shared or read-only role on the owner's machine | Yes, largest | Rejected by 1736 |
+| F. Hosted package storage | Yes, plus new spend | Not proposed (D-10) |
 
 **Files, in order** (all under `repositories/anton-abyzov/specwithcode/`):
 
-1. `packages/contracts/src/projectShare.ts`: manifest, categories, review result, import result, share record.
-2. `apps/server/src/project/share/`: `shareSelection.ts` (what may travel; reuses `isSecretLikeProjectPath`, `isUntrackedSecretConfigPath`, the project's `secretFiles`, `localOnlyMemorySet`), `shareContentCheck.ts` (full-file check over the union of `memorySecretScan.ts`, `folderTransfer/secretContent.ts` and `connections/config.ts` patterns), `sharePackage.ts` (write, sign, optional passphrase), `shareGit.ts` (`git archive` of one commit, or a bundle after the history check; never the working folder), `shareImport.ts` (verify, limits, new unlinked project), `shareUpdate.ts`, `shareReturn.ts`, `shareTrust.ts`.
-3. A create-only migration for `project_shares` and `project_share_versions`; frozen packages under the data folder, not the project folder and not attachments.
-4. RPC methods for review, export, import, update, return and the Sharing list, each added to the authorization and instrumentation maps.
-5. Web: `apps/web/src/components/project/share/` (review, import, trust, Sharing list).
-6. Phase 2 only: `infra/relay/src/shares/` (invite codes, share records, attestation), `packages/contracts/src/relay.ts`, `apps/server/src/project/share/shareRoute.ts` (the pull route, in its own module, registered beside the other signed routes), `shareApproval.ts`, `sharePull.ts`.
+1. `packages/contracts/src/projectShare.ts` and `projectShareRpc.ts`: manifest, categories, review, import and return results; the RPC group, merged in `packages/contracts/src/rpc.ts` with one line.
+2. `apps/server/src/project/share/`: `shareSelection.ts` (categories and path rules; reuses `isSecretLikeProjectPath`, `isUntrackedSecretConfigPath`, the project's `secretFiles`, `localOnlyMemorySet`), `shareContentCheck.ts` and `sharePatterns.ts`, `shareGit.ts` (`git ls-tree` and `cat-file` of one commit with `GIT_NO_REPLACE_OBJECTS`, as `apps/server/src/fleet/handoffGit.ts:162` does; a single-ref bundle for history), `sharePackage.ts`, `shareImport.ts` (reuses `fleet/folderTransfer/paths.ts` and `safeGitConfig.ts`), `shareUpdate.ts`, `shareMemoryUpdate.ts`, `shareReturn.ts`, `shareTrust.ts`.
+3. The trust gate at each place that runs or reads project content: thread start for every provider adapter (`apps/server/src/orchestration-v2/Adapters/*AdapterV2.ts`; Claude reads project settings unless `noShell`, Cursor always does at `CursorAdapterV2.ts:320-344`), worktree setup (`GitVcsDriverCore.ts`), `StudioProjectFileLoader.ts`, project skills (`ProjectSkillsService.ts`), native connection discovery, `ProjectContextDelivery.ts`, the knowledge sources and artifact app install. Blocking thread start is the main gate; the others keep the app's own features from reading the folder.
+4. A create-only migration, numbered at implementation time (082 or later; 1747 takes 081), registered in `apps/server/src/persistence/Migrations.ts`. Frozen packages and base stores live under the data folder, not the project folder and not attachments.
+5. RPC handlers, added to `RpcAuthorization.ts`, `observability/RpcInstrumentation.ts` and `apps/server/src/server.ts` with one line each.
+6. Web: `apps/web/src/components/project-share/` and strings in `apps/web/src/i18n/phrases/projectShare/`.
 7. `docs/user/share-a-project.md`.
 
 **Key decisions.**
-- The pull route serves frozen files only. A bug in it can expose what the owner already approved and nothing else. It is not an RPC, not an MCP tool and mints no session.
-- Keys stay the credential and the relay attests identity only, as 1296 D-01 and AC-08 set out. This increment builds the code and attestation for shares; 1296 keeps machine joins.
-- Tracked files are checked in full. The existing 64 KB, untracked-only check is not enough for content going to another person.
-- The receiving side treats the package as untrusted content from the internet: instructions and memory are prompt injection paths, and scripts, hooks and connection definitions are code. The same applies to a return package on the owner's side.
-- Revoking ends updates. It cannot recall a copy, and the app says so.
+- The check runs on the bytes that ship. Building from raw blobs keeps Git filters from decrypting or fetching anything and keeps `export-subst` from writing addresses into files.
+- Agent and editor config never travels, so a package cannot bring a hook or a server definition. Agent instruction files do travel, visibly: without them the project is not the project. This differs from 1388 AC-09, which leaves instruction files and `.specweave/` out because its recipient is a machine that runs the owner's work.
+- An untrusted project gets no thread at all. One gate at thread start is simpler to prove than a separate switch per provider, and it also covers a repository she cloned by reference.
+- A return package is untrusted on the owner's side in the same way, held to a ref that nothing runs on.
+- Stopping means no further versions. A copy cannot be recalled, and the app says so.
 
 **Seams with other increments.**
-- 1736: unchanged. On one computer, each person still has her own OS user and instance; a share then moves the project between the two instances like between two computers.
-- 1747: owns anonymous, revocable snapshot links for single artifacts and the viewer policy for pages that are not yours. 1749 owns account-bound shares of a whole project. They share no table and no route; the Sharing list shows both kinds, and pages inside a received project open under 1747's untrusted policy once it ships (until then they open only after "Trust this project").
-- 1388 (paused): its AC-09 unlinked export is covered here for any recipient. 1388 keeps the controlled machine role. Whether to close or narrow 1388 is Anton's call (D-04).
-- 1296 (paused): its join code, three words and relay attestation are reused in design for shares only. Its guest session is not built here.
+- 1736: unchanged. On one computer, each person has her own OS user and instance; a share moves the project between the two instances as between two computers.
+- 1747 (confirmed with its thread, December 9, 2026): owns anonymous bearer links for one frozen artifact, its own table (migration 081) and routes, and the untrusted page policy. 1749 owns shares of a whole project. No shared table or route. Pages inside a received project use 1747's untrusted policy once it merges. 1747's snapshots live in the app home, so a package never carries them.
+- 1388 (paused): its export differs (see Key decisions). If D-01 is A, 1749 supersedes 1388 AC-09: when 1388 resumes it reuses `project/share/` with its own denylist as a preset. 1388 itself stays paused.
+- 1296 (paused): nothing from it is on main. Phase 2 would build the code and attestation module in a general form that 1296 reuses, with the three words derived from the code and both key thumbprints as 1296 plans.
 
 **Risks.**
-- A secret the patterns do not know travels if the owner ticks its file. The review shows every file and the result never claims a clean package.
-- Repository by reference depends on the host: the app cannot see or end her access there.
-- Phase 2 opens a new route on the owner's machine to a caller from another account. It is held to frozen bytes, a bound key, a relay attestation, rate limits and a deny-by-default test, and it needs a second review round on the code plus AC-18 before release.
-- Her machine learns the owner machine's Connect hostname in phase 2. Accepted and stated in the guide.
-- `ProjectLink.ts` and `LinkedPeerSync.ts` are near 1,500 lines; all new logic goes in new files.
+- A secret in a form no pattern knows travels if the owner ticks its file, and files that cannot be read as text are not checked at all. The review shows every file and the result never claims a clean package.
+- Tracked text (ledgers, reports) names the owner's machine, user and folders, and travels as written.
+- Repository by reference depends on the host: the app cannot see or end her access there, and a clone brings every tracked file, agent config included. The trust gate covers that case.
+- A phase 1 package names its sender only by a label and a key fingerprint; a package swapped in transit is caught only if she compares the fingerprint with him. The importer treats every package as hostile input.
+- `packages/contracts/src/rpc.ts` (2,731 lines), `apps/server/src/server.ts` (1,852), `ProjectLink.ts` and `LinkedPeerSync.ts` are at or past the line limit; all new logic goes in new files.
 
 ## Decisions
 
@@ -118,52 +117,48 @@ The four limits: no other-account session on the owner's machine; no all-project
 - none yet
 
 ### Defaulted (change any before sw-do)
-- D-02 Memory in a share → opt-in per file, none ticked.
-- D-03 Repository content → files of one commit with no history by default; history and "by reference" are choices.
-- D-04 1388 → left paused and untouched; its AC-09 is covered here. Closing or narrowing it is Anton's call.
-- D-05 Threads → never in a package in this increment.
+- D-02 Memory and thread reports → opt-in per file, none ticked.
+- D-03 Repository content → files of one commit with no history; history and "by reference" are choices.
+- D-04 1388 → stays paused; its AC-09 is superseded by 1749 once D-01 is A.
+- D-05 Threads → never in a package.
 - D-06 Package passphrase → optional, off by default.
-- D-07 Invite → a code the owner gives her himself, not an email lookup at the relay, so the relay cannot be used to test which addresses have accounts.
-- D-08 Returned changes over the network → follow-up increment after phase 2 is accepted.
-- D-09 1747 seam → separate tables and routes, one Sharing list.
+- D-07 Agent instruction files travel and are shown; agent and editor config never travels.
+- D-08 An untrusted received project starts no thread.
+- D-09 1747 seam → separate tables and routes; migration 082 or later.
+- D-10 Hosted package storage → not built. It would put package bytes at the relay and need new spend; revisit only if delivery while the owner's machine is off is wanted.
+- D-11 This increment is phase 1 only. Phase 2 becomes its own increment after D-01, with the design in the report as its starting point.
 
 ### Open
-- D-01 Which sharing model to build (decision card, December 9, 2026): A copy by file, then account-bound shares through Connect (recommended); B copy by file only; C live linked project across accounts; D do not build. Phase 2 is an auth change and is not started without this answer.
+- D-01 Which sharing model to build (decision card, December 9, 2026): A copy by file now, then account-bound shares through Connect as the next increment (recommended); B copy by file only; C live linked project across accounts; D do not build. Nothing is implemented before this answer. Choosing A also accepts for phase 2 that keys stay the credential and the relay attests identity only, that the owner's machine answers one narrow inbound route and must be on for her to pull, and that changes she sends back stay manual (file or Git) until a later step.
 
 ## Tasks
 
 ### T-01 Owner decision on the sharing model
-- AC: AC-12 | Files: .specweave/increments/1749-share-project-across-accounts/spec.md | Test: grep -Eq "^- D-01 .*(user)" .specweave/increments/1749-share-project-across-accounts/spec.md
+- AC: AC-01 | Files: .specweave/increments/1749-share-project-across-accounts/spec.md | Test: awk '/^### Asked/{f=1;next}/^### /{f=0} f && /^- D-01 .*\(user\)/{ok=1} END{exit !ok}' .specweave/increments/1749-share-project-across-accounts/spec.md
 
-### T-02 Contracts, selection and content check
-- AC: AC-02, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/projectShare.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareSelection.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareContentCheck.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareGit.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareSelection.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareContentCheck.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/shareSelection.test.ts apps/server/src/project/share/shareContentCheck.test.ts
+### T-02 Contracts, selection, patterns and content check
+- AC: AC-04, AC-05, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/projectShare.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareSelection.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/sharePatterns.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareContentCheck.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareSelection.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareContentCheck.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/shareSelection.test.ts apps/server/src/project/share/shareContentCheck.test.ts
 
-### T-03 Package write, sign and planted-secret test
-- AC: AC-01, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/share/sharePackage.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/sharePackage.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/plantedSecrets.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/sharePackage.test.ts apps/server/src/project/share/plantedSecrets.test.ts
+### T-03 Git content, package, signing and the planted-secret test
+- AC: AC-02, AC-03, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareGit.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/sharePackage.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareGit.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/sharePackage.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/plantedSecrets.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/shareGit.test.ts apps/server/src/project/share/sharePackage.test.ts apps/server/src/project/share/plantedSecrets.test.ts
 
-### T-04 Import, limits and trust
-- AC: AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareImport.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareTrust.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareImport.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareTrust.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/shareImport.test.ts apps/server/src/project/share/shareTrust.test.ts
+### T-04 Import and its refusals
+- AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareImport.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareImport.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/hostilePackage.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/shareImport.test.ts apps/server/src/project/share/hostilePackage.test.ts
 
-### T-05 Updates and return packages
-- AC: AC-09, AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareUpdate.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareReturn.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareUpdate.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareReturn.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/shareUpdate.test.ts apps/server/src/project/share/shareReturn.test.ts
+### T-05 Trust gate at every place that runs project content
+- AC: AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareTrust.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareTrust.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/untrustedLaunch.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters, repositories/anton-abyzov/specwithcode/apps/server/src/project/connections/NativeConnectionDiscovery.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/knowledge/knowledgeSources.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/StudioProjectFileLoader.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectSkillsService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextDelivery.ts, repositories/anton-abyzov/specwithcode/apps/server/src/vcs | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/shareTrust.test.ts apps/server/src/project/share/untrustedLaunch.test.ts
 
-### T-06 Store, RPC and Sharing list
-- AC: AC-01, AC-11 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations/ProjectShares.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/ShareStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareRpc.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/ShareStore.test.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/clientRpcPermissions.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/RpcAuthorization.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/ShareStore.test.ts apps/server/src/auth
+### T-06 Updates, memory merge and return packages
+- AC: AC-11, AC-12, AC-13, AC-14 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareUpdate.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareMemoryUpdate.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareReturn.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareUpdate.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareMemoryUpdate.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareReturn.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/shareUpdate.test.ts apps/server/src/project/share/shareMemoryUpdate.test.ts apps/server/src/project/share/shareReturn.test.ts
 
-### T-07 Web: review, import, trust and Sharing list
-- AC: AC-01, AC-07, AC-08, AC-11 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/project/share/ShareReview.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/project/share/ImportShared.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/project/share/TrustProject.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/project/share/SharingList.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/project-share/verify.mjs | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp build --config apps/web/tests/project-share/vite.config.ts && node apps/web/tests/project-share/verify.mjs "$PWD/.artifacts/project-share"
+### T-07 Store, RPC and Sharing list data
+- AC: AC-01, AC-15, AC-17 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations, repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/ShareStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareRpc.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/ShareStore.test.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/projectShareRpc.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/rpc.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/clientRpcPermissions.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/RpcAuthorization.ts, repositories/anton-abyzov/specwithcode/apps/server/src/observability/RpcInstrumentation.ts, repositories/anton-abyzov/specwithcode/apps/server/src/server.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/ShareStore.test.ts apps/server/src/auth
 
-### T-08 Phase 2: relay invite codes, share records and attestation
-- AC: AC-12, AC-13 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/relay.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/shares/ShareInvites.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/shares/ShareRecords.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/shares/ShareInvites.test.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/persistence/schema.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/http/Api.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run infra/relay/src/shares
+### T-08 Web: review, import, trust, return review and Sharing list
+- AC: AC-01, AC-09, AC-10, AC-14, AC-15 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/project-share, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/projectShare, repositories/anton-abyzov/specwithcode/apps/web/tests/project-share/vite.config.ts, repositories/anton-abyzov/specwithcode/apps/web/tests/project-share/index.html, repositories/anton-abyzov/specwithcode/apps/web/tests/project-share/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/project-share/mocks.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/project-share/fixture.css, repositories/anton-abyzov/specwithcode/apps/web/tests/project-share/verify.mjs | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp build --config apps/web/tests/project-share/vite.config.ts && node apps/web/tests/project-share/verify.mjs "$PWD/.artifacts/project-share"
 
-### T-09 Phase 2: approval, pull route and deny-by-default test
-- AC: AC-12, AC-14, AC-16, AC-17 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareApproval.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareRoute.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareRoute.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/shareRouteDenyAll.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/http.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/shareRoute.test.ts apps/server/src/project/share/shareRouteDenyAll.test.ts
+### T-09 Guide and strings
+- AC: AC-16, AC-17 | Files: repositories/anton-abyzov/specwithcode/docs/user/share-a-project.md | Test: cd repositories/anton-abyzov/specwithcode && test -f docs/user/share-a-project.md && ! grep -Eq "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}" docs/user/share-a-project.md && node node_modules/vite-plus/bin/vp test run apps/web/src/i18n/i18n.test.ts
 
-### T-10 Phase 2: pull, update notice and revoke on both sides
-- AC: AC-15, AC-16 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/share/sharePull.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/share/sharePull.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/project/share/ShareInvite.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/project/share/ShareApproval.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/share/sharePull.test.ts
-
-### T-11 Guide and strings
-- AC: AC-19, AC-20 | Files: repositories/anton-abyzov/specwithcode/docs/user/share-a-project.md, repositories/anton-abyzov/specwithcode/apps/web/src/i18n | Test: cd repositories/anton-abyzov/specwithcode && test -f docs/user/share-a-project.md && ! grep -Eq "[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.(com|org|net|io|dev)" docs/user/share-a-project.md
-
-### T-12 Acceptance on two real accounts
-- AC: AC-18, AC-20 | Files: .specweave/increments/1749-share-project-across-accounts/reports/acceptance.md | Test: specweave verify 1749-share-project-across-accounts
+### T-10 Acceptance between two machines
+- AC: AC-08, AC-09, AC-10, AC-11, AC-13, AC-17 | Files: .specweave/increments/1749-share-project-across-accounts/reports/acceptance.md | Test: specweave verify 1749-share-project-across-accounts
