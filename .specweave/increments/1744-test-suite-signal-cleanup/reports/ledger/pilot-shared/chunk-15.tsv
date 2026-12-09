@@ -4,5 +4,4 @@ packages/shared/src/usageLimits.test.ts	pace	phrases the reset as a countdown	1	
 packages/shared/src/usageLimits.test.ts	limitsNotice	explains empty bars and passes provider messages through	1	delete	copy-style	Wording of the empty-bars notice	
 packages/shared/src/usageLimits.unreported.test.ts	collectUnreportedLimitAccounts for the Subscriptions board	leaves the default result without the board's fields	1	delete	type-redundant	Lists the keys of a typed result object	
 packages/shared/src/usageMachineShareView.test.ts	niceCeiling	rounds up to a round axis top	1	delete	trivial	Rounds a chart axis top	
-packages/shared/src/usageMerge.test.ts	mergeUsage	keeps all supported providers when encoding a response	1	delete	type-redundant	Schema encode and decode round trip of a valid summary	
 packages/shared/src/usageMerge.test.ts	mergeUsage	returns empty totals with no environments	1	delete	trivial	Empty input gives empty totals	

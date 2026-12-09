@@ -7,12 +7,14 @@ Task T-02, December 9, 2026. Audited commit `268b32b73` of `anton-abyzov/specwit
 | | Before | After |
 |---|---|---|
 | Test files | 211 | 204 |
-| Static cases | 2,816 | 2,456 |
-| Executed tests (vitest JSON) | 3,578 | 3,068 |
+| Static cases | 2,816 | 2,457 |
+| Executed tests (vitest JSON) | 3,578 | 3,069 |
 
-Applied: 360 cases, 106 table rows, 7 whole files. Held for over-cut review: 137 cases and 55 table rows (`ledger/pilot-shared/chunk-NN.over-cut-review.tsv`). `fix` rows: 11, not applied.
+Applied: 359 cases, 106 table rows, 7 whole files. Held for over-cut review: 137 cases and 55 table rows (`ledger/pilot-shared/chunk-NN.over-cut-review.tsv`). `fix` rows: 13, not applied.
 
-Applied rows by category: copy-style 128, each-row 106, duplicate 86, trivial 71, exotic-edge 41, one-off-fix 10, type-redundant 5, tooling 1, stale 1, mock-mirror 1.
+The executed count after the cuts was measured at 3,068; one case (`usageMerge.test.ts` "keeps all supported providers when encoding a response") was restored afterwards because it is the only test of the usage summary encoder, which brings it to 3,069.
+
+Applied rows by category: copy-style 128, each-row 106, duplicate 86, trivial 71, exotic-edge 41, one-off-fix 10, type-redundant 4, tooling 1, stale 1, mock-mirror 1.
 
 Held rows by category: duplicate 81, each-row 55, exotic-edge 29, trivial 13, copy-style 7, one-off-fix 5, type-redundant 2.
 
@@ -20,7 +22,7 @@ Held rows by category: duplicate 81, each-row 55, exotic-edge 29, trivial 13, co
 
 Every row in the 16 `*.over-cut-review.tsv` files. They sit in auth and OAuth scope, permissions and shell elevation, team rules, storage and settings files, cross-machine sync and merge, redaction, and usage cost totals.
 
-The 11 `fix` rows, 9 of them wall-clock assertions:
+The 13 `fix` rows, 9 of them wall-clock assertions and 2 slow generated cases:
 
 - `composerInlineTokens.test.ts` "stays fast on unterminated bracket runs"
 - `crashReport.test.ts` "stays fast on text built to make the rules backtrack"
@@ -32,11 +34,18 @@ The 11 `fix` rows, 9 of them wall-clock assertions:
 - `composerContextClipboard.test.ts` "rejects garbage, other versions, and oversized payloads"
 - `providerFallbackEligibility.test.ts` "rejects an explicitly configured model absent from account discovery"
 
-Two more cases are slow without asserting time: `toolOutput.test.ts` "joins every page back to the exact text" (11.8 s) and `usageOutsideEstimate.test.ts` "counts every reset of a regular schedule once" (13.5 s). Together they are most of the package's 20 s wall time.
+- `toolOutput.test.ts` "joins every page back to the exact text, emoji and multibyte characters on boundaries" (11.8 s, timed out at the 5 s default once under load)
+- `usageOutsideEstimate.test.ts` "counts every reset of a regular schedule once, whenever its reset time is told" (13.5 s, timed out the same way)
+
+These two are most of the package's 20 s wall time.
 
 ## Audit time
 
-10 parallel readers covered 153 files (about 1,800 cases) in 2 to 10 minutes each, all inside 10 minutes of wall time. The remaining 58 files were read by one reader in series. One reader handles 12 to 17 files of this size per pass, so 100 files is 7 readers and about 10 minutes of wall time, or roughly 60 to 70 reader-minutes.
+Ten parallel readers took batches 01 to 10 (153 files, about 1,800 cases). The audit started at 19:41:50 UTC and the last of those ledgers was written at 19:50:48 UTC: 9 minutes of wall time, 2 to 9 minutes per reader.
+
+One reader took batches 11 to 16 (69 files, about 1,000 cases) in series, in about 35 minutes. For 14 of those files the first pass judged most cases from their titles and a few line ranges, so they were read again in full before the pilot PR: `threadLifecycleEvidence`, `threadPullRequests`, `threadReference`, `toolOutput`, `usageLimitForecast`, `usageLimitReply`, `usageLimits`, `usageLimits.unreported`, `usageMachineShare`, `usageMachineShareView`, `usageMerge`, `usageOutsideEstimate`, `usageResetLedger`, `usageRunOut`, `usageWindows`, `windowsNpmShim`. The second read added no cuts, restored one (`usageMerge` encode test) and added two `fix` rows.
+
+So 100 files of this package take about 6 minutes of wall time with 10 parallel readers, or about 50 reader-minutes for one reader reading every file in full.
 
 ## Tool limits
 
