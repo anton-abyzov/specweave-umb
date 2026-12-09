@@ -2,3 +2,31 @@
 {"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T05:17:07.246Z","note":"review by gemini-4-neon (google) at 2b191fe1f386: fix first · reports/reviews/review-gemini-4-neon-2.md"}
 {"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T05:24:22.415Z","note":"review by gemini-4-neon (google) at 70e368469926: ship · reports/reviews/review-gemini-4-neon-3.md"}
 {"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T06:15:49.037Z","note":"review by gemini-4-neon (google) at a62712ee2906: fix first · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T06:46:47.771Z","note":"review by gemini-4-neon (google) at 0148e444c78e: fix first · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T07:11:13.594Z","note":"review by gemini-4-neon (google) at 1fd245d9eebc: fix first · reports/reviews/review-gemini-4-neon-6.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T07:25:16.158Z","note":"review by gemini-4-neon (google) at c9405ee12d99: ship · reports/reviews/review-gemini-4-neon-7.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T07:57:38.968Z","note":"review by gemini-4-neon (google) at e2ef2663a5c2: fix first · reports/reviews/review-gemini-4-neon-8.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T08:13:40.425Z","note":"review by gemini-4-neon (google) at 82bf87f08b50: ship · reports/reviews/review-gemini-4-neon-9.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T08:51:18.433Z","note":"review by gemini-4-neon (google) at 5fef89b93b4c: fix first · reports/reviews/review-gemini-4-neon-10.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-09T09:43:47.766Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-09T09:43:47.767Z","note":"session db82086d-fdc8-47db-b1f1-e8047d3266fd","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:43:47.768Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:43:47.768Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1431 merged 63826df69; 25 checks green; review rounds 1-3 ship\nHEAD 6580aff652","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:43:48.702Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:43:48.703Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1431 merged 63826df69; office scan tests in ProjectLibrary\nHEAD 6580aff652","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:43:49.661Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:43:49.662Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1431 merged 63826df69; packages/shared artifactLink tests\nHEAD 6580aff652","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:43:50.656Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:43:50.657Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1438 merged 3ac785b7c; DesktopOpenFile tests; 28 checks green\nHEAD 6580aff652","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:43:51.637Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:43:51.638Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1438 merged 3ac785b7c; headless reports/open-host-file 14 checks pass\nHEAD 6580aff652","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:43:52.510Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:43:52.511Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1439 merged ee7513ee2; OpenFileWatch.test.ts 14 tests; headless case E2b\nHEAD 6580aff652","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:43:53.677Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:43:53.678Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1438 merged 3ac785b7c and PR https://github.com/anton-abyzov/specwithcode/pull/1439 merged ee7513ee2; docs updated; headless reports/open-host-file-grants 20 cases pass. Proof limit: installed-build check (mdls, default opener) waits for the next scheduled release\nHEAD 6580aff652","model":"claude-fable-5-2[1m]"}
+{"t":"T-08","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:43:54.600Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-08","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:43:54.601Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1439 merged ee7513ee2; LooseFileGrants, LooseFileGrantHttp, LooseFileGrantRoute, RpcAuthorization tests; review round 2 ship; 27 checks green\nHEAD 6580aff652","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T09:35:35.116Z","note":"review by gemini-4-neon (google) at 7c733649f334: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-09T09:44:32.954Z","note":"review by gemini-4-neon (google) at 7c733649f334: ship · reports/reviews/review-gemini-4-neon-12.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-09T09:44:33.821Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-09T09:44:33.823Z","status":"completed","model":"claude-fable-5-2[1m]"}

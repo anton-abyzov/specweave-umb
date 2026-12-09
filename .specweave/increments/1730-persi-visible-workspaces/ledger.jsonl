@@ -7,3 +7,6 @@
 {"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T05:49:13.003Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T05:49:13.004Z","evidence":"PR #1428 merged; CI green on 38aefbb65\nHEAD 2e2ceb495c","model":"claude-opus-5-5[1m]"}
 {"t":"*","e":"note","by":"cli@AntonM5AXPROLED.lan","at":"2026-12-09T06:25:38.712Z","note":"renumbered from 1729-persi-visible-workspaces to 1730-persi-visible-workspaces"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-09T08:03:40.056Z","note":"review by gemini-4-neon (gemini) at 38aefbb656ab: ship · reports/reviews/review-gemini-4-neon-3.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-09T08:03:43.049Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-09T08:03:43.051Z","status":"completed","model":"claude-opus-5-5[1m]"}

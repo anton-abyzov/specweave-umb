@@ -1,12 +1,18 @@
 {
   "id": "1731-handoff-missing-commits-only",
   "uuid": "ad32593a-2843-44e7-bae7-fefabd9340a7",
-  "status": "planned",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-09T06:28:21.692Z",
-  "updated": "2026-12-09T06:28:21.692Z",
-  "lastActivity": "2026-12-09T06:28:21.692Z",
+  "updated": "2026-12-09T09:12:13.059Z",
+  "lastActivity": "2026-12-09T09:12:13.059Z",
   "title": "Handoff sends only what the target lacks",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-09T09:12:13.056Z",
+  "approvedAt": "2026-12-09T09:12:13.059Z"
 }
