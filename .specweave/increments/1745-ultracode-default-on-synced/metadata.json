@@ -1,12 +1,15 @@
 {
   "id": "1745-ultracode-default-on-synced",
   "uuid": "01952679-9d48-4440-ba5c-b248b111b002",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T19:41:13.007Z",
-  "updated": "2026-12-09T19:41:13.007Z",
-  "lastActivity": "2026-12-09T19:41:13.007Z",
+  "updated": "2026-12-09T19:44:42.430Z",
+  "lastActivity": "2026-12-09T19:44:42.430Z",
   "title": "Ultracode on by default for Claude sessions on every machine",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
