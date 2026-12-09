@@ -4,3 +4,10 @@
 {"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-08T23:08:04.528Z","evidence":"Inspected four headless Chrome mockups at 390 and 1280 px in light and dark; no horizontal overflow.\nHEAD 35b9b6fc41"}
 {"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-08T23:10:44.396Z"}
 {"t":"T-02","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-08T23:10:44.397Z","evidence":"App 69735014f; 73 Board web tests and 57 server/shared tests passed; four rendered fixture screenshots and filter interaction checks.\nHEAD 35b9b6fc41"}
+{"t":"*","e":"note","by":"gemini@antons-macbook-m4max","at":"2026-12-08T23:23:53.815Z","note":"review by gemini-4-neon (google) at 69735014fbd8: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"gemini@antons-macbook-m4max","at":"2026-12-08T23:38:43.170Z","note":"review by gemini-4-neon (google) at 0027d43cd33d: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"gemini@antons-macbook-m4max","at":"2026-12-08T23:47:40.015Z","note":"review by gemini-4-neon (google) at 981be3b26a5c: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"gemini@antons-macbook-m4max","at":"2026-12-09T00:04:00.765Z","note":"review by gemini-4-neon (google) at 66cda111dd99: fix first · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"gemini@antons-macbook-m4max","at":"2026-12-09T00:10:51.502Z","note":"review by gemini-4-neon (google) at d4b17b80e113: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"T-03","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-09T00:20:00.859Z"}
+{"t":"T-03","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-09T00:20:00.860Z","evidence":"PR #1424 merged as 9f31e20aea79f0b3ab2cef9581375d935c2bc961. Reviewed head d4b17b80e11383e53c83d3d33596e949bb1e3fd7: Gemini ship, 16 successful CI checks, 9 skipped by workflow rules.\nHEAD 621e39dbc4","link":"https://github.com/anton-abyzov/specwithcode/pull/1424"}
