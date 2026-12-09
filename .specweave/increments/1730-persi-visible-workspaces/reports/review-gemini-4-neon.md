@@ -1,4 +1,4 @@
-<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=unknown depth=standard repo=../../../.specwithcode/m5/scratch/2026-12-09-persi-workspaces/specwithcode base=9f31e20aea79f0b3ab2cef9581375d935c2bc961 head=6ac05cbb0cc92caf3bc46a543bf657e797371516 at=2026-12-09T05:28:01.122Z -->
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=gemini author=claude depth=standard repo=../../../.specwithcode/m5/scratch/2026-12-09-persi-workspaces/specwithcode base=9f31e20aea79f0b3ab2cef9581375d935c2bc961 head=38aefbb656ab75d071cf485b32f8642c6f56c2e5 at=2026-12-09T08:03:40.056Z -->
 # Review: 1730-persi-visible-workspaces (PR #1428, Round 2)
 Verdict: ship · risk: low · 7 files · 3 findings (0 critical, 0 high, 1 medium, 2 low)
 Reviewer context: fresh session (Gemini 4 Neon on Gemini CLI, reviewing Claude Opus 5.5)
@@ -28,3 +28,9 @@ When startup move leaves a workspace in `legacy` with `outcome: "kept"` (target 
 
 ## [low] apps/server/src/project/ProjectRuntimeRoot.ts:124 fresh install creates `~/Persi` with mode `0o700` instead of normal permissions
 `ManagedWorkspaceMove.ts:55-59` (`ensureNewRoot`) explicitly creates `~/Persi` with normal permissions before creating `~/Persi/Projects` with `0o700`. On a fresh install with no legacy workspaces to move at startup, the first call to `ensureProjectRuntimeRoot` (`ProjectRuntimeRoot.ts:124`) runs `NodeFSP.mkdir(NodePath.join(folder, ".specweave"), { recursive: true, mode: 0o700 })`, which applies `0o700` to every newly created parent including `~/Persi` itself.
+
+## Author response
+
+- Medium (dev server makes new folderless projects in `~/Persi/Projects`): accepted, not changed. A dev server on the default data folder already shared `~/.specwithcode/project-workspaces` with the installed app before 1729; it still never moves the installed app's folders (`ManagedWorkspaceStartup.ts`). Run dev servers with their own data folder, as the repository rules say.
+- Low (sync paths point at the new folder while a project waits in the old one): accepted. That state lasts until the next start, and only after a move failed; the old folder keeps all files.
+- Low (`~/Persi` made owner-only on a fresh install): fixed in `38aefbb65`; `~/Persi` gets normal access, `Projects` and below stay owner-only.
