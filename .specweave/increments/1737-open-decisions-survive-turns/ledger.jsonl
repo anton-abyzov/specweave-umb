@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-09T18:13:12.668Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-09T18:13:12.670Z","note":"session 2c1dde84-992c-4809-b05b-c09784d2b9c2","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T18:13:12.670Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T18:13:12.671Z","evidence":"specwithcode 79b8d3340, 395c7d5ea (PR #1442). reportedBlockerState, ProjectionStore.reportedBlocker (SQL and memory), 080 migration and slowQueries tests pass\nHEAD 238a811cbc","link":"https://github.com/anton-abyzov/specwithcode/pull/1442","model":"claude-fable-5-2[1m]"}
