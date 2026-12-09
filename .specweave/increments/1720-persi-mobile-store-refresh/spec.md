@@ -34,9 +34,9 @@ In: iOS release under the existing app record (id 6824245458) with name, subtitl
 ## Approach
 
 1. Gate check (T-01). Read 1685 and 1709 status and the latest app release; `curl -sI https://persi.dev/`. Stop and report if either is not done.
-2. Screenshot set (T-02). iOS: run the app in the Simulator (iPhone 17 Pro Max, iOS 26) in "Explore with sample data" mode, captured with `xcrun simctl io booted screenshot`, framed with captions by an HTML template rendered headless (same pattern as `apps/chrome-extension/store/screenshots/src/render.mjs`). Android: `apps/android/play/screenshots.sh` and `PlayScreenshots.kt`. Sample data must show Persi wording; fix the sample-data fixtures if they still say Aide.
-3. Listing text (T-03) written in the app repo next to the screenshots (`apps/ios/store/listing/en-US/*.txt`), passed through the unslop rules; reviewed against the brand decision.
-4. Upload and submit (T-04, T-05) through App Store Connect in the paired Chrome on M5 (signed out on December 8: the owner signs in) or the existing upload route of 1380; Play Console for Android.
+2. Screenshot set (T-02). Use the existing pipeline: `pnpm screenshots:mobile --platform ios|android` (`scripts/mobile-showcase.ts`, runbook `docs/operations/mobile-app-store-screenshots.md`), or the `Mobile Showcase Screenshots` workflow, which uploads the `app-store-connect-screenshots` artifact. It renders fixture data (`SWCKit/Sources/SWCSync/FixtureEngine.swift`, Android `FixtureEngine`) that already says Persi; add shots for the new Settings areas and the multi-provider threads view if the pipeline lacks them.
+3. Listing text (T-03): done in draft PR anton-abyzov/specwithcode#1426 (`apps/ios/docs/app-store.md`, `apps/android/play/listing/en-US/*.txt`). Recheck the Settings paths after 1685 ships. The app still says "SpecWithCode Connect", so the listing keeps that name until the app renames it.
+4. Upload and submit (T-04, T-05): iOS through the documented release route in `apps/ios/docs/app-store.md` > Release (`make testflight`, then `asc release stage` and `asc review submit` with `ASC_LAUNCH_VERIFIED`), name, subtitle, text and screenshots set in App Store Connect; it needs no Chrome sign-in. Android through Play Console.
 5. Verify (T-06).
 
 Risks: the App Store name "Persi: AI Agents & Assistant" may be taken or rejected (check availability when editing the name; fallback "Persi: AI Assistant & Agents"). Apple may question "Formerly SpecWithCode" as a subtitle; fallback "Your assistant and agents". The PERSI trademark risk is accepted by the owner.
@@ -60,7 +60,7 @@ Risks: the App Store name "Persi: AI Agents & Assistant" may be taken or rejecte
 ### T-02 Capture and frame the new screenshot sets
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/ios/store/screenshots, repositories/anton-abyzov/specwithcode/apps/android/play/listing/en-US/images | Test: images match the required sizes (`sips -g pixelWidth -g pixelHeight`), and `rg -i 'aide|percy'` over the caption sources finds nothing
 
-### T-03 Write the Persi listing text
+### T-03 Write the Persi listing text (drafted in anton-abyzov/specwithcode#1426)
 - AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/store/listing/en-US, repositories/anton-abyzov/specwithcode/apps/android/play/listing/en-US | Test: `rg -i 'aide|percy|settings > connections'` finds nothing; name and subtitle within 30 characters; privacy URL answers 200
 
 ### T-04 Upload and submit the iOS release
