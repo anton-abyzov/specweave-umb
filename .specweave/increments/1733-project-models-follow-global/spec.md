@@ -107,6 +107,15 @@ Coordination. 1732 ("Readable model setup picker") edits the shared setup card, 
 
 Design review on Gemini CLI. Round 1 on `a967bed184`: revise, 3 critical, 4 high, 3 medium (`reports/reviews/review-gemini-4-neon-1.md`). All ten were checked against `origin/main` and folded into this spec.
 
+Round 2 on `98b5a29415`: revise, 1 critical, 4 high, 2 medium, 1 low (`reports/reviews/review-gemini-4-neon-3.md`). Settled in the build:
+
+- Critical 1 (three parts still saved only where the value differs): fixed at the hook, not per editor. Inside a part (`projectPartMode.tsx`) `useUpdateScopedSettings` plans with `{ explicit: true }`, and rows drop their "Mixed" lock, inheritance chain and own reset, so Advisor, When a limit hits and Review depth write every machine without changes to their files. `autoApproveSubscriptionChange` is in the limits part. In One model mode `RecommendedModelProviders` stays with the model for new threads, outside Customize.
+- High 2 (Overrides rows): part rows have their own id, Undo restores the whole stored key, a whole-value server asks first, and Edit opens Models.
+- High 3 (offline machines): every part save and reset names the machines it could not reach (`unreachableScopeMachines`, `projectPartNotice`), and the page lists them.
+- High 4: `SharedModelSetupCard` sits in `SettingsSearchTarget id="shared-model-setup"`.
+- High 5: the page reads Tracks or One model from the machine in view and names the machines when they disagree.
+- Medium 6: search rows and anchors follow the new page. Medium 7 and Low 8 (mockup frame B, a stale line number): not changed; the headless fixture screenshots in `reports/fixture/` replace the mockups as the reference.
+
 ## Tasks
 
 ### T-01 Part model, explicit part writes, capability-aware reset
