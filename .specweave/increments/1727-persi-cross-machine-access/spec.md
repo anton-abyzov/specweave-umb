@@ -25,6 +25,8 @@ For a missing grant on m1, Persi on M5 says “I don’t have access to m1. On M
 
 The remote worker runs under the destination machine's grant for the sending machine, capped at approval-required, and stays on that machine: it cannot start, read, move or drive a browser on a further machine. A destination that allows only some projects refuses a worker outside them, so Persi passes the destination's project when it has one.
 
+The remote worker does its task with the files and shell its thread has, under approval, and replies. Of the app's own tools it may read, start and steer its own work on that machine, and ask the user; every other tool that changes something is refused to it in one place (`McpToolAccess.ts`, `SINGLE_HOP_TOOLS`). That also takes away the destination's Chrome, preview, computer use, report saving, memory, plans, routines, worktree changes and secret requests for this worker, which is more than the relay rule alone needs: whatever such a tool wrote would act later without the limit.
+
 ## Tasks
 
 ### T-01 Enable approved launches and return scoped search results
