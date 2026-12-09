@@ -1,0 +1,10 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+packages/shared/src/relayAuth.test.ts	Clerk relay auth	preserves Clerk publishable key decoding failures	1	delete	copy-style	Asserts the error class, prefix and message text of a bad publishable key; no behaviour depends on it	
+packages/shared/src/relayAuth.test.ts	Clerk relay auth	preserves URL parser failures for decoded frontend APIs	1	delete	exotic-edge	Unparseable host inside a publishable key; the path and empty cases already cover the refusal	reports semantic frontend API failures without inventing a cause
+packages/shared/src/relayJwt.test.ts	relayJwt	preserves signing context and the JOSE cause	1	delete	trivial	Checks the fields copied onto the sign error and its message text	
+packages/shared/src/relayJwt.test.ts	relayJwt	preserves verification request context and the JOSE cause	1	delete	trivial	Checks the fields copied onto the verify error and its message text	
+packages/shared/src/remote.test.ts	remote	preserves the port when normalizing a protocol-relative host	1	delete	duplicate	Port kept on a protocol-relative host; the bare-host port case walks the same normalization	preserves host ports when normalizing a bare host input
+packages/shared/src/remote.test.ts	remote	normalizes a protocol-relative host from a hosted pairing link	1	delete	duplicate	Protocol-relative host from a hosted link; same normalization as the direct host case	treats a protocol-relative host as https
+packages/shared/src/remote.test.ts	remote	collapses extra leading slashes instead of producing an empty host	1	delete	exotic-edge	Three leading slashes typed as a host	treats a protocol-relative host as https
+packages/shared/src/remote.test.ts	remote	does not double-prepend https when the host already carries a scheme	1	delete	one-off-fix	Host typed as //https://; guard for one past double-prefix bug	
+packages/shared/src/remote.test.ts	remote	preserves URL parsing causes with their input source	1	delete	trivial	Asserts the cause object kept on URL parse errors	uses distinct structural errors for missing pairing inputs

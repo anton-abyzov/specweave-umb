@@ -1,0 +1,16 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	offers the steps that fit any repository when nothing was found	1	delete	copy-style	Asserts card order for an empty signal set; presentation only	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	puts what the repository shows ahead of the general steps	1	delete	copy-style	Asserts starter card ordering; presentation only	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	asks for the first commit when a repository has files and no commit	1	delete	copy-style	Asserts card title and prompt wording	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	never offers more than the limit, and keeps the general steps in it	1	delete	copy-style	Card count cap and order; truncation threshold	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	gives the repository another place once project memory exists	1	delete	copy-style	Asserts card order when memory exists; presentation only	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	names the increment and counts the others that are open	1	delete	copy-style	Asserts card title, detail and prompt wording	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	leaves a handful of TODO notes alone and caps a large count	1	delete	copy-style	TODO card threshold and title wording	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	offers a README only when the project has none	1	delete	copy-style	Whether a README card shows; harmless suggestion choice	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	starts from a skeleton when the project folder is empty	1	delete	copy-style	Asserts which cards show for an empty folder; presentation only	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	speaks to a personal assistant about the person, not a codebase	1	delete	copy-style	Card set and prompt wording for personal projects	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	asks for a named thread wherever the task is work, and shortens a long goal	1	delete	copy-style	Prompt wording and goal truncation length	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	offers the files that change most, as Claude Code does, behind the repository's state	1	delete	copy-style	File card order, titles and wording; path safety is kept in the plain-path case	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	keeps SpecWeave's handoff and increment ahead of the file cards	1	delete	copy-style	Asserts card order only	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	names the checks the project defines	1	delete	copy-style	Checks card title and prompt wording	
+packages/shared/src/projectStarterSuggestions.test.ts	buildStarterSuggestions	turns the explain card into a composer hint	1	delete	copy-style	Composer hint wording and truncation	
