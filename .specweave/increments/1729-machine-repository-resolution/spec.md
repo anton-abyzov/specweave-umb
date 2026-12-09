@@ -14,25 +14,27 @@ Use a project-owned repository declaration shared across linked machines. Give e
 - [ ] AC-02 The resolver uses an existing approved checkout with the declared origin. Multiple matching checkouts remain distinct and use an explicit binding or a managed copy.
 - [ ] AC-03 If no eligible checkout exists, the app clones the declared origin into a managed project folder with existing credentials. Concurrent attempts converge on one complete checkout. A failed clone can be retried.
 - [ ] AC-04 A mismatched origin, an unapproved outside path or a conflicting existing folder cannot be adopted or overwritten.
-- [ ] AC-05 A registered project folder whose path now resolves elsewhere (a symlink, or a folder that was moved and linked from the old path) is followed when the place it leads to is the same repository: a git checkout whose canonical origin equals the origin known for the project folder. The app repairs the registration itself and the turn runs; the owner is not asked to move the project in settings. A target with a different, missing or unknown origin still fails with today's message, and approved extra folders are checked again under the new root and never widened.
+- [ ] AC-05 A project whose registered folder is reached through a link (a linked home or parent folder, or a folder moved with a link left behind) keeps running. With nothing approved beyond the folder itself (no extra folders, no saved repositories) the turn follows the link, as a thread in the project folder already does. With approved folders or saved repositories, the turn follows the link only when a saved repository is found at the same place really inside the new folder with its saved remote; otherwise today's refusal stays. Saved approvals are checked again and never widened, and the registration is not rewritten from a turn.
 - [ ] AC-06 No path in this flow ends by asking the owner to register, add or move a folder when the declared origin can be resolved or cloned; a refusal names the reason (mismatched origin, conflicting folder, no credentials).
 
 ## Approach
 
 Resolve ID to declaration first, then resolve or create a machine-local binding. Verify canonical origin before attaching the worktree. Reuse the app's source control service and checks for an existing checkout. Do not scan parent directories.
 
-The moved-folder case (linux-mini, December 8, 2026): `/home/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specweave` began to resolve to `/srv/work/github/...` and every turn failed with `folder_changed` ("Move the project to its new folder in project settings"). `ProjectEnvironmentRuntime.ts` deliberately never follows a moved folder, because the approval was given for the old place. The proof that allows following it is repository identity, not the path: the resolved target must be its own git checkout with the same canonical origin (`owner/name` on the same host) that the app already knows for this project folder. Without a known origin, or for a folder that is not a repository, the refusal stays.
+The linked-folder case (linux-mini, December 8, 2026): the project folder there has always been reached through a linked parent folder. Turns ran until a repository was added to the thread; that wrote the thread folder's manifest, which switched on the folder check in `ProjectEnvironmentRuntime.ts`, and every later turn failed with `folder_changed` ("Move the project to its new folder in project settings"). So this increment's own automatic add would break the next turn on every project attached through a link. The project's repository identity is read from the live folder, through the link, so it cannot vouch for the link; the two rules in AC-05 rest on what was approved instead. Changing a project's folder stays with `ProjectFolderService`.
+
+Declarations are the project's `repositories.md` note, which already travels to every linked copy with each repository's path, remote and key, plus the clones in the folder. An entry is matched by path, by `owner/name` or key, or by bare name when only one repository has it. Resolution order: the project folder's own repository, a saved environment repository with that origin, a clone in the folder, then a managed clone under the app's data folder (`project-repositories/`), never at the coordinator's relative path, which on a deeper root would nest it in another checkout. No binding is saved in the environment settings.
 
 ## Tasks
 
 ### T-01 Resolve approved declarations consistently
 
-- AC: AC-01, AC-02 | Files: worktreeSetGit.ts and ThreadLaunchService.ts | Test: differing roots, explicit bindings and duplicate origins.
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/DeclaredRepositories.ts (new), worktreeSetGit.ts, ThreadLaunchService.ts, ThreadRepositories.ts, WorktreeMcpService.ts and layer wiring | Test: differing roots, explicit bindings and duplicate origins.
 
 ### T-02 Prepare missing checkouts
 
 - AC: AC-03, AC-04 | Files: source control and worktree resolver tests | Test: retries, concurrent requests, mismatched origin and outside paths.
 
-### T-03 Follow a project folder that moved when it is the same repository
+### T-03 Keep a project attached through a link running
 
-- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectEnvironmentRuntime.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectEnvironmentPaths.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectEnvironmentService.ts and their tests | Test: symlinked root with the same origin runs and repairs; symlinked root with another origin, with no origin and a non-repository target still fail; extra folders are not widened.
+- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectEnvironmentRuntime.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectEnvironmentPaths.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectEnvironmentService.ts and their tests | Test: a project attached through a linked parent with nothing else approved gets a repository added to a thread and the next turn starts; with saved repositories the link is followed only on the saved-repository proof; extra folders are not widened.
