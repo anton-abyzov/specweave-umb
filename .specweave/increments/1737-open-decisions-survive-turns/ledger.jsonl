@@ -10,3 +10,4 @@
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T18:13:17.381Z","evidence":"specwithcode 79b8d3340, 395c7d5ea (PR #1442). openDecision test passes; headless render in reports/evidence, 4 checks ok\nHEAD 238a811cbc","link":"https://github.com/anton-abyzov/specwithcode/pull/1442","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T18:20:12.445Z","note":"review by gemini-4-neon (google) at 79b8d33409dd: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T18:38:15.156Z","note":"review by gemini-4-neon (google) at 95ca8ffaf352: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T19:04:25.196Z","note":"review by gemini-4-neon (google) at 4f031a80fe2d: ship · reports/reviews/review-gemini-4-neon-4.md"}
