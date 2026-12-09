@@ -21,7 +21,9 @@ Trace the assistant caller restriction in the project launch handler and the con
 
 ## Decisions
 
-For a missing grant on m1, the proposed text is “I don’t have access to m1. On m1, open Settings > Machines and allow M5 to start work.”
+For a missing grant on m1, Persi on M5 says “I don’t have access to m1. On M5, open Settings > Machines and choose Allow on m1’s card to let agents start work there.” The step is on the sending machine, as in the app's other worker-access refusals: that is where the Allow button for the destination's card is.
+
+The remote worker runs under the destination machine's grant for the sending machine, capped at approval-required, and stays on that machine: it cannot start, read, move or drive a browser on a further machine. A destination that allows only some projects refuses a worker outside them, so Persi passes the destination's project when it has one.
 
 ## Tasks
 
