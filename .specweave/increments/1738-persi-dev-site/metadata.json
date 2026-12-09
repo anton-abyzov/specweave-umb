@@ -1,12 +1,15 @@
 {
   "id": "1738-persi-dev-site",
   "uuid": "da4e2150-7018-4f9e-850c-58870cd97340",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T17:54:48.978Z",
-  "updated": "2026-12-09T17:54:48.978Z",
-  "lastActivity": "2026-12-09T17:54:48.978Z",
+  "updated": "2026-12-09T18:17:37.519Z",
+  "lastActivity": "2026-12-09T18:17:37.519Z",
   "title": "persi.dev Next.js site with full SEO, ready for Vercel",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ]
 }
