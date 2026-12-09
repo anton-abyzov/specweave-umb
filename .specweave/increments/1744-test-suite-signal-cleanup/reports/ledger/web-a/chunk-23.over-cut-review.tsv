@@ -1,0 +1,1 @@
+apps/web/src/components/settings/MachineFallbackSettings.test.tsx	MachineFallbackSettings	offers the paired machines except this one, marking offline ones	1	delete	duplicate	Same list filter as the same-rules case, which also covers offline marking.	offers only machines with the same rules under same-rules

@@ -1,0 +1,4 @@
+apps/web/src/components/settings/MachineWorkGrants.test.tsx	who can run work on this Mac	says no machine can start work here when there are no grants	1	delete	copy-style	Empty-state wording only; no grant is written or gated	
+apps/web/src/components/settings/MachineWorkGrants.test.tsx	who can run work on this Mac	says what the Routines switch does in each position and where the access limit is set	1	delete	copy-style	Explanatory wording; the switch toggle is kept in another case	
+apps/web/src/components/settings/MachineWorkGrants.test.tsx	who can run work on this Mac	moves the sign-in mode with arrow keys and keeps one tab stop	1	delete	copy-style	Keyboard focus polish; the sign-in choice is saved in other cases	
+apps/web/src/components/settings/MachineWorkGrants.test.tsx	who can run work on this Mac	marks a sign-in that is not signed in and explains an empty project choice	1	delete	copy-style	Badge and hint wording; the grant's scopes are asserted elsewhere	

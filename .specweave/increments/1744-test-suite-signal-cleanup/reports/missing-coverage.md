@@ -1,17 +1,14 @@
-# Missing coverage found during the audit
+# Missing end-to-end coverage (task T-04, increment 1744)
 
-Findings from reading tests, not from a coverage run. Each was checked with a search of `apps` and `packages` at `268b32b73`.
+Three journeys have no deterministic automated check on every PR or nightly. Each scenario below would run headless against a private test home with the replay provider and finish in under two minutes. None was added in this pass, because the shared scenario host (a two-server fixture) is what the removed `studio-logical-projects` scripts used and it needs its own increment.
 
-## packages/shared (pilot, December 9, 2026)
+1. **Handoff between two servers.** Start two servers with private homes, create a thread with a replay-provider reply on the first, hand it off, and assert the second shows the same history and the first marks it moved. Today only `src/handoff` unit tests cover it.
+2. **Review round.** Start a server with the replay provider as author and reviewer, run one review round on a small diff, and assert the findings card appears and a second round is counted. Today nothing covers it.
+3. **Update.** Install the previous build into a private home, offer the current build through a local release feed, run the update, and assert the version changed and the data survived. Today `linux-update-proof.yml` runs on dispatch only and failed 6 of 15 runs; `verify-release.mjs` covers release metadata, not the update itself.
 
-| Symbol | File | Why it matters | Tests |
-|---|---|---|---|
-| `oauthScopeSetEquals` | `packages/shared/src/oauthScope.ts` | Guards the relay DPoP token scope check in `packages/client-runtime/src/relay/managedRelay.ts` | none |
-| `isTailnetHost`, `isLocalLoopbackHost` | `packages/shared/src/hostClassification.ts` | Decide whether a host counts as local or on the tailnet; used by 5 and 7 production files | none |
-| `sanitizeFeatureBranchName` | `packages/shared/src/git.ts` | Builds branch names from user text; used by 5 production files | none |
+Partly covered: pairing a machine has the fleet test job but no run between two real servers.
 
-No test was added in the pilot PR. Each of these needs a short test (under 60 lines) in a later lane.
+## Lane web-a
 
-## Dead code
-
-`packages/shared/src/dateTime.ts` has no importer in `apps`, `packages` or `scripts`. Its only user was `dateTime.test.ts`, removed in the pilot. It stays exported through `packages/shared/package.json` (`./dateTime`), which is why knip does not report it. Removing the file and the export entry is a separate change.
+- `apps/web/src/components/chat/AccessRequestCard.tsx` (`PendingAccessRequestPanel`, `acceptBlockedOn`): no test renders the prompt with `acceptBlockedOn`; Allow and Always-allow must be disabled, Deny enabled, person-only note shown. Smallest test: render with a machine name and assert those three.
+- Same file: a failed `answerAccessRequest` must reach `accessRequestFailureMessage`; Success or interrupt shows nothing. Smallest test: mock `useAtomCommand` with Failure then Success.

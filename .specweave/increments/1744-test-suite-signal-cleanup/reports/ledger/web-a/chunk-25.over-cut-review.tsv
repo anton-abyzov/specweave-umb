@@ -1,0 +1,6 @@
+apps/web/src/components/settings/PairPhone.logic.test.ts	buildPhonePairingUrl	links the server's own /pair page with the token in the fragment	1	delete	duplicate	Same resolveDesktopPairingUrl token-in-fragment output as the pairingUrls HTTP case	settings pairing URL helpers: uses direct backend pairing URLs for HTTP endpoints
+apps/web/src/components/settings/PersonalDataAccessSection.test.tsx	personal data access	says in one line what each machine's work may read	1	delete	copy-style	Asserts summary wording per machine	
+apps/web/src/components/settings/PersonalDataAccessSection.test.tsx	personal data access	previews the newest log lines until Show all	1	delete	copy-style	Log truncation threshold and Show all label	
+apps/web/src/components/settings/PersonalDataAccessSection.test.tsx	personal data access	says so when no other machine may run work here	1	delete	copy-style	Asserts an empty-state sentence	
+apps/web/src/components/settings/ProjectHandoffModeSettings.test.tsx	ProjectHandoffModeSettingsView	offers one choice for the whole project	1	delete	copy-style	Static markup string match on labels	
+apps/web/src/components/settings/PercySharedSetting.test.tsx	PercySharedSetting	names the window's own machine, says what the switch does, and anchors the sidebar's link	1	delete	copy-style	Asserts description wording; status call mirrors the mocked read	

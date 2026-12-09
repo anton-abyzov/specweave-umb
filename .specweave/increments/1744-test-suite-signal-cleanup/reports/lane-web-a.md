@@ -1,0 +1,23 @@
+# Lane web-a: apps/web/src/components/{studio,settings,chat}
+
+Audited commit `529580a60` of `anton-abyzov/specwithcode`. PR: https://github.com/anton-abyzov/specwithcode/pull/1467 (merge SHA added below when merged).
+
+| | Before | After |
+|---|---|---|
+| Test files | 604 | 557 |
+| Static cases | 6,733 | 4,777 |
+| Executed (inventory estimate) | 7,451 | 5,294 |
+
+Executed counts from CI and wall seconds: not measured separately (inventory estimates only; see the CI run on the branch).
+
+Applied deletes by category: copy-style 1,047, duplicate 342, trivial 165, exotic-edge 99, mock-mirror 95, each-row 82, one-off-fix 42, heuristic 6, source-grep 4, type-redundant 2, stale 2. 47 whole files went. By hand: 52 trim rows, 1 fold (`ThreadPlanReview` reviewSummary unit test), 2 fix rows (`documentReadability` no wall clock, `ProjectWorkspace.updateSend` fake timers). 10 keep-unsure rows.
+
+Held: 334 rows in `ledger/web-a/chunk-NN.over-cut-review.tsv` (not applied; T-12 clears them).
+
+Cross-check (10 readers, ~10% of deletes each): agreement 93-100% per group; 5 reversed rows were removed from the ledgers before applying (`useConversationFollow` resize, `settingsScopeAxis` unavailable scope, `BrowserLinkTargetSetting` reset, `UsageLimitRecoveryBanner` excluded row, `MachineColor` no nickname).
+
+Gates: web typecheck gate passed (0 new diagnostics); `knip --include exports` listed nothing new under the lane paths; check-refs: 0 references, no emptied package; no shardWeights entry for deleted files. Not run locally: the full web suite (CI run dispatched).
+
+Ledgers: `.specweave/increments/1744-test-suite-signal-cleanup/reports/ledger/web-a/` (chunk-01 to chunk-46, xcheck-group-*.md).
+
+Missing coverage noted by readers (high-consequence UI gates): `AccessRequestCard` `acceptBlockedOn` gate (allow buttons disabled on a person-only tailnet) and the answer failure round trip. Appended to `missing-coverage.md`.
