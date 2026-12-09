@@ -1,0 +1,12 @@
+{
+  "id": "1737-open-decisions-survive-turns",
+  "uuid": "bd52730e-8f87-4051-b91c-f6c91d4751b5",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T17:43:31.015Z",
+  "updated": "2026-12-09T17:43:31.015Z",
+  "lastActivity": "2026-12-09T17:43:31.015Z",
+  "title": "Open decisions survive turns that do not answer them",
+  "project": "specweave-umb"
+}
