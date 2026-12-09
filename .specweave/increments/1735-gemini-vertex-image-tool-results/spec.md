@@ -34,7 +34,7 @@ Out: changes to Gemini CLI itself (an upstream report is recommended to the owne
 
 Rejected: `GEMINI_CLI_SYSTEM_SETTINGS_PATH`/`GEMINI_CLI_SYSTEM_DEFAULTS_PATH` on the spawn (the CLI skips system files that are not root-owned, verified); workspace `.gemini/settings.json` (needs a trusted folder and dirties repositories); retrying in a fresh session (the retry reads the image again and fails again); telling the agent to avoid image reads.
 
-Risks: `dynamicModelConfiguration` is an experimental CLI flag and also changes the model list the CLI advertises over ACP (it lists more models). Verified on M5 in ACP mode for an image prompt and a tool-only prompt on `gemini-4-neon`. The backend check on the Gemini API key route runs on m3 before merge; if that route rejected `functionResponse.parts`, the edit would be limited to Vertex AI sessions.
+Risks: `dynamicModelConfiguration` is an experimental CLI flag and also changes the model list the CLI advertises over ACP (it lists more models). Verified on M5 in ACP mode for an image prompt and a tool-only prompt on `gemini-4-neon`. m3 is on Vertex AI too (CLI 0.72.1) and fails and recovers the same way, so the earlier "works on m3" was a text-only chat. No Gemini API key is reachable on M5 or m3, so the API-key route with `functionResponse.parts` on Gemini 4 is not verified; the CLI already sends that shape to it for every `gemini-3*` model.
 
 ## Decisions
 
@@ -53,7 +53,7 @@ Risks: `dynamicModelConfiguration` is an experimental CLI flag and also changes 
 - AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/GeminiMultimodalToolUse.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/GeminiMultimodalToolUse.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && npx vitest run src/provider/acp/GeminiMultimodalToolUse.test.ts
 
 ### T-02 Apply the edit before a Gemini CLI session starts
-- AC: AC-01, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/AcpRegistryAdapterV2.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/AcpRegistryAdapterV2.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && npx vitest run src/orchestration-v2/Adapters/AcpRegistryAdapterV2.test.ts
+- AC: AC-01, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/AcpRegistryAdapterV2.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/GeminiMultimodalToolUse.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/GeminiMultimodalToolUse.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/Drivers/AcpRegistryDriver.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && npx vitest run src/provider/acp/GeminiMultimodalToolUse.test.ts
 
 ### T-03 Truthful notice for a fresh session
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/acpHistoryError.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/acpHistoryError.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && npx vitest run src/orchestration-v2/Adapters/acpHistoryError.test.ts
