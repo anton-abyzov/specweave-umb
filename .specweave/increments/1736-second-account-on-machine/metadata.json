@@ -1,0 +1,12 @@
+{
+  "id": "1736-second-account-on-machine",
+  "uuid": "8ba78d56-342f-4297-9ff2-d0392d244f29",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T17:35:15.996Z",
+  "updated": "2026-12-09T17:35:15.996Z",
+  "lastActivity": "2026-12-09T17:35:15.996Z",
+  "title": "A second person's account on a machine linked to another Connect account",
+  "project": "specweave-umb"
+}
