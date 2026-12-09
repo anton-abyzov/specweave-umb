@@ -101,7 +101,9 @@ Coordination. 1732 ("Readable model setup picker") edits the shared setup card, 
 
 ## Review
 
-- reviewer: google (gemini-4-neon), on Gemini CLI. Round 1 on `a967bed184`: revise, 3 critical, 4 high, 3 medium (`reports/reviews/review-gemini-4-neon-1.md`). All ten were checked against `origin/main` and folded into this spec.
+- reviewer: google (gemini-4-neon)
+
+Design review on Gemini CLI. Round 1 on `a967bed184`: revise, 3 critical, 4 high, 3 medium (`reports/reviews/review-gemini-4-neon-1.md`). All ten were checked against `origin/main` and folded into this spec.
 
 ## Tasks
 
