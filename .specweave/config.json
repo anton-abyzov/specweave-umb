@@ -52,6 +52,11 @@
       "repositories/anton-abyzov/anymodel": [
         "npm test"
       ],
+      "repositories/anton-abyzov/persi-site": [
+        "npm test",
+        "npm run lint",
+        "npm run build"
+      ],
       "repositories/anton-abyzov/specwithcode": [
         "npm run verify:pr -- --jobs 1 --no-server",
         "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\""

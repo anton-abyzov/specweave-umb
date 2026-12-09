@@ -1,0 +1,5 @@
+$ cd repositories/anton-abyzov/persi-site && node scripts/check-links.mjs
+# exit 0 — 2026-12-09T18:17:51.505Z
+
+internal links: 67, download links: 9, base http://localhost:4310
+check-links: ok (76 checks)
