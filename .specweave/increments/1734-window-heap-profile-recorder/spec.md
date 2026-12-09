@@ -12,11 +12,11 @@ In: the desktop app records an allocation sampling profile of the main window by
 
 ## Acceptance Criteria
 
-- [ ] AC-01: When the main window's working set first reaches 3 GiB, the app starts V8 allocation sampling on that renderer; below that it attaches nothing.
-- [ ] AC-02: When a sampled main window reaches 5 GiB, the app writes the sampling profile to `logs/renderer-heap/<UTC time>-pid<pid>.heapprofile`, at most 2 files per renderer process and at least 4 minutes apart, and keeps the newest 6 files.
-- [ ] AC-03: Recording never starts while Developer Tools is open or another debugger is attached, and stops cleanly when Developer Tools opens, the renderer exits or the window closes; a failure at any step is logged once and never affects the window.
-- [ ] AC-04: A new renderer process in the same window (after a crash reload) is sampled again from scratch.
-- [ ] AC-05: `STUDIO_RENDERER_HEAP_PROFILE=off` turns recording off.
+- [x] AC-01: When the main window's working set first reaches 3 GiB, the app starts V8 allocation sampling on that renderer; below that it attaches nothing.
+- [x] AC-02: When a sampled main window reaches 5 GiB, the app writes the sampling profile to `logs/renderer-heap/<UTC time>-pid<pid>.heapprofile`, at most 2 files per renderer process and at least 4 minutes apart, and keeps the newest 6 files.
+- [x] AC-03: Recording never starts while Developer Tools is open or another debugger is attached, and stops cleanly when Developer Tools opens, the renderer exits or the window closes; a failure at any step is logged once and never affects the window.
+- [x] AC-04: A new renderer process in the same window (after a crash reload) is sampled again from scratch.
+- [x] AC-05: `STUDIO_RENDERER_HEAP_PROFILE=off` turns recording off.
 
 ## Approach
 
