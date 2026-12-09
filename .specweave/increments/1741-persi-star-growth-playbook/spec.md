@@ -88,7 +88,7 @@ Risks: the owner's own posts are the engine and did not happen twice before, so 
 - AC: AC-08 | Files: repositories/anton-abyzov/specweave/docs-site/src/pages/code/compare/conductor.md, repositories/anton-abyzov/specweave/docs-site/src/pages/code/compare/index.md | Test: curl -sf https://spec-weave.com/code/compare/conductor/ and every claim about Conductor has a source link
 
 ### T-11 Conductor page ported and switch-from guides on persi.dev
-- AC: AC-08 | Files: repositories/anton-abyzov/persi-site/src/content/compare/conductor.md, repositories/anton-abyzov/persi-site/DEPLOY.md, repositories/anton-abyzov/persi-site/src/content/guides | Test: each page answers 200 on persi.dev and every competitor claim has a link
+- AC: AC-08 | Files: repositories/anton-abyzov/persi-site/src/content/compare/conductor.md, repositories/anton-abyzov/persi-site/src/content/compare/index.md, repositories/anton-abyzov/persi-site/src/site/routes.ts, repositories/anton-abyzov/persi-site/DEPLOY.md, repositories/anton-abyzov/persi-site/src/content/guides | Test: each page answers 200 on persi.dev and every competitor claim has a link
 
 ### T-12 Five watched first installs
 - AC: AC-03 | Files: .specweave/increments/1741-persi-star-growth-playbook/reports/first-installs.md | Test: five rows, each with where the person stopped and the issue filed
@@ -98,7 +98,7 @@ Risks: the owner's own posts are the engine and did not happen twice before, so 
 
 
 ### T-13 persi.dev production cutover
-- AC: AC-03 | Files: repositories/anton-abyzov/persi-site/DEPLOY.md, .specweave/increments/1741-persi-star-growth-playbook/reports/launch-log.md | Test: curl -sI https://persi.dev/ answers 200 from the new site after the owner's yes on the preview; the old pages 301 to their new addresses; the install line printed in the README still returns the script. This is rebrand stage 2 work with no owner yet; it is listed here so the launch gate has one, and moves to the stage 2 increment when that exists
+- AC: AC-03 | Files: repositories/anton-abyzov/persi-site/DEPLOY.md, .specweave/increments/1741-persi-star-growth-playbook/reports/launch-log.md | Test: curl -sI https://persi.dev/ answers 200 from the new site after the owner's yes on the preview; https://www.persi.dev/ 301s to it; the install line printed in the README still returns the script. The spec-weave.com 301s wait as `persi-site/DEPLOY.md` says (until persi.dev is indexed and locales are translated). The Conductor page is ported (T-11) before the cutover. This is rebrand stage 2 work with no owner yet; it is listed here so the launch gate has one, and moves to the stage 2 increment when that exists
 
 ### T-14 Capture for the chosen hook
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/assets/readme/hero.webp, repositories/anton-abyzov/specwithcode/assets/readme/hero.mp4, .specweave/increments/1741-persi-star-growth-playbook/reports/capture.md | Test: a real 15-second run shows a thread started on the phone running on a Mac with a second machine listed; recorded on the Persi build
