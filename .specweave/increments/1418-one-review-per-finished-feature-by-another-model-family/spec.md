@@ -28,11 +28,21 @@ Out: the first feature guide (1398), which ships first and reads whatever review
 - [ ] AC-05: The Board knows about reviews (1398 AC-09 and AC-10, rewritten for recorded reviews). The Done card lists every recorded review with model, family, verdict and a link to its thread when one exists, and a card whose review is finished asks only "Verify and close".
 - [ ] AC-06: A Planned card offers Start even when its planning thread is linked, and Start asks for every task, not the first one.
 - [ ] AC-07: Removing a project removes its entry in `projectSettingsOverrides`.
-- [ ] AC-08: Muse Wonder Full 1.0 at Extra High reviews each PR at its head. Each PR is green, merged and released.
+- [ ] AC-08: Gemini 4 Neon reviews each PR at its head (on Copilot at High first, then on Gemini CLI). Each PR is green and merged, and the scheduled release from `main` carries it.
 
 ## Approach
 
-Written when the increment starts. The server part follows 1398's old T-03 (`AdversarialReviewReactor.ts`, `AdversarialReviewService.ts`, `OrchestratorMcpService.ts`, `ProjectBoard.ts`). The CLI part is in `repositories/anton-abyzov/specweave/src/core/review/`.
+The increment ships in parts. The first part is AC-01 with the guard of AC-02 that widening the trigger needs (T-02 to T-05, one PR in `repositories/anton-abyzov/specwithcode`), started on December 9, 2026 after Anton approved 1733 D-10. The other criteria are planned as T-06 to T-12 and stay open.
+
+**AC-01, how it is built.**
+
+- `senderRunId` is a new optional field on a conversation message, beside `senderThreadId`. The server writes it, not each launch tool: `ThreadManagementService` fills it from the sending thread's live run (`activeRunId` of its shell) on every `message.dispatch` that names a `senderThreadId`, in `dispatch` and in `sendToThread`. That covers `studio_thread_launch`, `create_threads`, `studio_thread_send` and a route to the coordinator in one place. A delegated task's first message gets its parent run from the `delegated_task.request` command. On the command the field is server only, like `origin` on `thread.create`: it is absent from the public schema, so no client can set it.
+- `reviewOf: {threadId, incrementId}` is a new optional field on a thread, written by `AdversarialReviewService` when it launches a review, server only on `thread.create`. `isAdversarialReviewThread` reads the mark first, then the reviewer lock a `delegate_task` review carries (`routing.reviewFamily`, `routing.reviewAuthorFamily`), then the title prefix for threads made before the mark.
+- `runTakesAutoReview` in `AdversarialReviewReactor.ts` is today's rule, or, for a thread that follows the project, a walk of the launch chain (`launchChainEndsAtPerson`): from the finished run's first message to the sending thread and run, at most 4 hops, never the same thread twice, every thread in the same project, with no `origin` and not a review, ending at a run that passes `runStartedByPerson`. `PromptSuggestionReactor.ts` is not edited.
+
+**AC-02, the part built now.** Before an automatic review starts, `AdversarialReviewService.standing` answers whether the finished work is already covered: a review delegation of the thread is still running, or every repository under review is at a commit that has a recorded review by another model family than the author (`readBranchReviewRounds().headReviewed`). Then nothing starts, and a later run of the increment asks again. The closer, the coordinator and the card's rounds are T-06.
+
+The CLI part (AC-03) is in `repositories/anton-abyzov/specweave/src/core/review/`. The Board part (AC-05, AC-06) is in `apps/server/src/project/ProjectBoard.ts` and the web Board.
 
 ## Decisions
 
@@ -40,12 +50,16 @@ Written when the increment starts. The server part follows 1398's old T-03 (`Adv
 - D-01: the automatic review for coordinator work was decided A by Anton on November 18, 2026 (1398 D-01).
 ### Defaulted (change any before sw-do)
 - D-02: a second review round after fixes counts as the same review.
+- D-03: the server stamps `senderRunId` in one place instead of each launch tool doing it, so a new launch tool cannot forget it and no client can forge it.
+- D-04: a task handed out with `delegate_task` counts as handed work and is reviewed like a launched worker. A provider's own subagent, an advisor and a review are not.
+- D-05: the walk ends at a run that passes `runStartedByPerson`, as 1398 AC-07 says. That predicate also passes a run the server's own wake started (a worker's report waking its coordinator), so a worker the coordinator launches after such a wake is covered. A routine's run is not.
+- D-06: the same-content guard stops on any recorded review of the head by another family, "ship" or "fix first": another round on the same commit would read the same code. Fixed content is a new commit and may be reviewed.
 ### Open
 - none
 
 ## Review
 
-- Reviewer: meta (muse-wonder-full-1.0)
+- Reviewer: google (gemini-4-neon)
 - Depth: deep
 - Required: yes
 
@@ -53,3 +67,42 @@ Written when the increment starts. The server part follows 1398's old T-03 (`Adv
 
 ### T-01 Plan: turn the criteria into tasks with files and tests
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08 | Files: none | Test: grep -q "^### T-02" .specweave/increments/1418-one-review-per-finished-feature-by-another-model-family/spec.md
+
+### T-02 Automatic review follows handed work back to a person
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/orchestrationV2.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.senderRun.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadManagementService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadManagementService.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadLaunchService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/PromptSuggestionReactor.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/AdversarialReviewReactor.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/AdversarialReviewReactor.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/AdversarialReviewService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/AdversarialReviewService.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/review/AdversarialReviewReactor.test.ts src/review/AdversarialReviewService.test.ts src/orchestration-v2/Orchestrator.senderRun.test.ts src/orchestration-v2/ThreadManagementService.test.ts src/orchestration-v2/PromptSuggestionReactor.test.ts
+
+### T-03 No second automatic review of the same content
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/review/reviewBranch.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/reviewBranch.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/reviewRounds.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/review
+
+### T-04 Say what the switch covers: sentence, docs, 8 catalogs, changelog
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/slowerWorkNotes.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/projectModels/de.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/projectModels/es.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/projectModels/fr.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/projectModels/ja.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/projectModels/ko.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/projectModels/pt.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/projectModels/ru.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/projectModels/zh.ts, repositories/anton-abyzov/specwithcode/docs/user/project-settings.md, repositories/anton-abyzov/specwithcode/docs/studio/adversarial-review.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md | Test: cd repositories/anton-abyzov/specwithcode && test "$(grep -l "work they hand to workers" apps/web/src/i18n/phrases/projectModels/*.ts | wc -l | tr -d ' ')" = 8 && ! grep -rq "covers threads a person starts, and any thread" apps/web/src docs
+
+### T-05 Pull request for AC-01, review on Gemini 4 Neon, merge
+- AC: AC-01, AC-02, AC-08 | Files: repositories/anton-abyzov/specwithcode | Test: gh pr checks --repo anton-abyzov/specwithcode --required
+
+### T-06 One review per increment for the closer, the coordinator and the card
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/reviewRounds.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/incrementReview.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectBoard.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/review src/project/ProjectBoard.test.ts
+
+A `delegate_task` review and the closer start nothing when a ship verdict by another family is recorded at the current content, whoever asks, and the card shows a round after fixes as the same review's second round. The automatic trigger's side of this is T-03.
+
+### T-07 `specweave review` never falls back to the author's family silently
+- AC: AC-03 | Files: repositories/anton-abyzov/specweave/src/core/review/reviewer.ts | Test: npm --prefix repositories/anton-abyzov/specweave run test:unit:fast
+
+Reproduce the `gpt-6.1-sol` refusal on a ChatGPT sign-in first and say in the report whether it affects every ChatGPT sign-in or an account at its limit.
+
+### T-08 A skipped automatic review is said in the thread
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/review/AdversarialReviewReactor.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/AdversarialReviewReactor.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/review/AdversarialReviewReactor.test.ts
+
+### T-09 The Board lists recorded reviews and asks only "Verify and close"
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectBoard.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/incrementReview.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/orchestrationV2.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/project/ProjectBoard.test.ts
+
+The link to a review thread reads `reviewOf.incrementId`, which T-02 writes; the thread shell needs the field for this.
+
+### T-10 A Planned card offers Start for every task
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectBoard.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/project/ProjectBoard.test.ts
+
+### T-11 Removing a project removes its settings override
+- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/serverSettings.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/project
+
+### T-12 Pull requests for T-06 to T-11, each reviewed on Gemini 4 Neon and merged
+- AC: AC-08 | Files: repositories/anton-abyzov/specwithcode, repositories/anton-abyzov/specweave | Test: gh pr checks --repo anton-abyzov/specwithcode --required
