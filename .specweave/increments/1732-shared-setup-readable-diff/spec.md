@@ -18,11 +18,11 @@ In: the one-time choice (`ShareSetupChoice`) and the names `machineSetupDiff.ts`
 ## Acceptance Criteria
 
 - [ ] AC-01: Collapsed, a machine that differs shows one sentence and one chip per part that changes (Daily, Complex, Sources order, Review, Fallback order, Never continue on, each changed switch or number). A list chip carries counts with signs (+2 −1) and words for reordered and changed options; no model name shows until "Show changes" is pressed.
-- [ ] AC-02: "Show changes" lists each part's rows grouped as Adds, Removes, Reorders and Changes effort or Ultracode, one row per line. A group longer than 6 rows shows 6 and "Show all N". "Never continue on" shows counts only until its own "Show models" is pressed.
+- [ ] AC-02: "Show changes" lists each part's rows grouped as Adds, Removes, Reorders and Changes effort or Ultracode, one row per line. A group longer than 6 rows shows 6 and "Show all N". "Never continue on" shows counts only until its own "Show all N" is pressed.
 - [ ] AC-03: A row is named by its display name and its source's display name whenever any connected machine's catalog knows them: the receiving machine's first, then the chosen machine's, then the others. An entry of "Never continue on" without a source is named from any catalog that lists the model. A raw id shows only when no machine knows the name.
 - [ ] AC-04: "Never continue on" never reports a reorder.
-- [ ] AC-05: An added row that cannot run on the receiving machine says why (the reasons 1711 already has), and the collapsed line says how many such rows there are.
-- [ ] AC-06: The other machine whose setup differs least from this machine's carries the badge "Closest to this machine", whichever machine is selected. No badge on a tie, with one other machine, or when the closest is already the same.
+- [ ] AC-05: An added row that cannot run on the receiving machine says why (the reasons 1711 already has, and "this source has another id there" when that machine has a source of the same name under another id), and the collapsed line says how many such rows there are.
+- [ ] AC-06: The other machine whose setup differs least from this machine's carries the badge "Closest to this machine", whichever machine is selected. No badge when another machine is already the same as this one, on a tie, or when fewer than two machines differ.
 - [ ] AC-07: At 420 px wide nothing overflows the card: chips and rows wrap, and the button and its note stack.
 - [ ] AC-08: Every new phrase is translated in the 8 languages; the card's unit test and the headless fixture pass; before and after screenshots at 900 px and 420 px are saved.
 
