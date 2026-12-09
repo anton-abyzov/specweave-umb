@@ -1,15 +1,18 @@
 {
   "id": "1742-watch-live-voice-stays-on",
   "uuid": "277d239f-039d-4f26-a2f2-fc2a775868b3",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T19:10:41.915Z",
-  "updated": "2026-12-09T20:07:08.267Z",
-  "lastActivity": "2026-12-09T20:07:08.267Z",
+  "updated": "2026-12-09T21:28:19.152Z",
+  "lastActivity": "2026-12-09T21:28:19.152Z",
   "title": "Apple Watch live voice connects, keeps talking and gets its own Home button",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-09T21:28:19.149Z",
+  "approvedAt": "2026-12-09T21:28:19.152Z"
 }

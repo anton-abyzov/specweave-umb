@@ -14,3 +14,6 @@
 {"t":"T-06","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:49.395Z","evidence":"917746bf3; headless watchOS Simulator screenshot shows Talk to Persi and Live with Persi first\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T20:07:08.265Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T20:07:08.267Z","evidence":"test -s .specweave/increments/1742-watch-live-voice-stays-on/reports/install.md → exit 0\nlog: .specweave/increments/1742-watch-live-voice-stays-on/reports/task-T-07.txt\nHEAD 6fd41dfa","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@macbookpro-344","at":"2026-12-09T21:28:18.105Z","note":"review by gemini-4-neon (google) at 7543f969b278: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@macbookpro-344","at":"2026-12-09T21:28:19.149Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@macbookpro-344","at":"2026-12-09T21:28:19.152Z","status":"completed","model":"claude-fable-5-2[1m]"}
