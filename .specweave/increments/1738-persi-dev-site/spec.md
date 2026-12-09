@@ -26,6 +26,7 @@ Out: any DNS or redirect change; any Vercel account, project or production deplo
 - [ ] AC-12: Security headers (CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame-ancestors) are served by `next start` and declared for Vercel; `DEPLOY.md` covers linking the repository, the Cloudflare DNS records with proxy off, and the later 301 table.
 - [ ] AC-13: A PR is open with CI (build, typecheck, lint, tests) green, one review round by Gemini 4 Neon is run, blockers are fixed and the PR is merged.
 - [ ] AC-14: Every page has a light and a dark theme built from the Weave tokens: the system setting decides by default, a header switch saves the choice, a saved choice is applied before the first paint, and Lighthouse passes its thresholds in both themes (owner decision, December 9, 2026).
+- [ ] AC-15: The home page is the round 2 design prototype, ported from its data and engine by one re-runnable sync (night-to-day layered sky, metal glyph, orbit, harness and long-tail beats, machines constellation, Mac and iPhone pair, round 2 copy, gold accent on active markers), without the prototype's review switches; icon variant E is the header mark, favicon and OG mark, swappable with one command; mobile Lighthouse Performance on the home page is at least 95 in both themes (owner, December 9, 2026).
 
 ## Approach
 
@@ -79,7 +80,7 @@ Risks: the design source may not land in time (home ships with provisional beats
 - AC: AC-09, AC-10, AC-11 | Files: repositories/anton-abyzov/persi-site/scripts/, .specweave/increments/1738-persi-dev-site/reports/ | Test: cd repositories/anton-abyzov/persi-site && node scripts/gates.mjs
 
 ### T-07 Port the scroll home from the design source
-- AC: AC-10 | Files: repositories/anton-abyzov/persi-site/src/content/home.ts, repositories/anton-abyzov/persi-site/src/islands/, repositories/anton-abyzov/persi-site/public/layers/ | Test: cd repositories/anton-abyzov/persi-site && npm run build && node scripts/gates.mjs
+- AC: AC-09, AC-10, AC-15 | Files: repositories/anton-abyzov/persi-site/src/home/, repositories/anton-abyzov/persi-site/src/views/, repositories/anton-abyzov/persi-site/src/app/, repositories/anton-abyzov/persi-site/src/islands/, repositories/anton-abyzov/persi-site/public/home/, repositories/anton-abyzov/persi-site/public/brand/, repositories/anton-abyzov/persi-site/public/icons/, repositories/anton-abyzov/persi-site/scripts/ | Test: cd repositories/anton-abyzov/persi-site && npm test && npm run build && node scripts/gates.mjs
 
 ### T-08 PR, review round and merge
 - AC: AC-13 | Files: repositories/anton-abyzov/persi-site/ | Test: GH_TOKEN="$(gh auth token --user anton-abyzov)" gh pr view --repo anton-abyzov/persi-site --json state,statusCheckRollup
