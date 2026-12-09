@@ -1,15 +1,18 @@
 {
   "id": "1726-board-kinds-recurring-work",
   "uuid": "ea542e5e-b8f0-4839-ba81-96ada6bb90da",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T23:04:47.117Z",
-  "updated": "2026-12-09T00:20:00.860Z",
-  "lastActivity": "2026-12-09T00:20:00.860Z",
+  "updated": "2026-12-09T00:22:52.791Z",
+  "lastActivity": "2026-12-09T00:22:52.791Z",
   "title": "Board card kinds, filters and recurring work",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-09T00:22:52.790Z",
+  "approvedAt": "2026-12-09T00:22:52.791Z"
 }

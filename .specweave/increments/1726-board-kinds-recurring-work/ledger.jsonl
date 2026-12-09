@@ -11,3 +11,6 @@
 {"t":"*","e":"note","by":"gemini@antons-macbook-m4max","at":"2026-12-09T00:10:51.502Z","note":"review by gemini-4-neon (google) at d4b17b80e113: ship · reports/reviews/review-gemini-4-neon-5.md"}
 {"t":"T-03","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-09T00:20:00.859Z"}
 {"t":"T-03","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-09T00:20:00.860Z","evidence":"PR #1424 merged as 9f31e20aea79f0b3ab2cef9581375d935c2bc961. Reviewed head d4b17b80e11383e53c83d3d33596e949bb1e3fd7: Gemini ship, 16 successful CI checks, 9 skipped by workflow rules.\nHEAD 621e39dbc4","link":"https://github.com/anton-abyzov/specwithcode/pull/1424"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-09T00:22:51.307Z","note":"review by gemini-4-neon (google) at d4b17b80e113: ship · reports/reviews/review-gemini-4-neon-6.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-09T00:22:52.790Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-09T00:22:52.791Z","status":"completed"}
