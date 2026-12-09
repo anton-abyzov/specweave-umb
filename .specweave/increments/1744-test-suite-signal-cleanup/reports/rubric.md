@@ -69,7 +69,7 @@ While auditing, note any high-consequence path with no test at all in `reports/m
 Tab-separated, one file per folder chunk, under 1,500 lines each, in `reports/ledger/<lane>/<chunk>.tsv`:
 
 ```
-file	describe_path	title	occurrence	verdict	category	reason	twin_or_target	hold
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
 ```
 
 - `file` is relative to the app repository root.
@@ -77,5 +77,5 @@ file	describe_path	title	occurrence	verdict	category	reason	twin_or_target	hold
 - `occurrence` is the 1-based index among cases with the same file, describe path and title.
 - A whole-file deletion is one row with `title` set to `*`.
 - An `each-row` cut names the row as `<occurrence>/row<M>` in `occurrence` (1-based row), and `twin_or_target` names the surviving row the same way.
-- `hold` is `review` for any `delete` or `fold` in a high-consequence area: those rows wait for the over-cut review and `apply.mjs` is run only on rows with an empty `hold`. Otherwise leave it empty.
+- A `delete` or `fold` in a high-consequence area goes in a separate file, `<chunk>.over-cut-review.tsv`, and waits for the over-cut review. `apply.mjs` runs only on the other files until the review clears them.
 - `reason` is one line, plain words, under 160 characters.
