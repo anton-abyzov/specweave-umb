@@ -5,8 +5,11 @@
   "type": "refactor",
   "priority": "P1",
   "created": "2026-12-09T19:28:30.621Z",
-  "updated": "2026-12-09T19:28:30.621Z",
-  "lastActivity": "2026-12-09T19:28:30.621Z",
+  "updated": "2026-12-09T19:34:03.150Z",
+  "lastActivity": "2026-12-09T19:34:03.150Z",
   "title": "Test suite cleanup: remove flaky and low-value tests, keep real coverage",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
