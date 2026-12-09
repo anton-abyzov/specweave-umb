@@ -10,3 +10,4 @@
 {"t":"T-04","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:42.394Z","evidence":"b265373e6; vp test run VoiceBridge.test.ts 44 pass, quiet 115 s stays open, closes at 2 min\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:44.057Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:45.802Z","evidence":"ef36b71ad; built Watch Info.plist has UIBackgroundModes audio; watchOS Simulator build succeeds; wrist-down behaviour is device-only proof\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:47.586Z","model":"claude-fable-5-2[1m]"}
