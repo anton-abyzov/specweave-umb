@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T06:36:42.674Z",
-  "updated": "2026-12-09T07:02:13.662Z",
-  "lastActivity": "2026-12-09T07:02:13.662Z",
+  "updated": "2026-12-09T07:02:15.350Z",
+  "lastActivity": "2026-12-09T07:02:15.350Z",
   "title": "Project model settings follow the global setup unless customized",
   "project": "specweave-umb",
   "repositories": [
