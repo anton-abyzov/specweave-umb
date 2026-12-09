@@ -43,7 +43,7 @@ These two are most of the package's 20 s wall time.
 
 Ten parallel readers took batches 01 to 10 (153 files, about 1,800 cases). The audit started at 19:41:50 UTC and the last of those ledgers was written at 19:50:48 UTC: 9 minutes of wall time, 2 to 9 minutes per reader.
 
-One reader took batches 11 to 16 (69 files, about 1,000 cases) in series, in about 35 minutes. For 14 of those files the first pass judged most cases from their titles and a few line ranges, so they were read again in full before the pilot PR: `threadLifecycleEvidence`, `threadPullRequests`, `threadReference`, `toolOutput`, `usageLimitForecast`, `usageLimitReply`, `usageLimits`, `usageLimits.unreported`, `usageMachineShare`, `usageMachineShareView`, `usageMerge`, `usageOutsideEstimate`, `usageResetLedger`, `usageRunOut`, `usageWindows`, `windowsNpmShim`. The second read added no cuts, restored one (`usageMerge` encode test) and added two `fix` rows.
+One reader took batches 11 to 16 (69 files, about 1,000 cases) in series, in about 35 minutes. For 16 of those files the first pass judged most cases from their titles and a few line ranges, so they were read again in full before the pilot PR: `threadLifecycleEvidence`, `threadPullRequests`, `threadReference`, `toolOutput`, `usageLimitForecast`, `usageLimitReply`, `usageLimits`, `usageLimits.unreported`, `usageMachineShare`, `usageMachineShareView`, `usageMerge`, `usageOutsideEstimate`, `usageResetLedger`, `usageRunOut`, `usageWindows`, `windowsNpmShim`. The second read added no cuts, restored one (`usageMerge` encode test) and added two `fix` rows.
 
 So 100 files of this package take about 6 minutes of wall time with 10 parallel readers, or about 50 reader-minutes for one reader reading every file in full.
 
