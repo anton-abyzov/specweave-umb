@@ -93,7 +93,7 @@ Risks:
 ## Decisions
 
 ### Asked
-- D-01 Direction → pending (the owner's choice between A, B and C; recommendation A). A decision card accompanies the decision report in `reports/`. No code before the answer.
+- D-01 Direction → "A: own profile per person" (Anton, December 9, 2026, on the decision card; B and C were the other choices). The plan can be built as written. It contains no auth change and no data migration.
 ### Defaulted (change any before sw-do)
 - D-02 The notice never shows whose account the machine is linked to, not even masked → default. The machine stores only an account id, and a second person does not need the owner's address.
 - D-03 No relay change. The install guard compares an identity that includes the data folder, so two OS users are two installs → default (corrected by review finding 1; the first draft wrongly said the guard would refuse the second person).
