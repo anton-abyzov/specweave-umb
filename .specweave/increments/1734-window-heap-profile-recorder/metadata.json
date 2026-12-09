@@ -1,15 +1,18 @@
 {
   "id": "1734-window-heap-profile-recorder",
   "uuid": "45ceb8ae-d27d-4366-a5a3-7cff56a74580",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-09T07:18:23.616Z",
-  "updated": "2026-12-09T07:49:19.141Z",
-  "lastActivity": "2026-12-09T07:49:19.141Z",
+  "updated": "2026-12-09T09:35:31.948Z",
+  "lastActivity": "2026-12-09T09:35:31.948Z",
   "title": "The app records a memory profile of its window before it runs out of memory",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-09T09:35:31.946Z",
+  "approvedAt": "2026-12-09T09:35:31.948Z"
 }
