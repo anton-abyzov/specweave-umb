@@ -12,10 +12,10 @@ In: a server sweep on macOS and Linux that stops orphaned processes carrying a t
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A process of this user whose parent is launchd/init (ppid 1), carrying `SPECWEAVE_STUDIO_THREAD_ID`, at least 10 minutes old, is stopped with its descendants when its thread is missing, archived or deleted, or has no active run and its last run ended 2 hours ago or more.
-- [ ] AC-02: Nothing is stopped while its thread has an active run, when the thread id is absent, when the process sets `PERSI_KEEP_PROCESS=1`, when it is the server or its parent, or when its executable is under `/Applications` or `/System`.
-- [ ] AC-03: Stopping sends SIGTERM to the tree, then SIGKILL 10 s later only to members whose start time is unchanged; each stop is logged with pid, command, thread id and reason.
-- [ ] AC-04: The sweep runs 2 minutes after the server starts and every 10 minutes; a failure to list processes stops nothing.
+- [x] AC-01: A process of this user whose parent is launchd/init (ppid 1), carrying `SPECWEAVE_STUDIO_THREAD_ID`, at least 10 minutes old, is stopped with its descendants when its thread is missing, archived or deleted, or has no active run and its last run ended 2 hours ago or more.
+- [x] AC-02: Nothing is stopped while its thread has an active run, when the thread id is absent, when the process sets `PERSI_KEEP_PROCESS=1`, when it is the server or its parent, or when its executable is under `/Applications` or `/System`.
+- [x] AC-03: Stopping sends SIGTERM to the tree, then SIGKILL 10 s later only to members whose start time is unchanged; each stop is logged with pid, command, thread id and reason.
+- [x] AC-04: The sweep runs 2 minutes after the server starts and every 10 minutes; a failure to list processes stops nothing.
 
 ## Approach
 
@@ -41,3 +41,7 @@ Risk: an agent-started server the owner still uses after 2 idle hours is stopped
 
 ### T-02 Run the sweep in the server
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/resourceTelemetry/LeftoverProcesses.ts, repositories/anton-abyzov/specwithcode/apps/server/src/server.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/resourceTelemetry/LeftoverProcesses.test.ts
+
+## Delivery
+
+Shipped in specwithcode PR 1511 (merged December 10, 2026, squash 1bff7ee56); 13 tests in `LeftoverProcesses.test.ts`. Not yet confirmed on the installed app: needs the release that carries 1511.
