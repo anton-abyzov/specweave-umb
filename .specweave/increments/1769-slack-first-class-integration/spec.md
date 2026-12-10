@@ -54,15 +54,16 @@ Key decisions and risks:
 ## Decisions
 
 ### Asked
-- D-01 Which Slack app the sign-in uses: each user's own app from a prefilled manifest (recommended), a Persi-owned unlisted app, or a Marketplace app → asked on a card December 10, 2026, awaiting Anton.
-- D-02 Which user scopes: core 7 (`search:read`, `channels:history`, `groups:history`, `channels:read`, `groups:read`, `users:read`, `chat:write`; recommended), core plus 4 DM scopes, or read-only 6 → asked on the same card, awaiting Anton.
-- D-03 Whether and where to create a real test Slack app for the end-to-end proof → asked on the same card, awaiting Anton.
+- D-01 Which Slack app the sign-in uses → each user's own Slack app, created from a prefilled manifest link (Anton, December 10, 2026). Nothing is registered under Persi and no release secret is added.
+- D-02 Which user scopes → the core 7: `search:read`, `channels:history`, `groups:history`, `channels:read`, `groups:read`, `users:read`, `chat:write` (Anton, December 10, 2026). No DM scopes.
+- D-03 Real test workspace → yes, a test app in a workspace Anton names in chat, created through his signed-in Chrome on M5; nothing is posted (Anton, December 10, 2026). Workspace name still to come.
 ### Defaulted (change any before sw-do)
 - D-04 Slack sits under Settings > Integrations as a fifth tab, as the task says, not in the Persi group beside Google.
 - D-05 One Slack workspace per machine in this increment; the state schema holds a list so more can follow.
 - D-06 Search and read results are capped (20 search hits, 100 messages per read) and each message's text at 4,000 characters.
+- D-07 The user pastes their app's Client ID into the Slack tab; with PKCE no client secret is asked for or stored.
 ### Open
-- D-01, D-02 and D-03 until Anton answers. Code that does not depend on them is built meanwhile; no Slack app is registered and no scope is requested from Slack before the answer.
+- none
 
 ## Tasks
 
