@@ -1,12 +1,15 @@
 {
   "id": "1757-prompt-audit-measured-removal",
   "uuid": "971d2c68-ab19-4689-be18-90ffead1def0",
-  "status": "planned",
+  "status": "active",
   "type": "refactor",
   "priority": "P2",
   "created": "2026-12-10T01:23:29.077Z",
-  "updated": "2026-12-10T01:23:29.077Z",
-  "lastActivity": "2026-12-10T01:23:29.077Z",
+  "updated": "2026-12-10T01:28:53.637Z",
+  "lastActivity": "2026-12-10T01:28:53.637Z",
   "title": "Measured prompt and harness audit: remove instruction text that no longer earns its cost",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

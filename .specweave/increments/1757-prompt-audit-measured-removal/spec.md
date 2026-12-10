@@ -14,7 +14,7 @@ Out: any change to an approval gate, safety rule or owner rule (the cloud-deleti
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `node scripts/prompt-size.mjs` in the app repository prints the character count of each fixed instruction layer (runtime blocks, orchestration text, advisor text, each toolkit's tool descriptions) and a total, and `--check` exits non-zero when a layer exceeds its recorded ceiling.
+- [ ] AC-01: `node scripts/prompt-size.ts` in the app repository prints the character count of each fixed instruction layer (runtime blocks, orchestration text, advisor text, each toolkit's tool descriptions) and a total, and `--check` exits non-zero when a layer exceeds its recorded ceiling.
 - [ ] AC-02: `reports/audit.md` lists every audit finding with `file:line`, the pattern, the proposed action, a confidence and a verification verdict; findings that touch a gate, safety rule or owner rule are marked flag-only.
 - [ ] AC-03: Each applied finding is its own commit, and the measure's total is lower after the last commit than before the first; the before and after numbers are in `reports/result.md`.
 - [ ] AC-04: Tool descriptions changed by this increment still state what the tool does, each parameter, its failure cases and its limits; no parameter or result field loses its description.
@@ -24,7 +24,7 @@ Out: any change to an approval gate, safety rule or owner rule (the cloud-deleti
 
 ## Approach
 
-1. Measure first: `scripts/prompt-size.mjs` imports the instruction constants and tool definitions, prints per-layer sizes, and checks them against `scripts/prompt-size.baseline.json`. A vitest test runs `--check` so growth fails CI.
+1. Measure first: `scripts/prompt-size.ts` imports the instruction constants and tool definitions, prints per-layer sizes, and checks them against `scripts/prompt-size.baseline.json`. A vitest test runs `--check` so growth fails CI.
 2. Audit report-only with the `claude-api` skill's `shared/prompt-audit.md` and `shared/harness-audit.md` rubrics, one agent per surface, then an independent verifier per surface that re-opens each cited line and applies the rubric's keep list.
 3. Apply verified findings one per commit, cheapest and safest first: tool descriptions to contract with protocol moved to one place in the orchestration text, agreeing duplicates stated once, then the advisor block.
 4. Probe: fixed scenarios, old text against new text, compared on the tool call the model would make.
@@ -46,16 +46,16 @@ Rejected: a one-shot rewrite (a secondary source reports it failed where one-at-
 ## Tasks
 
 ### T-01 Prompt-size measure and ratchet
-- AC: AC-01, AC-07 | Files: repositories/anton-abyzov/specwithcode/scripts/prompt-size.mjs, repositories/anton-abyzov/specwithcode/scripts/prompt-size.baseline.json, repositories/anton-abyzov/specwithcode/apps/server/src/provider/promptSize.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node scripts/prompt-size.mjs --check
+- AC: AC-01, AC-07 | Files: repositories/anton-abyzov/specwithcode/scripts/prompt-size.ts, repositories/anton-abyzov/specwithcode/scripts/prompt-size.baseline.json, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/promptSize.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/promptSize.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node scripts/prompt-size.ts --check
 
 ### T-02 Report-only audit, verified
 - AC: AC-02 | Files: .specweave/increments/1757-prompt-audit-measured-removal/reports/audit.md | Test: grep -c "^| " .specweave/increments/1757-prompt-audit-measured-removal/reports/audit.md
 
 ### T-03 Tool descriptions to contract
-- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/orchestrator/tools.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/tools.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/orchestratorMcp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/StudioOrchestrationInstructions.ts | Test: cd repositories/anton-abyzov/specwithcode && node scripts/prompt-size.mjs --check
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/orchestrator/tools.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/tools.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/orchestratorMcp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/StudioOrchestrationInstructions.ts | Test: cd repositories/anton-abyzov/specwithcode && node scripts/prompt-size.ts --check
 
 ### T-04 Agreeing duplicates stated once
-- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/StudioOrchestrationInstructions.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/orchestrator/tools.ts | Test: cd repositories/anton-abyzov/specwithcode && node scripts/prompt-size.mjs --check
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/StudioOrchestrationInstructions.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/orchestrator/tools.ts | Test: cd repositories/anton-abyzov/specwithcode && node scripts/prompt-size.ts --check
 
 ### T-05 One advisor block per Claude thread
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/advisor.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/provider/RuntimeInstructions.test.ts
