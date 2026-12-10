@@ -94,6 +94,26 @@ See `reports/missing-coverage-server-b.md`. Two tests were added in the PRs. Six
 
 Attempt 1 of the project run failed one test outside the lane: `src/serviceLauncher.test.ts` "service state persistence serializes shutdown with launcher recovery" (`expected false to be true`, server shard 4). The branch does not touch that file. The failed job passed on rerun with no code change. It is a flaky test for the T-03 ledger.
 
+## Follow-up: cleared over-cut rows (#1498)
+
+The over-cut review cleared 285 of the 311 held rows (`ledger/server-b/over-cut-cleared-AB.tsv`). Both review passes found 0 errors in 40 sampled applied cuts, so nothing was restored. [#1498](https://github.com/anton-abyzov/specwithcode/pull/1498) applied only the cleared rows and merged as `e43b9f82d6323bfb500204de8fc487e459a77155`. Its full `Checks` dispatch, run [48455395611](https://github.com/anton-abyzov/specwithcode/actions/runs/48455395611), was green on attempt 1.
+
+| Folder | Files before | Files after | Static before | Static after | Executed in CI before | Executed in CI after |
+|---|---|---|---|---|---|---|
+| `project/` | 206 | 205 | 2,464 | 2,383 | 2,687 | 2,596 |
+| `provider/` | 171 | 170 | 2,280 | 2,164 | 2,786 | 2,636 |
+| Lane | 377 | 375 | 4,744 | 4,547 | 5,473 | 5,232 |
+
+"Before" is the state after #1463 and #1464. The CI run counted 171 provider files, not 170, because `main` gained one provider test file from other work between the two measurements. File seconds in that run: `project/` 111.0, `provider/` 126.5.
+
+- Applied: 234 rows, as 197 cases and 37 table rows. Two files lost their last case and were deleted: `project/PersonalAssistantMigration.test.ts` and `provider/acp/GrokAcpCliProbe.test.ts`.
+- Skipped: 51 `each-row` rows that `apply.mjs` refuses. For 43, the remaining rows would change the table's inferred row type. For 8, the table is not an inline array. They stay in the suite. The list is in `~/.specwithcode/m4/scratch/2026-12-09-test-cleanup/server-b/cleared/apply.log`.
+- The cleared set had no `fold` or `trim` rows.
+- Still held: 26 rows that the review did not clear.
+- 17 helpers lost `export`: `clockJumped`, `hasLegacyDefaultName`, `makeFirstPassOfRun`, `allowedSkillsCwd`, `isHotFileCandidate`, `openIncrementTitle`, `findUpdateRefusal`, `summarizeSetupTimings`, `ASSISTANT_ACCESS_OFF_MESSAGE`, `snapshotRetryDelayMs`, `CLAUDE_PROMPT_CACHE_1H_TTL_MS`, `CLAUDE_PROMPT_CACHE_5M_TTL_MS`, `STUDIO_OUTPUT_FORMATTING_INSTRUCTIONS`, `ACP_STDERR_TAIL_MAX_CHARS`, `vscodeExtensionDirectories`, `copilotGhSignInMessage`, `parseHomebrewLatestVersion`.
+- Left for T-13: 6 exports with no user at all, where the fix is deleting production code. They are `makeStandbyWatch`, `mergeProviderSnapshots`, `selectProvidersByKind`, `PROVIDER_ADAPTER_PROCESS_CHAINS`, `HEADLESS_ENVIRONMENT_HELPERS`, and `ThreadUpdateTool` in `mcp/toolkits/orchestrator/tools.ts` (outside this lane).
+- Typecheck gate on `apps/server`: 0 new diagnostics. The 105 edited test files pass locally (1,998 tests).
+
 ## Paths
 
 - Ledger: `.specweave/increments/1744-test-suite-signal-cleanup/reports/ledger/server-b/`
