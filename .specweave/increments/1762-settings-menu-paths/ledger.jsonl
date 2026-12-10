@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-10T17:34:09.439Z","note":"review by gemini-4-neon (google) at e2d7477700c8: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-10T17:43:09.412Z","note":"review by gemini-4-neon (google) at ca8706d853f2: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T18:05:12.181Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-10T18:05:12.183Z","note":"session 7db3a4e1-fef0-4566-a821-d81d262a8ce3","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T18:05:12.184Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T18:05:12.186Z","evidence":"PR #1510 merged as 2b1f6a91b; CI 32 checks green; guard scan 0 issues\nHEAD 35bcf0838","link":"https://github.com/anton-abyzov/specwithcode/pull/1510","model":"claude-opus-5-5[1m]"}
