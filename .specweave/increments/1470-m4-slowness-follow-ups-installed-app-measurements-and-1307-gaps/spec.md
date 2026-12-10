@@ -94,3 +94,6 @@ Measurements first (T-01), so the code work in T-02 targets what still misses on
 
 ### T-10 Preserve project ID types in worker summaries
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/remoteWorkerDescription.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/fleet/RemoteWorkers.test.ts
+
+### T-11 Wait for Linux search watcher events in the test
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchRefresh.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/workspace/WorkspaceSearchRefresh.test.ts
