@@ -5,18 +5,18 @@
 - App repository: `/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode`
 - Reference commits: `origin/main` (`c6b1809d2`) and pre-cut audit commit `529580a60`
 - Date: December 9, 2026
-- Completed batches (2/17): auth-creds, persistence-handoff
+- Completed batches (3/17): auth-creds, persistence-handoff, git-vcs
 - Full verdicts TSV: `/Users/anton/Projects/github/specweave-umb/.specweave/increments/1744-test-suite-signal-cleanup/reports/ledger/server-c/over-cut-verdicts-A.tsv`
 
 ## Summary counts
 
 | Scope | Total | `clear` | `restore` | `restore-trim` | Restore rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Held rows (`*.over-cut-review.tsv`) | 73 | 62 | 11 | 0 | 15.1% (11/73) |
+| Held rows (`*.over-cut-review.tsv`) | 105 | 91 | 14 | 0 | 13.3% (14/105) |
 | Applied sample (`*.tsv` delete, seed 1744) | 0 | 0 | 0 | 0 | pending |
-| **Combined** | **73** | **62** | **11** | **0** | |
+| **Combined** | **105** | **91** | **14** | **0** | |
 
-## Held rows: `restore` and `restore-trim` (11)
+## Held rows: `restore` and `restore-trim` (14)
 
 | Verdict | File | Describe path | Title | Occ | Reason |
 | --- | --- | --- | --- | --- | --- |
@@ -31,6 +31,9 @@
 | `restore` | `apps/server/src/handoff/HandoffSetMoves.test.ts` | the members of a set, each measured on its own > built on the other machine | keeps a cut attempt whose copied file is now a link to a file that reads the same | `1` | Group-cut blind spot: sole surviving guard of leaf stat.isSymbolicLink() in copiedFile at HandoffSetMoves.ts:1087 (without lstat + isSymbolicLink, a symlink pointing to an identical file passes the SHA-256 digest check and lets rebuild delete the checkout; HandoffSetMoves.test.ts:1340-1350). |
 | `restore` | `apps/server/src/handoff/HandoffSetMoves.test.ts` | the members of a set, each measured on its own > built on the other machine | keeps a cut attempt whose copied file sits under a folder that is now a link | `1` | Group-cut blind spot: sole guard of non-leaf parent-directory lstat + isSymbolicLink() segment walk in copiedFile at HandoffSetMoves.ts:1082-1087 (HandoffSetMoves.test.ts:1352-1362). |
 | `restore` | `apps/server/src/persistence/Sqlite.test.ts` |  | sets temp_store = MEMORY in the shared persistence setup | `1` | Sole test in the repository asserting PRAGMA temp_store = MEMORY (Sqlite.ts:60, Sqlite.test.ts:89-103); ledger marked fold but apply.mjs does not fold, so keep until folded into Sqlite.test.ts:181. |
+| `restore` | `apps/server/src/vcs/GitVcsDriverCore.test.ts` | GitVcsDriver core integration > structured errors | names $label rather than an unreachable remote | `1/row3` | Ledger claimed same regex alternative as row 1, but 'Permission denied, please try again.' exercises the separate regex alternative '/permission denied, please try again' at GitVcsDriverCore.ts:462 (GitVcsDriverCore.test.ts:1216-1220). |
+| `restore` | `apps/server/src/vcs/GitVcsDriverCore.test.ts` | GitVcsDriver core integration > review diff previews | keeps the final path when NUL-separated git output is complete | `1` | Sole test of splitNullSeparatedGitStdoutPaths with stdoutTruncated=false preserving a final non-NUL-terminated token (GitVcsDriverCore.test.ts:1692-1701); marked fold in ledger, so keep until folded into GitVcsDriverCore.test.ts:1681. |
+| `restore` | `apps/server/src/vcs/VcsProcess.test.ts` | VcsProcess.run | classifies HTTP 429 responses as rate limits | `1` | Surviving twin at VcsProcess.test.ts:374 only matches 'api rate limit' (VcsProcess.ts:82); VcsProcess.test.ts:399-415 is the sole test covering 'too many requests' and 'http 429' predicates at VcsProcess.ts:85-86. |
 
 ## Applied sample (seed 1744): `restore` and `restore-trim` (0)
 
