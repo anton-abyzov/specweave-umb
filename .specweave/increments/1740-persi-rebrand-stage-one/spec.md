@@ -30,8 +30,7 @@ Out: renaming the repository itself (owner's decision card); bundle ids, app id,
 - [ ] AC-03: Other release readers that ship to users (`packages/shared/src/cliRelease.ts`, `scripts/studio-fleet/update_agent.py`, `scripts/install.sh`, `scripts/install.ps1`) either have the same fallback or are listed in the runbook as redirect-dependent with the check that proves the redirect.
 - [ ] AC-04: Class (a) strings read Persi; a brand audit fails the build when a new user-visible "SpecWithCode" appears outside the keep list; "formerly SpecWithCode" appears in About and on the first-run screen and nowhere else in the UI.
 - [ ] AC-05: No install identifier changes: bundle ids, app id, userData folder name, Keychain item name, release asset names, manifest product, URL scheme, launch agent labels, `~/.specwithcode`, npm names (checked by the existing identity tests and `scripts/studio-brand-audit.mjs`).
-- [ ] AC-06: `reports/product-name-decision.md` records what a `productName` change does on each platform, what was tested in a scratch build, the choice, and what still reads SpecWithCode after it.
-- [ ] AC-07: `reports/repository-rename-runbook.md` gives the condition (days a release with the new updater has been Latest), the command, the checks afterwards and the rollback.
+- [ ] AC-06: `reports/product-name-decision.md` records what a `productName` change does on each platform, what was tested in a scratch build, the choice, and what still reads SpecWithCode after it. `reports/repository-rename-runbook.md` gives the condition (days a release with the new updater has been Latest), the command, the checks afterwards and the rollback.
 - [ ] AC-08: Full checks pass through `specweave-studio checks run`; headless screenshots of the renamed UI in light and dark are saved in `reports/`.
 - [ ] AC-09: Each pull request passed a Gemini 4 Neon review round with no open blocker and merged with required CI green; commits carry no AI attribution.
 
@@ -74,7 +73,7 @@ Risks: the text pull request conflicts with every other open pull request (mitig
 - AC: AC-09 | Files: .specweave/increments/1740-persi-rebrand-stage-one/reports/review-updater.md | Test: gh pr view <number> --repo anton-abyzov/specwithcode --json state,mergedAt shows MERGED
 
 ### T-04 Repository rename runbook
-- AC: AC-07 | Files: .specweave/increments/1740-persi-rebrand-stage-one/reports/repository-rename-runbook.md | Test: the runbook names the condition, the command, the checks and the rollback, and each command in it was dry-checked
+- AC: AC-06 | Files: .specweave/increments/1740-persi-rebrand-stage-one/reports/repository-rename-runbook.md | Test: the runbook names the condition, the command, the checks and the rollback, and each command in it was dry-checked
 
 ### T-05 productName decision
 - AC: AC-06 | Files: .specweave/increments/1740-persi-rebrand-stage-one/reports/product-name-decision.md, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.ts, repositories/anton-abyzov/specwithcode/apps/desktop/package.json | Test: a scratch macOS build's Info.plist and `mdls` output are quoted in the report
