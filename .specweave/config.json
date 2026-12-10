@@ -74,6 +74,11 @@
           "PR Gate",
           "PR Gate (server 1)"
         ]
+      },
+      "repositories/anton-abyzov/specweave": {
+        "npm run test:unit:fast": [
+          "unit"
+        ]
       }
     }
   },

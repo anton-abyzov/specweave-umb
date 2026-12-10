@@ -10,10 +10,10 @@ In: replace the product name in `docs-site/` text, locale files, compare pages a
 
 ## Acceptance Criteria
 
-- [ ] AC-01: No user-visible "SpecWithCode" remains in `docs-site/` output except in notices, license text and a single "formerly SpecWithCode" line.
-- [ ] AC-02: All 8 locales `code.json` use Persi and the docs-site build and its tests pass.
-- [ ] AC-03: Old `/code/` URLs still resolve, and persi.dev's target page says Persi.
-- [ ] AC-04: SpecWeave remains named correctly; the page never says Persi started from or was built on T3 Code.
+- [x] AC-01: No user-visible "SpecWithCode" remains in `docs-site/` output except in notices, license text and a single "formerly SpecWithCode" line.
+- [x] AC-02: All 8 locales `code.json` use Persi and the docs-site build and its tests pass.
+- [x] AC-03: Old `/code/` URLs still resolve, and persi.dev's target page says Persi.
+- [x] AC-04: SpecWeave remains named correctly; the page never says Persi started from or was built on T3 Code.
 
 ## Approach
 
