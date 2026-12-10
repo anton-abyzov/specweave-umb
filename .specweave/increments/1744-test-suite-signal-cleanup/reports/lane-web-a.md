@@ -21,3 +21,24 @@ Gates: web typecheck gate passed (0 new diagnostics); `knip --include exports` l
 Ledgers: `.specweave/increments/1744-test-suite-signal-cleanup/reports/ledger/web-a/` (chunk-01 to chunk-46, xcheck-group-*.md).
 
 Missing coverage noted by readers (high-consequence UI gates): `AccessRequestCard` `acceptBlockedOn` gate (allow buttons disabled on a person-only tailnet) and the answer failure round trip. Appended to `missing-coverage.md`.
+
+## Follow-up: cleared over-cut rows (PR #1497, `0c4ba6095`, December 9, 2026)
+
+Both review passes cleared 474 held rows (`ledger/web-a/over-cut-cleared-AB.tsv`). Applied 470 delete rows with `apply.mjs`: 444 cases and 42 table rows removed, 7 test files deleted. Not applied: 3 `fold` rows (by hand only) and 1 each-row (`RelayedMessage` row 6, not in the table). The other 233 held rows stay held. Full `Checks` run 48455024097 and all 41 PR checks green.
+
+Pass A's 10 applied-sample over-cut claims, checked with `git grep` over all test files on `origin/main`:
+
+| # | Test | Surviving guard | Outcome |
+|---|---|---|---|
+| 1 | `BackgroundWorkStrip.dom` popover opens subagent thread | none (only Stop tests) | restored, trimmed to open + click |
+| 2 | `ExpandedImagePreview` local video preview | none (L81 tests thumbnail only) | restored |
+| 3 | `AcpRegistryIcon` single-flight and cache | none | restored (confirmed lost) |
+| 4 | `AddDeviceDialog` build without Connect | `AddDeviceDialog.logic.test.ts:42` covers the plan only, not the rendered fallback text | restored |
+| 5 | `ConnectAdminUsage` refresh keeps numbers | none (other files mock it) | restored |
+| 6 | `SettingsScopeSentence` preview tab app window | `settingsPageScope.test.ts:51` covers options only, not the sentence or no machine picker | restored |
+| 7 | `ProjectWorkspace` sources once for split replies | none | restored (in `ProjectWorkspace.render.test.tsx`) |
+| 8 | `BoardPane.view` closes on Escape with replace | none | restored |
+| 9 | `BoardPane.view` Enter/Space does not open card | none | restored, trimmed (groupBar part dropped) |
+| 10 | `folderBrowser.logic` projectPlaces | `useProjectFolderChoice.test.ts:51` | not restored (claim false) |
+
+9 of 10 restored. Local run of the 8 touched files: 48 tests pass.
