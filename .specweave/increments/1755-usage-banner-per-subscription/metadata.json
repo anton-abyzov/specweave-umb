@@ -8,5 +8,6 @@
   "updated": "2026-12-10T01:14:04.953Z",
   "lastActivity": "2026-12-10T01:14:04.953Z",
   "title": "Usage banner updates after a refresh or reset and shows one dismissible banner per subscription",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
