@@ -1,15 +1,18 @@
 {
   "id": "1740-persi-rebrand-stage-one",
   "uuid": "bdbace56-a077-44a2-b0bd-3a70d6eddd1d",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T18:53:44.437Z",
-  "updated": "2026-12-10T05:58:01.452Z",
-  "lastActivity": "2026-12-10T05:58:01.452Z",
+  "updated": "2026-12-10T06:41:22.772Z",
+  "lastActivity": "2026-12-10T06:41:22.772Z",
   "title": "Persi rebrand stage 1: rename the app's visible text and prepare the repository rename",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-10T06:41:22.767Z",
+  "approvedAt": "2026-12-10T06:41:22.772Z"
 }

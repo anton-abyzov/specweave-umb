@@ -28,3 +28,6 @@
 {"t":"T-10","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T05:57:57.387Z","evidence":"reports/review-text.md: PR 1456 MERGED 2026-12-10T03:57:51Z as bd3b86240eb4; Gemini 4 Neon round 4 verdict ship at 524808e5d; no AI attribution in commits.\nHEAD 390240533a","model":"claude-fable-5-2[1m]"}
 {"t":"T-11","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T05:57:59.524Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-11","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T05:58:01.452Z","evidence":"reports/remaining-work.md lists the mobile, store and website strings left with counts; class (d) is 618 mentions on main b8ffe314d (reports/inventory.tsv).\nHEAD 390240533a","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-10T06:41:20.941Z","note":"review by gemini-4-neon (google) at 524808e5d268: ship · reports/reviews/review-gemini-4-neon-8.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T06:41:22.767Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T06:41:22.772Z","status":"completed","model":"claude-fable-5-2[1m]"}
