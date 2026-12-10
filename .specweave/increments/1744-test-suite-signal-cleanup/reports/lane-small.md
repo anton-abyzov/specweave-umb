@@ -39,3 +39,19 @@ Mostly copy-style, each-row, duplicate, trivial and exotic-edge (per ledger `cat
 - Knip un-exports: none needed in any PR (CI knip clean). Local typecheck-gate ran only for mobile; the rest relied on CI because the shared checks copy was busy.
 - `apps/mobile` PR Gate sat about 3 hours on runner capacity; all merged on green PR checks plus a green or near-complete `checks.yml` dispatch (desktop's dispatch run 48416647158 had one runner-starved job pending when #1468 auto-merged; no job failed; scripts had one macOS job pending).
 - Missing coverage noted in `reports/missing-coverage.md` (lane small section).
+
+## Follow-up: cuts cleared by the over-cut review (December 10, 2026)
+
+PR #1491, merge SHA `40a643afdfcbf682b1309974ffdda51788ddc0f7`, branch `1744-small-cleared`.
+
+- Cleared rows in `ledger/small/over-cut-cleared-AB.tsv`: 403, all `delete` (no `fold` rows).
+- Applied: 395 rows. 311 cases and 86 table rows removed in 175 files; `apps/mobile/src/features/home/threadArchive.test.ts` deleted because its last case went.
+- Skipped: 8 rows.
+  - 6 name files #1457 already removed: `scripts/studio-projects/native-acceptance.test.mjs`, `native-approval.test.mjs` (3 rows), `native-tool-detail.test.mjs`, `scripts/studio-verify/copilot-coordinator-native.test.mjs`.
+  - 1: `apps/desktop/src/window/QuitHold.test.ts` "quits on a quick second press in hold mode" no longer exists on main.
+  - 1: `apps/mobile/src/lib/appLinking.test.ts` "handles path-bearing URL %s" row 3 is no longer in the table.
+- Restored: `infra/relay/src/clientConfig.test.ts` "recognises every assignment form parseEnv accepts" (sole guard of the `export ` prefix and spaces around `=`, `infra/relay/src/clientConfig.ts:60`).
+- Hand cleanup: 20 unused helpers and 17 unused imports removed from test files. No production code changed.
+- Static cases in the lane's folders after the merge: 8,548.
+- CI: PR checks green. The full `Checks` dispatch (run 48452495807) failed once on `apps/server/src/htmlRender/HtmlRender.test.ts` "keeps the page off this machine's local network" (headless Chrome did not load within 20 seconds; a file this PR does not touch) and passed on one re-run of the failed jobs.
+- All other held rows stay held.
