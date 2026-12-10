@@ -1,12 +1,18 @@
 {
   "id": "1760-persi-home-4k-art-motion",
   "uuid": "d022e7cb-15ad-4827-bdd6-4d8be1ad584a",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T16:00:18.998Z",
-  "updated": "2026-12-10T16:00:18.998Z",
-  "lastActivity": "2026-12-10T16:00:18.998Z",
+  "updated": "2026-12-10T16:55:16.095Z",
+  "lastActivity": "2026-12-10T16:55:16.095Z",
   "title": "persi.dev home: 4K scene art and visible motion",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-10T16:55:16.093Z",
+  "approvedAt": "2026-12-10T16:55:16.095Z"
 }
