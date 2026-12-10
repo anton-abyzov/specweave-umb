@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T16:31:42.408Z",
-  "updated": "2026-12-10T17:30:58.478Z",
-  "lastActivity": "2026-12-10T17:30:58.478Z",
+  "updated": "2026-12-10T17:31:00.217Z",
+  "lastActivity": "2026-12-10T17:31:00.217Z",
   "title": "Model picker names each provider by its product, not its sign-in method",
   "project": "specweave-umb",
   "repositories": [
