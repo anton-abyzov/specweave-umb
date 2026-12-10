@@ -8,5 +8,6 @@
   "updated": "2026-12-10T20:23:22.243Z",
   "lastActivity": "2026-12-10T20:23:22.243Z",
   "title": "Personal assistant recognizes the project that owns a request and routes it there",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
