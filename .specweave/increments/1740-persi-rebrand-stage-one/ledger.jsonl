@@ -16,3 +16,4 @@
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T05:56:50.442Z","evidence":"reports/repository-rename-runbook.md names the condition, command, checks and rollback\nHEAD 390240533a","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T05:56:51.880Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T05:56:53.548Z","evidence":"reports/product-name-decision.md; productName kept, display name Persi; stage two (PR 1462, increment 1751) later changed app names per OS\nHEAD 390240533a","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T05:56:54.957Z","model":"claude-fable-5-2[1m]"}
