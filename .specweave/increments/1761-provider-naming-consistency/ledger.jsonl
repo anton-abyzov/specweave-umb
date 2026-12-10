@@ -9,3 +9,6 @@
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T17:30:58.478Z","evidence":"PR #1508 merged as a6afe3374; web vp test 598 files and 5652 tests pass, server 75 pass, CI 23 of 23 green on 2cba424cf; before/after screenshots in reports/\nHEAD d7734a555","model":"claude-opus-5-5[1m]"}
 {"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T17:31:00.216Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T17:31:00.217Z","evidence":"PR #1508 merged as a6afe3374; web vp test 598 files and 5652 tests pass, server 75 pass, CI 23 of 23 green on 2cba424cf; before/after screenshots in reports/\nHEAD d7734a555","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-10T18:08:13.076Z","note":"review by gemini-4-neon (google) at 8b2d1f5ffded: ship · reports/reviews/review-gemini-4-neon-2.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T18:08:14.425Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T18:08:14.427Z","status":"completed","model":"claude-opus-5-5[1m]"}

@@ -1,15 +1,18 @@
 {
   "id": "1761-provider-naming-consistency",
   "uuid": "14565be3-2a18-47f5-b50c-28ec613abcd6",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T16:31:42.408Z",
-  "updated": "2026-12-10T17:31:00.217Z",
-  "lastActivity": "2026-12-10T17:31:00.217Z",
+  "updated": "2026-12-10T18:08:14.427Z",
+  "lastActivity": "2026-12-10T18:08:14.427Z",
   "title": "Model picker names each provider by its product, not its sign-in method",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-10T18:08:14.425Z",
+  "approvedAt": "2026-12-10T18:08:14.427Z"
 }
