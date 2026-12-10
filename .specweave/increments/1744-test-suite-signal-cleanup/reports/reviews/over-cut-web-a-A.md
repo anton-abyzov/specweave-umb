@@ -8,22 +8,33 @@ Lane: `web-a` (`apps/web/src/components/chat`, `settings`, `studio`), merged as 
 
 | Set | Total | `clear` | `restore` | `restore-trim` |
 |---|---:|---:|---:|---:|
-| Held (`over-cut-review` + `addendum-hold`) | 707 | 477 | 211 | 19 |
+| Held (`over-cut-review` + `addendum-hold`) | 707 | 474 | 214 | 19 |
 | Applied sample (seed 1744) | 40 | 30 | 8 | 2 |
 
-Applied-sample error rate: **10/40 (25.0%)** (`restore` + `restore-trim`).
+Applied-sample error rate: **10/40 (25.0%)** (`restore` + `restore-trim`; 95% Wilson CI **14.2%–40.2%** over the 1,513 applied deletes).
 
-Sampling method: sorted `chunk-*.tsv` files in `reports/ledger/web-a/` (excluding `over-cut-review`, `hold`, and `.pre-addendum`), rows in file order filtered to verdict `delete` (1,513 rows), drawn with Python `random.Random(1744).sample(applied_deletes, 40)`.
+Recovery note: the 10 applied-sample `restore` / `restore-trim` cases are already deleted on `main` and must be recovered from `cf76635e9~1`.
+
+Sampling method: sorted `chunk-*.tsv` files in `reports/ledger/web-a/` (excluding `over-cut-review`, `hold`, and `.pre-addendum`), rows in file order filtered to verdict `delete` (1,513 rows, 0 overlap with the 707 held rows), drawn with Python `random.Random(1744).sample(applied_deletes, 40)`.
 
 ## Per-folder held breakdown
 
 | Folder | Total | `clear` | `restore` | `restore-trim` |
 |---|---:|---:|---:|---:|
-| `apps/web/src/components/chat` | 214 | 152 | 59 | 3 |
-| `apps/web/src/components/settings` | 282 | 181 | 95 | 6 |
+| `apps/web/src/components/chat` | 214 | 150 | 61 | 3 |
+| `apps/web/src/components/settings` | 282 | 180 | 96 | 6 |
 | `apps/web/src/components/studio` | 211 | 144 | 57 | 10 |
 
-## Restores and restore-trims (240)
+## Verification checks
+
+- Held-row presence at `origin/main`: scripted check confirmed 707/707 held rows exist at `origin/main` (0 missing).
+- All-lane delete-set twin check: indexed 7,448 deleted/folded rows across all lanes in `reports/ledger/*/*.tsv`. 8 held rows had an `audit_twin` matching a deleted/held entry (4 restored; 4 cleared against verified surviving lines at `origin/main`). 0 mutual A-names-B pairs.
+- `fold` rows (4 total): 3 `ProjectWorkspace.test.tsx` coordinator-model rows verified covered by `packages/shared/src/coordinatorDefault.test.ts:157-185` (`clear`); 1 `HandoffFolderCopy.cancel.test.tsx:241` row restored because `handoffFolderCopyPending.test.ts` has zero tests for `cancelled`.
+- Full-file attribution and citation audit: 0 misattributed rows across all 747 rows; 0 `:1` placeholder citations.
+- 10% stratified clear spot-check (seed 1744): re-checked 47 clears (15 `chat`, 18 `settings`, 14 `studio`); 0 false clears, 1 citation tightened (`MessagesTimeline.logic.test.ts:150-174`).
+- Keyboard/Escape consistency bar: `BoardPane.view.test.tsx:358` is `restore` because zero surviving tests in `BoardPane.view.test.tsx` close the increment view or call `navigate({ id: null, options: { replace: true } })`, whereas `ProjectWorkspace.test.tsx:743` only tests Find-box empty-query focus return (`clear`). Similarly, `ModelPickerContent.test.tsx:641` guards conditional empty-search provider switching (`restore`), whereas `IntegrationsTabStrip.test.tsx:145` and `MachineWorkGrants.test.tsx:165` test roving-tabindex polish (`clear`).
+
+## Restores and restore-trims (243)
 
 | Source | Verdict | File | Test | Reason |
 |---|---|---|---|---|
@@ -46,6 +57,7 @@ Sampling method: sorted `chunk-*.tsv` files in `reports/ledger/web-a/` (excludin
 | held | `restore` | `apps/web/src/components/chat/ExpandedImagePreview.test.ts` | keeps backward media navigation visible beyond a complete cycle | Sole repo test for wrapExpandedImageIndex negative-modulo wrapping preventing undefined lightbox index on backward navigation; ExpandedImagePreview.tsx:41-43. |
 | held | `restore` | `apps/web/src/components/chat/HtmlRenderFrame.test.tsx` | HtmlRenderFrame earlier versions > keeps Install as app on the newest version | Sole test verifying non-superseded report renders install-button (surviving L163 only checks superseded:true hides it); HtmlRenderFrame.test.tsx:193-209. |
 | held | `restore` | `apps/web/src/components/chat/InlineShellRun.test.tsx` | administrator code blocks > explains a file macOS refused, from the machine's Full Disk Access reading | Sole test of protected-file Full Disk Access notice across all 4 branches including Open System Settings button gating and click dispatch; InlineShellRun.tsx:666. |
+| held | `restore` | `apps/web/src/components/chat/LimitHandoffCandidates.test.tsx` | LimitHandoffCandidateList > says the reset is unknown when no machine names one, even with no saved candidates | Sole test covering trackWait with nextResetAt:null ('Reset unknown') and empty machines:[] omitting the verdicts list when candidates is empty (surviving L182-200 has non-null reset and machines); LimitHandoffCandidates.tsx:87-108. |
 | held | `restore` | `apps/web/src/components/chat/McpElicitationUrlCard.test.tsx` | McpElicitationUrlCard > keeps a right-to-left label's hyphen inside its isolate | Sole security guard for RFC 5893 hyphen retention inside RTL <bdi> isolate in isolatedRuns regex; McpElicitationUrlCard.tsx:65-75. |
 | held | `restore` | `apps/web/src/components/chat/McpElicitationUrlCard.test.tsx` | McpElicitationUrlCard > splits a right-to-left host at IDNA's other dots and at escaped dots too | Sole security guard for percent-encoded %2E dot exclusion outside RTL <bdi> isolate in isolatedRuns regex; McpElicitationUrlCard.tsx:65-75. |
 | held | `restore` | `apps/web/src/components/chat/MessagesTimeline.activityDiffs.test.tsx` | edit and read rows > shows a read outside the workspace by its absolute path | Sole test in file exercising a dynamic_tool Read row outside workspaceRoot showing absolute [data-row-path] and copying it; MessagesTimeline.activityDiffs.test.tsx:591-608 (surviving L562 tests in-workspace file_change). |
@@ -80,6 +92,7 @@ Sampling method: sorted `chunk-*.tsv` files in `reports/ledger/web-a/` (excludin
 | held | `restore` | `apps/web/src/components/chat/openModelPickerLabel.test.ts` | ProviderGroupHeader > keeps a plan sign-in's pill and usage link (D-05) | Sole repo test verifying ProviderGroupHeader renders plan label and usage link for subscription providers (ModelPickerContent.test.tsx:52 mocks ProviderGroupHeader); openModelPickerLabel.test.ts:127-137. |
 | held | `restore` | `apps/web/src/components/chat/pendingDraftWork.test.ts` | PendingDraftWork > does not go negative when a transfer ends twice | Sole guard that extra end() deletes key at <=0 instead of storing negative counts that would let a subsequent begin() send an incomplete draft; pendingDraftWork.ts:16-20. |
 | held | `restore` | `apps/web/src/components/chat/providerShortLabel.test.ts` | chipAccountTag > ignores a signed-out twin and names too alike for a chip | Sole guard of authenticated-only twin filter and displayName-alike suppression in chipAccountTag; providerShortLabel.ts:76-86 (surviving L41 only tests two distinct signed-in accounts). |
+| held | `restore` | `apps/web/src/components/chat/threadMachine.test.ts` | threadMachinePresentation > warns when a remote machine cannot be reached | Sole test exercising non-null warning ('Not answering' vs 'Reconnecting' via connection.lostAt) in threadMachinePresentation (surviving L54-61 only asserts warning:null); threadMachine.test.ts:36-52. |
 | held | `restore` | `apps/web/src/components/chat/threadTiming.test.ts` | recorded turn timing > does not count a retained queued start timestamp | Sole guard of record.status==='queued' return null when startedAt is non-null (surviving L86 passes startedAt:null); threadTiming.ts:72. |
 | held | `restore` | `apps/web/src/components/chat/toolOutputPresentation.test.tsx` | execution summaries and structured output > recognizes Codex exec cmd and code inputs and retains metadata separately | Sole guard of dynamic_tool Codex exec_command (input.cmd) and exec (input.code -> Script/javascript) branches in toolExecutionInput; toolOutputPresentation.tsx:123-135. |
 | held | `restore` | `apps/web/src/components/chat/useArtifactShelfState.test.ts` | snapshots > removes an evicted thread's key when it has no pins or hides left | Sole test guarding storage.removeItem(evicted) when an evicted thread has neither pins nor hides (surviving L283 only tests evicted thread with pins); useArtifactShelfState.ts:296-297. |
@@ -157,6 +170,7 @@ Sampling method: sorted `chunk-*.tsv` files in `reports/ledger/web-a/` (excludin
 | held | `restore` | `apps/web/src/components/settings/ProviderLimitSettings.test.tsx` | starts a custom value empty while the early switch is off | Sole test verifying switching from 'off' (null) to 'custom' starts empty and blur writes nothing instead of saving an accidental threshold; ProviderLimitSettings.test.tsx:397-407. |
 | held | `restore` | `apps/web/src/components/settings/ProviderSettingsForm.test.ts` | ProviderSettingsForm helpers > says why a saved password disappeared when its server moved to another origin | Sole test of ProviderSettingsForm cross-origin secret-cleared notice state machine (silent on same-origin path change, shown on origin change, cleared on new input); ProviderSettingsForm.test.ts:143-182. |
 | held | `restore` | `apps/web/src/components/settings/ProviderSettingsPanel.environment.test.tsx` | EnvironmentProviderSettings routing > keeps the signed-in ACP account visible when login methods are no longer advertised | Sole guard of liveProvider.installed keeping ProviderAuthenticationSection visible for signed-in ACP agents with canAuthenticate:false (auth visibility); ProviderSettingsPanel.tsx:1049. |
+| held | `restore` | `apps/web/src/components/settings/ProviderSettingsPanel.environment.test.tsx` | EnvironmentProviderSettings routing > offers explicit repair on the selected remote registry instance even before installation | Sole test verifying an uninstalled remote ACP registry instance in providerInstances still mounts AcpRegistryRepair with environmentId/instanceId/instance/readOnly and never mutates settings; ProviderSettingsPanel.environment.test.tsx:245-260. |
 | held | `restore` | `apps/web/src/components/settings/ProviderStatusRow.test.tsx` | the selected agent's status row > warns that a per-shell command folder will not last | Sole component test wiring isVolatileCommandPath to show [data-agent-command-volatile] on fnm_multishells and hide it on stable paths; ProviderStatusRow.test.tsx:515-523. |
 | held | `restore` | `apps/web/src/components/settings/ProviderWizardAuthenticationStep.test.tsx` | Add provider, Sign in step, for a remote machine > names the machine when its sign-in state cannot be read | Sole test of queryError unreadable sign-in branch hiding Account row and offering Skip for now (surviving L139 keeps Account row); ProviderWizardAuthenticationStep.test.tsx:129-137. |
 | held | `restore` | `apps/web/src/components/settings/SettingsPanels.logic.test.ts` | getChangedBrowserSettingLabels > labels each browser default that differs | Sole test exercising all 8 browser defaults in getChangedBrowserSettingLabels (persisted browser settings restore detection; surviving L238/L249 only test viewport and profile); SettingsPanels.logic.test.ts:258-281. |
