@@ -8,14 +8,14 @@ The lane covers `apps/server/` minus `orchestration-v2/`, `project/` and `provid
 
 | PR | Folders | Static before → after | Executed before → after (local `vp test run`) | Merge |
 |---|---|---:|---:|---|
-| [#1477](https://github.com/anton-abyzov/specwithcode/pull/1477) | pullRequest | 847 → 766 | 943 → 861 | pending |
-| [#1479](https://github.com/anton-abyzov/specwithcode/pull/1479) | mcp | 1,193 → 1,121 | 1,335 → 1,264 | pending |
-| [#1480](https://github.com/anton-abyzov/specwithcode/pull/1480) | src root files | 760 → 699 | 896 → 833 | pending |
-| [#1481](https://github.com/anton-abyzov/specwithcode/pull/1481) | cli, design, preview | 880 → 799 | 957 → 874 | pending |
-| [#1482](https://github.com/anton-abyzov/specwithcode/pull/1482) | sourceControl, textGeneration, workspace | 701 → 643 | 806 → 737 | pending |
-| [#1483](https://github.com/anton-abyzov/specwithcode/pull/1483) | 43 small folders (under 120 cases each) | 1,439 → 1,328 | 1,495 → 1,381 | pending |
-| [#1484](https://github.com/anton-abyzov/specwithcode/pull/1484) | away, cloud, device, process, scheduledTasks, studio, terminal, usage, voice | 1,975 → 1,941 | 2,384 → 2,346 | pending |
-| [#1485](https://github.com/anton-abyzov/specwithcode/pull/1485) | fleet | 1,698 → 1,680 | 1,965 → 1,947 | pending |
+| [#1477](https://github.com/anton-abyzov/specwithcode/pull/1477) | pullRequest | 847 → 766 | 943 → 861 | `00614f2534` |
+| [#1479](https://github.com/anton-abyzov/specwithcode/pull/1479) | mcp | 1,193 → 1,121 | 1,335 → 1,264 | `74f29f762f` |
+| [#1480](https://github.com/anton-abyzov/specwithcode/pull/1480) | src root files | 760 → 699 | 896 → 833 | `6808a3e926` |
+| [#1481](https://github.com/anton-abyzov/specwithcode/pull/1481) | cli, design, preview | 880 → 799 | 957 → 874 | `b7eec9b2ba` |
+| [#1482](https://github.com/anton-abyzov/specwithcode/pull/1482) | sourceControl, textGeneration, workspace | 701 → 643 | 806 → 737 | `474ce3d30e` |
+| [#1483](https://github.com/anton-abyzov/specwithcode/pull/1483) | 43 small folders (under 120 cases each) | 1,439 → 1,328 | 1,495 → 1,381 | `670317ce9e` |
+| [#1484](https://github.com/anton-abyzov/specwithcode/pull/1484) | away, cloud, device, process, scheduledTasks, studio, terminal, usage, voice | 1,975 → 1,941 | 2,384 → 2,346 | `77ada563e9` |
+| [#1485](https://github.com/anton-abyzov/specwithcode/pull/1485) | fleet | 1,698 → 1,680 | 1,965 → 1,947 | `c6b1809d22` |
 | none | auth, persistence, handoff, git, vcs, serviceUpdate, projectCredentials | unchanged | unchanged | |
 | **Lane** | | **11,466 → 10,950** | **10,781 → 10,243** (folders above) | |
 
@@ -23,7 +23,31 @@ In the 806 executed tests before #1482, one failed: `workspace/OpenFileWatch.tes
 
 The PRs deviate from "one PR per top-level folder" on purpose. The lane has 67 top-level folders and every PR needs its own full `Checks` dispatch, about 120 runner minutes each. So the big folders got their own PR and the small ones were grouped into four.
 
-Wall seconds per file come from each PR's dispatched run, recorded once the runs finish (see "Left undone").
+## Executed tests and wall seconds
+
+The dispatched `Checks` run only runs server files that changed since the merge base (`pr-gate.sh --changed`), so it gives no lane-wide before and after. Instead, all 818 lane test files in the folders above were run locally with the JSON reporter under `checks run`, at the audit commit `529580a60` and on `main` at `6808a3e92` after all eight merges.
+
+| | Before | After |
+|---|---:|---:|
+| Test files | 818 | 810 |
+| Executed tests (passed) | 10,780 | 10,244 |
+| Skipped | 19 | 14 |
+| Failed | 1 | 1 |
+| Sum of file seconds | 3,910 | 5,010 |
+
+- **The before failure:** the wall-clock `mergeMessage` "linear time" case that #1477 rewrote.
+- **The after failure:** `terminal/elevatedRun.test.ts`, which no PR touched. A different case failed when the file was rerun alone. All 9 of its ledger rows are `fix` rows for real-process timing.
+- **Load:** the M5 load average was 197 during the after-run, against a normal load during the before-run. Local wall seconds measure that load, not the cuts; fleet alone went from 2,414 s to 3,449 s with 18 fewer tests.
+- **Where the wall time actually is:** the lane's wall time sits in fleet, terminal and the src root files, which are mostly held or `fix` rows. These cuts removed cheap unit cases, so the measurable saving is small. A clean comparison needs the next full `main` server run against baseline run 48385620367.
+
+Per-folder table: `reports/lane-server-c-data/walls-table.md`. Raw JSON: `reports/lane-server-c-data/timing-before.json` and `timing-after.json`.
+
+## Merging
+
+All eight PRs merged on December 9, 2026, each after its PR checks and its dispatched `Checks` run passed.
+
+- **#1477:** its first full run failed in two files outside its diff, both timeouts: `orchestration-v2/ThreadLaunchService.test.ts` and `provider/loginWatch.test.ts`. A rerun of the failed jobs passed.
+- **#1480 and #1483:** they conflicted with `main` after the first merges, so each was rebuilt by re-applying its ledgers on the new `main`. No row was skipped. Each then got one full run after its PR checks went green.
 
 ## What was applied
 
@@ -125,8 +149,7 @@ The tool missed three cases in it, declared through the `withShell` alias, and t
 
 ## Left undone
 
-- **Merges:** PRs #1477 and #1479 to #1485 wait on their dispatched full `Checks` runs. The runner pool was backlogged; the first run sat queued for over 35 minutes.
-- **Wall seconds:** the per-file wall seconds before and after come from those runs.
+- **Clean wall-seconds comparison:** waits on the next full `main` server run.
 - **Hand work:** the 18 trims, 7 folds and 321 fix rows.
 - **Missing-coverage tests:** none were added in-lane.
 - **Unparsed cases:** the three `withShell` cases in `HtmlRender.test.ts`.
