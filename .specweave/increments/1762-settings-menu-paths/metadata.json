@@ -8,5 +8,6 @@
   "updated": "2026-12-10T16:54:41.636Z",
   "lastActivity": "2026-12-10T16:54:41.636Z",
   "title": "Agents get current Settings menu paths",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
