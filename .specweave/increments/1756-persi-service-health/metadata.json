@@ -1,12 +1,15 @@
 {
   "id": "1756-persi-service-health",
   "uuid": "b92fb36b-aebe-428e-9cbb-e57cb92ecd32",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T01:14:35.785Z",
-  "updated": "2026-12-10T01:14:35.785Z",
-  "lastActivity": "2026-12-10T01:14:35.785Z",
+  "updated": "2026-12-10T01:19:27.788Z",
+  "lastActivity": "2026-12-10T01:19:27.788Z",
   "title": "Monitor Persi public services",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specweave-status"
+  ]
 }
