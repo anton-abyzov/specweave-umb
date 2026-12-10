@@ -8,5 +8,6 @@
   "updated": "2026-12-10T18:59:35.900Z",
   "lastActivity": "2026-12-10T18:59:35.900Z",
   "title": "Keep the app data folder small: backup pruner fix, worktree retention, Reclaim view",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
