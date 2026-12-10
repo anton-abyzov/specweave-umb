@@ -1,0 +1,12 @@
+{
+  "id": "1761-provider-naming-consistency",
+  "uuid": "14565be3-2a18-47f5-b50c-28ec613abcd6",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-10T16:31:42.408Z",
+  "updated": "2026-12-10T16:31:42.408Z",
+  "lastActivity": "2026-12-10T16:31:42.408Z",
+  "title": "Model picker names each provider by its product, not its sign-in method",
+  "project": "specweave-umb"
+}
