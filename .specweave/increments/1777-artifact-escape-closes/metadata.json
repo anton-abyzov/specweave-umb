@@ -8,5 +8,6 @@
   "updated": "2026-12-10T23:17:15.997Z",
   "lastActivity": "2026-12-10T23:17:15.997Z",
   "title": "Escape closes every artifact viewer",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
