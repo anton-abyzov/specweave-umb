@@ -1,0 +1,12 @@
+{
+  "id": "1756-persi-service-health",
+  "uuid": "b92fb36b-aebe-428e-9cbb-e57cb92ecd32",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-10T01:14:35.785Z",
+  "updated": "2026-12-10T01:14:35.785Z",
+  "lastActivity": "2026-12-10T01:14:35.785Z",
+  "title": "Monitor Persi public services",
+  "project": "specweave-umb"
+}
