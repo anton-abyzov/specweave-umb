@@ -2,11 +2,11 @@
 
 ## Problem
 
-The owner reviewed the live https://persi.dev on December 10, 2026 after the 4K art deploy and listed 14 changes. The page waits for a press of play on his Mac, the wordmark is plain, the header is a flat purple slab, the example project ("Bean & Brew") is unclear, and several product points have no section: one coordinator for all work, verification by a second model family, shared tools, artifacts, the plan board and the phone apps.
+The owner reviewed the live https://persi.dev on December 10, 2026 after the 4K art deploy and listed 16 changes. The page waits for a press of play on his Mac, the wordmark is plain, the header is a flat purple slab, the example project ("Bean & Brew") is unclear, and several product points have no section: one coordinator for all work, verification by a second model family, shared tools, artifacts, the plan board and the phone apps.
 
 ## Scope
 
-In: the 14 items below on the home page, header and footer. Out: inner pages, DNS, accounts, new spend. Every section stays short.
+In: the 16 items below on the home page, header and footer. Out: inner pages, DNS, accounts, new spend. Every section stays short.
 
 ## Acceptance Criteria
 
@@ -23,6 +23,8 @@ In: the 14 items below on the home page, header and footer. Out: inner pages, DN
 - [ ] AC-11: An artifacts beat shows animated tiles for documents, Excalidraw diagrams, spreadsheets, slide decks, design systems and mockups, and HTML reports, with the open formats (.md, .pdf, .xlsx, .pptx, .excalidraw).
 - [ ] AC-12: A plan board beat shows cards moving To do, In progress, Done, synced with the project's spec, with one line that it builds on SpecWeave.
 - [ ] AC-13: The page names the iPhone and Android apps, with the store caveat only while the Persi listings are pending; the "Get Persi" card is glass in the site's card system.
+- [ ] AC-15: At rest the hero star carries the major provider marks (Claude, OpenAI, Google Gemini, Meta and two more) inside or around it; as scrolling starts they leave the star and fly into their orbits. Official logo files only, with the existing trademark note.
+- [ ] AC-16: No locale route shows English copy under a non-English address: until the translation pass, the language switch is hidden and every locale route (`/ru/` and the others, home and inner pages) redirects to its English page and stays out of the index and the sitemap; a gate checks every locale route.
 - [ ] AC-14: `npm test`, lint, typecheck, build and `scripts/gates.mjs` pass; recordings at 1440 and 390 with motion on are in `reports/`.
 
 ## Approach
@@ -36,16 +38,17 @@ Fresh branch from origin/main after increment 1763 merges, since both change the
 - D-02 Plan chips and prices on the hand-off card as listed in AC-05 → as given (owner, December 10, 2026)
 ### Defaulted (change any before sw-do)
 - D-03 This round starts after 1763 merges instead of in parallel, to avoid two branches rewriting the same stage (reversible)
+- D-04 Untranslated locale routes redirect to English and the switch is hidden until the one translation pass that follows design approval (owner's rule of December 10, 2026: translate once, after approval), instead of translating now (reversible)
 ### Open
 - none
 
 ## Tasks
 
 ### T-01 Motion by default, wordmark, glass header, Get Persi card
-- AC: AC-01, AC-02, AC-07, AC-13 | Files: repositories/anton-abyzov/persi-site/src, repositories/anton-abyzov/persi-site/tests/site.test.ts, repositories/anton-abyzov/persi-site/scripts/gates.mjs | Test: npm --prefix repositories/anton-abyzov/persi-site test
+- AC: AC-01, AC-02, AC-07, AC-13, AC-16 | Files: repositories/anton-abyzov/persi-site/src, repositories/anton-abyzov/persi-site/tests/site.test.ts, repositories/anton-abyzov/persi-site/scripts/gates.mjs | Test: npm --prefix repositories/anton-abyzov/persi-site test
 
 ### T-02 Example project, Agenda card, limits orbit, hand-off chips, machines logos
-- AC: AC-04, AC-05, AC-06, AC-09 | Files: repositories/anton-abyzov/persi-site/src/home, repositories/anton-abyzov/persi-site/public/home/assets, repositories/anton-abyzov/persi-site/scripts/sync-home-design.mjs, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: npm --prefix repositories/anton-abyzov/persi-site test
+- AC: AC-04, AC-05, AC-06, AC-09, AC-15 | Files: repositories/anton-abyzov/persi-site/src/home, repositories/anton-abyzov/persi-site/public/home/assets, repositories/anton-abyzov/persi-site/scripts/sync-home-design.mjs, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: npm --prefix repositories/anton-abyzov/persi-site test
 
 ### T-03 New beats: one SI, verification, tools, artifacts, plan board, mobile
 - AC: AC-03, AC-08, AC-10, AC-11, AC-12, AC-13 | Files: repositories/anton-abyzov/persi-site/src/home, repositories/anton-abyzov/persi-site/src/views/HomeStory.tsx, repositories/anton-abyzov/persi-site/scripts/sync-home-design.mjs, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: npm --prefix repositories/anton-abyzov/persi-site test
