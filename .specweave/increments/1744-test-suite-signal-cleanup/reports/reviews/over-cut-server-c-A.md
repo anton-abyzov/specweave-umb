@@ -5,18 +5,18 @@
 - App repository: `/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode`
 - Reference commits: `origin/main` (`c6b1809d2`) and pre-cut audit commit `529580a60`
 - Date: December 9, 2026
-- Completed batches (3/17): auth-creds, persistence-handoff, git-vcs
+- Completed batches (6/17): auth-creds, persistence-handoff, git-vcs, fleet-part1, fleet-part2, fleet-part3
 - Full verdicts TSV: `/Users/anton/Projects/github/specweave-umb/.specweave/increments/1744-test-suite-signal-cleanup/reports/ledger/server-c/over-cut-verdicts-A.tsv`
 
 ## Summary counts
 
 | Scope | Total | `clear` | `restore` | `restore-trim` | Restore rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Held rows (`*.over-cut-review.tsv`) | 105 | 91 | 14 | 0 | 13.3% (14/105) |
+| Held rows (`*.over-cut-review.tsv`) | 196 | 176 | 20 | 0 | 10.2% (20/196) |
 | Applied sample (`*.tsv` delete, seed 1744) | 0 | 0 | 0 | 0 | pending |
-| **Combined** | **105** | **91** | **14** | **0** | |
+| **Combined** | **196** | **176** | **20** | **0** | |
 
-## Held rows: `restore` and `restore-trim` (14)
+## Held rows: `restore` and `restore-trim` (20)
 
 | Verdict | File | Describe path | Title | Occ | Reason |
 | --- | --- | --- | --- | --- | --- |
@@ -34,6 +34,12 @@
 | `restore` | `apps/server/src/vcs/GitVcsDriverCore.test.ts` | GitVcsDriver core integration > structured errors | names $label rather than an unreachable remote | `1/row3` | Ledger claimed same regex alternative as row 1, but 'Permission denied, please try again.' exercises the separate regex alternative '/permission denied, please try again' at GitVcsDriverCore.ts:462 (GitVcsDriverCore.test.ts:1216-1220). |
 | `restore` | `apps/server/src/vcs/GitVcsDriverCore.test.ts` | GitVcsDriver core integration > review diff previews | keeps the final path when NUL-separated git output is complete | `1` | Sole test of splitNullSeparatedGitStdoutPaths with stdoutTruncated=false preserving a final non-NUL-terminated token (GitVcsDriverCore.test.ts:1692-1701); marked fold in ledger, so keep until folded into GitVcsDriverCore.test.ts:1681. |
 | `restore` | `apps/server/src/vcs/VcsProcess.test.ts` | VcsProcess.run | classifies HTTP 429 responses as rate limits | `1` | Surviving twin at VcsProcess.test.ts:374 only matches 'api rate limit' (VcsProcess.ts:82); VcsProcess.test.ts:399-415 is the sole test covering 'too many requests' and 'http 429' predicates at VcsProcess.ts:85-86. |
+| `restore` | `apps/server/src/fleet/FleetWorkerGrants.test.ts` | FleetWorkerGrants | backs off after recovery HTTP %s without destroying consent | `1/row2` | workerGrantMint.ts:443 uses a multi-predicate check (answer.status === 401 // answer.status === 403); deleting row 2 leaves the 403 branch untested (FleetWorkerGrants.test.ts:188). |
+| `restore` | `apps/server/src/fleet/RemoteWorkers.test.ts` | RemoteWorkers | names where the user allows workers, then the machine they will run on | `1` | Sole test in RemoteWorkers.test.ts exercising delegation.singleHop=true (RemoteWorkers.test.ts:982) and guarding against swapping the source and target machine names in the On <machine> Allow instruction (RemoteWorkers.test.ts:958-988). |
+| `restore` | `apps/server/src/fleet/folderTransfer/agentCopy.test.ts` | agent folder copy | approves only the preview it checked was clean | `1` | Sole assertion in agentCopy.test.ts checking approve forwards previewRevision='revision-seen' (agentCopy.test.ts:354-362); ledger marked fold, so keep until folded into agentCopy.test.ts:323. |
+| `restore` | `apps/server/src/fleet/folderTransfer/apply.gitlink.test.ts` | Apply with uninitialized submodules | recreates the empty folders at gitlink paths, so git status matches the source | `1` | Ledger marked fold to assert gitlink folders, clean status and empty/inside after the first copyInto (apply.gitlink.test.ts:150-160); keep until folded into apply.gitlink.test.ts:162. |
+| `restore` | `apps/server/src/fleet/folderTransfer/manifestPaths.test.ts` | isSafeDestinationPath | refuses %j on Windows only | `1/row8` | Sole test of colon/drive-letter refusal (C:/x) in paths.ts:20 (/[\\:]/); comment at paths.ts:12 only mentions backslashes, so deleting row 8 leaves Windows drive-letter escape untested (manifestPaths.test.ts:76). |
+| `restore` | `apps/server/src/fleet/folderTransfer/twoServer.lan.test.ts` | both machines opt in (AC-30, AC-31) | offers nothing when no interface is eligible | `1` | Surviving twin at twoServer.lan.test.ts:848 asserts only policy.listed===1, omitting control.checks===[] and liveGenerations()===0 (twoServer.lan.test.ts:864-865); ledger marked fold, so keep until folded into L848. |
 
 ## Applied sample (seed 1744): `restore` and `restore-trim` (0)
 
