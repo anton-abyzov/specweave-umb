@@ -2,36 +2,53 @@
 
 ## Problem
 
-persi.dev home: owner review round, December 10
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+The owner reviewed the live https://persi.dev on December 10, 2026 after the 4K art deploy and listed 14 changes. The page waits for a press of play on his Mac, the wordmark is plain, the header is a flat purple slab, the example project ("Bean & Brew") is unclear, and several product points have no section: one coordinator for all work, verification by a second model family, shared tools, artifacts, the plan board and the phone apps.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+In: the 14 items below on the home page, header and footer. Out: inner pages, DNS, accounts, new spend. Every section stays short.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: The scroll animation plays on every visit, including with the OS Reduce motion setting; the header pause button is the only opt-out and its choice is saved.
+- [ ] AC-02: The header and footer wordmark reads "per" plus a gold "si" (`#FFD15C` dark, `#7A5800` light, from the accent token); the word "superintelligence" appears nowhere on the site.
+- [ ] AC-03: A beat "One SI for all your work" shows a top coordinator node fanning out to the project clusters "Client app", "Personal finances" and "Side project", each with threads.
+- [ ] AC-04: The limits orbit shows Claude Code, Codex, Gemini CLI, GitHub Copilot, Muse Code, DeepSeek, Qwen, Cursor and OpenCode with official logo files; at its limit Claude Code's ring turns red with "Limit reached" and the thread moves to Codex; step 3 reads "Codex continues in the same project, on the same machine".
+- [ ] AC-05: The hand-off card shows a plan chip per worker (Claude Code "Max plan", Codex "ChatGPT Plus", DeepSeek "own API key", GitHub Copilot "Copilot Free $0") and keeps the 99% hand-off.
+- [ ] AC-06: The machines constellation shows official provider logos on every node (Mac: Claude Code and Codex; Linux server: Gemini CLI; Windows PC: GitHub Copilot; Cloud VM: the Hetzner logo and its agent) and an iPhone node "Controls everything" linked to all.
+- [ ] AC-07: The header is translucent glass (backdrop blur and saturation, hairline border, sheen) and compacts on scroll, with a solid fallback under `prefers-reduced-transparency`.
+- [ ] AC-08: A verification beat states that every result gets an adversarial review by a second model family before it ships and that the Daily, Complex and Review tracks fall back to the next model when one runs out of usage.
+- [ ] AC-09: "Bean & Brew" appears nowhere; the example is project "Acme store" with threads "Checkout page", "Order emails" and "Tests and CI"; the Agenda card has one routine ("Monthly profit and loss", Run now) and one "On request".
+- [ ] AC-10: A tools beat says one Chrome extension, computer use and MCP give every agent the same tools (browser, desktop apps, files).
+- [ ] AC-11: An artifacts beat shows animated tiles for documents, Excalidraw diagrams, spreadsheets, slide decks, design systems and mockups, and HTML reports, with the open formats (.md, .pdf, .xlsx, .pptx, .excalidraw).
+- [ ] AC-12: A plan board beat shows cards moving To do, In progress, Done, synced with the project's spec, with one line that it builds on SpecWeave.
+- [ ] AC-13: The page names the iPhone and Android apps, with the store caveat only while the Persi listings are pending; the "Get Persi" card is glass in the site's card system.
+- [ ] AC-14: `npm test`, lint, typecheck, build and `scripts/gates.mjs` pass; recordings at 1440 and 390 with motion on are in `reports/`.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Fresh branch from origin/main after increment 1763 merges, since both change the same stage. Engine, beats and design CSS change in the prototype and reach the site through `scripts/sync-home-design.mjs`; cards, header and footer are site code. Provider logos are official files only (the app's set, the Hetzner press kit). Risks: page length and weight with five more beats, measured by the gates; forcing motion under Reduce motion is the owner's choice and the pause button stays one click away.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
+- D-01 Motion plays by default for everyone, the pause button is the opt-out → yes (owner, December 10, 2026)
+- D-02 Plan chips and prices on the hand-off card as listed in AC-05 → as given (owner, December 10, 2026)
 ### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- D-03 This round starts after 1763 merges instead of in parallel, to avoid two branches rewriting the same stage (reversible)
 ### Open
 - none
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Motion by default, wordmark, glass header, Get Persi card
+- AC: AC-01, AC-02, AC-07, AC-13 | Files: repositories/anton-abyzov/persi-site/src, repositories/anton-abyzov/persi-site/tests/site.test.ts, repositories/anton-abyzov/persi-site/scripts/gates.mjs | Test: npm --prefix repositories/anton-abyzov/persi-site test
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Example project, Agenda card, limits orbit, hand-off chips, machines logos
+- AC: AC-04, AC-05, AC-06, AC-09 | Files: repositories/anton-abyzov/persi-site/src/home, repositories/anton-abyzov/persi-site/public/home/assets, repositories/anton-abyzov/persi-site/scripts/sync-home-design.mjs, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: npm --prefix repositories/anton-abyzov/persi-site test
+
+### T-03 New beats: one SI, verification, tools, artifacts, plan board, mobile
+- AC: AC-03, AC-08, AC-10, AC-11, AC-12, AC-13 | Files: repositories/anton-abyzov/persi-site/src/home, repositories/anton-abyzov/persi-site/src/views/HomeStory.tsx, repositories/anton-abyzov/persi-site/scripts/sync-home-design.mjs, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: npm --prefix repositories/anton-abyzov/persi-site test
+
+### T-04 Gates and recordings
+- AC: AC-14 | Files: repositories/anton-abyzov/persi-site/scripts/gates.mjs, .specweave/increments/1765-persi-dev-home-owner-review/reports | Test: npm --prefix repositories/anton-abyzov/persi-site run build
