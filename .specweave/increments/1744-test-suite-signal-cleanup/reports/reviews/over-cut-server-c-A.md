@@ -5,18 +5,20 @@
 - App repository: `/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode`
 - Reference commits: `origin/main` (`c6b1809d2`) and pre-cut audit commit `529580a60`
 - Date: December 9, 2026
-- Completed batches (14/17): auth-creds, persistence-handoff, git-vcs, fleet-part1, fleet-part2, fleet-part3, cli, mcp, src-root, sourceControl-workspace, studio-away, usage-cloud, pullRequest-serviceUpdate, design-preview-terminal
+- Completed batches (17/17): auth-creds, persistence-handoff, git-vcs, fleet-part1, fleet-part2, fleet-part3, cli, mcp, src-root, sourceControl-workspace, studio-away, usage-cloud, pullRequest-serviceUpdate, design-preview-terminal, small-folders, misc, applied-sample
 - Full verdicts TSV: `/Users/anton/Projects/github/specweave-umb/.specweave/increments/1744-test-suite-signal-cleanup/reports/ledger/server-c/over-cut-verdicts-A.tsv`
 
 ## Summary counts
 
 | Scope | Total | `clear` | `restore` | `restore-trim` | Restore rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Held rows (`*.over-cut-review.tsv`) | 479 | 445 | 34 | 0 | 7.1% (34/479) |
-| Applied sample (`*.tsv` delete, seed 1744) | 0 | 0 | 0 | 0 | pending |
-| **Combined** | **479** | **445** | **34** | **0** | |
+| Held rows (`*.over-cut-review.tsv`) | 547 | 511 | 36 | 0 | 6.6% (36/547) |
+| Applied sample (`*.tsv` delete, seed 1744) | 40 | 40 | 0 | 0 | 0.0% (0/40) |
+| **Combined** | **587** | **551** | **36** | **0** | |
 
-## Held rows: `restore` and `restore-trim` (34)
+Applied-sample error rate: **0.0%** (0 / 40).
+
+## Held rows: `restore` and `restore-trim` (36)
 
 | Verdict | File | Describe path | Title | Occ | Reason |
 | --- | --- | --- | --- | --- | --- |
@@ -54,7 +56,9 @@
 | `restore` | `apps/server/src/pullRequest/PullRequestService.test.ts` |  | hands the host's own candidate list back, and asks for it with the change request | `1` | Sole allow-path test of service.reviewerCandidates in PullRequestService.test.ts (PullRequestService.test.ts:3272-3312); every other reviewerCandidates test (L3166,L3201,L3241) only tests refusal. |
 | `restore` | `apps/server/src/pullRequest/azureDevOpsPullRequestJson.test.ts` | decodePullRequestListJson | reads the %s merge status as %s | `1/row3` | Sole test in the repository covering Azure DevOps wire status 'rejectedByPolicy' -> 'conflicting' (azureDevOpsPullRequestJson.test.ts:82); distinct case label from 'conflicts'. |
 | `restore` | `apps/server/src/design/import/docxEdit.edges.test.ts` | what a save would drop: template styles | names a body style that sets %s | `1/row4` | Row 4 (<w:pPr><w:ind w:left='720'/>) at docxEdit.edges.test.ts:54 is the sole test proving a non-spacing w:pPr property triggers STYLE_LOSS while spacing-only w:pPr passes quietly at docxEdit.edges.test.ts:62. |
+| `restore` | `apps/server/src/background/BackgroundPolicy.test.ts` | BackgroundPolicy | host suspension disables scoped and opportunistic work | `1` | Ledger claimed same isHostConstrained branch as lowPowerMode, but hostPower.suspended is a separate // predicate at BackgroundPolicy.ts:267; deleting BackgroundPolicy.test.ts:333 leaves host suspension completely untested. |
+| `restore` | `apps/server/src/htmlRender/localArtifactLibs.test.ts` | rewriteLocalArtifactLibraries | ignores data-src, defer/async, and non-classic script types | `1` | Surviving twin at htmlRender/localArtifactLibs.test.ts:54 never tests data-src, defer/async or type='application/json' script tags (localArtifactLibs.test.ts:92-112); ledger marked fold, so keep until folded into L54. |
 
 ## Applied sample (seed 1744): `restore` and `restore-trim` (0)
 
-Pending.
+None.
