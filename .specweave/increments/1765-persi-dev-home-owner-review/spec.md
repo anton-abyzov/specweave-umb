@@ -11,7 +11,8 @@ In: the 16 items below on the home page, header and footer. Out: inner pages, DN
 ## Acceptance Criteria
 
 - [ ] AC-01: The scroll animation plays on every visit, including with the OS Reduce motion setting; the header pause button is the only opt-out and its choice is saved.
-- [ ] AC-02: The header and footer wordmark reads "per" plus a gold "si" (`#FFD15C` dark, `#7A5800` light, from the accent token); the word "superintelligence" appears nowhere on the site.
+- [ ] AC-02: The header and footer wordmark is the approved "Signal slash" mark, "per/si" with a thin gold slash and "si" in gold (`#FFD15C` dark, `#7A5800` light), and the favicon is the "/si" tile, both from the vector kit in `~/.specwithcode/m4/evidence/persi-brand/wordmark-final/` (never drawn here; until the kit lands, live text in the same colours). The word "superintelligence" appears nowhere on the site.
+- [ ] AC-17: The hero headline reads "One SI for your day and your code."; the meta description, Open Graph and Twitter cards and the footer carry the tagline "One SI for all your work."
 - [ ] AC-03: A beat "One SI for all your work" shows a top coordinator node fanning out to the project clusters "Client app", "Personal finances" and "Side project", each with threads.
 - [ ] AC-04: The limits orbit shows Claude Code, Codex, Gemini CLI, GitHub Copilot, Muse Code, DeepSeek, Qwen, Cursor and OpenCode with official logo files; at its limit Claude Code's ring turns red with "Limit reached" and the thread moves to Codex; step 3 reads "Codex continues in the same project, on the same machine".
 - [ ] AC-05: The hand-off card shows a plan chip per worker (Claude Code "Max plan", Codex "ChatGPT Plus", DeepSeek "own API key", GitHub Copilot "Copilot Free $0") and keeps the 99% hand-off.
@@ -36,6 +37,8 @@ Fresh branch from origin/main after increment 1763 merges, since both change the
 ### Asked
 - D-01 Motion plays by default for everyone, the pause button is the opt-out → yes (owner, December 10, 2026)
 - D-02 Plan chips and prices on the hand-off card as listed in AC-05 → as given (owner, December 10, 2026)
+- D-05 Final brand: headline, tagline and the "per/si" wordmark as in AC-02 and AC-17 → approved (owner, December 10, 2026; project memory `decision_persi_wordmark_and_tagline.md`)
+- D-06 The PR is reviewed by Gemini 4 Neon at extra high effort → owner's choice (December 10, 2026)
 ### Defaulted (change any before sw-do)
 - D-03 This round starts after 1763 merges instead of in parallel, to avoid two branches rewriting the same stage (reversible)
 - D-04 Untranslated locale routes redirect to English and the switch is hidden until the one translation pass that follows design approval (owner's rule of December 10, 2026: translate once, after approval), instead of translating now (reversible)
@@ -45,7 +48,7 @@ Fresh branch from origin/main after increment 1763 merges, since both change the
 ## Tasks
 
 ### T-01 Motion by default, wordmark, glass header, Get Persi card
-- AC: AC-01, AC-02, AC-07, AC-13, AC-16 | Files: repositories/anton-abyzov/persi-site/src, repositories/anton-abyzov/persi-site/tests/site.test.ts, repositories/anton-abyzov/persi-site/scripts/gates.mjs | Test: npm --prefix repositories/anton-abyzov/persi-site test
+- AC: AC-01, AC-02, AC-07, AC-13, AC-16, AC-17 | Files: repositories/anton-abyzov/persi-site/src, repositories/anton-abyzov/persi-site/tests/site.test.ts, repositories/anton-abyzov/persi-site/scripts/gates.mjs | Test: npm --prefix repositories/anton-abyzov/persi-site test
 
 ### T-02 Example project, Agenda card, limits orbit, hand-off chips, machines logos
 - AC: AC-04, AC-05, AC-06, AC-09, AC-15 | Files: repositories/anton-abyzov/persi-site/src/home, repositories/anton-abyzov/persi-site/public/home/assets, repositories/anton-abyzov/persi-site/scripts/sync-home-design.mjs, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: npm --prefix repositories/anton-abyzov/persi-site test
