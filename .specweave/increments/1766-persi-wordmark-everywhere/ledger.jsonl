@@ -1,0 +1,18 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-10T18:52:24.444Z","note":"review by gemini-4-neon (google) at 1f46347312c0: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-10T19:04:28.738Z","note":"review by gemini-4-neon (google) at 210300d0515e: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-10T19:12:50.203Z","note":"review by gemini-4-neon (google) at 79b0b19efac7: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T19:44:28.297Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-10T19:44:28.299Z","note":"session d429d140-3da3-44fb-874e-cdefdc610729","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T19:44:28.299Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T19:44:28.729Z","evidence":"Kit at ~/.specwithcode/m4/evidence/persi-brand/wordmark-final/ with contact-sheet.png and README.md; Inter Display Bold (OFL), outlined paths\nHEAD ffc454c90","link":"https://github.com/anton-abyzov/specwithcode/pull/1515","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T19:44:29.154Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T19:44:29.617Z","evidence":"Squash a9893995f: assets/brand masters, scripts/brand/persi-wordmark.mjs --check passes, audit check added\nHEAD ffc454c90","link":"https://github.com/anton-abyzov/specwithcode/pull/1515","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T19:44:30.068Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T19:44:30.496Z","evidence":"Squash a9893995f: tagline and hero, DMG background, Linux metadata, CLI text; desktop install checks green on 79b0b19ef\nHEAD ffc454c90","link":"https://github.com/anton-abyzov/specwithcode/pull/1515","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T19:44:30.916Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T19:44:31.370Z","evidence":"Squash a9893995f: iOS, Android and Expo wordmark, listing sources; Android and iPhone layout jobs green\nHEAD ffc454c90","link":"https://github.com/anton-abyzov/specwithcode/pull/1515","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T19:44:31.781Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T19:44:32.242Z","evidence":"Visible mentions before 5 counted plus 618 in exempted trees, after 0; scanSpellings in the brand audit; rename tests 6/6\nHEAD ffc454c90","link":"https://github.com/anton-abyzov/specwithcode/pull/1515","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T19:44:32.651Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T19:44:33.082Z","evidence":"Review round 2 ship (reports/reviews/review-gemini-4-neon-2.md); 34 checks green; merged as a9893995f\nHEAD ffc454c90","link":"https://github.com/anton-abyzov/specwithcode/pull/1515","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T19:44:33.527Z","model":"claude-fable-5-2[1m]"}

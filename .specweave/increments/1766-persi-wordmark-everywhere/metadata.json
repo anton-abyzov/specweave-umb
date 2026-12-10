@@ -1,13 +1,16 @@
 {
   "id": "1766-persi-wordmark-everywhere",
   "uuid": "c01857da-052c-4704-983a-9e23e42fe1b0",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T18:16:02.594Z",
-  "updated": "2026-12-10T18:16:02.594Z",
-  "lastActivity": "2026-12-10T18:16:02.594Z",
+  "updated": "2026-12-10T19:44:33.527Z",
+  "lastActivity": "2026-12-10T19:44:33.527Z",
   "title": "Persi final wordmark and tagline in the app and its distribution",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
