@@ -10,12 +10,12 @@ In: one source of truth for the Settings menu (`packages/shared/src/settingsMenu
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `packages/shared/src/settingsMenu.ts` lists every sidebar area with its tabs, and `settingsMenuPath("/settings/providers", "Antigravity")` returns "Settings > Providers > Antigravity".
-- [ ] AC-02: A web test fails when `SETTINGS_NAV_GROUPS` or the tab labels differ from the shared map.
-- [ ] AC-03: Agent guidance names the current menu (outline from the shared map), so agents stop inventing "Settings > Agents".
-- [ ] AC-04: No shipped text in the scanned surfaces contains a stale chain: the first step after "Settings >" is a sidebar area, and a tab is named under its area.
-- [ ] AC-05: A guard test fails when "Settings > Agents" or any other stale chain is added to a shipped surface again.
-- [ ] AC-06: Every changed UI string keeps its translations (i18n keys updated in all 8 locales) and the affected tests pass.
+- [x] AC-01: `packages/shared/src/settingsMenu.ts` lists every sidebar area with its tabs, and `settingsMenuPath("/settings/providers", "Antigravity")` returns "Settings > Providers > Antigravity".
+- [x] AC-02: A web test fails when `SETTINGS_NAV_GROUPS` or the tab labels differ from the shared map.
+- [x] AC-03: Agent guidance names the current menu (outline from the shared map), so agents stop inventing "Settings > Agents".
+- [x] AC-04: No shipped text in the scanned surfaces contains a stale chain: the first step after "Settings >" is a sidebar area, and a tab is named under its area.
+- [x] AC-05: A guard test fails when "Settings > Agents" or any other stale chain is added to a shipped surface again.
+- [x] AC-06: Every changed UI string keeps its translations (i18n keys updated in all 8 locales) and the affected tests pass.
 
 ## Approach
 
