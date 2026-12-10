@@ -1,0 +1,12 @@
+{
+  "id": "1764-reap-leftover-agent-processes",
+  "uuid": "31401aa5-b610-4c0f-ae5d-987ac74b217d",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-10T17:32:32.081Z",
+  "updated": "2026-12-10T17:32:32.081Z",
+  "lastActivity": "2026-12-10T17:32:32.081Z",
+  "title": "Clean up processes that finished threads leave behind",
+  "project": "specweave-umb"
+}
