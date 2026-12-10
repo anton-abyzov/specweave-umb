@@ -5,18 +5,18 @@
 - App repository: `/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode`
 - Reference commits: `origin/main` (`c6b1809d2`) and pre-cut audit commit `529580a60`
 - Date: December 9, 2026
-- Completed batches (10/17): auth-creds, persistence-handoff, git-vcs, fleet-part1, fleet-part2, fleet-part3, cli, mcp, src-root, sourceControl-workspace
+- Completed batches (14/17): auth-creds, persistence-handoff, git-vcs, fleet-part1, fleet-part2, fleet-part3, cli, mcp, src-root, sourceControl-workspace, studio-away, usage-cloud, pullRequest-serviceUpdate, design-preview-terminal
 - Full verdicts TSV: `/Users/anton/Projects/github/specweave-umb/.specweave/increments/1744-test-suite-signal-cleanup/reports/ledger/server-c/over-cut-verdicts-A.tsv`
 
 ## Summary counts
 
 | Scope | Total | `clear` | `restore` | `restore-trim` | Restore rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Held rows (`*.over-cut-review.tsv`) | 340 | 311 | 29 | 0 | 8.5% (29/340) |
+| Held rows (`*.over-cut-review.tsv`) | 479 | 445 | 34 | 0 | 7.1% (34/479) |
 | Applied sample (`*.tsv` delete, seed 1744) | 0 | 0 | 0 | 0 | pending |
-| **Combined** | **340** | **311** | **29** | **0** | |
+| **Combined** | **479** | **445** | **34** | **0** | |
 
-## Held rows: `restore` and `restore-trim` (29)
+## Held rows: `restore` and `restore-trim` (34)
 
 | Verdict | File | Describe path | Title | Occ | Reason |
 | --- | --- | --- | --- | --- | --- |
@@ -49,6 +49,11 @@
 | `restore` | `apps/server/src/studioFleetInvite.test.ts` | fleet invitation over SpecWithCode Connect | legacy and Tailscale-only requests never look at Connect | `1` | Surviving twin at studioFleetInvite.test.ts:218-235 never asserts run.fetched omits CONNECT (studioFleetInvite.test.ts:237-240); ledger marked fold, so keep until folded into L218. |
 | `restore` | `apps/server/src/sourceControl/BitbucketApi.test.ts` |  | expands all-state pull request listing instead of relying on Bitbucket defaults | `1` | Sole test of case 'all' in toBitbucketStates at BitbucketApi.ts:424-425 expanding to all four Bitbucket states (OPEN, MERGED, DECLINED, SUPERSEDED) instead of Bitbucket's default OPEN-only response (BitbucketApi.test.ts:278-308). |
 | `restore` | `apps/server/src/workspace/WorkspaceEntries.test.ts` | WorkspaceEntries > createDirectory | says a parent that is a file is not a folder | `1` | Sole test covering the separate case 'ENOTDIR' switch arm in createDirectory at WorkspaceEntries.ts:184 mapping a file parent to failure='parent_missing' instead of falling through to generic error (WorkspaceEntries.test.ts:799-814). |
+| `restore` | `apps/server/src/away/awaySleepSession.test.ts` | a lid close records a normal Away session (#4) | a coordinator this copy still runs after the wake stayed here | `1` | Surviving twin N4 in awaySleepSession.test.ts omits expect(item(session, 'coordinator', 'p1')?.outcome).toBe('stayed') (awaySleepSession.test.ts:236); ledger marked fold, so keep until folded into N4. |
+| `restore` | `apps/server/src/cloud/ConnectPhoneRevocation.test.ts` | ConnectPhoneRevocation relay calls | ends the sessions of keys removed while this computer was offline | `1` | Surviving twin at ConnectPhoneRevocation.test.ts:207 omits asserting the exact GET .../client-keys/removed request URL/method (ConnectPhoneRevocation.test.ts:588); ledger marked fold, so keep until folded into L207. |
+| `restore` | `apps/server/src/pullRequest/PullRequestService.test.ts` |  | hands the host's own candidate list back, and asks for it with the change request | `1` | Sole allow-path test of service.reviewerCandidates in PullRequestService.test.ts (PullRequestService.test.ts:3272-3312); every other reviewerCandidates test (L3166,L3201,L3241) only tests refusal. |
+| `restore` | `apps/server/src/pullRequest/azureDevOpsPullRequestJson.test.ts` | decodePullRequestListJson | reads the %s merge status as %s | `1/row3` | Sole test in the repository covering Azure DevOps wire status 'rejectedByPolicy' -> 'conflicting' (azureDevOpsPullRequestJson.test.ts:82); distinct case label from 'conflicts'. |
+| `restore` | `apps/server/src/design/import/docxEdit.edges.test.ts` | what a save would drop: template styles | names a body style that sets %s | `1/row4` | Row 4 (<w:pPr><w:ind w:left='720'/>) at docxEdit.edges.test.ts:54 is the sole test proving a non-spacing w:pPr property triggers STYLE_LOSS while spacing-only w:pPr passes quietly at docxEdit.edges.test.ts:62. |
 
 ## Applied sample (seed 1744): `restore` and `restore-trim` (0)
 
