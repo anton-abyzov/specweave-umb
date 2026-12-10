@@ -6,18 +6,18 @@ Run on Thu Dec 10 2026 against `http://localhost:4310` (production build, `next 
 
 | Page | Form | Theme | Motion | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT | INP |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `/` | mobile | light | full | 99 | 100 | 96 | 100 | 2.0 s | 0 | 40 ms | n/a |
-| `/` | mobile | dark | full | 99 | 100 | 96 | 100 | 2.0 s | 0 | 40 ms | n/a |
-| `/` | mobile | light | calm | 99 | 100 | 96 | 100 | 2.0 s | 0 | 30 ms | n/a |
-| `/` | mobile | dark | calm | 99 | 100 | 96 | 100 | 2.0 s | 0 | 30 ms | n/a |
+| `/` | mobile | light | full | 99 | 100 | 96 | 100 | 2.0 s | 0 | 30 ms | n/a |
+| `/` | mobile | dark | full | 99 | 100 | 96 | 100 | 2.0 s | 0 | 30 ms | n/a |
+| `/` | mobile | light | calm | 99 | 100 | 96 | 100 | 2.0 s | 0 | 20 ms | n/a |
+| `/` | mobile | dark | calm | 99 | 100 | 96 | 100 | 2.0 s | 0 | 20 ms | n/a |
 | `/` | desktop | light | full | 100 | 100 | 96 | 100 | 0.4 s | 0 | 0 ms | n/a |
 | `/` | desktop | dark | full | 100 | 100 | 96 | 100 | 0.4 s | 0 | 0 ms | n/a |
-| `/compare/orca/` | mobile | light | n/a | 100 | 100 | 100 | 100 | 1.1 s | 0.001 | 30 ms | n/a |
-| `/compare/orca/` | mobile | dark | n/a | 100 | 100 | 100 | 100 | 1.1 s | 0.001 | 40 ms | n/a |
+| `/compare/orca/` | mobile | light | n/a | 100 | 100 | 100 | 100 | 1.1 s | 0.001 | 10 ms | n/a |
+| `/compare/orca/` | mobile | dark | n/a | 100 | 100 | 100 | 100 | 1.1 s | 0.001 | 10 ms | n/a |
 | `/compare/orca/` | desktop | light | n/a | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms | n/a |
 | `/compare/orca/` | desktop | dark | n/a | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms | n/a |
-| `/download/` | mobile | light | n/a | 100 | 100 | 100 | 100 | 1.1 s | 0 | 40 ms | n/a |
-| `/download/` | mobile | dark | n/a | 100 | 100 | 100 | 100 | 1.1 s | 0 | 30 ms | n/a |
+| `/download/` | mobile | light | n/a | 100 | 100 | 100 | 100 | 1.1 s | 0 | 10 ms | n/a |
+| `/download/` | mobile | dark | n/a | 100 | 100 | 100 | 100 | 1.1 s | 0 | 10 ms | n/a |
 | `/download/` | desktop | light | n/a | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms | n/a |
 | `/download/` | desktop | dark | n/a | 100 | 100 | 100 | 100 | 0.3 s | 0 | 0 ms | n/a |
 
@@ -107,7 +107,7 @@ With motion allowed. The first frame is in the server HTML; the engine and GSAP 
 
 ## Home page without JavaScript and with reduced motion
 
-- No JavaScript: 9 headings, 738 words and 7 of 7 stills and 3 of 3 recreated panels are in the page; the stage is not shown.
+- No JavaScript: 9 headings, 733 words and 7 of 7 stills and 3 of 3 recreated panels are in the page; the stage is not shown.
 - Reduced motion: the calm stage is in place at first paint; GSAP fetched: no; sections whose copy and scene show: 9 of 9; distinct scene poses: 9; recreated panels at rest in their sections: 3 of 3; sections where the scene moved while scrolling inside them: 0; hidden copy blocks: 0; switch to full motion and back: works, saved; console errors: 0.
 
 All gates pass.

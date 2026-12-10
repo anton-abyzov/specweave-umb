@@ -1,0 +1,526 @@
+{
+ "url": "https://persi.dev",
+ "date": "2026-12-10T07:44:48.229Z",
+ "runs": [
+  {
+   "id": "1440-motion",
+   "width": 1440,
+   "height": 900,
+   "mode": "motion",
+   "info": {
+    "total": 17088,
+    "viewport": 900,
+    "h1": 1,
+    "text": 3675,
+    "gsap": false,
+    "triggers": 0,
+    "imagesWithoutSize": 36,
+    "brokenImages": [],
+    "visibleText": 4240,
+    "domText": 5010
+   },
+   "stops": [
+    {
+     "stop": 0,
+     "y": 0,
+     "file": "stop-1440-motion-000.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 10,
+     "y": 1619,
+     "file": "stop-1440-motion-010.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 25,
+     "y": 4047,
+     "file": "stop-1440-motion-025.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 40,
+     "y": 6475,
+     "file": "stop-1440-motion-040.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 55,
+     "y": 8903,
+     "file": "stop-1440-motion-055.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 70,
+     "y": 11332,
+     "file": "stop-1440-motion-070.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 85,
+     "y": 13760,
+     "file": "stop-1440-motion-085.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 100,
+     "y": 16188,
+     "file": "stop-1440-motion-100.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    }
+   ],
+   "fps": {
+    "rest": {
+     "fps": 52.4,
+     "longest": 49.9,
+     "over100ms": 0,
+     "frames": 158
+    },
+    "scroll": {
+     "fps": 33.1,
+     "longest": 50.1,
+     "over100ms": 0,
+     "frames": 166
+    }
+   },
+   "errors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "1440-reduced-motion",
+   "width": 1440,
+   "height": 900,
+   "mode": "reduced-motion",
+   "info": {
+    "total": 8628,
+    "viewport": 900,
+    "h1": 1,
+    "text": 3675,
+    "gsap": false,
+    "triggers": 0,
+    "imagesWithoutSize": 36,
+    "brokenImages": [],
+    "visibleText": 5068,
+    "domText": 4948
+   },
+   "stops": [
+    {
+     "stop": 0,
+     "y": 0,
+     "file": "stop-1440-reduced-motion-000.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 10,
+     "y": 773,
+     "file": "stop-1440-reduced-motion-010.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 25,
+     "y": 1932,
+     "file": "stop-1440-reduced-motion-025.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 40,
+     "y": 3091,
+     "file": "stop-1440-reduced-motion-040.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 55,
+     "y": 4250,
+     "file": "stop-1440-reduced-motion-055.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 70,
+     "y": 5410,
+     "file": "stop-1440-reduced-motion-070.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 85,
+     "y": 6569,
+     "file": "stop-1440-reduced-motion-085.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 100,
+     "y": 7728,
+     "file": "stop-1440-reduced-motion-100.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    }
+   ],
+   "fps": null,
+   "errors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "1440-no-js",
+   "width": 1440,
+   "height": 900,
+   "mode": "no-js",
+   "info": {
+    "total": 7113,
+    "viewport": 900,
+    "h1": 1,
+    "text": 4688,
+    "gsap": false,
+    "triggers": 0,
+    "imagesWithoutSize": 14,
+    "brokenImages": [],
+    "visibleText": 4494,
+    "domText": 4595
+   },
+   "stops": [
+    {
+     "stop": 0,
+     "y": 0,
+     "file": "stop-1440-no-js-000.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 10,
+     "y": 621,
+     "file": "stop-1440-no-js-010.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 25,
+     "y": 1553,
+     "file": "stop-1440-no-js-025.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 40,
+     "y": 2485,
+     "file": "stop-1440-no-js-040.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 55,
+     "y": 3417,
+     "file": "stop-1440-no-js-055.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 70,
+     "y": 4349,
+     "file": "stop-1440-no-js-070.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 85,
+     "y": 5281,
+     "file": "stop-1440-no-js-085.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 100,
+     "y": 6213,
+     "file": "stop-1440-no-js-100.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    }
+   ],
+   "fps": null,
+   "errors": [],
+   "failedRequests": [
+    "https://persi.dev/_next/static/immutable/chunks/1p9uu9nf5-a1r.js csp"
+   ]
+  },
+  {
+   "id": "390-motion",
+   "width": 390,
+   "height": 844,
+   "mode": "motion",
+   "info": {
+    "total": 16248,
+    "viewport": 844,
+    "h1": 1,
+    "text": 3625,
+    "gsap": false,
+    "triggers": 0,
+    "imagesWithoutSize": 36,
+    "brokenImages": [],
+    "visibleText": 4260,
+    "domText": 4946
+   },
+   "stops": [
+    {
+     "stop": 0,
+     "y": 0,
+     "file": "stop-390-motion-000.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 10,
+     "y": 1540,
+     "file": "stop-390-motion-010.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 25,
+     "y": 3851,
+     "file": "stop-390-motion-025.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 40,
+     "y": 6162,
+     "file": "stop-390-motion-040.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 55,
+     "y": 8472,
+     "file": "stop-390-motion-055.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 70,
+     "y": 10783,
+     "file": "stop-390-motion-070.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 85,
+     "y": 13093,
+     "file": "stop-390-motion-085.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 100,
+     "y": 15404,
+     "file": "stop-390-motion-100.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    }
+   ],
+   "fps": {
+    "rest": {
+     "fps": 60,
+     "longest": 16.8,
+     "over100ms": 0,
+     "frames": 181
+    },
+    "scroll": {
+     "fps": 60,
+     "longest": 16.8,
+     "over100ms": 0,
+     "frames": 301
+    }
+   },
+   "errors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "390-reduced-motion",
+   "width": 390,
+   "height": 844,
+   "mode": "reduced-motion",
+   "info": {
+    "total": 8314,
+    "viewport": 844,
+    "h1": 1,
+    "text": 3625,
+    "gsap": false,
+    "triggers": 0,
+    "imagesWithoutSize": 36,
+    "brokenImages": [],
+    "visibleText": 4280,
+    "domText": 4948
+   },
+   "stops": [
+    {
+     "stop": 0,
+     "y": 0,
+     "file": "stop-390-reduced-motion-000.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 10,
+     "y": 747,
+     "file": "stop-390-reduced-motion-010.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 25,
+     "y": 1868,
+     "file": "stop-390-reduced-motion-025.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 40,
+     "y": 2988,
+     "file": "stop-390-reduced-motion-040.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 55,
+     "y": 4109,
+     "file": "stop-390-reduced-motion-055.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 70,
+     "y": 5229,
+     "file": "stop-390-reduced-motion-070.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 85,
+     "y": 6350,
+     "file": "stop-390-reduced-motion-085.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 100,
+     "y": 7470,
+     "file": "stop-390-reduced-motion-100.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    }
+   ],
+   "fps": null,
+   "errors": [],
+   "failedRequests": []
+  },
+  {
+   "id": "390-no-js",
+   "width": 390,
+   "height": 844,
+   "mode": "no-js",
+   "info": {
+    "total": 9307,
+    "viewport": 844,
+    "h1": 1,
+    "text": 4638,
+    "gsap": false,
+    "triggers": 0,
+    "imagesWithoutSize": 14,
+    "brokenImages": [],
+    "visibleText": 4450,
+    "domText": 4595
+   },
+   "stops": [
+    {
+     "stop": 0,
+     "y": 0,
+     "file": "stop-390-no-js-000.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 10,
+     "y": 846,
+     "file": "stop-390-no-js-010.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 25,
+     "y": 2116,
+     "file": "stop-390-no-js-025.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 40,
+     "y": 3385,
+     "file": "stop-390-no-js-040.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 55,
+     "y": 4655,
+     "file": "stop-390-no-js-055.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 70,
+     "y": 5924,
+     "file": "stop-390-no-js-070.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 85,
+     "y": 7194,
+     "file": "stop-390-no-js-085.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    },
+    {
+     "stop": 100,
+     "y": 8463,
+     "file": "stop-390-no-js-100.png",
+     "sidewaysScroll": false,
+     "sameAsPrevious": false
+    }
+   ],
+   "fps": null,
+   "errors": [],
+   "failedRequests": [
+    "https://persi.dev/_next/static/immutable/chunks/1p9uu9nf5-a1r.js csp"
+   ]
+  }
+ ],
+ "failures": [
+  "1440-no-js: 1 failed request(s): https://persi.dev/_next/static/immutable/chunks/1p9uu9nf5-a1r.js csp",
+  "1440-no-js: text is missing or never shown: 4494 of 5068 characters are visible at some stop",
+  "390-no-js: 1 failed request(s): https://persi.dev/_next/static/immutable/chunks/1p9uu9nf5-a1r.js csp"
+ ],
+ "warnings": [
+  "1440-motion: frame rate while scrolling is 33.1; rerun on an idle machine and compare with a baseline page",
+  "1440-motion: 36 image(s) without width and height",
+  "1440-reduced-motion: 36 image(s) without width and height",
+  "1440-no-js: 14 image(s) without width and height",
+  "1440-motion: text is never shown at a stop: 4240 of 5068 characters are visible at some stop; a beat may fall between stops (add --stops) or a tween is missing",
+  "390-motion: 36 image(s) without width and height",
+  "390-reduced-motion: 36 image(s) without width and height",
+  "390-no-js: 14 image(s) without width and height"
+ ],
+ "pass": false
+}
