@@ -44,8 +44,10 @@ Slice 2 is designed after slice 1 merges; see D-03.
 - D-01: Plan this increment, attachment reports first, file reports second → yes (owner through the project coordinator, December 10, 2026).
 ### Defaulted (change any before sw-do)
 - D-02: A report and its installed app show as one row, the app → default (reversible).
+- D-03 (slice 2): A file app gets no desktop powers, so no grant can outlive a rewritten file; the window shows the file in the existing locked frame (`studio-frame=page`), where the page's own scripts do not run. Five real reports from this project read the same with scripts off (December 10, 2026). Running a file's scripts would be a new trust mode and is out of scope → default (reversible).
+- D-04 (slice 2): File app records live in their own file (`artifact-apps-files.json`), so a build without slice 2 never rewrites them away → default.
 ### Open
-- D-03 (slice 2): A file report can be rewritten by any process on the machine; an installed page can hold grants and powers. Whether a file report installs with grants off, or pins a copy at install time, is settled with the coordinator before slice 2 is built.
+- none
 
 ## Tasks
 
@@ -58,5 +60,11 @@ Slice 2 is designed after slice 1 merges; see D-03.
 ### T-03 Before and after evidence
 - AC: AC-03 | Files: .specweave/increments/1776-install-reports-artifacts-tab/reports/ | Test: headless screenshots of the report row menu before and after, saved under reports/
 
-### T-04 Install a file report as an app (slice 2)
-- AC: AC-05 | Files: to be set when D-03 is settled | Test: to be set when D-03 is settled
+### T-04 Shell installs a project .html file as an app (slice 2)
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/artifactApps.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/artifactApps/ArtifactAppSource.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/artifactApps/ArtifactAppSource.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/artifactApps/ArtifactAppRecords.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/artifactApps/ArtifactAppRecords.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/artifactApps/ArtifactAppInstaller.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/artifactApps/ArtifactAppPowerService.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/artifactApps.ts | Test: cd repositories/anton-abyzov/specwithcode/ && node node_modules/vite-plus/bin/vp test run apps/desktop/src/artifactApps/
+
+### T-05 Artifacts offers Install as app for a project .html file; its window shows the file
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ArtifactsPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/artifactApps/InstallAsAppButton.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/artifactApps/ArtifactAppView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/artifactApps/ProjectFileAppWindow.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/artifactApps/projectFileApp.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/artifactApps/projectFileApp.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectArtifacts.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectArtifacts.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useInstalledArtifactApps.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useProjectArtifacts.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/useArtifactOpener.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/artifactApps/ src/studio/ src/components/studio/shell/
+
+### T-06 Slice 2 before and after evidence
+- AC: AC-05 | Files: .specweave/increments/1776-install-reports-artifacts-tab/reports/ | Test: headless screenshots of the .html file row menu before and after
