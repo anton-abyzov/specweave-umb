@@ -1,13 +1,16 @@
 {
   "id": "1755-usage-banner-per-subscription",
   "uuid": "87fe8cea-be1d-4806-a6cc-9b6f74df4b3a",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T01:14:04.953Z",
-  "updated": "2026-12-10T01:14:04.953Z",
-  "lastActivity": "2026-12-10T01:14:04.953Z",
+  "updated": "2026-12-10T01:31:02.657Z",
+  "lastActivity": "2026-12-10T01:31:02.657Z",
   "title": "Usage banner updates after a refresh or reset and shows one dismissible banner per subscription",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
