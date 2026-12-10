@@ -14,11 +14,11 @@ Out: the "Compare by AI tool" matrix, the add flow, the account connectors group
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Each server is one compact row: name, an Off or This project chip when it applies, its AI tool chips and the Turn off / Turn on / Remove buttons on the first line; kind, origin and "Turn it on in {tool}" on one muted second line. The always-on "Added" chip is gone.
-- [ ] AC-02: Rows are grouped by source: Added by you (any entry SpecWithCode edits), This project, From plugins, Only in other folders, in that order. A header shows only when more than one group is present; it is a button with `aria-expanded`, the group name and its count.
-- [ ] AC-03: When the list is longer than 8 servers and has servers of the owner's own, the plugin and other-folder groups start collapsed, and the collapsed header previews the first server names. Every group starts open otherwise.
-- [ ] AC-04: Beside the search, an All / Added / Off filter (buttons with `aria-pressed` and counts) narrows the list. A search or a filter other than All opens every group that has a match. Search, "Compare by AI tool" and "Refresh configurations" keep working as before.
-- [ ] AC-05: The 17-server fixture at 1000 px is at least 40% shorter than before, with no sideways scroll at 390 px, light and dark; before/after screenshots are in `reports/`.
+- [x] AC-01: Each server is one compact row: name, an Off or This project chip when it applies, its AI tool chips and the Turn off / Turn on / Remove buttons on the first line; kind, origin and "Turn it on in {tool}" on one muted second line. The always-on "Added" chip is gone.
+- [x] AC-02: Rows are grouped by source: Added by you (any entry SpecWithCode edits), This project, From plugins, Only in other folders, in that order. A header shows only when more than one group is present; it is a button with `aria-expanded`, the group name and its count.
+- [x] AC-03: When the list is longer than 8 servers and has servers of the owner's own, the plugin and other-folder groups start collapsed, and the collapsed header previews the first server names. Every group starts open otherwise.
+- [x] AC-04: Beside the search, an All / Added / Off filter (buttons with `aria-pressed` and counts) narrows the list. A search or a filter other than All opens every group that has a match. Search, "Compare by AI tool" and "Refresh configurations" keep working as before.
+- [x] AC-05: The 17-server fixture at 1000 px is at least 40% shorter than before, with no sideways scroll at 390 px, light and dark; before/after screenshots are in `reports/`.
 
 ## Approach
 

@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-10T14:34:29.980Z","note":"review by gemini-4-neon (google) at 9d222949a026: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-10T14:40:23.646Z","note":"review by gemini-4-neon (google) at b7a998bec32c: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T14:47:59.678Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-10T14:47:59.681Z","note":"session 7f1aa0c7-bcd8-4567-94cb-1f61c2689839","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T14:47:59.683Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T14:47:59.685Z","evidence":"PR 1505 merged e185a716e; vp test run src/components/connections src/i18n 528 passed; reviews reports/reviews/review-gemini-4-neon-1.md and -2.md (ship)\nHEAD 3c815f7dc5","link":"https://github.com/anton-abyzov/specwithcode/pull/1505","model":"claude-opus-5-5[1m]"}
