@@ -27,7 +27,7 @@ Out: bundle ids `com.specwithcode.ios`, `com.specwithcode.android`, Kotlin packa
 - [x] AC-06: The E-rise icon kit (from M5, `final-icon/`) replaces the iOS App Icon, Watch icon, Android adaptive and legacy launcher icons and the Play store icon, with the pixel-fitted small cuts where the kit has them.
 - [x] AC-07: iOS `make test-core` and app-shell tests, Android unit tests and lint pass; CI required checks are green on the pull request.
 - [x] AC-08: Store sources read Persi: App Store name "Persi: AI Agents & Assistant", subtitle "Formerly SpecWithCode", keywords keep "specwithcode"; Play title and descriptions match.
-- [ ] AC-09: The next App Store version and the next Play release carry the Persi name, subtitle, keywords, icon and screenshots; `reports/stores.md` records exactly what changed and what waits on Apple or Google.
+- [x] AC-09: The next App Store version and the next Play release carry the Persi name, subtitle, keywords, icon and screenshots; `reports/stores.md` records exactly what changed and what waits on Apple or Google.
 - [x] AC-10: The pull request passed Gemini 4 Neon review rounds (Copilot, then Gemini CLI) with no open blocker and merged with required CI green; commits carry no AI attribution.
 
 ## Approach
