@@ -72,5 +72,5 @@ Files from #1455 (`ProjectionStore.slowQueries.test.ts` and two fixture files) w
 
 - All 46 touched test files pass one at a time locally.
 - Run 48417772658 (head `792017cb3`): all server, web, packages and security jobs passed. The typecheck gate found 1 new diagnostic: the new `codexFileChangeApprovalGuard.test.ts` imported from `vitest` instead of `vite-plus/test` (TS2307). That was fixed in `675f23bb2`.
-- Run 48428932617 (head `675f23bb2`): RESULT_PENDING
-- Merge: MERGE_PENDING
+- Run 48428932617 (head `675f23bb2`): 16 of 19 jobs passed, including typecheck, all six server shards, web, packages and security. Release, mobile native and fleet were still waiting for macOS runners after 90 minutes. The PR's own run skips those three because the diff touches only server test files, and the PR showed CLEAN.
+- Merged as `fe852e37e` (squash), December 9, 2026. Not yet done: the full `Checks` run on `main` after the merge.
