@@ -8,5 +8,6 @@
   "updated": "2026-12-10T19:56:58.307Z",
   "lastActivity": "2026-12-10T19:56:58.307Z",
   "title": "First-class Slack support: sign-in under Settings > Integrations, search and read tools, send with approval",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
