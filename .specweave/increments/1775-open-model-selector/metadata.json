@@ -8,5 +8,6 @@
   "updated": "2026-12-10T22:12:30.114Z",
   "lastActivity": "2026-12-10T22:12:30.114Z",
   "title": "Open model selector instead of a typed model ID",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
