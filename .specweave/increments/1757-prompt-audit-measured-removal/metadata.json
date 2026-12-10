@@ -5,8 +5,8 @@
   "type": "refactor",
   "priority": "P2",
   "created": "2026-12-10T01:23:29.077Z",
-  "updated": "2026-12-10T01:28:53.637Z",
-  "lastActivity": "2026-12-10T01:28:53.637Z",
+  "updated": "2026-12-10T01:33:07.001Z",
+  "lastActivity": "2026-12-10T01:33:07.001Z",
   "title": "Measured prompt and harness audit: remove instruction text that no longer earns its cost",
   "project": "specweave-umb",
   "repositories": [
