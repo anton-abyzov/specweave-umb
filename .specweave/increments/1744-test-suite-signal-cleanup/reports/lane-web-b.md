@@ -10,7 +10,7 @@ Scope: `apps/web/src` except `components/studio`, `components/settings`, `compon
 | of which components/ (outside web-a folders) | see PR #1472 | 4,446 |
 | of which rest (root, lib, hooks, cloud, browser...) | | 3,156 |
 
-Executed counts and wall seconds come from the `Checks` run on each PR branch (pending at the time of writing; the runner queue was backed up). Table rows cut (each-row) come on top of the static case count.
+Executed (PR Gate, vitest unit project, web-wide so it includes lane web-a): after #1473, the last to merge, the run executed 793 files and 9,756 tests (plus 1 skipped file in the other shard, 9,963 tests). Studio PR #1471 ran 72 files and 1,034 tests in its shard. Static cases cut by this lane: 1,303 (10,455 to 9,152). Table rows cut (each-row) come on top.
 
 Rows: 1,765 delete rows read, 1,585 applied (cases, table rows, 24 whole files), 180 moved to hold by the Neon-pattern re-check (`*.recheck-hold.tsv`, 118 files), 208 held for over-cut review (`*.over-cut-review.tsv`, 54 files), 84 trim rows and 2 fix rows done by hand, 1 fold not applied.
 
@@ -28,4 +28,6 @@ Ledgers: `/Users/anton/Projects/github/specweave-umb/.specweave/increments/1744-
 
 Missing coverage noted: none new from readers beyond what the re-check kept.
 
-PRs (open until CI is green): #1471 studio (76 files), #1472 components (258), #1473 rest (170). Merge SHAs: see below once merged.
+PRs, all merged: #1471 studio (76 files) `40ad8658ffcc718f189f63e4deeb577713c4804f`, #1472 components (258) `217ec1b40cdfebfec785d9d5cd81f13de00211f2`, #1473 rest (170) `ad8c9db3a246188cdd5e9a889073f3d7bcd0c180`.
+
+CI notes: #1472 failed once on `startDesignFromCode.test.ts` (my trim dropped the long-brief input that triggers the set_title hint); restored, now green. #1473 failed once on Windows x64 install and launch (installer smoke, unrelated to a test-only diff; `main` is not branch-protected so it was never required); the rerun passed.
