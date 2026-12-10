@@ -24,7 +24,7 @@ Missing coverage noted by readers (high-consequence UI gates): `AccessRequestCar
 
 ## Follow-up: cleared over-cut rows (PR #1497, `0c4ba6095`, December 9, 2026)
 
-Both review passes cleared 474 held rows (`ledger/web-a/over-cut-cleared-AB.tsv`). Applied 470 delete rows with `apply.mjs`: 444 cases and 42 table rows removed, 7 test files deleted. Not applied: 3 `fold` rows (by hand only) and 1 each-row (`RelayedMessage` row 6, not in the table). The other 233 held rows stay held. Full `Checks` run 48455024097 and all 41 PR checks green.
+Both review passes cleared 474 held rows (`ledger/web-a/over-cut-cleared-AB.tsv`). Applied 470 delete rows with `apply.mjs`: 444 cases and 42 table rows removed, 9 test files deleted. Not applied: 3 `fold` rows (by hand only) and 1 each-row (`RelayedMessage` row 6, not in the table). The other 233 held rows stay held. Full `Checks` run 48455024097 and all 41 PR checks green.
 
 Pass A's 10 applied-sample over-cut claims, checked with `git grep` over all test files on `origin/main`:
 
