@@ -1,0 +1,24 @@
+{"t":"*","e":"status","by":"claude@macbookpro-376","at":"2026-12-10T06:11:42.285Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@macbookpro-376","at":"2026-12-10T06:11:42.288Z","note":"session 1bbc44c8-6172-4547-beb6-ffdfd78f132d","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@macbookpro-376","at":"2026-12-10T06:11:42.288Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@macbookpro-376","at":"2026-12-10T06:11:42.289Z","evidence":"reports/inventory.md lists each brand site with class and replacement\nHEAD c6a4ffb9","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@macbookpro-376","at":"2026-12-10T06:11:43.039Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@macbookpro-376","at":"2026-12-10T06:11:43.041Z","evidence":"PR #1460 merged as 2b51bb9bc; iOS make test-core green in CI (26/26 checks)\nHEAD c6a4ffb9","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@macbookpro-376","at":"2026-12-10T06:11:43.821Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@macbookpro-376","at":"2026-12-10T06:11:43.823Z","evidence":"PR #1460 merged as 2b51bb9bc; Android testDebugUnitTest and lintDebug green in CI\nHEAD c6a4ffb9","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@macbookpro-376","at":"2026-12-10T06:11:44.566Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@macbookpro-376","at":"2026-12-10T06:11:44.568Z","evidence":"Weave gold tokens in 46390eeaa; contrast pairs in WeaveContrastTests; reports/accent.md\nHEAD c6a4ffb9","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"claim","by":"claude@macbookpro-376","at":"2026-12-10T06:11:45.285Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"done","by":"claude@macbookpro-376","at":"2026-12-10T06:11:45.287Z","evidence":"E-rise icons in e029ecb39; home-screen shots in reports/screenshots/icon-*.png\nHEAD c6a4ffb9","model":"claude-opus-5-5[1m]"}
+{"t":"T-06","e":"claim","by":"claude@macbookpro-376","at":"2026-12-10T06:11:46.054Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-06","e":"done","by":"claude@macbookpro-376","at":"2026-12-10T06:11:46.055Z","evidence":"reports/upgrade.md: connected after upgrade on iOS simulator and Android emulator\nHEAD c6a4ffb9","model":"claude-opus-5-5[1m]"}
+{"t":"T-07","e":"claim","by":"claude@macbookpro-376","at":"2026-12-10T06:11:46.743Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-07","e":"done","by":"claude@macbookpro-376","at":"2026-12-10T06:11:46.744Z","evidence":"Listing sources in PR #1460 and #1499 (merged 9160a0de9); name and subtitle within 30 chars\nHEAD c6a4ffb9","model":"claude-opus-5-5[1m]"}
+{"t":"T-08","e":"claim","by":"claude@macbookpro-376","at":"2026-12-10T06:11:47.414Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-08","e":"done","by":"claude@macbookpro-376","at":"2026-12-10T06:11:47.415Z","evidence":"PR #1460 merged with 26 checks green; Gemini 4 Neon reviews ship (reports/review.md)\nHEAD c6a4ffb9","model":"claude-opus-5-5[1m]"}
+{"t":"T-09","e":"claim","by":"claude@macbookpro-376","at":"2026-12-10T06:11:48.104Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-09","e":"done","by":"claude@macbookpro-376","at":"2026-12-10T06:11:48.105Z","evidence":"iOS 1.0.0 build 64 WAITING_FOR_REVIEW; Play edit 16255478559573891879 committed (reports/stores.md)\nHEAD c6a4ffb9","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@macbookpro-376","at":"2026-12-10T06:28:17.792Z","note":"review by gemini-4-neon (google) at 9160a0de98f7: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@macbookpro-376","at":"2026-12-10T06:28:55.140Z","note":"review by gemini-4-neon (google) at 9160a0de98f7: ship · reports/reviews/review-gemini-4-neon-2.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@macbookpro-376","at":"2026-12-10T06:28:56.289Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@macbookpro-376","at":"2026-12-10T06:28:56.292Z","status":"completed","model":"claude-opus-5-5[1m]"}

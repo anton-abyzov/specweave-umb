@@ -25,10 +25,13 @@ Out: bundle ids `com.specwithcode.ios`, `com.specwithcode.android`, Kotlin packa
 - [x] AC-04: An upgrade over the current `main` build keeps the paired or signed-in state and local data on the iOS Simulator and the Android emulator (install old, set up, install new over it, relaunch, still connected); evidence in `reports/upgrade.md`.
 - [x] AC-05: Gold accent: iOS Weave tokens and the Android theme gain gold (Weave `wv-accent`, `#7A5800` light, `#FFD15C` dark) used for active, selected, badge and marker states; iris stays the primary action colour; light-surface text contrast is at least 4.5:1.
 - [x] AC-06: The E-rise icon kit (from M5, `final-icon/`) replaces the iOS App Icon, Watch icon, Android adaptive and legacy launcher icons and the Play store icon, with the pixel-fitted small cuts where the kit has them.
-- [x] AC-07: iOS `make test-core` and app-shell tests, Android unit tests and lint pass; CI required checks are green on the pull request.
 - [x] AC-08: Store sources read Persi: App Store name "Persi: AI Agents & Assistant", subtitle "Formerly SpecWithCode", keywords keep "specwithcode"; Play title and descriptions match.
 - [x] AC-09: The next App Store version and the next Play release carry the Persi name, subtitle, keywords, icon and screenshots; `reports/stores.md` records exactly what changed and what waits on Apple or Google.
-- [x] AC-10: The pull request passed Gemini 4 Neon review rounds (Copilot, then Gemini CLI) with no open blocker and merged with required CI green; commits carry no AI attribution.
+
+## Closure gates
+
+- Tests and CI: iOS `make test-core` and app-shell tests, Android unit tests and lint pass; required CI is green on the pull requests.
+- Review and merge: Gemini 4 Neon review with no open blocker, merged with required CI green, no AI attribution in commits (`reports/review.md`).
 
 ## Approach
 
@@ -75,13 +78,13 @@ Risks: Apple may reject "Formerly SpecWithCode" as a subtitle (fallback "Your as
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/App/Assets.xcassets, repositories/anton-abyzov/specwithcode/apps/android/app/src/main/res | Test: simulator and emulator home-screen screenshots in reports/
 
 ### T-06 Build, screenshots, upgrade test, tests
-- AC: AC-01, AC-04, AC-07 | Files: .specweave/increments/1751-persi-mobile-app-rebrand/reports/upgrade.md | Test: reports/upgrade.md shows connected state after upgrade on both platforms
+- AC: AC-01, AC-04 | Files: .specweave/increments/1751-persi-mobile-app-rebrand/reports/upgrade.md | Test: reports/upgrade.md shows connected state after upgrade on both platforms
 
 ### T-07 Store listing sources
 - AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/ios/docs/app-store.md, repositories/anton-abyzov/specwithcode/apps/android/play/listing/en-US | Test: name and subtitle within 30 characters; rg -i 'aide|percy' finds nothing
 
 ### T-08 Pull request, review, merge
-- AC: AC-10 | Files: .specweave/increments/1751-persi-mobile-app-rebrand/reports/review.md | Test: gh pr view shows MERGED with required checks green
+- AC: AC-08, AC-09 | Files: .specweave/increments/1751-persi-mobile-app-rebrand/reports/review.md | Test: gh pr view shows MERGED with required checks green
 
 ### T-09 Store versions
 - AC: AC-09 | Files: .specweave/increments/1751-persi-mobile-app-rebrand/reports/stores.md | Test: asc versions list shows the new version with Persi metadata; Play Console shows the Persi listing
