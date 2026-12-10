@@ -1,0 +1,5 @@
+$ full `Checks` dispatch on the branch is green
+# exit 127 — 2026-12-10T01:08:42.733Z
+
+/bin/sh: Checks: command not found
+/bin/sh: full: command not found
