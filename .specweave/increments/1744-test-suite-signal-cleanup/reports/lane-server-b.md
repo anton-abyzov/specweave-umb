@@ -12,7 +12,15 @@ Task T-07, December 9, 2026. Audited at `anton-abyzov/specwithcode` `529580a60`,
 
 The executed estimates come from the inventory. `.each` rows are counted, and loops and helpers count once.
 
-CI_COUNTS
+Executed in CI (vitest JSON of the server shards, passed plus skipped):
+
+| Folder | Executed before | Executed after | File seconds before | File seconds after |
+|---|---|---|---|---|
+| `project/` | 2,736 | 2,687 | 103.7 | 129.6 |
+| `provider/` | 2,799 | 2,786 | 131.3 | 120.6 |
+| Lane | 5,535 | 5,473 | 235.0 | 250.2 |
+
+"Before" for each folder is read from the other folder's branch run, which still had it unchanged: run [48418131923](https://github.com/anton-abyzov/specwithcode/actions/runs/48418131923) (provider branch) and run [48418125247](https://github.com/anton-abyzov/specwithcode/actions/runs/48418125247) (project branch). The seconds are sums of per-file time on shared runners in two different runs. The 62 removed tests are small, so the difference in seconds is runner load, not a result of the purge.
 
 ## What was applied
 
@@ -79,7 +87,12 @@ See `reports/missing-coverage-server-b.md`. Two tests were added in the PRs. Six
 
 ## Pull requests
 
-PRS
+| PR | Folder | Merge commit | Full `Checks` dispatch |
+|---|---|---|---|
+| [#1463](https://github.com/anton-abyzov/specwithcode/pull/1463) | `project/` | `8bf76f35e7d02b451b36c6d3d019c2cf8d652e3b` | [48418125247](https://github.com/anton-abyzov/specwithcode/actions/runs/48418125247), green on attempt 2 |
+| [#1464](https://github.com/anton-abyzov/specwithcode/pull/1464) | `provider/` | `d9aa1bcb69ae00764839f7ba3b5e159a9d7154bd` | [48418131923](https://github.com/anton-abyzov/specwithcode/actions/runs/48418131923), green on attempt 1 |
+
+Attempt 1 of the project run failed one test outside the lane: `src/serviceLauncher.test.ts` "service state persistence serializes shutdown with launcher recovery" (`expected false to be true`, server shard 4). The branch does not touch that file. The failed job passed on rerun with no code change. It is a flaky test for the T-03 ledger.
 
 ## Paths
 
