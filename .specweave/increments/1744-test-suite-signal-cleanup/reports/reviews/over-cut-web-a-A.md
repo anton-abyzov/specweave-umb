@@ -1,6 +1,6 @@
 # Over-cut review: `web-a` (pass A)
 
-Status: Partial (chat, settings, studio completed)
+Status: Complete
 
 Lane: `web-a` (`apps/web/src/components/chat`, `settings`, `studio`), merged as `cf76635e9` (PR #1467). Held cases were read at `origin/main`; applied-sample cases were read at `cf76635e9~1` with surviving tests checked at `origin/main`.
 
@@ -9,7 +9,11 @@ Lane: `web-a` (`apps/web/src/components/chat`, `settings`, `studio`), merged as 
 | Set | Total | `clear` | `restore` | `restore-trim` |
 |---|---:|---:|---:|---:|
 | Held (`over-cut-review` + `addendum-hold`) | 707 | 477 | 211 | 19 |
-| Applied sample (seed 1744) | pending | - | - | - |
+| Applied sample (seed 1744) | 40 | 30 | 8 | 2 |
+
+Applied-sample error rate: **10/40 (25.0%)** (`restore` + `restore-trim`).
+
+Sampling method: sorted `chunk-*.tsv` files in `reports/ledger/web-a/` (excluding `over-cut-review`, `hold`, and `.pre-addendum`), rows in file order filtered to verdict `delete` (1,513 rows), drawn with Python `random.Random(1744).sample(applied_deletes, 40)`.
 
 ## Per-folder held breakdown
 
@@ -19,7 +23,7 @@ Lane: `web-a` (`apps/web/src/components/chat`, `settings`, `studio`), merged as 
 | `apps/web/src/components/settings` | 282 | 181 | 95 | 6 |
 | `apps/web/src/components/studio` | 211 | 144 | 57 | 10 |
 
-## Restores and restore-trims (230)
+## Restores and restore-trims (240)
 
 | Source | Verdict | File | Test | Reason |
 |---|---|---|---|---|
@@ -253,3 +257,13 @@ Lane: `web-a` (`apps/web/src/components/chat`, `settings`, `studio`), merged as 
 | held | `restore` | `apps/web/src/components/studio/specweaveSetup.logic.test.ts` | specweaveStateOf > offers answers only where the server sends the state | Sole repo test for specweaveAnswersSupported and boardOffersNotNow (guarding specweaveDeclined:true hiding Not now); specweaveSetup.logic.test.ts:29-35. |
 | held | `restore` | `apps/web/src/components/studio/useCoordinatorQuestion.test.tsx` | a follow-up question arriving after the settle retires the reason | Sole test verifying a follow-up question arriving AFTER settle retires an already-shown QUESTION_ALREADY_SETTLED error while keeping user draft 'Tall' (surviving L427 arrives with settle); useCoordinatorQuestion.test.tsx:444-458. |
 | held | `restore` | `apps/web/src/components/studio/whatYouCanDo.logic.test.ts` | showWhatYouCanDo > shows open items once the workspace is known | Group-cut blind spot: all 3 surviving showWhatYouCanDo tests (L38,42,46) assert false; sole test asserting showWhatYouCanDo returns true when known and open items exist; whatYouCanDo.logic.test.ts:34-36. |
+| applied-sample | `restore-trim` | `apps/web/src/components/chat/BackgroundWorkStrip.dom.test.tsx` | BackgroundWorkLabel popover > lets long subagent names wrap inside the list and opens their thread | Sole test rendering BackgroundWorkLabel popover (only Stop tests survive in BackgroundWorkStrip.dom.test.tsx:33-51); keep popover open and subagent click -> onOpenRelatedThread (L89,L99-100); drop className/font-mono checks; BackgroundWorkStrip.tsx:107. |
+| applied-sample | `restore` | `apps/web/src/components/chat/ExpandedImagePreview.test.ts` | buildExpandedImagePreview > builds a video preview for a local video attachment | Sole test covering buildExpandedImagePreview creating a local video blob: preview for a ComposerFileAttachment File (surviving L81 only tests thumbnail revocation); ExpandedImagePreview.tsx:171. |
+| applied-sample | `restore` | `apps/web/src/components/settings/AcpRegistryIcon.test.ts` | ACP Registry icon cache > single-flights the first fetch and serves later reads from persistent cache | Sole test verifying loadCachedAcpRegistryIcon caches valid icons in CacheStorage (put once) and serves concurrent/subsequent reads from cache (fetchIcon once); AcpRegistryIcon.test.ts:44-64 (cf76635e9~1). |
+| applied-sample | `restore` | `apps/web/src/components/settings/AddDeviceDialog.test.tsx` | Add a device or machine > offers only the fallback in a build without Connect | Sole test covering connect:{kind:'unavailable'} (build without Connect) verifying zero QR codes render and fallback text shows for both phone and computer; AddDeviceDialog.test.tsx:164-172 (cf76635e9~1). |
+| applied-sample | `restore` | `apps/web/src/components/settings/ConnectAdminUsage.test.tsx` | ConnectAdminUsage > reads again when the page refreshes, keeping the numbers on screen meanwhile | Sole test verifying refreshKey increment re-fetches both usageReads and downloadReads and updates displayed counts without flashing Loading; ConnectAdminUsage.test.tsx:210-229 (cf76635e9~1). |
+| applied-sample | `restore` | `apps/web/src/components/settings/SettingsScopeSentence.test.tsx` | SettingsScopeSentence > says the preview tab is saved in this app window and offers no machine | Sole test covering app-window scope on /settings/integrations/preview (zero machine-picker buttons) and desktop:false rendering empty string for browser clients; SettingsScopeSentence.tsx:84. |
+| applied-sample | `restore` | `apps/web/src/components/studio/ProjectWorkspace.test.tsx` | project coordinator surface > shows sources once for split replies and retains them on the concise visible reply | Sole test verifying ProjectWorkspace attaches data-reply-sources once for split replies on split-reply-1 in normal mode and moves it to split-reply-3 in concise mode (CoordinatorReplySources tests child only); ProjectWorkspace.test.tsx:1276-1312 (cf76635e9~1). |
+| applied-sample | `restore` | `apps/web/src/components/studio/folderBrowser.logic.test.ts` | places > offers the projects folder, home, then recent parents | Sole repo test for projectPlaces computing Projects, Home, and recent parent folder shortcuts; folderBrowser.logic.ts:253. |
+| applied-sample | `restore` | `apps/web/src/components/studio/shell/BoardPane.view.test.tsx` | BoardPane increment view > closing > closes on Escape with replace and gives focus back to the card | Sole test in BoardPane.view.test.tsx verifying closing the increment view on Escape calls navigate({id:null, options:{replace:true}}), unmounts view, and restores focus to card opener; BoardPane.view.test.tsx:358-370 (cf76635e9~1). |
+| applied-sample | `restore-trim` | `apps/web/src/components/studio/shell/BoardPane.view.test.tsx` | BoardPane increment view > opening > never opens or changes the card from Enter or Space elsewhere | Sole test verifying Enter/Space in search input does not hijack card opening (L277-281) and clicking Open spec file opens spec.md without closing the increment view (L290-301); drop groupBar Enter/Space (L283-289); BoardIncrementView.tsx:799. |
