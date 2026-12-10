@@ -1,12 +1,15 @@
 {
   "id": "1776-install-reports-artifacts-tab",
   "uuid": "74ae50ab-b6e4-44c5-b085-9d1a0c0fcf7b",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T22:37:22.530Z",
-  "updated": "2026-12-10T22:37:22.530Z",
-  "lastActivity": "2026-12-10T22:37:22.530Z",
+  "updated": "2026-12-10T22:51:14.279Z",
+  "lastActivity": "2026-12-10T22:51:14.279Z",
   "title": "Install reports from the Artifacts tab",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
