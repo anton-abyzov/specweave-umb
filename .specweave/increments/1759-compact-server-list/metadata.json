@@ -8,5 +8,6 @@
   "updated": "2026-12-10T14:20:38.138Z",
   "lastActivity": "2026-12-10T14:20:38.138Z",
   "title": "Compact MCP server list",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
