@@ -16,11 +16,11 @@ Out: the usage contract's missing Copilot and Gemini CLI series; "Claude Code" a
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A picker provider row names the product ("Antigravity", "Gemini CLI", "Claude", "Codex") whatever its sign-in method or plan; two accounts of one product are told apart by what differs ("Copilot", "Copilot Enterprise"). The limits strip uses the same name.
-- [ ] AC-02: The picker's left column tells two accounts of one product apart without truncating the difference ("Copilot", "Copilot Enterprise"); one account keeps its full name. The tooltip keeps the full name.
-- [ ] AC-03: Settings names the Antigravity method the same way as its method list ("Signed in with Agent Platform (Vertex AI)."), and an Antigravity account on an API key or Agent Platform never says Google sign-in.
-- [ ] AC-04: The usage banner names a registry agent by its product ("GitHub Copilot Enterprise", never "ACP Registry · …"); the project usage card says "GitHub Copilot", "Gemini CLI" and "Muse Code"; the thread chip names Gemini CLI "Gemini CLI" and Antigravity "Antigravity" even without its instance entry.
-- [ ] AC-05: Headless before and after screenshots of the picker searching "neon" over Antigravity (Agent Platform), Gemini CLI and two Copilot accounts, saved in `reports/`.
+- [x] AC-01: A picker provider row names the product ("Antigravity", "Gemini CLI", "Claude", "Codex") whatever its sign-in method or plan; two accounts of one product are told apart by what differs ("Copilot", "Copilot Enterprise"). The limits strip uses the same name.
+- [x] AC-02: The picker's left column tells two accounts of one product apart without truncating the difference ("Copilot", "Copilot Enterprise"); one account keeps its full name. The tooltip keeps the full name.
+- [x] AC-03: Settings names the Antigravity method the same way as its method list ("Signed in with Agent Platform (Vertex AI)."), and an Antigravity account on an API key or Agent Platform never says Google sign-in.
+- [x] AC-04: The usage banner names a registry agent by its product ("GitHub Copilot Enterprise", never "ACP Registry · …"); the project usage card says "GitHub Copilot", "Gemini CLI" and "Muse Code"; the thread chip names Gemini CLI "Gemini CLI" and Antigravity "Antigravity" even without its instance entry.
+- [x] AC-05: Headless before and after screenshots of the picker searching "neon" over Antigravity (Agent Platform), Gemini CLI and two Copilot accounts, saved in `reports/`.
 
 ## Approach
 

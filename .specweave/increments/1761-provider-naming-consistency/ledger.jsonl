@@ -1,0 +1,5 @@
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-10T17:01:31.295Z","note":"review by gemini-4-neon (google) at 8b2d1f5ffded: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T17:30:55.401Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-10T17:30:55.404Z","note":"session 4a041ed1-7c8d-4c0f-b9b4-62c509ea70f4","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T17:30:55.404Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T17:30:55.405Z","evidence":"PR #1508 merged as a6afe3374; web vp test 598 files and 5652 tests pass, server 75 pass, CI 23 of 23 green on 2cba424cf; before/after screenshots in reports/\nHEAD d7734a555","model":"claude-opus-5-5[1m]"}
