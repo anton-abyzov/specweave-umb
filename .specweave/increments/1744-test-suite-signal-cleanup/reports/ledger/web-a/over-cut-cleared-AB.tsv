@@ -1,0 +1,475 @@
+file	describe_path	title	occurrence
+apps/web/src/components/chat/AddToMachineDialog.test.tsx		offers Link and consolidate for a checkout of the same repository	1
+apps/web/src/components/chat/AddToMachineDialog.test.tsx		shows the source, the destination folder and the clone URL	1
+apps/web/src/components/chat/AdvisorConsultRow.test.tsx	AdvisorConsultRow	reads Asking the advisor while it runs	1
+apps/web/src/components/chat/AdvisorConsultRow.test.tsx	AdvisorConsultRow	shows the message of a %s consult	1/row2
+apps/web/src/components/chat/AssistantCitationSource.test.ts	assistant citation comment source lifecycle	repairs a %s range after a virtual ancestor move	1/row2
+apps/web/src/components/chat/CollapsibleReport.test.tsx	CollapsibleReport	keeps the toggle when the rendered report overflows	1
+apps/web/src/components/chat/ComposerPendingApprovalActions.test.tsx	ComposerPendingApprovalActions	keeps provider labels for broader grants visible and readable when truncated	1
+apps/web/src/components/chat/ComposerPendingApprovalActions.test.tsx	ComposerPendingApprovalActions	puts accept last even when the provider lists it first	1
+apps/web/src/components/chat/ComposerPendingApprovalPanel.test.tsx	ComposerPendingApprovalPanel	falls back to the approval kind when the provider sends an empty detail	1
+apps/web/src/components/chat/ComposerPendingApprovalPanel.test.tsx	ComposerPendingApprovalPanel	keeps other permission approvals as they were	1
+apps/web/src/components/chat/ComposerPendingApprovalPanel.test.tsx	ComposerPendingApprovalPanel	preserves the full app name and approval message	1
+apps/web/src/components/chat/ComposerPendingApprovalPanel.test.tsx	ComposerPendingApprovalPanel	wraps a long command in a bounded code well instead of scrolling sideways	1
+apps/web/src/components/chat/ComposerPrimaryActions.test.tsx	ComposerPrimaryActions	renders a visible credit action with space for the text at compact width	1
+apps/web/src/components/chat/ContextWindowMeter.logic.test.ts	hasDismissedResumeCompaction	ignores the same answer on an unrelated question	1
+apps/web/src/components/chat/ExpandedImagePreview.test.ts	resolveMarkdownMediaPreview	resolves protocol-relative media on %s without changing its source	1/row2
+apps/web/src/components/chat/ExpandedImagePreview.test.ts	resolveMarkdownMediaPreview	resolves protocol-relative media on %s without changing its source	1/row4
+apps/web/src/components/chat/HelperChatViews.test.tsx	a helper chat's header	names the requesting project and machine, never No project	1
+apps/web/src/components/chat/HelperChatViews.test.tsx	a helper chat's header from a machine that sent no project name	says which machine asked instead of No project	1
+apps/web/src/components/chat/HelperChatViews.test.tsx	blocked helpers in the thread that started them	lists each blocked helper with its blocker and an Open link	1
+apps/web/src/components/chat/InlineShellRun.test.tsx	administrator code blocks	never sends a client elevation nonce and explicitly sends worktreePath: null when not in a worktree	1
+apps/web/src/components/chat/InlineShellRun.test.tsx	administrator code blocks	replaces the dead end of the November 20 report on a server without the prompt	1
+apps/web/src/components/chat/LimitHandoffCandidates.noMove.test.tsx	useTrackNoMove	keeps the limit banner's own line	1
+apps/web/src/components/chat/LimitHandoffCandidates.test.tsx	LimitHandoffCandidateList	names the same-machine-first order in the tooltip	1
+apps/web/src/components/chat/LimitHandoffCandidates.test.tsx	LimitHandoffCandidateList	renders nothing without machine targets	1
+apps/web/src/components/chat/MarkdownDocumentView.test.tsx		*	1
+apps/web/src/components/chat/McpElicitationForm.test.tsx	McpElicitationForm	names the server, shows the message and every field with its default	1
+apps/web/src/components/chat/MessagesTimeline.activityDiffs.test.tsx	edit and read rows	copies a long command exactly and keeps its first line whole in the tooltip	1
+apps/web/src/components/chat/MessagesTimeline.activityDiffs.test.tsx	edit and read rows	copies an edited path with a trailing no-break space as the provider sent it	1
+apps/web/src/components/chat/MessagesTimeline.activityDiffs.test.tsx	edit and read rows	joins a relative edited path that starts with a space to the root without trimming it	1
+apps/web/src/components/chat/MessagesTimeline.advisor.test.tsx	MessagesTimeline advisor consults	labels a collapsed group by the consult's status before the full result is read	1
+apps/web/src/components/chat/MessagesTimeline.logic.test.ts	computeMessageDurationStart	returns message createdAt when there is no preceding user message	1
+apps/web/src/components/chat/MessagesTimeline.logic.test.ts	computeStableMessagesTimelineRows	keeps Thinking after assistant content grows from %j	1/row2
+apps/web/src/components/chat/MessagesTimeline.logic.test.ts	linked timeline resources	previews a thought and separates subagent cards from worklogs	1
+apps/web/src/components/chat/MessagesTimeline.logic.test.ts	streaming v2 row projection	keeps row parity and history identity from %j to %j	1/row2
+apps/web/src/components/chat/MessagesTimeline.logic.test.ts	streaming v2 row projection	keeps row parity and history identity from %j to %j	1/row4
+apps/web/src/components/chat/MessagesTimeline.logic.test.ts	timelineDetail > concise	does not invent activity for multiple blank completion items	1
+apps/web/src/components/chat/MessagesTimeline.logic.test.ts	work entry labels	uses present tense for a live %s command and the outcome once it is no longer live	1
+apps/web/src/components/chat/MessagesTimeline.logic.test.ts	work entry labels	uses the same friendly %s label in both views	1
+apps/web/src/components/chat/MessagesTimeline.mcp.test.ts		*	1
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	does not render markdown title attributes in user messages	1
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	keeps the red treatment for severe orchestration failures	1
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	renders SpecWithCode MCP dynamic tools with the product logo and pretty name	1
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	renders a file download button without creating its URL in advance	1
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	renders a muted failure marker for failed tool lifecycle entries	1
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	restores the composer after closing $toolLifecycleStatus tool output only at the end: $isAtEnd	1
+apps/web/src/components/chat/ModelPickerContent.test.tsx	calm picker search	lists only Gemini 4 Carbon for carbon and marks the matched characters	1
+apps/web/src/components/chat/ModelStateTag.test.tsx	fallback on a model of the same name	says a launch fallback had no room, not that a limit stopped it	1
+apps/web/src/components/chat/OpenInPicker.test.ts	shouldShowOpenInPicker	shows the picker's unavailable state for remote environments without an SSH route	1
+apps/web/src/components/chat/PinnedPageTab.test.tsx	PinnedPageTab	shows a good page once the connection comes up after a restart	1
+apps/web/src/components/chat/ProjectedThreadMetaRow.test.tsx	ChatView's real projected timing metadata boundary	preserves held queues and null timestamps without inventing elapsed time	1
+apps/web/src/components/chat/ProjectedThreadMetaRow.test.tsx	ChatView's real projected timing metadata boundary	recomputes actual displayed totals as a live run settles and a follow-up starts	1
+apps/web/src/components/chat/ProjectedThreadMetaRow.test.tsx	ChatView's real projected timing metadata boundary	shows settled monitoring only for an active thread and suppresses it while working	1
+apps/web/src/components/chat/ProviderInstanceIcon.test.ts	ProviderInstanceIcon open-model mark	keeps the Claude mark without the marker, and other drivers' marks	1
+apps/web/src/components/chat/ProviderInstanceIcon.test.ts	resolveProviderInstanceAcpRegistryIconUrl	does not resolve registry icons for other provider drivers	1
+apps/web/src/components/chat/ProviderModelPicker.sharedUsage.test.tsx	usage popover band behind the ring	draws the borrowed reading's bars and names where it was read	1
+apps/web/src/components/chat/ProviderModelPicker.sharedUsage.test.tsx	usage popover band behind the ring	says why without bars when no machine reads the account	1
+apps/web/src/components/chat/ProviderModelPicker.test.tsx		keeps fallback state inside the running model trigger and names the original pick	1
+apps/web/src/components/chat/ProviderModelPicker.test.tsx	ProviderModelPicker	prefers a matching model for OpenCode	1
+apps/web/src/components/chat/ProviderModelPicker.test.tsx	ProviderModelPicker	uses the first option when the active instance entry is missing	1
+apps/web/src/components/chat/ProviderModelPicker.test.tsx	model chip with usage	disables both halves with the chip	1
+apps/web/src/components/chat/ProviderModelPicker.usageTip.test.tsx	usage gauge tooltip	has no account line without a sign-in to an account	1
+apps/web/src/components/chat/ProviderModelPicker.usageTip.test.tsx	usage gauge tooltip	says when the provider reports no account email	1
+apps/web/src/components/chat/ProviderStatusBanner.test.tsx	getProviderStatusMessage	points a signed-out Antigravity account to Google sign-in without a CLI command	1
+apps/web/src/components/chat/ProviderStatusBanner.test.tsx	getProviderStatusMessage	requires installation on the environment before sign-in	1
+apps/web/src/components/chat/QueuedRunsControl.dom.test.tsx	QueuedRunsControl reasons	explains a queue held behind a usage limit or a failure	1
+apps/web/src/components/chat/QueuedRunsControl.dom.test.tsx	QueuedRunsControl reasons	names why Steer now is disabled and who queued each row	1
+apps/web/src/components/chat/ReportMarkdownLinks.test.tsx		opens the report's markdown file for %s in the report's place, with Back	1/row3
+apps/web/src/components/chat/SnapShotAttachmentDetails.test.tsx	SnapShotAttachmentDetails	prefers structured JSON over duplicate legacy text	1
+apps/web/src/components/chat/SpecweaveOffer.test.tsx	NotOnBoardNote	shows nothing in a project that is on	1
+apps/web/src/components/chat/SpecweaveSetupCard.test.tsx	SpecweaveSetupCardView	has exactly the seven states, each with its own buttons	1
+apps/web/src/components/chat/TerminalTextActions.test.tsx	terminal output links and one-time codes	picks up a code and link as live output streams in	1
+apps/web/src/components/chat/ThreadAdvisorMenu.test.tsx	ThreadAdvisorMenu	is hidden when the server does not advertise the advisor	1
+apps/web/src/components/chat/ThreadAdvisorMenu.test.tsx	ThreadAdvisorMenu	marks the thread's choice %s (project on: %s)	1
+apps/web/src/components/chat/ThreadAdvisorMenu.test.tsx	the Advisor row's note	names Fable alone for an Opus thread	1
+apps/web/src/components/chat/ThreadAdvisorMenu.test.tsx	the Advisor row's note	names the advisor, says when it is the thread's own model, and who answers past the limit	1
+apps/web/src/components/chat/ThreadAdvisorMenu.test.tsx	the Advisor row's note	says so when no model can advise	1
+apps/web/src/components/chat/ThreadArtifacts.test.tsx		counts and lists what the thread produced, links and published pages included	1
+apps/web/src/components/chat/ThreadArtifacts.test.tsx		shows nothing for a thread that only named a pull request	1
+apps/web/src/components/chat/ThreadErrorBanner.test.tsx	ThreadErrorBanner	titles an expired sign-in without a machine name	1
+apps/web/src/components/chat/ThreadErrorBanner.test.tsx	ThreadErrorBanner machine (1427 AC-07)	keeps the bare buttons on the window's own machine	1
+apps/web/src/components/chat/ThreadRelationshipsControl.agents.test.tsx		shows transfer lifecycle states when viewing the %s thread	1
+apps/web/src/components/chat/TraitsPicker.advisor.test.tsx	the Advisor row in the options menu	follows the saved options of a model the provider no longer lists	1
+apps/web/src/components/chat/TraitsPicker.test.ts	buildTraitsTriggerDisplay	keeps other Codex service tiers in the label	1
+apps/web/src/components/chat/TraitsPicker.test.ts	buildTraitsTriggerDisplay	keeps speed separate when there is no reasoning descriptor	1
+apps/web/src/components/chat/TraitsPicker.test.ts	buildTraitsTriggerDisplay	pairs Cursor Fast with reasoning rather than the thinking toggle	1
+apps/web/src/components/chat/TraitsPicker.test.ts	buildTraitsTriggerDisplay	pairs Fast with %s even when context is the primary select	1
+apps/web/src/components/chat/TraitsPicker.test.ts	buildTraitsTriggerDisplay	uses Ultrafast without requiring a Fast tier	1
+apps/web/src/components/chat/TraitsPicker.test.ts	buildTraitsTriggerParts	drops the standard Codex tier and keeps a faster one	1
+apps/web/src/components/chat/UsageLimitRecoveryBanner.test.tsx		deliberately continues on a %s model and keeps its warning visible	1/row2
+apps/web/src/components/chat/UsageLimitRecoveryBanner.test.tsx		deliberately continues on a %s model and keeps its warning visible	1/row3
+apps/web/src/components/chat/UsageLimitRecoveryBanner.test.tsx		manual fallback availability %s is selectable: %s	1/row8
+apps/web/src/components/chat/UsageLimitRecoveryBanner.test.tsx		manual fallback availability %s is selectable: %s	1/row9
+apps/web/src/components/chat/UsageLimitRecoveryBanner.test.tsx		offers a new thread on another device	1
+apps/web/src/components/chat/UsageLimitRecoveryBanner.test.tsx		says why a pre-switched thread stays on the fallback, or that it goes back by itself	1
+apps/web/src/components/chat/UserMessageProvenance.test.tsx	request execution provenance	marks missing run history explicitly and preserves unknown host identity	1
+apps/web/src/components/chat/ViewerLinkedPane.test.tsx		does not point at a panel it cannot offer for a folder no thread owns	1
+apps/web/src/components/chat/composerAttachmentFiles.test.ts	composer attachment files	keeps native image sending for GIF, JPEG, PNG and WebP	1
+apps/web/src/components/chat/composerAttachmentFiles.test.ts	composer attachment files	recognizes common video extensions when the browser omits the MIME type	1
+apps/web/src/components/chat/composerEventScope.test.ts	composer event scopes	includes composer-owned floating layers in the resting control scope	1
+apps/web/src/components/chat/composerEventScope.test.ts	composer event scopes	keeps resting image previews focused without expanding their subtree	1
+apps/web/src/components/chat/composerEventScope.test.ts	composer event scopes	leaves ordinary composer targets outside the portaled control scope	1
+apps/web/src/components/chat/composerEventScope.test.ts	composer event scopes	leaves unrelated floating layers outside the composer scope	1
+apps/web/src/components/chat/composerEventScope.test.ts	composer event scopes	recognizes banner and drawer controls docked above the surface	1
+apps/web/src/components/chat/composerEventScope.test.ts	composer event scopes	recognizes events from the composer context strip controls	1
+apps/web/src/components/chat/composerEventScope.test.ts	composer event scopes	recognizes events from the portaled resting controls	1
+apps/web/src/components/chat/composerProviderState.test.tsx	withImplicitFastModeDefault	injects fastMode false only when the model exposes fastMode and no selection exists	1
+apps/web/src/components/chat/composerSubmission.test.ts	submitComposerDraft	allows a draft at the shared character limit through the normal send path	1
+apps/web/src/components/chat/composerSubmission.test.ts	submitComposerDraft	allows fully composed provider input at the shared character limit	1
+apps/web/src/components/chat/composerSubmission.test.ts	submitComposerDraft	blocks a generated plan follow-up that exceeds the shared limit	1
+apps/web/src/components/chat/composerSubmission.test.ts	submitComposerDraft	does not apply citation-expanded prompt limits to pending user input answers	1
+apps/web/src/components/chat/composerSubmission.test.ts	submitComposerDraft	sends canonical citations when expanded input fits exactly after trimming	1
+apps/web/src/components/chat/draftHeroTransition.test.ts	runMobileComposerTransition	updates without a view transition when panel animations are inactive	1
+apps/web/src/components/chat/explicitCreditSend.test.ts	actual callback integration	actual source human paths explicitly mark submit; citation and automatic entry remain ordinary	1
+apps/web/src/components/chat/explicitCreditSend.test.ts	explicit current credit offer	requires a finite positive native decimal balance: %s	1/row3
+apps/web/src/components/chat/explicitCreditSend.test.ts	explicit current credit offer	requires a finite positive native decimal balance: %s	1/row5
+apps/web/src/components/chat/explicitCreditSend.test.ts	explicit current credit offer	requires a finite positive native decimal balance: %s	1/row6
+apps/web/src/components/chat/explicitCreditSend.test.ts	explicit current credit offer	requires a finite positive native decimal balance: %s	1/row7
+apps/web/src/components/chat/explicitCreditSend.test.ts	explicit current credit offer	requires a finite positive native decimal balance: %s	1/row8
+apps/web/src/components/chat/externalLinkContextMenu.test.ts	external chat link context menu	rejects unsafe external web-link href %s	1/row4
+apps/web/src/components/chat/externalLinkContextMenu.test.ts	external chat link context menu	rejects unsafe external web-link href %s	1/row5
+apps/web/src/components/chat/externalLinkContextMenu.test.ts	external chat link context menu	rejects unsafe external web-link href %s	1/row7
+apps/web/src/components/chat/externalLinkContextMenu.test.ts	external chat link context menu	reports a failed thread link action	1
+apps/web/src/components/chat/externalLinkContextMenu.test.ts	external chat link context menu	reports the selected action when it fails	1
+apps/web/src/components/chat/jumpToLatestPlacement.test.ts	resolveJumpToLatestShift	*	1
+apps/web/src/components/chat/limitHopGroups.test.ts	limit hop groups (1460 AC-06)	names one source or none plainly	1
+apps/web/src/components/chat/machineSendLabel.test.ts	machineSendLabel	puts a machine's name in as it is	1
+apps/web/src/components/chat/modelChipFit.test.ts	chooseModelChipFit	stays on the icon when even the icon does not fit	1
+apps/web/src/components/chat/modelPickerSearch.test.ts	scoreModelPickerSearch	matches without the separators	1
+apps/web/src/components/chat/modelPickerSearch.test.ts	searchModelPicker	puts name matches before provider matches	1
+apps/web/src/components/chat/modelPickerSearch.test.ts	searching the reported catalog for carbon	lists Gemini 4 Carbon and nothing else	1
+apps/web/src/components/chat/modelSearchGroups.test.ts	modelSearchProviderPlan	drops a plan that repeats the provider's name	1
+apps/web/src/components/chat/openModelPickerLabel.test.ts	providerGroupAccount for an open-model route	never shows 'Subscription' for a route, even over a stored plan sign-in	1
+apps/web/src/components/chat/pendingDraftWork.test.ts	PendingDraftWork	keeps a claim on the draft across a remount of the composer	1
+apps/web/src/components/chat/pendingDraftWork.test.ts	PendingDraftWork	keeps one draft's work from blocking another	1
+apps/web/src/components/chat/providerSubagentStatusDisplay.test.ts	formatProviderSubagentShortStatus	keeps already short wording	1
+apps/web/src/components/chat/providerSubagentStatusDisplay.test.ts	providerSubagentStatusTone	maps each status to a glyph	1
+apps/web/src/components/chat/runOnDeviceCard.logic.test.ts	runOnDeviceCard	keeps a hint without agent instructions whole	1
+apps/web/src/components/chat/threadMachine.test.ts	threadMachinePresentation	says a personal assistant's chat stays on its machine	1
+apps/web/src/components/chat/threadTiming.test.ts	recorded turn timing	never extends an unknown %s end to now	1/row2
+apps/web/src/components/chat/threadTiming.test.ts	recorded turn timing	never extends an unknown %s end to now	1/row3
+apps/web/src/components/chat/threadTiming.test.ts	recorded turn timing	never extends an unknown %s end to now	1/row4
+apps/web/src/components/chat/threadTiming.test.ts	recorded turn timing	never extends an unknown %s end to now	1/row5
+apps/web/src/components/chat/timelineScrollTarget.test.ts	timeline scroll targets	ignores overflow-y %s	1/row2
+apps/web/src/components/chat/timelineScrollTarget.test.ts	timeline scroll targets	ignores overflow-y %s	1/row3
+apps/web/src/components/chat/timelineScrollTarget.test.ts	timeline scroll targets	keeps a nested tool group's scroll out of the timeline: %i	1/row2
+apps/web/src/components/chat/toolOutputPresentation.test.tsx	projected tool inspector	uses PowerShell highlighting in a projected %s inspector	1
+apps/web/src/components/chat/toolOutputPresentation.test.tsx	source output context	plumbs projected source metadata and preserves raw JSON copy	1
+apps/web/src/components/chat/useDraftMachineRouting.test.ts		delayed Auto completion rejects %s	1/row9
+apps/web/src/components/chat/workspaceFileDrop.test.ts	makeWorkspaceFileDropHandlers	ignores non-file drags	1
+apps/web/src/components/chat/workspaceFileDrop.test.ts	makeWorkspaceFileDropHandlers	routes a folder-only drop without attaching files	1
+apps/web/src/components/settings/AccountJoinCard.logic.test.ts	joinCardConnect	says signed out only once the sign-in is read	1
+apps/web/src/components/settings/AccountJoinCard.logic.test.ts	joinCardConnect	waits for the sign-in before saying anything	1
+apps/web/src/components/settings/AccountJoinCard.logic.test.ts	joinCardMachines	falls back to what the account read for a saved machine with no facts of its own	1
+apps/web/src/components/settings/AccountJoinCard.logic.test.ts	joinCardMachines	leaves out an account machine the discovery no longer lists	1
+apps/web/src/components/settings/AccountJoinCard.logic.test.ts	joinCardMachines	shows the name the owner gave a machine	1
+apps/web/src/components/settings/AccountJoinCard.logic.test.ts	platformName	names the systems SpecWithCode runs on and nothing else	1
+apps/web/src/components/settings/AccountJoinCard.logic.test.ts	withJoinCardFolded	folds and reopens one machine's card without touching another's	1
+apps/web/src/components/settings/AccountJoinCard.logic.test.ts	withJoinCardFolded	keeps the same value when nothing changes	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	allowing the chosen machine	gives a dated grant its own wording when the account cannot carry the join	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	allowing the chosen machine	names the SpecWithCode Connect switch when this machine has no Connect address to hand over	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	allowing the chosen machine	names the chosen machine on the button and says how long it lasts	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	landing on the card from the account menu	is not a destination until a link names it	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	landing on the card from the account menu	is reached when it appears after the page, once who can run work here is known	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	landing on the card from the account menu	leaves a folded card folded when the link points somewhere else	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	landing on the card from the account menu	never unfolds a first-run step, which has no fold	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	landing on the card from the account menu	opens a card that was folded with Not now, and keeps it open	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	the join card on its own	shows nothing in Settings until this machine says who may run work here	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	the join card with no machine to list	names the Connect switch when Connect is off on this machine, and shows where it is	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	the join card with no machine to list	points a build without SpecWithCode Connect at the code and join line	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	the join card with no machine to list	says SpecWithCode Connect cannot be reached instead of claiming there is no machine	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	the join card with no machine to list	says it is still looking while the account's machines are read	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	the join card with no machine to list	says nothing about the switch while its state is unknown or on	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	the join card with no machine to list	says the one next step when the account has no other machine, and checks again	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	the join card with no machine to list	waits while the sign-in is read	1
+apps/web/src/components/settings/AccountJoinCard.test.tsx	the machines the join card lists	names the shared account only when every listed machine comes from it	1
+apps/web/src/components/settings/AddClaudeAccountDialog.test.tsx	AddClaudeAccountDialog	tells a Windows machine's user about WSL and gives the PowerShell command	1
+apps/web/src/components/settings/AddDeviceDialog.logic.test.ts	addDevicePlan	gives a phone the store code, the account and the private QR as the way around	1
+apps/web/src/components/settings/AddProjectToMachine.logic.test.ts	projectsToAdd	lists nothing while this machine is unknown	1
+apps/web/src/components/settings/AddProjectToMachine.test.tsx	Add a project to a joined machine	names the one project on the button when there is only one	1
+apps/web/src/components/settings/AddProjectToMachine.test.tsx	Add a project to a joined machine	offers a list when there are several	1
+apps/web/src/components/settings/AddProjectToMachine.test.tsx	Add a project to a joined machine	says what to do first when this machine has no project to add	1
+apps/web/src/components/settings/AddProviderInstanceDialog.environment.test.tsx	AddProviderInstanceDialog environment routing > GitHub Copilot accounts	adds the first Copilot account with the default sign-in folder	1
+apps/web/src/components/settings/AddProviderInstanceDialog.test.ts	partitionAcpRegistryResults	lists featured agents again once they are not hidden	1
+apps/web/src/components/settings/AgentInstructionsSettings.test.tsx	agent instruction settings	shows an empty project addition when global instructions are inherited	1
+apps/web/src/components/settings/ChatGptWelcomeCoordinator.test.tsx	ChatGptWelcomeCoordinator	stays closed when a synced or refreshed snapshot connects a profile here	1
+apps/web/src/components/settings/ConnectAdminActions.test.tsx	Connect admin change helpers	names every recorded action and outcome	1
+apps/web/src/components/settings/ConnectAdminActions.test.tsx	Connect admin change helpers	uses the read copy for failures that changed nothing	1
+apps/web/src/components/settings/ConnectAdminSettings.test.tsx	ConnectAdminSettings	offers no retry once the relay says this account is not an owner	1
+apps/web/src/components/settings/ConnectAdminSettings.test.tsx	ConnectAdminSettings	reads the list again when the filters change, and says when none match	1
+apps/web/src/components/settings/ConnectAdminSettings.test.tsx	ConnectAdminSettings	says a failed account read failed and retries it	1
+apps/web/src/components/settings/ConnectDevicesSection.test.tsx	Compact allowed list (1710)	renders a short Allowed list collapsed behind its summary	1
+apps/web/src/components/settings/ConnectDevicesSection.test.tsx	Compact allowed list (1710)	starts collapsed, even when short, and opens only while devices need a check	1
+apps/web/src/components/settings/ConnectDevicesSection.test.tsx	Devices that can use this machine	names a kept row from its session, never as SpecWithCode Connect connect (1327)	1
+apps/web/src/components/settings/ConnectDevicesSection.test.tsx	Devices that can use this machine	shows 1 device waiting with a code box, Allow and Deny	1
+apps/web/src/components/settings/ConnectionsSettings.logic.test.ts	revokeClientNotice	says when the phone left every Mac	1
+apps/web/src/components/settings/ConnectionsSettings.logic.test.ts	revokeClientNotice	stays quiet for a sign-in that was never a phone	1
+apps/web/src/components/settings/FallbackOptionsPanel.test.tsx	FallbackOptionsPanel	calls a reading older than the freshness window the last one, not current room	1
+apps/web/src/components/settings/FallbackOptionsPanel.test.tsx	FallbackOptionsPanel	provides an exclusion control for a listed custom model	1
+apps/web/src/components/settings/FeaturedAcpProviders.test.tsx	FeaturedAcpProviders	resolves all exact registry IDs on the selected remote environment without installation	1
+apps/web/src/components/settings/FleetInvite.test.tsx	Tailscale on this machine before the line	asks for SpecWithCode Connect first, never to install Tailscale	1
+apps/web/src/components/settings/FleetInvite.test.tsx	Tailscale on this machine before the line	says it is checking until the first answer, and nothing when the check failed	1
+apps/web/src/components/settings/FleetInvite.test.tsx	Tailscale on this machine before the line	says the line uses SpecWithCode Connect when Tailscale is off and Connect is linked	1
+apps/web/src/components/settings/FleetInvite.test.tsx	Tailscale on this machine before the line	shows nothing once Tailscale is ready	1
+apps/web/src/components/settings/FleetInvite.test.tsx	a join line made on a machine that already starts work on others	joins the names the way the language does	1
+apps/web/src/components/settings/FleetInvite.test.tsx	a join line made on a machine that already starts work on others	lists up to four names and counts the rest	1
+apps/web/src/components/settings/FleetInvite.test.tsx	a join line made on a machine that already starts work on others	names this machine in plain words when it has no name	1
+apps/web/src/components/settings/FleetInvite.test.tsx	a join line made on a machine that already starts work on others	says nothing on a machine that starts work on no other	1
+apps/web/src/components/settings/FleetInvite.test.tsx	a join line made on a machine that already starts work on others	shows before the line is made and stays once it is	1
+apps/web/src/components/settings/FleetInvite.test.tsx	inviting this machine to another one	says how long the line is valid in plain words	1
+apps/web/src/components/settings/GitHubAccountSettings.test.tsx		gives the plain gh hint when the machine cannot be signed in from here	1
+apps/web/src/components/settings/GitHubAccountSettings.test.tsx		points to the sign-in above, with gh auth login as the alternative	1
+apps/web/src/components/settings/GitHubCredentialCard.logic.test.ts	describeToken	names scopes and expiry	1
+apps/web/src/components/settings/GitHubCredentialCard.test.tsx		explains the host has no token to copy and keeps the code	1
+apps/web/src/components/settings/GitHubCredentialCard.test.tsx		names a non-Mac source by its label and puts the code first when copying is off	1
+apps/web/src/components/settings/GitHubCredentialCard.test.tsx		shows a different gh account and keeps a copy as an explicit secondary choice	1
+apps/web/src/components/settings/GitHubRoutingSettings.test.ts	summarizeGitHubRouting	groups sharing machines by permission, read and act first	1
+apps/web/src/components/settings/GitHubRoutingSettings.test.ts	summarizeGitHubRouting	is empty when no machine shares	1
+apps/web/src/components/settings/GitHubSignInPanel.test.tsx		asks to provision a machine without gh	1
+apps/web/src/components/settings/GitHubSignInPanel.test.tsx		reports an RPC failure from an older or unreachable server	1
+apps/web/src/components/settings/GoogleAccountSettings.test.tsx		*	1
+apps/web/src/components/settings/HandoffModeSettings.test.tsx	Moving work between machines	marks an offline sleep target	1
+apps/web/src/components/settings/HandoffModeSettings.test.tsx	Moving work between machines	titles the section and orders its rows, with rare choices under More options	1
+apps/web/src/components/settings/HandoffModeSettings.test.tsx	Moving work between machines	titles the sleep row without a placeholder when no machine is chosen	1
+apps/web/src/components/settings/HandoffModeSettings.test.tsx	Projects set differently	lists only overridden projects, with a way back to the default	1
+apps/web/src/components/settings/HandoffModeSettings.test.tsx	Projects set differently	shows no project list when nothing is overridden	1
+apps/web/src/components/settings/HandoffModeSettings.test.tsx	sleep and silence start nothing (1390 AC-36)	names each machine that has not confirmed yet, and nothing when all have	1
+apps/web/src/components/settings/IncomingWorkerSetup.test.tsx	incoming worker setup	does not grant after an authentication or invitation failure	1
+apps/web/src/components/settings/IncomingWorkerSetup.test.tsx	incoming worker setup	preserves the user's selected access	1
+apps/web/src/components/settings/IncomingWorkerSetup.test.tsx	incoming worker setup view	explains an unconnected sending machine	1
+apps/web/src/components/settings/IncomingWorkerSetup.test.tsx	incoming worker setup view	leaves the expiry out when none is known	1
+apps/web/src/components/settings/IncomingWorkerSetup.test.tsx	the account's machines the card offers	offers nothing when the account has no other machine	1
+apps/web/src/components/settings/IntegrationsSettings.logic.test.ts	clearBrowserProfileData	waits for cookie and cache cleanup	1
+apps/web/src/components/settings/KeybindingsSettings.logic.test.ts	KeybindingsSettings.logic	captures %s without a modifier	1/row2
+apps/web/src/components/settings/KeybindingsSettings.logic.test.ts	KeybindingsSettings.logic	captures %s without a modifier	1/row3
+apps/web/src/components/settings/MachineFallbackSettings.test.tsx	MachineFallbackSettings	offers the paired machines except this one, marking offline ones	1
+apps/web/src/components/settings/MachineRemoteControl.test.tsx		cannot open an unavailable %s machine	1/row2
+apps/web/src/components/settings/MachineSummary.test.tsx	MachineSummary	names the account, the phones and the other machines once they are there	1
+apps/web/src/components/settings/MachineSummary.test.tsx	MachineSummary	opens with this machine: name, kind, role, version and three facts	1
+apps/web/src/components/settings/MachineSummary.test.tsx	MachineSummary	says helper for the machine that may run work here, and an update when one waits	1
+apps/web/src/components/settings/MachineSummary.test.tsx	MachineSummary	says not set up for a machine that was meant to join and has not	1
+apps/web/src/components/settings/MachineWorkGrants.test.tsx	who can run work on this Mac	marks a sign-in that is not signed in and explains an empty project choice	1
+apps/web/src/components/settings/MachineWorkGrants.test.tsx	who can run work on this Mac	moves the sign-in mode with arrow keys and keeps one tab stop	1
+apps/web/src/components/settings/MachineWorkGrants.test.tsx	who can run work on this Mac	says no machine can start work here when there are no grants	1
+apps/web/src/components/settings/MachineWorkGrants.test.tsx	who can run work on this Mac	says what the Routines switch does in each position and where the access limit is set	1
+apps/web/src/components/settings/MessagingSettings.test.tsx		shows a channel's %s project apart and refuses to save it	1/row2
+apps/web/src/components/settings/PairPhone.logic.test.ts	buildPhonePairingUrl	links the server's own /pair page with the token in the fragment	1
+apps/web/src/components/settings/PercySharedSetting.test.tsx	PercySharedSetting	names the window's own machine, says what the switch does, and anchors the sidebar's link	1
+apps/web/src/components/settings/PersonalDataAccessSection.test.tsx	personal data access	previews the newest log lines until Show all	1
+apps/web/src/components/settings/PersonalDataAccessSection.test.tsx	personal data access	says in one line what each machine's work may read	1
+apps/web/src/components/settings/PersonalDataAccessSection.test.tsx	personal data access	says so when no other machine may run work here	1
+apps/web/src/components/settings/PhoneConnect.logic.test.ts	the store code	leads to the page that sends each phone to its own store	1
+apps/web/src/components/settings/ProjectDefaultsSettings.test.tsx	Use worktrees recommendation	recommends on for one Git repository	1
+apps/web/src/components/settings/ProjectDefaultsSettings.test.tsx	default model options	names the model, not just its maker, when a Claude model lacks an option	1
+apps/web/src/components/settings/ProjectHandoffModeSettings.test.tsx	ProjectHandoffModeSettingsView	offers one choice for the whole project	1
+apps/web/src/components/settings/ProjectIconPickerPanel.test.tsx	ProjectIconPickerPanel	a recolor right after an icon pick keeps the new icon	1
+apps/web/src/components/settings/ProjectSkillsSettings.test.tsx	ProjectSkillsView > an agent filter from the composer link that no row matches	names a built-in agent the machine does not list, never by its raw id	1
+apps/web/src/components/settings/ProjectSkillsSettings.test.tsx	ProjectSkillsView > an agent filter from the composer link that no row matches	shows an agent id from the link that is not a driver kind as a removable chip	1
+apps/web/src/components/settings/ProviderAuthenticationSection.test.tsx	after and during sign-in	says an agent that is not installed is not installed	1
+apps/web/src/components/settings/ProviderAuthenticationSection.test.tsx	provider device consent	names the GitHub login the instance is signed in as	1
+apps/web/src/components/settings/ProviderAuthenticationSection.test.tsx	sign-in states on a remote machine	names the credential a signed-in provider runs on	1
+apps/web/src/components/settings/ProviderInstanceCard.test.ts	provider environment helpers	separates dedicated provider secrets from the generic environment table	1
+apps/web/src/components/settings/ProviderLimitSettings.test.tsx		defaults to switching automatically at 99 percent and waiting for a reset under 30 minutes	1
+apps/web/src/components/settings/ProviderLimitSettings.test.tsx		follows the model tiers when no fallback order is set, and offers Only these models	1
+apps/web/src/components/settings/ProviderLimitSettings.test.tsx		never reads a typed 99 as 99% used	1
+apps/web/src/components/settings/ProviderLimitSettings.test.tsx		offers thresholds from 50 to 99 percent used, marks the default, and a custom value	1
+apps/web/src/components/settings/ProviderSettingsForm.test.ts	ProviderSettingsForm helpers	uses a dedicated environment field instead of legacy Cursor CLI settings	1
+apps/web/src/components/settings/ProviderStatusRow.test.tsx	the selected agent's status row	reads an agent that is not installed afresh on Check again	1
+apps/web/src/components/settings/ProviderWizardAuthenticationStep.test.tsx	Add provider, Sign in step, for a remote machine	says the state is unknown while that machine has not reported the provider	1
+apps/web/src/components/settings/RenameMachineDialog.test.tsx	RenameMachineDialog	warns about a clash for the cut computer name chosen on purpose	1
+apps/web/src/components/settings/SettingInheritance.test.ts	settingInheritanceLayers	marks the built-in default effective when nothing is set	1
+apps/web/src/components/settings/SettingsPanels.logic.test.ts	formatDiagnosticsDescription	collapses trace and metric URLs that share the same OTEL base path	1
+apps/web/src/components/settings/SettingsPanels.logic.test.ts	formatDiagnosticsDescription	keeps separate trace and metric URLs when their base paths differ	1
+apps/web/src/components/settings/SettingsPanels.logic.test.ts	project grouping toggle	enables repository grouping and disables into separate projects	1
+apps/web/src/components/settings/SettingsSidebarNav.active.test.ts	isSettingsAreaActive	keeps Integrations selected on each of its tabs	1
+apps/web/src/components/settings/SettingsSidebarNav.active.test.ts	isSettingsAreaActive	keeps advanced machine setup under Machines	1
+apps/web/src/components/settings/SharedModelSetupCard.test.tsx	SharedModelSetupCard phrases	translates every phrase the card shows in every language (AC-07)	1
+apps/web/src/components/settings/SharedModelSetupCard.test.tsx	readable machine differences (1732)	keeps a long group behind Show all, and Never continue on closed (AC-02)	1
+apps/web/src/components/settings/SharedModelSetupCard.test.tsx	readable machine differences (1732)	labels a skipped row by its place, not its name, when two rows share a name	1
+apps/web/src/components/settings/SharedModelSetupCard.test.tsx	readable machine differences (1732)	offers Show changes only when there are rows to show, and closes it on another choice	1
+apps/web/src/components/settings/SnapShotSettings.logic.test.ts		describes Niri setup without claiming a global shortcut is registered	1
+apps/web/src/components/settings/SnapShotSettings.logic.test.ts		names %s when setup cannot yet determine the capture backend	1
+apps/web/src/components/settings/SnapShotSetupDialog.logic.test.ts		acknowledges an unchanged recheck while GNOME still needs a sign-out	1
+apps/web/src/components/settings/SnapShotSetupDialog.logic.test.ts		does not report a successful check when capture support could not be read	1
+apps/web/src/components/settings/SnapShotSetupDialog.logic.test.ts		only confirms capture access when the rechecked extension is running and reachable	1
+apps/web/src/components/settings/SnapShotSetupDialog.logic.test.ts		still allows revisiting capture access and editing a saved shortcut	1
+apps/web/src/components/settings/StorageCleanupPlanSection.test.tsx	StorageCleanupPlanSection	has the new words in every language	1
+apps/web/src/components/settings/StorageCleanupPlanSection.test.tsx	StorageCleanupPlanSection	says size unknown where a folder without a size would show it	1
+apps/web/src/components/settings/StorageCleanupPlanSection.test.tsx	StorageCleanupPlanSection	shows the first 20 rows of a long group until Show all	1
+apps/web/src/components/settings/StorageCleanupPlanSection.test.tsx	StorageCleanupPlanSection	shows the server's reason when the check could not finish	1
+apps/web/src/components/settings/TeamRulesLock.test.tsx	TeamRulesInert	names who locked it and why	1
+apps/web/src/components/settings/UpdatePreferencesSection.logic.test.ts	UpdatePreferencesSection.logic	describes each service update stage	1
+apps/web/src/components/settings/UsageProviderSettings.test.tsx		finds agent setup by provider name %s	1/row2
+apps/web/src/components/settings/UsageProviderSettings.test.tsx		finds agent setup by provider name %s	1/row3
+apps/web/src/components/settings/UsageProviderSettings.test.tsx		keeps quota settings discoverable under %s	1/row2
+apps/web/src/components/settings/UsageProviderSettings.test.tsx		keeps quota settings discoverable under %s	1/row3
+apps/web/src/components/settings/WorkflowCapabilities.test.tsx	workflow capability view	shows evidence stages, exact scope and a dependency blocker	1
+apps/web/src/components/settings/browserImportWizard.logic.test.ts	refreshedSourceStep	blocks when the refreshed source has no profiles	1
+apps/web/src/components/settings/colorPickers.test.tsx	shared color controls in settings	supports Home/End and clamps each axis without changing the other	1
+apps/web/src/components/settings/generalMovedAnchors.test.ts	old General links	send every moved row to the page its search entry opens	1
+apps/web/src/components/settings/machineDirections.logic.test.ts	outgoingLine	never calls either machine \"this machine\" or \"main\"	1
+apps/web/src/components/settings/machineNextStep.logic.test.ts	machineFacts	marks what is in place and names the account	1
+apps/web/src/components/settings/machineNextStep.logic.test.ts	machineFacts	says why Connect is not on	1
+apps/web/src/components/settings/machineNextStep.logic.test.ts	machineNextStep	asks to sign in before anything else, even with phones on the account	1
+apps/web/src/components/settings/machineRemoteSheetModel.test.ts	buildRemoteSheetModel	finds threads and projects from a spoken sentence, exact typed search unchanged	1
+apps/web/src/components/settings/machineRemoteSheetModel.test.ts	buildRemoteSheetModel	lists the projects and threads active on a date alone, typed or dictated (T-12)	1
+apps/web/src/components/settings/machineRemoteSheetModel.test.ts	buildRemoteSheetModel	sorts recent projects first and archived projects last	1
+apps/web/src/components/settings/machinesSettings.hardware.test.ts	formatMachineHardware	formats cpuModel, cores, and rounded memory for a workstation	1
+apps/web/src/components/settings/providerStatus.test.ts	the selected agent's status	keeps the machine's words when it found no command, for a row without an install step	1
+apps/web/src/components/settings/providerStatus.test.ts	the selected agent's status	reads an older machine that does not report its command as before	1
+apps/web/src/components/settings/scheduledTasksSettings.logic.test.ts	routed scheduled task editor navigation	keeps a successful create on the task list and consumes the template	1
+apps/web/src/components/settings/scheduledTasksSettings.logic.test.ts	scheduled task model defaults	uses the environment default with its provider options	1
+apps/web/src/components/settings/scheduledTasksSettings.logic.test.ts	scheduled task settings scope	lists only matching tasks for $search	1/row7
+apps/web/src/components/settings/scheduledTasksSettings.logic.test.ts	scheduled task settings scope	lists only matching tasks for $search	1/row8
+apps/web/src/components/settings/scheduledTasksSettings.logic.test.ts	what a save of an open form names	freezes the definition the list showed when the form opened	1
+apps/web/src/components/settings/settingsEntryScope.test.ts	settings entry scope	opens with all projects when the page has no project	1
+apps/web/src/components/settings/settingsNavGroups.test.ts	settings areas	hold General's old subjects in their areas	1
+apps/web/src/components/settings/settingsPageScope.test.ts	settingsPageScope	keeps All environments on every other page	1
+apps/web/src/components/settings/settingsScopeAxis.test.ts	settings scope environment labels	falls back to environment IDs when duplicate names have no display URL	1
+apps/web/src/components/settings/settingsScopeNavigation.test.ts	scheduled task scope navigation	keeps the project and checkout filters when entering scheduled tasks	1
+apps/web/src/components/settings/settingsScopeNavigation.test.ts	settings scope navigation	preserves the environment from an initially loaded legacy provider URL	1
+apps/web/src/components/settings/settingsScopeNavigation.test.ts	settings scope navigation	replaces the default scope with an explicit environment, then replaces it with a project	1
+apps/web/src/components/settings/settingsScopeNavigation.test.ts	settings scope navigation	respects explicit clearing keys instead of restoring the previous checkout	1
+apps/web/src/components/settings/settingsScopeNoticeChoices.test.ts	settings scope notice checkouts	drops a No project member grouped with a real checkout	1
+apps/web/src/components/settings/settingsScopeNoticeChoices.test.ts	settings scope notice projects	does not count a No project member as a checkout	1
+apps/web/src/components/settings/settingsSearch.test.ts	searchSettings	keeps environment settings discoverable without a primary environment	1
+apps/web/src/components/settings/settingsSearch.test.ts	searchSettings	matches normalized title substrings	1
+apps/web/src/components/settings/settingsSearch.test.ts	settings search targets	retains the capability requirement for %s	1
+apps/web/src/components/settings/settingsSearchModel.test.ts	searchSettingsBySection	recovers multi-word queries like 'sharing word' with Machines first and macOS Sharing shortcut present	1
+apps/web/src/components/settings/settingsSearchModel.test.ts	searchSettingsGrouped	returns nothing for an empty query	1
+apps/web/src/components/settings/useSnapShotShortcutRecorder.test.tsx		records macOS Command without treating it as Control	1
+apps/web/src/components/studio/AssistantIconChoice.test.tsx	assistant icon at setup	keeps the bell for the first assistant	1
+apps/web/src/components/studio/AssistantIconChoice.test.tsx	assistant icon at setup	starts a second assistant on another glyph and another colour	1
+apps/web/src/components/studio/AssistantIconChoice.test.tsx	distinct icons for assistants from before icon choice	leaves a chosen icon alone	1
+apps/web/src/components/studio/CapacityFleet.test.tsx		displays unknown credits and allowance without implying extra capacity or resetting usage	1
+apps/web/src/components/studio/CapacityFleet.test.tsx		explains reset priority, the local next reset and retained account/cache affinity	1
+apps/web/src/components/studio/CapacityFleet.test.tsx		says what to do about %s where Switch answered before	1/row2
+apps/web/src/components/studio/CapacityFleet.test.tsx		says what to do about %s where Switch answered before	1/row3
+apps/web/src/components/studio/ComposerHostStatus.test.tsx	ComposerHostStatus	speaks the interface language	1
+apps/web/src/components/studio/ComposerHostStatus.test.tsx	composerHostStatus	names each state a host passes through	1
+apps/web/src/components/studio/CoordinatorAccessPicker.test.tsx		shows the access dial for every mode, as the thread composer does	1
+apps/web/src/components/studio/CoordinatorNativeControls.test.tsx		preserves the coordinator host, scoped thread, and checkout for proposed-plan links	1
+apps/web/src/components/studio/CopyCredentialsChecklist.test.tsx	CopyCredentialsChecklist	says the rows are being checked from the first frame the list is on screen	1
+apps/web/src/components/studio/CopyCredentialsChecklist.test.tsx	CopyCredentialsChecklist	shows a kept answer as old as the destination says, not as checked just now	1
+apps/web/src/components/studio/CopyCredentialsChecklist.test.tsx	CopyCredentialsList	counts a checked time up from just now	1
+apps/web/src/components/studio/CopyCredentialsChecklist.test.tsx	CopyCredentialsList	keeps rows without a command when the destination cannot be checked	1
+apps/web/src/components/studio/CopyCredentialsChecklist.test.tsx	CopyCredentialsList	names the project's top folder in words, not as a dot	1
+apps/web/src/components/studio/CopyCredentialsChecklist.test.tsx	CopyCredentialsList	puts a machine's name into a sentence as it is, whatever is in it	1
+apps/web/src/components/studio/CopyCredentialsChecklist.test.tsx	CopyCredentialsList	says a sign-in file is already there when only the tool is missing	1
+apps/web/src/components/studio/CopyCredentialsChecklist.test.tsx	CopyCredentialsList	says the rows are the earlier answers when a later check got none	1
+apps/web/src/components/studio/CopyCredentialsChecklist.test.tsx	CopyCredentialsList	says which Git host has no key for an SSH row whose check was refused	1
+apps/web/src/components/studio/CopyCredentialsChecklist.test.tsx	CopyCredentialsList	shows a spinner on the rows being checked and how old each answer is	1
+apps/web/src/components/studio/CopyCredentialsChecklist.test.tsx	CopyCredentialsList	wraps a long command instead of clipping it	1
+apps/web/src/components/studio/CopyRouteLine.test.tsx		*	1
+apps/web/src/components/studio/HandoffCopyPreview.test.tsx		does not call already resolved omitted conflicts pending when there are zero file actions	1
+apps/web/src/components/studio/HandoffCopyPreview.test.tsx	copy plan preview	names the machines in each choice and titles the root row with the project	1
+apps/web/src/components/studio/HandoffCopyPreview.test.tsx	copy preview clarity	distinguishes zero file actions from an empty repository and keeps the destination choice explicit	1
+apps/web/src/components/studio/HandoffCopyPreview.test.tsx	copy preview clarity	labels unresolved repository counts as pending rather than empty	1
+apps/web/src/components/studio/HandoffCopyPreview.test.tsx	reduced preview	counts folders only on the destination as kept there, not copied	1
+apps/web/src/components/studio/HandoffFolderCopy.sourceChanges.test.tsx		names a repository whose only change is its refs or Git settings	1
+apps/web/src/components/studio/HandoffFolderCopy.sourceChanges.test.tsx		says and more when the source cut the list short	1
+apps/web/src/components/studio/HandoffFolderCopy.test.tsx		folds long worktree lists, names dirty worktrees and the root instead of a dot	1
+apps/web/src/components/studio/HandoffFolderCopy.test.tsx		keeps Details closed for the Download from GitHub default and opens it for another way	1
+apps/web/src/components/studio/HandoffFolderCopy.wizard.test.tsx		offers no Back anywhere	1
+apps/web/src/components/studio/HandoffFolderCopy.wizard.test.tsx		puts Stop copy first in the dialog footer as a bordered button while choosing	1
+apps/web/src/components/studio/HandoffFolderCopyWatcher.test.tsx		asks to reopen the dialog to finish linking a copy-only copy	1
+apps/web/src/components/studio/HandoffFolderCopyWatcher.test.tsx		puts the next step on the Open button when the dialog can open	1
+apps/web/src/components/studio/HandoffWorkspaceSummary.test.tsx		distinguishes the source worktree from the copied umbrella and destination checkout	1
+apps/web/src/components/studio/HandoffWorkspaceSummary.test.tsx		leaves unknown thread and unresolved destination paths explicit	1
+apps/web/src/components/studio/HandoffWorkspaceSummary.test.tsx		shows the registered current checkout without allocating a worktree	1
+apps/web/src/components/studio/MachineHandoffDialog.test.tsx	handoff file method and intent	says the copy there fast-forwards to the commits this machine pushes	1
+apps/web/src/components/studio/MachineHandoffDialog.test.tsx	handoff file method and intent	titles a finished copy with where the project is and when it got there	1
+apps/web/src/components/studio/MachineHandoffDialog.test.tsx	handoff file method and intent > Send: no Copy or move, the real Main, and the plan	names the real Main in the header, not the machine the dialog opened on	1
+apps/web/src/components/studio/NewProjectFolderPicker.test.tsx		keeps the listing's answer when an older server sends no outcome	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		does not point at link items a listed machine does not have	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		keeps that note off a group with a linked machine this window never opened	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		keeps that note off linked projects and off a group with a linked machine	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		marks an offline machine shown by its dot, never as live	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		marks no row when the window's machine is not known	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		marks the window's own machine as this window, in visible text (1427 AC-05)	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		names the machine shown on the chip, and the newly shown machine after a row is picked	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		never starts a second coordinator and names no role in any item	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		notes an offline machine with when it was last seen	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		offers Sync… and Add to another machine…, and keeps the names of Move running threads… and Leave this machine…	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		points at the link items when linking is offered	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		says once that separate projects can still be opened and messaged	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		shows a nickname as typed, never trimming its owner	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		tells two checkouts on one machine apart by their folders	1
+apps/web/src/components/studio/OrchestratorSwitcher.test.tsx		views a machine that used to follow another one like any other, with no note about its past	1
+apps/web/src/components/studio/PathField.test.tsx		leaves a name with no match alone	1
+apps/web/src/components/studio/ProjectExecutionHistory.test.tsx		adds the network hint only when the relay itself could not be reached	1
+apps/web/src/components/studio/ProjectExecutionHistory.test.tsx		says why a %s machine is down and when it last answered	1
+apps/web/src/components/studio/ProjectFolderChange.test.ts	folder check summaries	recommends a workspace for the new folder without choosing it	1
+apps/web/src/components/studio/ProjectLinkDialog.choose.test.tsx		names no coordinator for a project that is not linked yet	1
+apps/web/src/components/studio/ProjectLinkDialog.choose.test.tsx		translates the first step	1
+apps/web/src/components/studio/ProjectMachineHandoff.keptPage.test.tsx		does not replay a request when a hidden page's effects run again	1
+apps/web/src/components/studio/ProjectMachineHandoff.menu.test.tsx	Add from the machine menu	starts a new copy: a finished one is not shown again	1
+apps/web/src/components/studio/ProjectMachineHandoff.test.tsx		an available Move project has no blocked reason and is not an extra tab stop	1
+apps/web/src/components/studio/ProjectMachineHandoff.test.tsx		names the copy flow's machine in the title once one is chosen	1
+apps/web/src/components/studio/ProjectMachineHandoff.test.tsx		opens on a copy where the project has no saved folder	1
+apps/web/src/components/studio/ProjectMachineHandoff.test.tsx		reviews a handoff using the canonical EasyChamp name instead of its checkout label	1
+apps/web/src/components/studio/ProjectMachineHandoff.test.tsx		suggests the preferred machine in the folder picker and the copy flow	1
+apps/web/src/components/studio/ProjectModelsTab.test.tsx	Project settings > Models	names the parts a whole-value server resets with the one asked for	1
+apps/web/src/components/studio/ProjectRoutines.test.tsx	Personal routines	offers only the memory routine outside a personal project	1
+apps/web/src/components/studio/ProjectSyncDialog.test.tsx		never says in sync for a clone that landed on another branch	1
+apps/web/src/components/studio/ProjectSyncDialog.test.tsx		never says in sync for two machines that moved forward on different upstreams	1
+apps/web/src/components/studio/ProjectSyncDialog.test.tsx		never says in sync when one machine lists a repository twice	1
+apps/web/src/components/studio/ProjectSyncDialog.test.tsx		shows each machine's check on its own line, and how long a slow one has taken (AC-04)	1
+apps/web/src/components/studio/ProjectUsage.test.tsx	Project usage presentation	draws the daily trend and compares the last week with the one before	1
+apps/web/src/components/studio/ProjectUsage.test.tsx	Project usage presentation	renders the server's input-weighted ratio %s without recomputing	1/row3
+apps/web/src/components/studio/ProjectWorkspace.lifecycle.test.tsx	open in new window	offers nothing in the browser	1
+apps/web/src/components/studio/ProjectWorkspace.nicknames.test.tsx		*	1
+apps/web/src/components/studio/ProjectWorkspace.question.test.tsx		reconciles an obsolete question only from authoritative %s details	1/row3
+apps/web/src/components/studio/ProjectWorkspace.test.tsx	project coordinator surface	keeps Enter for the input method while it composes, and sends on Cmd/Ctrl+Enter	1
+apps/web/src/components/studio/ProjectWorkspace.test.tsx	project coordinator surface	keeps Return for a new line on a landscape phone or tablet keyboard	1
+apps/web/src/components/studio/ProjectWorkspace.test.tsx	project coordinator surface	lets a worker take its reply before the coordinator exists	1
+apps/web/src/components/studio/ProjectWorkspace.test.tsx	project coordinator surface	names the coordinator thread's model before the worker default	1
+apps/web/src/components/studio/ProjectWorkspace.test.tsx	project coordinator surface	names where a thread lives and runs once its execution moved	1
+apps/web/src/components/studio/ProjectWorkspace.test.tsx	project coordinator surface	sends on Enter in a narrow desktop window, never on a phone keyboard	1
+apps/web/src/components/studio/ProjectWorkspace.test.tsx	project coordinator surface	shows the host's default model when nobody has chosen one	1
+apps/web/src/components/studio/ProjectWorkspace.test.tsx	project coordinator surface	shows the retained coordinator model when its override is cleared	1
+apps/web/src/components/studio/ProjectWorkspace.test.tsx	project coordinator surface	waits for the modifier when the person's send shortcut asks for one	1
+apps/web/src/components/studio/ProjectWorkspace.threads.test.tsx	the coordinator stays in the main column	answers the routing's own coordinator request the same way	1
+apps/web/src/components/studio/RelayedMessage.test.tsx	RelayedMessage	keeps candidate user attention visible: %s	1/row6
+apps/web/src/components/studio/RelayedMessage.test.tsx	RelayedMessage	keeps short internal receipts behind a quiet disclosure	1
+apps/web/src/components/studio/StudioOverview.test.tsx	deliberate native session entry	hands a workers-only copy to the coordinator handoff, which names the copy	1
+apps/web/src/components/studio/StudioOverview.test.tsx	deliberate native session entry	shows no assistant entry while Persi is off or none exists	1
+apps/web/src/components/studio/VoiceCall.test.tsx		shows the call in the macOS app	1
+apps/web/src/components/studio/firstFeature/FirstFeatureGuide.test.tsx	FirstFeatureGuideView	draws a skipped knot hollow, not done	1
+apps/web/src/components/studio/guidedTour/GuidedTour.test.tsx	guided tour host (1486)	centres the card when the sidebar is collapsed beside the window (AC-03)	1
+apps/web/src/components/studio/guidedTour/GuidedTour.test.tsx	guided tour host (1486)	finds Projects in the optional sidebars (AC-01)	1
+apps/web/src/components/studio/guidedTour/GuidedTour.test.tsx	guided tour host (1486)	keeps the card inside the window when it shrinks on the first step (AC-03)	1
+apps/web/src/components/studio/guidedTour/GuidedTour.test.tsx	guided tour host (1486)	keeps the repeats of a held key from the app after it ended the tour (AC-04)	1
+apps/web/src/components/studio/guidedTour/GuidedTour.test.tsx	guided tour host (1486)	moves to the real target when it draws after a stand-in (AC-03)	1
+apps/web/src/components/studio/guidedTour/GuidedTour.test.tsx	guided tour host (1486)	puts focus on Next at every step and takes it back from the page (AC-02)	1
+apps/web/src/components/studio/handoffCopyAuto.test.ts	groupCopyNotices for a move	keeps the work-created-afterward line for Copy files only	1
+apps/web/src/components/studio/handoffCopyAuto.test.ts	groupCopyNotices for a move	speaks of the snapshot in the past on Done, and drops it from a finished move	1
+apps/web/src/components/studio/handoffCopyAuto.test.ts	steps and what happens next	names what the source is doing while it builds the copy	1
+apps/web/src/components/studio/handoffCopyAuto.test.ts	steps and what happens next	says Retry before Apply starts the copy again from measuring	1
+apps/web/src/components/studio/handoffCopyAuto.test.ts	steps and what happens next	says what happens next only while choosing file types or after a copy stopped	1
+apps/web/src/components/studio/handoffCopyAuto.test.ts	steps and what happens next	shows one progress line: measuring, comparing, then copying with the size	1
+apps/web/src/components/studio/handoffCopySteps.test.ts	transferRefusal	says one path in the singular	1
+apps/web/src/components/studio/handoffCopyWizard.test.ts	copyStepList	picks the later of two steps	1
+apps/web/src/components/studio/handoffCopyWizard.test.ts	copyStepList	recognises only its own step ids	1
+apps/web/src/components/studio/handoffErrors.test.ts	plainHandoffError	adds a next step naming the machines to an error with no mapping	1
+apps/web/src/components/studio/handoffErrors.test.ts	plainHandoffError	names the machine and where a linked working folder leads, without jargon	1
+apps/web/src/components/studio/handoffErrors.test.ts	plainHandoffError	never calls an unrecognised error (such as a failed status check) stopped	1
+apps/web/src/components/studio/handoffErrors.test.ts	plainHandoffError	says the connection dropped while moving, in a move's own words	1
+apps/web/src/components/studio/handoffErrors.test.ts	plainHandoffError	says what a file error means and what to try	1
+apps/web/src/components/studio/projectSyncDialog.logic.test.ts	stepLine: the sentence per state (AC-11)	keeps the setting's or Git's own words for a mirror and for no upstream	1
+apps/web/src/components/studio/projectSyncDialog.logic.test.ts	stepLine: the sentence per state (AC-11)	words every row of the table	1
+apps/web/src/components/studio/projectSyncDialog.logic.test.ts	what a machine sends beside a step	covers every reason the contract lists	1
+apps/web/src/components/studio/shell/BoardIncrementView.test.tsx	BoardIncrementView > primary action	adds the same sentence to a request to unblock a task	1
+apps/web/src/components/studio/shell/BoardPane.test.tsx	BoardPane	shows the four lifecycle groups with their counts and cards, keeping blocked cards in place	1
+apps/web/src/components/studio/shell/CoordinatorModelPicker.test.tsx	CoordinatorModelPicker with no saved model	sends people to the settings when nothing can be listed here	1
+apps/web/src/components/studio/shell/ProjectArtifactsLibrary.test.tsx	resizable artifact columns	clamps a drag at the column's limits	1
+apps/web/src/components/studio/shell/ProjectThreadHeader.test.tsx	an open thread's header	renames a coordinator-named worker's title too	1
+apps/web/src/components/studio/shell/ProjectThreadHeader.test.tsx	an open thread's header	shows the authoritative active model instead of the persisted next model	1
+apps/web/src/components/studio/shell/SidebarProjectList.elsewhere.test.tsx		tags a project with no copy on this device with its machine, mutes it, and says why	1
+apps/web/src/components/studio/shell/SidebarProjectList.rename.test.tsx	ProjectRow rename	refuses an empty name	1
+apps/web/src/components/studio/shell/SidebarProjectList.test.tsx	ProjectRow shared badge	shows the shared label as a hover tooltip on the coordinator's copy	1
+apps/web/src/components/studio/shell/artifactColumns.test.ts	parseArtifactColumnWidths	clamps finite numbers and defaults non-finite ones	1
+apps/web/src/components/studio/shell/boardPaths.test.ts	boardPaths	cuts a file's folder from the original path	1
+apps/web/src/components/studio/specweaveSetup.logic.test.ts	specweaveSetupFailureOutcome	gives every state that needs one a reason	1
+apps/web/src/components/studio/specweaveSetup.logic.test.ts	specweaveSnapshotToolKey	reads the other spellings of a studio-code tool and no other server's	1
+apps/web/src/components/studio/useCoordinatorHeldSend.test.tsx		a connection that drops again gets the full wait after it is back	1
+apps/web/src/components/studio/useCoordinatorHeldSend.test.tsx		a read that fails and is read again on a timer does not start the wait over	1
+apps/web/src/components/studio/useCoordinatorHeldSend.test.tsx		sends as soon as the host's first reads are in	1
+apps/web/src/components/studio/useCoordinatorQuestion.test.tsx		a dismissal refused as answered, then retired by a follow-up, is said once	1
+apps/web/src/components/studio/useProjectSyncMenu.test.ts	syncBlockedOn under a row that already names the machine	keeps a sentence whose subject is this window	1
+apps/web/src/components/studio/useProjectSyncMenu.test.ts	syncBlockedOn under a row that already names the machine	says the reason without its subject	1
+apps/web/src/components/studio/useProjectSyncMenu.test.ts	syncRowFact	says when an offline machine's status was read	1
+apps/web/src/components/studio/useProjectSyncMenu.test.ts	syncRowFact with a side that was not confirmed	dates it by the shown machine's read when that one is the old one	1
+apps/web/src/components/studio/useProjectSyncMenu.test.ts	syncRowFact with a side that was not confirmed	says no time when both reads are current	1
+apps/web/src/components/studio/whatYouCanDo.logic.test.ts	whatYouCanDoItems	ticks each item from its own state only	1

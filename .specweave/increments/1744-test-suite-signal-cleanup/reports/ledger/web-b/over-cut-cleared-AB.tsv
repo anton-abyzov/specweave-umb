@@ -1,0 +1,127 @@
+file	describe_path	title	occurrence
+apps/web/src/browserHistoryStore.test.ts	migratePersistedBrowserHistoryState	normalizes persisted urls with the same rules as live writes	1
+apps/web/src/components/GitActionsControl.logic.test.ts	when: HEAD is detached and there are no local changes	buildMenuItems keeps commit, push, and PR disabled	1
+apps/web/src/components/GitActionsControl.logic.test.ts	when: ref has no upstream configured	buildMenuItems disables push and create PR when no commits are ahead	1
+apps/web/src/components/GitActionsControl.logic.test.ts	when: ref has no upstream configured	resolveQuickAction is disabled on default ref when no upstream exists and no commits are ahead	1
+apps/web/src/components/GitActionsControl.logic.test.ts	when: ref is behind upstream	buildMenuItems disables push and create PR	1
+apps/web/src/components/GitActionsControl.logic.test.ts	when: working tree has local changes and ref is behind upstream	buildMenuItems enables commit and keeps push and PR disabled	1
+apps/web/src/components/ProviderUpdatePrimaryNotification.test.tsx	ProviderUpdatePrimaryNotification	says the browser is signed out rather than lacking provider access	1
+apps/web/src/components/access/FullDiskAccess.test.tsx		names the app macOS asks about when another app started the service	1
+apps/web/src/components/access/FullDiskAccess.test.tsx		says running threads need a restart when only new runs have it	1
+apps/web/src/components/account/accountMenuModel.test.ts	accountMenuPresentation	offers an optional sign-in on a machine with no account	1
+apps/web/src/components/account/accountMenuModel.test.ts	accountMenuPresentation	says a linked machine is already on Connect	1
+apps/web/src/components/account/accountMenuModel.test.ts	accountMenuPresentation	says it is checking while Clerk starts	1
+apps/web/src/components/auth/PairingRouteSurface.test.tsx	the page at a computer's address	has no button that signs in to Connect here, where that sign-in cannot load	1
+apps/web/src/components/auth/PairingRouteSurface.test.tsx	the page at a computer's address	keeps the code field under I have a pairing code, closed until asked for	1
+apps/web/src/components/auth/PairingRouteSurface.test.tsx	the page at a computer's address	leads with the phone app and says where to sign in to Connect	1
+apps/web/src/components/auth/PairingRouteSurface.test.tsx	the page at a computer's address	never says environment, backend, host or secret	1
+apps/web/src/components/clerk/StudioConnectUserProfilePage.test.tsx	Studio Connect machine row	keeps red for the confirmation: the row's own button is neutral	1
+apps/web/src/components/clerk/StudioConnectUserProfilePage.test.tsx	Studio Connect machine row	names the machine on its button and marks the date up as a date	1
+apps/web/src/components/clerk/StudioConnectUserProfilePage.test.tsx	Studio Connect machine row after a failed deregistration	tells the person that this machine's own Connect is turned off too	1
+apps/web/src/components/clerk/StudioConnectUserProfilePage.test.tsx	Studio Connect machines page	counts the machines in words a person would use	1
+apps/web/src/components/clerk/StudioConnectUserProfilePage.test.tsx	Studio Connect machines page	labels the list and the refresh button for screen readers	1
+apps/web/src/components/clerk/StudioConnectUserProfilePage.test.tsx	Studio Connect machines page	says so when no machine is linked	1
+apps/web/src/components/clerk/useConnectSignInNotice.test.tsx	ElectronManagedAuthShell	renders the app the same with no desktop bridge	1
+apps/web/src/components/clerk/useConnectSignInNotice.test.tsx	the Connect sign-in notice	says the browser could not be opened and what to do	1
+apps/web/src/components/clerk/useConnectSignInNotice.test.tsx	the Connect sign-in notice	says the sign-in did not finish and that clicking again retries	1
+apps/web/src/components/cloud/CloudEnvironmentConnectList.test.tsx	a machine waiting to approve this device (1416)	shows no code when too many devices wait on the machine, and says so	1
+apps/web/src/components/design/canvas/DesignCanvas.test.tsx	DesignCanvas shortcuts	never fire from the page body after a click on thread or app text	1
+apps/web/src/components/design/canvas/DesignCanvas.test.tsx	DesignCanvas shortcuts	never fire while a menu or dialog is open	1
+apps/web/src/components/design/canvas/DesignCanvas.test.tsx	DesignCanvas shortcuts	still run on the canvas itself	1
+apps/web/src/components/design/canvas/tools.test.ts	tools	undoes and redoes an inserted component as one step	1
+apps/web/src/components/design/systems/workspace/SystemMenu.test.tsx	SystemMenu	runs Rename, Duplicate and Open in Settings	1
+apps/web/src/components/design/systems/workspace/systemEditIntents.test.ts	labels and ids	copies a stored token's raw values	1
+apps/web/src/components/desktopUpdate.logic.test.ts	desktop update UI helpers	builds the release history URL	1
+apps/web/src/components/devices/ConnectDeviceHosts.test.tsx	Later kept by the machine (1447)	a window closed right after Later leaves nothing behind to outlive a Deny	1
+apps/web/src/components/devices/ConnectDeviceHosts.test.tsx	a new device opens the pop-up for itself, not for the ones put off	still stays shut for a device put off when nothing new asks	1
+apps/web/src/components/devices/ConnectDeviceViews.test.tsx	Later (1406)	hides the pop-up in the real view until a new device asks	1
+apps/web/src/components/devices/ConnectDeviceViews.test.tsx	Later (1406)	lists every waiting device while none was put off	1
+apps/web/src/components/devices/ConnectDeviceViews.test.tsx	the approval pop-up with several devices (1406)	says what Allow opens, apart from another machine's agents (1422)	1
+apps/web/src/components/devices/waitingCodes.test.tsx	a closed join code card stays closed until something real changes	stays closed across an ordinary reconnect	1
+apps/web/src/components/files/useFileSaveCoordinator.test.tsx	file-save React lifecycle	persists rendered Markdown task changes after StrictMode setup replay	1
+apps/web/src/components/github/StarOnGitHub.test.tsx		opens the public repository in the system browser	1
+apps/web/src/components/handoff/BringBack.test.tsx	BringBackButton	renders nothing without an offer	1
+apps/web/src/components/handoff/HandOffMachineDialog.test.tsx		counts plural threads in the primary	1
+apps/web/src/components/handoff/HandOffMachineDialog.test.tsx		keeps the whole-machine wording without a project	1
+apps/web/src/components/handoff/HandOffMachineDialog.test.tsx		says when nothing in the project can go	1
+apps/web/src/components/handoff/HandOffMachineDialog.test.tsx		words the primary for each state	1
+apps/web/src/components/handoff/HandOffThreadDialog.test.tsx		labels the main button for each state	1
+apps/web/src/components/handoff/HandoffResults.test.tsx	HandOffProgressView	says who asked for a hand off started by hand, and what Ready means	1
+apps/web/src/components/handoff/HandoffResults.test.tsx	HandoffMachineResults	says so when nothing was unfinished	1
+apps/web/src/components/handoff/HandoffResults.test.tsx	HandoffMachineResults	shows one result per thread: moved, stayed with the reason, skipped	1
+apps/web/src/components/handoff/HandoffResults.test.tsx	HandoffPreflightPanel	names a machine it could not reach, as an alert	1
+apps/web/src/components/handoff/HandoffResults.test.tsx	HandoffPreflightPanel	names the machine it is checking	1
+apps/web/src/components/handoff/HandoffResults.test.tsx	HandoffPreflightPanel	says whether the turn continues on the destination	1
+apps/web/src/components/handoff/MachineOptionRows.test.tsx		shows a quiet loading row under the machines while the list is still being read	1
+apps/web/src/components/handoff/handOffProgress.logic.test.ts	progressReason and progressTitle	puts the project's name in quotes	1
+apps/web/src/components/handoff/handOffProgress.logic.test.ts	progressReason and progressTitle	says who asked	1
+apps/web/src/components/onboarding/MachineBasics.test.tsx	Machine basics	is one quiet line when Git, Node.js and the GitHub CLI are all there	1
+apps/web/src/components/onboarding/SignInFirstStep.test.tsx		continues on a first machine, where there is nothing to choose	1
+apps/web/src/components/onboarding/SignInFirstStep.test.tsx		keeps Enter off going on while signing in is still the main action	1
+apps/web/src/components/onboarding/SignInFirstStep.test.tsx		links a session that a reloading sign-in left behind	1
+apps/web/src/components/onboarding/SignInFirstStep.test.tsx		offers the step that pairs other computers	1
+apps/web/src/components/onboarding/SignInFirstStep.test.tsx		opens on the way on, not on the side path, for the keyboard	1
+apps/web/src/components/onboarding/SignInFirstStep.test.tsx		says in one line how the phone joins, with the account named, once linked	1
+apps/web/src/components/onboarding/WelcomeWizard.terminal.test.tsx	the agents step: sign-in	gives Codex its row, its menu and its command	1
+apps/web/src/components/onboarding/WelcomeWizard.terminal.test.tsx	the agents step: sign-in	reads the agent once when that answer says it is signed in	1
+apps/web/src/components/pullRequest/pullRequestEditing.logic.test.ts	canEditPullRequestComment	matches the author regardless of case	1
+apps/web/src/components/sidebar/SidebarRestartToUpdate.appAfterService.test.tsx	SidebarRestartToUpdate > an update hold this window did not start	installs the app after a reload six minutes after the press	1
+apps/web/src/components/sidebar/SidebarRestartToUpdate.appOnly.test.tsx	Update now once the service's agent lacks the release > the agent finds the release meanwhile	updates the service first when found during the app's wait for idle	1
+apps/web/src/components/sidebar/SidebarRestartToUpdate.appOnly.test.tsx	Update now once the service's agent lacks the release > the agent finds the release meanwhile	updates the service first when found while the app's question is open	1
+apps/web/src/components/sidebar/SidebarRestartToUpdate.heldFailure.logic.test.ts	an app install refused because the service is behind	says when a waiting service installs	1
+apps/web/src/components/skills/SkillsManagementSlot.test.tsx	skills management slot	sends installs and updates to the thread's folder when the page has one	1
+apps/web/src/components/usage/UsageProviderChart.test.ts	buildPeriodColumns	reports the total as the sum of its bands	1
+apps/web/src/components/usage/alerts/resetBanner.logic.test.ts	reset banner	names what the confirmation spends, what the limit becomes and what stays banked	1
+apps/web/src/components/usage/machines/keptReport.test.ts	keptCoversStart	keeps a report covering a past custom range	1
+apps/web/src/components/usage/machines/machineAccountGridModel.test.ts	buildAccountGrid	keeps one column when the provider filter is set	1
+apps/web/src/components/usage/usagePriceForm.test.ts	model price entry	rejects invalid required prices: %j	1/row2
+apps/web/src/components/usage/usagePriceForm.test.ts	model price entry	rejects invalid required prices: %j	1/row5
+apps/web/src/components/usage/usagePriceForm.test.ts	model price entry	rejects invalid required prices: %j	1/row7
+apps/web/src/components/usage/usagePriceTable.test.ts	price table edits	does not let %s destinations block a valid edit elsewhere	1/row3
+apps/web/src/components/usage/usagePriceTable.test.ts	price table edits	handles an exact model ID named %s	1/row2
+apps/web/src/composerDraftStore.test.ts	composerDraftStore model seed migration	keeps the legacy sticky Codex selection when v%s storage omitted the provider	1/row2
+apps/web/src/composerDraftStore.test.ts	composerDraftStore project draft thread mapping	clears project draft mapping by project id	1
+apps/web/src/composerDraftStore.test.ts	composerDraftStore project draft thread mapping	only marks promoted drafts for the matching environment ref	1
+apps/web/src/composerDraftStore.test.ts	composerDraftStore project draft thread mapping	promotes a draft without changing another thread's draft	1
+apps/web/src/composerDraftStore.test.ts	composerDraftStore review comments	stores review comments against a new-thread draft id	1
+apps/web/src/composerDraftStore.test.ts	createDeferredStorage	delegates getItem immediately	1
+apps/web/src/composerDraftStore.test.ts	createDeferredStorage	flush is a no-op when nothing is pending	1
+apps/web/src/connection/platform.test.ts	platformRegistrationsEqual	deduplicates repeated equal snapshots via Stream.changesWith	1
+apps/web/src/hooks/useLocalStorage.test.ts	local storage errors	preserves decode failure context for %j	1/row1
+apps/web/src/hooks/useNewProject.test.tsx		keeps any other refusal in the server's words	1
+apps/web/src/hooks/useNewProject.test.tsx		names the machine on success and the existing project's own title	1
+apps/web/src/hooks/useNewProject.test.tsx		says the project exists and how to open it when the app cannot open it	1
+apps/web/src/hooks/useSettings.test.ts	updateStoredClientSetting	keeps the GitHub star notice answered when a tab with an older copy saves something else	1
+apps/web/src/lib/composerContextRecords.test.ts	attachment context records	binds image and file records to the given attachment id	1
+apps/web/src/lib/composerContextRecords.test.ts	composerContextRecords	preserves canonical annotation IDs across imports: %s	1/row2
+apps/web/src/lib/composerContextRecords.test.ts	composerContextRecords	preserves canonical review IDs across imports: %s	1/row2
+apps/web/src/lib/displayDates.test.ts	display dates	preserves machine/literal content %s	1/row12
+apps/web/src/lib/lastSessionLocation.test.ts	lastSessionLocation	reopens a project without a thread as it was	1
+apps/web/src/lib/lastSessionLocation.test.ts	lastSessionLocation	reopens a thread	1
+apps/web/src/onboarding/firstRun.logic.test.ts	resolveFirstRunDecision	waits when the initial welcome is pending and opens the wizard after completion	1
+apps/web/src/onboarding/projectImport.logic.test.ts	resolveOnboardingProjectId	finds an alias after the scanner returns its persisted project root	1
+apps/web/src/onboarding/targetEnvironment.logic.test.ts	resolveOnboardingTargetEnvironment	falls back to the connected primary when no remote is available	1
+apps/web/src/pinnedPages.review.test.ts	finding 3: a cached link to a deleted page	keeps a page that cannot be reached right now	1
+apps/web/src/pinnedPages.review.test.ts	finding 3: a cached link to a deleted page	shows the page while the check runs or after it finds the page	1
+apps/web/src/studio/connectSignInWords.test.ts	the composer and workspace words for a machine that needs a Connect sign-in (1417)	keep today's words for a machine's own credential refusal	1
+apps/web/src/studio/coordinatorContinuation.test.ts	coordinator native continuations	waits for persistence and resolves %s selection after acknowledgement	1/row2
+apps/web/src/studio/copySecretsRoute.test.ts	the sealed way for a window without access:write	names what would send them for each reason	1
+apps/web/src/studio/deviceSignIn.test.ts	device sign-in helpers	names the approved device from its browser and system, or its type	1
+apps/web/src/studio/deviceSignIn.test.ts	device sign-in helpers	says which device is waiting, from where and since when	1
+apps/web/src/studio/fleetFailure.test.ts	accountJoinFailureMessage	keeps the other machine's refusal	1
+apps/web/src/studio/fleetFailure.test.ts	fleetAddFailureMessage	keeps a team rule's refusal	1
+apps/web/src/studio/fleetWorkers.test.ts	fleetWorkersHelp	defines the word, says what Stop leaves running, and exempts a person's typing	1
+apps/web/src/studio/fleetWorkers.test.ts	removing a machine	says it revoked what this machine held there	1
+apps/web/src/studio/handoffAccountMachines.test.ts	handoffAccountMachines	names an account machine that has not allowed this one yet, by its nickname	1
+apps/web/src/studio/handoffMachinePreference.test.ts	handoff machine preference storage	ignores malformed state %s	1/row2
+apps/web/src/studio/handoffMachinePreference.test.ts	handoff machine preference storage	ignores malformed state %s	1/row5
+apps/web/src/studio/handoffMachinePreference.test.ts	handoff machine preselection	describes online state and whether the project folder is saved	1
+apps/web/src/studio/handoffMode.test.ts	threadHandoffMenuState	is undefined without a snapshot	1
+apps/web/src/studio/linkedMemory.test.ts	linked memory sync	uses the two linked-memory RPC methods	1
+apps/web/src/studio/machineHandoffPending.test.ts	machine handoff retry pointers	rejects malformed browser state %s	1/row4
+apps/web/src/studio/machineHandoffPending.test.ts	machine handoff retry pointers	rejects malformed browser state %s	1/row5
+apps/web/src/studio/sendToMachine.test.ts	the dialog's words	names the real Main under the title, and where it goes on a move	1
+apps/web/src/studio/sendToMachine.test.ts	the dialog's words	says once what the machine already has	1
+apps/web/src/studio/sendToMachine.test.ts	the dialog's words	says plainly when the source is not linked to the destination's project	1
+apps/web/src/studio/staleCopyText.test.ts	staleCopyText	says a failed LFS download after the update as it is, never as older commits	1
+apps/web/src/terminalUiStateStore.test.ts	terminalUiStateStore actions	is a no-op when clearing terminal UI state for a thread with no state	1
