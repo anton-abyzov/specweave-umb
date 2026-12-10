@@ -28,6 +28,7 @@ In: the 16 items below on the home page, header and footer. Out: inner pages, DN
 - [ ] AC-16: No locale route shows English copy under a non-English address: until the translation pass, the language switch is hidden and every locale route (`/ru/` and the others, home and inner pages) redirects to its English page and stays out of the index and the sitemap; a gate checks every locale route.
 - [ ] AC-18: No page of persi.dev shows "SpecWithCode" or "formerly SpecWithCode" in visible copy, titles, meta, Open Graph, JSON-LD, the sitemap, the FAQ or the footer; "from the makers of SpecWeave" stays. Technical ids that cannot change yet (download file names, the GitHub repository address, the update feed) are the only remaining matches and are listed in the report with the count before (614 across the 8 sitemap pages on December 10, 2026) and after.
 - [ ] AC-19: `specwithcode.com`, `www.specwithcode.com` and `specwithcode.dev` answer 301 to persi.dev, page to page where a match exists and to the home page otherwise, by editing redirect rules only; no domain or zone is deleted and paths the app itself needs (update feed, downloads, API) keep working. `curl -I` output is in the report.
+- [ ] AC-20: On the home page the last section's sky runs into the footer with no hard line, in both themes, at 1440 and 390 px, in full motion, calm and no-JavaScript modes. The footer has a brand block with the tagline, grouped link columns (Product, Resources, Company and legal, Community) holding only links that exist, official store badges or plain app links, a bottom line with the license and version, and a language switch only for locales that have real translations.
 - [ ] AC-14: `npm test`, lint, typecheck, build and `scripts/gates.mjs` pass; recordings at 1440 and 390 with motion on are in `reports/`.
 
 ## Approach
@@ -42,6 +43,7 @@ Fresh branch from origin/main after increment 1763 merges, since both change the
 - D-05 Final brand: headline, tagline and the "per/si" wordmark as in AC-02 and AC-17 → approved (owner, December 10, 2026; project memory `decision_persi_wordmark_and_tagline.md`)
 - D-06 The PR is reviewed by Gemini 4 Neon at extra high effort → owner's choice (December 10, 2026)
 - D-07 Persi is a brand-new product: remove SpecWithCode from persi.dev and point the old domains at persi.dev → yes (owner, December 10, 2026; project memory `decision_persi_clean_break.md`)
+- D-08 Ship in waves as each passes its gates and review, without waiting for the whole round (owner, December 10, 2026, 2:55 PM ET)
 ### Defaulted (change any before sw-do)
 - D-03 This round starts after 1763 merges instead of in parallel, to avoid two branches rewriting the same stage (reversible)
 - D-04 Untranslated locale routes redirect to English and the switch is hidden until the one translation pass that follows design approval (owner's rule of December 10, 2026: translate once, after approval), instead of translating now (reversible)
@@ -61,6 +63,9 @@ Fresh branch from origin/main after increment 1763 merges, since both change the
 
 ### T-05 Clean break: SpecWithCode mentions and old-domain redirects
 - AC: AC-18, AC-19 | Files: repositories/anton-abyzov/persi-site/src, repositories/anton-abyzov/persi-site/tests/site.test.ts, repositories/anton-abyzov/persi-site/scripts/gates.mjs | Test: npm --prefix repositories/anton-abyzov/persi-site test
+
+### T-06 Footer and the soft transition into it
+- AC: AC-20 | Files: repositories/anton-abyzov/persi-site/src/components, repositories/anton-abyzov/persi-site/src/views/HomeStory.tsx, repositories/anton-abyzov/persi-site/src/styles, repositories/anton-abyzov/persi-site/src/home/home.css, repositories/anton-abyzov/persi-site/tests | Test: npm --prefix repositories/anton-abyzov/persi-site test
 
 ### T-04 Gates and recordings
 - AC: AC-14 | Files: repositories/anton-abyzov/persi-site/scripts/gates.mjs, .specweave/increments/1765-persi-dev-home-owner-review/reports | Test: npm --prefix repositories/anton-abyzov/persi-site run build
