@@ -1,16 +1,19 @@
 {
   "id": "1759-compact-server-list",
   "uuid": "93776d2d-68ea-4f84-97ac-9d26edb6b181",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T14:20:38.138Z",
-  "updated": "2026-12-10T14:48:02.960Z",
-  "lastActivity": "2026-12-10T14:48:02.960Z",
+  "updated": "2026-12-10T16:36:34.169Z",
+  "lastActivity": "2026-12-10T16:36:34.169Z",
   "title": "Compact MCP server list",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-10T16:36:34.167Z",
+  "approvedAt": "2026-12-10T16:36:34.169Z"
 }
