@@ -1,0 +1,76 @@
+$ cd repositories/anton-abyzov/persi-site && npm run typecheck && npm run lint && npm run build
+# exit 0 — 2026-12-09T18:17:37.500Z
+
+
+> persi-site@0.1.0 typecheck
+> tsc --noEmit
+
+
+> persi-site@0.1.0 lint
+> eslint
+
+
+> persi-site@0.1.0 build
+> next build
+
+▲ Next.js 16.5.1 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 14ms
+- Experiments (use with caution):
+  ✓ globalNotFound
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 96ms
+  Running TypeScript ...
+  Finished TypeScript in 673ms ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/117) ...
+  Generating static pages using 15 workers (29/117) 
+  Generating static pages using 15 workers (58/117) 
+  Generating static pages using 15 workers (87/117) 
+✓ Generating static pages using 15 workers (117/117) in 408ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[locale]
+│ ├ ● /de
+│ ├ ● /es
+│ ├ ● /fr
+│ └ ● [+3 more paths]
+├   /[locale]/compare
+│ ├ ● /de/compare
+│ ├ ● /es/compare
+│ ├ ● /fr/compare
+│ └ ● [+3 more paths]
+├   /[locale]/compare/[slug]
+│ ├ ● /de/compare/t3-code
+│ ├ ● /de/compare/orca
+│ ├ ● /de/compare/bb
+│ └ ● [+27 more paths]
+├   /[locale]/download
+│ ├ ● /de/download
+│ ├ ● /es/download
+│ ├ ● /fr/download
+│ └ ● [+3 more paths]
+├ ○ /compare
+├   /compare/[slug]
+│ ├ ● /compare/t3-code
+│ ├ ● /compare/orca
+│ ├ ● /compare/bb
+│ └ ● [+2 more paths]
+├ ○ /download
+├ ○ /manifest.webmanifest
+├   /og/[locale]/[file]
+│ ├ ● /og/en/home.png
+│ ├ ● /og/en/download.png
+│ ├ ● /og/en/compare.png
+│ └ ● [+53 more paths]
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+

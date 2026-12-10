@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/ProjectCommands.test.ts	planProjectCommand	records explicit model defaults through metadata updates	1	delete	duplicate	Same defaultModelSelection carry branch in the meta-updated payload; the replace test asserts the carried selection	apps/server/src/orchestration-v2/ProjectCommands.test.ts :: planProjectCommand > applies an approved model replacement only to the model it was read against
+apps/server/src/orchestration-v2/ProjectCommands.test.ts	planProjectCommand	rejects a new script ID that cannot have a shortcut: %s	1/row1	delete	each-row	31-char ID fails the same length check as the 25-char boundary row	1/row6
+apps/server/src/orchestration-v2/ProjectCommands.test.ts	planProjectCommand	rejects a new script ID that cannot have a shortcut: %s	1/row4	delete	each-row	Space fails the same character-class check as the dot row	1/row3

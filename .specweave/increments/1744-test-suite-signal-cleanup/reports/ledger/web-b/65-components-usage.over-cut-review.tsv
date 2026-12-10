@@ -1,0 +1,2 @@
+apps/web/src/components/usage/machines/keptReport.test.ts	keptCoversStart	keeps a report covering a past custom range	1	delete	duplicate	same true branch as the Past 7 days case	keeps an offline machine's report that ended yesterday for Past 7 days
+apps/web/src/components/usage/machines/machineAccountGridModel.test.ts	buildAccountGrid	keeps one column when the provider filter is set	1	delete	duplicate	filter-to-one-column is covered by the Providers filter test	keeps the columns the Providers filter names, one registry agent at a time

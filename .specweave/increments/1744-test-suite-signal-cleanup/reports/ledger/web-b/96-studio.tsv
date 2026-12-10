@@ -1,0 +1,16 @@
+apps/web/src/studio/accessWait.test.ts	isAccessWait	names the wait	1	delete	copy-style	asserts two label strings only; branch is covered by the isAccessWait test and accessWaiting status word test	accessWaiting.test.ts
+apps/web/src/studio/actionMachine.test.ts	onMachineText	ends an alert with the machine it acts on	1	delete	trivial	string concat with one null branch; wording only	actionMachine.test.ts actionMachineAt
+apps/web/src/studio/addToMachine.test.ts	defaultDestinationFolder	maps %s to %s	1/row2	delete	each-row	/home/x/a takes the same home-prefix branch as /Users/x/a/b	1/row1
+apps/web/src/studio/addToMachine.test.ts	addToMachineRoute	clones a project with a Git remote and copies the folder of one without	1	trim	copy-style	drop the ADD_ROUTE_TEXT.copy label assertion; keep the route checks	
+apps/web/src/studio/adversarialReview.test.ts	adversarialReviewNotice	lists why every reviewer was passed over	1	delete	copy-style	notice wording; reason mapping already covered by the first test	adversarialReviewNotice names the reviewer and offers the review thread
+apps/web/src/studio/adversarialReview.test.ts	adversarialReviewNotice	folds a long list and explains an empty one	1	delete	copy-style	truncation threshold and empty-list sentence are wording polish	
+apps/web/src/studio/archivedHistoryNotice.test.ts	archivedHistoryNotice	names every machine that failed while connected	1	delete	duplicate	machine-list join is already asserted in the unnamed-machine test	archivedHistoryNotice never prints a raw id for a machine with no name
+apps/web/src/studio/artifactPreview.test.ts	preview lines	caps lines and their width	1	delete	copy-style	line count and 120 width are display truncation thresholds	
+apps/web/src/studio/artifactPreview.test.ts	ArtifactPreviewCache	keeps a preview larger than the limit until the next one	1	delete	exotic-edge	oversize-entry edge; LRU byte limit stays covered by the first cache test	ArtifactPreviewCache drops the least recently used past its byte limit
+apps/web/src/studio/artifactPreviewMarkdown.test.ts	markdownPage	finds the title after a byte order mark	1	delete	exotic-edge	BOM-prefixed file; rare encoding edge	
+apps/web/src/studio/artifactPreviewMarkdown.test.ts	markdownPage	keeps a heading as written	1	delete	one-off-fix	guards two past heading typos (underscore, C#)	
+apps/web/src/studio/artifactPreviewMarkdown.test.ts	markdownPage	stays fast on a heading of spaces	1	delete	duplicate	same ReDoS guard as the hostile headings test	markdownPage stays fast on hostile headings under frontmatter
+apps/web/src/studio/artifactPreviewMarkdown.test.ts	markdownPage	keeps the whole of a long title in the document	1	delete	trivial	asserts shared markdownDocument passes a title through; tested in shared	packages/shared reportDocument tests
+apps/web/src/studio/artifactPreviewMarkdown.test.ts	artifactTintIndex	keeps one tint per file and spreads files across them	1	delete	copy-style	decorative tint colour spread	
+apps/web/src/studio/assistantServices.test.ts	serviceRowState	says how many tools are allowed	1	delete	copy-style	status wording and pluralisation	
+apps/web/src/studio/assistantTerms.test.ts	paneWords	says topic in the assistant	1	delete	copy-style	UI wording swaps; the leave-alone tests keep the guard against corrupting tool names	

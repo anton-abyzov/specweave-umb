@@ -1,0 +1,2 @@
+37-components-preview	apps/web/src/components/preview/addBrowserSurface.test.ts	opens under the requested profile	explicit profileId override into openPreviewSession only covered here (real code runs; default-profile twin does not hit it); wrong profile means wrong cookies/session
+37-components-preview	apps/web/src/components/preview/PreviewView.test.tsx	records a history visit with the normalized requested url on submit	recordVisitForThread history write not asserted by the WSL twin (it checks navigate/rememberPreviewUrl); distinct persistence side effect

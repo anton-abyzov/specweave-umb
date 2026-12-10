@@ -1,0 +1,9 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/fleet/folderTransfer/sourceCaptureFilesystem.test.ts		refuses Linux %s	1/row2	delete	each-row	same not-in-allowlist branch as row 1	1/row1
+apps/server/src/fleet/folderTransfer/sourceCaptureFilesystem.test.ts		refuses Linux %s	1/row3	delete	each-row	same not-in-allowlist branch as row 1	1/row1
+apps/server/src/fleet/folderTransfer/sourceCaptureFilesystem.test.ts		refuses Linux %s	1/row5	delete	each-row	same not-in-allowlist branch as row 4	1/row4
+apps/server/src/fleet/folderTransfer/sourceCaptureFilesystem.test.ts		refuses Linux %s	1/row7	delete	each-row	same not-in-allowlist branch as row 6	1/row6
+apps/server/src/fleet/folderTransfer/sourceCaptureFilesystem.test.ts		refuses Linux %s	1/row10	delete	each-row	same not-in-allowlist branch as row 9	1/row9
+apps/server/src/fleet/folderTransfer/twoServer.lan.test.ts	both machines opt in (AC-30, AC-31)	offers nothing when no interface is eligible	1	fold	duplicate	same rig and branch as the interfaces-once test; add expect(control.checks).toEqual([]) and liveGenerations 0 there	lists the interfaces once, not on every pull, when none is eligible
+apps/server/src/fleet/folderTransfer/twoServer.lan.test.ts	`both directions against ${Previous.PREVIOUS_RELEASE} (EC2-04, EC2-09)`	is pinned to the release it copies	1	delete	trivial	asserts a constant the fixture file itself defines; guards no behaviour	
+apps/server/src/fleet/folderTransfer/twoServer.secrets.test.ts	secrets of a copy run from another machine's window	lists every secret file, at any depth and in the home folder	1	delete	duplicate	sealed-send test approves and receives every ALL_SECRETS path, which requires the same listing; saves one begin() rig	sends them all after one approval, sealed to the destination, with no access:write

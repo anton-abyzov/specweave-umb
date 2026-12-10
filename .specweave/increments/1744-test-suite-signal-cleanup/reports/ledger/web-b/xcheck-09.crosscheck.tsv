@@ -1,0 +1,2 @@
+44-components-root	apps/web/src/components/ChatMarkdown.permissions.test.tsx	copies a workspace file's relative path	Twin does not assert the relative-path copy value; only test of that branch in a permissions file
+45-components-root	apps/web/src/components/ChatView.logic.test.ts	lets Antigravity check saved credentials when resuming after a restart	Sole guard of the auth-unknown restart bypass in getAntigravitySendBlockReason; twin tests do not reach it (sends would be blocked)

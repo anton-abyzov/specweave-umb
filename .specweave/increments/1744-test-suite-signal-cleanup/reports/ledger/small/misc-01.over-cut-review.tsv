@@ -1,0 +1,1 @@
+packages/effect-codex-app-server/src/protocol.test.ts	effect-codex-app-server protocol	preserves JSONL framing and UTF-8 across %i-byte input chunks	1/row3	delete	each-row	1024-byte chunk takes the same framing path as the 7-byte chunk; 1-byte row covers the worst split	1/row1

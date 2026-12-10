@@ -1,0 +1,15 @@
+{
+  "id": "1744-test-suite-signal-cleanup",
+  "uuid": "dcee5c1c-86fe-481d-bd1b-bcf1362c7f6f",
+  "status": "active",
+  "type": "refactor",
+  "priority": "P1",
+  "created": "2026-12-09T19:28:30.621Z",
+  "updated": "2026-12-10T02:13:54.357Z",
+  "lastActivity": "2026-12-10T02:13:54.357Z",
+  "title": "Test suite cleanup: remove flaky and low-value tests, keep real coverage",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

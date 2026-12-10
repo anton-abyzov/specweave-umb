@@ -12,19 +12,14 @@ Out: any DNS or redirect change; any Vercel account, project or production deplo
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `anton-abyzov/persi-site` exists as a private GitHub repository, is cloned at `repositories/anton-abyzov/persi-site`, and no commit in it carries an AI attribution or trailer.
-- [ ] AC-02: `npm run build` (Next.js current stable, Node 22), `npm run typecheck` and `npm run lint` pass, every route is statically generated, and `npm run build:export` produces a static `out/` folder with the same pages.
-- [ ] AC-03: The URL map is `/code/` → `/`, `/code/download/` → `/download/`, `/code/compare/` → `/compare/`, `/code/compare/<x>/` → `/compare/<x>/` for t3-code, orca, bb, claude-code-desktop and codex-app, with trailing slashes; English is unprefixed and the other six locales live under `/<locale>/`.
-- [ ] AC-04: Every route has a title, description, self-canonical, Open Graph and Twitter metadata and a generated 1200x630 OG image per page and locale; `sitemap.xml` lists indexable pages with hreflang alternates and x-default; `robots.txt` points to it.
-- [ ] AC-05: A page whose locale copy is not translated shows English with a visible notice, carries `noindex, follow`, and is left out of the sitemap and of every hreflang set; a test fails if an untranslated page is indexable.
-- [ ] AC-06: JSON-LD on the home page has Organization and SoftwareApplication for Persi, with price 0 USD and the operating systems the download page states; it validates as JSON and matches the visible page.
-- [ ] AC-07: The download page links to the current release of `anton-abyzov/specwithcode` without a hardcoded version in the Mac link, states the signing status as the source does, and every download URL answers 200 after redirects at check time.
-- [ ] AC-08: Provider logos are copied from `apps/web/src/components/ProviderLogoMarks.tsx` at a recorded commit; Weave tokens come from `design/weave/weave.css` at a recorded commit with a checksum test; gold is used for no text.
-- [ ] AC-09: Headless Lighthouse 13 on home and `/compare/orca/` at mobile and desktop against `next start`: SEO 100, Accessibility 100 (or at least 95 with the gaps listed), Best Practices at least 95, Performance at least 90 on mobile; LCP, CLS and INP (or TBT where INP is not measured in the lab) are recorded.
-- [ ] AC-10: With JavaScript off and with `prefers-reduced-motion: reduce` the home page shows every section's text and art; there are zero console errors at 1440 and 390; screenshots at both widths are in `reports/`.
-- [ ] AC-11: First-load JS per route is recorded, and GSAP is not in the initial chunks of any route (it loads only inside the scroll island after hydration and idle).
-- [ ] AC-12: Security headers (CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame-ancestors) are served by `next start` and declared for Vercel; `DEPLOY.md` covers linking the repository, the Cloudflare DNS records with proxy off, and the later 301 table.
-- [ ] AC-13: A PR is open with CI (build, typecheck, lint, tests) green, one review round by Gemini 4 Neon is run, blockers are fixed and the PR is merged.
+- [ ] AC-01: `anton-abyzov/persi-site` exists as a private GitHub repository, is cloned at `repositories/anton-abyzov/persi-site`, and no commit in it carries an AI attribution or trailer. `npm run build` (Next.js current stable, Node 22), `npm run typecheck` and `npm run lint` pass, every route is statically generated, and `npm run build:export` produces a static `out/` folder with the same pages. A PR is open with CI (build, typecheck, lint, tests) green, one review round by Gemini 4 Neon is run, blockers are fixed and the PR is merged.
+- [ ] AC-02: The URL map is `/code/` → `/`, `/code/download/` → `/download/`, `/code/compare/` → `/compare/`, `/code/compare/<x>/` → `/compare/<x>/` for t3-code, orca, bb, claude-code-desktop and codex-app, with trailing slashes; English is unprefixed and the other six locales live under `/<locale>/`. The download page links to the current release of `anton-abyzov/specwithcode` without a hardcoded version in the Mac link, states the signing status as the source does, and every download URL answers 200 after redirects at check time.
+- [ ] AC-03: Every route has a title, description, self-canonical, Open Graph and Twitter metadata and a generated 1200x630 OG image per page and locale; `sitemap.xml` lists indexable pages with hreflang alternates and x-default; `robots.txt` points to it. A page whose locale copy is not translated shows English with a visible notice, carries `noindex, follow`, and is left out of the sitemap and of every hreflang set; a test fails if an untranslated page is indexable. JSON-LD on the home page has Organization and SoftwareApplication for Persi, with price 0 USD and the operating systems the download page states; it validates as JSON and matches the visible page.
+- [ ] AC-04: Provider logos are copied from `apps/web/src/components/ProviderLogoMarks.tsx` at a recorded commit; Weave tokens come from `design/weave/weave.css` at a recorded commit with a checksum test; gold is used for no text. Every page has a light and a dark theme built from the Weave tokens: the system setting decides by default, a header switch saves the choice, a saved choice is applied before the first paint, and Lighthouse passes its thresholds in both themes (owner decision, December 9, 2026).
+- [ ] AC-05: Headless Lighthouse 13 on home and `/compare/orca/` at mobile and desktop against `next start`: SEO 100, Accessibility 100 (or at least 95 with the gaps listed), Best Practices at least 95, Performance at least 90 on mobile; LCP, CLS and INP (or TBT where INP is not measured in the lab) are recorded. First-load JS per route is recorded, and GSAP is not in the initial chunks of any route (it loads only inside the scroll island after hydration and idle).
+- [ ] AC-06: With JavaScript off and with `prefers-reduced-motion: reduce` the home page shows every section's text and art; there are zero console errors at 1440 and 390; screenshots at both widths are in `reports/`.
+- [ ] AC-07: Security headers (CSP, HSTS, X-Content-Type-Options, Referrer-Policy, Permissions-Policy, frame-ancestors) are served by `next start` and declared for Vercel; `DEPLOY.md` covers linking the repository, the Cloudflare DNS records with proxy off, and the later 301 table.
+- [ ] AC-08: The home page is the round 2 design prototype, ported from its data and engine by one re-runnable sync (night-to-day layered sky, metal glyph, orbit, harness and long-tail beats, machines constellation, Mac and iPhone pair, round 2 copy, gold accent on active markers), without the prototype's review switches; the logo is the E-rise brand kit (accepted December 9, 2026) for the header mark, favicon, app icons and OG mark, swappable with one command; mobile Lighthouse Performance on the home page is at least 95 in both themes (owner, December 9, 2026).
 
 ## Approach
 
@@ -60,25 +55,28 @@ Risks: the design source may not land in time (home ships with provisional beats
 ## Tasks
 
 ### T-01 Repository and scaffold
-- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/persi-site/package.json, repositories/anton-abyzov/persi-site/next.config.ts, repositories/anton-abyzov/persi-site/tsconfig.json, repositories/anton-abyzov/persi-site/eslint.config.mjs, repositories/anton-abyzov/persi-site/.github/workflows/ci.yml, repositories/anton-abyzov/persi-site/README.md | Test: cd repositories/anton-abyzov/persi-site && npm run typecheck && npm run lint && npm run build
+- AC: AC-01 | Files: repositories/anton-abyzov/persi-site/package.json, repositories/anton-abyzov/persi-site/next.config.ts, repositories/anton-abyzov/persi-site/tsconfig.json, repositories/anton-abyzov/persi-site/eslint.config.mjs, repositories/anton-abyzov/persi-site/.github/workflows/ci.yml, repositories/anton-abyzov/persi-site/README.md | Test: cd repositories/anton-abyzov/persi-site && npm run typecheck && npm run lint && npm run build
 
 ### T-02 Design system, icons and provider logos
-- AC: AC-08 | Files: repositories/anton-abyzov/persi-site/src/styles/, repositories/anton-abyzov/persi-site/src/components/, repositories/anton-abyzov/persi-site/public/, repositories/anton-abyzov/persi-site/tests/ | Test: cd repositories/anton-abyzov/persi-site && npm test
+- AC: AC-04 | Files: repositories/anton-abyzov/persi-site/src/styles/, repositories/anton-abyzov/persi-site/src/components/, repositories/anton-abyzov/persi-site/public/, repositories/anton-abyzov/persi-site/tests/ | Test: cd repositories/anton-abyzov/persi-site && npm test
 
 ### T-03 Routes, locales and SEO
-- AC: AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/persi-site/src/app/, repositories/anton-abyzov/persi-site/src/site/, repositories/anton-abyzov/persi-site/tests/ | Test: cd repositories/anton-abyzov/persi-site && npm test && npm run build && node scripts/check-seo.mjs
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/persi-site/src/app/, repositories/anton-abyzov/persi-site/src/site/, repositories/anton-abyzov/persi-site/tests/ | Test: cd repositories/anton-abyzov/persi-site && npm test && npm run build && node scripts/check-seo.mjs
 
 ### T-04 Pages: home, compare, download, 404
-- AC: AC-03, AC-07, AC-10 | Files: repositories/anton-abyzov/persi-site/src/views/, repositories/anton-abyzov/persi-site/src/content/, repositories/anton-abyzov/persi-site/src/islands/, repositories/anton-abyzov/persi-site/scripts/ | Test: cd repositories/anton-abyzov/persi-site && npm run build && node scripts/check-links.mjs
+- AC: AC-02, AC-06 | Files: repositories/anton-abyzov/persi-site/src/views/, repositories/anton-abyzov/persi-site/src/content/, repositories/anton-abyzov/persi-site/src/islands/, repositories/anton-abyzov/persi-site/scripts/ | Test: cd repositories/anton-abyzov/persi-site && npm run build && node scripts/check-links.mjs
 
 ### T-05 Export build, security headers and DEPLOY.md
-- AC: AC-02, AC-12 | Files: repositories/anton-abyzov/persi-site/next.config.ts, repositories/anton-abyzov/persi-site/vercel.json, repositories/anton-abyzov/persi-site/DEPLOY.md | Test: cd repositories/anton-abyzov/persi-site && npm run build:export && node scripts/check-headers.mjs
+- AC: AC-01, AC-07 | Files: repositories/anton-abyzov/persi-site/next.config.ts, repositories/anton-abyzov/persi-site/vercel.json, repositories/anton-abyzov/persi-site/DEPLOY.md | Test: cd repositories/anton-abyzov/persi-site && npm run build:export && node scripts/check-headers.mjs
 
 ### T-06 Quality gates with evidence
-- AC: AC-09, AC-10, AC-11 | Files: repositories/anton-abyzov/persi-site/scripts/, .specweave/increments/1738-persi-dev-site/reports/ | Test: cd repositories/anton-abyzov/persi-site && node scripts/gates.mjs
+- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/persi-site/scripts/, .specweave/increments/1738-persi-dev-site/reports/ | Test: cd repositories/anton-abyzov/persi-site && node scripts/gates.mjs
 
 ### T-07 Port the scroll home from the design source
-- AC: AC-10 | Files: repositories/anton-abyzov/persi-site/src/content/home.ts, repositories/anton-abyzov/persi-site/src/islands/, repositories/anton-abyzov/persi-site/public/layers/ | Test: cd repositories/anton-abyzov/persi-site && npm run build && node scripts/gates.mjs
+- AC: AC-05, AC-06, AC-08 | Files: repositories/anton-abyzov/persi-site/src/home/, repositories/anton-abyzov/persi-site/src/views/, repositories/anton-abyzov/persi-site/src/app/, repositories/anton-abyzov/persi-site/src/islands/, repositories/anton-abyzov/persi-site/public/home/, repositories/anton-abyzov/persi-site/public/brand/, repositories/anton-abyzov/persi-site/public/icons/, repositories/anton-abyzov/persi-site/scripts/ | Test: cd repositories/anton-abyzov/persi-site && npm test && npm run build && node scripts/gates.mjs
 
 ### T-08 PR, review round and merge
-- AC: AC-13 | Files: repositories/anton-abyzov/persi-site/ | Test: GH_TOKEN="$(gh auth token --user anton-abyzov)" gh pr view --repo anton-abyzov/persi-site --json state,statusCheckRollup
+- AC: AC-01 | Files: repositories/anton-abyzov/persi-site/ | Test: GH_TOKEN="$(gh auth token --user anton-abyzov)" gh pr view --repo anton-abyzov/persi-site --json state,statusCheckRollup
+
+### T-09 Light and dark themes on every page
+- AC: AC-04 | Files: repositories/anton-abyzov/persi-site/src/site/theme.ts, repositories/anton-abyzov/persi-site/src/components/, repositories/anton-abyzov/persi-site/src/styles/persi.css, repositories/anton-abyzov/persi-site/scripts/gates.mjs | Test: cd repositories/anton-abyzov/persi-site && npm test && node scripts/gates.mjs

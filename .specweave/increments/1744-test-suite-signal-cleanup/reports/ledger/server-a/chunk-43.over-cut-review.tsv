@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/RunFinalizationService.test.ts		finishes when the workspace refresh fails	1	delete	duplicate	Refresh is forked, so its failure cannot fail finalize; any change that would (inline refresh) also hangs the kept timeout test	apps/server/src/orchestration-v2/RunFinalizationService.test.ts ::  > finishes without waiting for a workspace refresh that never returns

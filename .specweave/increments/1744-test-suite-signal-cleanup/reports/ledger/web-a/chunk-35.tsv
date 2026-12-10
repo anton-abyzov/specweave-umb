@@ -1,0 +1,2 @@
+apps/web/src/components/studio/HandoffFolderCopy.test.tsx		does not promise to wait for idle work before transferring context	1	delete	copy-style	Asserts a label is absent; the removed wording is not a behaviour anyone relies on	
+apps/web/src/components/studio/HandoffFolderCopy.test.tsx		says the window can close while copying and Stop copy stops it	1	delete	duplicate	Same close hint and Stop copy button are asserted in the dialog footer test	keeps live actions in the real dialog footer through measurement, preview, apply and completion

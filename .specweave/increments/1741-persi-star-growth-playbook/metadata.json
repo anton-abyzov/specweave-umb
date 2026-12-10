@@ -1,0 +1,17 @@
+{
+  "id": "1741-persi-star-growth-playbook",
+  "uuid": "768723c9-f21a-4ded-b923-712373e3f0e7",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T18:58:43.146Z",
+  "updated": "2026-12-09T19:57:51.943Z",
+  "lastActivity": "2026-12-09T19:57:51.943Z",
+  "title": "Persi star growth: follow the Orca and bb playbook, with a dated launch plan",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site",
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

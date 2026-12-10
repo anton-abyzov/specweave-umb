@@ -1,0 +1,3 @@
+apps/web/src/components/settings/KeybindingsSettings.logic.test.ts	KeybindingsSettings.logic	captures %s without a modifier	1/row2	delete	each-row	Tab and F5 take the same branch as the plain k row.	1/row1
+apps/web/src/components/settings/KeybindingsSettings.logic.test.ts	KeybindingsSettings.logic	captures %s without a modifier	1/row3	delete	each-row	Tab and F5 take the same branch as the plain k row.	1/row1
+apps/web/src/components/settings/machineDifference.logic.test.ts	machine value groups (1709)	keeps array order in the identity	1	delete	duplicate	Same distinct-identity branch as the values-that-read-alike case.	machineDifference.logic.test.ts: tells apart two values that read the same

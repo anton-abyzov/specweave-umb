@@ -1,15 +1,18 @@
 {
   "id": "1737-open-decisions-survive-turns",
   "uuid": "bd52730e-8f87-4051-b91c-f6c91d4751b5",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T17:43:31.015Z",
-  "updated": "2026-12-09T18:38:15.156Z",
-  "lastActivity": "2026-12-09T18:38:15.156Z",
+  "updated": "2026-12-09T19:08:44.098Z",
+  "lastActivity": "2026-12-09T19:08:44.098Z",
   "title": "Open decisions survive turns that do not answer them",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-09T19:08:44.096Z",
+  "approvedAt": "2026-12-09T19:08:44.098Z"
 }

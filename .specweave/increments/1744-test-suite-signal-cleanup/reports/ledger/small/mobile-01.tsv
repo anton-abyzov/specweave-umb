@@ -1,0 +1,2 @@
+apps/mobile/scripts/generate-uniwind-themes.test.ts	generate mobile Uniwind themes	registers every custom palette for both appearances	1	delete	trivial	Mirrors the exported theme-name constant; stale outputs are caught by the committed-outputs test	keeps the committed outputs current
+apps/mobile/scripts/generate-uniwind-themes.test.ts	generate mobile Uniwind themes	keeps the default runtime bridge and generated CSS on the same palette	1	trim	copy-style	Drop the four literal hex assertions; keep the bridge-equals-palette and same-keys checks	

@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+packages/shared/src/usageRange.test.ts	customRangeProblem	accepts a range ending today	1	delete	trivial	Accepts a valid range; the cap case accepts one too	allows exactly the cap and rejects one day more
+packages/shared/src/usageRange.test.ts	labels and restore	labels a range in this year without the year	1	delete	copy-style	Date range label wording	
+packages/shared/src/usageRunOut.test.ts	runOutWarningText	phrases a pace warning and a reached limit	1	delete	copy-style	Wording of the two warning sentences	
+packages/shared/src/usageOutsideEstimate.test.ts	estimateOutside	counts every reset of a regular schedule once, whenever its reset time is told	1	fix		Runs about 5,000 generated series and takes 13 s; times out at the 5 s default under load. Cut the seed count	

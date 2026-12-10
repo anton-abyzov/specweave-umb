@@ -1,0 +1,19 @@
+{
+  "id": "1743-watch-live-voice-choice",
+  "uuid": "f77b76dd-0cfa-4981-b06e-9738543a2f54",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-07T19:44:16.222Z",
+  "updated": "2026-12-09T17:11:53.470Z",
+  "lastActivity": "2026-12-09T17:11:53.470Z",
+  "title": "Apple Watch live voice with a choice of natural voices, ElevenLabs included",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-09T17:11:53.467Z",
+  "approvedAt": "2026-12-09T17:11:53.470Z",
+  "previousIds": [
+    "1705-watch-live-voice-choice",
+    "1736-watch-live-voice-choice"
+  ]
+}

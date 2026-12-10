@@ -1,0 +1,2 @@
+apps/web/src/components/cloud/CloudEnvironmentConnectList.test.tsx	cloud environment offline reasons	tells the user to update a computer whose idle tunnel was removed	1	delete	copy-style	Asserts offline wording and a released-tunnel message string; no gate or state logic.	
+apps/web/src/components/cloud/CloudEnvironmentConnectList.test.tsx	adding Connect to a machine saved another way	says Connect is another way in that leaves agents alone	1	delete	copy-style	Only asserts toast title and description wording; the add-route call itself is not checked.	

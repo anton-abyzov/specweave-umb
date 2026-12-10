@@ -1,0 +1,18 @@
+{
+  "id": "1751-persi-mobile-app-rebrand",
+  "uuid": "5418441d-34a7-41be-8760-0b40a1087508",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T20:07:34.214Z",
+  "updated": "2026-12-10T06:28:56.292Z",
+  "lastActivity": "2026-12-10T06:28:56.292Z",
+  "title": "Persi mobile apps: rename the iPhone and Android apps and their store listings",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-10T06:28:56.289Z",
+  "approvedAt": "2026-12-10T06:28:56.292Z"
+}

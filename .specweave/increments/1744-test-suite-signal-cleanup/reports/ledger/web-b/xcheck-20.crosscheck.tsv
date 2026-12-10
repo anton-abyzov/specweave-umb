@@ -1,0 +1,3 @@
+96-studio	apps/web/src/studio/addToMachine.test.ts	refuses %s with a numbered suggestion (row3 unreadable)	unreadable is its own switch arm in destinationPlan and the refusal guards writing into a folder; not the same branch as not-repository
+98-studio	apps/web/src/studio/duplicateProjectLink.test.ts	offers each of three unlinked copies in turn, naming the ones that wait	the merged-row path (sameRow, more list, dismiss-then-next) is only exercised here; the named twin is the group-layer path
+99-studio	apps/web/src/studio/folderCopy.test.ts	lists repositories that can clone from origin	cloneableRows picks which rows the handoff folder copy clones; files-kind exclusion has no other test (named twin is undecidedRows)

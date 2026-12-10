@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/pullRequest/BitbucketPullRequestProvider.test.ts	bitbucketViewerPermissions	treats an author with read access as any other reader, which is all Bitbucket says	1	delete	duplicate	Same input and same actions assertion as the read-only test.	keeps merge from credentials that can only read the repository
+apps/server/src/pullRequest/BitbucketPullRequestApi.test.ts	BitbucketPullRequestApi.layer	leaves out the half of the pull request it was not asked about	1	delete	duplicate	Description mapping is asserted by the both-fields test; JSON.stringify already drops undefined title.	writes both fields when both were rewritten

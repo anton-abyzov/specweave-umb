@@ -1,0 +1,146 @@
+{
+  "base": "http://localhost:4310",
+  "date": "2026-12-09T18:18:31.602Z",
+  "lighthouse": [
+    {
+      "page": "/",
+      "form": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.9 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/",
+      "form": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.2 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/compare/orca/",
+      "form": "mobile",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.9 s",
+      "cls": "0.001",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/compare/orca/",
+      "form": "desktop",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.2 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "width": 1440,
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/compare/orca/",
+      "width": 1440,
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/download/",
+      "width": 1440,
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/compare/orca/",
+      "width": 390,
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/download/",
+      "width": 390,
+      "errors": [],
+      "horizontalOverflow": 0
+    }
+  ],
+  "firstLoad": [
+    {
+      "route": "/",
+      "firstLoadScripts": 7,
+      "firstLoadKb": 145,
+      "gsap": {
+        "loadedAfterLoadEvent": true,
+        "kb": 27.9
+      }
+    },
+    {
+      "route": "/compare/orca/",
+      "firstLoadScripts": 7,
+      "firstLoadKb": 145,
+      "gsap": "not loaded"
+    },
+    {
+      "route": "/download/",
+      "firstLoadScripts": 7,
+      "firstLoadKb": 145,
+      "gsap": "not loaded"
+    }
+  ],
+  "noJs": {
+    "words": 1589,
+    "headings": 12,
+    "orbitMarks": 7
+  },
+  "reducedMotion": {
+    "gsapFetched": false,
+    "layersMoved": false,
+    "hiddenSections": []
+  },
+  "failures": []
+}

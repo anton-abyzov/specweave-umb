@@ -1,0 +1,13 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+packages/shared/src/threadLifecycleLabels.test.ts		*	1	delete	copy-style	Three button labels and a shortcut name	
+packages/shared/src/toolActivity.test.ts	toolActivity	normalizes command tools to a stable ran-command label	1	delete	copy-style	Label wording for a command row	
+packages/shared/src/toolActivity.test.ts	toolActivity	drops duplicated generic read-file detail when no path is available	1	delete	copy-style	Label wording for a read with no path	uses structured file paths for read-file tools when available
+packages/shared/src/toolActivity.test.ts	toolActivity	keeps bare filenames from explicit path fields	1	delete	trivial	Returns the path field it was given	
+packages/shared/src/updatePause.test.ts	updatePauseOffReason	names the machine and the setting, and says it is not a blocker	1	delete	copy-style	Wording of a status sentence	
+packages/shared/src/usageFormat.test.ts	hourly usage formatting	formats rolling instants in the requested time zone	1	delete	copy-style	Hour and date wording; the zone and fall-back cases format the same way	keeps requested zones separate when formatting repeated calls
+packages/shared/src/threadReport.test.ts	thread report helpers	counts words	1	delete	trivial	Counts five words	
+packages/shared/src/threadReport.test.ts	findSquashedText	tells the sender what to fix, quoting what it wrote	1	delete	copy-style	Wording of the fix-it message	finds a report whose words run together
+packages/shared/src/threadModelIdentity.test.ts	launchFallbackAfterMove	gives null or undefined back for a thread that stands in for nothing	1	delete	trivial	Null in, null out	
+packages/shared/src/toolOutput.test.ts	compactDynamicToolOutput	stops looking for a studio-code failure at the same bounds as the result read	1	fix		Ends with a 1 s wall-clock assertion; needs a node count instead	
+packages/shared/src/usageLimitForecast.test.ts	formatBurnPerHour	keeps one decimal under ten	1	delete	copy-style	Decimal places of a rate label	
+packages/shared/src/toolOutput.test.ts	sliceTextPage	joins every page back to the exact text, emoji and multibyte characters on boundaries	1	fix		Pages 5,000 repeats at six budgets in both directions and takes 12 s; times out at the 5 s default under load	

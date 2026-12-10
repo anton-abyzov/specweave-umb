@@ -1,0 +1,1 @@
+29-components-github	apps/web/src/components/github/StarOnGitHub.test.tsx	remembers when the first-run link is dismissed	Only test that the Hide click writes starOnGitHubDismissed to client settings (settings write); the notice hook test does not cover the Link button.

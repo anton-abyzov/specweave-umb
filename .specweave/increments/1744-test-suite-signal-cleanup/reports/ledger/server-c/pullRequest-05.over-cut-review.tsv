@@ -1,0 +1,9 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/pullRequest/azureDevOpsDiff.test.ts	a file Azure names something a patch header cannot carry plainly	quotes the names a rename states, which carry no side letter	1	delete	exotic-edge	Rename of a file whose name holds a tab; quoting is shared helper already covered by the header round-trip test	
+apps/server/src/pullRequest/azureDevOpsPullRequestJson.test.ts	decodePullRequestListJson	reads the %s merge status as %s	1/row3	delete	each-row	rejectedByPolicy takes the same case group as conflicts	1/row2
+apps/server/src/pullRequest/azureDevOpsPullRequestJson.test.ts	decodePullRequestListJson	reads the %s merge status as %s	1/row5	delete	each-row	notSet takes the same default branch as queued	1/row4
+apps/server/src/pullRequest/bitbucketDiffRevisions.test.ts	parseDiffFileRevisions	splits a header whose paths contain the separator, by the sides agreeing	1	delete	exotic-edge	A path containing " b/" is rare; the space-in-name split case covers the agreeing-sides rule	
+apps/server/src/pullRequest/bitbucketPullRequestJson.test.ts	decodePullRequestPageJson	reads the %s state as %s	1/row3	delete	each-row	SUPERSEDED takes the same case group as DECLINED	1/row2
+apps/server/src/pullRequest/bitbucketPullRequestJson.test.ts	decodePullRequestPageJson	reads the %s state as %s	1/row5	delete	each-row	something new takes the same default branch as OPEN	1/row4
+apps/server/src/pullRequest/gitHubCheckFailureLog.test.ts	parseGitHubActionsJobUrl	matches an Enterprise host	1	delete	duplicate	Same host comparison branch as the github.com job URL case	reads the run and job from an Actions job URL
+apps/server/src/pullRequest/azureDevOpsDiff.test.ts	a file Azure names something a patch header cannot carry plainly	quotes the sides of the one line a binary file gets	1	delete	exotic-edge	Binary file whose name holds a tab; same shared quoting helper covered elsewhere	

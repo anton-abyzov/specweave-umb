@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/scheduledTasks/Schedule.test.ts	scheduled task schedule calculation	treats %s and %s as the same fixed-time schedule	1/row2	delete	each-row	Row 09:00 vs 9:00 is the mirror of row 1 and takes the same parseTimeOfDay comparison branch.	1/row1
+apps/server/src/scheduledTasks/ScheduledTaskCheck.test.ts	isModelPinned	pins only a routine set to use a specific model	1	delete	trivial	isModelPinned is a one-line task.modelPinned === true check with no other branch.	

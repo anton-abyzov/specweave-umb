@@ -1,0 +1,74 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+packages/shared/src/favicon.test.ts	toolActivityFaviconUrl	selects site-owned light and dark variants without filtering full-color icons	1	delete	copy-style	Picks a themed favicon variant for one site; icon polish	
+packages/shared/src/favicon.test.ts	toolActivityFaviconUrl	prefers a provider-supplied dark favicon	1	delete	copy-style	Dark-mode icon choice; icon polish	
+packages/shared/src/favicon.test.ts	toolActivityFaviconUrl	accepts provider-supplied image URLs but rejects extension URLs	1	delete	exotic-edge	Extension favicon URLs fall back to the page favicon; harmless	
+packages/shared/src/filePreview.test.ts	workspace file previews	recognizes browser preview path %s	1/row2	delete	each-row	Same endsWith check as report.html and the literal ? row	recognizes browser preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	recognizes browser preview path %s	1/row3	delete	each-row	Same endsWith check as report.html and the literal ? row	recognizes browser preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	recognizes image preview path %s	1/row3	delete	each-row	Same extension-list endsWith check as icon.png, photo.JPEG and image.avif	recognizes image preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	recognizes image preview path %s	1/row4	delete	each-row	Same extension-list endsWith check as icon.png, photo.JPEG and image.avif	recognizes image preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	recognizes image preview path %s	1/row5	delete	each-row	Same extension-list endsWith check as icon.png, photo.JPEG and image.avif	recognizes image preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	recognizes image preview path %s	1/row6	delete	each-row	Same extension-list endsWith check as icon.png, photo.JPEG and image.avif	recognizes image preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	recognizes image preview path %s	1/row7	delete	each-row	Same extension-list endsWith check as icon.png, photo.JPEG and image.avif	recognizes image preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	rejects non-preview path %s	1/row1	delete	each-row	Same no-suffix-match branch as image.png.ts and image%2Epng	rejects non-preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	rejects non-preview path %s	1/row2	delete	each-row	Same no-suffix-match branch as image.png.ts and image%2Epng	rejects non-preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	rejects non-preview path %s	1/row4	delete	each-row	Same no-suffix-match branch as image.png.ts and image%2Epng	rejects non-preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	rejects non-preview path %s	1/row5	delete	each-row	Same no-suffix-match branch as image.png.ts and image%2Epng	rejects non-preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	rejects non-preview path %s	1/row6	delete	each-row	Same no-suffix-match branch as image.png.ts and image%2Epng	rejects non-preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	rejects non-preview path %s	1/row7	delete	each-row	Same no-suffix-match branch as image.png.ts and image%2Epng	rejects non-preview path %s
+packages/shared/src/filePreview.test.ts	workspace file previews	rejects non-preview path %s	1/row8	delete	each-row	Same no-suffix-match branch as image.png.ts and image%2Epng	rejects non-preview path %s
+packages/shared/src/filePreview.test.ts	media path parsing	classifies the decoded pathname of %s	1/row2	delete	each-row	Same URL or decode branch as a kept row	classifies the decoded pathname of %s
+packages/shared/src/filePreview.test.ts	media path parsing	classifies the decoded pathname of %s	1/row3	delete	each-row	Same URL or decode branch as a kept row	classifies the decoded pathname of %s
+packages/shared/src/filePreview.test.ts	media path parsing	classifies the decoded pathname of %s	1/row5	delete	each-row	Same URL or decode branch as a kept row	classifies the decoded pathname of %s
+packages/shared/src/filePreview.test.ts	media path parsing	classifies the decoded pathname of %s	1/row7	delete	each-row	Same URL or decode branch as a kept row	classifies the decoded pathname of %s
+packages/shared/src/filePreview.test.ts	media path parsing	distinguishes authored URLs from literal filenames in %s	1/row2	delete	each-row	Same branch as the row above it	distinguishes authored URLs from literal filenames in %s
+packages/shared/src/filePreview.test.ts	media path parsing	distinguishes authored URLs from literal filenames in %s	1/row4	delete	each-row	Same branch as the row above it	distinguishes authored URLs from literal filenames in %s
+packages/shared/src/filePreview.test.ts	attachment preview classification	classifies %s (%s) as %s	1/row3	delete	each-row	Same generic-type extension-list branch as example.json	classifies %s (%s) as %s
+packages/shared/src/filePreview.test.ts	attachment preview classification	classifies %s (%s) as %s	1/row4	delete	each-row	Same declared-pdf branch as misleading.json	classifies %s (%s) as %s
+packages/shared/src/filePreview.test.ts	attachment preview classification	classifies %s (%s) as %s	1/row8	delete	each-row	Same declared-unsupported branch as misleading.pdf	classifies %s (%s) as %s
+packages/shared/src/filePreview.test.ts	host text previews	serves %s as plain text	1/row2	delete	each-row	Same allowlist hit as .md and .EXCALIDRAW	serves %s as plain text
+packages/shared/src/filePreview.test.ts	host text previews	serves %s as plain text	1/row3	delete	each-row	Same allowlist hit as .md and .EXCALIDRAW	serves %s as plain text
+packages/shared/src/fullResetReminders.test.ts	fullResetHint	says it gives back little under 20% used	1	delete	copy-style	Hint wording for one usage band	
+packages/shared/src/fullResetReminders.test.ts	fullResetHint	says nothing without a weekly reading	1	delete	trivial	Null in, null out	
+packages/shared/src/fullResetReminders.test.ts	fullResetReminderText	names the stage, the expiry and the hint, and never an email	1	delete	copy-style	Notification title and body wording; the email check asserts a field the function never reads	
+packages/shared/src/git.test.ts	applyGitStatusStreamEvent	treats a remote-only update as a repository when local state is missing	1	delete	exotic-edge	Remote status arriving before local status; the panel fills in on the next local event	
+packages/shared/src/git.test.ts	formatGeneratedBranchName	joins static prefix %s with one slash	1/row1	delete	each-row	Same join as the studio/ row	joins static prefix %s with one slash
+packages/shared/src/git.test.ts	formatGeneratedBranchName	normalizes invalid static prefix %s	1/row2	delete	each-row	Same per-segment sanitizing as the release..candidate row	normalizes invalid static prefix %s
+packages/shared/src/git.test.ts	formatGeneratedBranchName	normalizes invalid static prefix %s	1/row4	delete	each-row	Same per-segment sanitizing as the release..candidate row	normalizes invalid static prefix %s
+packages/shared/src/git.test.ts	formatGeneratedBranchName	caps the descriptive part at 5 words and 40 characters, outside any prefix	1	delete	copy-style	Branch name length threshold	
+packages/shared/src/githubMedia.test.ts	githubMediaFileName	keeps a segment that does not decode	1	delete	exotic-edge	Invalid percent sequences in a GitHub media file name	
+packages/shared/src/githubMedia.test.ts	githubMediaFileName	falls back to a fixed name when nothing is left	1	delete	trivial	Empty name gets a constant	
+packages/shared/src/htmlRender.test.ts	injectHtmlRenderBootstrap	keeps the bootstrap outside %s content	1/row2	delete	each-row	Same raw-text skip as textarea and plaintext	keeps the bootstrap outside %s content
+packages/shared/src/htmlRender.test.ts	injectHtmlRenderBootstrap	keeps the bootstrap outside %s content	1/row3	delete	each-row	Same raw-text skip as textarea and plaintext	keeps the bootstrap outside %s content
+packages/shared/src/htmlRender.test.ts	injectHtmlRenderBootstrap	keeps the bootstrap outside %s content	1/row4	delete	each-row	Same raw-text skip as textarea and plaintext	keeps the bootstrap outside %s content
+packages/shared/src/htmlRender.test.ts	injectHtmlRenderBootstrap	keeps the bootstrap outside %s content	1/row5	delete	each-row	Same raw-text skip as textarea and plaintext	keeps the bootstrap outside %s content
+packages/shared/src/htmlRender.test.ts	injectHtmlRenderBootstrap	keeps the bootstrap outside %s content	1/row6	delete	each-row	Same raw-text skip as textarea and plaintext	keeps the bootstrap outside %s content
+packages/shared/src/htmlRender.test.ts	injectHtmlRenderBootstrap	keeps the bootstrap outside %s content	1/row7	delete	each-row	Same raw-text skip as textarea and plaintext	keeps the bootstrap outside %s content
+packages/shared/src/htmlRender.test.ts	injectHtmlRenderBootstrap	keeps the bootstrap outside inert template content: %s	1/row2	delete	each-row	Nested template in agent HTML; same skip as the single template row	keeps the bootstrap outside inert template content: %s
+packages/shared/src/htmlRender.test.ts	htmlRenderThemeMessage	is an MCP Apps host-context-changed notification carrying the theme variables	1	delete	trivial	Wraps theme variables in a constant envelope; no branch	
+packages/shared/src/htmlRender.test.ts	show_visual references and pages	sizes an unmeasured visual modestly until the page reports its height	1	delete	copy-style	Default frame height for a visual	
+packages/shared/src/htmlRender.test.ts	htmlRenderFrameHeight	takes the taller layout when a breakpoint falls between measured widths	1	delete	duplicate	Same taller-neighbour interpolation	takes the taller neighbor between measured widths and holds the ends
+packages/shared/src/htmlRender.test.ts	HTML_RENDER_EXACT_COPY_SCRIPT	leaves a copy that is already exact to the browser	1	delete	trivial	No-op branch: nothing to rewrite	
+packages/shared/src/htmlRender.test.ts	injectHtmlRenderBootstrap on unclosed tags	injects 200 KB of %j in under 50 ms	1	fix		Wall-clock 50 ms budget on shared CI; assert a linear step count or use a generous bound	
+packages/shared/src/htmlRender.test.ts	injectHtmlRenderBootstrap on unclosed tags	still finds the page's own charset and viewport	1	delete	duplicate	Same no-duplicate charset and viewport check	wraps fragments without a head and keeps existing meta tags
+packages/shared/src/htmlRender.test.ts	stage pages	still leaves no fragment on a page that has none of its own	1	delete	duplicate	Same fragment rewrite with an empty own fragment	keeps the page's own fragment after reading the theme
+packages/shared/src/htmlRender.test.ts	stage pages	reads a page's head front to back, as a browser does	1	fix		Three wall-clock budgets (500 ms, 1,000 ms) inside; replace with a step count or drop the timing	
+packages/shared/src/image.test.ts	imageMimeType	leaves documents and videos alone	1	delete	duplicate	Declared non-image types return null on the same branch	wins over a misleading picture extension
+packages/shared/src/image.test.ts	legacy attachments	recognizes a picture that was sent before pictures were typed by content	1	delete	duplicate	Same untyped-name fallback with the same inputs	recognizes a picture the file picker left untyped
+packages/shared/src/image.test.ts	a declared non-image type	still falls back when the type is absent or generic	1	delete	duplicate	Identical assertions to the legacy case and the untyped case	recognizes a picture the file picker left untyped
+packages/shared/src/imageDimensions.test.ts	readImageDimensions	steps over standalone TEM and restart markers	1	delete	exotic-edge	TEM and RST markers before the frame header almost never occur	
+packages/shared/src/logging.test.ts	RotatingFileSink	reports invalid $option configuration structurally	1	delete	trivial	Constructor guard on internal constants and its message wording	
+packages/shared/src/logging.test.ts	RotatingFileSink	preserves directory initialization failures	1	delete	trivial	Checks the operation tag on a wrapped error; no caller branches on it	
+packages/shared/src/logging.test.ts	RotatingFileSink	only treats a missing log file as an empty current size	1	delete	exotic-edge	ENAMETOOLONG on the log path	
+packages/shared/src/logging.test.ts	RotatingFileSink	preserves write failures	1	delete	duplicate	The errno test drives the same EISDIR write failure through the sink	reads the errno code behind a failed write
+packages/shared/src/logging.test.ts	RotatingFileSink	preserves rotation failures without an artificial write wrapper	1	delete	trivial	Checks the operation tag on a wrapped error; no caller branches on it	
+packages/shared/src/logging.test.ts	RotatingFileSink	never reports a rotation failure after successfully appending a chunk	1	delete	one-off-fix	Guards one past ordering bug in diagnostic log rotation	
+packages/shared/src/logging.test.ts	RotatingFileSink	preserves backup pruning failures	1	delete	trivial	Checks the operation tag on a wrapped error; no caller branches on it	
+packages/shared/src/machineNicknames.test.ts	machine nicknames	fits a long computer name into the name field at a word boundary	1	delete	copy-style	Truncation of a suggested display name	
+packages/shared/src/machineNicknames.test.ts	machine nicknames > assignMachineColors	gives every known machine its own color while there are colors left	1	delete	copy-style	Default badge colors	
+packages/shared/src/machineNicknames.test.ts	machine nicknames > assignMachineColors	keeps a chosen color and steps the defaults past it	1	delete	copy-style	Default badge colors around a chosen one	
+packages/shared/src/machineNicknames.test.ts	machine nicknames > assignMachineColors	includes machines known only by their nickname	1	delete	copy-style	Default badge color for a nickname-only machine	
+packages/shared/src/machineShortLabel.test.ts	machine short labels	keeps a short name as it is and abbreviates a long one	1	delete	copy-style	Badge abbreviation format	
+packages/shared/src/machineShortLabel.test.ts	machine short labels	picks one machine's label around the labels already showing	1	delete	duplicate	Same chosen-label and collision steps	steps aside for a label someone chose and for a short name
+packages/shared/src/machineShortLabel.test.ts	machine short labels	folds the same way whatever the device's locale	1	delete	exotic-edge	Turkish-locale case folding of a badge label	
+packages/shared/src/machineShortLabel.test.ts	machine short labels	counts visible characters, so an accent written apart is one	1	delete	exotic-edge	Decomposed accents in a machine name	
+packages/shared/src/machineShortLabel.test.ts	machine short labels	always has at least two characters	1	delete	copy-style	Minimum badge length	

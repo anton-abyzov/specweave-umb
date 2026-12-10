@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/ProjectMutation.test.ts		refuses a project.update that would move the folder	1	trim	copy-style	Drop wording asserts on failure.detail at lines 162-164; keep error class, reason and no-write check	
+apps/server/src/project/ProjectRepositoryNote.test.ts	a remote worker's brief	names each repository's remote and leaves where to clone to the worker	1	trim	copy-style	Drop the brief wording assert at line 145; keep the remote URL assert	

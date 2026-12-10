@@ -1,0 +1,8 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/mcp/delegatedRuntimeMode.test.ts	delegatedRuntimeModeWarning	falls back to a generic provider name	1	delete	copy-style	Asserts the fallback provider name wording in a warning	
+apps/server/src/mcp/delegatedRuntimeMode.test.ts	joinLaunchWarnings	keeps every warning and drops missing ones	1	delete	trivial	filter and join with no branch worth guarding	
+apps/server/src/mcp/threadNotFoundHint.test.ts		keeps the original answer for an exact ID whose thread was deleted	1	delete	duplicate	Same getThreadShell !== null early return as the existing-thread case	keeps the original answer when a thread with that ID exists here
+apps/server/src/mcp/threadNotFoundHint.test.ts		a mangled coordinator ID gets the plain copy-exactly answer	1	delete	heuristic	Asserts the default hint wording for an agent; nothing relies on the exact text	
+apps/server/src/mcp/threadNotFoundHint.test.ts		explains a coordinator ID with no thread here, without claiming it is right	1	trim	copy-style	Drop wording asserts at lines 132, 133, 136, 137, 141; keep 131 code, 134 branch marker, 139 and 140 machine label	
+apps/server/src/mcp/threadOrigin.test.ts	launchOriginOf	keeps a long client name to a badge-sized label	1	delete	copy-style	Truncation threshold of a badge label; the 80-char cut is also asserted in the project name case	
+apps/server/src/mcp/toolkits/chrome/cloudDeleteApproval.test.ts	cloudDeleteApproval	names the button, the host, the action and the machine on the card	1	trim	copy-style	Drop line 128 (exact header wording); keep the id, host, machine and option label asserts	

@@ -1,0 +1,1 @@
+57-components-sidebar	apps/web/src/components/sidebar/SidebarRestartToUpdate.test.tsx	asks in general terms when the service cannot say what runs	Only case asserting the interrupt-running-tasks confirm gate appears when the service look fails; the kept sibling installs without a dialog host.

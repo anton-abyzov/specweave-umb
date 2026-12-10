@@ -1,0 +1,1 @@
+apps/mobile/src/features/updates/app-updates.test.ts	registerHiddenUpdateTap	unlocks the manual check on the fifth tap	1	delete	trivial	counter increments to 5 and resets; no branch beyond the threshold constant	

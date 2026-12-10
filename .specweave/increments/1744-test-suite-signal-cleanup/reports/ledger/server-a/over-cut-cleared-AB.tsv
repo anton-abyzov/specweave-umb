@@ -1,0 +1,183 @@
+file	describe_path	title	occurrence
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.limitReply.test.ts	AcpAdapterV2 limit replies	completes a turn whose reply only talks about quotas	1
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.permissionOptions.test.ts		*	1
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.stopReason.test.ts	AcpAdapterV2 unfinished stop reasons	completes a turn that ended normally	1
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	AcpAdapterV2	accepts only taskkill exit code zero as successful tree termination	1
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	AcpAdapterV2	finalizes a settled turn held open for background work when interrupted	1
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	AcpAdapterV2	projects once when root-session then child-session complete the same carryover subagent	1
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	acpPostSettleContinuationOfferEvidence	does not offer filtered monitor chatter	1
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	acpPostSettleMonitorPromptShouldSuppress	suppresses running monitor prompts but not terminal notices	1
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	acpPostSettleWakeEvidence	accepts assistant text and tool updates as wake evidence	1
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	acpToolCallDiffPatch	drops the patch for a rewrite too large to diff cheaply	1
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	acpToolCallDiffPatch	keeps the ACP v2 patch text as sent	1
+apps/server/src/orchestration-v2/Adapters/AcpRegistryAdapterV2.devinPlan.test.ts	ACP registry permission answers	a locally installed Devin (%s) never answers with the bypass option	1
+apps/server/src/orchestration-v2/Adapters/AcpRegistryAdapterV2.test.ts	AcpRegistryAdapterV2	is registered as a generic provider driver with schema defaults	1
+apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.test.ts	AntigravityAdapterV2 flavor	maps runtime modes to the agent's native permission modes	1
+apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.test.ts	AntigravityAdapterV2 flavor	routes interaction_* permission requests to the question card	1
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	ClaudeAdapterV2 MCP query overrides	pre-approves all studio-code tools when attaching an MCP session without an allowlist	1
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	ClaudeAdapterV2 MCP query overrides	pre-approves only read-only studio-code tools in a read-only sandbox without an allowlist	1
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	ClaudeAdapterV2 background wake turns	classifies the current Claude API status %s after rate-limit evidence	1/row3
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	ClaudeAdapterV2 background wake turns	clears the roster when a turn fails	1
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	ClaudeAdapterV2 background wake turns	preserves native tool non-execution metadata %s without inferring a denial from text	1/row3
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	ClaudeAdapterV2 background wake turns	releases held frames before the notification that first names the tool use	1
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	ClaudeAdapterV2 background wake turns	stops like a usage limit when the API key's account has no credits left	1
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	ClaudeAdapterV2 background wake turns	titles Claude reads, searches, and skills on tool completion	1
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	ClaudeAdapterV2 runtime query policy	requests thinking summaries with resume=%s	1/row2
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	ClaudeAdapterV2 runtime query policy > Claude's own advisor	moves past the limit to the app's advisor and back only under half of it	1
+apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts	ClaudeAdapterV2 runtime query policy > Claude's own advisor	switches Claude's advisor off with the variable	1
+apps/server/src/orchestration-v2/Adapters/ClaudeReadOnlyConnectors.test.ts	claude.ai connectors in read-only Claude sessions	follows the tool list alone	1
+apps/server/src/orchestration-v2/Adapters/ClaudeSubagentModel.test.ts	withInheritedSubagentModel	keeps a subagent model the host already set	1
+apps/server/src/orchestration-v2/Adapters/ClaudeSubagentModel.test.ts	withInheritedSubagentModel	runs every subagent on the thread's model, whatever the Task call or agent file asks	1
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 dynamic tool projection	presents ordinary MCP calls when %s	1
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 file change approvals	lists sorted file operations and renamed paths before the agent's reason	1
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 fork boundary	keeps the rollback-count fallback when the boundary turn has no native ref	1
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 fork boundary	resolves the latest source turn to a native fork boundary without rollback	1
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 fork boundary	resolves the selected provider turn to an inclusive native fork boundary	1
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 post-settle continuation	$name	1
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 post-settle continuation	reads $name child metadata without using the parent model	1/row4
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 post-settle continuation	reads $name child metadata without using the parent model	1/row5
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 post-settle continuation	suppresses a second empty final answer	1
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 process spawning	uses direct execution for native executables	1
+apps/server/src/orchestration-v2/Adapters/CodexShellEnvironment.test.ts	a real Codex shell under inherit = core	drops the process identity without the overrides	1
+apps/server/src/orchestration-v2/Adapters/GrokAdapterV2.test.ts	ACP permission policy	honors explicit on-request approval over full-access runtime mode	1
+apps/server/src/orchestration-v2/Adapters/GrokAdapterV2.test.ts	GrokAdapterV2 capabilities	preserves Grok's rate-limit stop and distinguishes other prompt failures	1
+apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.test.ts	OpenCode2 adapter	gives a resumed session Studio's rules when it was made with others	1
+apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.test.ts	OpenCode2 adapter	logs why reconnecting to a lost event stream gave up	1
+apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.test.ts	OpenCode2 adapter	moves the session when the thread's worktree changed	1
+apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.test.ts	OpenCode2 adapter	starts the next turn once the server no longer runs a timed-out Stop's execution	1
+apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.downgrade.test.ts	OpenCode Task child after a thread is lowered	keeps its own external_directory ask under Full access	1
+apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.test.ts	OpenCodeAdapterV2	does not revive admission when abort wins a pending status lookup	1
+apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.test.ts	OpenCodeAdapterV2	invalidates pending admission before aborting a turn	1
+apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.test.ts	OpenCodeAdapterV2	keeps admission pending after a transient status failure	1
+apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.test.ts	OpenCodeAdapterV2	titles OpenCode reads and searches from their input	1
+apps/server/src/orchestration-v2/Adapters/PiAdapterV2.test.ts	PiAdapterV2	expands every selected $ skill through Pi native skill commands	1
+apps/server/src/orchestration-v2/Adapters/PiAdapterV2.test.ts	PiAdapterV2	leaves /compacted as an ordinary prompt	1
+apps/server/src/orchestration-v2/Adapters/PiAdapterV2.test.ts	PiAdapterV2	persists extension-normalized xAI capacity text for the thread error banner	1
+apps/server/src/orchestration-v2/Adapters/acpLimitReply.test.ts	usage limit replies	reads Copilot's monthly quota reply as a usage limit	1
+apps/server/src/orchestration-v2/Adapters/acpTrackedPermission.test.ts	withTrackedPermissionToolCall	returns the request unchanged without a tracked tool call	1
+apps/server/src/orchestration-v2/Adapters/codexFileChanges.test.ts	Codex file change projection	does not truncate the structured list when an approval has more than 20 files	1
+apps/server/src/orchestration-v2/Adapters/codexFileChanges.test.ts	Codex file change projection	heads a delete's plain content as an all-deleted file	1
+apps/server/src/orchestration-v2/Adapters/codexFileChanges.test.ts	Codex file change projection	heads a move with rename lines from the old path to the destination	1
+apps/server/src/orchestration-v2/Adapters/codexFileChanges.test.ts	Codex file change projection	heads an add's plain content as an all-added new file	1
+apps/server/src/orchestration-v2/Adapters/codexFileChanges.test.ts	Codex file change projection	rejects an unknown operation instead of returning a misleading partial list	1
+apps/server/src/orchestration-v2/Adapters/codexSubscriptionReplacement.test.ts	codexSubscriptionReplacement	replaces a process opened on a known subscription once another is read	1
+apps/server/src/orchestration-v2/Adapters/cursorFailure.test.ts	cursorFailure	keeps a thrown SDK error's message, code and retryable flag	1
+apps/server/src/orchestration-v2/Adapters/cursorFailure.test.ts	cursorFailure	names the model when Cursor rejects it at turn start	1
+apps/server/src/orchestration-v2/Adapters/cursorFailure.test.ts	cursorFailure	passes other configuration errors through unchanged	1
+apps/server/src/orchestration-v2/Adapters/cursorFailure.test.ts	cursorFailure	shows Cursor's own run error text and classifies a usage stop	1
+apps/server/src/orchestration-v2/AttachmentClaims.test.ts	AttachmentClaims	passes already-claimed attachments through untouched	1
+apps/server/src/orchestration-v2/CheckpointRollbackService.test.ts		rewinds safely with %s	1/row5
+apps/server/src/orchestration-v2/ChildContinuationContext.test.ts	native child context ownership	preserves the delivery boundary for %s	1
+apps/server/src/orchestration-v2/ChildContinuationReview.test.ts	r5 review reproductions	F2: no envelope exceeds the budget it was given	1
+apps/server/src/orchestration-v2/ContextOverflowRecoveryWorker.test.ts	contextRecoveryStep	ignores failures that are not about context	1
+apps/server/src/orchestration-v2/ContextOverflowRecoveryWorker.test.ts	isContextRecoveryCandidate	caps recoveries per thread	1
+apps/server/src/orchestration-v2/ContextOverflowRecoveryWorker.test.ts	isContextRecoveryCandidate	reads native compaction from the provider's slash commands	1
+apps/server/src/orchestration-v2/GrokOrchestratorV2.live.test.ts		*	1
+apps/server/src/orchestration-v2/InactiveThreadArchive.test.ts		protects %s	1
+apps/server/src/orchestration-v2/InactiveThreadArchive.test.ts		the cap protects %s	1
+apps/server/src/orchestration-v2/InactiveThreadArchive.test.ts		the cap protects a provider-native subagent that is %s	1
+apps/server/src/orchestration-v2/LostBackgroundWorkWake.test.ts		keeps a roster while its open session reports live work	1
+apps/server/src/orchestration-v2/MachineLimitHandoff.test.ts	limit handoff in the fallback sweep	never moves a thread the user stopped	1
+apps/server/src/orchestration-v2/Notification.test.ts	notification provenance serialization	retains remote thread identities and PR URLs through the wire schema	1
+apps/server/src/orchestration-v2/Orchestrator.migration.test.ts		links and unlinks a pull request through thread.metadata.update (#8160)	1
+apps/server/src/orchestration-v2/OrphanedRuns.test.ts		leaves the old finished-answer rule unable to close this orphan	1
+apps/server/src/orchestration-v2/OrphanedRuns.test.ts		needs a session this process holds open to call a run live but silent	1
+apps/server/src/orchestration-v2/ProjectCommands.test.ts	planProjectCommand	records explicit model defaults through metadata updates	1
+apps/server/src/orchestration-v2/ProjectCommands.test.ts	planProjectCommand	rejects a new script ID that cannot have a shortcut: %s	1/row1
+apps/server/src/orchestration-v2/ProjectCommands.test.ts	planProjectCommand	rejects a new script ID that cannot have a shortcut: %s	1/row4
+apps/server/src/orchestration-v2/ProjectionStore.shellSnapshotCache.test.ts	shared shell snapshot for sweeps	keeps serving an idle server's snapshot without scanning again	1
+apps/server/src/orchestration-v2/ProjectionStore.test.ts		memory recovery selection ignores unfinished items from rolled-back runs	1
+apps/server/src/orchestration-v2/ProjectionStore.test.ts		memory recovery selection includes unfinished items from missing runs	1
+apps/server/src/orchestration-v2/ProviderAdapterRegistry.test.ts		closes a partially-created adapter scope immediately on defect	1
+apps/server/src/orchestration-v2/ProviderAdapterRegistry.test.ts		closes a partially-created adapter scope immediately on interruption	1
+apps/server/src/orchestration-v2/ProviderContinuationService.test.ts	ProviderContinuationService	keeps a Grok delegated completion queued instead of restarting active work	1
+apps/server/src/orchestration-v2/ProviderFailure.test.ts		explains unsupported project folder grants wrapped by provider startup	1
+apps/server/src/orchestration-v2/ProviderFallbackWorker.continuation.test.ts	automatic fallback continuation authorization	continues the same assignment on the eligible configured model without another substitution question	1
+apps/server/src/orchestration-v2/ProviderFallbackWorker.idlePreswitch.test.ts	providerLimitStep for an idle thread (1089)	leaves a limit stop on its own steps	1
+apps/server/src/orchestration-v2/ProviderFallbackWorker.preswitchReturn.test.ts	the way back from a usage pre-switch	stays while the original is still at the threshold	1
+apps/server/src/orchestration-v2/ProviderFallbackWorker.test.ts	limitFallbackReturnCommand	leaves a thread a person moved where they put it	1
+apps/server/src/orchestration-v2/ProviderFallbackWorker.unopenable.test.ts	a session that would not open for any other reason	stops a chain of fallback targets that would not open after the hop cap	1
+apps/server/src/orchestration-v2/ProviderFallbackWorker.wayBackSteer.test.ts	a same-driver fallback keeps the selected options > on the coordinator's model after a stale usage read	gives another model or driver its own defaults	1
+apps/server/src/orchestration-v2/ProviderFallbackWorker.wayBackSteer.test.ts	a same-driver fallback keeps the selected options > on the coordinator's model after a stale usage read	keeps effort on the same driver and model	1
+apps/server/src/orchestration-v2/ProviderFallbackWorker.wayBackSteer.test.ts	the way back after a steer or replay	reads the move from the message that started the steered run	1
+apps/server/src/orchestration-v2/ProviderRuntimeRecovery.outage.test.ts		%s interrupts native subagent outages on a %s parent with a %s runless root	1
+apps/server/src/orchestration-v2/ProviderRuntimeRecoveryService.test.ts		leaves durable effects for the worker after runtime reconciliation	1
+apps/server/src/orchestration-v2/ProviderRuntimeRecoveryService.test.ts		terminalizes the linked subagent and node for a stale subagent item on a settled run	1
+apps/server/src/orchestration-v2/ProviderSelectionTransition.test.ts	acpSelectionTransition	allows model changes when the negotiated session can apply them	1
+apps/server/src/orchestration-v2/ProviderSelectionTransition.test.ts	acpSelectionTransition	rejects model changes when the negotiated session cannot apply them	1
+apps/server/src/orchestration-v2/ProviderSessionManager.test.ts		ProviderSessionManagerV2 preserves item identity during eager native session activation	1
+apps/server/src/orchestration-v2/ProviderSessionManager.test.ts		ProviderSessionManagerV2 releases idle sessions without sweeping all sessions	1
+apps/server/src/orchestration-v2/ProviderSessionTransitionPolicy.test.ts		uses portable handoff for incompatible continuation identities	1
+apps/server/src/orchestration-v2/ProviderSwitchService.test.ts		restarts and releases the current session for unsupported in-session model changes	1
+apps/server/src/orchestration-v2/ProviderTurnStartService.test.ts		does not overwrite a run interrupted while its thread loads	1
+apps/server/src/orchestration-v2/ProviderTurnStartService.test.ts		keeps a thread-load failure retryable when terminal persistence fails	1
+apps/server/src/orchestration-v2/ProviderTurnTokenUsage.test.ts		*	1
+apps/server/src/orchestration-v2/RestartBackgroundNote.test.ts		AC-03 includes adapter-discovered loss associated with its source work	1
+apps/server/src/orchestration-v2/RestartContinuation.test.ts		does not continue a start-only run the provider never took (1427)	1
+apps/server/src/orchestration-v2/RestartContinuation.test.ts		does not continue settled root runs with restart-cancelled background work	1
+apps/server/src/orchestration-v2/RestartContinuation.test.ts		names an update continuation so the thread can say so	1
+apps/server/src/orchestration-v2/RunExecutionService.test.ts		does not hold the live stream open for a foreign provider's background item	1
+apps/server/src/orchestration-v2/RunExecutionService.test.ts		omits run_interrupt_result when superseded attempt request is already paired	1
+apps/server/src/orchestration-v2/RunFinalizationService.test.ts		finishes when the workspace refresh fails	1
+apps/server/src/orchestration-v2/ShellSnapshotCache.test.ts		counts writes for sweeps that skip a repeat read	1
+apps/server/src/orchestration-v2/ShellSnapshotCache.test.ts		reads again once a write is older than the age	1
+apps/server/src/orchestration-v2/ShellSnapshotCache.test.ts		serves sweeps within the age from one read	1
+apps/server/src/orchestration-v2/SubagentHandoffContinuity.test.ts		`settles only the retired session across ${transition}`	1
+apps/server/src/orchestration-v2/SubagentHandoffContinuity.test.ts		preserves a person's Stop as final without a rerun note	1
+apps/server/src/orchestration-v2/SubagentHandoffContinuity.test.ts		preserves an old process proved live and settles it only after it is gone	1
+apps/server/src/orchestration-v2/TerminalRunReactor.test.ts	terminal reactions	reproduces the previous serial stream blocking B behind A	1
+apps/server/src/orchestration-v2/ThreadForkService.test.ts		forks from a usage-limited failed run	1
+apps/server/src/orchestration-v2/ThreadLaunchService.test.ts		provisions $branch using its exact temporary namespace	1/row4
+apps/server/src/orchestration-v2/ThreadLaunchService.test.ts		provisions $branch using its exact temporary namespace	1/row6
+apps/server/src/orchestration-v2/ThreadLaunchService.test.ts		provisions under studio-<hash> when a plain studio branch blocks studio/*	1
+apps/server/src/orchestration-v2/ThreadLaunchService.test.ts		uses the first conversation message for a title after %s	1/row2
+apps/server/src/orchestration-v2/ThreadManagementService.test.ts		leaves commands that do not create durable authored content unchanged	1
+apps/server/src/orchestration-v2/ThreadResolutionPolicy.test.ts	resolutionMergeAt	keeps incomplete evidence active: %j	1
+apps/server/src/orchestration-v2/ThreadSettlementService.test.ts	ThreadSettlementServiceV2 sweep spans	opens no span for a candidate with nothing to settle	1
+apps/server/src/orchestration-v2/ThreadSettlementService.test.ts	autoSettlementSettingsKey	distinguishes a project that inherits the threshold from one that disables it	1
+apps/server/src/orchestration-v2/ThreadSettlementService.test.ts	automatic resolution snapshot and branch guards	rejects a candidate changed during its read: sequence %s	1/row1
+apps/server/src/orchestration-v2/ThreadSettlementService.test.ts	resolveAutoSettlementAt	keeps inactive unfinished threads active while their pull request remains open	1
+apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.accountChange.test.ts	usage-limit recovery after the account changes > with auto-continue off	%s arms nothing	1
+apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.apiCredits.test.ts		arms and resumes nothing for a refused detour, even where the wait rule would arm	1
+apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.apiCredits.test.ts		refuses to resume an API-credit detour once the rule is off, not a person's own API choice	1
+apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.earlyRoom.test.ts	earlyRoomShowsRoom	returns the read time for a fresh read with the stopping window cleared	1
+apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.earlyRoom.test.ts	limitRecoveryCommand with early room	resumes a first stop early	1
+apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.limitBlocked.test.ts	a thread blocked on a usage-limit report, after the account changes	a paused project sends nothing	1
+apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.limitBlocked.test.ts	a thread blocked on a usage-limit report, after the account changes	a thread handed to another machine is left to it	1
+apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.subscriptionChange.test.ts	usage-limit recovery after a same-CLI subscription change	reads a held instance at most once every 2 minutes	1
+apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.test.ts		lets either the project or the global setting arm new stops	1
+apps/server/src/orchestration-v2/UserFacingErrors.test.ts	userFacingDispatchErrorMessage	translates policy capability rejections into provider-named prose	1
+apps/server/src/orchestration-v2/V1ImportBoundary.test.ts		keeps the legacy importer out of reach of new code	1
+apps/server/src/orchestration-v2/V1ImportBoundary.test.ts		reads the V1 tables only from the legacy importer	1
+apps/server/src/orchestration-v2/assistantStreaming.test.ts	V2 assistant streaming	holds streaming text until the full response completes	1
+apps/server/src/orchestration-v2/assistantStreaming.test.ts	V2 assistant streaming	suppresses running assistant nodes in %s mode while delivering tool and completed nodes	1
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row11
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row12
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row14
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row15
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row16
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row19
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row2
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row22
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row23
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row24
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row25
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row26
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row3
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	leaves %s alone	1/row5
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	takes %s for a usage limit	1/row12
+apps/server/src/orchestration-v2/limitLifted.test.ts	blockerNamesUsageLimit	takes %s for a usage limit	1/row5
+apps/server/src/orchestration-v2/limitLifted.test.ts	limitLiftedResumeText	adds the sentence to a resume its id marks with the change	1
+apps/server/src/orchestration-v2/limitLifted.test.ts	limitLiftedResumeText	leaves a resume at the reset as it is	1
+apps/server/src/orchestration-v2/limitLifted.test.ts	limitLiftedResumeText	repeats the message of a run that never started	1
+apps/server/src/orchestration-v2/limitLifted.test.ts	limitResumeText	repeats a message the limit kept from the provider	1
+apps/server/src/orchestration-v2/limitLifted.test.ts	limitResumeText	says the limit no longer applies	1
+apps/server/src/orchestration-v2/manualCreditRuntime.test.ts	one-request credit provenance	refuses %s	1/row2
+apps/server/src/orchestration-v2/manualCreditRuntime.test.ts	one-request credit provenance	refuses %s	1/row3
+apps/server/src/orchestration-v2/messageSenderNote.test.ts	withMessageSenderNote	notes an agent's text that only mentions a command later	1
+apps/server/src/orchestration-v2/reportedBlockerState.test.ts	reportedBlockerState	holds a decision while its report is the last word	1
+apps/server/src/orchestration-v2/reportedBlockerState.test.ts	reportedBlockerState	keeps it after the person's own question back (run 50)	1
+apps/server/src/orchestration-v2/reportedBlockerState.test.ts	reportedBlockerState	reads a report this build stored no verdict for the same way	1
+apps/server/src/orchestration-v2/testkit/OrchestratorReplayFixtures.contract.test.ts	orchestrator replay fixture contract	keeps Codex fixture transcripts at the codex app-server boundary	1
+apps/server/src/orchestration-v2/toolItemPersistence.test.ts	decideToolItemPersist	compares with a precomputed key	1
+apps/server/src/orchestration-v2/toolItemPersistence.test.ts	decideToolItemPersist	stores a %s end at once, even unchanged	1

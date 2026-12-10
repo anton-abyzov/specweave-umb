@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 post-settle continuation	suppresses an empty final answer after a non-empty unknown-phase answer	1	keep-unsure		Near twin of the omitted-phase case, but only guard that phase null counts as a final answer; kept	apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts :: CodexAdapterV2 post-settle continuation > suppresses a trailing empty answer with an omitted phase

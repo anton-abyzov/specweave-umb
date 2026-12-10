@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/ThreadForkService.test.ts		forks from a usage-limited failed run	1	delete	duplicate	isForkable table covers failed; real-orchestrator fork of a failed run asserts the fork plan succeeds and context transfers	apps/server/src/orchestration-v2/ThreadFork.execution.test.ts :: bounds $driver context when continuing a fork of a $status run

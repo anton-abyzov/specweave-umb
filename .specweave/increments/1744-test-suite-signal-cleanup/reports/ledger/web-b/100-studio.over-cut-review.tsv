@@ -1,0 +1,3 @@
+apps/web/src/studio/linkedMemory.test.ts	linked memory sync	uses the two linked-memory RPC methods	1	delete	trivial	Asserts a constant object equals its literal; the RPC contract schema holds the names	
+apps/web/src/studio/machineHandoffPending.test.ts	machine handoff retry pointers	rejects malformed browser state %s	1/row4	delete	each-row	Non-object JSON takes the same branch as the 1 row	1/row6
+apps/web/src/studio/machineHandoffPending.test.ts	machine handoff retry pointers	rejects malformed browser state %s	1/row5	delete	each-row	Non-object JSON takes the same branch as the 1 row	1/row6

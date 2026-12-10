@@ -1,0 +1,1 @@
+apps/web/src/lib/transientSendRetry.test.ts	retryTransientSend	finds a transient failure wrapped in a cause	1	delete	duplicate	Cause-chain walk is also asserted for the unconfirmed check.	is one the host never confirmed, a lost connection or a transport failure

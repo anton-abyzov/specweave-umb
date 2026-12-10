@@ -1,0 +1,45 @@
+apps/web/src/lib/desktopSnapShot.test.ts	window capture composer focus	notifies active subscribers	1	delete	trivial	event subscribe/unsubscribe pub-sub with no branch	
+apps/web/src/lib/diffFileContents.test.ts	createGitDiffFileContentsLoader	passes command failures through to Pierre's expansion handling	1	delete	trivial	pass-through of a rejected promise, no branch	
+apps/web/src/lib/diffRendering.test.ts	a file whose name a patch header cannot carry plainly	is the name the host knows, not the part of it before the newline	1	delete	exotic-edge	newline-escaped file name; same unquote path as the tab case	apps/web/src/lib/diffRendering.test.ts :: is the name the host knows, not the part of it before the tab
+apps/web/src/lib/diffRendering.test.ts	getRenderablePatch	preserves repository paths from %s to %s	1/row2	delete	each-row	a/ and b/ same-path rows take one branch	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row2	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row4	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row5	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row6	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row8	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row9	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row11	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row12	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row13	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row14	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row15	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	does not invent a date or timezone for %s	1/row16	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	preserves machine/literal content %s	1/row2	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	preserves machine/literal content %s	1/row5	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	preserves machine/literal content %s	1/row7	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	preserves machine/literal content %s	1/row8	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	preserves machine/literal content %s	1/row9	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	preserves machine/literal content %s	1/row11	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayDates.test.ts	display dates	preserves machine/literal content %s	1/row12	delete	each-row	same branch as kept row; display-only parse	1/row1
+apps/web/src/lib/displayFolder.test.ts	displayFolder	leaves %j unchanged	1/row2	delete	each-row	same branch as kept row; display-only path shortening	1/row1
+apps/web/src/lib/displayFolder.test.ts	displayFolder	leaves %j unchanged	1/row3	delete	each-row	same branch as kept row; display-only path shortening	1/row1
+apps/web/src/lib/displayFolder.test.ts	displayFolder	leaves %j unchanged	1/row6	delete	each-row	same branch as kept row; display-only path shortening	1/row1
+apps/web/src/lib/displayFolder.test.ts	displayFolder	shortens the home folder in %s	1/row4	delete	each-row	/home second row takes the same branch as the /Users sub-path row	1/row2
+apps/web/src/lib/elementContext.test.ts	normalizeElementContextSelection	normalizes Windows line endings inside html/styles	1	delete	exotic-edge	CRLF to LF in a pick preview; harmless if missed	
+apps/web/src/lib/embeddedScripts.test.ts	embeddedScripts	finds the inline script in %s	1/row2	delete	each-row	same flag-skip/interpreter branch as a kept row; highlighting only	1/row1
+apps/web/src/lib/embeddedScripts.test.ts	embeddedScripts	finds the inline script in %s	1/row3	delete	each-row	same flag-skip/interpreter branch as a kept row; highlighting only	1/row1
+apps/web/src/lib/embeddedScripts.test.ts	embeddedScripts	finds the inline script in %s	1/row4	delete	each-row	same flag-skip/interpreter branch as a kept row; highlighting only	1/row1
+apps/web/src/lib/embeddedScripts.test.ts	embeddedScripts	finds the inline script in %s	1/row10	delete	each-row	same flag-skip/interpreter branch as a kept row; highlighting only	1/row1
+apps/web/src/lib/embeddedScripts.test.ts	embeddedScripts	finds the inline script in %s	1/row14	delete	each-row	same flag-skip/interpreter branch as a kept row; highlighting only	1/row1
+apps/web/src/lib/embeddedScripts.test.ts	embeddedScripts	finds the inline script in %s	1/row17	delete	each-row	same flag-skip/interpreter branch as a kept row; highlighting only	1/row1
+apps/web/src/lib/embeddedScripts.test.ts	embeddedScripts	finds the inline script in %s	1/row20	delete	each-row	same flag-skip/interpreter branch as a kept row; highlighting only	1/row1
+apps/web/src/lib/embeddedScripts.test.ts	embeddedScripts	finds the inline script in %s	1/row22	delete	each-row	same flag-skip/interpreter branch as a kept row; highlighting only	1/row1
+apps/web/src/lib/embeddedScripts.test.ts	embeddedScripts	finds the inline script in %s	1/row25	delete	each-row	same flag-skip/interpreter branch as a kept row; highlighting only	1/row1
+apps/web/src/lib/embeddedScripts.test.ts	embeddedScripts	finds nothing for %s	1/row4	delete	each-row	same no-script branch as a kept row; highlighting only	1/row1
+apps/web/src/lib/embeddedScripts.test.ts	embeddedScripts	finds nothing for %s	1/row8	delete	each-row	same no-script branch as a kept row; highlighting only	1/row1
+apps/web/src/lib/folderDrop.test.ts	folderDropRefusal	says to type or paste the path for another machine or a browser	1	trim	copy-style	drop the exact message-string equality and toContain; keep that a refusal string is returned	
+apps/web/src/lib/folderLayoutGuidance.test.ts	workspace recommendation by folder layout	words the settings line, with what on means in a folder of clones	1	delete	copy-style	asserts guidance wording; recommendation logic kept in other cases	workspace recommendation by folder layout :: recommends worktrees for an umbrella, also when its root is no repository
+apps/web/src/lib/folderLayoutGuidance.test.ts	workspace recommendation by folder layout	says what the switch acts on	1	delete	copy-style	asserts helper sentence text only	
+apps/web/src/lib/folderLayoutGuidance.test.ts	workspace recommendation by folder layout	recommends worktrees for sibling service clones	1	delete	duplicate	same recommendedWorkspace branch as the umbrella case	workspace recommendation by folder layout :: recommends worktrees for an umbrella, also when its root is no repository
+apps/web/src/lib/folderLayoutGuidance.test.ts	workspace recommendation by folder layout	recommends worktrees for an umbrella, also when its root is no repository	1	trim	copy-style	drop the exact workspaceGuidance detail sentence assertion	
+apps/web/src/lib/diffCollapse.test.ts		*	1	delete	trivial	toggle-all-files helper over a Set; low consequence, three tiny cases	

@@ -1,0 +1,7 @@
+apps/web/src/components/github/StarOnGitHub.test.tsx		opens the public repository in the system browser	1	delete	trivial	Asserts a constant URL and a mock call; no branch	
+apps/web/src/components/github/StarOnGitHubNotice.test.tsx	starNoticeApplies	stays away after a run that is %s	1/row2	delete	each-row	Same not-completed branch as the failed row	1/row1
+apps/web/src/components/github/StarOnGitHubNotice.test.tsx	starNoticeApplies	stays away after a run that is %s	1/row3	delete	each-row	Same not-completed branch as the failed row	1/row1
+apps/web/src/components/github/StarOnGitHubNotice.test.tsx	starNoticeApplies	stays away after a run that is %s	1/row4	delete	each-row	Same not-completed branch as the failed row	1/row1
+apps/web/src/components/github/StarOnGitHubNotice.test.tsx	starNoticeApplies	stays away after a run that is %s	1/row5	delete	each-row	Same not-completed branch as the failed row	1/row1
+apps/web/src/components/github/StarOnGitHubNotice.test.tsx	starNoticeApplies	stays away after a run that is %s	1/row6	delete	each-row	Same not-completed branch as the failed row	1/row1
+apps/web/src/components/github/SendFeedback.test.tsx		*	1	delete	duplicate	URL building is covered by feedback.test.ts; the other case is a constant URL pass-through to a mock	apps/web/src/components/github/feedback.test.ts

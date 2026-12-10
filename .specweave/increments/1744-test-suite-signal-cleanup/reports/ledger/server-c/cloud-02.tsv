@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/cloud/relayResponse.test.ts		keeps transient HTTP %s failures retryable	1/row4	delete	each-row	HTTP 502 takes the same default unavailable branch as the 500 row	1/row3
+apps/server/src/cloud/relayResponse.test.ts		keeps transient HTTP %s failures retryable	1/row5	delete	each-row	HTTP 503 takes the same default unavailable branch as the 500 row	1/row3
+apps/server/src/cloud/relayResponse.test.ts		keeps transient HTTP %s failures retryable	1/row6	delete	each-row	HTTP 504 takes the same default unavailable branch as the 500 row	1/row3
+apps/server/src/cloud/pinnedRuntime.test.ts	ensurePinnedRuntimeInstalled	retries publishing a Windows runtime while a scanner holds the extracted files	1	fix	flaky-no-guard	Runs on TestClock.withLive and sleeps two real 200 ms retry delays; drive the retry with TestClock.adjust instead	

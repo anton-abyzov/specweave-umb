@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/mcp/toolkits/computer/handlers.test.ts		gates a scroll on the app under the point	1	delete	duplicate	Scroll and click share the same appAt branch in targetApps; the click case covers the gate	gates a click on the app under the point, not the frontmost app
+apps/server/src/mcp/toolkits/fileTransfer/handlers.test.ts		names an older machine and how to fix it	1	delete	copy-style	Asserts only the wording mapped from machine_unsupported; no refusal or grant decision	names who can fix a missing grant, and creates none
+apps/server/src/mcp/toolkits/google/sendApproval.test.ts	sendRefusal	says a message drafted in SpecWithCode has no Gmail draft	1	delete	copy-style	Card header and option description wording only; the Send gate is covered by sendRefusal tests	asks one Send or Don't send question per draft with the reply as Gmail holds it

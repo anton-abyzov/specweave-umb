@@ -1,0 +1,29 @@
+scripts/lib/brand-assets.test.ts	brand-assets	maps server build web assets to development icons	1	delete	trivial	asserts one constant row mirrors the path table	
+scripts/lib/brand-assets.test.ts	brand-assets	maps development web assets to the public splash and favicon files	1	delete	trivial	mirrors the path table into expected paths	
+scripts/lib/brand-assets.test.ts	brand-assets	can target hosted web dist directly	1	delete	duplicate	same branch as the production mapping case with another directory	maps production web assets into the server package
+scripts/lib/brand-assets.test.ts	brand-assets	maps hosted nightly web assets to nightly icons	1	delete	duplicate	same mapping code as production, only the brand key differs	maps production web assets into the server package
+scripts/lib/brand-assets.test.ts	brand-assets	keeps development, nightly, and production icon families separate	1	delete	trivial	asserts constant path strings and prefixes	
+scripts/lib/cli-external-packages.test.ts	shouldBundleCliDependency	treats prefix-matched siblings as external	1	delete	duplicate	prefix match is the same startsWith branch the native-addon case covers	leaves native addons and their dlopen wrappers external
+scripts/lib/cli-external-packages.test.ts	findInlinedExternalPackages	flags scoped external packages	1	delete	duplicate	scoped name is the same scanner branch as the unscoped case	flags an external package that was inlined
+scripts/lib/cli-external-packages.test.ts	findInlinedExternalPackages	does not report the pnpm store directory as a package	1	delete	duplicate	the inlinedPackages case already shows effect without the .pnpm segment	reports the packages that were inlined, not just the violations
+scripts/lib/dev-share.test.ts	unshareDevServer	treats a removed mapping as cleared	1	delete	trivial	success path with no branch beyond the default	
+scripts/lib/dev-share.test.ts	shareDevServer	returns the tailnet URL for the same port	1	delete	trivial	string building via the tailscale package helper	
+scripts/lib/icon-export.test.ts	icon export	reads dimensions from a PNG IHDR chunk	1	delete	trivial	fixed offset read with no branch	
+scripts/lib/public-config.test.ts	loadRepoEnv	projects canonical relay client tracing values to web build aliases	1	delete	trivial	alias name table mirrored; tracing only, no auth value	
+scripts/lib/public-config.test.ts	loadRepoEnv	projects canonical mobile tracing values to Expo public aliases	1	delete	trivial	alias name table mirrored; tracing only, no auth value	
+scripts/lib/third-party-licenses.test.ts	third-party license generation	generates mobile notices without scripts workspace dependency links	1	delete	one-off-fix	spawns a child node on a copied generator to guard one past packaging bug	
+scripts/lib/third-party-licenses.test.ts	third-party license generation	uses installer pins for device tool notices in the %s manifest	1/row2	delete	each-row	mobile row takes the same branch as the web row	1/row1
+scripts/lib/third-party-licenses.test.ts	third-party license generation	skips a declared dependency named like a Node builtin that is not installed	1	delete	one-off-fix	guards one past infinite loop on a pptxgenjs edge; shows at once in the build	
+scripts/lib/third-party-licenses.test.ts	third-party license generation	includes custom notices selected by the dev server bundle	1	delete	tooling	dev middleware plumbing; bundle selection is covered by the omit case	omits custom notices for other bundles
+scripts/lib/third-party-licenses.test.ts	third-party license generation	omits generated rows without a cache during optional development	1	delete	tooling	dev-only fallback flag that fails visibly when used	
+scripts/lib/third-party-licenses.test.ts	third-party license generation	fails generation when custom notices produce duplicate navigation keys	1	delete	tooling	config validation that fails at once when the generator runs	
+scripts/lib/third-party-licenses.test.ts	third-party license generation	applies repository overrides across monorepo packages	1	delete	duplicate	repositoryUrl override branch is also taken by the version-specific case	prefers version-specific repository overrides
+scripts/mobile-native-static-check.test.ts	mobile native source discovery	preserves the failed discovery operation, path, and exact cause	1	delete	tooling	error field shape of a lint helper; failure shows when the script runs	
+scripts/mobile-native-static-check.test.ts		preserves process spawn context and the exact cause	1	delete	tooling	error field shape of a lint helper; failure shows when the script runs	
+scripts/mobile-native-static-check.test.ts		preserves process wait context and the exact cause	1	delete	tooling	error field shape of a lint helper; near copy of the spawn case	
+scripts/mobile-showcase.test.ts		parses validation-only mode	1	delete	trivial	one flag read to a boolean	
+scripts/mobile-showcase.test.ts		expands both appearances into independent upload-ready directories	1	delete	duplicate	the theme case also expands both appearances into separate leaf dirs	expands themes into independent upload-ready directories per appearance
+scripts/mobile-showcase.test.ts		reads captured PNG dimensions from the IHDR header	1	delete	duplicate	PNG metadata read is exercised by the normalize and validate cases	converts simulator RGBA captures to upload-safe 24-bit RGB PNGs
+scripts/mobile-showcase.test.ts		defaults every device to the app's own palette	1	delete	trivial	asserts a config constant	
+scripts/mobile-showcase.test.ts		configures every default device with an exact upload-ready store target	1	delete	mock-mirror	copies the config table into the expected value	
+scripts/mobile-showcase.test.ts		seeds a playful multi-environment project spectrum	1	delete	copy-style	asserts seeded demo labels and counts for store screenshots	

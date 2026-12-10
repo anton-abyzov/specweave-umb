@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	AcpAdapterV2	bounds a missing pending permission response acknowledgement	1	fix		Line 5191 sleeps 50ms wall clock then asserts late_noop at 5192; poll until late_noop like lines 4928 and 5041 do instead of a fixed sleep	

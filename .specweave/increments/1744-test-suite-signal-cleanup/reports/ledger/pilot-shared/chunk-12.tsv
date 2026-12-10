@@ -1,0 +1,10 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+packages/shared/src/searchRanking.test.ts	normalizeSearchQuery	trims and lowercases queries	1	delete	trivial	Trim and lowercase of a query string	
+packages/shared/src/searchRanking.test.ts	normalizeSearchQuery	can strip leading trigger characters	1	delete	trivial	Strips a leading pattern passed in by the caller	
+packages/shared/src/sheetCollab/sheetYDoc.test.ts	sheet as a Yjs document	summarizes a change for the activity list	1	delete	copy-style	Summary counts shown in the activity list	
+packages/shared/src/shell.test.ts	readPathFromLoginShell	gives up on a login shell whose rc files ignore SIGTERM	1	fix		Sleeps 30 s in a fixture and asserts a wall-clock bound under a 20 s per-test timeout	
+packages/shared/src/shell.test.ts	readPathFromLaunchctl	returns undefined when launchctl is unavailable	1	delete	trivial	Returns undefined when the injected exec throws	returns a trimmed PATH value from launchctl
+packages/shared/src/shell.test.ts	listLoginShellCandidates	falls back to the platform default when no shells are available	1	delete	trivial	Platform default when no shell is given	returns env shell, user shell, then the platform fallback without duplicates
+packages/shared/src/shell.test.ts	mergePathValues	removes stray quotes from Windows entries	1	delete	exotic-edge	Stray quote characters inside a Windows PATH value	sanitizes and dedupes Windows entries while preserving preferred order
+packages/shared/src/shell.test.ts	mergePathValues	dedupes case-sensitively on POSIX	1	delete	trivial	POSIX entries are compared as written	prefers login-shell PATH entries and keeps inherited extras
+packages/shared/src/shell.test.ts	isCommandAvailable	returns false when PATH is empty	1	delete	duplicate	Empty PATH is not available; the resolve case fails on the same branch	fails when PATH is empty

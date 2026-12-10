@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/scheduledTasks/webhookTemplate.test.ts	renderWebhookPrompt	sends only what the template names	1	delete	duplicate	Same JSON body path render as the service test that asserts the launched prompt text exactly	ScheduledTaskService.webhook.test.ts > dispatches exactly the rendered prompt and logs the delivery
+apps/server/src/scheduledTasks/webhookTemplate.test.ts	renderWebhookPrompt	does not resolve inherited object properties	1	keep-unsure		Own-property lookup guard on user-controlled body paths; cheap and the only guard	

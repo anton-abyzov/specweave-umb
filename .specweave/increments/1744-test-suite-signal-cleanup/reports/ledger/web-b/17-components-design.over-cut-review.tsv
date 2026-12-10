@@ -1,0 +1,1 @@
+apps/web/src/components/design/gallery/designMenuActions.test.ts	renameDesign	returns the server's conflict message	1	delete	mock-mirror	Asserts the mocked apply's message is returned unchanged.	
