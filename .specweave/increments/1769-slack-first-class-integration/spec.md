@@ -56,7 +56,7 @@ Key decisions and risks:
 ### Asked
 - D-01 Which Slack app the sign-in uses → each user's own Slack app, created from a prefilled manifest link (Anton, December 10, 2026). Nothing is registered under Persi and no release secret is added.
 - D-02 Which user scopes → the core 7: `search:read`, `channels:history`, `groups:history`, `channels:read`, `groups:read`, `users:read`, `chat:write` (Anton, December 10, 2026). No DM scopes.
-- D-03 Real test workspace → yes, a test app in a workspace Anton names in chat, created through his signed-in Chrome on M5; nothing is posted (Anton, December 10, 2026). Workspace name still to come.
+- D-03 Real test workspace → yes, a test app in a workspace Anton names in chat, created through his signed-in Chrome on M5; nothing is posted (Anton, December 10, 2026). Workspace: AntonM1ClawdBot (1 member), named by Anton the same day.
 ### Defaulted (change any before sw-do)
 - D-04 Slack sits under Settings > Integrations as a fifth tab, as the task says, not in the Persi group beside Google.
 - D-05 One Slack workspace per machine in this increment; the state schema holds a list so more can follow.
