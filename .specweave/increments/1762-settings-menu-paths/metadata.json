@@ -1,16 +1,19 @@
 {
   "id": "1762-settings-menu-paths",
   "uuid": "0d3b7045-3444-4904-9e27-d81c49e5e065",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T16:54:41.636Z",
-  "updated": "2026-12-10T18:05:18.805Z",
-  "lastActivity": "2026-12-10T18:05:18.805Z",
+  "updated": "2026-12-10T18:35:02.707Z",
+  "lastActivity": "2026-12-10T18:35:02.707Z",
   "title": "Agents get current Settings menu paths",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-10T18:35:02.705Z",
+  "approvedAt": "2026-12-10T18:35:02.707Z"
 }
