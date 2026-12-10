@@ -74,3 +74,42 @@ Files from #1455 (`ProjectionStore.slowQueries.test.ts` and two fixture files) w
 - Run 48417772658 (head `792017cb3`): all server, web, packages and security jobs passed. The typecheck gate found 1 new diagnostic: the new `codexFileChangeApprovalGuard.test.ts` imported from `vitest` instead of `vite-plus/test` (TS2307). That was fixed in `675f23bb2`.
 - Run 48428932617 (head `675f23bb2`): 16 of 19 jobs passed, including typecheck, all six server shards, web, packages and security. Release, mobile native and fleet were still waiting for macOS runners after 90 minutes. The PR's own run skips those three because the diff touches only server test files, and the PR showed CLEAN.
 - Merged as `fe852e37e` (squash), December 9, 2026. Not yet done: the full `Checks` run on `main` after the merge.
+
+## Follow-up: cleared over-cut rows (PR #1496)
+
+Both over-cut review passes found 0 errors in a sample of 40 applied cuts, so nothing was restored. PR [#1496](https://github.com/anton-abyzov/specwithcode/pull/1496), branch `1744-server-a-cleared`, applied the rows cleared in `ledger/server-a/over-cut-cleared-AB.tsv`. It merged as `72fbcd2a1` on December 10, 2026, after the full `Checks` dispatch [48456505170](https://github.com/anton-abyzov/specwithcode/actions/runs/48456505170) passed all 19 jobs.
+
+| | Before | After |
+|---|---:|---:|
+| Test files | 303 | 299 |
+| Static cases | 3,341 | 3,207 |
+| Executed tests passed (CI server shards) | 4,594 | 4,431 |
+| Sum of file seconds in CI | 816.2 | 728.6 |
+
+The "before" executed count and seconds come from run 48417772658, on the first lane PR.
+
+Applied: 163 of the 182 cleared rows. That is 134 cases, 30 table rows and 4 whole files: `Adapters/AcpAdapterV2.permissionOptions.test.ts`, `GrokOrchestratorV2.live.test.ts`, `ProviderTurnTokenUsage.test.ts` and `V1ImportBoundary.test.ts`.
+
+| Category | Rows |
+|---|---:|
+| duplicate | 112 |
+| each-row | 30 |
+| trivial | 4 |
+| type-redundant | 3 |
+| stale | 3 |
+| proof-harness | 3 |
+| source-grep | 2 |
+| heuristic | 2 |
+| dead-export | 2 |
+| one-off-fix | 1 |
+| exotic-edge | 1 |
+
+A local `resolve` helper in `ClaudeAdapterV2.test.ts` was left unused by the cuts and was removed by hand.
+
+Skipped: the 19 cleared `trim` rows, listed in `ledger/server-a/over-cut-cleared-skipped-trims.tsv`. Each is a hand edit inside a protocol, session or recovery table, and `apply.mjs` does not apply trims, so they wait for a later pass.
+
+The 7 folds were not cleared and stay held, with the remaining held deletes and trims.
+
+knip found 7 more unused exports in `apps/server` (1,159 before, 1,166 after). All 7 are still used inside their own file and lost only `export`, with no behaviour change: `acpPostSettleMonitorPromptShouldSuppress`, `autoResumeByDefault`, `cancelOpenCodePromptAdmission`, `claudeAiConnectorEnvironment`, `cursorModelUnavailableDetail`, `upsertProviderTurn` and `windowsTaskkillResultIsSuccess`. The last one is in `provider/acp/AcpSessionRuntime.ts`, outside this lane.
+
+`check-refs.mjs` found no references. All 71 edited test files pass one at a time.
