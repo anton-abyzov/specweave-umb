@@ -82,7 +82,7 @@ An `each-row` cut is applied only when the table is an inline array with no spre
 
 ## Review round 1 applied
 
-PR [#1478](https://github.com/anton-abyzov/specwithcode/pull/1478), from the over-cut review in `reports/over-cut-review.md`.
+PR [#1478](https://github.com/anton-abyzov/specwithcode/pull/1478), merged as `41475c8212ac0495a08e3ccc7dee543374b38428` on December 9, 2026 after a full `Checks` run, from the over-cut review in `reports/over-cut-review.md`.
 
 | `packages/shared` | Before (main `56431e55c`) | After | Change |
 |---|---|---|---|
