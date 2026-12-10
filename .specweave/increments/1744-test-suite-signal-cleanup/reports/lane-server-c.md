@@ -25,6 +25,20 @@ The PRs deviate from "one PR per top-level folder" on purpose. The lane has 67 t
 
 ## Executed tests and wall seconds
 
+**From CI (authoritative).** Baseline run [48385620367](https://github.com/anton-abyzov/specwithcode/actions/runs/48385620367) on `main` at `268b32b73` is compared with dispatched run [48464624927](https://github.com/anton-abyzov/specwithcode/actions/runs/48464624927) on `main` at `046b3d2db`. The second run is after all nine server-c PRs, and it passed. Only the server-c folders are counted.
+
+| | Before | After |
+|---|---:|---:|
+| Test files | 991 | 970 |
+| Executed tests (passed) | 12,892 | 11,795 |
+| Sum of file seconds | 1,747.1 | 1,696.1 |
+
+That is 1,097 fewer executed tests (8.5%) but only 51 s less file time (2.9%). The cuts removed cheap unit cases. Most of the wall time sits in fleet (524 s), the src root files (252 s) and handoff (176 s), and their slow cases are `fix` rows or still held.
+
+Shard time also varies between runs: `git`, `auth` and the src root files each took longer than at baseline, with fewer tests. The per-folder table is in `reports/lane-server-c-data/ci-walls-table.md`.
+
+**Local run (superseded).** The local before and after runs below were taken under heavy machine load and are kept only for the record.
+
 The dispatched `Checks` run only runs server files that changed since the merge base (`pr-gate.sh --changed`), so it gives no lane-wide before and after. Instead, all 818 lane test files in the folders above were run locally with the JSON reporter under `checks run`, at the audit commit `529580a60` and on `main` at `6808a3e92` after all eight merges.
 
 | | Before | After |
@@ -165,7 +179,6 @@ The tool missed three cases in it, declared through the `withShell` alias, and t
 
 ## Left undone
 
-- **Clean wall-seconds comparison:** waits on the next full `main` server run.
 - **Hand work:** the 18 trims, 7 folds and 321 fix rows.
 - **Missing-coverage tests:** none were added in-lane.
 - **Unparsed cases:** the three `withShell` cases in `HtmlRender.test.ts`.
