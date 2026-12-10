@@ -31,3 +31,10 @@ Missing coverage noted: none new from readers beyond what the re-check kept.
 PRs, all merged: #1471 studio (76 files) `40ad8658ffcc718f189f63e4deeb577713c4804f`, #1472 components (258) `217ec1b40cdfebfec785d9d5cd81f13de00211f2`, #1473 rest (170) `ad8c9db3a246188cdd5e9a889073f3d7bcd0c180`.
 
 CI notes: #1472 failed once on `startDesignFromCode.test.ts` (my trim dropped the long-brief input that triggers the set_title hint); restored, now green. #1473 failed once on Windows x64 install and launch (installer smoke, unrelated to a test-only diff; `main` is not branch-protected so it was never required); the rerun passed.
+
+## Follow-up: cleared rows and restores (PR #1495, merged `03da9e5958653492fb6a89badc91a33cfd15a48b`)
+
+- Applied 125 of the 126 rows in `ledger/web-b/over-cut-cleared-AB.tsv` with `apply.mjs` (111 cases and 14 table rows removed from 64 files); the 126th (`displayDates.test.ts`, the `Z.json` table row) was removed by hand because its row index had shifted. 262 held rows stay held.
+- Restored: `ChatMarkdown.pathlist.test.tsx` drag-out; `selectionActions.test.ts` the two `scroll` rows; `BranchToolbar.logic.test.ts` whitespace-run collapse; `ChatView.logic.test.ts` refocus on null/body. For each, `git grep` over test files on `origin/main` found no surviving test of the same branch, so none was skipped.
+- Net static cases: about -108 (111 removed, 3 whole cases restored), table rows -13. Local: typecheck gate 0 new diagnostics; the 69 touched test files ran 1,181 tests, all passing. CI on #1495: PR checks all green (the dispatched `Checks` run sat queued behind the runner backlog and was cancelled after the PR's own `Checks` run passed).
+
