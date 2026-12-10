@@ -1,0 +1,12 @@
+{
+  "id": "1774-desktop-switch-speed-memory",
+  "uuid": "44ac4572-7ad7-42e0-b7a2-198da3ec44d0",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-10T21:08:16.679Z",
+  "updated": "2026-12-10T21:08:16.679Z",
+  "lastActivity": "2026-12-10T21:08:16.679Z",
+  "title": "Optimize desktop switching speed and renderer memory",
+  "project": "specweave-umb"
+}
