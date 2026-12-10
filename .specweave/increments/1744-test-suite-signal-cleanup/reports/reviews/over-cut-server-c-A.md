@@ -5,18 +5,18 @@
 - App repository: `/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode`
 - Reference commits: `origin/main` (`c6b1809d2`) and pre-cut audit commit `529580a60`
 - Date: December 9, 2026
-- Completed batches (6/17): auth-creds, persistence-handoff, git-vcs, fleet-part1, fleet-part2, fleet-part3
+- Completed batches (10/17): auth-creds, persistence-handoff, git-vcs, fleet-part1, fleet-part2, fleet-part3, cli, mcp, src-root, sourceControl-workspace
 - Full verdicts TSV: `/Users/anton/Projects/github/specweave-umb/.specweave/increments/1744-test-suite-signal-cleanup/reports/ledger/server-c/over-cut-verdicts-A.tsv`
 
 ## Summary counts
 
 | Scope | Total | `clear` | `restore` | `restore-trim` | Restore rate |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Held rows (`*.over-cut-review.tsv`) | 196 | 176 | 20 | 0 | 10.2% (20/196) |
+| Held rows (`*.over-cut-review.tsv`) | 340 | 311 | 29 | 0 | 8.5% (29/340) |
 | Applied sample (`*.tsv` delete, seed 1744) | 0 | 0 | 0 | 0 | pending |
-| **Combined** | **196** | **176** | **20** | **0** | |
+| **Combined** | **340** | **311** | **29** | **0** | |
 
-## Held rows: `restore` and `restore-trim` (20)
+## Held rows: `restore` and `restore-trim` (29)
 
 | Verdict | File | Describe path | Title | Occ | Reason |
 | --- | --- | --- | --- | --- | --- |
@@ -40,6 +40,15 @@
 | `restore` | `apps/server/src/fleet/folderTransfer/apply.gitlink.test.ts` | Apply with uninitialized submodules | recreates the empty folders at gitlink paths, so git status matches the source | `1` | Ledger marked fold to assert gitlink folders, clean status and empty/inside after the first copyInto (apply.gitlink.test.ts:150-160); keep until folded into apply.gitlink.test.ts:162. |
 | `restore` | `apps/server/src/fleet/folderTransfer/manifestPaths.test.ts` | isSafeDestinationPath | refuses %j on Windows only | `1/row8` | Sole test of colon/drive-letter refusal (C:/x) in paths.ts:20 (/[\\:]/); comment at paths.ts:12 only mentions backslashes, so deleting row 8 leaves Windows drive-letter escape untested (manifestPaths.test.ts:76). |
 | `restore` | `apps/server/src/fleet/folderTransfer/twoServer.lan.test.ts` | both machines opt in (AC-30, AC-31) | offers nothing when no interface is eligible | `1` | Surviving twin at twoServer.lan.test.ts:848 asserts only policy.listed===1, omitting control.checks===[] and liveGenerations()===0 (twoServer.lan.test.ts:864-865); ledger marked fold, so keep until folded into L848. |
+| `restore` | `apps/server/src/cli/studioMcpClient.test.ts` | studioMcpClient | turns an origin into its /mcp URL and keeps a URL that has a path | `1` | Sole test of mcpEndpointUrl preserving a URL that already has a subpath ('https://host.example/x/mcp' -> unchanged, studioMcpClient.ts:90, studioMcpClient.test.ts:30-34); runCliAgainst tests only pass bare origins. |
+| `restore` | `apps/server/src/cli/rules.test.ts` | specweave-studio rules | show --json prints the client summary | `1` | Group-cut blind spot: sole test invoking runCli(['rules', 'show', ...]) and asserting the CLI --json output contract (rules.test.ts:74-83); packages/shared teamRules.test.ts never tests the CLI command. |
+| `restore` | `apps/server/src/mcp/OrchestratorMcpTaskRouting.test.ts` | OrchestratorMcpService task routing | tells a long-audio worker to transcribe with ASR before the text model | `1` | Sole test verifying OrchestratorMcpService.delegateTask injects the speech-to-text (ASR) pipeline instructions into request.task for taskClass='transcript' (OrchestratorMcpTaskRouting.test.ts:692-706); shared taskRouting.test.ts does not test MCP service prompt injection. |
+| `restore` | `apps/server/src/attachmentStore.test.ts` | attachmentStore | normalizes created thread segments to lowercase | `1` | Surviving twin at attachmentStore.test.ts:44-57 uses all-lowercase input and case-insensitive regex (/i), so attachmentStore.test.ts:67-74 is the sole test of lowercase normalization; ledger marked fold, so keep until folded into L44. |
+| `restore` | `apps/server/src/bin.test.ts` | bin entry output streams | leaves failed writes as failures for the machine-readable command %s | `1/row2` | bin.ts:50 uses an explicit multi-predicate check (command === 'acp-mcp-bridge' // command === 'acp-mcp-call'); deleting row 2 at bin.test.ts:89 leaves the acp-mcp-call fast-path and unhandled-stream-error contract untested. |
+| `restore` | `apps/server/src/imageMime.test.ts` | imageMime | does not read inherited keys from mime extension map | `1` | Guards Object.hasOwn against prototype key lookup ('constructor') on caller-supplied mimeType in inferImageExtension (imageMime.test.ts:92-94), which feeds attachment filenames. |
+| `restore` | `apps/server/src/studioFleetInvite.test.ts` | fleet invitation over SpecWithCode Connect | legacy and Tailscale-only requests never look at Connect | `1` | Surviving twin at studioFleetInvite.test.ts:218-235 never asserts run.fetched omits CONNECT (studioFleetInvite.test.ts:237-240); ledger marked fold, so keep until folded into L218. |
+| `restore` | `apps/server/src/sourceControl/BitbucketApi.test.ts` |  | expands all-state pull request listing instead of relying on Bitbucket defaults | `1` | Sole test of case 'all' in toBitbucketStates at BitbucketApi.ts:424-425 expanding to all four Bitbucket states (OPEN, MERGED, DECLINED, SUPERSEDED) instead of Bitbucket's default OPEN-only response (BitbucketApi.test.ts:278-308). |
+| `restore` | `apps/server/src/workspace/WorkspaceEntries.test.ts` | WorkspaceEntries > createDirectory | says a parent that is a file is not a folder | `1` | Sole test covering the separate case 'ENOTDIR' switch arm in createDirectory at WorkspaceEntries.ts:184 mapping a file parent to failure='parent_missing' instead of falling through to generic error (WorkspaceEntries.test.ts:799-814). |
 
 ## Applied sample (seed 1744): `restore` and `restore-trim` (0)
 
