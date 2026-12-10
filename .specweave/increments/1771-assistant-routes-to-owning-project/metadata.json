@@ -1,0 +1,12 @@
+{
+  "id": "1771-assistant-routes-to-owning-project",
+  "uuid": "54d823c7-56ed-4a3c-8bd9-869ec0431418",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-10T20:23:22.243Z",
+  "updated": "2026-12-10T20:23:22.243Z",
+  "lastActivity": "2026-12-10T20:23:22.243Z",
+  "title": "Personal assistant recognizes the project that owns a request and routes it there",
+  "project": "specweave-umb"
+}
