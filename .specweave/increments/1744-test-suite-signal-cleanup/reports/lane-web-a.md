@@ -1,6 +1,6 @@
 # Lane web-a: apps/web/src/components/{studio,settings,chat}
 
-Audited commit `529580a60` of `anton-abyzov/specwithcode`. PR: https://github.com/anton-abyzov/specwithcode/pull/1467 (merge SHA added below when merged).
+Audited commit `529580a60` of `anton-abyzov/specwithcode`. PR: https://github.com/anton-abyzov/specwithcode/pull/1467 , merged as `cf76635e9` (squash). Full `Checks` dispatch run 48420416337 green; PR gate 46 checks green.
 
 | | Before | After |
 |---|---|---|
