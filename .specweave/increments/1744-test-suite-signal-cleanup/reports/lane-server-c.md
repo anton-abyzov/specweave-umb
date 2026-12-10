@@ -49,6 +49,22 @@ All eight PRs merged on December 9, 2026, each after its PR checks and its dispa
 - **#1477:** its first full run failed in two files outside its diff, both timeouts: `orchestration-v2/ThreadLaunchService.test.ts` and `provider/loginWatch.test.ts`. A rerun of the failed jobs passed.
 - **#1480 and #1483:** they conflicted with `main` after the first merges, so each was rebuilt by re-applying its ledgers on the new `main`. No row was skipped. Each then got one full run after its PR checks went green.
 
+## Rows the over-cut review cleared
+
+[#1494](https://github.com/anton-abyzov/specwithcode/pull/1494) merged as `046b3d2db3` on December 9, 2026. It applied the 506 held rows that both review passes cleared (`ledger/server-c/over-cut-cleared-AB.tsv`). Every other held row stays held.
+
+| | Before | After |
+|---|---:|---:|
+| Static cases, lane server-c | 10,952 | 10,524 |
+
+- **Deletes applied:** 503 rows by `apply.mjs`, 426 cases and 77 table rows. By category: duplicate 259, each-row 77, trivial 42, copy-style 35, exotic-edge 35, heuristic 15, one-off-fix 13, type-redundant 7, mock-mirror 7, stale 5, source-grep 3, wrong-title 3, dead-export 1, proof-harness 1.
+- **Folds:** 2 applied by hand in `mcp/WorktreeMcpService.test.ts`. The message assertion moved into "refuses a thread that works in the project folder", and the not-a-repository case now passes `baseRef`. The third cleared fold, in `githubStackActions.test.ts`, was already done in #1477, so it was skipped.
+- **Files emptied and deleted (13):** `assets/NativeAppIconResolver.test.ts`, `away/awaySleepBridge.test.ts`, `fleet/folderTransfer/manifest.missingWorktree.test.ts`, `sourceControl/AzureDevOpsSourceControlProvider.test.ts`, and 9 migration tests (019, 029, 035, 040, 041, 042, 047, 057 and `055_OrchestrationV2.effect-cancellation`).
+- **Migration check:** each of those migrations was read before the cut. All are schema-only (indexes or added columns, with no `UPDATE`, `INSERT` or `DELETE`), so the rule to keep one test per migration that changes data holds. `055_OrchestrationV2.test.ts` stays.
+- **Leftovers removed:** 7 declarations and 9 imports that only the removed cases used. Lint shows no new unused symbols compared with `main`.
+- **Checks:** the PR checks passed, and so did dispatched run [48460030081](https://github.com/anton-abyzov/specwithcode/actions/runs/48460030081).
+- **Restores:** none were needed. The applied-sample error was 0 of 40 in both review passes.
+
 ## What was applied
 
 522 delete rows by `apply.mjs`, by category:
