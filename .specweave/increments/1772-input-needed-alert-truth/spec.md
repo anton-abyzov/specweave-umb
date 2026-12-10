@@ -12,12 +12,12 @@ In: the open-decision note says which topics linked in the Blockers paragraph no
 
 ## Acceptance Criteria
 
-- [ ] AC-01: When a thread's open decision links `studio://thread/` topics in its Blockers paragraph, and a linked topic now has no open card and no open decision, the turn's note names that topic and says it has nothing open, so the agent can report "Blockers: none".
-- [ ] AC-02: A linked topic that still has a card or decision open, or that cannot be read, is not named as settled.
-- [ ] AC-03: The toast and system notification for a coordinator thread name it by its project's display name ("Persi", never "Percy coordinator").
-- [ ] AC-04: The toast names the project when the thread belongs to a project other than the one on screen.
-- [ ] AC-05: The toast shows the question: the open card's prompt, or the report blocker's text, shortened.
-- [ ] AC-06: Unchanged: the toast closes when the card is answered or the thread's next report says "Blockers: none".
+- [x] AC-01: When a thread's open decision links `studio://thread/` topics in its Blockers paragraph, and a linked topic now has no open card and no open decision, the turn's note names that topic and says it has nothing open, so the agent can report "Blockers: none".
+- [x] AC-02: A linked topic that still has a card or decision open, or that cannot be read, is not named as settled.
+- [x] AC-03: The toast and system notification for a coordinator thread name it by its project's display name ("Persi", never "Percy coordinator").
+- [x] AC-04: The toast names the project when the thread belongs to a project other than the one on screen.
+- [x] AC-05: The toast shows the question: the open card's prompt, or the report blocker's text, shortened.
+- [x] AC-06: Unchanged: the toast closes when the card is answered or the thread's next report says "Blockers: none".
 
 ## Approach
 

@@ -1,13 +1,16 @@
 {
   "id": "1772-input-needed-alert-truth",
   "uuid": "731492ee-4caf-4683-80a6-79732272c649",
-  "status": "planned",
+  "status": "active",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-10T20:48:39.985Z",
-  "updated": "2026-12-10T20:48:39.985Z",
-  "lastActivity": "2026-12-10T20:48:39.985Z",
+  "updated": "2026-12-10T21:38:03.478Z",
+  "lastActivity": "2026-12-10T21:38:03.478Z",
   "title": "Input needed alerts name the thread and question and drop settled relays",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
