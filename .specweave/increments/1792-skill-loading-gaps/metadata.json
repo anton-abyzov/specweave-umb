@@ -8,5 +8,6 @@
   "updated": "2026-12-11T07:24:05.014Z",
   "lastActivity": "2026-12-11T07:24:05.014Z",
   "title": "Fix the skill loading gaps found on M5: Copilot Enterprise, Muse trust, worktrees, stale sw skills and vskill versions",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
