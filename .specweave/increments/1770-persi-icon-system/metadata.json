@@ -1,16 +1,19 @@
 {
   "id": "1770-persi-icon-system",
   "uuid": "896bbf22-826d-46d1-9687-7049adb58742",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T20:20:17.390Z",
-  "updated": "2026-12-11T06:45:26.518Z",
-  "lastActivity": "2026-12-11T06:45:26.518Z",
+  "updated": "2026-12-11T06:46:40.955Z",
+  "lastActivity": "2026-12-11T06:46:40.955Z",
   "title": "Persi icon system: assistant, Skills and project marks",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T06:46:40.951Z",
+  "approvedAt": "2026-12-11T06:46:40.955Z"
 }
