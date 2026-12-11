@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-11T20:09:13.880Z",
-  "updated": "2026-12-11T22:18:33.260Z",
-  "lastActivity": "2026-12-11T22:18:33.260Z",
+  "updated": "2026-12-11T22:58:42.403Z",
+  "lastActivity": "2026-12-11T22:58:42.403Z",
   "title": "Browser tool hardening",
   "project": "specweave-umb",
   "repositories": [

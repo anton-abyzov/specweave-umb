@@ -17,11 +17,11 @@ Out: a general check of links, downloads and payments (not decided). Any change 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The preview browser refuses link-local and cloud instance-metadata addresses for every request a page makes, including after a redirect, for a name that resolves to one, and for alternative spellings of the address. `localhost`, loopback, private LAN, carrier-grade NAT (Tailscale) and `.local` previews work as before. Tests run through the real headless browser.
-- [ ] AC-02: `chrome_upload` refuses a path that is, links to, or contains an entry of the protected-path list, with symlinks resolved, and reads the file it checked. Tests cover a direct path, a symlink and a folder.
-- [ ] AC-03: Every MCP path that creates a thread or sets its mode is listed with the rule that caps it. A path that can exceed the caller's mode is fixed with a test; otherwise the list records the behaviour as by design.
-- [ ] AC-04: `chrome_press` and `chrome_evaluate` hold an action that the click guard would hold, show the same person-only card, and run after the person allows it, on this machine and through another machine's Chrome. The limit of what a script check can see is written in the code comment.
-- [ ] AC-05: Reviewed on the project's Review track, required Checks green, merged to `main`.
+- [x] AC-01: The preview browser refuses link-local and cloud instance-metadata addresses for every request a page makes, including after a redirect, for a name that resolves to one, and for alternative spellings of the address. `localhost`, loopback, private LAN, carrier-grade NAT (Tailscale) and `.local` previews work as before. Tests run through the real headless browser.
+- [x] AC-02: `chrome_upload` refuses a path that is, links to, or contains an entry of the protected-path list, with symlinks resolved, and reads the file it checked. Tests cover a direct path, a symlink and a folder.
+- [x] AC-03: Every MCP path that creates a thread or sets its mode is listed with the rule that caps it. A path that can exceed the caller's mode is fixed with a test; otherwise the list records the behaviour as by design.
+- [x] AC-04: `chrome_press` and `chrome_evaluate` hold an action that the click guard would hold, show the same person-only card, and run after the person allows it, on this machine and through another machine's Chrome. The limit of what a script check can see is written in the code comment.
+- [x] AC-05: Reviewed on the project's Review track, required Checks green, merged to `main`.
 
 ## Approach
 
