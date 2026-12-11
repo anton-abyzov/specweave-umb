@@ -10,9 +10,9 @@ In: one shared rule and one shared label for the account badge, used by every we
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The default instance of a driver never shows the initials badge; a non-default instance shows it when it has an accent colour or shares its driver with another instance.
-- [ ] AC-02: Wherever the badge shows, the host tooltip and accessible name say the harness and account, e.g. "Claude Code · account: Claude Work".
-- [ ] AC-03: Web and iPhone use the same rule and label from client-runtime; sites that checked the accent colour directly go through the shared rule.
+- [x] AC-01: The default instance of a driver never shows the initials badge; a non-default instance shows it when it has an accent colour or shares its driver with another instance.
+- [x] AC-02: Wherever the badge shows, the host tooltip and accessible name say the harness and account, e.g. "Claude Code · account: Claude Work".
+- [x] AC-03: Web and iPhone use the same rule and label from client-runtime; sites that checked the accent colour directly go through the shared rule.
 
 ## Approach
 

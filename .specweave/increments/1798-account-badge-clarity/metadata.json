@@ -1,12 +1,15 @@
 {
   "id": "1798-account-badge-clarity",
   "uuid": "5630be5b-9ab1-4933-9210-5ce8687f1888",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T15:07:35.074Z",
-  "updated": "2026-12-11T15:07:35.074Z",
-  "lastActivity": "2026-12-11T15:07:35.074Z",
+  "updated": "2026-12-11T16:47:12.258Z",
+  "lastActivity": "2026-12-11T16:47:12.258Z",
   "title": "Provider account badge only on non-default instances, with a clear label",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T16:47:12.257Z",
+  "approvedAt": "2026-12-11T16:47:12.258Z"
 }
