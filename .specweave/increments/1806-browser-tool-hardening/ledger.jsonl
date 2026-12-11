@@ -3,3 +3,5 @@
 {"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:27.166Z","status":"active","note":"auto-started from planned"}
 {"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:27.167Z"}
 {"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:27.168Z","evidence":"db28b42ce,295cb8675; previewEgressProxy + PreviewDestinationGuard + real Chromium tests (7/7) + desktop BrowserSession tests (3450/3450)\nHEAD 53cc67f83"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:28.905Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:28.906Z","evidence":"db28b42ce,295cb8675; chrome_upload protected-path guard with symlink resolution and O_NOFOLLOW|O_NONBLOCK open check\nHEAD 53cc67f83"}
