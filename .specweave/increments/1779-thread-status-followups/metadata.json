@@ -1,13 +1,16 @@
 {
   "id": "1779-thread-status-followups",
   "uuid": "34a8bca0-3ebe-4098-ae57-dd7f320e2a14",
-  "status": "planned",
+  "status": "active",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-11T02:23:48.989Z",
-  "updated": "2026-12-11T02:23:48.989Z",
-  "lastActivity": "2026-12-11T02:23:48.989Z",
+  "updated": "2026-12-11T03:17:16.701Z",
+  "lastActivity": "2026-12-11T03:17:16.701Z",
   "title": "Thread status follow-ups: counts, leaked running nodes, PR watcher false green, composer spinner",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
