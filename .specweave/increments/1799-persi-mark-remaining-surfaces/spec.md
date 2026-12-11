@@ -48,16 +48,16 @@ Review: Gemini 4 Neon on Copilot (High) first, then Gemini 4 Neon on Antigravity
 ## Tasks
 
 ### T-01 Watch state mark draws the Persi mark with the gold planet
-- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/ios/Watch/StateMark.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/PersiMarkOutlines.swift, repositories/anton-abyzov/specwithcode/scripts/brand/persi-mark.mjs | Test: build the watch target for a watchOS simulator, then screenshot Home and Session with `frozenAt` set and check the orbit and gold planet
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/ios/Watch/StateMark.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/PersiMarkOutlines.swift, repositories/anton-abyzov/specwithcode/scripts/brand/persi-mark.mjs, repositories/anton-abyzov/specwithcode/apps/ios/project-watch.yml | Test: build the watch target for a watchOS simulator, then screenshot Home and Session with `frozenAt` set and check the orbit and gold planet
 
 ### T-02 Talk complication draws the one-colour Persi silhouette
-- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/WatchWidgets/TalkComplication.swift | Test: WidgetKit previews of the circular, rectangular and corner families rendered to PNG
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/WatchWidgets/TalkComplication.swift, repositories/anton-abyzov/specwithcode/apps/ios/project-watch.yml | Test: WidgetKit previews of the circular, rectangular and corner families rendered to PNG
 
 ### T-03 Live Activity banner uses the two-tone mark
-- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/scripts/brand/persi-mark.mjs, repositories/anton-abyzov/specwithcode/apps/mobile/plugins/withWidgetLogoAsset.cjs, repositories/anton-abyzov/specwithcode/apps/mobile/src/widgets/AgentActivity.tsx, repositories/anton-abyzov/specwithcode/apps/mobile/assets/widget | Test: `node scripts/brand/persi-wordmark.mjs --check` and the mobile widget unit tests
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/scripts/brand/persi-mark.mjs, repositories/anton-abyzov/specwithcode/apps/mobile/plugins/withWidgetLogoAsset.cjs, repositories/anton-abyzov/specwithcode/apps/mobile/src/widgets/AgentActivity.tsx, repositories/anton-abyzov/specwithcode/apps/mobile/src/widgets/AgentActivity.test.ts, repositories/anton-abyzov/specwithcode/apps/mobile/assets/widget | Test: `node scripts/brand/persi-wordmark.mjs --check` and the mobile widget unit tests
 
 ### T-04 Dev and nightly icon kits drawn from the Persi masters
-- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/assets/dev, repositories/anton-abyzov/specwithcode/assets/nightly, repositories/anton-abyzov/specwithcode/assets/brand/brand.json, repositories/anton-abyzov/specwithcode/assets/README.md, repositories/anton-abyzov/specwithcode/apps/mobile/assets, repositories/anton-abyzov/specwithcode/scripts | Test: render each kit's 1024 px icon and the 16 and 32 px cuts headless and compare by eye with production
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/assets/dev, repositories/anton-abyzov/specwithcode/assets/nightly, repositories/anton-abyzov/specwithcode/assets/brand/brand.json, repositories/anton-abyzov/specwithcode/assets/README.md, repositories/anton-abyzov/specwithcode/apps/mobile/assets, repositories/anton-abyzov/specwithcode/scripts, repositories/anton-abyzov/specwithcode/scripts/studio-brand-audit.mjs | Test: render each kit's 1024 px icon and the 16 and 32 px cuts headless and compare by eye with production
 
 ### T-05 Nothing else moved
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-brand-audit.mjs | Test: `git diff --stat origin/main` lists only files named in T-01 to T-04; `node scripts/brand/persi-wordmark.mjs --check`
