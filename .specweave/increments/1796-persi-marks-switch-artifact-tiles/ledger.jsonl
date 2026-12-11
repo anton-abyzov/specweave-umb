@@ -1,0 +1,25 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T16:06:53.877Z","note":"review by gemini-4-neon (google) at 172f298d9150: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T18:33:40.687Z","note":"review by gemini-4-neon (google) at 4bbf8f009606: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T19:21:06.678Z","note":"review by gemini-4-neon (google) at f815828c4ce7: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T20:18:57.904Z","note":"review by gemini-4-neon (google) at a61dcd503b78: fix first · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T20:36:16.671Z","note":"review by gemini-4-neon (google) at 3fe1ffc6bc43: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T21:08:21.247Z","note":"review by gemini-4-neon (google) at d9ddf97: ship · reports/reviews/review-gemini-4-neon-7.md"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:19.679Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:19.682Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:19.684Z","evidence":"PR #25 (2dc6aca) & PR #26 (da4970a) merged and live; official Qwen mark & 8 distinct coordinator marks verified in tests/site.test.ts and gates-pr30\nHEAD d9fca51ed"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:21.047Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:21.048Z","evidence":"PR #25 (2dc6aca) & PR #27 (a3e2022) merged and live; rich menu, language switcher, and motion switch verified in tests/header-menu.test.ts, tests/nav-artifacts.test.ts, and gates-pr30\nHEAD d9fca51ed"}
+{"t":"T-03","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:22.821Z"}
+{"t":"T-03","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:22.823Z","evidence":"PR #25 (2dc6aca) merged and live; 4 rendered artifact tile covers verified in tests/nav-artifacts.test.ts and gates-pr30\nHEAD d9fca51ed"}
+{"t":"T-05","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:24.145Z"}
+{"t":"T-05","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:24.147Z","evidence":"PR #25 (2dc6aca) merged and live; Chrome extension card and official Claude/Codex marks verified in tests/tools.test.ts and gates-pr30\nHEAD d9fca51ed"}
+{"t":"T-06","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:25.732Z"}
+{"t":"T-06","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:25.733Z","evidence":"PR #25 (2dc6aca) merged and live; free/open-source pricing copy and linked plan chips in 7 locales verified in tests/pricing.test.ts and gates-pr30\nHEAD d9fca51ed"}
+{"t":"T-07","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:26.818Z"}
+{"t":"T-07","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:26.819Z","evidence":"PR #27 (a3e2022) merged and live; 42/42 3-engine proof in reports/motion-proof/MOTION.md\nHEAD d9fca51ed"}
+{"t":"T-08","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:28.137Z"}
+{"t":"T-08","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:28.138Z","evidence":"PR #28 (b5a338d) merged and deployed live; review ship (reports/reviews/review-gemini-4-neon-5.md), gates-pr28 green, live shows-live/SHOWS.md 0 failures\nHEAD d9fca51ed"}
+{"t":"T-09","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:29.607Z"}
+{"t":"T-09","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:29.608Z","evidence":"PR #30 (abb5508) merged and deployed live (https://persi-site-d36x03vvv-anton-abyzovs-projects.vercel.app); review ship (reports/reviews/review-gemini-4-neon-6.md), gates-pr30 green (mobile LH 95), live 3-engine proof 42/42 pass in reports/motion-proof-2/MOTION.md\nHEAD d9fca51ed"}
+{"t":"T-04","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:31.286Z"}
+{"t":"T-04","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:31.287Z","evidence":"All gates pass (reports/gates-pr30/GATES.md, mobile LH 95), reviewed, merged through abb5508, deployed and verified live on https://persi.dev (reports/live/, reports/shows-live/, reports/motion-proof-2/)\nHEAD d9fca51ed"}

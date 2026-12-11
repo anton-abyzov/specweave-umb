@@ -1,12 +1,15 @@
 {
   "id": "1796-persi-marks-switch-artifact-tiles",
   "uuid": "0a053184-7ed7-408a-a5ca-21ac69ac03fd",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T14:19:21.065Z",
-  "updated": "2026-12-11T14:19:21.065Z",
-  "lastActivity": "2026-12-11T14:19:21.065Z",
+  "updated": "2026-12-11T21:45:31.287Z",
+  "lastActivity": "2026-12-11T21:45:31.287Z",
   "title": "persi.dev: distinct coordinator marks, motion switch on the stage, artifact tiles that show what they are",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ]
 }
