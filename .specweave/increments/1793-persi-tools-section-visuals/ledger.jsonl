@@ -5,3 +5,5 @@
 {"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:43:50.670Z","evidence":"9 files in persi-site public/home/tools-media (3 stills, poster, 68 KB clip), 7.5 Higgsfield credits; commit e1ddedc\nHEAD 14ccb85d4","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:43:53.138Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:43:53.140Z","evidence":"persi-site PR #21, npm test 161 passed; commits e1ddedc..d3bbdcb\nHEAD 14ccb85d4","link":"https://github.com/anton-abyzov/persi-site/pull/21","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:43:55.320Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:43:55.322Z","evidence":"tools.* keys in de, es, fr, ja, ko, ru; locales tests pass (161 tests); clipped-text check 0 across 7 locales x 5 widths\nHEAD 14ccb85d4","model":"claude-fable-5-2[1m]"}
