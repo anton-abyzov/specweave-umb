@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T05:16:09.514Z",
-  "updated": "2026-12-11T05:16:09.514Z",
-  "lastActivity": "2026-12-11T05:16:09.514Z",
+  "updated": "2026-12-11T07:03:33.058Z",
+  "lastActivity": "2026-12-11T07:03:33.058Z",
   "title": "persi.dev hero: a provider world under a real sky",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ]
 }
