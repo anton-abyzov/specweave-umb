@@ -1,2 +1,5 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T08:10:22.687Z","note":"review by gemini-4-neon (google) at 445914d2caec: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T08:21:56.957Z","note":"review by gemini-4-neon (google) at 6249bf4b23bc: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T08:43:50.663Z","note":"session 025ae0d0-060e-4ba4-b49d-45d26fd4a7e4","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:43:50.666Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:43:50.670Z","evidence":"9 files in persi-site public/home/tools-media (3 stills, poster, 68 KB clip), 7.5 Higgsfield credits; commit e1ddedc\nHEAD 14ccb85d4","model":"claude-fable-5-2[1m]"}
