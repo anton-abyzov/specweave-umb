@@ -2,3 +2,4 @@
 {"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T03:17:16.701Z"}
 {"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T03:17:18.151Z","evidence":"PR #1532; 5 test files / 250 tests passing\nHEAD c932caeff"}
 {"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T03:17:19.511Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T03:17:20.826Z","evidence":"PR #1532; LeakedNodeSettlement + codexTurnPlans + todo_list replay tests passing\nHEAD c932caeff"}
