@@ -1,16 +1,19 @@
 {
   "id": "1767-data-folder-retention-reclaim",
   "uuid": "6db74f68-9145-434b-9d0f-edbec65c09f1",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T18:59:35.900Z",
-  "updated": "2026-12-11T01:31:38.357Z",
-  "lastActivity": "2026-12-11T01:31:38.357Z",
+  "updated": "2026-12-11T02:05:16.843Z",
+  "lastActivity": "2026-12-11T02:05:16.843Z",
   "title": "Keep the app data folder small: backup pruner fix, worktree retention, Reclaim view",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T02:05:16.842Z",
+  "approvedAt": "2026-12-11T02:05:16.843Z"
 }

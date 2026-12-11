@@ -23,3 +23,6 @@
 {"t":"T-08","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T01:31:36.990Z","evidence":"PR 1529 merged as 952c33ef8. StorageReclaimSection.test.tsx 16 passed; web settings, banner and i18n run 207 files, 2,164 tests passed\nHEAD 1a52c0273","link":"https://github.com/anton-abyzov/specwithcode/pull/1529","model":"claude-fable-5-2[1m]"}
 {"t":"T-09","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T01:31:38.357Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-09","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T01:31:38.357Z","evidence":"PR 1529 merged as 952c33ef8 with docs/operations/worktree-cleanup.md and CHANGELOG.md; settingsMenuLint.guard.test.ts passed\nHEAD 1a52c0273","link":"https://github.com/anton-abyzov/specwithcode/pull/1529","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T02:05:16.087Z","note":"review by gemini-4-neon (google) at cb8e6914279a: ship · reports/reviews/review-gemini-4-neon-6.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T02:05:16.842Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T02:05:16.843Z","status":"completed","model":"claude-fable-5-2[1m]"}
