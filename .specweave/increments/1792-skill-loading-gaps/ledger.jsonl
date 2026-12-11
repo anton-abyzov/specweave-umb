@@ -18,3 +18,10 @@
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T10:15:19.928Z","evidence":"vskill PR 269 merged (f6618326), 1763 tests passed; vskill 1.2.24 on npm as latest (PR 270); fleet pin bumped in app PR 1553\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T10:26:55.497Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T10:26:55.498Z","evidence":"Gemini 4 Neon reviews: round 1 fix first (6 findings, all fixed), round 2 ship; PRs 1549, 269, 270, 1553 merged on green CI; report reports/2026-12-11-skill-loading-gaps-fixed-left-fe99cd-e51872.md\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T10:37:48.421Z","note":"review by gemini-4-neon (google) at 2a7570278955: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T10:37:58.591Z","note":"review by gemini-4-neon (google) at a71e694d2dc7: fix first · reports/reviews/review-gemini-4-neon-6.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T10:47:36.146Z","note":"review by gemini-4-neon (google) at 98cfe7ac1f32: ship · reports/reviews/review-gemini-4-neon-7.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T10:47:47.967Z","note":"review by gemini-4-neon (google) at 6a2a2ec23f01: fix first · reports/reviews/review-gemini-4-neon-8.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T10:53:18.396Z","note":"review by gemini-4-neon (google) at 1b980820400b: ship · reports/reviews/review-gemini-4-neon-9.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T11:19:24.472Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T11:19:24.474Z","status":"completed","model":"claude-fable-5-2[1m]"}
