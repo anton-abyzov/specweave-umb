@@ -12,3 +12,5 @@
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:13:06.647Z","evidence":"curl -s -o /dev/null -w '%{http_code}' https://persi.dev/llms.txt → exit 0\nlog: .specweave/increments/1788-persi-dev-seo-growth/reports/task-T-03.txt\n200\nHEAD 505064b33","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T06:13:13.855Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:13:13.859Z","evidence":"grep -c 'Product Hunt' .specweave/increments/1788-persi-dev-seo-growth/reports/seo-report.md → exit 0\nlog: .specweave/increments/1788-persi-dev-seo-growth/reports/task-T-05.txt\n1\nHEAD 505064b33","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T06:19:48.315Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:19:48.316Z","evidence":"curl -s https://spec-weave.com/ | grep -c 'persi.dev' → exit 0\nlog: .specweave/increments/1788-persi-dev-seo-growth/reports/task-T-04.txt\n1\nHEAD 904d649af","model":"claude-fable-5-2[1m]"}
