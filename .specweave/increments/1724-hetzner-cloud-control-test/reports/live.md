@@ -31,3 +31,12 @@ December 10, 2026, 2:52 p.m. Eastern. Anton reported that the Allow button on th
 - VM `swc-1724-test-4gb` (server 179976255, CX23, hel1, 5.222.118.73) is running. `persi fleet update --version 1.1.75 --no-hold` moved it from 1.1.70 to 1.1.75 within 30 s. The forced form was refused because "Pause running work for updates" is off, as designed.
 - M5 is still on 1.1.72. Persi-1.1.75-arm64.zip has been downloaded to `~/Library/Caches/studio-updater/pending/` since 00:04 UTC and waits for a Persi restart. I did not force it: other threads run on M5.
 - Cost of the 4 GB VM so far: about 10.5 h × €0.0088/h, roughly €0.09, plus cents for the IPv4 and snapshot 467397847.
+
+## December 11, 2026, 06:09 to 06:20 UTC: sign-in and threads
+
+- On M5, Anton chose Sign in to Claude Code. At 06:09:33 UTC `POST /api/studio/fleet/devices/approve` (Approve from M5) approved this window on the VM, and the relay connection came up at 06:09:34. Anton finished Claude's sign-in in his browser. `studio_machine_list` then showed `claudeAgent` signed in on the VM (account fingerprint `sha256:c3a319b1…`, the same as m4 and linux-mini).
+- Thread from M5 on the VM: `mcp:3dee5a47-9b01-40bd-bef1-3105a74fabdf` (claude-haiku-5-5) ran from 06:12:28 to 06:12:34 UTC. It replied `swc-env-b67b7f29 / swc / Linux 6.8.0-155-generic / OK`, and the OK came from `claude -p` on the VM.
+- m4 (Persi 1.1.71) did not have the VM. The VM made an invite with `--coordinator 4d73e481-…` (m4) on thread `mcp:508140c9-…`, then `studio_file_transfer` moved it VM to M5 to m4, and m4 ran `fleet add` on thread `mcp:ec0808e6-…`. All three copies of the invite were then deleted. m4's `fleet list` shows `swc-1724-test-4gb reachable Connect`. M5 still manages the VM: `fleet update --status` answered.
+- Finding: a second machine needs a manual invite. The product has no "add this cloud VM to my other machine" button.
+- The "cannot connect" message Anton saw is not explained yet. M5's traces show the VM connection only waiting for approval (about 20 attempts a minute) and then connecting. Every `endpoint_request_failed` in that window belongs to the Windows machine `6079479c-…`. Waiting on the exact words.
+- Naming: the approval text says "Open Persi on swc-env-b67b7f29" (the VM's hostname), while the card calls it swc-1724-test-4gb.
