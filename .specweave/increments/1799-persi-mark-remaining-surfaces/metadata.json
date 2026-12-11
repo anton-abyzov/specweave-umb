@@ -1,15 +1,18 @@
 {
   "id": "1799-persi-mark-remaining-surfaces",
   "uuid": "0ceb4e93-2804-4f61-ae07-dc4a2d932af8",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P2",
   "created": "2026-12-11T16:22:31.319Z",
-  "updated": "2026-12-11T17:10:45.712Z",
-  "lastActivity": "2026-12-11T17:10:45.712Z",
+  "updated": "2026-12-11T17:59:39.215Z",
+  "lastActivity": "2026-12-11T17:59:39.215Z",
   "title": "Persi mark on the remaining surfaces: Apple Watch, Live Activity banner, dev and nightly icon kits",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T17:59:39.213Z",
+  "approvedAt": "2026-12-11T17:59:39.215Z"
 }
