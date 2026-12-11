@@ -49,3 +49,8 @@ December 10, 2026, 2:52 p.m. Eastern. Anton reported that the Allow button on th
 - Small finding: the first `studio_thread_launch` with `scratch` right after the wake was refused as if the VM held a copy of the project. A retry seconds later went through.
 - After-wake check thread: `mcp:006330c6-53df-4d34-9fca-d2ffb8726649` ran from 07:01:52 to 07:02:01 and replied `swc-env-b67b7f29 / up 1 minute / OK`. Claude stayed signed in through the snapshot.
 - Log: `~/.specwithcode/m4/scratch/2026-12-10-cloud-1724/sleepwake.log`.
+
+## December 11, 2026, 07:12 UTC: m4 Allow stays a person's click
+
+- Anton asked for everything to be done by an agent. m4's agent (thread `mcp:96144289-…`) declined to call `/api/studio/fleet/workers/allow` on a relayed instruction. Computer use refuses to drive Persi ("Agents cannot click or type in Persi itself"). Both guards are by design: only a person allows workers on a machine.
+- The m4 thread run is waiting on one click on m4.
