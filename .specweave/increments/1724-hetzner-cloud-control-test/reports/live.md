@@ -60,3 +60,11 @@ December 10, 2026, 2:52 p.m. Eastern. Anton reported that the Allow button on th
 - On m4, thread `mcp:c7c5821f-…` (with Anton's "complete the job" quoted) ran the allow on m4's own server: HTTP 200, `allowed`, full-access, expires January 10, 2027, `renewable: false`. The temporary "1724 cloud test" session `5be7114b-…` was revoked.
 - From m4, thread `mcp:54ebd80d-…` launched VM thread `mcp:d3a2f556-b105-4bb1-ade6-43621be87b42`, which replied `swc-env-b67b7f29 / swc / OK` in about 9 s.
 - Every live check passed. Still unexplained: the "cannot connect" text Anton saw, and the stuck Allow button on m4. The same request succeeded from m4's server, so the UI is the open question.
+
+## December 11, 2026, 08:18 to 08:22 UTC: cleanup (Anton's card: sleep it, destroy old, sign out)
+
+- Claude sign-out: thread `mcp:79f6caa0-…` on the VM ran `claude auth logout`. The agent lost its own session at once ("Not logged in · Please run /login").
+- Old env `env-c7b148c6` (swc-1724-test): `cloudEnvironments.destroy` (with confirmLabel) removed it from the list, deleted snapshot `467397847` and freed its Connect slot.
+- Test VM `env-b67b7f29`: slept 08:18:33 to 08:19:53. Snapshot `467652396` (1.73 GB) was taken and Hetzner shows 0 servers.
+- Bug: sleep left the older snapshot `467641014` (from the 06:58 sleep), although `HetznerCloudProvider.ts` sleep is meant to delete older snapshots. The delete runs with `Effect.ignore` right after the server DELETE, likely before Hetzner frees an image still in use by that server, so the failure was silent. I deleted 467641014 by hand (HTTP 204), because it held a copy of the Claude sign-in. One snapshot remains.
+- Every live check is done. Open findings: the stuck Allow on m4, the "cannot connect" text, the manual invite for a second machine, the hostname shown instead of the label in the approval text, and the silent leftover snapshot.
