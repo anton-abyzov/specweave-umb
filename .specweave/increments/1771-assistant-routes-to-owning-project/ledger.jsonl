@@ -17,3 +17,5 @@
 {"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:52:31.103Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:52:31.108Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1546 merged as 2e7b2c259; 22 CI checks green on 5d227d8dc; Gemini 4 Neon round 2 verdict ship\nHEAD 14ccb85d4","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"skip","by":"claude@antonm5axproled","at":"2026-12-11T08:52:33.145Z","note":"Live check with a real model was not run; the release has to reach M5 first and the assistant there still needs its reach approved.","model":"claude-fable-5-2[1m]"}
+{"t":"T-09","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T14:52:42.301Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-09","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T14:52:42.303Z","evidence":"Released v1.1.78 in a private server: owner named, reach card, confirm card, routed. reports/live-owner-routing.md\nHEAD 08c0314e2","model":"claude-fable-5-2[1m]"}
