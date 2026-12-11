@@ -1,15 +1,18 @@
 {
   "id": "1805-bound-server-config-memory-churn",
   "uuid": "85848c99-5981-452e-a2b9-c99953104543",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T19:13:41.827Z",
-  "updated": "2026-12-11T20:04:22.581Z",
-  "lastActivity": "2026-12-11T20:04:22.581Z",
+  "updated": "2026-12-11T21:14:08.488Z",
+  "lastActivity": "2026-12-11T21:14:08.488Z",
   "title": "Bound server config memory and churn",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T21:14:08.486Z",
+  "approvedAt": "2026-12-11T21:14:08.488Z"
 }
