@@ -24,3 +24,10 @@ December 10, 2026, 2:52 p.m. Eastern. Anton reported that the Allow button on th
 
 - CI green on `684925ac0` (25 checks). Squash-merged as `099df1757c3053faa1e62ed7a50b7fb928238719`.
 - Next: the scheduled 23:07 UTC release, then update M5 and the VM (`swc-1724-test-4gb`), then the live re-test (Approve from M5, Claude sign-in, threads from M5 and m4).
+
+## December 11, 2026, 05:35 UTC: release and VM update
+
+- The fix shipped in v1.1.73 (`git merge-base --is-ancestor 099df1757 v1.1.73` passes). v1.1.74 and v1.1.75 contain it too.
+- VM `swc-1724-test-4gb` (server 179976255, CX23, hel1, 5.222.118.73) is running. `persi fleet update --version 1.1.75 --no-hold` moved it from 1.1.70 to 1.1.75 within 30 s. The forced form was refused because "Pause running work for updates" is off, as designed.
+- M5 is still on 1.1.72. Persi-1.1.75-arm64.zip has been downloaded to `~/Library/Caches/studio-updater/pending/` since 00:04 UTC and waits for a Persi restart. I did not force it: other threads run on M5.
+- Cost of the 4 GB VM so far: about 10.5 h × €0.0088/h, roughly €0.09, plus cents for the IPv4 and snapshot 467397847.
