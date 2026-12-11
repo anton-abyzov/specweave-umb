@@ -1,13 +1,16 @@
 {
   "id": "1769-slack-first-class-integration",
   "uuid": "4c9dae67-e43b-44bd-b99f-39f5b26b8b49",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T19:56:58.307Z",
-  "updated": "2026-12-11T08:24:44.818Z",
-  "lastActivity": "2026-12-11T08:24:44.818Z",
+  "updated": "2026-12-11T09:39:04.746Z",
+  "lastActivity": "2026-12-11T09:39:04.746Z",
   "title": "First-class Slack support: sign-in under Settings > Integrations, search and read tools, send with approval",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
