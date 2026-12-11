@@ -19,7 +19,7 @@ In: the specweave docs site (the Studio overview, the Skill Studio page, cross-r
 - [x] AC-03: Every Persi logo, favicon and share image on spec-weave.com is the current persi.dev asset; the SpecWeave brand stays.
 - [x] AC-04: The Studio page screenshot shows the current app (Persi name and icon).
 - [x] AC-05: The app's prod-visible old marks (StudioWordmark web and mobile, DMG backgrounds, logo SVGs, marketing icon) use the current Persi mark, with the brand audit updated.
-- [ ] AC-07: Tutorial pages use Persi in titles, text and slugs, old slugs redirect, and pages whose videos still show the earlier name carry a short note that new Persi recordings are coming (Anton's exception, December 11, 2026).
+- [x] AC-07: Tutorial pages use Persi in titles, text and slugs, old slugs redirect, and pages whose videos still show the earlier name carry a short note that new Persi recordings are coming (Anton's exception, December 11, 2026).
 - [x] AC-06: A report lists each logo location, current versus correct and fixed or not, plus the store listings and social profiles for Anton.
 
 ## Approach
