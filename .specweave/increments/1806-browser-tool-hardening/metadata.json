@@ -1,0 +1,12 @@
+{
+  "id": "1806-browser-tool-hardening",
+  "uuid": "00a7ff6b-ab5a-4ce7-b3cf-75da99cb38c7",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-11T20:09:13.880Z",
+  "updated": "2026-12-11T20:09:13.880Z",
+  "lastActivity": "2026-12-11T20:09:13.880Z",
+  "title": "Browser tool hardening",
+  "project": "specweave-umb"
+}
