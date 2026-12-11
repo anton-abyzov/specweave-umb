@@ -1,0 +1,13 @@
+{
+  "id": "1780-antigravity-deepseek-usage-limits",
+  "uuid": "4750d272-47ef-4f7c-886e-bdaaef933d9d",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-11T03:43:52.507Z",
+  "updated": "2026-12-11T03:43:52.507Z",
+  "lastActivity": "2026-12-11T03:43:52.507Z",
+  "title": "Antigravity and DeepSeek account and usage limits",
+  "project": "specweave-umb",
+  "kind": "feature"
+}
