@@ -20,11 +20,11 @@ Out: a new Escape behaviour for the design editor route or installed app windows
 
 ## Acceptance Criteria
 
-- [ ] AC-01: With focus inside the whiteboard editor and nothing to cancel, Escape closes the viewer. With a selection, an open Excalidraw dialog or menu, or text being edited, the first Escape lets Excalidraw cancel it and the viewer stays open; the next Escape closes it.
-- [ ] AC-02: With focus inside an HTML page frame (a project HTML file, an `html_render` page), Escape closes the viewer unless the page used it (an open `<dialog>`, a menu, a listbox, a field showing a list).
-- [ ] AC-03: One shared receiver in the viewer overlay handles an Escape reported by a focused frame inside it; it is ignored from a frame that is not focused or not inside the overlay, and from a frame whose own host already handles it.
-- [ ] AC-04: Every other file kind closes on Escape, and an editor's own state (a sheet cell being edited, a find field) is cancelled first.
-- [ ] AC-05: A table of every artifact type with Escape before and after the fix, from real headless key presses, is saved in `reports/`, with screenshots or a recording. Any type that cannot be fixed is named as a proof limit.
+- [x] AC-01: With focus inside the whiteboard editor and nothing to cancel, Escape closes the viewer. With a selection, an open Excalidraw dialog or menu, or text being edited, the first Escape lets Excalidraw cancel it and the viewer stays open; the next Escape closes it.
+- [x] AC-02: With focus inside an HTML page frame (a project HTML file, an `html_render` page), Escape closes the viewer unless the browser uses it for the page (a modal dialog or an open auto popover); a locked page runs no scripts of its own (changed after review round 1).
+- [x] AC-03: One shared receiver in the viewer overlay handles an Escape reported by a focused frame inside it; it is ignored from a frame that is not focused or not inside the overlay, and from a frame whose own host already handles it.
+- [x] AC-04: Every other file kind closes on Escape, and an editor's own state (a sheet cell being edited, a find field) is cancelled first.
+- [x] AC-05: A table of every artifact type with Escape before and after the fix, from real headless key presses, is saved in `reports/`, with screenshots or a recording. Any type that cannot be fixed is named as a proof limit.
 
 ## Approach
 
