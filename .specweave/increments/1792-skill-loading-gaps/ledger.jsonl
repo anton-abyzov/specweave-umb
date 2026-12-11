@@ -1,0 +1,8 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T09:11:04.332Z","note":"review by gemini-4-neon (google) at bf21c321be70: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T09:11:04.681Z","note":"review by gemini-4-neon (google) at 7f1dd0569e6d: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T09:26:10.244Z","note":"review by gemini-4-neon (google) at d59d310f0edf: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T09:26:10.746Z","note":"review by gemini-4-neon (google) at acd0f8a72f95: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T09:51:57.860Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T09:51:57.862Z","note":"session b4a8ec8d-3294-4964-8992-42d1a9e13460","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:51:57.863Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:51:57.864Z","evidence":"CopilotPersonalSkillDirs sets COPILOT_SKILLS_DIRS for accounts with their own home; merged in specwithcode PR 1549 (squash 58be906a7), CI 25 checks green\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}

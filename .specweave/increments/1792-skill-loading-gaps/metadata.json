@@ -1,13 +1,17 @@
 {
   "id": "1792-skill-loading-gaps",
   "uuid": "fb75d7e5-fc41-440d-bc98-cd368944ebea",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T07:24:05.013Z",
-  "updated": "2026-12-11T07:24:05.014Z",
-  "lastActivity": "2026-12-11T07:24:05.014Z",
+  "updated": "2026-12-11T09:51:57.864Z",
+  "lastActivity": "2026-12-11T09:51:57.864Z",
   "title": "Fix the skill loading gaps found on M5: Copilot Enterprise, Muse trust, worktrees, stale sw skills and vskill versions",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode",
+    "repositories/anton-abyzov/vskill"
+  ]
 }
