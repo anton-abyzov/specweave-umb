@@ -1,0 +1,16 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T05:43:12.196Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T05:43:12.205Z","note":"session 7e21b153-e800-4013-99f3-7418d07b7413","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T05:43:12.210Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T05:43:16.880Z","evidence":"reports/01-reference-analysis.md: 18-row shot table for 96.58 s, transcript, tempo, why the post spread\nHEAD d9617d0d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T05:43:25.982Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T05:43:32.666Z","evidence":"reports/03-slack-support.md: Slack is not built in (only integrations/google and Telegram channels on origin/main); five missing pieces listed\nHEAD d9617d0d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T05:43:36.670Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T05:43:39.396Z","evidence":"reports/02-script.md revision 2: 158 spoken words, 28 timed lines with the graphic beside each, claims table with sources\nHEAD d9617d0d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T05:43:44.030Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T05:43:47.438Z","evidence":"reports/credits.md: 17,956.78 to 16,364.58 credits; stills nano_banana_3; plates seedance_2_5, veo3_1, kling4_0, wan3_0_prime via the higgsfield CLI\nHEAD d9617d0d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T05:43:51.279Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T05:43:55.030Z","evidence":"reports/audio-provenance.json: Quiet Orbit (Pro), Suno v6 on the Pro plan, https://suno.com/song/9c1e5a7b-f38b-4503-976c-01f61022eb0c; screenshots in reports/licence/\nHEAD 67aa921cf","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T05:43:59.013Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:07:37.700Z","evidence":"reports/out/persi-launch-film-16x9-captions-music.mp4 sha256 8cfd028e… and persi-launch-film-9x16-captions-music.mp4 sha256 0febd109…; 96.6 s, -13.6 LUFS; reports/out/manifest.json; 19 review findings fixed\nHEAD b842c78f6","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T06:07:40.581Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:07:43.520Z","evidence":"reports/gallery/review.html: self-contained 20 MB page with both previews inline and a nothing-posted banner\nHEAD b842c78f6","model":"claude-fable-5-2[1m]"}

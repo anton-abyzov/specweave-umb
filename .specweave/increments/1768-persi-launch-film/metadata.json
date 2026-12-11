@@ -1,12 +1,12 @@
 {
   "id": "1768-persi-launch-film",
   "uuid": "e2f097c2-80e0-4f3d-a6f8-439065ba1165",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T19:32:15.144Z",
-  "updated": "2026-12-10T19:32:15.144Z",
-  "lastActivity": "2026-12-10T19:32:15.144Z",
+  "updated": "2026-12-11T06:07:43.520Z",
+  "lastActivity": "2026-12-11T06:07:43.520Z",
   "title": "Persi launch film: a multi-model promo modelled on a viral product video, with Higgsfield visuals, coded motion and a Suno score",
   "project": "specweave-umb",
   "kind": "marketing"

@@ -12,14 +12,14 @@ Out: posting or scheduling anywhere; an AI avatar or cloned voice; building a Sl
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `reports/01-reference-analysis.md` holds the shot table (time, picture, voice, graphic, music) for all 96.6 s and a sourced account of why the post spread.
-- [ ] AC-02: `reports/02-script.md` holds a narration script the owner can read aloud: every line timed to the reference beat, no sentence shared with the reference transcript, each line paired with the graphic shown and its in and out time, and every product claim tied to a shipped capability with its source file or capture.
-- [ ] AC-03: `reports/03-slack-support.md` states whether Persi supports Slack today, with file evidence from `origin/main` of the app repository, and lists what is missing.
-- [ ] AC-04: Generated plates contain no reference footage, no third-party logo, no legible text and no speaking face; at least three Higgsfield video or image models are used and named per shot; `reports/credits.md` records the balance before and after.
-- [ ] AC-05: All product UI in the film is a real capture or is labelled as an illustration; provider logos are the official files; no frame shows "SpecWithCode".
-- [ ] AC-06: A Suno instrumental is generated in the owner's signed-in Chrome on existing credits, downloaded, with its Suno link, plan tier and licence terms recorded in `reports/audio-provenance.json`.
-- [ ] AC-07: `reports/out/` holds a 1920x1080 and a 1080x1920 MP4 (H.264, AAC), each verified from a contact sheet of the encoded file, with duration, loudness and SHA-256 recorded.
-- [ ] AC-08: A self-contained review page plays both cuts on iPhone and states that nothing is posted.
+- [x] AC-01: `reports/01-reference-analysis.md` holds the shot table (time, picture, voice, graphic, music) for all 96.6 s and a sourced account of why the post spread.
+- [x] AC-02: `reports/02-script.md` holds a narration script the owner can read aloud: every line timed to the reference beat, no sentence shared with the reference transcript, each line paired with the graphic shown and its in and out time, and every product claim tied to a shipped capability with its source file or capture.
+- [x] AC-03: `reports/03-slack-support.md` states whether Persi supports Slack today, with file evidence from `origin/main` of the app repository, and lists what is missing.
+- [x] AC-04: Generated plates contain no reference footage, no third-party logo, no legible text and no speaking face; at least three Higgsfield video or image models are used and named per shot; `reports/credits.md` records the balance before and after.
+- [x] AC-05: All product UI in the film is a real capture or is labelled as an illustration; provider logos are the official files; no frame shows "SpecWithCode".
+- [x] AC-06: A Suno instrumental is generated in the owner's signed-in Chrome on existing credits, downloaded, with its Suno link, plan tier and licence terms recorded in `reports/audio-provenance.json`.
+- [x] AC-07: `reports/out/` holds a 1920x1080 and a 1080x1920 MP4 (H.264, AAC), each verified from a contact sheet of the encoded file, with duration, loudness and SHA-256 recorded.
+- [x] AC-08: A self-contained review page plays both cuts on iPhone and states that nothing is posted.
 
 ## Approach
 
