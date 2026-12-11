@@ -1,12 +1,16 @@
 {
   "id": "1783-persi-skill-studio-logo",
   "uuid": "15b5987d-150e-4127-9979-c63611212234",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T05:12:08.527Z",
-  "updated": "2026-12-11T05:12:08.527Z",
-  "lastActivity": "2026-12-11T05:12:08.527Z",
+  "updated": "2026-12-11T07:25:43.393Z",
+  "lastActivity": "2026-12-11T07:25:43.393Z",
   "title": "Skill Studio vs Persi docs and Persi logo consistency",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

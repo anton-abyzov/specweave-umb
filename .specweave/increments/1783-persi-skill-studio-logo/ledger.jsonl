@@ -1,0 +1,9 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T05:51:20.395Z","note":"review by gemini-4-neon (google) at 114568a9bffc: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T05:55:49.500Z","note":"review by gemini-4-neon (google) at 87ddd0a67d4c: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:22:13.026Z","note":"review by gemini-4-neon (google) at 377aefbd5ed7: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:23:32.126Z","note":"review by gemini-4-neon (google) at 5daa15649b9b: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:26:56.810Z","note":"review by gemini-4-neon (google) at 972e3671390a: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T07:25:43.387Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T07:25:43.390Z","note":"session 1f8cc023-7d52-48e1-8981-35b4e7c37309","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:25:43.391Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:25:43.393Z","evidence":"specweave PR #2374 merged ea512b776; lint:docs-refs OK; live page shows Persi and Skill Studio section\nHEAD 85e382d4a","model":"claude-opus-5-5[1m]"}
