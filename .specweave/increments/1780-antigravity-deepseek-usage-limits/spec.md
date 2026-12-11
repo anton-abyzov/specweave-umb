@@ -7,10 +7,10 @@ Persi shows unknown Antigravity usage and a per-token DeepSeek badge. Neither te
 Investigate the installed Antigravity runtime, the active DeepSeek route and provider-reported signals. Surface verified values in the provider and usage views. Preserve account isolation and billing controls.
 
 ## Acceptance Criteria
-- [ ] AC-00 (top, December 10, 2026) The Antigravity composer chip shows the exact provider-reported percent left and reset time for the chosen model's quota group, with the plan, and refreshes while shown; the account email is shown or proven unavailable.
-- [ ] AC-01 Antigravity identity, tier, model quota and resets are sourced to the active instance or individually identified as unavailable with evidence.
-- [ ] AC-02 DeepSeek shows the configured route's reported balance and credits with original units and explains availability of free tokens.
-- [ ] AC-03 Unit tests, headless UI evidence and a ship review cover both providers.
+- [x] AC-00 (top, December 10, 2026) The Antigravity composer chip shows the exact provider-reported percent left and reset time for the chosen model's quota group, with the plan, and refreshes while shown; the account email is shown or proven unavailable.
+- [x] AC-01 Antigravity identity, tier, model quota and resets are sourced to the active instance or individually identified as unavailable with evidence.
+- [x] AC-02 DeepSeek shows the configured route's reported balance and credits with original units and explains availability of free tokens.
+- [x] AC-03 Unit tests, headless UI evidence and a ship review cover both providers.
 
 ## Approach
 Trace both routes from settings to server to usage UI. Inspect documented read-only surfaces and installed artifacts. Exercise success, missing signals and failures without signing in again or generating paid traffic.
