@@ -18,17 +18,14 @@ Out: user-set aliases (follow-up; bare "Persi" collides with the assistant's tit
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Either owner message, typed into the assistant's coordinator, gets a "[Persi owner check" note naming project "specweave", placed after the context delta and before "Current user message:", with a warm and with an empty repository cache.
-- [ ] AC-02: A plain personal message, a message naming only the assistant's own title, and a message naming nothing get no note and unchanged provider text.
-- [ ] AC-03: The note is computed only for person-typed messages in the personal assistant's coordinator thread, on the typed words alone (read from the stored message, context-link addresses removed); commands, compaction, agent and routine messages get none.
-- [ ] AC-04: Projects switched off for the assistant, other personal, scratch, automated and deleted projects are never matched. Names come only from title, folder name and held repository names; goal, memory, thread titles and increments are never names.
-- [ ] AC-05: Two projects named by different words are both listed; one word that fits two projects yields one ask; a project's own title or folder beats another project's repository.
-- [ ] AC-06: The personal coordinator role says "settle owners first" before the follow-up and topic rules, names `studio_route_reach_propose` for an owner outside the approved folders, and forbids doing a project's work in a topic or worker here. Other roles are unchanged.
-- [ ] AC-07: `studio_route_targets` returns `repositories` on every target and unavailable row without running Git; tool descriptions and refusal texts carry the new wording.
-- [ ] AC-08: The 1687 guard is unchanged: `routeGuards.ts` is not edited, and `projectNamedIn` stays false for both owner messages.
-- [ ] AC-09: The reach default, the reach card and narrow mode are unchanged; nothing is auto-granted.
-- [ ] AC-10: No lines are added to `ProviderTurnStartService.ts` or `mcp/toolkits/project/handlers.ts`; every touched file stays under 1,500 lines.
-- [ ] AC-11: One live check is recorded in `reports/` with its proof limit.
+- [ ] AC-01: Either owner message, typed into the assistant's coordinator, gets a "[Persi owner check" note naming project "specweave", placed after the context delta and before "Current user message:", with a warm and with an empty repository cache. A plain personal message, a message naming only the assistant's own title, and a message naming nothing get no note and unchanged provider text.
+- [ ] AC-02: The note is computed only for person-typed messages in the personal assistant's coordinator thread, on the typed words alone (read from the stored message, context-link addresses removed); commands, compaction, agent and routine messages get none.
+- [ ] AC-03: Projects switched off for the assistant, other personal, scratch, automated and deleted projects are never matched. Names come only from title, folder name and held repository names; goal, memory, thread titles and increments are never names.
+- [ ] AC-04: Two projects named by different words are both listed; one word that fits two projects yields one ask; a project's own title or folder beats another project's repository.
+- [ ] AC-05: The personal coordinator role says "settle owners first" before the follow-up and topic rules, names `studio_route_reach_propose` for an owner outside the approved folders, and forbids doing a project's work in a topic or worker here. Other roles are unchanged.
+- [ ] AC-06: `studio_route_targets` returns `repositories` on every target and unavailable row without running Git; tool descriptions and refusal texts carry the new wording.
+- [ ] AC-07: The 1687 guard is unchanged: `routeGuards.ts` is not edited, and `projectNamedIn` stays false for both owner messages. The reach default, the reach card and narrow mode are unchanged; nothing is auto-granted. No lines are added to `ProviderTurnStartService.ts` or `mcp/toolkits/project/handlers.ts`; every touched file stays under 1,500 lines.
+- [ ] AC-08: One live check is recorded in `reports/` with its proof limit.
 
 ## Approach
 
@@ -51,28 +48,28 @@ Risks: the model can still disobey, since nothing on the server blocks a same-pr
 ## Tasks
 
 ### T-01 Typed words come from the stored message, without context-link addresses
-- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/workerFollowUp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/projectRouting.test.ts
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/workerFollowUp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/projectRouting.test.ts
 
 ### T-02 Owner-check matcher, note and typed-words gate
-- AC: AC-01, AC-02, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/sharedRepositories.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/workerFollowUp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/projectRouting.test.ts
+- AC: AC-01, AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/sharedRepositories.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/workerFollowUp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/projectRouting.test.ts
 
 ### T-03 Workspace owner note and the personal prompt
-- AC: AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectWorkspaceService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectWorkspaceService.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectWorkspaceSharedRepositories.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ProjectWorkspaceService.test.ts apps/server/src/project/ProjectWorkspaceSharedRepositories.test.ts
+- AC: AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectWorkspaceService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectWorkspaceService.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectWorkspaceSharedRepositories.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ProjectWorkspaceService.test.ts apps/server/src/project/ProjectWorkspaceSharedRepositories.test.ts
 
 ### T-04 Deliver the note before the user's message
-- AC: AC-01, AC-02, AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextDelivery.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextRuntime.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextRuntime.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextDelivery.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/runtimeLayer.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ProjectContextRuntime.test.ts apps/server/src/project/ProjectContextDelivery.test.ts
+- AC: AC-01, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextDelivery.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextRuntime.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextRuntime.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextDelivery.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/runtimeLayer.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ProjectContextRuntime.test.ts apps/server/src/project/ProjectContextDelivery.test.ts
 
 ### T-05 Refusal texts and the 1687 guard pinned
-- AC: AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/routeGuards.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/projectRouting.test.ts apps/server/src/project/routeGuards.test.ts
+- AC: AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/routeGuards.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/projectRouting.test.ts apps/server/src/project/routeGuards.test.ts
 
 ### T-06 Route targets list repositories; tool descriptions
-- AC: AC-07, AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/route.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/tools.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/route.integration.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/mcp/toolkits/project/route.integration.test.ts
+- AC: AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/route.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/tools.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/route.integration.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/mcp/toolkits/project/route.integration.test.ts
 
 ### T-07 Docs, typecheck and build
-- AC: AC-10 | Files: repositories/anton-abyzov/specwithcode/docs/studio/project-orchestration.md | Test: node node_modules/typescript/bin/tsc --noEmit --project apps/server/tsconfig.json && node apps/server/scripts/cli.ts build
+- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/docs/studio/project-orchestration.md | Test: node node_modules/typescript/bin/tsc --noEmit --project apps/server/tsconfig.json && node apps/server/scripts/cli.ts build
 
 ### T-08 Live check recorded
-- AC: AC-11 | Files: .specweave/increments/1771-assistant-routes-to-owning-project/reports/live-owner-routing.md | Test: manual steps in a private test home, receipts in reports/
+- AC: AC-08 | Files: .specweave/increments/1771-assistant-routes-to-owning-project/reports/live-owner-routing.md | Test: manual steps in a private test home, receipts in reports/
 
 ### T-09 Live check on the released build
-- AC: AC-11 | Files: .specweave/increments/1771-assistant-routes-to-owning-project/reports/live-owner-routing.md | Test: private server on the released build, receipts in reports/
+- AC: AC-08 | Files: .specweave/increments/1771-assistant-routes-to-owning-project/reports/live-owner-routing.md | Test: private server on the released build, receipts in reports/
