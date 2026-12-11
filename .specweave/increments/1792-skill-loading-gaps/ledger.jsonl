@@ -16,3 +16,5 @@
 {"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:52:00.366Z","evidence":"umbrella commit 1b642b1d0: 0 tracked symlinks under .claude/skills, sw-* real copies equal to SpecWeave 3.2.8, sw-grill-me added","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T10:15:19.926Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T10:15:19.928Z","evidence":"vskill PR 269 merged (f6618326), 1763 tests passed; vskill 1.2.24 on npm as latest (PR 270); fleet pin bumped in app PR 1553\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T10:26:55.497Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T10:26:55.498Z","evidence":"Gemini 4 Neon reviews: round 1 fix first (6 findings, all fixed), round 2 ship; PRs 1549, 269, 270, 1553 merged on green CI; report reports/2026-12-11-skill-loading-gaps-fixed-left-fe99cd-e51872.md\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}
