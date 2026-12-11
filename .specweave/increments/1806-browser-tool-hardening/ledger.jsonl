@@ -7,3 +7,5 @@
 {"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:28.906Z","evidence":"db28b42ce,295cb8675; chrome_upload protected-path guard with symlink resolution and O_NOFOLLOW|O_NONBLOCK open check\nHEAD 53cc67f83"}
 {"t":"T-03","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:30.933Z"}
 {"t":"T-03","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:30.934Z","evidence":"db28b42ce,295cb8675; reports/thread-mode-audit.md + Orchestrator/continueHere/update_scheduled_task fixes and tests\nHEAD 53cc67f83"}
+{"t":"T-04","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:33.259Z"}
+{"t":"T-04","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:33.260Z","evidence":"db28b42ce,295cb8675; cloud-delete card hold for chrome_press, chrome_type(submit), chrome_evaluate locally and over chrome_peer + real Chromium tests (5/5)\nHEAD 53cc67f83"}
