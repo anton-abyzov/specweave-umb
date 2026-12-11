@@ -33,7 +33,7 @@ The parser attaches the provider's comma-separated membership names to each buck
 
 **Version.** The `/usage` gate is now version 1.5.2 or newer, not exactly 1.5.2. An older agent, an API-key sign-in or a missing command each publish their own reason instead of a generic "unsupported".
 
-**Account email: unavailable, with source evidence.** In the installed ACP 1.5.2 Python sources (`oauth/oauth_manager`, `oauth/credential_manager.py`, `oauth/credential_store.py`):
+**Account email: unavailable, with source evidence.** In the installed ACP 1.5.2 Python sources (the consumer OAuth manager, `acp_server/oauth/credential_manager.py`, `acp_server/oauth/credential_store.py`, `acp_server/usage.py`):
 
 | Place | What it holds |
 | --- | --- |
