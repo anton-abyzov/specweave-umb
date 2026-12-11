@@ -22,14 +22,14 @@ Out: moving work without the agent choosing a machine (spill-over, see Follow-up
 ## Acceptance Criteria
 
 - [x] AC-01: When this machine's load is busy and the fleet has another machine, `delegate_task` returns `loadNote` with the busy reasons.
-- [x] AC-02: The note names only machines whose grant state is `ready` or `grant_expiring` that are members of this project's logical project, and whose cached load reading is not busy; with none known it points to `studio_machine_list`.
-- [x] AC-03: `studio_thread_launch` that runs here while busy carries the same sentence in `placement.note`; work another machine sent here gets no note from either tool (this half has no test).
+- [x] AC-02: The note names only machines whose grant state is `ready` or `grant_expiring` that are members of this project's logical project, that the launch did not just fail on, and whose cached load reading is not busy; with none known it points to `studio_machine_list`.
+- [x] AC-03: `studio_thread_launch` that runs here while busy carries the same sentence in `placement.note`; work another machine sent here, a personal assistant's project and a narrow-mode project get no note from either tool (only the personal case has a test).
 - [x] AC-04: Building the note never probes another machine, and nothing is returned when this machine is free, its load is unknown, or it has no other machine.
 - [x] AC-05: A coordinator on a fleet with more than one machine is told to start the next worker that needs only pushed work on a free machine the note names.
 
 ## Approach
 
-- `apps/server/src/fleet/busyMachineNote.ts` (new): `busyMachineNote` reads `RemoteWorkers.localMachineFacts`, `listMachines({ probe: false })` and `cachedMachineFacts`; `formatBusyMachineNote` builds the sentence.
+- `apps/server/src/fleet/thisMachineLoad.ts`: `busyMachineNote` reads the fleet service's `localMachineFacts`, `listMachines({ probe: false })` and `cachedMachineFacts`; `formatBusyMachineNote` builds the sentence; `projectHolders` and `projectMayMoveWork` decide who is named and who is told. It sits in a module both tool handlers already import: a new module imported there made the server layer's type fail to resolve (TS2375 in `apps/server/src/server.ts`), with any content.
 - `packages/contracts/src/orchestratorMcp.ts`: optional `loadNote` on the delegate result.
 - `apps/server/src/mcp/toolkits/orchestrator/handlers.ts`: `delegate_task` attaches it.
 - `apps/server/src/mcp/toolkits/project/handlers.ts`: the local landing appends it to `placement.note` when the launch did not come from another machine.
@@ -58,7 +58,7 @@ Should a busy machine move new work by itself when the project has no worker lis
 ## Tasks
 
 ### T-01 Busy note helper
-- AC: AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/busyMachineNote.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/busyMachineNote.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/fleet/busyMachineNote.test.ts
+- AC: AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/thisMachineLoad.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/busyMachineNote.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/fleet/busyMachineNote.test.ts
 
 ### T-02 delegate_task and studio_thread_launch carry the note
 - AC: AC-01, AC-03 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/orchestratorMcp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/orchestrator/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/tools.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunch.load.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/mcp/toolkits/project/remoteLaunch.load.test.ts

@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T05:45:14.116Z",
-  "updated": "2026-12-11T06:11:14.605Z",
-  "lastActivity": "2026-12-11T06:11:14.605Z",
+  "updated": "2026-12-11T06:17:40.184Z",
+  "lastActivity": "2026-12-11T06:17:40.184Z",
   "title": "A busy machine sends new workers to a free one when the project has no worker list",
   "project": "specweave-umb",
   "repositories": [
