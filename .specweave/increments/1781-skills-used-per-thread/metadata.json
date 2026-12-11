@@ -1,0 +1,12 @@
+{
+  "id": "1781-skills-used-per-thread",
+  "uuid": "843fceef-c49d-4afc-8269-2ce7d08502bc",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-11T03:58:10.941Z",
+  "updated": "2026-12-11T03:58:10.941Z",
+  "lastActivity": "2026-12-11T03:58:10.941Z",
+  "title": "Show which skills and versions each thread and its subagents used",
+  "project": "specweave-umb"
+}
