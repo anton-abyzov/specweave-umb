@@ -8,13 +8,21 @@ The owner reviewed the live persi.dev home page on December 11, 2026 and named t
 2. The header carries a pause (II) button next to the theme button ("think about if we really need this kind of stop button at the top"). It reads as a media control in the navigation row, and it is not a pause: it reloads the page in the other motion mode.
 3. In the Artifacts panel the `.html`, `.docx` and `.html, installed` tiles are near-identical grey bars and the `.pdf export` tile does not read as a PDF ("Change those just icons to something that looks really better for those artifacts"), next to a whiteboard and a sheet that are real captures.
 
+4. Tools section, Chrome extension card: the first step is a plain purple tile ("Persi browser doesn't look good. We must make it clear that this is an extension ... added as an extension in Chrome").
+5. Tools section, MCP card: the "Which AI tools get it" row shows purple squares beside Claude Code and Codex ("Those icons for Claude Code and Codex must always be correct across the whole application, the whole landing page").
+6. Pricing: nothing says Persi itself is free and open source, and the plan chips are not links ("Make sure to make all those links clickable so that you could redirect and read about those plans").
+
+He also asked for the Machines cards to show a subscription per machine instead of "x2" badges. That is the site thread's open PR 24 (`machines-accounts`); his words were passed to that thread and this increment touches no machines file.
+
 He also asked for an Artifacts link in the header. That is the site thread's PR 23 (`nav-artifacts-polish`); this increment builds on it and adds nothing there.
 
 ## Scope
 
 In: the bodies the eight coordinator threads carry (prototype `beats.json`, synced `src/home/design.json`); the motion switch's place on screens 760 px and wider (`src/home/SiteHeader.tsx`, `src/home/header.css`, `src/views/HomeStory.tsx`, `src/home/home.css`); the covers of four artifact tiles (`src/home/cards/ArtifactsCard.tsx`, `artifacts.css`, `artifacts-drive.ts`, new art in `public/home/panels/` with its source and render script); their tests and gates; review, merge, deploy and live check.
 
-Out: the header's links and menu, the artifacts story and report (PR 23); the thread layout, counts and copy; the phone's menu rows; the deck and image tiles; the logo files (the site thread's logo audit replaces five of them later, by name).
+Also in: the Chrome extension card's first step and the MCP card's tool row (`src/home/ToolsBand.tsx`, `tools.css`, `tools-cards.css`), an audit of every Claude Code and Codex mention on the home page, and the pricing band (`src/home/PricingBand.tsx`, `pricing.css`), with their words in seven locales.
+
+Out: the machines section (PR 24); the header's links and menu, the artifacts story and report (PR 23); the thread layout, counts and copy; the phone's menu rows; the deck and image tiles; the logo files (the site thread's logo audit replaces five of them later, by name).
 
 ## Acceptance Criteria
 
@@ -23,6 +31,9 @@ Out: the header's links and menu, the artifacts story and report (PR 23); the th
 - [ ] AC-03: At every stop, at 1440x900, 1280x720, 1024x768 and 768x1024, in both modes, the control is inside the window and overlaps no copy, no docked panel and no readout; the gate that checked the header's switch checks this control instead.
 - [ ] AC-04: The four tiles show what they are: `.html` a rendered test report page, `.docx` a Word-style document page, `.pdf export` a PDF page of the product page with a PDF mark, `.html, installed` an app window with window controls and order rows. Each is a rendered capture of real HTML kept in the repository with the script that renders it; the four are told apart at a glance at the panel's smallest size.
 - [ ] AC-05: The artifacts story is intact: tiles are made one by one, the report opens where it reads at 9 px, calm and no-JavaScript rest states are unchanged, the first stylesheet stays within its budget and the new art is lazy and under 60 kB in total per format.
+- [ ] AC-08: The Chrome extension card's first step reads as a Chrome extension install: a compact Chrome Web Store style listing (the extension's real name and publisher, an "Add to Chrome" button) and a toolbar strip with the extensions puzzle menu and Persi pinned. No invented rating, user count or badge. If the extension has a public store listing, the button links to it.
+- [ ] AC-09: In the MCP card Claude Code carries Claude's official mark and Codex carries OpenAI's, from `public/home/assets/logos`, unchanged, beside a check mark. Everywhere else on the home page that names Claude Code or Codex beside an icon, the icon is that same official file; a test lists the places.
+- [ ] AC-10: The pricing band states that Persi is free and open source (MIT, linked to the public repository) and that the tiers are the providers' own subscriptions it recommends, bought from the provider; Persi resells nothing. Every plan chip is a link to that provider's official plan or pricing page, opening in a new tab with `rel="noopener"`; every URL was fetched and resolves. All seven locales.
 - [ ] AC-06: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `scripts/gates.mjs` pass (mobile performance 90 or more); header fold probed for es, ja and ru from 1024 to 1440.
 - [ ] AC-07: Reviewed by Gemini 4 Neon, merged with CI green, deployed; https://persi.dev/ shows eight distinct marks at the coordinator stop, the control on the stage, an Artifacts link that scrolls to the section and the four new tiles, with no console errors; screenshots in `reports/`.
 
@@ -45,6 +56,8 @@ Risks: PR 23 must merge first (stacked branch, rebase onto main after); the head
 - D-02 The switch moves to the stage's lower left corner rather than being removed → default, reversible
 - D-03 The phone keeps the menu row: the lower band holds the docked panels there → default
 - D-04 Rendered captures, not CSS shapes, for the four tiles; text in them is English in every locale, as in the whiteboard capture → default
+- D-06 "Open source" is checked: `anton-abyzov/specwithcode` is public with an MIT `LICENSE` (December 11, 2026) → fact
+- D-07 The machines request is PR 24's, not redone here → default
 - D-05 No spend: no image generation → default
 ### Open
 - none
@@ -59,6 +72,12 @@ Risks: PR 23 must merge first (stacked branch, rebase onto main after); the head
 
 ### T-03 Artifact tiles that show what they are
 - AC: AC-04, AC-05 | Files: repositories/anton-abyzov/persi-site/src/home/cards/ArtifactsCard.tsx, repositories/anton-abyzov/persi-site/src/home/cards/artifacts.css, repositories/anton-abyzov/persi-site/src/home/cards/artifacts-drive.ts, repositories/anton-abyzov/persi-site/scripts/panel-art, repositories/anton-abyzov/persi-site/scripts/render-tile-art.mjs, repositories/anton-abyzov/persi-site/public/home/panels, repositories/anton-abyzov/persi-site/tests/nav-artifacts.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/nav-artifacts.test.ts
+
+### T-05 Chrome extension card and official marks for Claude Code and Codex
+- AC: AC-08, AC-09 | Files: repositories/anton-abyzov/persi-site/src/home/ToolsBand.tsx, repositories/anton-abyzov/persi-site/src/home/tools.css, repositories/anton-abyzov/persi-site/src/home/tools-cards.css, repositories/anton-abyzov/persi-site/src/i18n/locales, repositories/anton-abyzov/persi-site/tests/tools.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/tools.test.ts
+
+### T-06 Pricing: free and open source, plan chips as links
+- AC: AC-10 | Files: repositories/anton-abyzov/persi-site/src/home/PricingBand.tsx, repositories/anton-abyzov/persi-site/src/home/pricing.css, repositories/anton-abyzov/persi-site/src/i18n/locales, repositories/anton-abyzov/persi-site/tests/pricing.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/pricing.test.ts
 
 ### T-04 Gates, review, merge, deploy and live check
 - AC: AC-06, AC-07 | Files: .specweave/increments/1796-persi-marks-switch-artifact-tiles/reports | Test: curl -fsS https://persi.dev/ | grep -q 'stage-switch' && test -s .specweave/increments/1796-persi-marks-switch-artifact-tiles/reports/live-artifacts-1440.png
