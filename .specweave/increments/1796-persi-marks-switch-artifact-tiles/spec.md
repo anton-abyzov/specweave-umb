@@ -2,36 +2,63 @@
 
 ## Problem
 
-persi.dev: distinct coordinator marks, motion switch on the stage, artifact tiles that show what they are
+The owner reviewed the live persi.dev home page on December 11, 2026 and named three faults, with two screenshots.
 
-[What is wrong today, for whom, and the evidence. Not the solution.]
+1. At the coordinator stop eight threads leave the Earth, each with the logo of the agent it runs on. Claude and Gemini each appear twice ("Why do you have duplicated ones for Claude and for Gemini? Make sure to replace it with others, maybe like DeepSeek").
+2. The header carries a pause (II) button next to the theme button ("think about if we really need this kind of stop button at the top"). It reads as a media control in the navigation row, and it is not a pause: it reloads the page in the other motion mode.
+3. In the Artifacts panel the `.html`, `.docx` and `.html, installed` tiles are near-identical grey bars and the `.pdf export` tile does not read as a PDF ("Change those just icons to something that looks really better for those artifacts"), next to a whiteboard and a sheet that are real captures.
+
+He also asked for an Artifacts link in the header. That is the site thread's PR 23 (`nav-artifacts-polish`); this increment builds on it and adds nothing there.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+In: the bodies the eight coordinator threads carry (prototype `beats.json`, synced `src/home/design.json`); the motion switch's place on screens 760 px and wider (`src/home/SiteHeader.tsx`, `src/home/header.css`, `src/views/HomeStory.tsx`, `src/home/home.css`); the covers of four artifact tiles (`src/home/cards/ArtifactsCard.tsx`, `artifacts.css`, `artifacts-drive.ts`, new art in `public/home/panels/` with its source and render script); their tests and gates; review, merge, deploy and live check.
+
+Out: the header's links and menu, the artifacts story and report (PR 23); the thread layout, counts and copy; the phone's menu rows; the deck and image tiles; the logo files (the site thread's logo audit replaces five of them later, by name).
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: The eight coordinator threads carry eight different providers' marks, each an existing body with its official logo file, each one Persi runs: Claude Code, Codex, Gemini CLI, Muse Code, GitHub Copilot, Antigravity, DeepSeek and Devin. A test fails if two threads share a body.
+- [ ] AC-02: The header row has no motion button at any width. From 760 px a quiet 44 px control sits in the stage's lower left corner while the story is on screen, with the same accessible name per state, a tooltip on hover and on keyboard focus, and the same behaviour (saves the mode, reloads). Under 760 px the menu's row stays. Without JavaScript it is absent. The reduced-motion play prompt in the hero is unchanged.
+- [ ] AC-03: At every stop, at 1440x900, 1280x720, 1024x768 and 768x1024, in both modes, the control is inside the window and overlaps no copy, no docked panel and no readout; the gate that checked the header's switch checks this control instead.
+- [ ] AC-04: The four tiles show what they are: `.html` a rendered test report page, `.docx` a Word-style document page, `.pdf export` a PDF page of the product page with a PDF mark, `.html, installed` an app window with window controls and order rows. Each is a rendered capture of real HTML kept in the repository with the script that renders it; the four are told apart at a glance at the panel's smallest size.
+- [ ] AC-05: The artifacts story is intact: tiles are made one by one, the report opens where it reads at 9 px, calm and no-JavaScript rest states are unchanged, the first stylesheet stays within its budget and the new art is lazy and under 60 kB in total per format.
+- [ ] AC-06: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `scripts/gates.mjs` pass (mobile performance 90 or more); header fold probed for es, ja and ru from 1024 to 1440.
+- [ ] AC-07: Reviewed by Gemini 4 Neon, merged with CI green, deployed; https://persi.dev/ shows eight distinct marks at the coordinator stop, the control on the stage, an Artifacts link that scrolls to the section and the four new tiles, with no console errors; screenshots in `reports/`.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+1. Threads: in my copy of the prototype (`~/.specwithcode/m4/scratch/2026-12-11-persi-hero/prototype`, equal to main's generated files) change `threads.comets`: `claude-2` becomes `deepseek`, `gemini-2` becomes `devin`. Sync into the site. Port into the canonical prototype three-way after the site thread's "go".
+2. Motion switch: remove the button from `SiteHeader.tsx` (the phone's menu row stays). Add `<div class="stage-switch">` with the button as the first child of `.story` in `HomeStory.tsx`: a zero-height sticky box at the bottom of the window, so it rides with the story and leaves with it, needs no script and stays early in the tab order. Styles in `home.css` next to the existing switch rules.
+3. Tiles: four small HTML sources in `scripts/panel-art/` (report, document, PDF page, app window, example data from the Linden Shop project), rendered headless by `scripts/render-tile-art.mjs` to WebP and AVIF in `public/home/panels/`, used by `Cover` through `PANEL_ART` like the whiteboard and sheet.
+
+Rejected: removing the switch (a visitor without the system setting loses the only way to stop the travel); a footer link (not reachable from the moving part); drawing the four covers with more CSS shapes (they stay diagrams; the owner asked for the look of the real captures); the Microsoft Word and Adobe marks (not ours to use; a blue heading and a red PDF tag carry it).
+
+Risks: PR 23 must merge first (stacked branch, rebase onto main after); the header's fold measurement changes with one button fewer; four more images in the panel (lazy, small).
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
+- none
 ### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- D-01 DeepSeek and Devin replace the second Claude and the second Gemini: DeepSeek is the owner's example and led OpenRouter's request share in the week of November 30, 2026; Persi runs Devin through ACP and its mark is Cognition's own file. Qwen and Kimi wait for their official files → default
+- D-02 The switch moves to the stage's lower left corner rather than being removed → default, reversible
+- D-03 The phone keeps the menu row: the lower band holds the docked panels there → default
+- D-04 Rendered captures, not CSS shapes, for the four tiles; text in them is English in every locale, as in the whiteboard capture → default
+- D-05 No spend: no image generation → default
 ### Open
 - none
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Eight distinct coordinator marks
+- AC: AC-01 | Files: repositories/anton-abyzov/persi-site/src/home/design.json, repositories/anton-abyzov/persi-site/src/home/reference.html, repositories/anton-abyzov/persi-site/public/home/assets/stills, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/site.test.ts
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Motion switch on the stage
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/persi-site/src/home/SiteHeader.tsx, repositories/anton-abyzov/persi-site/src/home/header.css, repositories/anton-abyzov/persi-site/src/views/HomeStory.tsx, repositories/anton-abyzov/persi-site/src/home/home.css, repositories/anton-abyzov/persi-site/scripts/gates.mjs, repositories/anton-abyzov/persi-site/tests/nav-artifacts.test.ts, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/nav-artifacts.test.ts
+
+### T-03 Artifact tiles that show what they are
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/persi-site/src/home/cards/ArtifactsCard.tsx, repositories/anton-abyzov/persi-site/src/home/cards/artifacts.css, repositories/anton-abyzov/persi-site/src/home/cards/artifacts-drive.ts, repositories/anton-abyzov/persi-site/scripts/panel-art, repositories/anton-abyzov/persi-site/scripts/render-tile-art.mjs, repositories/anton-abyzov/persi-site/public/home/panels, repositories/anton-abyzov/persi-site/tests/nav-artifacts.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/nav-artifacts.test.ts
+
+### T-04 Gates, review, merge, deploy and live check
+- AC: AC-06, AC-07 | Files: .specweave/increments/1796-persi-marks-switch-artifact-tiles/reports | Test: curl -fsS https://persi.dev/ | grep -q 'stage-switch' && test -s .specweave/increments/1796-persi-marks-switch-artifact-tiles/reports/live-artifacts-1440.png
