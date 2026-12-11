@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T22:04:23.781Z",
-  "updated": "2026-12-11T22:13:19.189Z",
-  "lastActivity": "2026-12-11T22:13:19.189Z",
+  "updated": "2026-12-11T22:20:15.706Z",
+  "lastActivity": "2026-12-11T22:20:15.706Z",
   "title": "Selective machine sharing for model setup",
   "project": "specweave-umb",
   "repositories": [
