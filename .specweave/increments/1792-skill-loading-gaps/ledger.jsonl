@@ -12,3 +12,5 @@
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:51:59.126Z","evidence":"worktreeProjectSkills links gitignored project skills at turn start; review round 1 findings (symlink escape, tracked folder, root alias) fixed with tests; merged in PR 1549\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}
 {"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:51:59.690Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:51:59.692Z","evidence":"metadata.version first, private 404 shown as needs sign-in, Claude-only mark, fleet installs pinned to vskill; merged in PR 1549\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:52:00.365Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:52:00.366Z","evidence":"umbrella commit 1b642b1d0: 0 tracked symlinks under .claude/skills, sw-* real copies equal to SpecWeave 3.2.8, sw-grill-me added","model":"claude-fable-5-2[1m]"}
