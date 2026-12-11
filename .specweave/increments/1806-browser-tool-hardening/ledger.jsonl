@@ -1,0 +1,5 @@
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T21:48:38.176Z","note":"review by claude-opus-5-5 (claude) at db28b42ce4a9: fix first · reports/reviews/review-claude-opus-5-5-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T22:16:40.391Z","note":"review by claude-opus-5-5 (claude) at 295cb8675617: ship · reports/reviews/review-claude-opus-5-5-3.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:27.166Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:27.167Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:27.168Z","evidence":"db28b42ce,295cb8675; previewEgressProxy + PreviewDestinationGuard + real Chromium tests (7/7) + desktop BrowserSession tests (3450/3450)\nHEAD 53cc67f83"}
