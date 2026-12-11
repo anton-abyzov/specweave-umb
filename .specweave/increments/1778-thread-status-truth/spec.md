@@ -26,7 +26,7 @@ Out: closing leaked `tool_call` nodes on finished runs (59 on M5, no visible eff
 - [ ] AC-04: A thread whose latest run lost background work to a restart or update, with no run since, carries `lostBackgroundWork` on its shell and reads "Stalled: lost <label>". Its parent reads "Stalled: <child title>".
 - [ ] AC-05: The lost-work wake reaches a delegated child whose task row is already terminal, unless the task was cancelled or someone stopped it. The existing limits hold (24 hour age, 3 wakes per sweep, chain limit, update hold). The wake tells the child to send its final result to its parent thread.
 - [ ] AC-06: An update's own Stop keeps the wakes that delegated tasks still owe. A child that finishes after the update wakes its parent. A person's Stop still drops them.
-- [ ] AC-07: A parent whose direct child finished a run after the parent's latest run began, with the child not resolved, reads "Result not read: <child title>" or "N results not read", not a spinner and not nothing.
+- [ ] AC-07: A parent whose direct child finished a run (not cancelled) after the parent's latest run ended, with the child not resolved, reads "Result not read: <child title>" or "N results not read", not a spinner and not nothing.
 - [ ] AC-08: The header chip says when the last turn ended: "Last turn <1m · ended 3h ago".
 - [ ] AC-09: Each state above has a unit test: waiting on threads, working, stalled heartbeat, stalled lost work, result not read, the wake gate, the update Stop, the chip.
 
