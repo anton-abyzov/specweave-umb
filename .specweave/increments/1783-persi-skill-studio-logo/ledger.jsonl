@@ -7,3 +7,5 @@
 {"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T07:25:43.390Z","note":"session 1f8cc023-7d52-48e1-8981-35b4e7c37309","model":"claude-opus-5-5[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:25:43.391Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:25:43.393Z","evidence":"specweave PR #2374 merged ea512b776; lint:docs-refs OK; live page shows Persi and Skill Studio section\nHEAD 85e382d4a","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:25:48.948Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:25:48.951Z","evidence":"specweave PR #2372 merged 4b7ebbbb3; live favicon-32x32 sha256 2a107f2d matches develop\nHEAD 85e382d4a","model":"claude-opus-5-5[1m]"}
