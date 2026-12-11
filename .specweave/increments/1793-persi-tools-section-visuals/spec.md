@@ -23,7 +23,7 @@ Out: every other section of the home page, the header link to `#tools`, the pric
 
 ## Approach
 
-`src/home/ToolsBand.tsx` and `src/home/tools.css` are rewritten; `tools.*` keys in `src/i18n/messages.ts` are replaced in place (the block stays where it is, the pricing branch adds its own block); `tests/tools.test.ts` keeps its invariants (copy only from message keys, tokens only, resting state is the finished run, only transform and opacity animate, nothing moves in calm or reduced motion) with new counts and a new media assertion. Generated media lives in `public/home/tools-media/`, apart from the byte-for-byte vendor logos in `public/home/tools/`.
+`src/home/ToolsBand.tsx` and `src/home/tools.css` are rewritten; `tools.*` keys are replaced in place in `src/i18n/locales/en.ts` (they moved there from `src/i18n/messages.ts` when PR #17 landed); `tests/tools.test.ts` keeps its invariants (copy only from message keys, tokens only, resting state is the finished run, only transform and opacity animate, nothing moves in calm or reduced motion) with new counts and a new media assertion. Generated media lives in `public/home/tools-media/`, apart from the byte-for-byte vendor logos in `public/home/tools/`.
 
 Decisions: the clip is 4 s (Veo 3.1 Lite from still 1, 6 credits; three Nano Banana 3 stills, 1.5 credits), so the copy says 4 seconds. The clip plays once with the run and again from its own play button, so nothing moves for more than 5 s without a control. The draft post stays on the fictional shop's site: no real social network's interface is imitated. The phone screen is a drawn fictional app, never a real iPhone screenshot or Apple icon. iPhone examples are worded as asks ("Ask for things like"), because the app lists no proven examples yet.
 
@@ -47,10 +47,10 @@ Risk: the pricing branch lands at the same time in `messages.ts`; whoever merges
 - AC: AC-01 | Files: repositories/anton-abyzov/persi-site/public/home/tools-media/ | Test: ls repositories/anton-abyzov/persi-site/public/home/tools-media
 
 ### T-02 Rebuild the section, its copy and tests
-- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/persi-site/src/home/ToolsBand.tsx, repositories/anton-abyzov/persi-site/src/home/tools.css, repositories/anton-abyzov/persi-site/src/i18n/messages.ts, repositories/anton-abyzov/persi-site/tests/tools.test.ts | Test: npm --prefix repositories/anton-abyzov/persi-site test
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/persi-site/src/home/ToolsBand.tsx, repositories/anton-abyzov/persi-site/src/home/tools.css, repositories/anton-abyzov/persi-site/src/home/tools-cards.css, repositories/anton-abyzov/persi-site/src/i18n/locales/en.ts, repositories/anton-abyzov/persi-site/tests/tools.test.ts | Test: npm --prefix repositories/anton-abyzov/persi-site test
 
 ### T-05 Translate the new strings
-- AC: AC-06 | Files: repositories/anton-abyzov/persi-site/src/i18n/locales/ | Test: npm --prefix repositories/anton-abyzov/persi-site test
+- AC: AC-06 | Files: repositories/anton-abyzov/persi-site/src/i18n/locales/, repositories/anton-abyzov/persi-site/src/i18n/same-as-english.json | Test: npm --prefix repositories/anton-abyzov/persi-site test
 
 ### T-03 Headless checks at 390, 768 and 1440
 - AC: AC-07 | Files: .specweave/increments/1793-persi-tools-section-visuals/reports/ | Test: node shoot.mjs against the production build, reduced motion, light and dark
