@@ -1,15 +1,18 @@
 {
   "id": "1806-browser-tool-hardening",
   "uuid": "00a7ff6b-ab5a-4ce7-b3cf-75da99cb38c7",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-11T20:09:13.880Z",
-  "updated": "2026-12-11T22:58:42.403Z",
-  "lastActivity": "2026-12-11T22:58:42.403Z",
+  "updated": "2026-12-11T23:21:56.326Z",
+  "lastActivity": "2026-12-11T23:21:56.326Z",
   "title": "Browser tool hardening",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T23:21:56.324Z",
+  "approvedAt": "2026-12-11T23:21:56.326Z"
 }

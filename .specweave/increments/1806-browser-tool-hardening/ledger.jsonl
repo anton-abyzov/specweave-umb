@@ -12,3 +12,6 @@
 {"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T22:58:42.400Z","note":"session 8fdc195e-452a-401f-8f5a-c5ac81e49b0a","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T22:58:42.402Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T22:58:42.403Z","evidence":"GH_TOKEN=\"$(gh auth token --user anton-abyzov)\" gh pr view 1574 --repo anton-abyzov/specwithcode --json state,mergeCommit → exit 0\nlog: .specweave/increments/1806-browser-tool-hardening/reports/task-T-05.txt\n{\"mergeCommit\":{\"oid\":\"210cbd2d0284e87c8d8eaab25e294b7c4c533724\"},\"state\":\"MERGED\"}\nHEAD 0f33a6e97","link":"https://github.com/anton-abyzov/specwithcode/pull/1574","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T23:21:55.432Z","note":"review by claude-opus-5-5 (claude) at f11f664cc7b4: ship · reports/reviews/review-claude-opus-5-5-4.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T23:21:56.324Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T23:21:56.326Z","status":"completed","model":"claude-fable-5-2[1m]"}
