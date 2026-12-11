@@ -14,3 +14,4 @@
 {"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:07:37.700Z","evidence":"reports/out/persi-launch-film-16x9-captions-music.mp4 sha256 8cfd028e… and persi-launch-film-9x16-captions-music.mp4 sha256 0febd109…; 96.6 s, -13.6 LUFS; reports/out/manifest.json; 19 review findings fixed\nHEAD b842c78f6","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T06:07:40.581Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:07:43.520Z","evidence":"reports/gallery/review.html: self-contained 20 MB page with both previews inline and a nothing-posted banner\nHEAD b842c78f6","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:22:55.673Z","note":"review by gemini-4-neon (google) at d42871eb2223: fix first · reports/reviews/review-gemini-4-neon-1.md"}
