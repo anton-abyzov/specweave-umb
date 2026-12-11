@@ -12,3 +12,4 @@
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T19:45:51.923Z","evidence":"PR #1566 merged as 6242473448d8; review round 2 verdict ship (reports/reviews/review-gemini-4-neon-2.md); 16 required checks passed on e33ce0823\nHEAD 6d4387576","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T19:45:54.416Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T19:45:54.418Z","evidence":"PR #1566 merged as 6242473448d8; review round 2 verdict ship (reports/reviews/review-gemini-4-neon-2.md); 16 required checks passed on e33ce0823\nHEAD 6d4387576","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"block","by":"claude@antonm5axproled","at":"2026-12-11T19:45:57.232Z","note":"Needs the owner's choice: sign in with the Codex CLI on M5, or approve one in-app read of `wham/usage`; see reports/codex-managed-usage-trial.md","model":"claude-fable-5-2[1m]"}
