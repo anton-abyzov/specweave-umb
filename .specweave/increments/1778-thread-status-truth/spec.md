@@ -20,15 +20,15 @@ Out: closing leaked `tool_call` nodes on finished runs (59 on M5, no visible eff
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A listed thread whose own run is not active, with at least one direct child at work, reads "Waiting on 1 thread" or "Waiting on N threads" with the waiting tone. It never reads "Working". N counts direct children (a child counts when it or anything below it is at work), not all descendants.
-- [ ] AC-02: The waited-on threads are named and linked: the row's tooltip names them, and the open thread shows a "Waiting on" strip whose entries open each child.
-- [ ] AC-03: A thread reads "Working" only while its own run is active. A child whose run is active but whose heartbeat is stale (`threadRunHealth` says stalled) does not count as at work; its parent reads "Stalled: <child title>".
-- [ ] AC-04: A thread whose latest run lost background work to a restart or update, with no run since, carries `lostBackgroundWork` on its shell and reads "Stalled: lost <label>". Its parent reads "Stalled: <child title>".
-- [ ] AC-05: The lost-work wake reaches a delegated child whose task row is already terminal, unless the task was cancelled or someone stopped it. The existing limits hold (24 hour age, 3 wakes per sweep, chain limit, update hold). The wake tells the child to send its final result to its parent thread.
-- [ ] AC-06: An update's own Stop keeps the wakes that delegated tasks still owe. A child that finishes after the update wakes its parent. A person's Stop still drops them.
-- [ ] AC-07: A parent whose direct child finished a run (not cancelled) after the parent's latest run ended, with the child not resolved, reads "Result not read: <child title>" or "N results not read", not a spinner and not nothing.
-- [ ] AC-08: The header chip says when the last turn ended: "Last turn <1m · ended 3h ago".
-- [ ] AC-09: Each state above has a unit test: waiting on threads, working, stalled heartbeat, stalled lost work, result not read, the wake gate, the update Stop, the chip.
+- [x] AC-01: A listed thread whose own run is not active, with at least one direct child at work, reads "Waiting on 1 thread" or "Waiting on N threads" with the waiting tone. It never reads "Working". N counts direct children (a child counts when it or anything below it is at work), not all descendants.
+- [x] AC-02: The waited-on threads are named and linked: the row's tooltip names them, and the open thread shows a "Waiting on" strip whose entries open each child.
+- [x] AC-03: A thread reads "Working" only while its own run is active. A child whose run is active but whose heartbeat is stale (`threadRunHealth` says stalled) does not count as at work; its parent reads "Stalled: <child title>".
+- [x] AC-04: A thread whose latest run lost background work to a restart or update, with no run since, carries `lostBackgroundWork` on its shell and reads "Stalled: lost <label>". Its parent reads "Stalled: <child title>".
+- [x] AC-05: The lost-work wake reaches a delegated child whose task row is already terminal, unless the task was cancelled or someone stopped it. The existing limits hold (24 hour age, 3 wakes per sweep, chain limit, update hold). The wake tells the child to send its final result to its parent thread.
+- [x] AC-06: An update's own Stop keeps the wakes that delegated tasks still owe. A child that finishes after the update wakes its parent. A person's Stop still drops them.
+- [x] AC-07: A parent whose direct child finished a run (not cancelled) after the parent's latest run ended, with the child not resolved, reads "Result not read: <child title>" or "N results not read", not a spinner and not nothing.
+- [x] AC-08: The header chip says when the last turn ended: "Last turn <1m · ended 3h ago".
+- [x] AC-09: Each state above has a unit test: waiting on threads, working, stalled heartbeat, stalled lost work, result not read, the wake gate, the update Stop, the chip.
 
 ## Approach
 
