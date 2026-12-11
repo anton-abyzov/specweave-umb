@@ -12,6 +12,8 @@ The owner reviewed the live persi.dev home page on December 11, 2026 and named t
 5. Tools section, MCP card: the "Which AI tools get it" row shows purple squares beside Claude Code and Codex ("Those icons for Claude Code and Codex must always be correct across the whole application, the whole landing page").
 6. Pricing: nothing says Persi itself is free and open source, and the plan chips are not links ("Make sure to make all those links clickable so that you could redirect and read about those plans").
 
+7. The header has no way to change the language ("Why is there no easy way to change the language at the top within this?"); the only language links are in the footer.
+
 He also asked for the Machines cards to show a subscription per machine instead of "x2" badges. That is the site thread's open PR 24 (`machines-accounts`); his words were passed to that thread and this increment touches no machines file.
 
 He also asked for an Artifacts link in the header. That is the site thread's PR 23 (`nav-artifacts-polish`); this increment builds on it and adds nothing there.
@@ -34,6 +36,7 @@ Out: the machines section (PR 24); the header's links and menu, the artifacts st
 - [ ] AC-08: The Chrome extension card's first step reads as a Chrome extension install: a compact Chrome Web Store style listing (the extension's real name and publisher, an "Add to Chrome" button) and a toolbar strip with the extensions puzzle menu and Persi pinned. No invented rating, user count or badge. If the extension has a public store listing, the button links to it.
 - [ ] AC-09: In the MCP card Claude Code carries Claude's official mark and Codex carries OpenAI's, from `public/home/assets/logos`, unchanged, beside a check mark. Everywhere else on the home page that names Claude Code or Codex beside an icon, the icon is that same official file; a test lists the places.
 - [ ] AC-10: The pricing band states that Persi is free and open source (MIT, linked to the public repository) and that the tiers are the providers' own subscriptions it recommends, bought from the provider; Persi resells nothing. Every plan chip is a link to that provider's official plan or pricing page, opening in a new tab with `rel="noopener"`; every URL was fetched and resolves. All seven locales.
+- [ ] AC-11: The header has a language switcher: on wide screens a button showing the current language that opens a list of every live locale in its own name, with the current one marked; in the folded and phone menu the same list as rows. Each entry is a real link with `hreflang` and `lang` that works without JavaScript; with JavaScript it keeps the section in view (`/ru/#pricing` to `/#pricing`). Keyboard, Escape and outside press behave as the menu does; every target is 44 px.
 - [ ] AC-06: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `scripts/gates.mjs` pass (mobile performance 90 or more); header fold probed for es, ja and ru from 1024 to 1440.
 - [ ] AC-07: Reviewed by Gemini 4 Neon, merged with CI green, deployed; https://persi.dev/ shows eight distinct marks at the coordinator stop, the control on the stage, an Artifacts link that scrolls to the section and the four new tiles, with no console errors; screenshots in `reports/`.
 
@@ -67,8 +70,8 @@ Risks: PR 23 must merge first (stacked branch, rebase onto main after); the head
 ### T-01 Eight distinct coordinator marks
 - AC: AC-01 | Files: repositories/anton-abyzov/persi-site/src/home/design.json, repositories/anton-abyzov/persi-site/src/home/reference.html, repositories/anton-abyzov/persi-site/public/home/assets/stills, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/site.test.ts
 
-### T-02 Motion switch on the stage
-- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/persi-site/src/home/SiteHeader.tsx, repositories/anton-abyzov/persi-site/src/home/header.css, repositories/anton-abyzov/persi-site/src/views/HomeStory.tsx, repositories/anton-abyzov/persi-site/src/home/home.css, repositories/anton-abyzov/persi-site/scripts/gates.mjs, repositories/anton-abyzov/persi-site/tests/nav-artifacts.test.ts, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/nav-artifacts.test.ts
+### T-02 Motion switch on the stage, language switcher in the header
+- AC: AC-02, AC-03, AC-11 | Files: repositories/anton-abyzov/persi-site/src/home/SiteHeader.tsx, repositories/anton-abyzov/persi-site/src/home/header.css, repositories/anton-abyzov/persi-site/src/views/HomeStory.tsx, repositories/anton-abyzov/persi-site/src/home/home.css, repositories/anton-abyzov/persi-site/scripts/gates.mjs, repositories/anton-abyzov/persi-site/tests/nav-artifacts.test.ts, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/nav-artifacts.test.ts
 
 ### T-03 Artifact tiles that show what they are
 - AC: AC-04, AC-05 | Files: repositories/anton-abyzov/persi-site/src/home/cards/ArtifactsCard.tsx, repositories/anton-abyzov/persi-site/src/home/cards/artifacts.css, repositories/anton-abyzov/persi-site/src/home/cards/artifacts-drive.ts, repositories/anton-abyzov/persi-site/scripts/panel-art, repositories/anton-abyzov/persi-site/scripts/render-tile-art.mjs, repositories/anton-abyzov/persi-site/public/home/panels, repositories/anton-abyzov/persi-site/tests/nav-artifacts.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/nav-artifacts.test.ts
