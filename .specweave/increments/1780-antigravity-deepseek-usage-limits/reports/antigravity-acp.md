@@ -24,3 +24,24 @@ The server uses its existing disposable catalog session for sign-in completion a
 Verification included a native-wire read on M5 and a driver subprocess regression for two consecutive explicit refreshes of an already authenticated fixture. The regression deliberately delays the command advertisement until after the new-session response. The deployed Persi driver was not modified for the native-wire check.
 
 The parser attaches the provider's comma-separated membership names to each bucket's `modelIds` and preserves the full bucket name in `<group>: <bucket>`. Effect DateTime formats the UTC reset. All 37 focused tests passed, including concurrent ordinary session startup during quota refresh, late advertisement, missing or failed reads, config option updates, and sign-out. The native-wire capture did not record notification order. The delayed advertisement is a synthetic regression case. The server typecheck remains part of the parent’s isolated integration checks.
+
+## Chip freshness and account email (December 10, 2026)
+
+**Chip.** `/usage` member names (for example `Gemini 4 Neon`) are now mapped to the session's own model values (`gemini-4-neon`) on the server, so the composer chip reads its model's group. Window labels drop the redundant "Limit Remaining" and carry the window length, so the chip says "Gemini Models: 5-hour" and "weekly". Screenshot with synthetic values: `antigravity-chip-fixture.png`.
+
+**Freshness.** No turn reports quota, and each read starts a disposable agent. A targeted or person-pressed provider refresh now calls a new optional `refreshUsage` hook. Antigravity serves it with a single-flight read that reuses any reading younger than five minutes. The composer chip for an Antigravity model asks every five minutes while its reading is older than that. Background health checks still never start the agent. An in-session `/usage` after each turn was rejected: it would pass through the shared ACP adapter, which is already over 8,000 lines, and would mix report text into the thread.
+
+**Version.** The `/usage` gate is now version 1.5.2 or newer, not exactly 1.5.2. An older agent, an API-key sign-in or a missing command each publish their own reason instead of a generic "unsupported".
+
+**Account email: unavailable, with source evidence.** In the installed ACP 1.5.2 Python sources (`oauth/oauth_manager`, `oauth/credential_manager.py`, `oauth/credential_store.py`):
+
+| Place | What it holds |
+| --- | --- |
+| `initialize` and `session/new` `_meta.antigravity` | `tier` (`name`, `id`, `upgradeUri`) only |
+| `/usage` report | session tokens and quota groups only |
+| Saved token blob (`acp_token.json` under Persi's profile, file storage forced) | `client_id`, `client_secret`, `refresh_token`, `token_uri`, `scopes`, `project_id`; no access token, no ID token, no email |
+| `_fetch_account_email` | calls Google userinfo with a live access token, used only for an internal-domain check; never stored or sent to the client |
+
+Persi could only learn the email by minting an access token from the stored refresh token with the agent's OAuth client. That would act as the agent's OAuth client, so it was not done. The band says "Account email unavailable for this Antigravity sign-in" and shows the plan tier instead.
+
+**Ceiling of "exact".** Google returns `remainingFraction`; the agent rounds it to a whole percent before Persi sees it. Buckets that report only "N units remaining", "Available" or "Disabled" carry no percentage and are not shown as windows.
