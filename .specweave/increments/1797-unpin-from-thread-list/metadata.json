@@ -1,15 +1,18 @@
 {
   "id": "1797-unpin-from-thread-list",
   "uuid": "5d3a9eed-1aa0-4f63-b1a7-b475e7108e52",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-11T14:44:33.579Z",
-  "updated": "2026-12-11T15:30:33.244Z",
-  "lastActivity": "2026-12-11T15:30:33.244Z",
+  "updated": "2026-12-11T17:10:00.449Z",
+  "lastActivity": "2026-12-11T17:10:00.449Z",
   "title": "Unpin a topic or thread from the thread list",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T17:10:00.447Z",
+  "approvedAt": "2026-12-11T17:10:00.449Z"
 }
