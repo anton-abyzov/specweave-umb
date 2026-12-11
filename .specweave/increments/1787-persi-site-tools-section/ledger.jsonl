@@ -8,3 +8,6 @@
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:54:51.945Z","evidence":"npm --prefix /Users/anton/.specwithcode/m4/scratch/2026-12-11-persi-tools/persi-site run typecheck → exit 0\nlog: .specweave/increments/1787-persi-site-tools-section/reports/task-T-02.txt\n> persi-site@0.1.0 typecheck\n> tsc --noEmit\nHEAD 14fcd5f66","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T06:54:58.738Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:54:58.741Z","evidence":"curl -sf https://persi.dev/ | grep -q 'id=\"tools\"' → exit 0\nlog: .specweave/increments/1787-persi-site-tools-section/reports/task-T-03.txt\nHEAD 14fcd5f66","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:59:58.473Z","note":"review by gemini-4-neon (google) at c9e746d75b78: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T07:00:22.774Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T07:00:22.778Z","status":"completed","model":"claude-fable-5-2[1m]"}
