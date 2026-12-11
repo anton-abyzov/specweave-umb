@@ -1,0 +1,12 @@
+{
+  "id": "1808-selective-model-setup-sharing",
+  "uuid": "6d52a094-a06c-44fd-b042-99642ccc148c",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-11T22:04:23.781Z",
+  "updated": "2026-12-11T22:04:23.781Z",
+  "lastActivity": "2026-12-11T22:04:23.781Z",
+  "title": "Selective machine sharing for model setup",
+  "project": "specweave-umb"
+}
