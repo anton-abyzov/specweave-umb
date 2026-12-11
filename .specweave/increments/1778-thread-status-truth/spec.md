@@ -27,8 +27,7 @@ Out: closing leaked `tool_call` nodes on finished runs (59 on M5, no visible eff
 - [x] AC-05: The lost-work wake reaches a delegated child whose task row is already terminal, unless the task was cancelled or someone stopped it. The existing limits hold (24 hour age, 3 wakes per sweep, chain limit, update hold). The wake tells the child to send its final result to its parent thread.
 - [x] AC-06: An update's own Stop keeps the wakes that delegated tasks still owe. A child that finishes after the update wakes its parent. A person's Stop still drops them.
 - [x] AC-07: A parent whose direct child finished a run (not cancelled) after the parent's latest run ended, with the child not resolved, reads "Result not read: <child title>" or "N results not read", not a spinner and not nothing.
-- [x] AC-08: The header chip says when the last turn ended: "Last turn <1m · ended 3h ago".
-- [x] AC-09: Each state above has a unit test: waiting on threads, working, stalled heartbeat, stalled lost work, result not read, the wake gate, the update Stop, the chip.
+- [x] AC-08: The header chip says when the last turn ended: "Last turn <1m · ended 3h ago". Each state in AC-01 to AC-08 has a unit test.
 
 ## Approach
 
@@ -53,13 +52,13 @@ Risk: on first start after the update, each machine wakes its delegated children
 ## Tasks
 
 ### T-01 Shell field and shared derivation
-- AC: AC-01, AC-03, AC-04, AC-07, AC-09 | Files: [repositories/anton-abyzov/specwithcode/packages/contracts/src/orchestrationV2.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/models.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/threadDelegation.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/threadDelegation.test.ts] | Test: node node_modules/vite-plus/bin/vp test run packages/client-runtime/src/state/threadDelegation.test.ts
+- AC: AC-01, AC-03, AC-04, AC-07 | Files: [repositories/anton-abyzov/specwithcode/packages/contracts/src/orchestrationV2.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/models.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/threadDelegation.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/threadDelegation.test.ts] | Test: node node_modules/vite-plus/bin/vp test run packages/client-runtime/src/state/threadDelegation.test.ts
 
 ### T-02 List word, tone, group and tooltip; open-thread strip; chip
-- AC: AC-01, AC-02, AC-03, AC-07, AC-08, AC-09 | Files: [repositories/anton-abyzov/specwithcode/apps/web/src/studio/threadSubagents.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/shellModel.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ThreadsPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSurface.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/threadTiming.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/projectAttention.ts] | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/studio/threadSubagents.test.ts apps/web/src/components/chat/threadTiming.test.ts
+- AC: AC-01, AC-02, AC-03, AC-07, AC-08 | Files: [repositories/anton-abyzov/specwithcode/apps/web/src/studio/threadSubagents.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/shellModel.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ThreadsPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSurface.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/threadTiming.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/projectAttention.ts] | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/studio/threadSubagents.test.ts apps/web/src/components/chat/threadTiming.test.ts
 
 ### T-03 Server: lost work on the shell, wake gate, update Stop
-- AC: AC-04, AC-05, AC-06, AC-09 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/LostBackgroundWorkWake.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/RestartBackgroundNote.ts] | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/LostBackgroundWorkWake.test.ts
+- AC: AC-04, AC-05, AC-06 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/LostBackgroundWorkWake.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/RestartBackgroundNote.ts] | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/LostBackgroundWorkWake.test.ts
 
 ### T-04 Review, merge, urgent release, unstick the brand thread
-- AC: AC-09 | Files: [.specweave/increments/1778-thread-status-truth/reports/] | Test: gh pr checks
+- AC: AC-06 | Files: [.specweave/increments/1778-thread-status-truth/reports/] | Test: gh pr checks
