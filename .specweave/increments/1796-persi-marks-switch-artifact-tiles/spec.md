@@ -38,6 +38,7 @@ Out: the machines section (PR 24); the header's links and menu, the artifacts st
 - [ ] AC-10: The pricing band states that Persi is free and open source (MIT, linked to the public repository) and that the tiers are the providers' own subscriptions it recommends, bought from the provider; Persi resells nothing. Every plan chip is a link to that provider's official plan or pricing page, opening in a new tab with `rel="noopener"`; every URL was fetched and resolves. All seven locales.
 - [ ] AC-11: The header has a language switcher: on wide screens a button showing the current language that opens a list of every live locale in its own name, with the current one marked; in the folded and phone menu the same list as rows. Each entry is a real link with `hreflang` and `lang` that works without JavaScript; with JavaScript it keeps the section in view (`/ru/#pricing` to `/#pricing`). Keyboard, Escape and outside press behave as the menu does; every target is 44 px.
 - [ ] AC-12: The header menu is a rich panel: each entry (Coordinator, Machines, Models, Limits, Artifacts, Assistant, Tools, Docs) has an illustration made with Nano Banana 3 in the site's cosmic style, its title and a one-line description, with the language list in the same panel. Two columns on wide windows, one on phones; images are AVIF and WebP, lazy, sized, under 20 kB each; keyboard, Escape, no-JavaScript and reduced motion work as before. The generation jobs and credits are logged.
+- [ ] AC-13: Qwen Code carries its official mark everywhere the site shows it, in every locale: the blue three-blade mark that https://qwen.ai/qwencode shows, served byte for byte from the QwenLM/qwen-code repository's `qwen-code-logo.svg` and pinned in `tests/logos.sha256.json`. The retired purple star is gone from the logo file and from every still that shows it.
 - [ ] AC-06: `npm run typecheck`, `npm run lint`, `npm test`, `npm run build` and `scripts/gates.mjs` pass (mobile performance 90 or more); header fold probed for es, ja and ru from 1024 to 1440.
 - [ ] AC-07: Reviewed by Gemini 4 Neon, merged with CI green, deployed; https://persi.dev/ shows eight distinct marks at the coordinator stop, the control on the stage, an Artifacts link that scrolls to the section and the four new tiles, with no console errors; screenshots in `reports/`.
 
@@ -64,13 +65,14 @@ Risks: PR 23 must merge first (stacked branch, rebase onto main after); the head
 - D-07 The machines request is PR 24's, not redone here → default
 - D-05 Image generation only for the menu illustrations, on the owner's Higgsfield plan credits, as he asked ("Maybe use Nano, 3 banana"); nothing else is generated and nothing is billed per token → as asked
 - D-08 The rich panel is the folded and narrow-window menu; where the link row fits it stays a row → default
+- D-09 The Qwen mark is the vector from Qwen's own repository, because qwen.ai/qwencode serves the same mark only as a 180 by 48 px PNG with the wordmark → default
 ### Open
 - none
 
 ## Tasks
 
-### T-01 Eight distinct coordinator marks
-- AC: AC-01 | Files: repositories/anton-abyzov/persi-site/src/home/design.json, repositories/anton-abyzov/persi-site/src/home/reference.html, repositories/anton-abyzov/persi-site/public/home/assets/stills, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/site.test.ts
+### T-01 Eight distinct coordinator marks and the official Qwen Code mark
+- AC: AC-01, AC-13 | Files: repositories/anton-abyzov/persi-site/src/home/design.json, repositories/anton-abyzov/persi-site/src/home/reference.html, repositories/anton-abyzov/persi-site/public/home/assets/stills, repositories/anton-abyzov/persi-site/tests/site.test.ts, repositories/anton-abyzov/persi-site/tests/logos.sha256.json, repositories/anton-abyzov/persi-site/public/home/assets/logos/qwen.svg, repositories/anton-abyzov/persi-site/src/home/assets.json, repositories/anton-abyzov/persi-site/README.md | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/site.test.ts
 
 ### T-02 Motion switch on the stage, language switcher and rich menu in the header
 - AC: AC-02, AC-03, AC-11, AC-12 | Files: repositories/anton-abyzov/persi-site/src/home/SiteHeader.tsx, repositories/anton-abyzov/persi-site/src/home/header.css, repositories/anton-abyzov/persi-site/src/views/HomeStory.tsx, repositories/anton-abyzov/persi-site/src/home/home.css, repositories/anton-abyzov/persi-site/scripts/gates.mjs, repositories/anton-abyzov/persi-site/tests/nav-artifacts.test.ts, repositories/anton-abyzov/persi-site/tests/site.test.ts | Test: cd repositories/anton-abyzov/persi-site && npx vitest run tests/nav-artifacts.test.ts
