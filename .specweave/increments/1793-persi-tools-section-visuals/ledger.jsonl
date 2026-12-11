@@ -12,3 +12,6 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T09:05:05.323Z","note":"review by gemini-4-neon (google) at 79b6b2e655d4: ship · reports/reviews/review-gemini-4-neon-3.md"}
 {"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:13:16.778Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:13:16.781Z","evidence":"Gemini 4 Neon on Antigravity: fix first, ship, ship; PR 21 squash-merged as febaf8f with green CI; deployed to Vercel; persi.dev serves tools-media, reel-spring.mp4 200 video/mp4; live shoot 390/768/1440 light+dark overflow 0 errors 0; clipped 0; gates EXIT 0 on ca90b77\nHEAD 06bf85771","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T09:19:47.911Z","note":"review by gemini-4-neon (google) at ca90b7703d19: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T09:20:10.869Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T09:20:10.871Z","status":"completed","model":"claude-fable-5-2[1m]"}
