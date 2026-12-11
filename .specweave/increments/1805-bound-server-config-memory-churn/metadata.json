@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T19:13:41.827Z",
-  "updated": "2026-12-11T19:34:12.048Z",
-  "lastActivity": "2026-12-11T19:34:12.048Z",
+  "updated": "2026-12-11T20:04:22.581Z",
+  "lastActivity": "2026-12-11T20:04:22.581Z",
   "title": "Bound server config memory and churn",
   "project": "specweave-umb",
   "repositories": [
