@@ -8,3 +8,5 @@
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:39:05.352Z","evidence":"Merged in app PR #1548, squash dc97fd394; required CI green on 3a54745d3 (25 checks passed); review round 2 verdict ship\nHEAD 83f0197b0","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:39:05.966Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:39:05.968Z","evidence":"Merged in app PR #1548, squash dc97fd394; required CI green on 3a54745d3 (25 checks passed); review round 2 verdict ship\nHEAD 83f0197b0","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:39:06.739Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:39:06.740Z","evidence":"Merged in app PR #1548, squash dc97fd394; required CI green on 3a54745d3 (25 checks passed); review round 2 verdict ship\nHEAD 83f0197b0","model":"claude-fable-5-2[1m]"}
