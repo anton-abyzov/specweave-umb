@@ -8,5 +8,6 @@
   "updated": "2026-12-11T00:03:28.745Z",
   "lastActivity": "2026-12-11T00:03:28.745Z",
   "title": "Thread status tells the truth: waiting on threads, stalled work, no false Working",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
