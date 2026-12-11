@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T00:09:37.890Z","note":"review by gemini-4-neon (google) at 4e3669b21a87: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T00:19:34.171Z","note":"review by gemini-4-neon (google) at d438f2f3e580: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T00:40:05.238Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T00:40:05.245Z","note":"session b822cbb9-bec8-4d7e-acbe-c4bc70ea4496","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T00:40:05.251Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T00:40:05.253Z","evidence":"Baseline run on origin/main: whiteboard, HTML and PDF never closed; table in reports/escape-per-type.md\nHEAD acb517921","model":"claude-opus-5-5[1m]"}

@@ -1,13 +1,16 @@
 {
   "id": "1777-artifact-escape-closes",
   "uuid": "d2e5f2dc-7277-4657-bd60-ae4ff236b939",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T23:17:15.997Z",
-  "updated": "2026-12-10T23:17:15.997Z",
-  "lastActivity": "2026-12-10T23:17:15.997Z",
+  "updated": "2026-12-11T00:40:05.253Z",
+  "lastActivity": "2026-12-11T00:40:05.253Z",
   "title": "Escape closes every artifact viewer",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
