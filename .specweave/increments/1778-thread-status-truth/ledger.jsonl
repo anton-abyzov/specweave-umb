@@ -4,3 +4,4 @@
 {"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T01:33:25.860Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T01:33:25.862Z","note":"session d84debf8-7e04-48ef-8caa-da628e5b78e2","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T01:33:25.862Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T01:33:27.586Z","evidence":"PR #1530 merged as f43f4a867; 25 checks green on f1899a4b2; review round 3 verdict ship; urgent release run 48691054363\nHEAD 1a52c0273","model":"claude-fable-5-2[1m]"}
