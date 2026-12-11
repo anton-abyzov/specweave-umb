@@ -1,12 +1,15 @@
 {
   "id": "1795-watch-live-locked-transcripts",
   "uuid": "969a230a-94c6-4b45-823b-5e00c6b88cac",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T08:19:07.745Z",
-  "updated": "2026-12-11T08:19:07.745Z",
-  "lastActivity": "2026-12-11T08:19:07.745Z",
+  "updated": "2026-12-11T09:35:46.504Z",
+  "lastActivity": "2026-12-11T09:35:46.504Z",
   "title": "Watch live voice works with the iPhone locked, and every live conversation is saved as a readable transcript",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
