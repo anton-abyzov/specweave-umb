@@ -40,3 +40,12 @@ December 10, 2026, 2:52 p.m. Eastern. Anton reported that the Allow button on th
 - Finding: a second machine needs a manual invite. The product has no "add this cloud VM to my other machine" button.
 - The "cannot connect" message Anton saw is not explained yet. M5's traces show the VM connection only waiting for approval (about 20 attempts a minute) and then connecting. Every `endpoint_request_failed` in that window belongs to the Windows machine `6079479c-…`. Waiting on the exact words.
 - Naming: the approval text says "Open Persi on swc-env-b67b7f29" (the VM's hostname), while the card calls it swc-1724-test-4gb.
+
+## December 11, 2026, 06:58 to 07:02 UTC: sleep and wake (approved by Anton on a card)
+
+- Sleep at 06:58:18. At 06:59:29 the env read `sleeping` with snapshot `467641014` (1.76 GB) taken and server 179976255 deleted: 71 s in total.
+- Wake at 06:59:35 created server `180051957` (same IPv4 5.222.118.73). It read `running` at 07:01:36, about 2 minutes later. `fleet list` shows it reachable on 1.1.75. M5's management key survived the sleep.
+- Snapshot `467641014` is kept after the wake and holds the VM's Claude sign-in.
+- Small finding: the first `studio_thread_launch` with `scratch` right after the wake was refused as if the VM held a copy of the project. A retry seconds later went through.
+- After-wake check thread: `mcp:006330c6-53df-4d34-9fca-d2ffb8726649` (result pending).
+- Log: `~/.specwithcode/m4/scratch/2026-12-10-cloud-1724/sleepwake.log`.
