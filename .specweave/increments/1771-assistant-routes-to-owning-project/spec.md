@@ -20,7 +20,7 @@ Out: user-set aliases (follow-up; bare "Persi" collides with the assistant's tit
 
 - [ ] AC-01: Either owner message, typed into the assistant's coordinator, gets a "[Persi owner check" note naming project "specweave", placed after the context delta and before "Current user message:", with a warm and with an empty repository cache.
 - [ ] AC-02: A plain personal message, a message naming only the assistant's own title, and a message naming nothing get no note and unchanged provider text.
-- [ ] AC-03: The note is computed only for person-typed messages in the personal assistant's coordinator thread, on the typed words alone (open-decision note and composer envelope removed); commands, compaction, agent and routine messages get none.
+- [ ] AC-03: The note is computed only for person-typed messages in the personal assistant's coordinator thread, on the typed words alone (read from the stored message, context-link addresses removed); commands, compaction, agent and routine messages get none.
 - [ ] AC-04: Projects switched off for the assistant, other personal, scratch, automated and deleted projects are never matched. Names come only from title, folder name and held repository names; goal, memory, thread titles and increments are never names.
 - [ ] AC-05: Two projects named by different words are both listed; one word that fits two projects yields one ask; a project's own title or folder beats another project's repository.
 - [ ] AC-06: The personal coordinator role says "settle owners first" before the follow-up and topic rules, names `studio_route_reach_propose` for an owner outside the approved folders, and forbids doing a project's work in a topic or worker here. Other roles are unchanged.
@@ -32,7 +32,7 @@ Out: user-set aliases (follow-up; bare "Persi" collides with the assistant's tit
 
 ## Approach
 
-A pure matcher (`assistantOwnership.ts`) turns the typed words into owners: exact names over 1 to 3 joined tokens, plus a compound rule (a token that starts with a name of 8 or more characters and continues with 3 or more letters that are not an inflection), which maps "SpecWeaveCode" to "specweave". The assistant's own names are skipped. `ProjectWorkspaceService.assistantOwnerNote` builds candidates from other projects and the cached repository discovery; `withProjectContext` prepends the note outside the context receipt. The prompt gets one owner-first line and four rewritten lines. Full design, wording and test rows: the judged plan from three independent designs, kept in the PR description.
+A pure matcher (in `sharedRepositories.ts`, with the typed-words gate in `workerFollowUp.ts`, so the program file order of `main` is kept) turns the typed words into owners: exact names over 1 to 3 joined tokens, plus a compound rule (a token that starts with a name of 8 or more characters and continues with 3 or more letters that are not an inflection), which maps "SpecWeaveCode" to "specweave". The assistant's own names are skipped. `ProjectWorkspaceService.assistantOwnerNote` builds candidates from other projects and the cached repository discovery; `withProjectContext` prepends the note outside the context receipt. The prompt gets one owner-first line and four rewritten lines. Full design, wording and test rows: the judged plan from three independent designs, kept in the PR description.
 
 Rejected: a user-set aliases field (not needed for these messages, adds a card-skip source); a static projects section in the context (reverses a privacy decision); edit-distance matching (false positives such as "skill" to vskill); loosening `projectNamedIn`.
 
@@ -50,17 +50,17 @@ Risks: the model can still disobey, since nothing on the server blocks a same-pr
 
 ## Tasks
 
-### T-01 Strip the open-decision note and the composer envelope
-- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/openDecisionNote.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/openDecisionNote.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/composerContextReferences.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/composerContextReferences.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/openDecisionNote.test.ts packages/shared/src/composerContextReferences.test.ts
+### T-01 Typed words come from the stored message, without context-link addresses
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/workerFollowUp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/projectRouting.test.ts
 
 ### T-02 Owner-check matcher, note and typed-words gate
-- AC: AC-01, AC-02, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/assistantOwnership.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/assistantOwnership.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/assistantOwnership.test.ts
+- AC: AC-01, AC-02, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/sharedRepositories.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/workerFollowUp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/projectRouting.test.ts
 
 ### T-03 Workspace owner note and the personal prompt
 - AC: AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectWorkspaceService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectWorkspaceService.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectWorkspaceSharedRepositories.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ProjectWorkspaceService.test.ts apps/server/src/project/ProjectWorkspaceSharedRepositories.test.ts
 
 ### T-04 Deliver the note before the user's message
-- AC: AC-01, AC-02, AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextDelivery.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextRuntime.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextRuntime.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ProjectContextRuntime.test.ts apps/server/src/project/ProjectContextDelivery.test.ts
+- AC: AC-01, AC-02, AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextDelivery.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextRuntime.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextRuntime.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectContextDelivery.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/runtimeLayer.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ProjectContextRuntime.test.ts apps/server/src/project/ProjectContextDelivery.test.ts
 
 ### T-05 Refusal texts and the 1687 guard pinned
 - AC: AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectRouting.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/routeGuards.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/projectRouting.test.ts apps/server/src/project/routeGuards.test.ts
