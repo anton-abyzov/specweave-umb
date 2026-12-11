@@ -8,5 +8,9 @@
   "updated": "2026-12-11T18:42:28.153Z",
   "lastActivity": "2026-12-11T18:42:28.153Z",
   "title": "Remaining usage and reset time for every provider in Settings > Models",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
