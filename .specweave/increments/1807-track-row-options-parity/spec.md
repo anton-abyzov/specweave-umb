@@ -18,11 +18,11 @@ Out: the cross-machine sync of the track setup (another worker); the Advisor and
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A Review row whose own source lists the model with Ultracode shows the same Ultracode chip as Daily and Complex, in the same place, and saving it writes `ultracode: true` to that reviewer entry.
-- [ ] AC-02: A review picked from the Review order (adversarial review, review `delegate_task`, Review-track limit continue) launches with the row's Ultracode and Codex speed when the model that runs offers them, and without them when it does not; it is never refused for a stale option.
-- [ ] AC-03: The track effort picker shows canonical labels (Low, Medium, High, Extra High, Max) in the trigger and the list whenever the provider's label is just the level id, on every track.
-- [ ] AC-04: A Codex row with no speed choice shows a compact "Standard" chip with the reason in its tooltip, never the long Ultrafast sentence.
-- [ ] AC-05: Docs say Review rows carry Ultracode and which reviews take it; headless before and after screenshots of the Tracks page are saved in this increment's `reports/`.
+- [x] AC-01: A Review row whose own source lists the model with Ultracode shows the same Ultracode chip as Daily and Complex, in the same place, and saving it writes `ultracode: true` to that reviewer entry.
+- [x] AC-02: A review picked from the Review order (adversarial review, review `delegate_task`, Review-track limit continue) launches with the row's Ultracode and Codex speed when the model that runs offers them, and without them when it does not; it is never refused for a stale option.
+- [x] AC-03: The track effort picker shows canonical labels (Low, Medium, High, Extra High, Max) in the trigger and the list whenever the provider's label is just the level id, on every track.
+- [x] AC-04: A Codex row with no speed choice shows a compact "Standard" chip with the reason in its tooltip, never the long Ultrafast sentence.
+- [x] AC-05: Docs say Review rows carry Ultracode and which reviews take it; headless before and after screenshots of the Tracks page are saved in this increment's `reports/`.
 
 ## Approach
 
