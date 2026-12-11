@@ -8,3 +8,5 @@
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:45.536Z","evidence":"persi-site PR 18 merged as 6f353b0; first frame equals the engine frame at scroll 0; canonical prototype ported\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
 {"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:03:51.619Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:51.622Z","evidence":"typecheck, lint, 125 tests, build and scripts/gates.mjs exit 0; Lighthouse home mobile 97, desktop 100; reports/gates/GATES.md\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:03:59.759Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:59.761Z","evidence":"Gemini 4 Neon on Antigravity: ship; CI green; vercel prod deploy; https://persi.dev/ 200 with 8 marks at 1440 and 390, reports/live-1440.png\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
