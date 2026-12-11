@@ -73,3 +73,6 @@ Risks: the model can still disobey, since nothing on the server blocks a same-pr
 
 ### T-08 Live check recorded
 - AC: AC-11 | Files: .specweave/increments/1771-assistant-routes-to-owning-project/reports/live-owner-routing.md | Test: manual steps in a private test home, receipts in reports/
+
+### T-09 Live check on the released build
+- AC: AC-11 | Files: .specweave/increments/1771-assistant-routes-to-owning-project/reports/live-owner-routing.md | Test: private server on the released build, receipts in reports/
