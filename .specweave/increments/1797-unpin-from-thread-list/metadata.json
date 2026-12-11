@@ -1,0 +1,12 @@
+{
+  "id": "1797-unpin-from-thread-list",
+  "uuid": "5d3a9eed-1aa0-4f63-b1a7-b475e7108e52",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-11T14:44:33.579Z",
+  "updated": "2026-12-11T14:44:33.579Z",
+  "lastActivity": "2026-12-11T14:44:33.579Z",
+  "title": "Unpin a topic or thread from the thread list",
+  "project": "specweave-umb"
+}
