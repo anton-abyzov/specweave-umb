@@ -19,14 +19,14 @@ Out: any automatic delete, merge or revocation by group. Grouping by label, mode
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A registration may carry `phoneIdentity`; the relay stores only a per-account hash of it, ignores a malformed value without failing the registration, and keeps the stored value when a later registration omits it.
-- [ ] AC-02: `GET /v1/client/phones` returns `phoneGroup`, equal for a user's rows that share a hint and null for rows without one; a newer window reads an older relay's answer and an older window reads a newer relay's answer.
-- [ ] AC-03: The hint never deletes or revokes anything: two rows with one hint and different keys both survive register and touch, and removing one leaves the other's row, key, session and token exchange working.
-- [ ] AC-04: The desktop Phones list shows installs that share a `phoneGroup`, platform and model as one phone with each install listed under it and removable on its own; the removal dialog names the app that stays; the machine summary counts phones, not installs.
-- [ ] AC-05: Rows with no group, or with one group but different models or platforms, stay separate phones, so two identical phones on one account are never merged.
-- [ ] AC-06: The iOS app sends a hint derived from a seed in the App Group keychain (this device only, not synchronized), shared by Persi and Persi Dev when both are signed with `Config/Connect.entitlements`; when the keychain is unavailable it sends none and never makes a second seed.
-- [ ] AC-07: The Android app sends a hint derived from `ANDROID_ID`, so a reinstall groups with its earlier row.
-- [ ] AC-08: A headless render of the Phones list with the owner's two rows shows two phones before and one phone with two apps after; both screenshots are in `reports/`.
+- [x] AC-01: A registration may carry `phoneIdentity`; the relay stores only a per-account hash of it, ignores a malformed value without failing the registration, and keeps the stored value when a later registration omits it.
+- [x] AC-02: `GET /v1/client/phones` returns `phoneGroup`, equal for a user's rows that share a hint and null for rows without one; a newer window reads an older relay's answer and an older window reads a newer relay's answer.
+- [x] AC-03: The hint never deletes or revokes anything: two rows with one hint and different keys both survive register and touch, and removing one leaves the other's row, key, session and token exchange working.
+- [x] AC-04: The desktop Phones list shows installs that share a `phoneGroup`, platform and model as one phone with each install listed under it and removable on its own; the removal dialog names the app that stays; the machine summary counts phones, not installs.
+- [x] AC-05: Rows with no group, or with one group but different models or platforms, stay separate phones, so two identical phones on one account are never merged.
+- [x] AC-06: The iOS app sends a hint derived from a seed in the App Group keychain (this device only, not synchronized), shared by Persi and Persi Dev when both are signed with `Config/Connect.entitlements`; when the keychain is unavailable it sends none and never makes a second seed.
+- [x] AC-07: The Android app sends a hint derived from `ANDROID_ID`, so a reinstall groups with its earlier row.
+- [x] AC-08: A headless render of the Phones list with the owner's two rows shows two phones before and one phone with two apps after; both screenshots are in `reports/`.
 
 ## Approach
 
