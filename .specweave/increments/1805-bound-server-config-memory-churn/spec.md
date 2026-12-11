@@ -26,11 +26,11 @@ Out:
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `RpcSession` caps `serverConfigUpdates` at 4 buffered events; a stalled subscriber over many `providerStatuses` updates retains at most 4 buffered events and recovers via replay when it resumes.
-- [ ] AC-02: `serverConfigStateChanges` streams live updates through a bounded sliding buffer (no unbounded `PubSub`), and `EnvironmentServerConfigState` strips `workspaceSnapshots` (alongside `environmentThemes` and `usageLimitSources`) before saving to and after loading from `EnvironmentCacheStore`.
-- [ ] AC-03: `storage.ts` `saveServerConfig` calls `refuseUnderHeapPressure("save-server-config")` before encoding or writing; `notificationHistory.ts` and `notificationEpisodes.ts` skip `JSON.parse` when the stored `localStorage` string is unchanged.
-- [ ] AC-04: `annotateWorkflowSkills` omits `workflow` for skills whose declaration state is `"undeclared"` while retaining full `WorkflowPreflight` for `"declared"` and `"invalid"` skills; direct `checkWorkflow` callers stay unchanged.
-- [ ] AC-05: `ProviderRegistry.refreshWorkspaceSnapshot` and `upsertProviderWorkspaceSnapshot` preserve the existing workspace snapshot (and emit no `streamChanges` event) when scanned content is semantically identical ignoring snapshot `checkedAt` and `WorkflowPreflight` timestamps, while still updating `workspaceScannedAtRef` and preserving the concurrent-scan guard.
+- [x] AC-01: `RpcSession` caps `serverConfigUpdates` at 4 buffered events; a stalled subscriber over many `providerStatuses` updates retains at most 4 buffered events and recovers via replay when it resumes.
+- [x] AC-02: `serverConfigStateChanges` streams live updates through a bounded sliding buffer (no unbounded `PubSub`), and `EnvironmentServerConfigState` strips `workspaceSnapshots` (alongside `environmentThemes` and `usageLimitSources`) before saving to and after loading from `EnvironmentCacheStore`.
+- [x] AC-03: `storage.ts` `saveServerConfig` calls `refuseUnderHeapPressure("save-server-config")` before encoding or writing; `notificationHistory.ts` and `notificationEpisodes.ts` skip `JSON.parse` when the stored `localStorage` string is unchanged.
+- [x] AC-04: `annotateWorkflowSkills` omits `workflow` for skills whose declaration state is `"undeclared"` while retaining full `WorkflowPreflight` for `"declared"` and `"invalid"` skills; direct `checkWorkflow` callers stay unchanged.
+- [x] AC-05: `ProviderRegistry.refreshWorkspaceSnapshot` and `upsertProviderWorkspaceSnapshot` preserve the existing workspace snapshot (and emit no `streamChanges` event) when scanned content is semantically identical ignoring snapshot `checkedAt` and `WorkflowPreflight` timestamps, while still updating `workspaceScannedAtRef` and preserving the concurrent-scan guard.
 
 ## Approach
 
