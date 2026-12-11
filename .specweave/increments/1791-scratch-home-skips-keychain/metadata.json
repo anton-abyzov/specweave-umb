@@ -1,12 +1,15 @@
 {
   "id": "1791-scratch-home-skips-keychain",
   "uuid": "867ab850-1f6a-412c-8363-6fd57b9da743",
-  "status": "planned",
+  "status": "active",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-11T07:10:45.088Z",
-  "updated": "2026-12-11T07:10:45.088Z",
-  "lastActivity": "2026-12-11T07:10:45.088Z",
+  "updated": "2026-12-11T07:46:50.361Z",
+  "lastActivity": "2026-12-11T07:46:50.361Z",
   "title": "Scratch servers with a redirected HOME never call the macOS Keychain",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
