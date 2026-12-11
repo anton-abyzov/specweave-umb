@@ -38,9 +38,12 @@ Out, with the reason:
 - [x] AC-05: `clock()` adds the month and day when the time is more than 6 days away ("Thu, Dec 31, 7:00 PM"), and stays "3:30 PM" today and "Fri 3:30 PM" within 6 days. Every caller gets it (`FallbackOrderList.tsx:92`, `FallbackOptionsPanel.tsx:44`, `ModelTracksSettings.tsx:172`, the cards). Tests fix the clock.
 - [x] AC-06: Opening the cards asks once for a fresh reading from each shown provider whose driver reads usage only on demand (`ON_DEMAND_USAGE_DRIVERS`, `packages/shared/src/providerFallback.ts:249`) and that has no windows, through the existing `refreshProviders({ instanceId, fresh: true })`. No new server call. A test counts one request per provider per mount.
 - [x] AC-07: Every new phrase is in all 8 non-English catalogs, in a sub-catalog folder (the root catalogs are near 6,000 lines), and a test fails when one of the new card phrases is missing a translation. The existing i18n suite passes.
-- [x] AC-08: A headless screenshot of the cards and a Tracks row, from a fixture with the M5 shapes (Claude room, Codex not reported with link, Copilot spent and still runs, Antigravity scoped room, DeepSeek balance, Gemini CLI per token, Muse not reported), is saved in `reports/`, with the same fixture on `main` as the before.
 - [ ] AC-09: `reports/codex-managed-usage-trial.md` records one trial on M5 of reading `https://chatgpt.com/backend-api/wham/usage` with the app's own ChatGPT sign-in, run by the server code path in a test harness, with no token printed or stored. If it answers 200 with windows, the managed Codex route publishes them through the existing mapper (`apps/server/src/usage/cliproxyApi.ts:226-260`) in a second pull request, and keeps today's message and link when the call refuses. If it does not, the card keeps "Not reported by Codex with this sign-in" with the link, and the report says so.
-- [x] AC-10: Reviewed on the project's Review track, required Checks green, merged to `main`.
+
+### Closure Gates
+
+- Headless before and after screenshots of the cards and a Tracks row, from a fixture with the M5 shapes (Claude room, Codex not reported with link, Copilot spent and still runs, Antigravity scoped room, DeepSeek balance, Gemini CLI per token, Muse not reported), saved in `reports/`.
+- Reviewed on the project's Review track, required Checks green, merged to `main`.
 
 ### Providers
 
@@ -68,7 +71,7 @@ Out, with the reason:
 4. `apps/web/src/components/settings/modelOverview.logic.ts` and `ModelProviderStrip.tsx`: the card's sign-in word, usage line and on-demand read (AC-02, AC-03, AC-06). The usage line is a small new component file if the strip grows past what reads well.
 5. `apps/web/src/components/settings/ModelTracksSettings.tsx`: the chip's note (AC-04); call lines only, the file is 1,313 lines.
 6. `apps/web/src/i18n/phrases/modelUsageCards/<locale>.ts` (new) and a coverage test (AC-07).
-7. A fixture page under `apps/web/tests/` in the style of `apps/web/tests/subscription-resets/`, rendered headless (AC-08).
+7. A fixture page under `apps/web/tests/` in the style of `apps/web/tests/subscription-resets/`, rendered headless (closure gate).
 8. Codex managed trial, then the second pull request or the report (AC-09).
 
 Rejected: a fourth classifier beside `sourceStatus`, `usageUnknownReason` and `modelAvailability` (the reading wraps the first two); calling a spent Copilot "ready" (premium models are refused; a December 8 run on `acpRegistry_github_copilot_2` ended on a limit reply); server-built English sentences on the card (not translatable; the card words structured fields).
@@ -107,10 +110,10 @@ Project Review track: Gemini 4 Neon on Copilot (High), then Gemini 4 Neon on Ant
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/i18n/ | Test: `pnpm --dir repositories/anton-abyzov/specwithcode/apps/web exec vp test run src/i18n`
 
 ### T-05 Headless before and after screenshot
-- AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/model-usage-cards/, .specweave/increments/1804-models-usage-every-provider/reports/ | Test: `ls .specweave/increments/1804-models-usage-every-provider/reports/*.png`
+- Gate: closure evidence | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/model-usage-cards/, .specweave/increments/1804-models-usage-every-provider/reports/ | Test: `ls .specweave/increments/1804-models-usage-every-provider/reports/*.png`
 
 ### T-06 Codex managed usage trial
 - AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/Drivers/CodexManagedProvider.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/Drivers/CodexManagedUsage.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/Drivers/CodexManagedUsage.test.ts, .specweave/increments/1804-models-usage-every-provider/reports/codex-managed-usage-trial.md | Test: `ls .specweave/increments/1804-models-usage-every-provider/reports/codex-managed-usage-trial.md`
 
 ### T-07 Review, checks, merge
-- AC: AC-10 | Files: .specweave/increments/1804-models-usage-every-provider/reports/ | Test: `gh pr checks --repo anton-abyzov/specwithcode --required`
+- Gate: review, checks, merge | Files: .specweave/increments/1804-models-usage-every-provider/reports/ | Test: `gh pr checks --repo anton-abyzov/specwithcode --required`

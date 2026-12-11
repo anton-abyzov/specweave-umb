@@ -1,16 +1,19 @@
 {
   "id": "1804-models-usage-every-provider",
   "uuid": "24ba4ec1-5fea-4fc0-9f72-ac059e330e4b",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T18:42:28.153Z",
-  "updated": "2026-12-11T19:45:57.232Z",
-  "lastActivity": "2026-12-11T19:45:57.232Z",
+  "updated": "2026-12-11T20:49:12.153Z",
+  "lastActivity": "2026-12-11T20:49:12.153Z",
   "title": "Remaining usage and reset time for every provider in Settings > Models",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T20:49:12.151Z",
+  "approvedAt": "2026-12-11T20:49:12.153Z"
 }
