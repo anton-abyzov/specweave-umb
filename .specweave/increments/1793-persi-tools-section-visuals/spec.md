@@ -12,14 +12,14 @@ Out: every other section of the home page, the header link to `#tools`, the pric
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Step 2 of the run shows three stills and a clip generated with Higgsfield (files in `public/home/tools-media/`); the clip plays only when motion is allowed, never through the `autoplay` attribute, and shows its poster otherwise.
-- [ ] AC-02: Steps 1 and 3 render as browser windows (tab strip with the agent's blue "Persi · Work" tab group, address bar) holding the product page and the draft post on `lindenshop.example`.
-- [ ] AC-03: The section's prose (words outside the pictures) is at most half of the December 11 version (528 words on the live page; 591 with the words inside the pictures), and its total visible words are fewer, with every limit still stated: macOS only, not in the EU, no camera or microphone, example data, your Higgsfield credits, no resale.
-- [ ] AC-04: The Chrome extension card is a 3-step visual (Add to Chrome, paste the pairing code, agents work in a Persi tab group) using the app's own UI strings.
-- [ ] AC-05: The iPhone card shows a Mac window titled iPhone Mirroring with a phone screen of a fictional app in it and 3 example asks that need only taps, reading and US keyboard typing.
-- [ ] AC-06: Every claim and UI string matches the app on origin/main (tab group colour and title, access card buttons, "Needs you", server list, tool names); no vendor mark is drawn or recoloured.
-- [ ] AC-07: At 390, 768 and 1440 px wide with reduced motion, in light and dark, the section has no horizontal overflow, no console error and no text under 9 px; `npm run typecheck && npm run lint && npm test` pass.
-- [ ] AC-08: Reviewed by Gemini 4 Neon, merged with green CI, deployed, and https://persi.dev/#tools serves the new section.
+- [x] AC-01: Step 2 of the run shows three stills and a clip generated with Higgsfield (files in `public/home/tools-media/`); the clip plays only when motion is allowed, never through the `autoplay` attribute, and shows its poster otherwise.
+- [x] AC-02: Steps 1 and 3 render as browser windows (tab strip with the agent's blue "Persi · Work" tab group, address bar) holding the product page and the draft post on `lindenshop.example`.
+- [x] AC-03: The section's prose (words outside the pictures) is at most half of the December 11 version (528 words on the live page; 591 with the words inside the pictures), and its total visible words are fewer, with every limit still stated: macOS only, not in the EU, no camera or microphone, example data, your Higgsfield credits, no resale.
+- [x] AC-04: The Chrome extension card is a 3-step visual (Add to Chrome, paste the pairing code, agents work in a Persi tab group) using the app's own UI strings.
+- [x] AC-05: The iPhone card shows a Mac window titled iPhone Mirroring with a phone screen of a fictional app in it and 3 example asks that need only taps, reading and US keyboard typing.
+- [x] AC-06: Every claim and UI string matches the app on origin/main (tab group colour and title, access card buttons, "Needs you", server list, tool names); no vendor mark is drawn or recoloured.
+- [x] AC-07: At 390, 768 and 1440 px wide with reduced motion, in light and dark, the section has no horizontal overflow, no console error and no text under 9 px; `npm run typecheck && npm run lint && npm test` pass.
+- [x] AC-08: Reviewed by Gemini 4 Neon, merged with green CI, deployed, and https://persi.dev/#tools serves the new section.
 
 ## Approach
 
