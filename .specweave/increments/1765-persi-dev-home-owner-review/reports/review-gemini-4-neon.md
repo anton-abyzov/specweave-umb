@@ -1,83 +1,33 @@
-<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=unknown depth=standard repo=repositories/anton-abyzov/persi-site base=f9fc224d77d9a5c7d059cedc0feb474cea1f4c0d head=633539016939633e84e1826f3ba2f92fe4bedba3 at=2026-12-11T01:40:39.972Z -->
-# Review: persi-site PR #13 (wave 4: artifacts, machines, docked hero discs)
-Verdict: fix first
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=unknown depth=standard repo=repositories/anton-abyzov/persi-site base=986066e262b84bb067be643186389dbe4e931f06 head=02d269c08ae4033457398f86f4ed31464d19fe24 at=2026-12-11T14:31:26.693Z -->
+# Review: persi-site PR #24 (machines-accounts: AC-25)
+Verdict: ship
+Reviewer context: new session (Gemini 4 Neon on Antigravity reviewing Claude Fable 5.2, head `02d269c08ae4033457398f86f4ed31464d19fe24`, base `2ec21b598fcede2b8fbcb294520886ad3fd3c53d`)
 
-- Reviewer: Gemini 4 Neon (Antigravity / Google)
-- Increment: `1765-persi-dev-home-owner-review`
+- Increment: `1765-persi-dev-home-owner-review` (AC-25)
 - Repository: `repositories/anton-abyzov/persi-site`
-- Branch: `wave4-artifacts-machines`
-- Head: `633539016939633e84e1826f3ba2f92fe4bedba3`
-- Base: `f9fc224` (`origin/main`)
+- Pull request: https://github.com/anton-abyzov/persi-site/pull/24 (`machines-accounts`, 22 files changed, CI `build` green, 211/211 Vitest unit tests passing)
+- Scope note: The prior review commit `d73502d4195256897df9f0baa98a8bd92e4c0f01` (`review-gemini-4-neon-6.md`, PR #23 `nav-artifacts-polish`) is not an ancestor of `02d269c08ae4033457398f86f4ed31464d19fe24`; per review rules, the full PR #24 diff (`2ec21b598fcede2b8fbcb294520886ad3fd3c53d...02d269c08ae4033457398f86f4ed31464d19fe24`) was reviewed.
+- Date: December 11, 2026
 
-## Scope and Verification Summary
+## Findings
 
-Reviewed the full diff `f9fc224..6335390` across the home stage, docked panels, sync/encode scripts, tests, and quality gates, and verified the production build (`.next`) in headless Chrome (`playwright-core`, `channel: "chrome"`) served via `next start -p 4350` across desktop (`1440x900`, `1280x720`, `1024x768`, `900x700`), phones (`390x844`, `390x720`, `390x664`), dark/light themes, full/reduced-motion/no-JS modes, and `?t=` fixed-frame entry.
-
-Verified clean:
-- **Prototype sync reproducibility:** Running `scripts/sync-home-design.mjs` against the prototype and 4K art folders reproduced all 6 generated files under `src/home/` and all 41 files under `public/home/assets` byte-for-byte.
-- **Logo hashes and brand rules:** `public/home/assets/logos/hetzner.svg` (2,036 bytes, SHA-256 `6de3e1a1ca77d258e807240d1895f5ac28c4073158a33efeeb288192a6f487a3`) and all 14 files in `public/home/assets/logos/` match `tests/logos.sha256.json`. `.machine__host` sits on `#fff` with no CSS filter.
-- **Product claims and copy rules:** Zero user-visible forbidden terms ("SpecWithCode", "formerly", "superintelligence", public share links, video generation). Artifacts filter labels, order, kind names, export formats, and installed-page-as-app semantics match `specwithcode` `origin/main` (`apps/web/src/studio/projectArtifacts.ts`, `ProjectArtifactsLibrary.tsx`, `ShareDialog.tsx`, `office/document.ts`).
-- **Gates integrity:** No existing gate in `scripts/gates.mjs` was weakened; `PANELS` rose from 8 to 9, `DOCKED` added `"artifacts"`, `reducedMotion` gained `promptClear`, and `assistantPhone`, `machinesPhone`, and `promptShort` were added.
-- **Engine numeric safety and round-trip:** Sweep `t = 0..2250` step 25 across `1440x900`, `390x844`, and `390x720` produced zero `NaN`/`Infinity` values and zero 4xx/5xx responses. Hero disc flight, `?t=` fixed-frame freeze and wheel release, and `artifacts` whiteboard preview open/close/scroll-reverse work cleanly.
-
----
-
-## BLOCKING
-
-### 1. [high] Docked hero provider discs overlap the calm-mode play prompt text on short phones (`390x720`, `390x664`)
+### 1. [medium] `machineColumn` discards valid upward-packed layouts because `fits` short-circuits to `false`
 - **Locations:**
-  - `repositories/anton-abyzov/persi-site/src/home/home.css:89-96`
-  - `repositories/anton-abyzov/persi-site/scripts/gates.mjs:700-721`
-- **Problem:** Wave 4 docks six provider discs along the planet's upper shoulders at the opening (`dock: 1`). To keep the reduced-motion play prompt clear of those discs, `src/home/home.css:89-96` lifts `.calm-os.motion .beat--hero .copy` and scales `h1`, but both media queries are restricted to `@media (min-width: 760px)`. The new `promptShort` gate (`scripts/gates.mjs:702`) likewise only tests `[1366, 768]` and `[1280, 720]`, omitting short phone viewports.
-- **Observed in headless Chrome (`reducedMotion: "reduce"`):** At first paint, the Copilot and OpenAI docked discs sit directly on top of `"Paused because Reduce motion is on."` in both dark and light themes:
-  - `390x720` (dark and light): `promptBottom = 559px`, `minDiscTop = 539px` (`-20px` overlap; 2 discs intersecting text).
-  - `390x664` (iPhone Safari viewport height, dark): `promptBottom = 509px`, `minDiscTop = 489px` (`-20px` overlap; 2 discs intersecting text).
-  - `390x740`: `promptBottom = 563px`, `minDiscTop = 557px` (`-5px` overlap).
-  - (Full motion at `390x720` and `390x664` clears the discs by `+48px` because `.foot` is shorter than `.motion-prompt`; `390x844` calm clears by `+85px`.)
-- **Impact:** First-paint hero text is physically obscured on short phones and real iPhones in Safari (`390x664`) when Reduce Motion is active. (Distinct from the accepted `800x600` desktop prompt-row wrap.)
-- **Fix:** Add a short-phone calm hero rule under `@media (max-width: 759px) and (max-height: 759px)` in `src/home/home.css` (tighter top offset, vertical spacing, or headline clamp) so `.motion-prompt` clears the top docked discs, and include `[390, 720]` and `[390, 664]` in `scripts/gates.mjs:702`.
+  - `repositories/anton-abyzov/persi-site/src/home/engine.js:267-269` (generated output; fix in the home design prototype source and re-sync via `scripts/sync-home-design.mjs`)
+- **Failure:** In `machineColumn(place, top, foot)`, line 267 sets `var fits = edge - MGAP <= foot;`. When `!fits` because the default Y positions leave slack above the first machine (`Mac`), line 268 packs the four chips upward from `foot`, and line 269 returns `fits: fits && ys[runs[0].d.id] + runs[0].cb.t >= top - 0.5`. Because `fits` is still `false` from before the backward pass, `fits && ...` always evaluates to `false`, discarding a packed `"mobile"` fit and forcing `.stage--mshort` (or `data-machines-fit="over"` for `"mobileShort"`). Live-reproduced on `http://localhost:4455/ru/` at `412x850`: band height is `340 px` (`top: 504`, `foot: 844`), full chips total `337 px` (`[67, 111, 67, 83]` + `9 px` gaps), yet `stage.dataset.machinesFit` falls back to `"mobileShort"` (`mshort: true`). Non-blocking because `.stage--mshort` renders cleanly with no overlap and keeps the hand-off legible.
+- **Fix:** In the design source for `engine.js:269`, change `fits: fits && ys[runs[0].d.id] + runs[0].cb.t >= top - 0.5` to `fits: fits || ys[runs[0].d.id] + runs[0].cb.t >= top - 0.5` (the backward pass guarantees `bottom <= foot`, so checking that the first chip clears `top` is sufficient).
 
-### 2. [high] Lengthened Machines footnote makes the docked Machines panel cover the copy at rest on `390x720` phones
+### 2. [low] Calm-mode phone gate checks a `display: none` desktop span instead of the visible phone status span
 - **Locations:**
-  - `repositories/anton-abyzov/persi-site/src/home/design.json:776`
-  - `repositories/anton-abyzov/persi-site/src/home/cards/drive.ts:151`
-  - `repositories/anton-abyzov/persi-site/scripts/gates.mjs:356`
-  - `repositories/anton-abyzov/persi-site/scripts/gates.mjs:658-675`
-- **Problem:** Wave 4 appended `"Subscriptions shown are examples of your own sign-ins."` to `machines.copy.foot` (`src/home/design.json:776`), growing the `machines` `.copy` block on `390px` phones to `copyBottom = 501px`. On phones, docked panel zoom is derived solely from viewport width (`(width * 0.92) / 440` at `src/home/cards/drive.ts:151`) with no viewport-height cap (unlike desktop's height cap at `drive.ts:144`), placing the docked Machines panel at `cardTop = 472px` on `390x720`.
-- **Observed in headless Chrome (`390x720`, full motion):** At the Machines section's resting stop (`u = 140`, `opacity = 1.00` for both `.copy` and `.appcard`), the docked panel overlaps `.copy` by `29px` (`copyBottom = 501px`, `cardTop = 472px`), cutting across and hiding the last two lines of the footnote (`"the VM. Machine names are examples. Subscriptions shown are examples of your own sign-ins."`). `scripts/gates.mjs` missed this because the docked-panel copy-clearance gate (`scripts/gates.mjs:356`) only runs at `1440x900` and `390x844`, and `machinesPhone` (`scripts/gates.mjs:658`) only checks machine chips across `off = 40..120`, before the panel reaches rest at `140`.
-- **Impact:** At full rest on `390x720` (an active phone gate viewport in wave 4), the Machines panel obscures the newly added footnote copy. (Distinct from the accepted caveat that the panel covers lower machine *nodes* at the stop on phones.)
-- **Fix:** Cap mobile docked panel zoom by available height below `.copy` (or tighten `.beat--machines` mobile copy/panel spacing below `840px` height) so the resting panel clears `copy.bottom` on `390x720`, and add `390x720` to the docked-panel copy-clearance check in `scripts/gates.mjs`.
+  - `repositories/anton-abyzov/persi-site/scripts/gates.mjs:748`
+  - `repositories/anton-abyzov/persi-site/src/home/stage.css:74-75`
+- **Failure:** In the calm-mode phone check (`390x844`, `390x720`, `390x664`), line 748 queries `.stage .machine--linux .machine__agent--to [data-s="b"]` and checks `getComputedStyle(e).opacity > 0.9`. Below `760 px`, `.machine__tag` (the ancestor of `.machine__agent--to [data-s="b"]`) is `display: none`, while the visible label is `.machine__status--to [data-s="b"]`. `getComputedStyle(e).opacity` still returns `"1"` inside a hidden ancestor, so a CSS regression hiding `.machine__status--to` on phones in calm mode would go undetected by this check. (Live headless verification confirmed `.machine__status--to [data-s="b"]` is genuinely visible in calm mode across `en`, `de`, and `ru` at `390x844` and `390x664`.)
+- **Fix:** Match the visibility check used at `scripts/gates.mjs:799` and `scripts/gates.mjs:917`: query `.stage .machine--linux :is(.machine__agent--to, .machine__status--to) [data-s="b"]` and require `e.offsetParent !== null && getComputedStyle(e.closest(".machine__tag, .machine__status")).display !== "none" && Number(getComputedStyle(e).opacity) > 0.9`.
 
----
+## Verification Summary (Clean Areas)
+- **AC-25 and visual states:** Checked across `en`, `de`, `es`, `fr`, `ja`, `ko`, and `ru`, both themes, 1440, 768, 390x844, and 390x664, in travelling, calm (reduced motion), and no-JavaScript modes (screenshots and live headless browser checks on `http://localhost:4455`). Zero `×2` counts remain; each machine lists one sign-in per provider with distinct account numbers (`Claude · account 1` -> `Claude · account 2`, `Codex · account 1/2`, `Gemini · account 1/2`, `Copilot · account 1`); plain `Persi` hub label stays plain; reduced motion and no-JS stills show the settled hand-off end state.
+- **Copy truth across all 7 locales and hand-off card:** No fixed hand-off percentage (`99%`, `50%`, `100%`, `{pct}`), no `"full history"` claim, no claim of zero setup or mid-turn movement or same-account hand-off, no pace warning on providers other than Claude Code, and no implied token resale. `handoff-drive.ts` suppresses `pctText` (`""`) on the limit-bound meter (`toLimit`).
+- **Scope and regressions:** `git diff --stat origin/main...HEAD` confirms zero modifications to hero, docked marks, routes, header, artifacts panel, tools section, pricing band, or official provider logo SVGs; Hetzner stays on `#fff` with no `filter`.
+- **Tests and gates:** `npm test` passes 8 files / 211 tests; CI `build` is green; `scripts/gates.mjs` only added stricter checks (no thresholds lowered).
 
-## FOLLOW-UP
-
-### 3. [medium] Docked panels exit upward on phones (`-leave * 8vh`), crossing the `artifacts` footnote while still opaque
-- **Locations:**
-  - `repositories/anton-abyzov/persi-site/src/home/cards/drive.ts:252` (compare `drive.ts:21` and `drive.ts:301`)
-- **Problem:** In `dock()`, `const y = (1 - enter) * (mobile ? 10 : 12) - leave * 8 + drift;` lifts docked panels upward by `8vh` (`~58px` at `720px`) during `out0..out1` even on phones, overtaking `.copy` (which lifts only `~14px`). By contrast, `assistant`/`coordinator` explicitly drop downward on phones (`+ leave * (mobile ? 6 : -10)` at `drive.ts:301`).
-- **Observed in headless Chrome (`390x720`, full motion):** The new `artifacts` panel clears its copy at rest (`gap = +17px` at `u = 95`, `+9px` at `u = 140`), but during exit (`u = 145..170`) rises directly over `"Panel recreated from the app's Artifacts tab with example files. Sheets export to .xlsx."`: `gap = -12px` at `u = 150` (`opacity: 0.80`), `-29px` at `u = 155` (`opacity: 0.60`), and `-34px` at `u = 160` (`opacity: 0.40`). On `machines`, the resting `-29px` overlap deepens to `-60px` (`out+5`) and `-77px` (`out+10`).
-- **Fix:** Drop docked panels downward on phones when leaving (for example, `mobile ? leave * 6 : -leave * 8`) so exiting panels move away from the copy.
-
-### 4. [low] `.sa-tile.is-down` press class is toggled in JS and unit-tested, but has no CSS rule
-- **Locations:**
-  - `repositories/anton-abyzov/persi-site/src/home/cards/scene-drive.ts:232`
-  - `repositories/anton-abyzov/persi-site/src/home/cards/artifacts.css:42-45`
-  - `repositories/anton-abyzov/persi-site/tests/site.test.ts:841`
-- **Problem:** `scene-drive.ts:232` toggles `is-down` on the whiteboard `.sa-tile` during the click press window (`artifactsAt(a).pressed`), and `tests/site.test.ts:841` asserts `pressed: true` at `0.27`. However, no stylesheet in `src/` matches `.sa-tile.is-down` (only `.ac-btn.is-down` at `cards.css:34` and `.sc-primary.is-down` at `scene-cards.css:14`). Verified at runtime at `u = 100`: the tile has `class="sa-tile is-sel is-down"` with `transform: none` and `box-shadow: none`, so clicking the tile produces no visual press state on the tile itself.
-- **Fix:** Add a `.sa-tile.is-down .sa-thumb` (or `.sa-tile.is-down`) press style in `src/home/cards/artifacts.css`, or remove the dead `is-down` class toggle.
-
-### 5. [low] No-JS desktop `artifacts` section attaches an inaccurate `alt` to the empty sky still and announces the Artifacts tab twice
-- **Locations:**
-  - `repositories/anton-abyzov/persi-site/src/home/design.json:1121`
-  - `repositories/anton-abyzov/persi-site/src/views/HomeStory.tsx:172-175`
-  - `repositories/anton-abyzov/persi-site/src/home/cards/AppCards.tsx:164`
-- **Problem:** `public/home/assets/stills/artifacts-1440.jpg` shows only the day sky and a dimmed Persi star (no Artifacts tab), yet `design.json:1121` describes the Artifacts tab and all 8 kinds in `artifacts.alt`. On desktop without JavaScript (`1440px`, verified in Playwright), `HomeStory.tsx:172-175` exposes both `<img alt={beat.alt}>` and `<figure class="beat__cards" role="img" aria-label={BEAT_CARDS.artifacts.label}>` (`AppCards.tsx:164`), causing screen readers to announce a false description of the sky still immediately followed by the same 8-item Artifacts tab summary.
-- **Fix:** Keep `artifacts.alt` accurate to the sky still (or hide `.beat--artifacts .beat__still` from AT when `<BeatCards>` is rendered in no-JS desktop), while preserving the combined description in `.beat__alt` for motion mode.
-
----
-
-## Nits
-
-1. `repositories/anton-abyzov/persi-site/tests/site.test.ts:845`: `expect(artifactsAt(0.6)).toEqual(artifactsAt(0.6))` calls `artifactsAt` with the same input twice back-to-back; invoking a different value (such as `0.9`) between the two calls would better verify purity against hidden state.
-2. `repositories/anton-abyzov/persi-site/src/home/stage.css:9` vs `repositories/anton-abyzov/persi-site/src/home/home.css:103`: `.motion .body.body--docked:not(.body--slot) .body__disc` and `.has-orb.motion .body:not(.body--slot) .body__disc` have equal specificity `(0, 5, 0)` and rely on `stage.css` loading after `home.css` (holds in the current build, but fragile to chunk order).
+Nits: `src/home/cards/handoff-drive.ts:19` JSDoc comment still mentions `"History kept"` even though `atLimit` is now `"Checkpoint kept"`.
