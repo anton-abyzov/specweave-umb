@@ -83,7 +83,7 @@ Out:
 ## Decisions
 
 ### Asked
-- none yet
+- D-01 How reports are shared between accounts → A: link and file now (this increment), then "Share with a person" bound to her Connect account (1785) (user, decision card, December 11, 2026). Offered: A (recommended), B person only, C link and file only, D add hosted storage.
 
 ### Defaulted (change any before sw-do)
 - D-02 A shared report is a frozen snapshot; a changed report is shared again (reversible).
@@ -97,7 +97,7 @@ Out:
 - D-10 A received report cannot be shared onward (1747 D-14).
 
 ### Open
-- D-01 How reports are shared between accounts (decision card, December 10, 2026): A link and file now (this increment), then "Share with a person" bound to her Connect account (1785) (recommended); B person only, no open links for reports; C link and file only; D add hosted storage so delivery works while his machine is off. Nothing is implemented before this answer.
+- none
 
 ## Tasks
 

@@ -94,6 +94,7 @@ Release
 
 ### Asked
 - D-01 (1749) Sharing model → "Copy by file, then Connect" (user, decision card, December 9, 2026). It accepted for this step that keys stay the credential and the relay attests identity only, that his machine answers one narrow inbound route and must be on for her to pull, and that it is an auth change with its own review and a run on two real accounts.
+- D-07 Go-ahead to build this auth change, widened from projects to reports and artifacts → yes, after 1784: "Link and file, then Person" (user, decision card on 1784, December 11, 2026). It still ships only after its own Review track round and the run on two real accounts (AC-14).
 
 ### Defaulted (change any before sw-do)
 - D-02 People are added once; shares are per item (reversible).
@@ -103,7 +104,7 @@ Release
 - D-06 No hosted storage; delivery needs his machine on (reversible; needs the owner's yes and new spend).
 
 ### Open
-- D-07 Go-ahead to build this auth change, widened from projects to reports and artifacts (decision card on 1784, December 10, 2026). Nothing is implemented before this answer.
+- none
 
 ## Tasks
 
