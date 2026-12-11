@@ -1,0 +1,20 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T05:59:43.381Z","note":"review by gemini-4-neon (google) at 18c695dc40e5: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:01:38.470Z","note":"review by gemini-4-neon (google) at e888abdf20de: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:05:33.541Z","note":"review by gemini-4-neon (google) at 18c695dc40e5: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:07:27.205Z","note":"review by gemini-4-neon (google) at 250c39dfffb6: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T06:12:48.788Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T06:12:48.791Z","note":"session d1ee208e-8da3-4388-bdaa-37ba7a4ca2fd","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T06:12:48.792Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:12:48.795Z","evidence":"grep -c 'persi dot dev' .specweave/increments/1788-persi-dev-seo-growth/reports/seo-report.md → exit 0\nlog: .specweave/increments/1788-persi-dev-seo-growth/reports/task-T-01.txt\n2\nHEAD 505064b33","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T06:12:55.149Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:12:55.157Z","evidence":"curl -s https://persi.dev/about/ | grep -c 'PUR-see' → exit 0\nlog: .specweave/increments/1788-persi-dev-seo-growth/reports/task-T-02.txt\n4\nHEAD 505064b33","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T06:13:06.643Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:13:06.647Z","evidence":"curl -s -o /dev/null -w '%{http_code}' https://persi.dev/llms.txt → exit 0\nlog: .specweave/increments/1788-persi-dev-seo-growth/reports/task-T-03.txt\n200\nHEAD 505064b33","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T06:13:13.855Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:13:13.859Z","evidence":"grep -c 'Product Hunt' .specweave/increments/1788-persi-dev-seo-growth/reports/seo-report.md → exit 0\nlog: .specweave/increments/1788-persi-dev-seo-growth/reports/task-T-05.txt\n1\nHEAD 505064b33","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T06:19:48.315Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:19:48.316Z","evidence":"curl -s https://spec-weave.com/ | grep -c 'persi.dev' → exit 0\nlog: .specweave/increments/1788-persi-dev-seo-growth/reports/task-T-04.txt\n1\nHEAD 904d649af","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:45:48.871Z","note":"review by gemini-4-neon (google) at dbc56e869ec8: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-11T09:27:08.607Z","note":"review by gemini-4-neon (google) at 919ac41fac0c: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-11T09:27:12.874Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-11T09:27:12.876Z","status":"completed","model":"claude-opus-5-5[1m]"}

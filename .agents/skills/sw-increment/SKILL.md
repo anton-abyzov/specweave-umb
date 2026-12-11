@@ -2,7 +2,8 @@
 name: sw-increment
 description: Plan work as a SpecWeave increment - one spec.md with Problem, Scope, numbered ACs, Approach and Tasks - before writing code. Use for "plan a feature", "new increment", "let's build X".
 argument-hint: "\"<title>\" [--supersedes NNNN]"
-version: 3.1.0
+metadata:
+  version: "3.1.2"
 ---
 
 # sw-increment: plan the unit of work
@@ -14,13 +15,18 @@ and one PR.
 
 ## Before writing
 
-- A small self-contained fix needs no increment. Just do it.
+- Skip the increment for one PR under about 300 changed lines, a follow-up fix to a
+  merged PR, a UI tweak or an investigation: run `specweave small-fix "<why>"` and ship.
+  Plan one for multi-day work, cross-platform changes, auth, payments, migrations, and
+  anything another tool or machine will pick up; these win over size. Work bigger than
+  one PR gets one increment per PR. In our own 1,476 PRs, small changes looked about
+  the same either way, while threads that shipped one PR over 1,000 lines took about twice
+  the messages and output tokens with an increment (17 against 11 threads) (https://spec-weave.com/docs/guides/when-to-plan-an-increment).
 - An open increment already owns the files this touches (`specweave task list`)? Add
   ACs and tasks to its spec.md instead of opening another.
 - Read the code the change touches before writing Approach. If `GLOSSARY.md` exists,
   write the spec in its terms.
-- Unsure what to build at all, or the user says "grill me": run sw-grill-me first
-  (`specweave skills enable grill-me` installs it).
+- Unsure what to build at all, or the user says "grill me": run sw-grill-me first.
 
 ## Decide
 
@@ -42,14 +48,23 @@ writing ACs. `planning.deepInterview` sets the depth: `critical` (default) as be
 ## Create it
 
 `specweave create-increment "Add rate limiting"` prints the new folder with a scaffolded
-spec.md; replace every `[bracket]`. Add `--supersedes 0031` when this replaces an older
-increment (that one is abandoned for you), `--planned` for backlog work.
+spec.md; replace every `[bracket]`. Folder names are short: 3 to 5 words that name the
+subject, at most 40 characters. When the title is a sentence, pass the name yourself:
+`specweave create-increment "Card answers record where they came from" --name card-answer-provenance`.
+Without `--name` the CLI drops filler words from the title and stops at 5 words; a longer
+`--name` is cut to the same cap. New increments start as `planned` by default and
+auto-promote to `active` on the first task claim/work event (or `specweave start <id>`).
+Always pass `<id>` explicitly to `specweave task next <id>` / `claim` / `done` so a
+`planned` increment is targeted even when another increment is active.
+Pass `--active` to start active immediately, or `--supersedes 0031` when this replaces an
+older increment (that one is abandoned for you). To demote an unworked `active` increment
+back to `planned`, run `specweave plan <id>` (refused once task work events exist).
 
 Manual path (no CLI): next id = highest folder number + 1, zero-padded to 4. Create
-`NNNN-kebab-slug/` with `spec.md`, an empty `ledger.jsonl` and this `metadata.json`:
+`NNNN-kebab-slug/` (3 to 5 words, at most 40 characters) with `spec.md`, an empty `ledger.jsonl` and this `metadata.json`:
 
 ```json
-{"id":"0042-ledger-fold","status":"active","type":"feature","created":"2026-09-02T10:00:00Z","lastActivity":"2026-09-02T10:00:00Z"}
+{"id":"0042-ledger-fold","status":"planned","type":"feature","created":"2026-09-02T10:00:00Z","lastActivity":"2026-09-02T10:00:00Z"}
 ```
 
 Write UTF-8 without a BOM; in PowerShell use
@@ -90,7 +105,10 @@ Files that change and in what order, decisions, rejected alternatives, risks.
 - AC: AC-02 | Files: src/core/tasks/ledger-parse.ts, tests/e2e/malformed-ledger.e2e.ts | Test: npm run test:e2e -- malformed-ledger
 ```
 
-- ACs are observable: "p95 of /search under 300 ms with 10k rows", not "faster".
+- ACs are product-only and observable (aim for at most 8 verifiable product outcomes):
+  "p95 of /search under 300 ms with 10k rows", not "faster". Keep PR merge, release,
+  deploy, screenshots and owner sign-off out of `## Acceptance Criteria` — those live
+  in the standard closure gate.
 - Every AC is covered by at least one task; every task names its `Files` and a `Test`
   command a machine can run.
 - A `Test` checks the AC from the outside: the CLI, HTTP route, UI or public API a user
@@ -103,6 +121,12 @@ Files that change and in what order, decisions, rejected alternatives, risks.
 - An AC is met when every task covering it is done. Nobody ticks the boxes; never
   write state into spec.md.
 - `plan.md` is optional overflow for a genuinely large design.
+- `## Review` is optional, after `## Decisions`. For complex work (auth, payments, data
+  migrations, several repositories, over ~1k changed lines) add a deep review by another
+  family than the one building it, required to close:
+  `## Review` / `- Reviewer: openai (gpt-6.1-sol)` / `- Depth: deep` / `- Required: yes`.
+  Without it the project default applies (`review.policy`, else cross-family, not
+  required). sw-review has the format.
 
 ## Then
 

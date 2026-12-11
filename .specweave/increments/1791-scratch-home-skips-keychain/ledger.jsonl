@@ -1,0 +1,9 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T07:23:50.589Z","note":"review by gemini-4-neon (google) at 543a47a111f7: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T07:36:52.536Z","note":"review by gemini-4-neon (google) at de743e1301d6: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T07:46:50.354Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T07:46:50.357Z","note":"session b5096826-3adc-4c58-aa98-951814ad4e7c","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:46:50.359Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:46:50.361Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1547 merged as f639e777f; CI green on de743e130 (22 checks); local run in /Users/anton/.specwithcode/verify/specwithcode: 16 files, 163 passed, 1 skipped; review round 2 verdict ship\nHEAD 3f76d7483","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-11T09:08:20.121Z","note":"review by gemini-4-neon (google) at de743e1301d6: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-11T09:08:24.046Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-11T09:08:24.048Z","status":"completed","model":"claude-opus-5-5[1m]"}

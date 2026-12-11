@@ -1,0 +1,15 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:42:01.229Z","note":"review by gemini-4-neon (google) at 62b3f1c1a87c: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T07:03:33.053Z","note":"session f67bd6df-7319-4194-9b72-142fb0723755","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:03:33.056Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:33.058Z","evidence":"reports/directions.md with three stills (provider planet picked; Polaris chart and low orbit kept as stills)\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:03:39.830Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:39.832Z","evidence":"persi-site 6f353b0: scripts/hero-world reproduces star-core.webp and stars.webp byte for byte (cmp)\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:03:45.532Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:45.536Z","evidence":"persi-site PR 18 merged as 6f353b0; first frame equals the engine frame at scroll 0; canonical prototype ported\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:03:51.619Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:51.622Z","evidence":"typecheck, lint, 125 tests, build and scripts/gates.mjs exit 0; Lighthouse home mobile 97, desktop 100; reports/gates/GATES.md\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:03:59.759Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:59.761Z","evidence":"Gemini 4 Neon on Antigravity: ship; CI green; vercel prod deploy; https://persi.dev/ 200 with 8 marks at 1440 and 390, reports/live-1440.png\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T07:12:40.307Z","note":"review by gemini-4-neon (google) at 6f353b07e4e5: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T07:13:12.901Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T07:13:12.906Z","status":"completed","model":"claude-fable-5-2[1m]"}

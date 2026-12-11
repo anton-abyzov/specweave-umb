@@ -1,6 +1,7 @@
 {
   "skill": "done",
   "files": {
-    "SKILL.md": "ff3bc4988da541c7e9ce86958b2a15acddd4e4b0e987b81bc8875af3cb72ba23"
+    "agents/openai.yaml": "6b9f9430f369ae2ad927de1c938b1521f9f74775c3f7da222a1b9db566cebed3",
+    "SKILL.md": "e6860eed582601aa2049924653e42acc8fd956ca55814e3936e04f921c342fdb"
   }
 }

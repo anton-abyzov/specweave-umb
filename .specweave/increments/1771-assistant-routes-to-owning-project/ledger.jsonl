@@ -1,0 +1,19 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T07:14:50.356Z","note":"review by gemini-4-neon (google) at 0417ebfa225e: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T08:30:42.404Z","note":"review by gemini-4-neon (google) at a9e12c0b3781: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T08:52:09.424Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T08:52:09.428Z","note":"session f4750c30-59a8-4d25-ba93-3edee16beb76","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:52:09.430Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:52:09.432Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1546 merged as 2e7b2c259; 22 CI checks green on 5d227d8dc; Gemini 4 Neon round 2 verdict ship\nHEAD 14ccb85d4","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:52:15.074Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:52:15.080Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1546 merged as 2e7b2c259; 22 CI checks green on 5d227d8dc; Gemini 4 Neon round 2 verdict ship\nHEAD 14ccb85d4","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:52:19.856Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:52:19.859Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1546 merged as 2e7b2c259; 22 CI checks green on 5d227d8dc; Gemini 4 Neon round 2 verdict ship\nHEAD 14ccb85d4","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:52:24.079Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:52:24.085Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1546 merged as 2e7b2c259; 22 CI checks green on 5d227d8dc; Gemini 4 Neon round 2 verdict ship\nHEAD 14ccb85d4","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:52:26.242Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:52:26.248Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1546 merged as 2e7b2c259; 22 CI checks green on 5d227d8dc; Gemini 4 Neon round 2 verdict ship\nHEAD 14ccb85d4","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:52:28.517Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:52:28.523Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1546 merged as 2e7b2c259; 22 CI checks green on 5d227d8dc; Gemini 4 Neon round 2 verdict ship\nHEAD 14ccb85d4","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:52:31.103Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:52:31.108Z","evidence":"PR https://github.com/anton-abyzov/specwithcode/pull/1546 merged as 2e7b2c259; 22 CI checks green on 5d227d8dc; Gemini 4 Neon round 2 verdict ship\nHEAD 14ccb85d4","model":"claude-fable-5-2[1m]"}
+{"t":"T-08","e":"skip","by":"claude@antonm5axproled","at":"2026-12-11T08:52:33.145Z","note":"Live check with a real model was not run; the release has to reach M5 first and the assistant there still needs its reach approved.","model":"claude-fable-5-2[1m]"}

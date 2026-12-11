@@ -1,12 +1,18 @@
 {
   "id": "1763-persi-dev-home-apple-style",
   "uuid": "46abed38-bf5e-4fc2-8d8b-37a807abb647",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T17:05:52.200Z",
-  "updated": "2026-12-10T17:05:52.200Z",
-  "lastActivity": "2026-12-10T17:05:52.200Z",
+  "updated": "2026-12-10T23:45:33.047Z",
+  "lastActivity": "2026-12-10T23:45:33.047Z",
   "title": "persi.dev home: Apple-style scroll story",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-10T23:45:33.044Z",
+  "approvedAt": "2026-12-10T23:45:33.047Z"
 }

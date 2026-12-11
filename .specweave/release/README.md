@@ -14,6 +14,8 @@ One entrypoint covers every product: `scripts/release/release.sh`. It reads `.sp
 
 Release vskill with `bash scripts/release/release.sh ship vskill`, not `ship vskill-npm` alone: it ships npm, then the desktop app (`vskill-desktop`) from the same `main`. The desktop build compiles its sidecar from source and does not use the npm package, so it runs even when npm fails. Shipping only npm left the desktop app at 1.0.67 through npm 1.2.12 to 1.2.15; the `desktop drift` check now fails verify when that happens. Use a single vskill track only to retry the one that failed.
 
+After each vskill npm release, set `FLEET_VSKILL_VERSION` in `repositories/anton-abyzov/specwithcode/apps/server/src/fleet/fleetSkills.ts` to the new version in an app PR. Fleet installs run that version, through `npx` when the installed vskill is older.
+
 Tracks and their scripts (each script supports `--dry-run`):
 
 | Track | Repo | Release command |
