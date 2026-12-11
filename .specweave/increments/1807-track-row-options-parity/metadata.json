@@ -1,13 +1,16 @@
 {
   "id": "1807-track-row-options-parity",
   "uuid": "1477436e-bbde-471d-bf81-42d4df8f953b",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T21:22:19.179Z",
-  "updated": "2026-12-11T21:48:54.945Z",
-  "lastActivity": "2026-12-11T21:48:54.945Z",
+  "updated": "2026-12-11T21:58:42.980Z",
+  "lastActivity": "2026-12-11T21:58:42.980Z",
   "title": "Make every model track row offer the same options",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
