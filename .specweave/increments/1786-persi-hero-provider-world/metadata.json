@@ -1,0 +1,12 @@
+{
+  "id": "1786-persi-hero-provider-world",
+  "uuid": "d534e0f0-0e6b-42d5-9d03-e08a26dd85ac",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-11T05:16:09.514Z",
+  "updated": "2026-12-11T05:16:09.514Z",
+  "lastActivity": "2026-12-11T05:16:09.514Z",
+  "title": "persi.dev hero: a provider world under a real sky",
+  "project": "specweave-umb"
+}
