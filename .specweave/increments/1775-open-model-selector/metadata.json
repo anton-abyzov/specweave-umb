@@ -1,13 +1,16 @@
 {
   "id": "1775-open-model-selector",
   "uuid": "eab30b5c-2bca-4cd0-ba64-4d000aeb7208",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T22:12:30.114Z",
-  "updated": "2026-12-10T22:12:30.114Z",
-  "lastActivity": "2026-12-10T22:12:30.114Z",
+  "updated": "2026-12-11T06:35:40.507Z",
+  "lastActivity": "2026-12-11T06:35:40.507Z",
   "title": "Open model selector instead of a typed model ID",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
