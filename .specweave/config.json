@@ -269,5 +269,12 @@
       "remoteClaim": "auto",
       "remote": "origin"
     }
+  },
+  "skills": {
+    "enabled": [
+      "jev",
+      "project",
+      "sync"
+    ]
   }
 }
