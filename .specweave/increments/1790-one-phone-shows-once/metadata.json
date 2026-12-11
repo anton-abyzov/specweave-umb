@@ -1,15 +1,18 @@
 {
   "id": "1790-one-phone-shows-once",
   "uuid": "b9f313a9-d5f5-485f-a8d8-8a69724daabc",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-11T05:46:19.471Z",
-  "updated": "2026-12-11T07:36:37.919Z",
-  "lastActivity": "2026-12-11T07:36:37.919Z",
+  "updated": "2026-12-11T08:20:52.507Z",
+  "lastActivity": "2026-12-11T08:20:52.507Z",
   "title": "One physical phone shows once in Your phones",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T08:20:52.503Z",
+  "approvedAt": "2026-12-11T08:20:52.507Z"
 }
