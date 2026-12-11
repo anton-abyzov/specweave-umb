@@ -19,7 +19,7 @@ In: the 16 items below on the home page, header and footer. Out: inner pages, DN
 - [ ] AC-06: The machines constellation shows official provider logos on every node (Mac: Claude Code and Codex; Linux server: Gemini CLI; Windows PC: GitHub Copilot; Cloud VM: the Hetzner logo and its agent) and an iPhone node "Controls everything" linked to all.
 - [ ] AC-07: The header is translucent glass (backdrop blur and saturation, hairline border, sheen) and compacts on scroll, with a solid fallback under `prefers-reduced-transparency`.
 - [ ] AC-08: A verification beat states that every result gets an adversarial review by a second model family before it ships and that the Daily, Complex and Review tracks fall back to the next model when one runs out of usage.
-- [ ] AC-09: "Bean & Brew" appears nowhere; the example is project "Acme store" with threads "Checkout page", "Order emails" and "Tests and CI"; the Agenda card has one routine ("Monthly profit and loss", Run now) and one "On request".
+- [ ] AC-09: "Bean & Brew" appears nowhere; the example is project "Linden Shop" with threads "Checkout page", "Order emails" and "Tests and CI"; the Agenda card has one routine ("Monthly profit and loss", Run now) and one "On request".
 - [ ] AC-10: A tools beat says one Chrome extension, computer use and MCP give every agent the same tools (browser, desktop apps, files).
 - [ ] AC-11: An artifacts beat shows animated tiles for documents, Excalidraw diagrams, spreadsheets, slide decks, design systems and mockups, and HTML reports, with the open formats (.md, .pdf, .xlsx, .pptx, .excalidraw).
 - [ ] AC-12: A plan board beat shows cards moving To do, In progress, Done, synced with the project's spec, with one line that it builds on SpecWeave.

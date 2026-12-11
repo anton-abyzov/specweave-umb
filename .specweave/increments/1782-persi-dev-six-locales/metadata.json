@@ -1,0 +1,13 @@
+{
+  "id": "1782-persi-dev-six-locales",
+  "uuid": "0a10a66e-751b-4c80-a32b-8fbb9f427028",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-11T04:43:43.023Z",
+  "updated": "2026-12-11T04:43:43.023Z",
+  "lastActivity": "2026-12-11T04:43:43.029Z",
+  "title": "persi.dev full localization for six non-English locales",
+  "project": "specweave-umb",
+  "parent": "1765-persi-dev-home-owner-review"
+}
