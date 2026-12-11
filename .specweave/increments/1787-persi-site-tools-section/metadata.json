@@ -1,12 +1,15 @@
 {
   "id": "1787-persi-site-tools-section",
   "uuid": "5ce43f54-b521-4b51-8338-894f0d7dc482",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T05:19:10.464Z",
-  "updated": "2026-12-11T05:19:10.464Z",
-  "lastActivity": "2026-12-11T05:19:10.464Z",
+  "updated": "2026-12-11T06:54:41.414Z",
+  "lastActivity": "2026-12-11T06:54:41.414Z",
   "title": "persi.dev tools and automation section",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ]
 }
