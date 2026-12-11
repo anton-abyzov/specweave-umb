@@ -1,13 +1,19 @@
 {
   "id": "1788-persi-dev-seo-growth",
   "uuid": "809d69d9-7bfe-4b13-a6c8-0a3dde8fa1fe",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T05:41:59.624Z",
-  "updated": "2026-12-11T06:07:27.205Z",
-  "lastActivity": "2026-12-11T06:07:27.205Z",
+  "updated": "2026-12-11T06:12:48.795Z",
+  "lastActivity": "2026-12-11T06:12:48.795Z",
   "title": "persi.dev SEO: indexing, structured data, brand terms, backlinks and launch listings",
   "project": "specweave-umb",
-  "kind": "marketing"
+  "kind": "marketing",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site",
+    "repositories/anton-abyzov/specwithcode",
+    "repositories/anton-abyzov/vskill",
+    "repositories/anton-abyzov/vskill-platform"
+  ]
 }
