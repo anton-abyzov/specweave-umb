@@ -1,16 +1,19 @@
 {
   "id": "1771-assistant-routes-to-owning-project",
   "uuid": "54d823c7-56ed-4a3c-8bd9-869ec0431418",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T20:23:22.243Z",
-  "updated": "2026-12-11T14:52:42.303Z",
-  "lastActivity": "2026-12-11T14:52:42.303Z",
+  "updated": "2026-12-11T16:56:15.882Z",
+  "lastActivity": "2026-12-11T16:56:15.882Z",
   "title": "Personal assistant recognizes the project that owns a request and routes it there",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T16:56:15.880Z",
+  "approvedAt": "2026-12-11T16:56:15.882Z"
 }

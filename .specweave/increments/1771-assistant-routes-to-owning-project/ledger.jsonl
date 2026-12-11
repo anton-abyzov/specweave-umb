@@ -19,3 +19,9 @@
 {"t":"T-08","e":"skip","by":"claude@antonm5axproled","at":"2026-12-11T08:52:33.145Z","note":"Live check with a real model was not run; the release has to reach M5 first and the assistant there still needs its reach approved.","model":"claude-fable-5-2[1m]"}
 {"t":"T-09","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T14:52:42.301Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-09","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T14:52:42.303Z","evidence":"Released v1.1.78 in a private server: owner named, reach card, confirm card, routed. reports/live-owner-routing.md\nHEAD 08c0314e2","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T15:11:01.770Z","note":"review by gemini-4-neon (google) at a9e12c0b3781: ship · reports/reviews/review-gemini-4-neon-3.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T15:31:35.334Z","note":"review by gemini-4-neon (google) at a9e12c0b3781: ship · reports/reviews/review-gemini-4-neon-4.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T16:12:45.783Z","note":"review by gemini-4-neon (google) at a9e12c0b3781: ship · reports/reviews/review-gemini-4-neon-5.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T16:56:15.245Z","note":"review by gemini-4-neon (google) at a9e12c0b3781: ship · reports/reviews/review-gemini-4-neon-6.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T16:56:15.880Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T16:56:15.882Z","status":"completed","model":"claude-fable-5-2[1m]"}
