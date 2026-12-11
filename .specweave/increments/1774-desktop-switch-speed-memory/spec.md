@@ -31,12 +31,12 @@ Out:
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Headless M5-scale baseline and post-fix measurements are recorded under `.specweave/increments/1774-desktop-switch-speed-memory/reports/`, capturing window-switch (after >= 30s hide), project-switch, and thread-switch timings (broken down by server subscribe, decode, and render) plus byte-ranked V8 heap and Blink/RSS/physical memory metrics.
-- [ ] AC-02: Returning to a desktop window hidden/occluded for >= 30s probes live connections without resubscribing healthy shell or thread streams or flashing "Syncing...", while a dead socket probe failure still triggers reconnect and resubscription and OS sleep/wake (`systemResumes`) remains intact.
-- [ ] AC-03: Server `LegacyV1ThreadImporter.ensureTranscript` skips SQLite lookups for already-checked native v2 threads while preserving invalidation if legacy imports run and bounding cache size.
+- [x] AC-01: Headless M5-scale baseline and post-fix measurements are recorded under `.specweave/increments/1774-desktop-switch-speed-memory/reports/`, capturing window-switch (after >= 30s hide), project-switch, and thread-switch timings (broken down by server subscribe, decode, and render) plus byte-ranked V8 heap and Blink/RSS/physical memory metrics.
+- [x] AC-02: Returning to a desktop window hidden/occluded for >= 30s probes live connections without resubscribing healthy shell or thread streams or flashing "Syncing...", while a dead socket probe failure still triggers reconnect and resubscription and OS sleep/wake (`systemResumes`) remains intact.
+- [x] AC-03: Server `LegacyV1ThreadImporter.ensureTranscript` skips SQLite lookups for already-checked native v2 threads while preserving invalidation if legacy imports run and bounding cache size.
 - [ ] AC-04: Renderer memory (V8 JS heap and Electron renderer workingSet/physical footprint on the identical scripted M5-scale workload) is reduced by at least 3x compared to the baseline, backed by unit tests for every retention cap, deduplication, and eviction path.
-- [ ] AC-05: Switching between chats and projects is measurably faster without cross-thread state leakage (drafts, in-flight sends, dialogs, scroll position) and passes all targeted unit tests and full repo checks via `specweave-studio checks run`.
-- [ ] AC-06: PR is reviewed by Claude Opus 5.5 (`claude-opus-5-5`), verified blockers are resolved, required CI is green, PR is merged into `main`, and an urgent release is requested via `scripts/release/request-release.sh`.
+- [x] AC-05: Switching between chats and projects is measurably faster without cross-thread state leakage (drafts, in-flight sends, dialogs, scroll position) and passes all targeted unit tests and full repo checks via `specweave-studio checks run`.
+- [x] AC-06: PR is reviewed by Claude Opus 5.5 (`claude-opus-5-5`), verified blockers are resolved, required CI is green, PR is merged into `main`, and an urgent release is requested via `scripts/release/request-release.sh`.
 
 ## Approach
 
