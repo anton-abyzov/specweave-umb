@@ -8,5 +8,6 @@
   "updated": "2026-12-11T03:58:10.941Z",
   "lastActivity": "2026-12-11T03:58:10.941Z",
   "title": "Show which skills and versions each thread and its subagents used",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
