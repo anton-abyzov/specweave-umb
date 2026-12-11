@@ -1,12 +1,15 @@
 {
   "id": "1803-antigravity-agy-cli-launcher",
   "uuid": "dda8ee4a-97db-4bcb-86d2-e7ccedf0e719",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T18:40:06.774Z",
-  "updated": "2026-12-11T18:40:06.774Z",
-  "lastActivity": "2026-12-11T18:40:06.774Z",
+  "updated": "2026-12-11T19:54:27.148Z",
+  "lastActivity": "2026-12-11T19:54:27.148Z",
   "title": "Antigravity source runs through the agy CLI so Claude Opus 5.5 and Sonnet 5.5 are offered",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
