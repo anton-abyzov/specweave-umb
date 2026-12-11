@@ -47,5 +47,5 @@ December 10, 2026, 2:52 p.m. Eastern. Anton reported that the Allow button on th
 - Wake at 06:59:35 created server `180051957` (same IPv4 5.222.118.73). It read `running` at 07:01:36, about 2 minutes later. `fleet list` shows it reachable on 1.1.75. M5's management key survived the sleep.
 - Snapshot `467641014` is kept after the wake and holds the VM's Claude sign-in.
 - Small finding: the first `studio_thread_launch` with `scratch` right after the wake was refused as if the VM held a copy of the project. A retry seconds later went through.
-- After-wake check thread: `mcp:006330c6-53df-4d34-9fca-d2ffb8726649` (result pending).
+- After-wake check thread: `mcp:006330c6-53df-4d34-9fca-d2ffb8726649` ran from 07:01:52 to 07:02:01 and replied `swc-env-b67b7f29 / up 1 minute / OK`. Claude stayed signed in through the snapshot.
 - Log: `~/.specwithcode/m4/scratch/2026-12-10-cloud-1724/sleepwake.log`.
