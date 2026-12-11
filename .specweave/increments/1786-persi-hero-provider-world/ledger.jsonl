@@ -2,3 +2,5 @@
 {"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T07:03:33.053Z","note":"session f67bd6df-7319-4194-9b72-142fb0723755","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:03:33.056Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:33.058Z","evidence":"reports/directions.md with three stills (provider planet picked; Polaris chart and low orbit kept as stills)\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:03:39.830Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:39.832Z","evidence":"persi-site 6f353b0: scripts/hero-world reproduces star-core.webp and stars.webp byte for byte (cmp)\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
