@@ -1,11 +1,6 @@
 # DeepSeek balance on M5
 
-| Currency | Total available | Unexpired grant | Top-up |
-| --- | ---: | ---: | ---: |
-| CNY | 0.69 | 0.69 | 0.00 |
-| USD | 9.15 | 0.00 | 9.15 |
-
-At 10:48:51 p.m. EST on December 10, 2026, the implemented reader received HTTP 200 and `is_available: true` on one authenticated GET. The figures belong to the account behind the instance key and may change. No inference request was made.
+At 10:48:51 p.m. EST on December 10, 2026, the reader received HTTP 200 on a single authenticated balance GET. It decoded distinct CNY and USD rows, including zero-valued fields and the original decimal precision. The account amounts are omitted from this report. No inference request was made.
 
 ## Route and provenance
 
@@ -20,10 +15,24 @@ M5's enabled `claudeAgent_deepseek` instance uses the `claudeAgent` driver, the 
 
 ## Implementation and UI
 
-Enabled DeepSeek preset checks run on the existing managed provider refresh path, including its timer and manual refresh. The pending snapshot does not poll. The balance reader accepts the instance's hardened environment, requires the official HTTPS origin, rejects embedded credentials, and issues a GET to /user/balance at that origin. Redirects fail and the five-second timeout covers the response body. Missing, shadowed or placeholder keys skip the request. Custom proxy routes return an unsupported explanation. HTTP failures report the status code only. Malformed responses and transport failures return fixed messages.
+Enabled DeepSeek preset checks run on the existing managed provider refresh path, including its timer and manual refresh. The default provider health refresh interval is five minutes, gated by provider-status demand. Explicit refresh, relevant settings changes and the fallback worker’s immediate usage check can also initiate a read. The pending snapshot does not poll. The balance reader accepts the instance's hardened environment, requires the official HTTPS origin, rejects embedded credentials, and issues a GET to /user/balance at that origin. Redirects fail and the five-second timeout covers the response body. Missing, shadowed or placeholder keys skip the request. Custom proxy routes return an unsupported explanation. HTTP failures report the status code only. Malformed responses and transport failures return fixed messages.
 
-The optional display field is `usageLimits.deepSeekBalance`. Its `balances` array contains `currency`, `total`, `granted`, and `toppedUp`. Render every row as delivered, preserving decimal strings, including zero. `isAvailable` reflects DeepSeek's sufficiency flag. The provider does not supply a remaining-free-token count. Show `usageLimits.unavailable.message` after a failed refresh. A failed read replaces earlier money, and Claude subscription updates do not merge into this balance. Automatic routing still applies the existing paid-model and open-model holds.
+The optional display field is `usageLimits.deepSeekBalance`. Its `balances` array contains `currency`, `total`, `granted`, and `toppedUp`. Render every row as delivered, preserving decimal strings, including zero. `isAvailable` reflects DeepSeek's sufficiency flag. The provider does not supply a remaining-free-token count. Show `usageLimits.unavailable.message` after a failed refresh. A failed read replaces earlier money, and Claude subscription updates do not merge into this balance. The existing fallback fixtures passed, but omit balances. Code inspection identified that attaching any usageLimits changes how named DeepSeek fallback entries are classified. The parent owns the shared routing correction and its regression tests.
 
 ## Verification
 
 Focused server suites cover the balance reader and contract round trip, open-model stamping, managed provider refresh, and probe merge behavior. Coverage includes M5's origin and Anthropic path, nonofficial hosts, port and scheme changes, key shadowing, absent and placeholder keys, disabled redirects, separate currencies, zero amounts, incomplete payloads, timeouts/network rejection, HTTP errors and failure after a positive read. The timeout is configured in code and the failure path is tested via rejected fetch. The shared open-model fallback suite also passed. The live read used the worktree source on M5. The parent owns app rendering, required CI and release verification.
+
+On M5, 113 tests passed in four focused server suites and 15 passed in the shared open-model fallback suite.
+
+Server command from /Users/anton/.specwithcode/worktrees/specweave-umb/fix-antigravity-deepseek-usage/repositories/anton-abyzov/specwithcode/apps/server
+
+```sh
+../../node_modules/.bin/vp test run src/provider/deepSeekBalance.test.ts src/provider/openModelRoute.test.ts src/provider/makeManagedServerProvider.test.ts src/provider/providerUsageLimits.test.ts
+```
+
+Shared command from /Users/anton/.specwithcode/worktrees/specweave-umb/fix-antigravity-deepseek-usage/repositories/anton-abyzov/specwithcode/packages/shared
+
+```sh
+../../node_modules/.bin/vp test run src/providerFallback.openModel.test.ts
+```
