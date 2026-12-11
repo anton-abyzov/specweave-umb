@@ -31,6 +31,7 @@ Out: the app icon and the per/si wordmark (approved, unchanged); the iPhone, And
 - [ ] AC-03: The assistant offer row, the command palette assistant items, the new-assistant form, the legacy sidebar link, the Settings "Persi" area and page, the Quick ask assistant target and the assistant icon chooser draw `PersiMark`; no `ConciergeBellIcon` import remains in `apps/web/src`.
 - [ ] AC-04: Skills draws `GraduationCapIcon` in the Settings area and page, the composer Skills trigger, the project settings "Open skills" button and the skill card badge; `WandSparklesIcon` is no longer imported, and `GraduationCapIcon` has no other meaning in `apps/web/src`.
 - [ ] AC-05: `ProjectMonogram` draws white sans letters (weight 600, no `textLength` stretching) on a diagonal gradient of the project's colour; the letters and the colour per project are unchanged (`projectIdentity.test.ts` passes untouched), and recolouring an automatic tile keeps the same style.
+- [ ] AC-09: Every existing project that shows an automatic two-letter tile gets the new tile on every machine as soon as that machine runs the build, with no stored data rewritten: the tile is drawn on read from the synced title, so it is the same on each machine. A project with a chosen Lucide icon, emoji, letters or image keeps its choice (chosen letters keep their text and colour and take the new style). The sidebar project list is shown before and after.
 - [ ] AC-06: The Library Artifacts row draws `ShapesIcon`, and `V2LifecycleRow` and the timeline's `studio-code` icon draw `PersiMark`.
 - [ ] AC-07: A headless screenshot of the real sidebar on a private data folder, light and dark, shows the assistant mark, the new tiles and the wordmark; it is saved in `reports/`.
 - [ ] AC-08: The PR is reviewed on the Review track, the web typecheck and the changed tests pass, PR Gate is green and the PR is merged.
@@ -57,6 +58,7 @@ Risks: the gold body on a light ground needs its deep edge to hold; white letter
 - D-03 Project tiles → letters kept, gradient added; no identicon.
 - D-04 `sparkles` and `concierge-bell` are both drawn as the mark for assistants; other chosen assistant icons are kept.
 - D-05 Native apps are a follow-up.
+- D-06 Existing projects are updated by redrawing the automatic tile on read, not by writing an icon into each project (owner, December 11, 2026: "update all the existing ones where we have just two letters"). Nothing a user picked or uploaded is touched, and no migration runs.
 ### Open
 - none
 
@@ -72,7 +74,7 @@ Risks: the gold body on a light ground needs its deep edge to hold; white letter
 - AC: AC-04, AC-06 | Files: [repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SettingsSidebarNav.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ComposerSkillsPopover.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectSettingsPanel.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatMarkdown.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/LibraryPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/V2LifecycleRow.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/iconSystem.guard.test.ts] | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/iconSystem.guard.test.ts
 
 ### T-04 Project letter tile
-- AC: AC-05 | Files: [repositories/anton-abyzov/specwithcode/apps/web/src/components/ProjectMonogram.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ProjectMonogram.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/projectIconColors.ts] | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/ProjectMonogram.test.tsx apps/web/src/projectIdentity.test.ts apps/web/src/components/settings/ProjectIconPickerPanel.test.tsx apps/web/src/designTokens.guard.test.ts
+- AC: AC-05, AC-09 | Files: [repositories/anton-abyzov/specwithcode/apps/web/src/components/ProjectMonogram.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ProjectMonogram.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/projectIconColors.ts] | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/ProjectMonogram.test.tsx apps/web/src/projectIdentity.test.ts apps/web/src/components/settings/ProjectIconPickerPanel.test.tsx apps/web/src/designTokens.guard.test.ts
 
 ### T-05 Screenshot, review, PR and merge
 - AC: AC-07, AC-08 | Files: [.specweave/increments/1770-persi-icon-system/reports/] | Test: gh pr view --repo anton-abyzov/specwithcode 1770-persi-icon-system --json state --jq .state
