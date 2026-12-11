@@ -15,30 +15,30 @@ The top-left logo needs no work: `origin/main` already draws the approved per/si
 ## Scope
 
 In (web and desktop, `apps/web`):
-- A `PersiMark` glyph: a fitted small cut of the E-rise icon (prompt, front of the rising ring, one body) with no tile, written by a generator script like the wordmark.
-- The personal assistant draws `PersiMark` on every surface that today draws a bell or a sparkle for it.
+- A `PersiGlyph` glyph: a fitted small cut of the E-rise icon (prompt, front of the rising ring, one body) with no tile, written by a generator script like the wordmark.
+- The personal assistant draws `PersiGlyph` on every surface that today draws a bell or a sparkle for it.
 - Skills uses lucide `GraduationCapIcon` on all five surfaces.
 - The project letter tile is redrawn: white sans letters on a diagonal gradient of the project's colour, for automatic and chosen letters alike.
-- Library Artifacts row uses `ShapesIcon`; the two timeline rows use `PersiMark`.
+- Library Artifacts row uses `ShapesIcon`; the two timeline rows use `PersiGlyph`.
 - The before and after page as a Persi report.
 
 Out: the app icon and the per/si wordmark (approved, unchanged); the iPhone, Android and Expo apps (they draw the assistant natively); new stored icon kinds or contract changes; widening the server's logo lookup (no listed project would gain a logo); machine icons, Design, Mods and the other duplicate glyphs listed in the report as not changed.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `PersiMark` renders the prompt, one ring sweep and one body on a 16 unit grid, in three tones (brand with a gold body, brand with a lavender body, one colour), with no id collision when drawn twice on a page, and is written by `scripts/brand/persi-mark.mjs` whose `--check` passes.
-- [ ] AC-02: A personal assistant project whose stored icon is lucide `sparkles` or `concierge-bell` draws `PersiMark` in the sidebar, the thread header and the Overview: gold body for `sparkles`, lavender for `concierge-bell`. Any other stored icon, and any project that is not a personal assistant, draws as before. Stored data is not rewritten.
-- [ ] AC-03: The assistant offer row, the command palette assistant items, the new-assistant form, the legacy sidebar link, the Settings "Persi" area and page, the Quick ask assistant target and the assistant icon chooser draw `PersiMark`; no `ConciergeBellIcon` import remains in `apps/web/src`.
+- [ ] AC-01: `PersiGlyph` renders the prompt, one ring sweep and one body on a 16 unit grid, in three tones (brand with a gold body, brand with a lavender body, one colour), with no id collision when drawn twice on a page, and is written by `scripts/brand/persi-glyph.mjs` whose `--check` passes.
+- [ ] AC-02: A personal assistant project whose stored icon is lucide `sparkles` or `concierge-bell` draws `PersiGlyph` in the sidebar, the thread header and the Overview: gold body for `sparkles`, lavender for `concierge-bell`. Any other stored icon, and any project that is not a personal assistant, draws as before. Stored data is not rewritten.
+- [ ] AC-03: The assistant offer row, the command palette assistant items, the new-assistant form, the legacy sidebar link, the Settings "Persi" area and page, the Quick ask assistant target and the assistant icon chooser draw `PersiGlyph`; no `ConciergeBellIcon` import remains in `apps/web/src`.
 - [ ] AC-04: Skills draws `GraduationCapIcon` in the Settings area and page, the composer Skills trigger, the project settings "Open skills" button and the skill card badge; `WandSparklesIcon` is no longer imported, and `GraduationCapIcon` has no other meaning in `apps/web/src`.
 - [ ] AC-05: `ProjectMonogram` draws white sans letters (weight 600, no `textLength` stretching) on a diagonal gradient of the project's colour; the letters and the colour per project are unchanged (`projectIdentity.test.ts` passes untouched), and recolouring an automatic tile keeps the same style.
 - [ ] AC-09: Every existing project that shows an automatic two-letter tile gets the new tile on every machine as soon as that machine runs the build, with no stored data rewritten: the tile is drawn on read from the synced title, so it is the same on each machine. A project with a chosen Lucide icon, emoji, letters or image keeps its choice (chosen letters keep their text and colour and take the new style). The sidebar project list is shown before and after.
-- [ ] AC-06: The Library Artifacts row draws `ShapesIcon`, and `V2LifecycleRow` and the timeline's `studio-code` icon draw `PersiMark`.
+- [ ] AC-06: The Library Artifacts row draws `ShapesIcon`, and `V2LifecycleRow` and the timeline's `studio-code` icon draw `PersiGlyph`.
 - [ ] AC-07: A headless screenshot of the real sidebar on a private data folder, light and dark, shows the assistant mark, the new tiles and the wordmark; it is saved in `reports/`.
 - [ ] AC-08: The PR is reviewed on the Review track, the web typecheck and the changed tests pass, PR Gate is green and the PR is merged.
 
 ## Approach
 
-1. `scripts/brand/persi-mark.mjs` holds the geometry (from the kit's fitted 32 px cut, `final-icon/source/small.py`, refit to 16 units: larger prompt, one sweep, one body) and writes `apps/web/src/components/PersiMark.tsx`. The ring is cut back around the prompt and the body with a mask; ids come from `useId`. Brand colours are the kit's header mark colours as literals, as `PersiWordmark` does.
+1. `scripts/brand/persi-glyph.mjs` holds the geometry (from the kit's fitted 32 px cut, `final-icon/source/small.py`, refit to 16 units: larger prompt, one sweep, one body) and writes `apps/web/src/components/PersiGlyph.tsx`. The ring is cut back around the prompt and the body with a mask; ids come from `useId`. Brand colours are the kit's header mark colours as literals, as `PersiWordmark` does.
 2. `packages/shared/src/assistantIcon.ts` gains `assistantMarkBody(icon)`: `sparkles` gives gold, `concierge-bell` gives lavender, anything else null. `ProjectFavicon` and `AssistantIconGlyph` call it for personal assistant projects (`isPersonalAssistantProject`), before the lucide branch. This is a redraw on read, the route `projectIconLegacy.ts` already takes; two assistants stay distinct because the body colour differs and `distinctAssistantIconPlan` is untouched.
 3. Replace the hardcoded bells and sparkles for the assistant, and the Skills glyphs.
 4. `ProjectMonogram`: gradient tile from the colour's swatch, white letters in the UI sans. Add tile classes to `projectIconColors.ts` (already exempt from the palette guard).
@@ -64,8 +64,8 @@ Risks: the gold body on a light ground needs its deep edge to hold; white letter
 
 ## Tasks
 
-### T-01 PersiMark generator and component
-- AC: AC-01 | Files: [repositories/anton-abyzov/specwithcode/scripts/brand/persi-mark.mjs, repositories/anton-abyzov/specwithcode/apps/web/src/components/PersiMark.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/PersiMark.test.tsx] | Test: cd repositories/anton-abyzov/specwithcode && node scripts/brand/persi-mark.mjs --check && node node_modules/vite-plus/bin/vp test run apps/web/src/components/PersiMark.test.tsx
+### T-01 PersiGlyph generator and component
+- AC: AC-01 | Files: [repositories/anton-abyzov/specwithcode/scripts/brand/persi-glyph.mjs, repositories/anton-abyzov/specwithcode/apps/web/src/components/PersiGlyph.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/PersiGlyph.test.tsx] | Test: cd repositories/anton-abyzov/specwithcode && node scripts/brand/persi-glyph.mjs --check && node node_modules/vite-plus/bin/vp test run apps/web/src/components/PersiGlyph.test.tsx
 
 ### T-02 Assistant draws the mark everywhere
 - AC: AC-02, AC-03 | Files: [repositories/anton-abyzov/specwithcode/packages/shared/src/assistantIcon.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/assistantIcon.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/ProjectFavicon.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ProjectFavicon.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/AssistantIconChoice.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/AssistantOfferRow.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/CommandPalette.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectCreation.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/LegacySidebarAssistantLinks.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SettingsSidebarNav.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/quickAsk/QuickAskLayout.tsx] | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/ProjectFavicon.test.tsx packages/shared/src/assistantIcon.test.ts
