@@ -10,3 +10,6 @@
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:51.622Z","evidence":"typecheck, lint, 125 tests, build and scripts/gates.mjs exit 0; Lighthouse home mobile 97, desktop 100; reports/gates/GATES.md\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:03:59.759Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:03:59.761Z","evidence":"Gemini 4 Neon on Antigravity: ship; CI green; vercel prod deploy; https://persi.dev/ 200 with 8 marks at 1440 and 390, reports/live-1440.png\nHEAD 7c892dbdf","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T07:12:40.307Z","note":"review by gemini-4-neon (google) at 6f353b07e4e5: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T07:13:12.901Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T07:13:12.906Z","status":"completed","model":"claude-fable-5-2[1m]"}

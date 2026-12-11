@@ -1,15 +1,18 @@
 {
   "id": "1786-persi-hero-provider-world",
   "uuid": "d534e0f0-0e6b-42d5-9d03-e08a26dd85ac",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T05:16:09.514Z",
-  "updated": "2026-12-11T07:03:59.761Z",
-  "lastActivity": "2026-12-11T07:03:59.761Z",
+  "updated": "2026-12-11T07:13:12.906Z",
+  "lastActivity": "2026-12-11T07:13:12.906Z",
   "title": "persi.dev hero: a provider world under a real sky",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/persi-site"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T07:13:12.901Z",
+  "approvedAt": "2026-12-11T07:13:12.906Z"
 }
