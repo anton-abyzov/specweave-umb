@@ -6,3 +6,9 @@
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T22:51:15.629Z","evidence":"PR 1525; 82 web tests passed in 9 files\nHEAD f80aa8673","model":"claude-opus-5-5[1m]"}
 {"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T22:51:17.001Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T22:51:17.004Z","evidence":"reports/screenshots before and after, light and dark\nHEAD f80aa8673","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-10T22:59:41.434Z","note":"review by gemini-4-neon (google) at 43fe58e03c8f: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-10T23:12:59.692Z","note":"review by gemini-4-neon (google) at 74d665f9642e: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-10T23:56:19.198Z","note":"review by gemini-4-neon (google) at dfeadbba4e42: fix first · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T00:03:15.937Z","note":"review by gemini-4-neon (google) at 1fbd6a00f390: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T00:13:04.031Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T00:13:04.032Z","evidence":"Desktop: project-file source, separate artifact-apps-files.json, path checks, no powers; PR #1526 merged 2160d4c56; 411 desktop tests\nHEAD acb517921","model":"claude-opus-5-5[1m]"}
