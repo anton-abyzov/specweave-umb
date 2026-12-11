@@ -6,3 +6,5 @@
 {"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T09:51:57.862Z","note":"session b4a8ec8d-3294-4964-8992-42d1a9e13460","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:51:57.863Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:51:57.864Z","evidence":"CopilotPersonalSkillDirs sets COPILOT_SKILLS_DIRS for accounts with their own home; merged in specwithcode PR 1549 (squash 58be906a7), CI 25 checks green\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:51:58.541Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:51:58.542Z","evidence":"trustedWorkspaceRoots setting and MuseWorkspaceTrust; --trust-workspace only for listed folders, trust file never written; merged in PR 1549\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}
