@@ -63,7 +63,7 @@ Risks: Apple may reject "Formerly SpecWithCode" as a subtitle (fallback "Your as
 ## Tasks
 
 ### T-01 Map the brand sites
-- AC: AC-02, AC-03 | Files: .specweave/increments/1751-persi-mobile-app-rebrand/reports/inventory.md | Test: inventory lists each site with class and replacement
+- AC: AC-02, AC-03 | Files: .specweave/increments/1802-persi-mobile-app-rebrand/reports/inventory.md | Test: inventory lists each site with class and replacement
 
 ### T-02 iOS names and strings
 - AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios | Test: cd apps/ios && make test-core
@@ -78,13 +78,13 @@ Risks: Apple may reject "Formerly SpecWithCode" as a subtitle (fallback "Your as
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/App/Assets.xcassets, repositories/anton-abyzov/specwithcode/apps/android/app/src/main/res | Test: simulator and emulator home-screen screenshots in reports/
 
 ### T-06 Build, screenshots, upgrade test, tests
-- AC: AC-01, AC-04 | Files: .specweave/increments/1751-persi-mobile-app-rebrand/reports/upgrade.md | Test: reports/upgrade.md shows connected state after upgrade on both platforms
+- AC: AC-01, AC-04 | Files: .specweave/increments/1802-persi-mobile-app-rebrand/reports/upgrade.md | Test: reports/upgrade.md shows connected state after upgrade on both platforms
 
 ### T-07 Store listing sources
 - AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/ios/docs/app-store.md, repositories/anton-abyzov/specwithcode/apps/android/play/listing/en-US | Test: name and subtitle within 30 characters; rg -i 'aide|percy' finds nothing
 
 ### T-08 Pull request, review, merge
-- AC: AC-08, AC-09 | Files: .specweave/increments/1751-persi-mobile-app-rebrand/reports/review.md | Test: gh pr view shows MERGED with required checks green
+- AC: AC-08, AC-09 | Files: .specweave/increments/1802-persi-mobile-app-rebrand/reports/review.md | Test: gh pr view shows MERGED with required checks green
 
 ### T-09 Store versions
-- AC: AC-09 | Files: .specweave/increments/1751-persi-mobile-app-rebrand/reports/stores.md | Test: asc versions list shows the new version with Persi metadata; Play Console shows the Persi listing
+- AC: AC-09 | Files: .specweave/increments/1802-persi-mobile-app-rebrand/reports/stores.md | Test: asc versions list shows the new version with Persi metadata; Play Console shows the Persi listing

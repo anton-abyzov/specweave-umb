@@ -1,5 +1,5 @@
 {
-  "id": "1751-persi-mobile-app-rebrand",
+  "id": "1802-persi-mobile-app-rebrand",
   "uuid": "5418441d-34a7-41be-8760-0b40a1087508",
   "status": "completed",
   "type": "feature",
@@ -14,5 +14,8 @@
   ],
   "externalLinks": {},
   "readyForReviewAt": "2026-12-10T06:28:56.289Z",
-  "approvedAt": "2026-12-10T06:28:56.292Z"
+  "approvedAt": "2026-12-10T06:28:56.292Z",
+  "previousIds": [
+    "1751-persi-mobile-app-rebrand"
+  ]
 }
