@@ -6,3 +6,4 @@
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:03:52.364Z","evidence":"PR 1541 commit 7a9357821; vp test run of 4 focused files in ~/.specwithcode/verify/specwithcode: 57 passed\nHEAD 87a75a99b","link":"https://github.com/anton-abyzov/specwithcode/pull/1541","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T06:03:55.770Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T06:03:55.772Z","evidence":"PR 1541 commit 7a9357821; vp test run of 4 focused files in ~/.specwithcode/verify/specwithcode: 57 passed\nHEAD 87a75a99b","link":"https://github.com/anton-abyzov/specwithcode/pull/1541","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:11:14.605Z","note":"review by gemini-4-neon (google) at 7a9357821a3b: fix first · reports/reviews/review-gemini-4-neon-1.md"}
