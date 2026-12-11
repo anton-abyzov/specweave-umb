@@ -8,5 +8,6 @@
   "updated": "2026-12-11T02:23:48.989Z",
   "lastActivity": "2026-12-11T02:23:48.989Z",
   "title": "Thread status follow-ups: counts, leaked running nodes, PR watcher false green, composer spinner",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
