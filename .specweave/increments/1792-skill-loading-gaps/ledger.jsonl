@@ -8,3 +8,5 @@
 {"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:51:57.864Z","evidence":"CopilotPersonalSkillDirs sets COPILOT_SKILLS_DIRS for accounts with their own home; merged in specwithcode PR 1549 (squash 58be906a7), CI 25 checks green\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:51:58.541Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:51:58.542Z","evidence":"trustedWorkspaceRoots setting and MuseWorkspaceTrust; --trust-workspace only for listed folders, trust file never written; merged in PR 1549\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:51:59.123Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:51:59.126Z","evidence":"worktreeProjectSkills links gitignored project skills at turn start; review round 1 findings (symlink escape, tracked folder, root alias) fixed with tests; merged in PR 1549\nHEAD 1b642b1d0","model":"claude-fable-5-2[1m]"}
