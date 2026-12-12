@@ -1,0 +1,16 @@
+{
+  "id": "1826-unreachable-thread-status",
+  "uuid": "15b44364-40be-4a90-83c9-cdc0912ee7ee",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T09:48:28.328Z",
+  "updated": "2026-12-12T09:53:23.623Z",
+  "lastActivity": "2026-12-12T09:53:23.623Z",
+  "title": "Fix stale unreachable thread status",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
