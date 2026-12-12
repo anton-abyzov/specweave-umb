@@ -2,3 +2,6 @@
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T05:40:34.165Z","note":"session 01a268c1-e016-77b2-a799-11d4d3f5d38f"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T05:40:34.166Z"}
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T05:40:34.167Z","evidence":"f85a2c176, 241 tests passed in 10 files, server build passed, PR #1580\nHEAD d72ca3aac","link":"https://github.com/anton-abyzov/specwithcode/pull/1580"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T05:51:10.148Z","note":"review by gemini-4-neon (google) at f85a2c176d07: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T05:53:55.197Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T05:53:55.210Z","evidence":"91899ed57, 269 tests passed in 13 files. Covers model-specific holds, alternate launches and refusal prefixes.\nHEAD d72ca3aac","link":"https://github.com/anton-abyzov/specwithcode/pull/1580"}
