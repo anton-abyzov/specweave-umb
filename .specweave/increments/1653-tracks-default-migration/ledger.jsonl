@@ -1,0 +1,11 @@
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T18:51:39.133Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T18:51:39.139Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T18:51:42.417Z","evidence":"apps/server vp test run: ProjectService.newProjectWorktrees.test.ts, handoffBundle.test.ts, ProviderFallbackWorker.policy.test.ts green (177/177 core batch, 13:49); seed writes explicit tracks/model, handoff carries mode\nHEAD 6d39b0ee49"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T18:51:44.609Z"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T18:51:47.234Z","evidence":"apps/server vp test run: threadModelModeMigration.test.ts (idempotence, pinned exclusion, personal) + serverSettings.test.ts 111/111; web TracksMigrationPrompt.test.tsx 3/3 (accept/dismiss writes)\nHEAD 6d39b0ee49"}
+{"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T18:51:49.418Z"}
+{"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T18:51:51.256Z","evidence":"serverSettings.test.ts strip/round-trip expectations green incl. 'writes non-default settings' with threadModelModeMigrated persisted; absent decodes tracks, explicit model survives\nHEAD 6d39b0ee49"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T18:51:53.347Z"}
+{"t":"T-04","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T18:51:55.242Z","evidence":"apps/web vp test run: ProjectWorkspaceSettings 71/71, StudioSidebar, QuotaAlertBanner + live, ModelTracksSettings, TracksMigrationPrompt — 158/158 (13:38)\nHEAD 6d39b0ee49"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T12:51:52.654Z","note":"session 01a26a4d-cfe2-7821-a7f8-f0c3ca713e1d"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:51:52.657Z"}

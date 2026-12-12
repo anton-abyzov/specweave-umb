@@ -1,0 +1,15 @@
+{
+  "id": "1653-tracks-default-migration",
+  "uuid": "db03a276-1448-4a96-8aa7-d19f298b4181",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T17:50:08.966Z",
+  "updated": "2026-12-12T12:51:52.657Z",
+  "lastActivity": "2026-12-12T12:51:52.657Z",
+  "title": "Make Tracks the default and recommended thread model mode for every project",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
