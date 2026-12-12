@@ -1,16 +1,19 @@
 {
   "id": "1815-advisor-provider-fallback",
   "uuid": "606665ae-c6fb-48a7-80e6-f2dc24c1bc55",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T06:35:18.034Z",
-  "updated": "2026-12-12T07:05:00.638Z",
-  "lastActivity": "2026-12-12T07:05:00.638Z",
+  "updated": "2026-12-12T07:19:36.591Z",
+  "lastActivity": "2026-12-12T07:19:36.591Z",
   "title": "Advisor provider fallback",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T07:19:36.587Z",
+  "approvedAt": "2026-12-12T07:19:36.591Z"
 }
