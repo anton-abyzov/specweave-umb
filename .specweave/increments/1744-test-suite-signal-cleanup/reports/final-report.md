@@ -71,7 +71,15 @@ The pilot report for #1454 attributes both runs to `3f097af96`. GitHub records t
 
 ### Unused code and scope
 
-`knip:check` exited 1. The files and dependencies stage reported the same 18 unused files on the base `8b679abc8` and PR head `5211f3e8f` under Node 22.20.0. The export stage normally short-circuits. Running it separately at the default heap limit exhausted memory on both commits. The larger-heap comparison is queued at the M5 verification gate. This comparison isolates #1615. It does not certify that earlier cleanup PRs introduced no unused code.
+`knip:check` exited 1. The files and dependencies stage reported the same 18 unused files on the base `8b679abc8` and PR head `5211f3e8f` under Node 22.20.0. The export stage normally short-circuits. Running it separately at the default heap limit exhausted memory on both commits. The two export scans completed with a 12 GiB Node heap. After removing only the first line containing the commit ID, the outputs matched byte for byte.
+
+| Knip finding | Base `8b679abc8` | PR #1615 `5211f3e8f` | Change |
+|---|---:|---:|---:|
+| Unused files | 18 | 18 | 0 |
+| Unused exports | 1,657 | 1,657 | 0 |
+| Duplicate exports | 4 | 4 | 0 |
+
+The SHA-256 digest of both export outputs after the first line was `b7c8fd36701c8890e7b057df973a65dafc01619591c417842abd51cda66e66fb`. The M5 logs are [/tmp/1744.sPcB/exports-8b679abc8.txt](/tmp/1744.sPcB/exports-8b679abc8.txt) and [/tmp/1744.sPcB/exports-5211f3e8f.txt](/tmp/1744.sPcB/exports-5211f3e8f.txt). The wrapper completed successfully because it compared both reports even when Knip found issues. AC-10 remains open. This comparison isolates #1615. It does not certify that earlier cleanup PRs introduced no unused code.
 
 The [server-b handoff](lane-server-b.md) listed six exports to investigate. At the merge, `scripts/studio-brand-audit.mjs` imports both provider constants. The orchestrator toolkit still uses `ThreadUpdateTool` internally. `makeStandbyWatch`, `mergeProviderSnapshots` and `selectProvidersByKind` had no other tracked references. Removing production helpers is outside the test cleanup. The follow-up did not suppress findings, adjust weights or change dependencies. The single stale weight for `src/project/coordinatorAutoTakeover.test.ts` predates the cleanup (#707). No deleted test path was found in the Knip configuration.
 
