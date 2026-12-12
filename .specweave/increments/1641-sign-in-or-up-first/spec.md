@@ -56,7 +56,7 @@ Rejected: the app's own email form in front of Clerk (more code, same result); t
 ## Tasks
 
 ### T-01 Combined sign-in-or-up and stale-attempt settling
-- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/clerk/authRedirect.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/clerk/settleStaleSignIn.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/clerk/useStudioConnectAuthPrompt.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/clerk
+- AC: AC-01, AC-02, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/clerk/clerkAppearance.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/clerk/ElectronManagedAuthShell.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/clerk/authRedirect.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/clerk/settleStaleSignIn.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/clerk/useStudioConnectAuthPrompt.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/clerk
 
 ### T-02 Headless first-run walk on a scratch home, before and after
 - AC: AC-05 | Files: .specweave/increments/1641-sign-in-or-up-first/reports/ | Test: node ~/.specwithcode/m5/scratch/2026-12-04-first-run/walk.mjs --app /Applications/SpecWithCode.app/Contents/MacOS/SpecWithCode --out .specweave/increments/1641-sign-in-or-up-first/reports/walk
