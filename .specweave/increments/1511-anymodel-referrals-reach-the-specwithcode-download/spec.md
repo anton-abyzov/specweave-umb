@@ -32,7 +32,7 @@ Out:
 - [x] AC-02: The relay logs `source` on the `site_event` line when it is present. `docs/operations/relay-observability.md` lists the new event and field.
 - [x] AC-03: On spec-weave.com, opening `/code/?utm_source=anymodel` sends one `referral_landing` with `source: "anymodel"`. Its later `download_click`, after moving to `/code/download/` within the same page session, carries `source: "anymodel"`. Without `utm_source`, the events are byte-for-byte as before. Do Not Track still suppresses every send.
 - [x] AC-04: The privacy page's description of site events mentions the campaign tag from the link followed (`utm_source`), and says it is not stored in the browser.
-- [ ] AC-05: The relay deployed from `main` accepts the new event, shown by a live `wrangler tail` line with `source: "anymodel"` from a headless visit. A collector on M5 has recorded `site_event` lines for 7 days to `~/.specwithcode/m5/evidence/anymodel-funnel/`, and `count.sh` prints per-day totals of `referral_landing` and `download_click` by source.
+- [x] AC-05: The relay deployed from `main` accepts the new event, shown by a live `wrangler tail` line with `source: "anymodel"` from a headless visit. A collector on M5 has recorded `site_event` lines for 7 days to `~/.specwithcode/m5/evidence/anymodel-funnel/`, and `count.sh` prints per-day totals of `referral_landing` and `download_click` by source.
 
 ## Approach
 
@@ -54,7 +54,7 @@ Out:
    - `scripts/anymodel-funnel/collect.sh` runs `npx wrangler tail <relay worker> --format json --search site_event` in a restart loop and appends JSON lines.
    - `count.sh` groups the lines by day, event and source.
    - Both live in the evidence folder, not a repository: it is a one-off measurement, outside the umbrella.
-   - A LaunchAgent is not used. The loop runs as a background process started by this thread and stops after 7 days.
+   - Week 1 ran in the background. Week 2 used a LaunchAgent with a fixed start time so collection could resume after a restart.
 
 Risks:
 
