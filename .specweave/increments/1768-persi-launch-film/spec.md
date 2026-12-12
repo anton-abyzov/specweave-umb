@@ -16,7 +16,7 @@ Out: posting or scheduling anywhere; an AI avatar or cloned voice; building a Sl
 - [x] AC-02: `reports/02-script.md` holds a narration script the owner can read aloud: every line timed to the reference beat, no sentence shared with the reference transcript, each line paired with the graphic shown and its in and out time, and every product claim tied to a shipped capability with its source file or capture.
 - [x] AC-03: `reports/03-slack-support.md` states whether Persi supports Slack today, with file evidence from `origin/main` of the app repository, and lists what is missing.
 - [x] AC-04: Generated plates contain no reference footage, no third-party logo, no legible text and no speaking face; at least three Higgsfield video or image models are used and named per shot; `reports/credits.md` records the balance before and after.
-- [x] AC-05: All product UI in the film is a real capture or is labelled as an illustration; provider logos are the official files; no frame shows "SpecWithCode".
+- [x] AC-05: Use real device captures and official provider marks. Disclose staged product cards on the private review page. Omit illustration tags on cards and at the end of the film. No frame shows "SpecWithCode".
 - [x] AC-06: A Suno instrumental is generated in the owner's signed-in Chrome on existing credits, downloaded, with its Suno link, plan tier and licence terms recorded in `reports/audio-provenance.json`.
 - [x] AC-07: `reports/out/` holds a 1920x1080 and a 1080x1920 MP4 (H.264, AAC), each verified from a contact sheet of the encoded file, with duration, loudness and SHA-256 recorded.
 - [x] AC-08: A self-contained review page plays both cuts on iPhone and states that nothing is posted.
@@ -37,6 +37,10 @@ Risks: generated people drifting between shots; the Suno plan's commercial-use t
 
 ### Asked
 - none
+### Owner direction
+
+- D-05 On December 11, 2026, Anton removed illustration tags and the closing illustration credit. See `reports/16-owner-feedback-dec11.md`. The simulated usage limit retains its factual caption.
+
 ### Defaulted (change any before sw-do)
 - D-01 The owner narrates the whole film; no avatar, no cloned voice (owner, December 10, 2026).
 - D-02 Slack appears only as far as Persi supports it today (owner: "ensure Slack is also supported").
