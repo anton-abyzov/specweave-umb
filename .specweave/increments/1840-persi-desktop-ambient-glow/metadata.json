@@ -1,12 +1,12 @@
 {
   "id": "1840-persi-desktop-ambient-glow",
   "uuid": "ee68dc0c-50c6-4222-84b2-2022904df0d3",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T21:32:10.435Z",
-  "updated": "2026-12-12T21:32:10.435Z",
-  "lastActivity": "2026-12-12T21:32:10.435Z",
+  "updated": "2026-12-12T21:33:44.247Z",
+  "lastActivity": "2026-12-12T21:33:44.247Z",
   "title": "Persi desktop ambient glow and typography",
   "project": "specweave-umb",
   "kind": "feature"
