@@ -1,16 +1,18 @@
 {
   "id": "1822-fleet-grant-guidance",
   "uuid": "99dc567b-8899-49c1-aa63-0567b9d2eb5c",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T09:05:28.795Z",
-  "updated": "2026-12-12T09:24:19.943Z",
-  "lastActivity": "2026-12-12T09:24:19.943Z",
+  "updated": "2026-12-12T09:43:54.720Z",
+  "lastActivity": "2026-12-12T09:43:54.720Z",
   "title": "Explain fleet grant renewal and delegation limits",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-12T09:43:54.717Z",
+  "approvedAt": "2026-12-12T09:43:54.720Z"
 }
