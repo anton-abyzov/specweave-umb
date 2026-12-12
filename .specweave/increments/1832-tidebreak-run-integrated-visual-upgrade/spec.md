@@ -15,6 +15,10 @@ Improve the existing original game. Preserve both entrances, map, controls, came
 - [ ] AC-03 Both entrances and the bank have visibly layered materials and lighting.
 - [ ] AC-04 Close and chase views show more natural runner surfaces and facial detail.
 - [ ] AC-05 Record matched views and frame timing, repeat solo and co-op, deploy and compare hosted files.
+- [ ] AC-06 Simulate jump, occupancy, door timing, boarding, driving, impacts, stopping and exit on the host.
+- [ ] AC-07 Show articulated vehicles, localized dents and reacting street objects.
+- [ ] AC-08 Animate jumps, occupant displacement and recovery, seating and stepping out.
+- [ ] AC-09 Teach keyboard and gamepad actions, exercise the sequence and repeat both missions over the hosted game.
 
 ## Approach
 
@@ -40,3 +44,15 @@ Stay on the existing host and in the shared folder. No commits, social publishin
 
 ### T-05 Verify and release
 - AC: AC-05 | Files: tidebreak-run/build.mjs, tidebreak-run/verify-live.mjs | Test: npm --prefix tidebreak-run run build
+
+### T-06 Shared street simulation
+- AC: AC-06 | Files: tidebreak-run/engine.mjs, tidebreak-run/public/traffic.js, tidebreak-run/street-check.mjs | Test: node --check tidebreak-run/engine.mjs
+
+### T-07 Articulated vehicles and objects
+- AC: AC-07 | Files: tidebreak-run/public/vehicles.js, tidebreak-run/public/art/garage | Test: node --check tidebreak-run/public/vehicles.js
+
+### T-08 Connected movement
+- AC: AC-08 | Files: tidebreak-run/public/pose.js, tidebreak-run/public/boarding.js | Test: node --check tidebreak-run/public/boarding.js
+
+### T-09 Controls, guide and gameplay verification
+- AC: AC-09 | Files: tidebreak-run/public/controls.js, tidebreak-run/public/game.js, tidebreak-run/public/index.html, tidebreak-run/public/style.css, tidebreak-run/portable.mjs | Test: node --check tidebreak-run/public/game.js
