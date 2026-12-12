@@ -1,3 +1,4 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T01:26:42.398Z","status":"active","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-12T12:51:47.687Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-12T12:51:47.688Z","note":"session 01a26a4d-2beb-7c00-8c0e-b73a4b04e76d"}
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-12T12:51:47.689Z","line":"Implementing resumable folder sends through Persi"}
