@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T05:31:56.620Z",
-  "updated": "2026-12-12T05:31:56.620Z",
-  "lastActivity": "2026-12-12T05:31:56.620Z",
+  "updated": "2026-12-12T09:26:34.486Z",
+  "lastActivity": "2026-12-12T09:26:34.486Z",
   "title": "persi.dev motion always on, not tied to the system Reduce motion setting",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ]
 }

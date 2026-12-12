@@ -52,4 +52,4 @@ Risks: visitors who set Reduce motion for vestibular reasons now get the moving 
 - AC: AC-05 | Files: repositories/anton-abyzov/persi-site/scripts/gates.mjs, repositories/anton-abyzov/persi-site/scripts/gates-motion.mjs, repositories/anton-abyzov/persi-site/scripts/gates-shows.mjs | Test: grep -q 'All gates pass' .specweave/increments/1809-persi-motion-ignores-os-setting/reports/gates/GATES.md
 
 ### T-03 Review, merge, deploy and live proof
-- AC: AC-06 | Files: .specweave/increments/1809-persi-motion-ignores-os-setting/reports/motion-proof/MOTION.md | Test: grep -Eq '0 failed' .specweave/increments/1809-persi-motion-ignores-os-setting/reports/motion-proof/MOTION.md
+- AC: AC-06 | Files: .specweave/increments/1809-persi-motion-ignores-os-setting/reports/motion-proof/MOTION.md | Test: grep -q 'Result: 0 failed' .specweave/increments/1809-persi-motion-ignores-os-setting/reports/motion-proof/MOTION.md
