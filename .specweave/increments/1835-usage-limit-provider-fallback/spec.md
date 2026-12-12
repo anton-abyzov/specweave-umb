@@ -10,9 +10,9 @@ Identify the account and reset source, respect exact refusals on review launch a
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Automatic review picks skip held instance and model pairs even when a usage read appears healthy. A sibling subscription remains eligible.
-- [ ] AC-02: A stopped review uses eligible same-model Review sources in order under Switch. Preserve Wait, Ask, user picks, exclusions, denials and family locks. Re-evaluate fresh reads on the same sweep.
-- [ ] AC-03: The recovery card names the failed instance, distinguishes a monthly estimate and describes the next action without promising a move over a manual pick.
+- [x] AC-01: Automatic review picks skip held instance and model pairs even when a usage read appears healthy. A sibling subscription remains eligible.
+- [x] AC-02: A stopped review uses eligible same-model Review sources in order under Switch. Preserve Wait, Ask, user picks, exclusions, denials and family locks. Re-evaluate fresh reads on the same sweep.
+- [x] AC-03: The recovery card names the failed instance, distinguishes a monthly estimate and describes the next action without promising a move over a manual pick.
 
 ## Approach
 
