@@ -35,3 +35,6 @@ Use the existing one-minute sweep and its fifteen-minute slow interval. Delay re
 
 ### T-01 Limit repeated not-found summary reads and verify recovery
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/PullRequestSyncReactor.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/PullRequestSyncReactor.test.ts, .specweave/increments/1824-pull-request-sync-retries/reports/performance.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/PullRequestSyncReactor.test.ts
+
+### T-02 Consume a missing summary's refresh without losing a newer request
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/PullRequestSyncReactor.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/PullRequestSyncReactor.test.ts, .specweave/increments/1824-pull-request-sync-retries/reports/performance.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/PullRequestSyncReactor.test.ts
