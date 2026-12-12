@@ -4,3 +4,4 @@
 {"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-12T09:53:49.656Z","evidence":"9c22f9d04 controlled recovery 7.569 and 7.575 seconds, 96 tests passed, signed Dev 1826. Physical Watch access refused 1035. See reports/recovery.md.\nHEAD 3210574fbb","link":"https://github.com/anton-abyzov/specwithcode/pull/1606"}
 {"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-12T09:53:50.809Z"}
 {"t":"T-02","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-12T09:53:50.810Z","evidence":"9c22f9d04 controlled recovery 7.569 and 7.575 seconds, 96 tests passed, signed Dev 1826. Physical Watch access refused 1035. See reports/recovery.md.\nHEAD 3210574fbb","link":"https://github.com/anton-abyzov/specwithcode/pull/1606"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-12T10:00:52.665Z","note":"review by gemini-4-neon (google) at 9c22f9d04cd9: ship · reports/reviews/review-gemini-4-neon-1.md"}
