@@ -5,3 +5,4 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T06:59:06.182Z","note":"review by gemini-4-neon (google) at bb82248267a1: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T07:00:10.142Z","line":"Isolate advisor retries, handle expired resets and label blocked advisors"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T07:02:23.951Z","evidence":"a82219c68, 210 passing tests in 7 files and successful server build. See reports/incident.md.\nHEAD 701d5388a","line":"Fixed worker interference, expired reset handling and blocked advisor attribution","link":"https://github.com/anton-abyzov/specwithcode/pull/1589"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T07:05:00.638Z","note":"review by gemini-4-neon (google) at a82219c6882a: ship · reports/reviews/review-gemini-4-neon-2.md"}
