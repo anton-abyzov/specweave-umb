@@ -1,0 +1,12 @@
+{
+  "id": "1831-responsive-usage-popover",
+  "uuid": "a089d001-6a01-4d11-8354-5ffff3cf85e4",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-12T17:33:23.090Z",
+  "updated": "2026-12-12T17:33:23.090Z",
+  "lastActivity": "2026-12-12T17:33:23.090Z",
+  "title": "Responsive composer usage popover",
+  "project": "specweave-umb"
+}
