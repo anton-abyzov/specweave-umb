@@ -100,3 +100,6 @@ Risks: a sole guard is deleted (mitigated by AC-05 and the restore list); a pack
 
 ### T-14 Restore persisted chat video access coverage found in the follow-up audit
 - AC: AC-05, AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ExpandedImagePreview.test.ts | Test: focused preview suite and full Checks on the restore branch
+
+### T-15 Restore upload MIME and grant lookup checks found in round two
+- AC: AC-05, AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/lib/attachmentUploadQueue.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AccessGrantsList.test.tsx | Test: focused web tests and full branch Checks
