@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T07:23:01.932Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T07:23:01.934Z","note":"session 01a268f6-1b4e-7000-a950-dff003887c64"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T07:23:01.934Z","line":"Recover a failed Advisor gateway response"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T07:29:48.270Z","evidence":"772bc5272223ea4856f4753d32d1e25cd4c30909: 201 focused tests passed, server build passed, captured response replay and loopback HTTP 502 through ACP. See reports/incident.md.\nHEAD cdc82a7c0","line":"Retry an Advisor gateway failure within the configured eligible order","link":"https://github.com/anton-abyzov/specwithcode/pull/1592"}
