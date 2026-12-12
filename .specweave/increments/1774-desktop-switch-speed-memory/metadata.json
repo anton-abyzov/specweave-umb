@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-10T21:08:16.679Z",
-  "updated": "2026-12-11T21:03:53.493Z",
-  "lastActivity": "2026-12-11T21:03:53.493Z",
+  "updated": "2026-12-12T10:57:48.868Z",
+  "lastActivity": "2026-12-12T10:57:48.868Z",
   "title": "Optimize desktop switching speed and renderer memory",
   "project": "specweave-umb",
   "repositories": [
