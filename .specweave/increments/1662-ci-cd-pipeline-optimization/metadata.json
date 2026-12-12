@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T18:25:31.517Z",
-  "updated": "2026-12-12T12:33:56.058Z",
-  "lastActivity": "2026-12-12T12:33:56.058Z",
+  "updated": "2026-12-12T12:39:30.267Z",
+  "lastActivity": "2026-12-12T12:39:30.267Z",
   "title": "Optimize GitHub Actions CI/CD pipelines across 5 repos",
   "project": "specweave-umb",
   "repositories": [
