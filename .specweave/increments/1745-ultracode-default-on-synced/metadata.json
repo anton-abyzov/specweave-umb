@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T19:41:13.007Z",
-  "updated": "2026-12-09T19:44:42.430Z",
-  "lastActivity": "2026-12-09T19:44:42.430Z",
+  "updated": "2026-12-12T09:22:12.038Z",
+  "lastActivity": "2026-12-12T09:22:12.038Z",
   "title": "Ultracode on by default for Claude sessions on every machine",
   "project": "specweave-umb",
   "repositories": [

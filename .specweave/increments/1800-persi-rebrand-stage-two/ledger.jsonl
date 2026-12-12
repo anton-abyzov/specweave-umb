@@ -2,3 +2,5 @@
 {"t":"*","e":"note","by":"gemini@antons-macbook-m4max","at":"2026-12-10T02:12:02.217Z","note":"review by gemini-4-neon (google) at 5a292a04b7b1: ship · reports/reviews/review-gemini-4-neon-2.md"}
 {"t":"*","e":"note","by":"cli@Antons-MacBook-M4MAX.local","at":"2026-12-11T16:12:57.690Z","note":"renumbered from 1751-persi-rebrand-stage-two to 1799-persi-rebrand-stage-two (lost to 1751-persi-erise-kit-gold-accent)"}
 {"t":"*","e":"note","by":"cli@Antons-MacBook-M4MAX.local","at":"2026-12-11T16:24:29.106Z","note":"renumbered from 1799-persi-rebrand-stage-two to 1800-persi-rebrand-stage-two (lost to 1799-persi-mark-remaining-surfaces)"}
+{"t":"T-07","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:22:15.231Z","note":"The install matrix lacks a verified upgrade over the old Windows installation and a complete three-platform readback.","link":"https://github.com/anton-abyzov/specwithcode/pull/1462"}
+{"t":"T-08","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:22:18.433Z","note":"The brand audit failed three of 25 checks on the merged app checkout at 174d9e521.","link":"/Users/anton/.specwithcode/m4/evidence/board-0412-88fd/brand"}

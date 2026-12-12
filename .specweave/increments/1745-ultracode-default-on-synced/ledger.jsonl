@@ -2,3 +2,8 @@
 {"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-09T19:44:42.413Z","note":"session 62a7727f-a6d4-44ab-ab19-ea87e85adb33","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T19:44:42.423Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T19:44:42.430Z","evidence":"grep -c automatic .specweave/increments/1745-ultracode-default-on-synced/reports/machine-state.md → exit 0\nlog: .specweave/increments/1745-ultracode-default-on-synced/reports/task-T-01.txt\n6\nHEAD 2cf2a4f8a5","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T09:22:08.771Z","note":"session 01a26986-7460-7352-ab17-a24cc7165838"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:22:08.773Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:22:08.775Z","evidence":"Merged 6524e96f6 includes shared settings, workflow policy, model options, the adapter, tests and workflow documentation. PR #1446 passed 12 checks and shipped by v1.1.79.\nHEAD 5b6e2f681","link":"https://github.com/anton-abyzov/specwithcode/pull/1446"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:22:12.036Z"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:22:12.038Z","evidence":"Gemini 4 Neon reviewed b22342d5e, ship with one medium and one low. Confirmed 12 passing checks and merge 6524e96f6.\nHEAD 5b6e2f681","link":"https://github.com/anton-abyzov/specwithcode/pull/1446"}

@@ -5,12 +5,15 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T20:07:39.803Z",
-  "updated": "2026-12-10T02:12:02.217Z",
-  "lastActivity": "2026-12-10T02:12:02.217Z",
+  "updated": "2026-12-12T09:22:18.433Z",
+  "lastActivity": "2026-12-12T09:22:18.433Z",
   "title": "Persi rebrand stage 2: OS and install names, CLI alias, agents, icon and accent",
   "project": "specweave-umb",
   "previousIds": [
     "1751-persi-rebrand-stage-two",
     "1799-persi-rebrand-stage-two"
+  ],
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
   ]
 }
