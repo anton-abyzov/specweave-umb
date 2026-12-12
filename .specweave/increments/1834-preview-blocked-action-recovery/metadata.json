@@ -1,15 +1,18 @@
 {
   "id": "1834-preview-blocked-action-recovery",
   "uuid": "6e1a9a97-809f-4979-9d88-6555551d2fd4",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-12T18:31:53.623Z",
-  "updated": "2026-12-12T18:45:55.434Z",
-  "lastActivity": "2026-12-12T18:45:55.434Z",
+  "updated": "2026-12-12T19:06:17.731Z",
+  "lastActivity": "2026-12-12T19:06:17.731Z",
   "title": "Recover blocked Preview actions without answering stale cards",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T19:06:17.726Z",
+  "approvedAt": "2026-12-12T19:06:17.731Z"
 }
