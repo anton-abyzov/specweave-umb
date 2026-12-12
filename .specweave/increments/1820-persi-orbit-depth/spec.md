@@ -10,8 +10,8 @@ Improve the home stage, panel placement and motion, and surface the public proje
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A direct phone landing shows a legible model picker. Scroll reversals and section jumps settle correctly, paused mode remains available and the existing stops still work.
-- [ ] AC-02: The localized story links to the public app repository. Typecheck, tests, lint and production build pass.
+- [x] AC-01: A direct phone landing shows a legible model picker. Scroll reversals and section jumps settle correctly, paused mode remains available and the existing stops still work.
+- [x] AC-02: The localized story links to the public app repository. Typecheck, tests, lint and production build pass.
 
 ## Approach
 
@@ -33,3 +33,14 @@ Use the engine sync, keep scroll as the only animation clock and verify with a b
 
 ### T-02 Add the repository link and verify all locales
 - AC: AC-02 | Files: repositories/anton-abyzov/persi-site/src/views/HomeStory.tsx, repositories/anton-abyzov/persi-site/tests/orbit.test.ts | Test: cd repositories/anton-abyzov/persi-site && npm test -- tests/orbit.test.ts
+
+
+## Outcome
+
+[Site change 33](https://github.com/anton-abyzov/persi-site/pull/33) merged at 51b0ef14 and was deployed from a clean checkout of main. IndexNow accepted 63 URLs. The model picker at [the live deep link](https://persi.dev/#models) grew from 1.36 to 359 CSS pixels in a 390 × 844 phone viewport. All seven locales link to the public app repository.
+
+The final cross-browser run passed 48 cases. On an earlier run, one rapid reversal at 320 × 568 in Chromium missed the 600 ms sample. It passed 12 focused repeats. Keep this case in the regression script. The 266 automated tests, typecheck, lint, production build and static export passed. Mobile Lighthouse measured performance at 95, accessibility at 100, best practices at 100 and SEO at 100.
+
+Comparing three paired runs per viewport, phone copy and panel reached 98% opacity in a median 105 ms, down from 281 ms. Desktop improved from 294 to 117 ms. Stage mutations per frame fell from 129 to 50 on the phone layout and 135 to 55 on desktop. Desktop p95 frame time rose from 32 to 34 ms in the headless sample. Avoid claims about real-device frame rate.
+
+The private growth plan includes five unsent creator drafts and a small test project. No posts, submissions, emails, paid promotion or app release. Continue with the existing weekly traffic check.

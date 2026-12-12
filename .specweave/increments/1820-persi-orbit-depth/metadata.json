@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T08:49:34.601Z",
-  "updated": "2026-12-12T08:49:34.601Z",
-  "lastActivity": "2026-12-12T08:49:34.601Z",
+  "updated": "2026-12-12T09:13:01.365Z",
+  "lastActivity": "2026-12-12T09:13:01.365Z",
   "title": "Smooth Persi scroll transitions and connect the demo to GitHub",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ]
 }
