@@ -8,3 +8,7 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T06:13:07.077Z","note":"review by gemini-4-neon (google) at 1f2f40fc3576: ship · reports/reviews/review-gemini-4-neon-4.md"}
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T06:13:33.551Z","line":"Holding browser payment actions for the person"}
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T06:14:09.556Z","evidence":"89 focused tests passed, server build passed, review ship, merged #1581 at 6f25cb77b\nHEAD e2144fc68"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T06:26:21.445Z","note":"review by gemini-4-neon (google) at 85a0fec50d8f: fix first · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T06:32:46.567Z","note":"review by gemini-4-neon (google) at a7d1ec170bd9: ship · reports/reviews/review-gemini-4-neon-6.md"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T06:40:36.261Z","evidence":"258 tests passed across four files, server build passed, Gemini deep review ship, identical patches verified by git range-diff after rebase, 9 CI checks passed, merged #1585 at 94bad81be\nHEAD 907aba9b3"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T06:42:34.934Z","evidence":"96 focused tests passed, server build passed, Gemini deep review ship, 18 CI checks passed, merged #1588 at df689db26\nHEAD 51cfe7f46"}
