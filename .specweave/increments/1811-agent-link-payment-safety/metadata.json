@@ -5,9 +5,12 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T05:46:26.926Z",
-  "updated": "2026-12-12T07:52:35.108Z",
-  "lastActivity": "2026-12-12T07:52:35.108Z",
+  "updated": "2026-12-12T09:17:03.347Z",
+  "lastActivity": "2026-12-12T09:17:03.347Z",
   "title": "Safety check for agents’ links and payments",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

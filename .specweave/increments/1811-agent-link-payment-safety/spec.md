@@ -40,3 +40,13 @@ Deliver three sequential PRs. Reuse the shared URL parser, compose Claude pre-to
 
 ### T-03 Hold payment actions for the person
 - AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/chrome/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/chrome/handlers.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/preview/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/preview/handlers.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/preview/tools.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/paymentApproval.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/paymentApproval.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/thread/handlers.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/cardAnswerProvenance.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/core.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/fakeChrome.testkit.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/McpHttpServer.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/mcp/McpHttpServer.test.ts paymentApproval.test.ts apps/server/src/mcp/toolkits/chrome/handlers.test.ts apps/server/src/mcp/toolkits/preview/handlers.test.ts apps/server/src/mcp/toolkits/core.test.ts
+
+### T-04 Require an explicit preview tab when a session owns several tabs
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/preview/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/preview/handlers.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/mcp/toolkits/preview/handlers.test.ts
+
+With two owned tabs and no tab ID, reject click, type, press and evaluate before the page probe or action. Test explicit selection and the single-tab case too.
+
+### T-05 Show the person-only hold when a remote Chrome page cannot be read
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/chrome/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/chrome/handlers.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/mcp/toolkits/chrome/handlers.test.ts
+
+Test a forwarded page error and timeout through the remote error mapping. Neither may execute the action. Keep transport, authorization and lost-tab failures distinct.
