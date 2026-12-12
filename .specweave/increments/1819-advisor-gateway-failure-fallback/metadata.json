@@ -1,0 +1,12 @@
+{
+  "id": "1819-advisor-gateway-failure-fallback",
+  "uuid": "11b6ac27-2b51-4e47-a417-a8412447bc0a",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T07:22:01.608Z",
+  "updated": "2026-12-12T07:22:01.608Z",
+  "lastActivity": "2026-12-12T07:22:01.608Z",
+  "title": "Advisor gateway failure fallback",
+  "project": "specweave-umb"
+}
