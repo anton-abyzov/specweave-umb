@@ -10,9 +10,9 @@ Local mobile and desktop prototype with an original rooftop courier, sketch inpu
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A drawing or dark line photo becomes a previewable, finishable course with one-button jumps.
-- [ ] AC-02: A versioned fragment restores the course, taps and verified finish time. Edge jumps can beat a slower ghost. Invalid challenges fail safely.
-- [ ] AC-03: Save short headless drawing-to-race clips and a phone-sized browser check in reports. Keep the prototype unpublished.
+- [x] AC-01: A drawing or dark line photo becomes a previewable, finishable course with one-button jumps.
+- [x] AC-02: A versioned fragment restores the course, taps and verified finish time. Edge jumps can beat a slower ghost. Invalid challenges fail safely.
+- [x] AC-03: Save short headless drawing-to-race clips and a phone-sized browser check in reports. Keep the prototype unpublished.
 
 ## Approach
 
