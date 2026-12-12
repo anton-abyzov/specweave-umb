@@ -12,3 +12,5 @@
 {"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T17:26:55.148Z","note":"review by gemini-4-neon (google) at 23151feb15bb: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T17:36:50.408Z","note":"review by gemini-4-neon (google) at 6b2267656671: ship · reports/reviews/review-gemini-4-neon-2.md"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T17:56:50.684Z","evidence":"PR 1441 merged as 9a8abdc95 on green CI; Gemini 4 Neon round 2 verdict ship at 6b2267656\nHEAD 06236b428c","link":"https://github.com/anton-abyzov/specwithcode/pull/1441","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T12:51:58.596Z","note":"session 01a26a4d-cfc5-7f21-a006-7437ec114bc1"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:51:58.599Z"}
