@@ -1,0 +1,12 @@
+{
+  "id": "1830-thread-activity-summary",
+  "uuid": "75f61c84-713d-4cdd-a08a-40065444cbd5",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T17:17:47.418Z",
+  "updated": "2026-12-12T17:17:47.418Z",
+  "lastActivity": "2026-12-12T17:17:47.418Z",
+  "title": "Per-thread models, adversarial reviews and skills",
+  "project": "specweave-umb"
+}
