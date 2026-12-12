@@ -1,0 +1,12 @@
+{
+  "id": "1827-persi-review-demo",
+  "uuid": "8bd8878b-71d6-41e6-be9b-51f0d458b646",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T09:54:06.719Z",
+  "updated": "2026-12-12T09:54:06.719Z",
+  "lastActivity": "2026-12-12T09:54:06.719Z",
+  "title": "Publish Persi demos and review challenge",
+  "project": "specweave-umb"
+}
