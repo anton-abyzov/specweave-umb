@@ -19,3 +19,4 @@
 {"t":"T-10","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:52:16.971Z"}
 {"t":"T-11","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:52:20.453Z"}
 {"t":"T-08","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T13:01:20.584Z","evidence":"604a6654831e17dfecfb500f95785838a81c915c Skip notice and retry test passed. 155 focused server tests, 117 web tests, both builds passed.\nHEAD 97011a5c3","link":"https://github.com/anton-abyzov/specwithcode/pull/1616"}
+{"t":"T-09","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T13:01:26.497Z","evidence":"604a6654831e17dfecfb500f95785838a81c915c Review round display and thread navigation passed. 155 focused server tests, 117 web tests, both builds passed.\nHEAD 97011a5c3","link":"https://github.com/anton-abyzov/specwithcode/pull/1616"}
