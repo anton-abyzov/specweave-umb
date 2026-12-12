@@ -34,3 +34,8 @@ Opt into activity on the existing scoped, batched skill read. Inspect stored run
 
 ### T-02 Show the activity in the header and verify the menu
 - AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/SkillsUsedMenu.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ThreadActivityModels.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/skills-used/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/skills-used/verify.mjs, repositories/anton-abyzov/specwithcode/docs/studio/adversarial-review.md, repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/chat/SkillsUsedMenu.logic.test.ts src/designTokens.guard.test.ts
+
+### T-03 Preserve attribution when a steer restarts a run
+- AC: AC-01, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/threadActivity.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/threadSkillUses.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/project/threadSkillUses.test.ts
+
+The current run row can change before a replacement attempt starts. Check older attempts against their recorded starts. Do not charge a never-started target with the previous model's work.
