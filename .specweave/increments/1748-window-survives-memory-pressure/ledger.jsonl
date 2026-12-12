@@ -20,3 +20,4 @@
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T12:27:52.177Z","note":"session 01a26a37-dc1c-73a0-995d-09b35c1866a3"}
 {"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:27:52.179Z","line":"Measuring retained threads and checking platform polls on M5"}
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T12:41:37.518Z","note":"review by gemini-4-neon (google) at ba0fb7341798: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"T-07","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:51:05.212Z","evidence":"PR 1613 merged 9b7f483f4. M5 controlled expiry 1 to 0, live catalog 297.98 to 10.53/min, bootstrap 21.49 to 19.50/min. 92 tests and web build passed, Gemini ship, 14 checks passed. See reports/t07-retention.md.\nHEAD 49164a82e","line":"Released expired snapshots, traced retained threads and verified M5 polling","link":"https://github.com/anton-abyzov/specwithcode/pull/1613"}
