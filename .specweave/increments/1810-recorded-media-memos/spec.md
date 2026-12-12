@@ -31,7 +31,7 @@ D-02 Default to per-recording consent, on-device speech fallback and no permanen
 - AC: AC-01 | Files: reports/subscription.md | Test: M5 T-01 evidence
 
 ### T-02 Signed media tickets
-- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/assets.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/assets.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/assets/AttachmentUpload.ts, repositories/anton-abyzov/specwithcode/apps/server/src/http.ts | Test: assets.test.ts
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/assets.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/assets.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/assets/AttachmentUpload.ts, repositories/anton-abyzov/specwithcode/apps/server/src/assets/AttachmentUpload.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/attachment/tools.ts, repositories/anton-abyzov/specwithcode/apps/server/src/http.ts | Test: assets.test.ts
 
 ### T-03 Ephemeral Astra
 - AC: AC-01, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/assets/recordedMemo.ts, repositories/anton-abyzov/specwithcode/apps/server/src/assets/recordedMemo.test.ts | Test: recordedMemo.test.ts
