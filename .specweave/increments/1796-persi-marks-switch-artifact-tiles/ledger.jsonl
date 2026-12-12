@@ -23,3 +23,6 @@
 {"t":"T-09","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:29.608Z","evidence":"PR #30 (abb5508) merged and deployed live (https://persi-site-d36x03vvv-anton-abyzovs-projects.vercel.app); review ship (reports/reviews/review-gemini-4-neon-6.md), gates-pr30 green (mobile LH 95), live 3-engine proof 42/42 pass in reports/motion-proof-2/MOTION.md\nHEAD d9fca51ed"}
 {"t":"T-04","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:31.286Z"}
 {"t":"T-04","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T21:45:31.287Z","evidence":"All gates pass (reports/gates-pr30/GATES.md, mobile LH 95), reviewed, merged through abb5508, deployed and verified live on https://persi.dev (reports/live/, reports/shows-live/, reports/motion-proof-2/)\nHEAD d9fca51ed"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-12T09:44:02.521Z","note":"review by gemini-4-neon (google) at 81bd40829357: ship · reports/reviews/review-gemini-4-neon-8.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T09:44:17.163Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T09:44:17.167Z","status":"completed"}
