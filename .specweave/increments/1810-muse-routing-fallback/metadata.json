@@ -1,0 +1,12 @@
+{
+  "id": "1810-muse-routing-fallback",
+  "uuid": "bf35bd96-be43-4f13-b557-7abdab516f96",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T05:37:56.664Z",
+  "updated": "2026-12-12T05:37:56.664Z",
+  "lastActivity": "2026-12-12T05:37:56.664Z",
+  "title": "Skip unavailable Muse accounts during routing",
+  "project": "specweave-umb"
+}
