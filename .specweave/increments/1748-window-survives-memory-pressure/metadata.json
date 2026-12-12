@@ -1,16 +1,18 @@
 {
   "id": "1748-window-survives-memory-pressure",
   "uuid": "e49c8c89-7e4b-4ea5-9cf5-7d38cfbaa149",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-09T19:45:49.089Z",
-  "updated": "2026-12-12T12:58:22.728Z",
-  "lastActivity": "2026-12-12T12:58:22.728Z",
+  "updated": "2026-12-12T13:21:46.986Z",
+  "lastActivity": "2026-12-12T13:21:46.986Z",
   "title": "Window survives memory pressure and keeps the view",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-12T13:21:46.982Z",
+  "approvedAt": "2026-12-12T13:21:46.986Z"
 }
