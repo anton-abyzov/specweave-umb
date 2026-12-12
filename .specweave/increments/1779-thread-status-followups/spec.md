@@ -27,6 +27,14 @@ Out: Overview row words and nested-thread counting (predates #1530, changes whic
 - [ ] AC-07: The composer ring is identified with evidence in `reports/composer-ring.md`, and a false busy state is either fixed or ruled out.
 - [ ] AC-08: With M5 on v1.1.74: the brand thread and the retention child are not stranded, and headless screenshots in `reports/` show the list reading Waiting on N, Stalled or Result not read. Each code fix has unit tests.
 
+## Shipping floor and evidence limits
+
+The original AC-08 above remains unchanged. [v1.1.74](https://github.com/anton-abyzov/specwithcode/releases/tag/v1.1.74) shipped the earlier list changes. Its commit `686f5b63a` predates [PR 1532](https://github.com/anton-abyzov/specwithcode/pull/1532) and lacks the leaked-node reconciler. [v1.1.75](https://github.com/anton-abyzov/specwithcode/releases/tag/v1.1.75), published December 11, 2026 at 04:42 UTC, was the first release containing merge `13d45472d`. The release commits `d2af5e1d2` and `53a86c6cb` for v1.1.75 and [v1.1.81](https://github.com/anton-abyzov/specwithcode/releases/tag/v1.1.81) share reconciler blob `424674b2f7e0857bb7226a6c575610be65b5d447`.
+
+On December 12, 2026 the isolated headless Threads pane displayed “Result not read” on the original brand row. Seven modules matched v1.1.81. The corrected read-only follow-up covered 115 M5 threads and found no competing or held runs, lost work, active plans, pending provider tasks or runtime requests. Both original threads had zero open nodes and turn items. See the [M5 capture and audit](reports/m5-ac08-list.md).
+
+The render bypassed the packaged desktop, server shell assembly, RPC and workspace wiring. It establishes current pane behavior only. No historical v1.1.74 run was verified. T-05 remains blocked on that distinction.
+
 ## Approach
 
 1. **Counts** (`shellModel.ts`, `projectAttention.ts`): one classifier `workingShare(root, delegation)` returning `"own" | "children" | null`, used by both header branches. `AttentionRoot` gains `descendantWorking`.
