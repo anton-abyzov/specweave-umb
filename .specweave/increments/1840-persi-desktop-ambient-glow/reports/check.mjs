@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const read = n => readFileSync(new URL(n,import.meta.url))
 const page=read('study.html').toString()
+assert.doesNotMatch(page,/@[A-Z]/,'Unresolved icon placeholder')
 for (const selector of ['prefers-reduced-motion','prefers-reduced-transparency','forced-colors',':focus-visible','aria-current','aria-label','showModal','aria-pressed']) assert(page.includes(selector))
 for(const name of ['current-dark','current-light','proposed-light','proposed-dark']){
  const png=read(name+'.png')
@@ -21,7 +22,7 @@ function contrast(a,b){
  return (high+.05)/(low+.05)
 }
 // Extremes measured in headless Chromium with only pane children hidden.
-const samples={"dark0":["1c1b23","16151c"],"dark1":["403959","2c273b"],"dark2":["463e62","2f293f"],"light0":["f7f6f8","fcfbfa"],"light1":["d5cce6","e8e3f0"],"light2":["cfc5e3","e5dfef"]}
+const samples={"dark0":["1c1b23","16151c"],"dark1":["38324c","282434"],"dark2":["463e62","2f293f"],"light0":["f7f6f8","fcfbfa"],"light1":["ddd6ea","ede8f2"],"light2":["cfc5e3","e5dfef"]}
 for(const [mode,panes] of Object.entries(samples)){
  const css=page.split(mode.startsWith('dark')?'#view{':'#view.light{')[1].split('}')[0]
  const token=n=>css.match(new RegExp('--'+n+':#([a-f0-9]+)'))[1].padEnd(6,'f')

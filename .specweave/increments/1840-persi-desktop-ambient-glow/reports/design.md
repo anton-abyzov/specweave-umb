@@ -17,7 +17,7 @@ The proposal uses the same question and answer in a local HTML prototype. It sho
 | Area | Current observation | Proposed change and implementation check |
 | --- | --- | --- |
 | Window | The neutral canvas and rail meet at one hard vertical edge. The machine accent also outlines the composer. | Use one static background with two inset panes. Keep host identity in the labeled M5 control. Preserve remote machine warnings and the draggable title region. No wallpaper access. |
-| Light and depth | The reference has much stronger edge color than its reading area. | Use a 9 px inset and 8 px gutter at desktop width. Blend the sidebar at 65% and chat at 81% over the same field. Derive light from the active primary token and a warm reflection. Keep gold selection distinct. No animated gradient, fixed overlay, per-row blur or backdrop filter. |
+| Light and depth | The reference has much stronger edge color than its reading area. | Use an 8 px inset and 8 px gutter at desktop width. Blend the sidebar at 65% and chat at 81% over the same field. Derive light from the active primary token and a warm reflection. Keep gold selection distinct. No animated gradient, fixed overlay, per-row blur or backdrop filter. |
 | Theme | The default shell sets warm neutrals, iris actions and gold markers. Imported themes own their colors. | The study tests cooler neutrals. Keep Off for custom themes until their pairs pass. Preserve user contrast boosts, terminal colors and the startup palette. Opaque wins over intensity. Fall back to plain fills when color mixing is unavailable. |
 | Typography | System fonts already follow Appearance. Current chat copy has nearly the same visual emphasis as metadata. | Keep native sans and the existing mono stack. Use the base token at 16 px and 1.62 line height for prose, compact at 13 px for rows and xs at 12 px for times. Use 400 for reading, 500 for controls and 600 for names. Tighten only the title by 0.012 em. Keep times tabular and code in mono. Test long names and interface zoom. |
 | Borders | Focus, dividers and machine identity can compete. | Use 1 CSS px keylines on panes and a separate control boundary. Use md for rows, lg for cards and xl for the composer. Retain platform corner overrides. Keep a 2 px focus outline with 2 px clearance. Never rely on a decorative hairline to identify a control. |
@@ -35,10 +35,10 @@ These ratios compare sRGB luminance. I hid the children of both panes in the hea
 | Theme | Glow | Text | Secondary | Focus | Marker | Field edge | Send ink |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | Dark | Off | 13.38 | 8.89 | 7.47 | 9.69 | 4.51 | 6.62 |
-| Dark | Subtle | 8.43 | 5.60 | 4.70 | 6.10 | 4.41 | 6.62 |
+| Dark | Subtle | 9.38 | 6.23 | 5.23 | 6.79 | 4.51 | 6.62 |
 | Dark | Rich | 7.73 | 5.13 | 4.31 | 5.60 | 4.26 | 6.62 |
 | Light | Off | 13.44 | 7.19 | 6.55 | 5.29 | 4.00 | 6.11 |
-| Light | Subtle | 9.46 | 5.07 | 4.62 | 3.72 | 3.29 | 6.11 |
+| Light | Subtle | 10.31 | 5.52 | 5.03 | 4.05 | 3.43 | 6.11 |
 | Light | Rich | 8.86 | 4.74 | 4.32 | 3.48 | 3.18 | 6.11 |
 
 Primary text clears the 7:1 AAA target. Secondary text clears AA at 4.5:1. Controls clear 3:1. Light Rich has the smallest margin. These results cover the sampled colors only. Re-sample after changes to gradients, geometry or themes. The [check script](check.mjs) recalculates ratios from saved samples and checks the screenshot sizes and embedded comparisons.

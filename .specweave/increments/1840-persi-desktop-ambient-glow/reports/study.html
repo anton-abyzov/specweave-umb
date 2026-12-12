@@ -13,7 +13,7 @@ button:hover,summary:hover{background:color-mix(in srgb,currentColor 8%,transpar
 #view{--md:.5rem;--lg:.625rem;--xl:.875rem;--fg:#faf9ff;--sub:#d0ccd9;--iris:#a88cf6;--on:#1b1328;--ring:#c8b1ff;--gold:#ffd15c;--floor:#16151c;--rail:#1c1b23;--plate:#292731;--field:#928ba2;--line:#ffffff25;--edge:#ffffff38;--glint:#ffe3aa;--strength:1;--low:color-mix(in srgb,var(--fg) 7%,transparent);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace;color:var(--fg);font:400 .875rem/1.45 var(--sans);color-scheme:dark;container-type:inline-size}
 #view.light{--fg:#201d28;--sub:#4c4856;--iris:#6d4fb5;--on:#fff;--ring:#5b3ba3;--gold:#7a5800;--floor:#fcfbfa;--rail:#f7f6f8;--plate:#fff;--field:#82798e;--line:#30214024;--edge:#30214036;--glint:#f6ce80;color-scheme:light}
 #view :focus-visible{outline-color:var(--ring)}
-#shell{--amount:calc(var(--strength)*1%);display:grid;grid-template-columns:clamp(230px,22%,304px) 1fr;padding:9px;gap:8px;height:clamp(690px,62.5cqw,920px);border-radius:1.125rem;
+#shell{--amount:calc(var(--strength)*1%);display:grid;grid-template-columns:clamp(230px,22%,304px) 1fr;padding:8px;gap:8px;height:clamp(690px,62.5cqw,920px);border-radius:1.125rem;
 background:
 radial-gradient(ellipse 39% 94% at -9% -34%,transparent 46%,color-mix(in srgb,var(--iris) calc(50 * var(--amount)),transparent) 67%,transparent 76%),
 radial-gradient(ellipse 50% 65% at 91% 127%,transparent 45%,color-mix(in srgb,var(--iris) calc(62 * var(--amount)),transparent) 67%,transparent 79%),
@@ -78,6 +78,10 @@ dialog button{max-width:100%;white-space:normal}
 @container(max-width:655px){#shell:not(.hide) #toggle{display:flex}}
 .capture #tools,.capture #notes{display:none}
 .capture #shell{height:62.5cqw}
+label{min-height:32px}
+dialog input[type=search]{width:100%;border:1px solid var(--field);padding:8px 10px;border-radius:var(--md);margin:12px 0 8px}
+dialog input::placeholder{color:var(--sub)}
+#contents button{width:100%;text-align:left}
 </style>
 <div id="tools">
 <div class="group" aria-label="Compare" role="group"><button id="old" aria-pressed="false">Current</button><button id="fresh" aria-pressed="true">Proposed</button></div>
@@ -109,7 +113,7 @@ dialog button{max-width:100%;white-space:normal}
 <div class="controls"><button type="button" id="add" aria-label="Add context"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg></button><button type="button" id="model">GPT-5.4 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button><div class="sp"></div><button type="button" id="branch" class="extra"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-git-branch" aria-hidden="true"><path d="M15 6a9 9 0 0 0-9 9V3"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle></svg> <code>main</code></button><button id="send" aria-label="Preview sending message"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></button></div></form></div>
 </main>
 </div>
-<dialog id="pop" aria-labelledby="heading"><div class="flex"><b id="heading"></b><div class="sp"></div><button id="close" aria-label="Close">@X</button></div><div id="contents"></div></dialog>
+<dialog id="pop" aria-labelledby="heading"><div class="flex"><b id="heading"></b><div class="sp"></div><button id="close" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button></div><div id="contents"></div></dialog>
 </div>
 <section id="notes">
 <p id="caption"></p>
@@ -152,7 +156,7 @@ function sync(){
  for(const [id,on] of Object.entries({old:before,fresh:!before,light,dark:!light}))$(id).setAttribute('aria-pressed',on)
  $('opaque').disabled=before||locked;$('glow').disabled=before||locked||$('opaque').checked
  $('shell').classList.toggle('solid',locked||$('opaque').checked||!$('glow').selectedIndex)
- $('shell').style.setProperty('--strength',[0,.78,1][$('glow').selectedIndex])
+ $('shell').style.setProperty('--strength',[0,.55,1][$('glow').selectedIndex])
  $('caption').textContent=before?'Persi 1.1.82 · Installed renderer with sample text. The isolated profile has no provider connected.':'Proposed · '+(locked?'System contrast or transparency preferences keep the panes opaque.':'Try Subtle first. Switch to Off to judge the type and spacing alone.')+' The sample composer shows a connected account.'
 }
 for(const id of ['dark','light','fresh','old'])click(id,()=>{if(id==='dark'||id==='light')light=id==='light';else before=id==='old';sync()})
