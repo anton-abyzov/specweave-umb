@@ -1,0 +1,15 @@
+{
+  "id": "1551-installed-page-app-icons",
+  "uuid": "c2204fd3-8e2f-41e3-afd5-337c83aa47e1",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-28T19:43:51.302Z",
+  "updated": "2026-11-29T20:00:02.852Z",
+  "lastActivity": "2026-11-29T20:00:02.852Z",
+  "title": "Installed page apps get their own icon",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "1699-deduplicate-relay-thread-alerts",
+  "uuid": "f133d134-098f-4424-a2bd-275f831d5efc",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-07T06:05:34.838Z",
+  "updated": "2026-12-12T12:27:01.312Z",
+  "lastActivity": "2026-12-12T12:27:01.312Z",
+  "title": "Deduplicate relay thread alerts",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
