@@ -39,3 +39,8 @@ Opt into activity on the existing scoped, batched skill read. Inspect stored run
 - AC: AC-01, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/threadActivity.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/threadSkillUses.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/project/threadSkillUses.test.ts
 
 The current run row can change before a replacement attempt starts. Check older attempts against their recorded starts. Do not charge a never-started target with the previous model's work.
+
+### T-04 Encode the activity query's thread lists with the Effect schema
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/threadActivity.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/project/threadSkillUses.test.ts
+
+CI flagged two direct JSON encodings inside the Effect generator. Use the same module-scoped string-array codec as the existing skill query and check the server typecheck gate against the existing baseline.
