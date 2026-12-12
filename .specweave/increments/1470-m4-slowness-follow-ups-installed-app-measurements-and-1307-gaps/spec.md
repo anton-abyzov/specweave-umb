@@ -85,3 +85,15 @@ Measurements first (T-01), so the code work in T-02 targets what still misses on
 
 ### T-07 Make Windows contention and finder fixtures portable
 - AC: AC-02, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cli/heavyCheckLock.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchFinder.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/cli/heavyCheckLock.test.ts src/workspace/WorkspaceSearchFinder.test.ts
+
+### T-08 Classify the checks CLI receipt subprocess
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/providerSpawnSites.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/provider/providerSpawnSites.test.ts
+
+### T-09 Match lsof paths with Unix path rules
+- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mergedCloneSweep.ts, repositories/anton-abyzov/specwithcode/apps/server/src/scratchPrune.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/mergedCloneSweep.test.ts src/scratchPrune.test.ts
+
+### T-10 Preserve project ID types in worker summaries
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/remoteWorkerDescription.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/fleet/RemoteWorkers.test.ts
+
+### T-11 Wait for Linux search watcher events in the test
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchRefresh.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/workspace/WorkspaceSearchRefresh.test.ts
