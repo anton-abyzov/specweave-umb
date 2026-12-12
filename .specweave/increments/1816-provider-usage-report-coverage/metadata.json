@@ -5,10 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T06:38:03.522Z",
-  "updated": "2026-12-12T06:39:10.088Z",
-  "lastActivity": "2026-12-12T06:39:10.088Z",
+  "updated": "2026-12-12T06:59:27.893Z",
+  "lastActivity": "2026-12-12T06:59:27.893Z",
   "title": "Reconcile provider status and recorded usage reports",
   "project": "specweave-umb",
   "kind": "feature",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

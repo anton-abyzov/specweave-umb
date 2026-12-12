@@ -28,7 +28,7 @@ Keep billing and quota separate from measured input plus output. Never infer pas
 - AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/usage/, repositories/anton-abyzov/specwithcode/packages/contracts/src/ | Test: cd repositories/anton-abyzov/specwithcode && pnpm --dir apps/server exec vp test run src/usage/usageMachineReportCore.test.ts
 
 ### T-02 Show account and recorded coverage separately
-- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/, repositories/anton-abyzov/specwithcode/packages/shared/src/, repositories/anton-abyzov/specwithcode/apps/server/src/usage/ | Test: cd repositories/anton-abyzov/specwithcode && pnpm --dir packages/shared exec vp test run src/providerUsageReading.test.ts
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/mobile/src/features/usage/usageProviders.ts, repositories/anton-abyzov/specwithcode/apps/web/src/, repositories/anton-abyzov/specwithcode/packages/shared/src/, repositories/anton-abyzov/specwithcode/apps/server/src/usage/ | Test: cd repositories/anton-abyzov/specwithcode && pnpm --dir packages/shared exec vp test run src/providerUsageReading.test.ts
 
 ### T-03 Record reconciled evidence
 - AC: AC-03 | Files: .specweave/increments/1816-provider-usage-report-coverage/reports/ | Test: test -s .specweave/increments/1816-provider-usage-report-coverage/reports/audit.md
