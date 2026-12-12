@@ -1,0 +1,12 @@
+{
+  "id": "1813-add-provider-page",
+  "uuid": "1f017be0-945e-4ccb-8ebe-5b1c7c2b54fc",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T06:07:51.432Z",
+  "updated": "2026-12-12T06:07:51.432Z",
+  "lastActivity": "2026-12-12T06:07:51.432Z",
+  "title": "Rethink and rework this add provider page completely",
+  "project": "specweave-umb"
+}
