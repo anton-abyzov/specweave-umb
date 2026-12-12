@@ -6,3 +6,4 @@
 {"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-12T12:55:42.322Z","line":"Checking two-machine integrity and release availability"}
 {"t":"T-03","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-12T21:45:31.593Z","line":"Resuming partial files on the destination volume"}
 {"t":"T-04","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-12T21:48:31.151Z","line":"Connecting resumable transfers to Persi and Settings"}
+{"t":"T-05","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-12T21:48:53.068Z","line":"Connecting resumable transfers to Persi and Settings"}
