@@ -1,3 +1,9 @@
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T05:48:03.628Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T05:48:03.631Z","note":"session 01a268c9-79d1-7f22-897b-08420cfd8805"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T05:48:03.632Z","line":"Checking named browser links"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T05:55:29.100Z","note":"review by gemini-4-neon (google) at 47818a2645bd: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T06:00:28.075Z","note":"review by gemini-4-neon (google) at 5148003e6e31: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T06:00:56.508Z","line":"Checking explicit shell and fetch links locally"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T06:09:38.195Z","note":"review by gemini-4-neon (google) at 08bea03300d8: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T06:13:07.077Z","note":"review by gemini-4-neon (google) at 1f2f40fc3576: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T06:13:33.551Z","line":"Holding browser payment actions for the person"}
