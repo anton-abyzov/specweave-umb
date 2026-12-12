@@ -67,3 +67,8 @@ Risks: generated people drifting between shots; the Suno plan's commercial-use t
 
 ### T-07 Review page
 - AC: AC-08 | Files: .specweave/increments/1768-persi-launch-film/reports/gallery/review.html | Test: test -s .specweave/increments/1768-persi-launch-film/reports/gallery/review.html
+
+### T-08 Check the revised private cuts against the narration, footage and illustration requirements
+- AC: AC-02, AC-05, AC-07, AC-08 | Files: .specweave/increments/1768-persi-launch-film/reports/22-v5-dual-review.md | Test: test -s .specweave/increments/1768-persi-launch-film/reports/gallery/review.html
+
+Keep both cuts private. Reconcile the December 11 label direction with AC-05 and document the remaining footage and temporary narration after independent review.

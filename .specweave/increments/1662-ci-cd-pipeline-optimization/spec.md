@@ -75,3 +75,17 @@ Out:
 ### T-06 Adversarial review, merge, post-change measurement, and report
 - AC: AC-06 | Files: .specweave/increments/1662-ci-cd-pipeline-optimization/reports/ci-optimization-report.md | Test: test -s .specweave/increments/1662-ci-cd-pipeline-optimization/reports/ci-optimization-report.md
 
+### T-07 Verify the app shard and fixture fixes and measure the remaining gap
+- AC: AC-01, AC-06 | Files: .specweave/increments/1662-ci-cd-pipeline-optimization/reports/ci-optimization-report.md | Test: gh pr checks 1611 --repo anton-abyzov/specwithcode
+
+The app owner retains PR 1611. Check the Windows desktop and server failures and compare matched PRs against the original target.
+
+### T-08 Measure redundant SpecWeave deployments and comparable documentation builds
+- AC: AC-02, AC-06 | Files: repositories/anton-abyzov/specweave/.github/workflows/deploy-docs.yml, repositories/anton-abyzov/specweave/.github/workflows/docs-build.yml, repositories/anton-abyzov/specweave/.github/workflows/specwithcode-release-watch.yml, repositories/anton-abyzov/specweave/.github/workflows/test.yml | Test: gh run list --repo anton-abyzov/specweave --workflow specwithcode-release-watch.yml
+
+Separate English-only and full-locale runs. Check the current deduplication logic and count redundant deployments independently from polling frequency.
+
+### T-09 Meet the platform unit and end-to-end CI targets
+- AC: AC-04, AC-06 | Files: repositories/anton-abyzov/vskill-platform/.github/workflows/unit-tests.yml, repositories/anton-abyzov/vskill-platform/.github/workflows/0826-e2e.yml, repositories/anton-abyzov/vskill-platform/.github/workflows/0896-private-publishing.yml | Test: gh run list --repo anton-abyzov/vskill-platform --workflow unit-tests.yml
+
+Measure PR wall time, minutes by OS and billed cost separately. Preserve the exact setup cache, coverage thresholds and denominators, and the uptime probe cadence.

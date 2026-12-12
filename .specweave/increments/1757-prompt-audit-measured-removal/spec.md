@@ -62,3 +62,8 @@ Rejected: a one-shot rewrite (a secondary source reports it failed where one-at-
 
 ### T-06 Behaviour probe and result report
 - AC: AC-03, AC-05 | Files: .specweave/increments/1757-prompt-audit-measured-removal/reports/result.md | Test: grep -c "match" .specweave/increments/1757-prompt-audit-measured-removal/reports/result.md
+
+### T-07 Verify the conflict resolutions and typecheck boundary on PR 1492
+- AC: AC-07 | Files: .specweave/increments/1757-prompt-audit-measured-removal/reports/result.md | Test: gh pr checks 1492 --repo anton-abyzov/specwithcode
+
+The current owner retains the merge. Record the independent review and CI result for the resolved head alongside the regression results.
