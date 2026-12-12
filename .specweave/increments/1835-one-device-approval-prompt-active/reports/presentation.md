@@ -17,3 +17,11 @@ The activity election is per host. Its result can lag a switch or select a clien
 ## Evidence
 
 Five focused suites passed with 78 tests using synthetic data and a private test home. The cases cover remote and local prompts, identical request IDs on separate hosts, dismissal propagation, incorrect destination, input reset, expiry, focus loss, failed refresh, permission loss and remote Settings discovery. No real pairing, attachment, device code or live trust data was used. Physical device behavior remains unverified.
+
+## CI and review follow-up
+
+The web job on `6629fddac` failed the phrase catalog test because two retired labels were still translated. The same test failed locally before the fix. Commit `39f229863` removes both retired keys and translates all five new messages in eight languages.
+
+The independent review of `6629fddac` found that two lists changing together could replace the active dialog. A regression test reproduced the replacement. Commit `e57999208` keeps the same dialog while the active host has requests, resets the input separately, and re-arms an early expiry timer. The Later test also checks the destination host explicitly.
+
+All 472 tests in six focused suites passed on the updated tree, including the formerly failing catalog check and the simultaneous-update regression. The original web build passed before these follow-ups. CI and the final build are tracked separately.
