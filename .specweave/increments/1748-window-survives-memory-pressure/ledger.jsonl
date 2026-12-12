@@ -19,3 +19,4 @@
 {"t":"T-07","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:23:31.514Z","note":"The six profiles identify config pressure. Retained-thread counts and the catalog and platform polling checks still need measurements."}
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T12:27:52.177Z","note":"session 01a26a37-dc1c-73a0-995d-09b35c1866a3"}
 {"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:27:52.179Z","line":"Measuring retained threads and checking platform polls on M5"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T12:41:37.518Z","note":"review by gemini-4-neon (google) at ba0fb7341798: ship · reports/reviews/review-gemini-4-neon-5.md"}
