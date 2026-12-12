@@ -1,17 +1,19 @@
 {
   "id": "1812-race-my-sketch",
   "uuid": "9da4af50-5ea0-4a23-add7-54bc6967f4f9",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "kind": "feature",
   "priority": "P1",
   "created": "2026-12-12T06:06:26.989Z",
-  "updated": "2026-12-12T06:12:24.806Z",
-  "lastActivity": "2026-12-12T06:12:24.806Z",
+  "updated": "2026-12-12T06:22:06.462Z",
+  "lastActivity": "2026-12-12T06:22:06.462Z",
   "title": "Race My Sketch",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/persi-site"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-12T06:22:06.460Z",
+  "approvedAt": "2026-12-12T06:22:06.462Z"
 }
