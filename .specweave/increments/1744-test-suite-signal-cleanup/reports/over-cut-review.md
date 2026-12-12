@@ -2,7 +2,7 @@
 
 ## December 12, 2026 follow-up
 
-The pilot required fixes. [#1478](https://github.com/anton-abyzov/specwithcode/pull/1478) restored 20 guards after a recheck of all 449 applied pilot cuts. Six subsequent lanes had two passes each. Only joint clears were eligible for the second batch. The original cuts had samples, so the results do not establish that every deletion was safe. Three further checks for saved videos, file uploads and grant lookups are pending in [#1615](https://github.com/anton-abyzov/specwithcode/pull/1615).
+The pilot required fixes. [#1478](https://github.com/anton-abyzov/specwithcode/pull/1478) restored 20 guards after a recheck of all 449 applied pilot cuts. Six subsequent lanes had two passes each. Only joint clears were eligible for the second batch. The original cuts had samples, so the results do not establish that every deletion was safe. Three further checks for saved videos, file uploads and grant lookups merged in [#1615](https://github.com/anton-abyzov/specwithcode/pull/1615).
 
 | Lane | Rows reviewed A / B, including samples | Joint clears | Decision |
 |---|---:|---:|---|
@@ -70,6 +70,8 @@ One cut marked trivial had a real branch. `apps/web/src/components/chat/Expanded
 
 - `apps/web/src/lib/attachmentUploadQueue.test.ts` checks the actual upload header alongside the upload URL request. A correct request for a signed URL alone would miss a missing HTTP header.
 - `apps/web/src/components/settings/AccessGrantsList.test.tsx` distinguishes a failed list request from an empty list. The retained removal failure case requires a successful initial list and cannot exercise this state.
+
+[Round three](reviews/review-gemini-4-neon-3.md) cleared both additions. The full branch and main dispatches passed.
 
 The third finding concerns pre-existing panel wiring and failure handling in `PendingAccessRequestPanel`. The [coverage backlog](missing-coverage.md) tracks it. The paired-machine button states have separate coverage.
 

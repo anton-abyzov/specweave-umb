@@ -7,7 +7,7 @@
 | Server tests passed | 23,141 | 21,578 |
 | PR runs classified as flaky | 38 / 515 (7.4%) | 7 / 171 (4.1%) |
 
-[Baseline](baseline.md) and [full run on main](https://github.com/anton-abyzov/specwithcode/actions/runs/48485710302) at `9160a0de9` after all 37 original merges. Typecheck passed. The wall time fell by 299 seconds. This is a single comparison across different runner loads. The after window precedes the saved video follow-up.
+[Baseline](baseline.md) and [full run on main](https://github.com/anton-abyzov/specwithcode/actions/runs/48485710302) at `9160a0de9` after all 37 original merges. Typecheck passed. The wall time fell by 299 seconds. This is a single comparison across different runner loads. The after window precedes the three restored checks in #1615.
 
 ## Package measurements
 
@@ -52,13 +52,60 @@ The shorter window covers December 10 through December 12, 2026, ending at 7:52 
 
 ## Coverage and gates
 
-The [review ledger](over-cut-review.md) names the 35 restored guards across the shared pilot, relay and web, including two scroll rows. [#1449](https://github.com/anton-abyzov/specwithcode/pull/1449) enabled browser render coverage and [#1448](https://github.com/anton-abyzov/specwithcode/pull/1448) added audit tooling tests. [#1615](https://github.com/anton-abyzov/specwithcode/pull/1615) adds saved-video and grant-lookup cases plus an upload header assertion. All 35 focused tests, file lint and format checks passed. [Full branch run](https://github.com/anton-abyzov/specwithcode/actions/runs/48977809882) is pending. [Round three](reviews/review-gemini-4-neon-3.md) approved both additional guards at `5211f3e8f` with no findings. [Round two](reviews/review-gemini-4-neon-2.md) cleared the initial video change.
+The [review ledger](over-cut-review.md) names the 35 restored guards across the shared pilot, relay and web, including two scroll rows. [#1449](https://github.com/anton-abyzov/specwithcode/pull/1449) enabled browser render coverage and [#1448](https://github.com/anton-abyzov/specwithcode/pull/1448) added audit tooling tests. [#1615](https://github.com/anton-abyzov/specwithcode/pull/1615) adds saved-video and grant-lookup cases plus an upload header assertion. All 35 focused tests, file lint and format checks passed. [Full branch run](https://github.com/anton-abyzov/specwithcode/actions/runs/48977809882) passed 19 jobs with two skipped, including both web shards, all server shards and typecheck. [Round three](reviews/review-gemini-4-neon-3.md) approved both additional guards at `5211f3e8f` with no findings. [Round two](reviews/review-gemini-4-neon-2.md) cleared the initial video change.
 
-AC-10 remains open. Some historical dispatches were cancelled or finished after merge. Green main verifies the combined code but cannot establish pre-merge timing. No shard weights, dependency pins or CI files were changed during the follow-up. The one obsolete timing entry, `src/project/coordinatorAutoTakeover.test.ts`, predates the cleanup (#707). No 1744 deletion left a missing weighted file. The shared verification copy is in use by 1800. The unused-code check and post-follow-up main run remain outstanding.
+### Merge and verification
+
+[PR #1615](https://github.com/anton-abyzov/specwithcode/pull/1615) passed 11 PR checks with 12 skipped. The full branch run finished at 8:21 a.m. Eastern on December 12, 2026. GitHub merged the PR at 8:26 a.m. as `dbb1831cc`. All three test files match reviewed commit `5211f3e8f` byte for byte. [Checks on the merge](https://github.com/anton-abyzov/specwithcode/actions/runs/48979670457) passed 19 jobs with two skipped, including typecheck and the six server shards, in 15 min 12 s.
+
+AC-10 remains open. Eight original branches (#1468, #1469, #1470, #1473, #1481, #1482, #1484 and #1485) show a successful dispatch updated after merge. The retrieved history lacks a successful final-head dispatch for #1465, #1471, #1472 and #1495. A later green run cannot prove pre-merge timing.
+
+The [#1465 dispatch](https://github.com/anton-abyzov/specwithcode/actions/runs/48428932617) and [#1495 dispatch](https://github.com/anton-abyzov/specwithcode/actions/runs/48453988587) were cancelled. For #1472 GitHub returned only a [successful PR run](https://github.com/anton-abyzov/specwithcode/actions/runs/48442346823) at the final head. The [#1471 dispatch](https://github.com/anton-abyzov/specwithcode/actions/runs/48418087032/job/148728751544) failed on two server tests. Both are present and passed in the [merged server run](https://github.com/anton-abyzov/specwithcode/actions/runs/48979670457/job/150649429939). The historical failures were
+
+```text
+src/orchestration-v2/ThreadLaunchService.test.ts > creates a worktree set: one folder, each repository at its path, one branch: AssertionError: Condition was not reached before timeout.
+src/orchestration-v2/ThreadLaunchService.test.ts > starts a thread that names no repository in its own empty folder: AssertionError: Condition was not reached before timeout.
+```
+
+The pilot report for #1454 attributes both runs to `3f097af96`. GitHub records the [PR run](https://github.com/anton-abyzov/specwithcode/actions/runs/48408158081) on that SHA and the [full dispatch](https://github.com/anton-abyzov/specwithcode/actions/runs/48402003631) on `2a993d8bd`. Both commits have Git tree `61e554878e145a13f34860d224bcd01b057e70fc`.
+
+### Unused code and scope
+
+`knip:check` exited 1. The files and dependencies stage reported the same 18 unused files on the base `8b679abc8` and PR head `5211f3e8f` under Node 22.20.0. The export stage normally short-circuits. Running it separately at the default heap limit exhausted memory on both commits. The larger-heap comparison is queued at the M5 verification gate. This comparison isolates #1615. It does not certify that earlier cleanup PRs introduced no unused code.
+
+The [server-b handoff](lane-server-b.md) listed six exports to investigate. At the merge, `scripts/studio-brand-audit.mjs` imports both provider constants. The orchestrator toolkit still uses `ThreadUpdateTool` internally. `makeStandbyWatch`, `mergeProviderSnapshots` and `selectProvidersByKind` had no other tracked references. Removing production helpers is outside the test cleanup. The follow-up did not suppress findings, adjust weights or change dependencies. The single stale weight for `src/project/coordinatorAutoTakeover.test.ts` predates the cleanup (#707). No deleted test path was found in the Knip configuration.
+
+[Coverage follow-ups](missing-coverage.md) and the [server-b list](missing-coverage-server-b.md) include pre-existing gaps outside the three restored checks. In particular, the access prompt button states are covered, while the parent panel wiring and answer error path remain open. Nineteen suggested server-a trims were deliberately retained. See [the review](over-cut-review.md).
+
+### Reproducing the unused-file result
+
+The files stage identified these same paths on both commits. Paths are relative to `repositories/anton-abyzov/specwithcode`.
+
+```text
+Unused files (18)
+apps/chrome-extension/scripts/pair-page-check.mjs
+apps/desktop/tests/quick-entry/check.mjs
+apps/desktop/tests/snapshot-quality/check.mjs
+apps/desktop/tests/snapshot-quality/electron.cjs
+apps/server/integration/fixtures/loadBenchFixture.ts
+apps/server/integration/loadBenchSeed.ts
+apps/server/scripts/folder-transfer-acceptance.ts
+apps/server/scripts/folder-transfer-consolidation.ts
+apps/server/scripts/skill-authoring-rpc-check.mjs
+apps/server/scripts/skills-attention-report.ts
+apps/server/src/htmlRender/artifact-libs/motion-deck-audio.js
+apps/server/src/htmlRender/artifact-libs/motion-deck-fx.js
+apps/server/src/htmlRender/artifact-libs/motion-deck-world.js
+apps/server/src/htmlRender/artifact-libs/motion-deck.js
+apps/server/src/orchestration-v2/builtInProviderAdapterDrivers.ts
+apps/server/src/project/PersonalAssistantMigration.ts
+apps/server/src/provider/Drivers/AntigravityUsageFixture.mjs
+scripts/studio-toolchain/bootstrap-pnpmfile.cjs
+```
 
 ## Original pull requests
 
-The table matches successful full dispatches by exact PR head. Timing uses the recorded run update and merge times. A dash means no matching green dispatch in the retrieved history. Tooling and documentation rows are included for traceability.
+The table matches successful full dispatches by exact PR head, with the identical-tree pilot marked separately. Timing uses the recorded run update and merge times. A dash means no matching green dispatch in the retrieved history. Tooling and documentation rows are included for traceability.
 
 | PR | Change | Full dispatch |
 |---|---|---|
@@ -67,7 +114,7 @@ The table matches successful full dispatches by exact PR head. Timing uses the r
 | [#1449](https://github.com/anton-abyzov/specwithcode/pull/1449) | run the real-browser render tests in CI | [48392560581](https://github.com/anton-abyzov/specwithcode/actions/runs/48392560581) before |
 | [#1450](https://github.com/anton-abyzov/specwithcode/pull/1450) | advisory test growth note on pull requests | – |
 | [#1452](https://github.com/anton-abyzov/specwithcode/pull/1452) | lint rules against sleeps, wall clocks, timeouts, polling and bare skips in tests | – |
-| [#1454](https://github.com/anton-abyzov/specwithcode/pull/1454) | cut low-signal tests in packages/shared (pilot) | – |
+| [#1454](https://github.com/anton-abyzov/specwithcode/pull/1454) | cut low-signal tests in packages/shared (pilot) | [48402003631](https://github.com/anton-abyzov/specwithcode/actions/runs/48402003631) before, identical tree |
 | [#1455](https://github.com/anton-abyzov/specwithcode/pull/1455) | flaky tests wait on events, not clocks | [48398870484](https://github.com/anton-abyzov/specwithcode/actions/runs/48398870484) before |
 | [#1457](https://github.com/anton-abyzov/specwithcode/pull/1457) | remove proof harnesses that nothing runs | [48415911583](https://github.com/anton-abyzov/specwithcode/actions/runs/48415911583) before |
 | [#1463](https://github.com/anton-abyzov/specwithcode/pull/1463) | purge low-signal tests in server project | [48418125247](https://github.com/anton-abyzov/specwithcode/actions/runs/48418125247) before |
