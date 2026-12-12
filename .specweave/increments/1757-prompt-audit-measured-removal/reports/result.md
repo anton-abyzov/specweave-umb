@@ -7,7 +7,19 @@ pull_request: https://github.com/anton-abyzov/specwithcode/pull/1492
 
 # 1757 result: measured prompt audit
 
-## Before and after
+## Conflict resolution on December 12, 2026
+
+| Measured with the same 38 layers | Characters |
+| --- | ---: |
+| Main at `6d9ee5c3f` | 294,180 |
+| [PR #1492](https://github.com/anton-abyzov/specwithcode/pull/1492) at `51ddfebd4` | 292,387 |
+| Reduction | 1,793 |
+
+Both measurements count Slack and the document, form and whiteboard tools. The original audit below used 34 layers. The comparison loaded the same measurement code with the changed source modules from each revision. The `delegate_task` description is now 2,171 characters.
+
+The first independent review found seven console diagnostics, missing parameter descriptions and six uncounted office tools. The CLI now writes to the standard streams. Regression tests inspect the published fields and enumerate all eight office tools. All 324 focused tests passed across ten files. The PR has no workflow changes.
+
+## Original audit
 
 ```mermaid
 flowchart LR
@@ -128,3 +140,11 @@ On the rule itself (agreed: keep for now): the measure exists now, so the questi
 - Related server, contracts and shared tests: 6,355 passed in the worktree. `OpenCodeServerLedger.test.ts` "records a group whose spawned wrapper already exited" timed out on M5 twice; it imports none of the changed files. CI decides.
 - `tsc --noEmit`: no errors in `packages/contracts` and `packages/shared`; no errors in changed files in `apps/server`.
 - Not done: a recheck on Gemini 4 Neon or GPT-6-Astra as test subjects. The cross-family review of the pull request is the only non-Claude read.
+
+## T-07 verification on December 12, 2026
+
+[PR #1492](https://github.com/anton-abyzov/specwithcode/pull/1492) merged at [`1674c8614`](https://github.com/anton-abyzov/specwithcode/commit/1674c8614bb58d6df31c3bd8cca2bd462cdac345). The reviewed commit `51ddfebd49fa8573f895512ccb26f33a94f02056` is an ancestor. The merge left the workflow from increment 1662 unchanged compared with its first parent.
+
+Gemini 4 Neon on Antigravity reviewed the five resolved conflicts and follow-up fixes. [Round one](reviews/review-gemini-4-neon-1.md) raised four findings. [Round two](reviews/review-gemini-4-neon-2.md) cleared all four. The CLI entry point loads the typed server command at runtime so the scripts project does not compile the server.
+
+[Typecheck](https://github.com/anton-abyzov/specwithcode/actions/runs/48975521652/job/150636181546) and [PR Gate](https://github.com/anton-abyzov/specwithcode/actions/runs/48975521652/job/150640115300) passed. The [T-07 check log](task-T-07.txt) records 18 passes and nine skips. [SpecWeave verification](verify.md) passed all seven tasks and seven acceptance criteria. The verifier used the clean PR worktree for GitHub proof because the shared app checkout was on an earlier commit.
