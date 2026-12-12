@@ -90,3 +90,5 @@
 {"t":"T-13","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:53:46.303Z","evidence":"D-17 was recorded in 31232a2ed. All 394 Swift gate checks passed with simulated input facts, including lock refusal. At 9b7f483f4, 571 tests passed across the desktop, web and server screen sharing suites.\nHEAD af1c9d622"}
 {"t":"T-14","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:54:04.404Z"}
 {"t":"T-14","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T12:54:05.520Z","note":"The signed Mac shortcut capture and auto-hidden Dock need an approved live control session."}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-12T13:04:25.212Z","note":"review by gemini-4-neon (google) at 9b7f483f448a: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-07","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T13:04:42.843Z","note":"The current security review found no blockers, but it cannot establish the required review before merge."}

@@ -29,3 +29,11 @@ The desktop, web and server screen sharing directories, the native control direc
 | T-14 | On an approved pair, confirm signed shortcut capture, release of held keys and the auto-hidden Dock without changing its setting. |
 
 On m1, only the owner can enable sharing or approve control separately if needed. A view grant never permits control. The earlier reviews for AC-16 and AC-54 used substitutions. A current review cannot change who reviewed before merge.
+
+## Independent security review
+
+[Gemini 4 Neon on Antigravity](studio://thread/thread%3Adelegated-task%3Acommand%253Amcp%253Ab1cdfa19-52f9-4ef5-b16e-929083b39564%253Adelegate-task%253A1519-standalone-merged-review-9b7f483f4) returned **ship** on `9b7f483f448a7d3a5ba77c75fb524560b895eceb`. Copilot usage was full. The expanded rerun on the assigned commit passed 669 tests in 49 files, including the update quit guard, channel, device and window authentication suites. This count includes the 571 tests above. The reviewer reported that the package manager populated local dependencies and restored the lockfile. The tracked app tree is clean.
+
+I confirmed two nonblocking recovery paths in the desktop updater. After losing ownership, a stopped install can restart backends during a retry. An interrupted install can clear a later attempt's reservation. The review rates these medium and low respectively. Neither path grants screen access. They fall outside the files assigned to 1519. Neither race was reproduced against a live updater.
+
+The board has 10 completed tasks, four blocked and no skips. T-05, T-10 and T-14 need the owner evidence above. T-07 remains blocked because AC-16 concerns the original review before merge. The current track permits Antigravity. The increment's older policy names Copilot and the CLI did not accept the new review for closure. No override was applied.
