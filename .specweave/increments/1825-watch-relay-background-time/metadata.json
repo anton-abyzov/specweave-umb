@@ -1,12 +1,12 @@
 {
   "id": "1825-watch-relay-background-time",
   "uuid": "0c7208f6-4f1a-46cd-9287-7ef9a696dd0e",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T09:24:05.945Z",
-  "updated": "2026-12-12T09:50:38.814Z",
-  "lastActivity": "2026-12-12T09:50:38.814Z",
+  "updated": "2026-12-12T10:16:20.015Z",
+  "lastActivity": "2026-12-12T10:16:20.015Z",
   "title": "Remove silent playback from Watch live conversations",
   "project": "specweave-umb",
   "previousIds": [
@@ -16,5 +16,7 @@
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-12T10:16:20.012Z",
+  "approvedAt": "2026-12-12T10:16:20.015Z"
 }

@@ -12,3 +12,5 @@
 {"t":"T-04","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-12T09:46:48.228Z"}
 {"t":"T-04","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-12T09:46:48.229Z","evidence":"ee7415c30 waits for startup refresh. Delayed status reproduced 6 failures and 15 assertions before, 12/12 passed after. Widths filter 94 passed.\nHEAD b3ef4cf3fc","link":"https://github.com/anton-abyzov/specwithcode/pull/1600"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-12T09:50:38.814Z","note":"review by gemini-4-neon (google) at ee7415c303a1: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-12T10:16:20.012Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-12T10:16:20.015Z","status":"completed"}
