@@ -1,37 +1,36 @@
-# Per-thread models, adversarial reviews and skills
+# 1830 Per-thread models, adversarial reviews and skills
 
 ## Problem
 
-Per-thread models, adversarial reviews and skills
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+A thread's current selection can hide the models that ran earlier. A requested reviewer can fail before starting. People want to see who worked, who reviewed and which skills ran, and use the same facts in later reports.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Show one summary in the desktop and web thread header. Include delegated work, explicitly linked reviews and recorded fallback runs. Preserve the existing skills detail. Exclude billing, migration, a new report builder and changes to review policy.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Recorded runs identify providers, models and counts for the thread and its workers. Started fallback turns count, while queued selections, pre-start failures and unused preferences do not.
+- [ ] AC-02: Reviews linked by reviewOf or delegation appear once under adversarial review, even after renaming. A review is never its own implementation. Family attribution uses recorded models and never certifies a verdict.
+- [ ] AC-03: Reports can reuse typed per-thread results with source identities. Missing or partial records differ from an observed empty history. Existing skill callers remain compatible.
+- [ ] AC-04: One header control shows models, reviews and skills. Confirmed uses and file reads stay distinct, with graceful empty and unavailable states.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Opt into activity on the existing scoped, batched skill read. Inspect stored run and thread projections only when requested. Follow project-local review links and the worker tree, deduplicate by thread and retain counts by model and provider. Reuse 1418 review markers and family normalization. Exercise the read with an in-memory database and the existing headless menu fixture.
 
 ## Decisions
 
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+### Defaulted
+
+- D-01: Expand the existing skills popover so the header needs no additional button.
+- D-02: Report evidence of model use, independent of whether a review approved a commit. Use thread links, never an increment number alone.
+- D-03: Older servers can return only the existing skill detail. Keep unknown history explicit.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Read recorded models and review links with the skill summary
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/threadSkillUses.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/threadSkillUses.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/threadActivity.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/threadSkillUses.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/project/threadSkillUses.test.ts src/review/reviewRounds.test.ts
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Show the activity in the header and verify the menu
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/SkillsUsedMenu.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ThreadActivityModels.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/skills-used/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/skills-used/verify.mjs, repositories/anton-abyzov/specwithcode/docs/studio/adversarial-review.md, repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/chat/SkillsUsedMenu.logic.test.ts src/designTokens.guard.test.ts

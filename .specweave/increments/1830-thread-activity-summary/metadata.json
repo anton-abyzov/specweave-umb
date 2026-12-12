@@ -8,5 +8,6 @@
   "updated": "2026-12-12T17:17:47.418Z",
   "lastActivity": "2026-12-12T17:17:47.418Z",
   "title": "Per-thread models, adversarial reviews and skills",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
