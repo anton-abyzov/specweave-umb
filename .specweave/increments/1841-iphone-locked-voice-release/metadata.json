@@ -1,0 +1,16 @@
+{
+  "id": "1841-iphone-locked-voice-release",
+  "uuid": "271d9876-08e4-48ea-b723-caa5f612502e",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T21:41:21.250Z",
+  "updated": "2026-12-12T21:51:22.402Z",
+  "lastActivity": "2026-12-12T21:51:22.402Z",
+  "title": "Release an iPhone update for Talk while locked",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
