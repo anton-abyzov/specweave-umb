@@ -38,3 +38,6 @@ Use WatchConnectivity messages and finite UIKit task time, close on expiry, pres
 
 ### T-03 Address settings accuracy and background transitions from review
 - AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/ios/App/WatchLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/VoiceSettings.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Settings/GlobalSettingsSheet.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/WatchLiveRelayTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter 'WatchLiveRelay|VoiceSettings'
+
+### T-04 Make the iOS width gate deterministic
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/PhoneRemovalEngineTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter 'LayoutClassTests|ChatKindTests|ConnectTests|ConnectEngineTests|PhoneRemoval|NotificationReconcileTests|DeliveredNotificationsTests'

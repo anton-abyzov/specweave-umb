@@ -8,3 +8,6 @@
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-12T09:35:51.622Z","note":"review by gemini-4-neon (google) at 6a9568af091a: ship · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"T-03","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-12T09:37:45.050Z"}
 {"t":"T-03","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-12T09:37:45.051Z","evidence":"b47481c9d: 152 Swift tests, including duplicate suspension response. Xcode device build passed. Verified all four signatures and device membership.\nHEAD f9f91c714f","link":"https://github.com/anton-abyzov/specwithcode/pull/1600"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-12T09:40:28.666Z","note":"review by gemini-4-neon (google) at b47481c9da91: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-04","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-12T09:46:48.228Z"}
+{"t":"T-04","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-12T09:46:48.229Z","evidence":"ee7415c30 waits for startup refresh. Delayed status reproduced 6 failures and 15 assertions before, 12/12 passed after. Widths filter 94 passed.\nHEAD b3ef4cf3fc","link":"https://github.com/anton-abyzov/specwithcode/pull/1600"}
