@@ -88,7 +88,7 @@ The CLI part (AC-03) is in `repositories/anton-abyzov/specweave/src/core/review/
 A `delegate_task` review and the closer start nothing when a ship verdict by another family is recorded at the current content, whoever asks, and the card shows a round after fixes as the same review's second round. The automatic trigger's side of this is T-03.
 
 ### T-07 `specweave review` never falls back to the author's family silently
-- AC: AC-03 | Files: repositories/anton-abyzov/specweave/src/core/review/reviewer.ts | Test: npm --prefix repositories/anton-abyzov/specweave run test:unit:fast
+- AC: AC-03 | Files: repositories/anton-abyzov/specweave/src/core/review/reviewer.ts, repositories/anton-abyzov/specweave/src/cli/commands/review.ts, repositories/anton-abyzov/specweave/tests/unit/review/review.test.ts | Test: npm --prefix repositories/anton-abyzov/specweave run test:unit:fast
 
 Reproduce the `gpt-6.1-sol` refusal on a ChatGPT sign-in first and say in the report whether it affects every ChatGPT sign-in or an account at its limit.
 
