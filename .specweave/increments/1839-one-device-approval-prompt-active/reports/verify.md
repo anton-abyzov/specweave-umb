@@ -1,4 +1,4 @@
-# Verify — 1835-one-device-approval-prompt-active
+# Verify — 1839-one-device-approval-prompt-active
 
 PASS · 2026-12-12T20:51:18.888Z · commands from config testing.commands
 
