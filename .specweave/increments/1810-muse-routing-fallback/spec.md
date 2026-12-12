@@ -10,9 +10,9 @@ Fix automatic worker routing, Muse discovery and turn failures. Preserve configu
 
 ## Acceptance Criteria
 
-- [ ] AC-01: New workers skip active open failures and usage holds and reconsider expired holds.
-- [ ] AC-02: Accounts without a plan cannot advertise Muse subscription access. Keep eligible cold starts and API isolation.
-- [ ] AC-03: Muse credit and plan refusals enter usage-limit fallback. Unrelated errors stay ordinary failures.
+- [x] AC-01: New workers skip active open failures and usage holds and reconsider expired holds.
+- [x] AC-02: Accounts without a plan cannot advertise Muse subscription access. Keep eligible cold starts and API isolation.
+- [x] AC-03: Muse credit and plan refusals enter usage-limit fallback. Unrelated errors stay ordinary failures.
 
 ## Approach
 
