@@ -1,37 +1,42 @@
-# Safety check for agents’ links and payments
+# 1811 Safety check for agents’ links and payments
 
 ## Problem
 
-Safety check for agents’ links and payments
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+A person needs to know what Persi checked before a browser action and retain control over payments.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Local checks for named browser links, Claude Code shell and fetch calls, and browser payment actions. Reuse the existing upload and cloud action guards. No external lookup, spending, screen control changes or release request.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Chrome and preview open and navigate report link form, including host lookalikes, credentials and HTTP, without claiming reputation or echoing credentials in the verdict.
+- [ ] AC-02: Protected uploads and cloud action holds still pass their regression checks.
+- [ ] AC-03: Claude Code checks explicit links and identifies installs before Bash and WebFetch across modes, denies on check failure and preserves existing restrictions.
+- [ ] AC-04: A recognised checkout or unreadable page holds click, type, press and evaluate in both browser toolkits for a person. Show site, amount and payee when available and leave card entry to the person.
+- [ ] AC-05: Agents and automatic answers cannot confirm payment cards. Page snapshots and card details stay out of the approval record.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Deliver three sequential PRs. Reuse the shared URL parser, compose Claude pre-tool hooks, then use thread questions with person-only provenance for browser payments. Run focused tests and a server build per change.
 
 ## Decisions
 
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+- Defaulted to the existing destination and file controls, and explicit unknown labels for missing payment facts. Recognition cannot cover every page or runtime-generated URL.
+
+## Review
+
+- Reviewer: gemini (Gemini 4 Neon)
+- Depth: deep
+- Required: yes
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Report named browser links and verify existing guards
+- AC: AC-01, AC-02 | Files: apps/server/src/mcp/toolkits/chrome/handlers.ts, apps/server/src/mcp/toolkits/chrome/handlers.test.ts, apps/server/src/mcp/toolkits/preview/handlers.ts, apps/server/src/mcp/toolkits/preview/handlers.test.ts, apps/server/src/safety/linkForm.ts, apps/server/src/safety/linkForm.test.ts, packages/contracts/src/browserExtension.ts, packages/contracts/src/previewAutomation.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/safety/linkForm.test.ts apps/server/src/mcp/toolkits/chrome/handlers.test.ts apps/server/src/mcp/toolkits/preview/handlers.test.ts apps/server/src/preview/previewEgressProxy.test.ts apps/server/src/browserExtension/chromeTools.test.ts
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Check Claude shell and fetch requests
+- AC: AC-03 | Files: apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts, apps/server/src/orchestration-v2/Adapters/ClaudeSafetyHook.ts, apps/server/src/orchestration-v2/Adapters/ClaudeSafetyHook.test.ts | Test: node node_modules/vite-plus/bin/vp test run ClaudeSafetyHook.test.ts ClaudeNoShellHook.test.ts
+
+### T-03 Hold payment actions for the person
+- AC: AC-04, AC-05 | Files: apps/server/src/mcp/toolkits/chrome/handlers.ts, apps/server/src/mcp/toolkits/chrome/handlers.test.ts, apps/server/src/mcp/toolkits/preview/handlers.ts, apps/server/src/mcp/toolkits/preview/handlers.test.ts, apps/server/src/mcp/toolkits/preview/tools.ts, apps/server/src/mcp/toolkits/paymentApproval.ts, apps/server/src/mcp/toolkits/paymentApproval.test.ts, apps/server/src/mcp/toolkits/thread/handlers.ts, packages/contracts/src/cardAnswerProvenance.ts, apps/server/src/mcp/toolkits/core.test.ts | Test: node node_modules/vite-plus/bin/vp test run paymentApproval.test.ts apps/server/src/mcp/toolkits/chrome/handlers.test.ts apps/server/src/mcp/toolkits/preview/handlers.test.ts apps/server/src/mcp/toolkits/core.test.ts

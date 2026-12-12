@@ -1,12 +1,13 @@
 {
   "id": "1811-agent-link-payment-safety",
   "uuid": "7a44fd19-0f65-4311-8989-56f5e755d673",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T05:46:26.926Z",
-  "updated": "2026-12-12T05:46:26.926Z",
-  "lastActivity": "2026-12-12T05:46:26.926Z",
+  "updated": "2026-12-12T05:48:03.632Z",
+  "lastActivity": "2026-12-12T05:48:03.632Z",
   "title": "Safety check for agents’ links and payments",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
