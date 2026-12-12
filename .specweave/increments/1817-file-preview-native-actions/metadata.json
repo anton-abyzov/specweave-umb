@@ -5,10 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T06:56:53.317Z",
-  "updated": "2026-12-12T06:57:26.851Z",
-  "lastActivity": "2026-12-12T06:57:26.851Z",
+  "updated": "2026-12-12T07:01:30.589Z",
+  "lastActivity": "2026-12-12T07:01:30.589Z",
   "title": "Fix Open in default app and Reveal in Finder for file previews",
   "project": "specweave-umb",
   "kind": "fix",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
