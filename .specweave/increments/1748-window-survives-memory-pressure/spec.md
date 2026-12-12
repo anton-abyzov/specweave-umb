@@ -4,7 +4,7 @@
 
 On M5 the main window goes white and reloads by itself: 60 main-window `render-process-gone` records (reason `crashed`, exit code 5) between December 8 and December 9, 2:38 PM EST, about every 25 to 50 minutes. Every crash report is a V8 out-of-memory abort while the window saves its cache (`JSON.stringify` of the shell snapshot, or reading the stored copy back to compare). The window reaches about 4 GB within 3 minutes of loading and then moves between 3.3 and 6.5 GB, so it runs at the V8 heap limit and one large allocation ends it.
 
-Evidence: `~/.specwithcode/userdata/logs/renderer-history.ndjson*` on M5, `~/.specwithcode/m5/scratch/2026-12-09-renderer-reload/` (crash reports, symbolicated stacks), report `.specweave/reports/threads/2026-12-09-window-goes-white-reloads-m5-92d41c-22c3b4.md`. What holds the 4 GB is not known yet: the recorder from 1734 is in 1.1.66, which M5 has not received.
+Evidence: `~/.specwithcode/userdata/logs/renderer-history.ndjson*` on M5, `~/.specwithcode/m5/scratch/2026-12-09-renderer-reload/` (crash reports, symbolicated stacks), report `.specweave/reports/threads/2026-12-09-window-goes-white-reloads-m5-92d41c-22c3b4.md`. What holds the memory: thread projections from `orchestration.subscribeThread`, held per thread by the client thread state; see `reports/m5-confirmation.md`.
 
 ## Scope
 
@@ -48,3 +48,19 @@ Gemini 4 Neon only (Copilot first, then Gemini CLI). No GPT reviewer.
 
 ### T-03 Confirm on M5 and act on the heap profile
 - AC: AC-04 | Files: .specweave/increments/1748-window-survives-memory-pressure/reports/m5-confirmation.md | Test: grep -c render-process-gone ~/.specwithcode/userdata/logs/renderer-history.ndjson
+
+### T-04 Desktop bridge reads stop blocking the window on every poll
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/coalescedRead.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/coalescedRead.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/coalescedRead.test.ts
+
+### T-05 Running threads held open are capped
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/state/threads.ts, repositories/anton-abyzov/specwithcode/apps/web/src/state/threads.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/state/threads.test.ts
+
+### T-06 Identify the remaining heap pressure and track the config fix
+- AC: AC-04 | Files: to be planned in a new increment | Test: a heap profile or retained-thread count from M5 on a build with #1453 and #1509
+- Increment 1805 covers the provider status buffers, redundant config broadcasts and repeated notification parsing.
+
+### T-07 Measure retained threads and reduce catalog and platform polling
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/state/threads.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts | Test: Compare retained-thread counts and catalog and platform calls per minute before and after the change on M5.
+- Split the remaining heap between the resume cache, kept pages and running threads with a retained-thread count in the window's telemetry; the sampling profile cannot name retainers.
+- Cache connection catalog reads behind a catalog-changed push (~300/min async IPC); find why the platform poll runs two passes per tick.
+- Confirm the notification cache in increment 1805 avoids re-parsing unchanged localStorage values.

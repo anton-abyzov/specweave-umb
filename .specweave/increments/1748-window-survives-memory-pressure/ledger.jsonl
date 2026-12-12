@@ -1,0 +1,19 @@
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T20:21:32.160Z","note":"review by gemini-4-neon (google) at 396e849c0c33: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-10T01:19:12.177Z","note":"review by gemini-4-neon (google) at cff808dfb3fc: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-10T02:06:02.673Z","note":"review by gemini-4-neon (google) at 342ef97a0005: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-10T17:29:37.262Z","note":"review by gemini-4-neon (google) at 4cca410cb334: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T09:20:30.952Z","note":"session 01a26986-7460-7352-ab17-a24cc7165838"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:20:30.954Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:20:30.957Z","evidence":"PR #1453 merged at 4f8ad3234. Cache pressure and storage regression tests shipped. 13 checks passed, Gemini round 3 ship, tag v1.1.79 contains the merge.\nHEAD 5b6e2f681","link":"https://github.com/anton-abyzov/specwithcode/pull/1453"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:20:43.941Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:20:43.943Z","evidence":"PR #1453 at 4f8ad3234. Same-build cursor resume and fallback paths covered by 126 passing connection and shell tests. 13 CI checks passed. Included in v1.1.79.\nHEAD 5b6e2f681","link":"https://github.com/anton-abyzov/specwithcode/pull/1453"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:20:46.576Z"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:20:46.578Z","evidence":"AC-04 profile path. M5 profiles and the December 11 reload report identify server config retention. T-06 and increment 1805 cover the residual cause. This does not claim a crash-free session.\nHEAD 5b6e2f681","link":"https://github.com/anton-abyzov/specwithcode/pull/1567"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:20:49.670Z"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:20:49.673Z","evidence":"PR #1509 at 984013995. Coalesced desktop reads passed 3 tests in the Gemini ship review. 13 CI checks passed. Included in v1.1.79.\nHEAD 5b6e2f681","link":"https://github.com/anton-abyzov/specwithcode/pull/1509"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:20:54.294Z"}
+{"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:20:54.297Z","evidence":"PR #1509 at 984013995. Thread retention cap tested in the threads suite during the Gemini ship review. 13 CI checks passed. Included in v1.1.79.\nHEAD 5b6e2f681","link":"https://github.com/anton-abyzov/specwithcode/pull/1509"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:20:57.052Z"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:20:57.055Z","evidence":"Six M5 profiles on the later builds attributed 87% to 96% of live renderer heap to provider status data. Increment 1805 bounded buffers and cut redundant broadcasts. Merged cc15887a4 and bc55639b3. Activation is tracked separately.\nHEAD 5b6e2f681","link":"https://github.com/anton-abyzov/specwithcode/pull/1567"}
+{"t":"T-06","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:21:08.295Z","note":"The profiles explain config retention, but the retained-thread split, catalog caching and duplicate polling checks remain open."}
+{"t":"T-07","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:23:31.514Z","note":"The six profiles identify config pressure. Retained-thread counts and the catalog and platform polling checks still need measurements."}
