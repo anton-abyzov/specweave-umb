@@ -29,3 +29,9 @@ All 472 tests in six focused suites passed on the updated tree, including the fo
 ## Merge
 
 [PR 1621](https://github.com/anton-abyzov/specwithcode/pull/1621) merged on December 12, 2026 as `a9fa6aa634f3f0ba2ed80cc2fc9a57cada36661d`. GitHub reported 12 passing checks and 12 skipped on `e57999208`. Both web jobs and the typecheck passed. The server job was skipped for this web change. The scheduled app release follows the merge.
+
+## Final verification
+
+SpecWeave passed all five configured commands on December 12, 2026. All three tasks and both acceptance criteria passed. The first run reached the 20-minute limit. The file watcher test that timed out passed in isolation and in the full retry. With a longer outer timeout, all six server shards finished in 3,291 seconds with zero failures. The other app checks used the [green CI result](https://github.com/anton-abyzov/specwithcode/actions/runs/49015194920) for `e57999208`. The files changed by this PR are identical on the squash merge `a9fa6aa63`.
+
+The shared umbrella verification copy had unrelated edits. Verification ran under the Persi checks gate using the clean app verification copy and links to the assigned worktree's original SpecWeave configuration, increment, scripts and tests. No verification rules were changed.
