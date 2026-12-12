@@ -1,12 +1,17 @@
 {
   "id": "1810-muse-routing-fallback",
   "uuid": "bf35bd96-be43-4f13-b557-7abdab516f96",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T05:37:56.664Z",
-  "updated": "2026-12-12T05:37:56.664Z",
-  "lastActivity": "2026-12-12T05:37:56.664Z",
+  "updated": "2026-12-12T05:40:34.167Z",
+  "lastActivity": "2026-12-12T05:40:34.167Z",
   "title": "Skip unavailable Muse accounts during routing",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

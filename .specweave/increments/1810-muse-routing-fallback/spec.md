@@ -2,36 +2,27 @@
 
 ## Problem
 
-Skip unavailable Muse accounts during routing
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+A signed-in account without access can cost each new Daily thread two failed opens and about 28 seconds. A billing refusal can also stop a running turn.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Fix automatic worker routing, Muse discovery and turn failures. Preserve configured tracks, settings and billing choices.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: New workers skip active open failures and usage holds and reconsider expired holds.
+- [ ] AC-02: Accounts without a plan cannot advertise Muse subscription access. Keep eligible cold starts and API isolation.
+- [ ] AC-03: Muse credit and plan refusals enter usage-limit fallback. Unrelated errors stay ordinary failures.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Reuse heldInstances, filter the provider model list before lane selection and classify provider refusals at the adapter boundary. Verify focused tests, builds, review and required CI.
 
 ## Decisions
 
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Keep Muse on Daily. Use the CLI account read to distinguish subscription access from a cached catalog. Keep runtime catalog checks for cold subscribed hosts.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
-
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-01 Route past unavailable Muse accounts and handle refusals
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/TaskRouting.ts, project/TaskRouting.test.ts, provider/Drivers/MuseDriver.ts, provider/Drivers/MuseDriver.account.test.ts, provider/muse/MuseAccount.ts, provider/muse/MuseAccount.test.ts, provider/muse/MuseDiscovery.ts, provider/muse/MuseDiscovery.test.ts, provider/muse/museTurnFailure.ts, provider/muse/museTurnFailure.test.ts | Test: node node_modules/vite-plus/bin/vp test run MuseDriver.account.test.ts TaskRouting.test.ts MuseDiscovery.test.ts MuseAccount.test.ts museTurnFailure.test.ts modelLanes.test.ts
