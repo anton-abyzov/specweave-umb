@@ -1,12 +1,16 @@
 {
   "id": "1819-advisor-gateway-failure-fallback",
   "uuid": "11b6ac27-2b51-4e47-a417-a8412447bc0a",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T07:22:01.608Z",
-  "updated": "2026-12-12T07:22:01.608Z",
-  "lastActivity": "2026-12-12T07:22:01.608Z",
+  "updated": "2026-12-12T07:23:01.934Z",
+  "lastActivity": "2026-12-12T07:23:01.934Z",
   "title": "Advisor gateway failure fallback",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
