@@ -25,3 +25,7 @@ The web job on `6629fddac` failed the phrase catalog test because two retired la
 The independent review of `6629fddac` found that two lists changing together could replace the active dialog. A regression test reproduced the replacement. Commit `e57999208` keeps the same dialog while the active host has requests, resets the input separately, and re-arms an early expiry timer. The Later test also checks the destination host explicitly.
 
 All 472 tests in six focused suites passed on the updated tree, including the formerly failing catalog check and the simultaneous-update regression. The final production web build on `e57999208` exited 0 in 2 minutes 50 seconds. The command was `node ../../node_modules/vite-plus/bin/vp build` in the app’s `apps/web` directory with a private test home.
+
+## Merge
+
+[PR 1621](https://github.com/anton-abyzov/specwithcode/pull/1621) merged on December 12, 2026 as `a9fa6aa634f3f0ba2ed80cc2fc9a57cada36661d`. GitHub reported 12 passing checks and 12 skipped on `e57999208`. Both web jobs and the typecheck passed. The server job was skipped for this web change. The scheduled app release follows the merge.
