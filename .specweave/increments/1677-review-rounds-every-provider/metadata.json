@@ -1,0 +1,18 @@
+{
+  "id": "1677-review-rounds-every-provider",
+  "uuid": "74121358-8433-49cf-b3ad-53dd263941e9",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-06T05:07:05.185Z",
+  "updated": "2026-12-12T12:21:15.745Z",
+  "lastActivity": "2026-12-12T12:21:15.745Z",
+  "title": "Review rounds never reach the owner: coordinator ceiling and instructions for every provider",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T12:21:15.743Z",
+  "approvedAt": "2026-12-12T12:21:15.745Z"
+}

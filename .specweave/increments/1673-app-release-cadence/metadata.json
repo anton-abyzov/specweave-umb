@@ -1,15 +1,18 @@
 {
   "id": "1673-app-release-cadence",
   "uuid": "f27f45ad-ba5f-4aab-bb99-79941d3fd086",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-06T04:36:14.941Z",
-  "updated": "2026-12-06T05:07:47.007Z",
-  "lastActivity": "2026-12-06T05:07:47.007Z",
+  "updated": "2026-12-12T12:21:14.339Z",
+  "lastActivity": "2026-12-12T12:21:14.339Z",
   "title": "Batch app releases on a six-hour cadence",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T12:21:14.335Z",
+  "approvedAt": "2026-12-12T12:21:14.339Z"
 }
