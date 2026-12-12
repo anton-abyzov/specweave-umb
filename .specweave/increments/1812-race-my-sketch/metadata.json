@@ -6,9 +6,12 @@
   "kind": "feature",
   "priority": "P1",
   "created": "2026-12-12T06:06:26.989Z",
-  "updated": "2026-12-12T06:07:28.969Z",
-  "lastActivity": "2026-12-12T06:07:28.969Z",
+  "updated": "2026-12-12T06:10:26.347Z",
+  "lastActivity": "2026-12-12T06:10:26.347Z",
   "title": "Race My Sketch",
   "project": "specweave-umb",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ]
 }
