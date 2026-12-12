@@ -1,0 +1,12 @@
+{
+  "id": "1820-persi-orbit-depth",
+  "uuid": "5e53fc86-cc3c-4e02-9b9e-7c6831af95f0",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T08:49:34.601Z",
+  "updated": "2026-12-12T08:49:34.601Z",
+  "lastActivity": "2026-12-12T08:49:34.601Z",
+  "title": "Smooth Persi scroll transitions and connect the demo to GitHub",
+  "project": "specweave-umb"
+}
