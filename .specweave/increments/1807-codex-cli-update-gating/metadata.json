@@ -1,0 +1,16 @@
+{
+  "id": "1807-codex-cli-update-gating",
+  "uuid": "b4826ec5-995f-4c52-90c6-a4fb56d74fd2",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-11T20:55:37.595Z",
+  "updated": "2026-12-11T20:55:37.595Z",
+  "lastActivity": "2026-12-11T20:55:37.595Z",
+  "title": "Codex CLI version gating and provider update reliability",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
