@@ -1,13 +1,16 @@
 {
   "id": "1826-watch-live-recovery",
   "uuid": "14c1afa1-06aa-43b7-beb6-b895d77f3689",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T09:50:05.511Z",
-  "updated": "2026-12-12T09:50:05.511Z",
-  "lastActivity": "2026-12-12T09:50:05.511Z",
+  "updated": "2026-12-12T09:53:50.810Z",
+  "lastActivity": "2026-12-12T09:53:50.810Z",
   "title": "Recover Watch live voice after a brief disconnect",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
