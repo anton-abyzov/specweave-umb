@@ -1,13 +1,14 @@
 {
   "id": "1816-provider-usage-report-coverage",
   "uuid": "ed428c79-b0ef-49b4-9095-aeb474cfa0a3",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T06:38:03.522Z",
-  "updated": "2026-12-12T06:38:03.522Z",
-  "lastActivity": "2026-12-12T06:38:03.522Z",
+  "updated": "2026-12-12T06:39:10.088Z",
+  "lastActivity": "2026-12-12T06:39:10.088Z",
   "title": "Reconcile provider status and recorded usage reports",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "externalLinks": {}
 }
