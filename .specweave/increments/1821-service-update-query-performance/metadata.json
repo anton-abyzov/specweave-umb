@@ -1,16 +1,19 @@
 {
   "id": "1821-service-update-query-performance",
   "uuid": "3de61f74-aa95-4cd0-be37-76cbac0515e8",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T08:53:41.920Z",
-  "updated": "2026-12-12T09:10:12.871Z",
-  "lastActivity": "2026-12-12T09:10:12.871Z",
+  "updated": "2026-12-12T11:24:18.553Z",
+  "lastActivity": "2026-12-12T11:24:18.553Z",
   "title": "Persi performance and log analysis",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T11:24:18.549Z",
+  "approvedAt": "2026-12-12T11:24:18.553Z"
 }
