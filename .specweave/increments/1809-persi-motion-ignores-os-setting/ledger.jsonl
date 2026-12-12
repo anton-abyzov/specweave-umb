@@ -4,3 +4,8 @@
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:26:31.751Z","evidence":"PR #31 merged at 81bd408 and deployed to persi.dev. Live HTML at 4:26 AM has the repository link and zero prefers-reduced-motion matches. Saved pause verified in the 48-case local suite.\nHEAD cc4e68a32","link":"https://github.com/anton-abyzov/persi-site/pull/31"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:26:34.484Z"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:26:34.486Z","evidence":"Build CI succeeded at e775fb3. Full gates passed with mobile Lighthouse 95. Headless local verification passed all 48 cases in Chromium, Firefox and WebKit at /Users/anton/.specwithcode/m4/scratch/2026-12-11-persi-hero2/motion-always-all/MOTION.md.\nHEAD cc4e68a32","link":"https://github.com/anton-abyzov/persi-site/pull/31"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:48:08.331Z"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:48:08.334Z","evidence":"PR 31 merged after review and green CI. Combined revision 81bd408 deployed to persi.dev. All 48 live checks passed across three engines, including the saved pause. See reports/motion-proof/MOTION.md.\nHEAD e93048f0c","link":"https://github.com/anton-abyzov/persi-site/pull/31"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-12T09:52:11.971Z","note":"review by gemini-4-neon (google) at 81bd40829357: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T09:52:15.341Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T09:52:15.344Z","status":"completed"}

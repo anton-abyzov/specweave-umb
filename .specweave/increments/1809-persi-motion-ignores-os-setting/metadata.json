@@ -1,15 +1,18 @@
 {
   "id": "1809-persi-motion-ignores-os-setting",
   "uuid": "516df814-d25c-4a2c-bddc-41c0deef1fe9",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T05:31:56.620Z",
-  "updated": "2026-12-12T09:26:34.486Z",
-  "lastActivity": "2026-12-12T09:26:34.486Z",
+  "updated": "2026-12-12T09:52:15.344Z",
+  "lastActivity": "2026-12-12T09:52:15.344Z",
   "title": "persi.dev motion always on, not tied to the system Reduce motion setting",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/persi-site"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T09:52:15.341Z",
+  "approvedAt": "2026-12-12T09:52:15.344Z"
 }
