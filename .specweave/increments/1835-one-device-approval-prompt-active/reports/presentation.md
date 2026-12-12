@@ -1,0 +1,19 @@
+# Device prompts on December 12, 2026
+
+[App PR 1621](https://github.com/anton-abyzov/specwithcode/pull/1621) at `6629fddac` changes only web presentation.
+
+| Scenario | Expected result |
+| --- | --- |
+| One host, several trusted clients | Only the selected app’s visible, focused notification window may interrupt. |
+| Two hosts, one waiting tablet | One dialog at a time. Each host retains its own pending list and decision. Settings > Machines > Across machines shows remote requests. |
+| Later | Supported hosts record it for their own requests across windows. Older hosts use local storage. Failure leaves the current request closed here and explains the limit. |
+| Other machine’s code | The destination checks only its own pending list. Changing requests clears the input. |
+| Stale list | Expiry, a failed poll or loss of focus clears the prompt. Pending remote lists refresh at four-second intervals while visible. |
+
+The earlier presentation opened a dialog for each connected host in each allowed window. The host-side Later behavior from 1447 was already present. The approval destination matches against its own unexpired requests. An expired request or a different host could explain a rejection. The specific cause on the tablet is unknown.
+
+The activity election is per host. Its result can lag a switch or select a client that cannot approve. A known empty election stays quiet. A missing election permits a local fallback. Settings remains available independently of the election. The change adds no shared consent and does not affect thread alerts.
+
+## Evidence
+
+Five focused suites passed with 78 tests using synthetic data and a private test home. The cases cover remote and local prompts, identical request IDs on separate hosts, dismissal propagation, incorrect destination, input reset, expiry, focus loss, failed refresh, permission loss and remote Settings discovery. No real pairing, attachment, device code or live trust data was used. Physical device behavior remains unverified.

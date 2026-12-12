@@ -1,0 +1,15 @@
+{
+  "id": "1835-one-device-approval-prompt-active",
+  "uuid": "36e4b497-45ec-41bd-9584-0c55c5f4d3f9",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T19:01:53.785Z",
+  "updated": "2026-12-12T19:07:09.620Z",
+  "lastActivity": "2026-12-12T19:07:09.620Z",
+  "title": "One device approval prompt in the active app",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
