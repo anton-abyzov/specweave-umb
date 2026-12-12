@@ -17,3 +17,5 @@
 {"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:20:57.055Z","evidence":"Six M5 profiles on the later builds attributed 87% to 96% of live renderer heap to provider status data. Increment 1805 bounded buffers and cut redundant broadcasts. Merged cc15887a4 and bc55639b3. Activation is tracked separately.\nHEAD 5b6e2f681","link":"https://github.com/anton-abyzov/specwithcode/pull/1567"}
 {"t":"T-06","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:21:08.295Z","note":"The profiles explain config retention, but the retained-thread split, catalog caching and duplicate polling checks remain open."}
 {"t":"T-07","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:23:31.514Z","note":"The six profiles identify config pressure. Retained-thread counts and the catalog and platform polling checks still need measurements."}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T12:27:52.177Z","note":"session 01a26a37-dc1c-73a0-995d-09b35c1866a3"}
+{"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:27:52.179Z","line":"Measuring retained threads and checking platform polls on M5"}
