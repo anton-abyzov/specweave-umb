@@ -2,36 +2,37 @@
 
 ## Problem
 
-Rethink and rework this add provider page completely
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Cursor is hidden inside Grok Build. Six providers share one generic action and the footer defaults to ChatGPT.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Rebuild Add provider discovery and its handoff to existing setup. Preserve authentication, usage collection and spending settings.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [x] AC-01: Cursor and Grok CLI are separately searchable and lead to their correct drivers. Cursor explains sign-in and model selection independently of usage.
+- [x] AC-02: DeepSeek, Kimi, Z.ai GLM, OpenRouter, Ollama and LM Studio open the matching setup directly. Back works and existing registry and account paths remain available.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Use a searchable directory with branded rows and setup hints. Reuse preset metadata and the existing forms. Check headless desktop and narrow layouts with isolated data.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+
+- None
+
+### Defaulted
+
+- Supersede 1639 AC-01 for Add provider only. Keep the saved Cursor identity. Separate the directory from configuration to avoid a preselected account.
+
 ### Open
-- none
+
+- None
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Build and verify provider directory
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+- AC: AC-01, AC-02 | Files: apps/web/src/components/settings/AddProviderInstanceDialog.tsx, apps/web/src/components/settings/ProviderDirectory.tsx, apps/web/src/components/settings/AddOpenModelDialog.tsx, apps/web/src/components/settings/providerDriverMeta.ts, apps/web/src/components/settings/AddProviderInstanceDialog.environment.test.tsx, docs/user/cursor.md, docs/studio/copilot-and-grok.md, docs/studio/open-models.md | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/AddOpenModelDialog.test.tsx
