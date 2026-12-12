@@ -16,3 +16,4 @@
 {"t":"T-04","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:17:00.882Z","note":"The combined review found that Preview silently chooses the last tab when several tabs are open.","link":"studio://thread/thread%3Aproject%3Aaed6d625-728f-47fa-a2be-fca0b276b965%3A7580963d-3da0-4c3a-859a-b2964529f276"}
 {"t":"T-05","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:17:03.347Z","note":"Remote Chrome stops on an unreadable page but omits the required confirmation card.","link":"studio://thread/thread%3Aproject%3Aaed6d625-728f-47fa-a2be-fca0b276b965%3A7580963d-3da0-4c3a-859a-b2964529f276"}
 {"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:22:39.773Z","line":"Fixing the reviewed browser payment safeguards"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:22:44.676Z","line":"Fixing the reviewed browser payment safeguards"}
