@@ -1,0 +1,42 @@
+# Tidebreak Run integrated visual upgrade
+
+## Problem
+
+Materials look flat and disconnected in play. The cited clip shows wet road reflections, façade depth and grounded illumination.
+
+## Scope
+
+Improve the existing original game. Preserve both entrances, map, controls, camera, sound, recovery, free roam and shared mission rules. Publish one tested build.
+
+## Acceptance Criteria
+
+- [ ] AC-01 Streets have textured wear, uneven gloss, reflected surroundings and grounded shadows.
+- [ ] AC-02 The district shows detailed building and plant surfaces at normal and close distances.
+- [ ] AC-03 Both entrances and the bank have visibly layered materials and lighting.
+- [ ] AC-04 Close and chase views show more natural runner surfaces and facial detail.
+- [ ] AC-05 Record matched views and frame timing, repeat solo and co-op, deploy and compare hosted files.
+
+## Approach
+
+Use the reference as a qualitative comparison. Derive surface response from scans, wetness, lighting and local detail. Measure both software and higher quality rendering where possible.
+
+## Decisions
+
+Stay on the existing host and in the shared folder. No commits, social publishing or imported game assets.
+
+## Tasks
+
+### T-01 World lighting, road and integration
+- AC: AC-01 | Files: tidebreak-run/public/world.js, tidebreak-run/public/street.js, tidebreak-run/public/art/finishes, tidebreak-run/public/art/credits.txt, tidebreak-run/server.mjs | Test: node --check tidebreak-run/public/world.js
+
+### T-02 District
+- AC: AC-02 | Files: tidebreak-run/public/district.js, tidebreak-run/public/art/district | Test: node --check tidebreak-run/public/district.js
+
+### T-03 Entry and bank
+- AC: AC-03 | Files: tidebreak-run/public/approach.js, tidebreak-run/public/interior.js | Test: node --check tidebreak-run/public/approach.js
+
+### T-04 Runners
+- AC: AC-04 | Files: tidebreak-run/public/runner.js, tidebreak-run/public/art/runner-sources.txt, tidebreak-run/public/art/runner.glb, tidebreak-run/public/art/runner-teal.glb | Test: node --check tidebreak-run/public/runner.js
+
+### T-05 Verify and release
+- AC: AC-05 | Files: tidebreak-run/build.mjs, tidebreak-run/verify-live.mjs | Test: npm --prefix tidebreak-run run build

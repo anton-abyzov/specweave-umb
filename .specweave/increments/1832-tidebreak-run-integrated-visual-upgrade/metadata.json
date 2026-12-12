@@ -1,0 +1,14 @@
+{
+  "id": "1832-tidebreak-run-integrated-visual-upgrade",
+  "uuid": "e9819cd4-a836-4f12-809c-9203791154b7",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T17:35:21.170Z",
+  "updated": "2026-12-12T17:43:12.436Z",
+  "lastActivity": "2026-12-12T17:43:12.436Z",
+  "title": "Tidebreak Run integrated visual upgrade",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {}
+}
