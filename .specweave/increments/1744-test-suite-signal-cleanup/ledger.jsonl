@@ -32,3 +32,4 @@
 {"t":"T-09","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:52:01.982Z","evidence":"Merged #1467 cf76635e9 and #1497 0c4ba6095. Full Checks 48420416337 and 48455024097 passed. Nine sampled cases restored, projectPlaces retained in useProjectFolderChoice.test.ts:51-66. See reports/lane-web-a.md.\nHEAD 326d6d9b1","line":"Verified both web merges, nine restores and the surviving project folder test"}
 {"t":"T-12","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:52:09.256Z"}
 {"t":"T-14","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:56:02.085Z"}
+{"t":"T-13","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:57:29.973Z"}

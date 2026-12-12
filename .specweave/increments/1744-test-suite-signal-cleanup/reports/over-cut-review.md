@@ -1,3 +1,73 @@
+# Over-cut review for 1744
+
+## December 12, 2026 follow-up
+
+The pilot required fixes. [#1478](https://github.com/anton-abyzov/specwithcode/pull/1478) restored 20 guards after a recheck of all 449 applied pilot cuts. Six subsequent lanes had two passes each. Only joint clears were eligible for the second batch. The original cuts had samples, so the results do not establish that every deletion was safe. The saved-video guard found in the follow-up is pending [#1615](https://github.com/anton-abyzov/specwithcode/pull/1615).
+
+| Lane | Rows reviewed A / B, including samples | Joint clears | Decision |
+|---|---:|---:|---|
+| server-a | [238](reviews/over-cut-server-a-A.md) / [238](reviews/over-cut-server-a-B.md) | [182](ledger/server-a/over-cut-cleared-AB.tsv) | [#1496](https://github.com/anton-abyzov/specwithcode/pull/1496) Applied 163. Kept 19 trims. |
+| server-b | [351](reviews/over-cut-server-b-A.md) / [351](reviews/over-cut-server-b-B.md) | [285](ledger/server-b/over-cut-cleared-AB.tsv) | [#1498](https://github.com/anton-abyzov/specwithcode/pull/1498) Applied 285. Kept 26 held rows. |
+| server-c | [587](reviews/over-cut-server-c-A.md) / [587](reviews/over-cut-server-c-B.md) | [506](ledger/server-c/over-cut-cleared-AB.tsv) | [#1494](https://github.com/anton-abyzov/specwithcode/pull/1494) 503 deletes and two folds. One fold had landed. |
+| small | [523](reviews/over-cut-small-A.md) / [523](reviews/over-cut-small-B.md) | [403](ledger/small/over-cut-cleared-AB.tsv) | [#1491](https://github.com/anton-abyzov/specwithcode/pull/1491) Applied 395. Skipped eight and restored one. |
+| web-a | [747](reviews/over-cut-web-a-A.md) / [787](reviews/over-cut-web-a-B.md) | [474](ledger/web-a/over-cut-cleared-AB.tsv) | [#1497](https://github.com/anton-abyzov/specwithcode/pull/1497) Applied 470. Left four and restored nine. |
+| web-b | [428](reviews/over-cut-web-b-A.md) / [428](reviews/over-cut-web-b-B.md) | [126](ledger/web-b/over-cut-cleared-AB.tsv) | [#1495](https://github.com/anton-abyzov/specwithcode/pull/1495) Applied 126. Restored five. |
+
+All 1,976 joint clears matched a clear verdict in both passes by file, scope, title and occurrence. One title in the web-a list escaped its double quotes. Matching normalized those quotes.
+
+## Restored guards
+
+The [pilot ledger](ledger/pilot-shared/restored-after-recheck.tsv) gives the original reasons. The list below names the applied cuts restored by the follow-ups. Held cases that never left the suite are in the linked verdicts.
+
+- #1478 `packages/shared/src/agentAwareness.test.ts` · keeps a delegated worker quiet while it refreshes authentication
+- #1478 `packages/shared/src/composerContextLegacy.test.ts` · keeps a blank line inside a legacy annotation comment
+- #1478 `packages/shared/src/favicon.test.ts` · accepts provider-supplied image URLs but rejects extension URLs
+- #1478 `packages/shared/src/git.test.ts` · caps the descriptive part at 5 words and 40 characters, outside any prefix
+- #1478 `packages/shared/src/htmlRender.test.ts` · is an MCP Apps host-context-changed notification carrying the theme variables
+- #1478 `packages/shared/src/htmlRender.test.ts` · sizes an unmeasured visual modestly until the page reports its height
+- #1478 `packages/shared/src/htmlRender.test.ts` · takes the taller layout when a breakpoint falls between measured widths
+- #1478 `packages/shared/src/observability.test.ts` · normalizes invalid dates without throwing
+- #1478 `packages/shared/src/officeSheet/export.test.ts` · renders signed negative column bars below the zero axis in HTML export
+- #1478 `packages/shared/src/officeSheet/export.test.ts` · gives a donut slice and its legend row the same colour when a value is zero
+- #1478 `packages/shared/src/preview.test.ts` · %s is loopback
+- #1478 `packages/shared/src/previewViewport.test.ts` · resolves fill and exact freeform viewports
+- #1478 `packages/shared/src/projectNotifications.test.ts` · treats delegated workers as replies and forks as main threads
+- #1478 `packages/shared/src/routedMessage.test.ts` · keeps the assistant's note on one bounded line
+- #1478 `packages/shared/src/reviewPolicy.test.ts` · decodes percent-encoded header values and ignores an invalid time
+- #1478 `packages/shared/src/reviewPolicy.test.ts` · keeps underscores inside a model id and reads bold Files fields
+- #1478 `packages/shared/src/sourceControl.test.ts` · recognises ssh:// URLs with any case
+- #1478 `packages/shared/src/specweaveIncrement.test.ts` · uses legacy engineering types regardless of capitalization
+- #1478 `packages/shared/src/studioMcpToolPresentation.test.ts` · names every computer-use tool, so agents that send only the wire name show a real label
+- #1478 `packages/shared/src/taskRouting.test.ts` · records no escalation when the policy turns it off
+- #1491 `infra/relay/src/clientConfig.test.ts` · Accept exported assignments and spaces around the equals sign.
+- #1497 `apps/web/src/components/chat/BackgroundWorkStrip.dom.test.tsx` · opens the subagent's thread from the popover
+- #1497 `apps/web/src/components/chat/ExpandedImagePreview.test.ts` · builds a video preview for a local video attachment
+- #1497 `apps/web/src/components/chat/timelineScrollTarget.test.ts` · ([-30])("keeps a nested tool group's scroll out of the timeline: %i", (deltaY) => {
+- #1497 `apps/web/src/components/settings/AcpRegistryIcon.test.ts` · single-flights the first fetch and serves later reads from persistent cache
+- #1497 `apps/web/src/components/settings/AddDeviceDialog.test.tsx` · offers only the fallback in a build without Connect
+- #1497 `apps/web/src/components/settings/ConnectAdminUsage.test.tsx` · reads again when the page refreshes, keeping the numbers on screen meanwhile
+- #1497 `apps/web/src/components/settings/SettingsScopeSentence.test.tsx` · says the preview tab is saved in this app window and offers no machine
+- #1497 `apps/web/src/components/studio/ProjectWorkspace.render.test.tsx` · shows sources once for split replies and retains them on the concise visible reply
+- #1497 `apps/web/src/components/studio/shell/BoardPane.view.test.tsx` · never opens or changes the card from Enter or Space elsewhere
+- #1497 `apps/web/src/components/studio/shell/BoardPane.view.test.tsx` · closes on Escape with replace and gives focus back to the card
+- #1495 `apps/web/src/components/BranchToolbar.logic.test.ts` · collapses a run of whitespace into a single dash
+- #1495 `apps/web/src/components/ChatMarkdown.pathlist.test.tsx` · drags a row out as the file itself
+- #1495 `apps/web/src/components/ChatView.logic.test.ts` · refocuses when nothing or the body holds focus
+- #1495 `apps/web/src/lib/selectionActions.test.ts` · Scroll dismisses pending actions and ignores a late selection change.
+- #1495 `apps/web/src/lib/selectionActions.test.ts` · Scroll dismisses a popover without recapturing its text.
+
+## Additional web checks
+
+At `8b679abc8` the `projectPlaces` assertion in `apps/web/src/hooks/useProjectFolderChoice.test.ts:51` covered project, home and recent order. The removed label check did not justify a second case. The four conditional clears in web-b still have companions in `apps/web/src/components/design/canvas/DesignCanvas.test.tsx:160`, `apps/web/src/lib/displayDates.test.ts:58` and `apps/web/src/studio/studioThreadLinks.test.ts:36`. The encoded backslash itself survives in `apps/web/src/studio/projectWorkspaceModel.test.ts:252`.
+
+The duplicate review included draft promotion isolation, clipboard images with captions, editor resize and keyboard shortcuts. `apps/web/src/components/chat/CardAnswerNote.test.tsx:250` and line 286 already exercise disabled access and sign-in actions on a paired machine. The review found no reason to duplicate those checks.
+
+One cut marked trivial had a real branch. `apps/web/src/components/chat/ExpandedImagePreview.tsx:130` decides whether a video without a URL can be opened using a machine-scoped attachment. The restored local-file test cannot detect a missing asset or a download offered for an unavailable attachment. [#1615](https://github.com/anton-abyzov/specwithcode/pull/1615) checks both outcomes. All seven focused cases passed on M5.
+
+The earlier reports below preserve the original review record. A later fix cannot change when a historical review ran.
+
+---
+
 # Review: 1744-test-suite-signal-cleanup (T-12 over-cut review)
 Verdict: fix first
 
