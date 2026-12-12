@@ -1,0 +1,12 @@
+{
+  "id": "1834-preview-blocked-action-recovery",
+  "uuid": "6e1a9a97-809f-4979-9d88-6555551d2fd4",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-12T18:31:53.623Z",
+  "updated": "2026-12-12T18:31:53.623Z",
+  "lastActivity": "2026-12-12T18:31:53.623Z",
+  "title": "Recover blocked Preview actions without answering stale cards",
+  "project": "specweave-umb"
+}
