@@ -50,3 +50,6 @@ D-02 Default to per-recording consent, on-device speech fallback and no permanen
 
 ### T-08 Verify pinned protocol
 - AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/packages/effect-codex-app-server/scripts/generate.ts, repositories/anton-abyzov/specwithcode/packages/effect-codex-app-server/src/_generated | Test: compare pinned UserInput
+
+### T-09 Isolate configured tools and preserve platform paths
+- AC: AC-01, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/assets/recordedMemo.ts, repositories/anton-abyzov/specwithcode/apps/server/src/assets/recordedMemo.test.ts | Test: recordedMemo.test.ts and isolated app-server probe
