@@ -22,12 +22,12 @@ Out: the first feature guide (1398), which ships first and reads whatever review
 ## Acceptance Criteria
 
 - [x] AC-01: The automatic review also covers work the coordinator hands out (1398 D-01, decided A). The text of 1398 AC-07 applies: a new predicate `runTakesAutoReview`, a `senderRunId` stamp on launches, a walk of at most 4 hops that ends at a person, `reviewOf: {threadId, incrementId}` on review threads, and the tests listed there.
-- [ ] AC-02: One review per finished increment. When a ship verdict by another model family is already recorded for the increment at its current content, neither the automatic review, the closer nor the coordinator starts another. A review that asked for fixes may be followed by one more round on the fixed content, and the card shows it as the same review's second round.
+- [x] AC-02: One review per finished increment. When a ship verdict by another model family is already recorded for the increment at its current content, neither the automatic review, the closer nor the coordinator starts another. A review that asked for fixes may be followed by one more round on the fixed content, and the card shows it as the same review's second round.
 - [ ] AC-03: `specweave review` never substitutes the author's own family silently. When the default reviewer of another family cannot run, the command names the reason, tries the next family in the configured order, and ends with a clear refusal when none can. The refusal of `gpt-6.1-sol` on a ChatGPT sign-in is reproduced first, and the report says whether it affects every ChatGPT sign-in or only an account at its limit.
-- [ ] AC-04: A skipped review is said, not only logged (the text of 1398 AC-08).
-- [ ] AC-05: The Board knows about reviews (1398 AC-09 and AC-10, rewritten for recorded reviews). The Done card lists every recorded review with model, family, verdict and a link to its thread when one exists, and a card whose review is finished asks only "Verify and close".
-- [ ] AC-06: A Planned card offers Start even when its planning thread is linked, and Start asks for every task, not the first one.
-- [ ] AC-07: Removing a project removes its entry in `projectSettingsOverrides`.
+- [x] AC-04: A skipped review is said, not only logged (the text of 1398 AC-08).
+- [x] AC-05: The Board knows about reviews (1398 AC-09 and AC-10, rewritten for recorded reviews). The Done card lists every recorded review with model, family, verdict and a link to its thread when one exists, and a card whose review is finished asks only "Verify and close".
+- [x] AC-06: A Planned card offers Start even when its planning thread is linked, and Start asks for every task, not the first one.
+- [x] AC-07: Removing a project removes its entry in `projectSettingsOverrides`.
 - [ ] AC-08: Gemini 4 Neon reviews each PR at its head (on Copilot at High first, then on Gemini CLI). Each PR is green and merged, and the scheduled release from `main` carries it.
 
 ## Approach
