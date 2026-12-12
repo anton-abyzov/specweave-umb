@@ -1,0 +1,16 @@
+{
+  "id": "1828-remote-thread-list-recovery",
+  "uuid": "361330f6-356d-4e2b-bf15-7c5eea0bef63",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-12T09:55:42.332Z",
+  "updated": "2026-12-12T09:56:45.929Z",
+  "lastActivity": "2026-12-12T09:56:45.929Z",
+  "title": "Recover remote thread lists without reporting stale data as live",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
