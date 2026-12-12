@@ -5,3 +5,7 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T05:51:10.148Z","note":"review by gemini-4-neon (google) at f85a2c176d07: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T05:53:55.197Z"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T05:53:55.210Z","evidence":"91899ed57, 269 tests passed in 13 files. Covers model-specific holds, alternate launches and refusal prefixes.\nHEAD d72ca3aac","link":"https://github.com/anton-abyzov/specwithcode/pull/1580"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T05:57:05.778Z","note":"review by gemini-4-neon (google) at 91899ed5774a: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T06:13:38.396Z","note":"review by gemini-4-neon (google) at 91899ed5774a: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T06:14:20.041Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T06:14:20.044Z","status":"completed"}
