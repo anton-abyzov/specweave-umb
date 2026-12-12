@@ -54,3 +54,39 @@
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T21:12:33.269Z","note":"review by gpt-6.2-sol (openai) at de89fc402855: fix first · reports/reviews/review-gpt-6.2-sol-34.md"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T21:21:18.404Z","note":"review by gpt-6.2-sol (openai) at f8a766efe409: fix first · reports/reviews/review-gpt-6.2-sol-35.md"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T21:25:02.898Z","note":"review by gpt-6.2-sol (openai) at 96f2fea64cf8: ship · reports/reviews/review-gpt-6.2-sol-36.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T15:52:59.767Z","note":"review by gpt-6.2-sol (openai) at bddf0d68fda2: fix first · reports/reviews/review-gpt-6.2-sol-37.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T16:16:58.225Z","note":"review by gpt-6.2-sol (openai) at 6ffc10fedcd9: ship · reports/reviews/review-gpt-6.2-sol-38.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T16:17:13.843Z","note":"review by gpt-6.2-sol (openai) at f88d6ff6c4ae: fix first · reports/reviews/review-gpt-6.2-sol-39.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T16:27:30.879Z","note":"review by gpt-6.2-sol (openai) at 3ae99271e3b6: ship · reports/reviews/review-gpt-6.2-sol-40.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T16:27:32.388Z","note":"review by gpt-6.2-sol (openai) at fa4b51fef75e: fix first · reports/reviews/review-gpt-6.2-sol-41.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T16:34:55.310Z","note":"review by gpt-6.2-sol (openai) at bd79df84bdc1: fix first · reports/reviews/review-gpt-6.2-sol-42.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T16:38:16.199Z","note":"review by gpt-6.2-sol (openai) at 01b05a94b698: fix first · reports/reviews/review-gpt-6.2-sol-43.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T16:46:38.319Z","note":"review by gpt-6.2-sol (openai) at 9296621e6d3a: fix first · reports/reviews/review-gpt-6.2-sol-44.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T16:49:50.649Z","note":"review by gpt-6.2-sol (openai) at d15a31f99268: fix first · reports/reviews/review-gpt-6.2-sol-45.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T17:03:21.534Z","note":"review by gpt-6.2-sol (openai) at a184b7d9fd09: fix first · reports/reviews/review-gpt-6.2-sol-46.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T17:05:34.308Z","note":"review by gpt-6.2-sol (openai) at 79c3557bc8a1: ship · reports/reviews/review-gpt-6.2-sol-47.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T19:19:53.281Z","note":"review by gpt-6.2-sol (openai) at 46b678bc614a: fix first · reports/reviews/review-gpt-6.2-sol-48.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-01T20:05:09.237Z","note":"review by gpt-6.2-sol (openai) at faf360873947: fix first · reports/reviews/review-gpt-6.2-sol-49.md"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T12:52:01.419Z","note":"session 01a26a4d-ec7d-7ee1-8fb9-3a8a63ad1cc4"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:52:01.426Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:52:52.454Z","evidence":"Checked five product columns against cited sections 2 through 6, including the marked unverified claims. Compatibility suite passed on 9b7f483f4.\nHEAD af1c9d622","link":"/Users/anton/.specwithcode/worktrees/specweave-umb/remote-desktop-sessions-and-control/.specweave/increments/1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control/reports/research-remote-desktop-products.md"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:53:09.735Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:53:14.406Z","evidence":"View counting and capture pause passed. At 9b7f483f4, 571 tests passed across the desktop, web and server screen sharing suites.\nHEAD af1c9d622"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:53:19.008Z"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:53:22.563Z","evidence":"Native window lifecycle, bounds and duplicate viewer handling passed. At 9b7f483f4, 571 tests passed across the desktop, web and server screen sharing suites.\nHEAD af1c9d622"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:53:25.803Z"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:53:28.063Z","evidence":"Viewport, compatibility, adaptive capture and stats passed. Live measurements remain under T-05. At 9b7f483f4, 571 tests passed across the desktop, web and server screen sharing suites.\nHEAD af1c9d622"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:53:31.155Z"}
+{"t":"T-05","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T12:53:33.408Z","note":"Two native windows and before and after Connect measurements require an approved M5 to m1 session."}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:53:35.399Z"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:53:36.544Z","evidence":"The November 28 signed app probe and disclaimed control measured grant inheritance and event timing in reports/control-spike.md. The probe was ad hoc signed.\nHEAD af1c9d622"}
+{"t":"T-08","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:53:37.658Z"}
+{"t":"T-08","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:53:39.283Z","evidence":"Readiness, agent refusal and notification limits passed. At 9b7f483f4, 571 tests passed across the desktop, web and server screen sharing suites.\nHEAD af1c9d622"}
+{"t":"T-09","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:53:41.072Z"}
+{"t":"T-09","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:53:42.217Z","evidence":"Setup checklist, permission recovery and unsupported platform states passed. At 9b7f483f4, 571 tests passed across the desktop, web and server screen sharing suites.\nHEAD af1c9d622"}
+{"t":"T-10","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:53:43.278Z"}
+{"t":"T-10","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T12:53:44.314Z","note":"Only an approved viewer can read each machine through the shipped readiness route."}
+{"t":"T-13","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:53:45.185Z"}
+{"t":"T-13","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:53:46.303Z","evidence":"D-17 was recorded in 31232a2ed. All 394 Swift gate checks passed with simulated input facts, including lock refusal. At 9b7f483f4, 571 tests passed across the desktop, web and server screen sharing suites.\nHEAD af1c9d622"}
+{"t":"T-14","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:54:04.404Z"}
+{"t":"T-14","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T12:54:05.520Z","note":"The signed Mac shortcut capture and auto-hidden Dock need an approved live control session."}
