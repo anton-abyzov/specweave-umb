@@ -1,12 +1,17 @@
 {
   "id": "1835-usage-limit-provider-fallback",
   "uuid": "0e889f51-3d8a-49d6-9311-9dffeecca79b",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
+  "kind": "fix",
   "priority": "P1",
   "created": "2026-12-12T18:46:26.816Z",
-  "updated": "2026-12-12T18:46:26.816Z",
-  "lastActivity": "2026-12-12T18:46:26.816Z",
+  "updated": "2026-12-12T19:02:25.936Z",
+  "lastActivity": "2026-12-12T19:02:25.936Z",
   "title": "Persi usage limit provider attribution and fallback",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
