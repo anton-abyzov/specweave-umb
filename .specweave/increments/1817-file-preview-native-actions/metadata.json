@@ -1,0 +1,14 @@
+{
+  "id": "1817-file-preview-native-actions",
+  "uuid": "ca4eaa41-3768-4d63-b467-3849bb03bd89",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T06:56:53.317Z",
+  "updated": "2026-12-12T06:57:26.851Z",
+  "lastActivity": "2026-12-12T06:57:26.851Z",
+  "title": "Fix Open in default app and Reveal in Finder for file previews",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "externalLinks": {}
+}
