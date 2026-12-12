@@ -7,3 +7,6 @@
 {"t":"T-03","e":"done","by":"claude@anton-m5max-proled","at":"2026-11-27T04:39:22.727Z","evidence":"checks run at 00ac360945: web 18,561 passed, server 20,794 passed; at 10308421b0: Adapters 1,060 passed; PR CI 28 green\nHEAD 9e5b38cc31","model":"claude-opus-5-5[1m]"}
 {"t":"T-04","e":"claim","by":"claude@anton-m5max-proled","at":"2026-11-27T04:39:23.096Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-04","e":"done","by":"claude@anton-m5max-proled","at":"2026-11-27T04:39:23.097Z","evidence":"test -s .specweave/increments/1494-move-the-claude-agent-sdk-to-03332/reports/live-turn.md → exit 0\nlog: .specweave/increments/1494-move-the-claude-agent-sdk-to-03332/reports/task-T-04.txt\nHEAD 9e5b38cc31","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-12T12:35:48.833Z","note":"review by gemini-4-neon (google) at 726850789012: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T12:38:12.230Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T12:38:12.235Z","status":"completed"}
