@@ -1,16 +1,19 @@
 {
   "id": "1810-recorded-media-memos",
   "uuid": "46805518-83aa-43a5-8c47-1c4767bd2cb3",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "kind": "feature",
   "priority": "P1",
   "created": "2026-12-12T05:50:06.579Z",
-  "updated": "2026-12-12T06:28:43.586Z",
-  "lastActivity": "2026-12-12T06:28:43.586Z",
+  "updated": "2026-12-12T07:08:08.187Z",
+  "lastActivity": "2026-12-12T07:08:08.187Z",
   "title": "Recorded voice and video memos for iPhone and Watch",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T07:08:08.185Z",
+  "approvedAt": "2026-12-12T07:08:08.187Z"
 }
