@@ -8,5 +8,6 @@
   "updated": "2026-12-12T09:50:05.511Z",
   "lastActivity": "2026-12-12T09:50:05.511Z",
   "title": "Recover Watch live voice after a brief disconnect",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
