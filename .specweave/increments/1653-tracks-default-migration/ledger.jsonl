@@ -9,3 +9,6 @@
 {"t":"T-04","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T18:51:55.242Z","evidence":"apps/web vp test run: ProjectWorkspaceSettings 71/71, StudioSidebar, QuotaAlertBanner + live, ModelTracksSettings, TracksMigrationPrompt — 158/158 (13:38)\nHEAD 6d39b0ee49"}
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T12:51:52.654Z","note":"session 01a26a4d-cfe2-7821-a7f8-f0c3ca713e1d"}
 {"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:51:52.657Z"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T13:06:34.232Z","note":"review by gemini-4-neon (google) at 0e0c70f35ba4: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T13:12:56.314Z","note":"review by gemini-4-neon (google) at 04df9f40d02e: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-05","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T13:26:39.934Z","note":"PR #1306 merged after the latest release. Verify EasyChamp read-only once the scheduled release reaches M1 and M4.","link":"https://github.com/anton-abyzov/specwithcode/pull/1306"}
