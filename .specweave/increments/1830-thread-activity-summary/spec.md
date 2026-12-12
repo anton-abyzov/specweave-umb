@@ -44,3 +44,8 @@ The current run row can change before a replacement attempt starts. Check older 
 - AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/threadActivity.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/project/threadSkillUses.test.ts
 
 CI flagged two direct JSON encodings inside the Effect generator. Use the same module-scoped string-array codec as the existing skill query and check the server typecheck gate against the existing baseline.
+
+### T-05 Preserve earlier starts across long threads and keep header counts consistent
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/threadActivity.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/threadSkillUses.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/threadSkillUses.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/SkillsUsedMenu.tsx, repositories/anton-abyzov/specwithcode/packages/contracts/src/threadSkillUses.ts, repositories/anton-abyzov/specwithcode/docs/studio/adversarial-review.md | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/project/threadSkillUses.test.ts src/review/reviewRounds.test.ts
+
+The first review found a shared event window that dropped older starts. Page through the needed starts independently. Check API fallback markers, skip requeued attempts where no prompt was offered, and keep the badge and panel on the same skills across a completion.
