@@ -1,13 +1,15 @@
 {
   "id": "1715-cross-machine-chrome-attention",
   "uuid": "63ed6bcb-b5d2-486a-8c66-6b87108d1f77",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-06T20:11:55.503Z",
-  "updated": "2026-12-06T21:09:47.566Z",
-  "lastActivity": "2026-12-06T21:09:47.566Z",
+  "updated": "2026-12-12T12:22:25.139Z",
+  "lastActivity": "2026-12-12T12:22:25.139Z",
   "title": "Surface cross-machine Chrome access requests in attention",
   "project": "specweave-umb",
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T12:22:25.137Z",
+  "approvedAt": "2026-12-12T12:22:25.139Z"
 }
