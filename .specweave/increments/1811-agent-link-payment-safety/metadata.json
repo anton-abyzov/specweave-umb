@@ -1,16 +1,19 @@
 {
   "id": "1811-agent-link-payment-safety",
   "uuid": "7a44fd19-0f65-4311-8989-56f5e755d673",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-12T05:46:26.926Z",
-  "updated": "2026-12-12T09:32:40.582Z",
-  "lastActivity": "2026-12-12T09:32:40.582Z",
+  "updated": "2026-12-12T12:11:25.347Z",
+  "lastActivity": "2026-12-12T12:11:25.347Z",
   "title": "Safety check for agents’ links and payments",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T12:11:25.345Z",
+  "approvedAt": "2026-12-12T12:11:25.347Z"
 }

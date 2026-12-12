@@ -20,3 +20,6 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T09:28:50.889Z","note":"review by gemini-4-neon (google) at df2563a3b133: ship · reports/reviews/review-gemini-4-neon-7.md"}
 {"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:32:37.235Z","evidence":"PR #1599 merged b65712b9a, Gemini ship df2563a3b, 11 CI checks passed. 98 focused tests passed on merge, including explicit tab selection and remote page failure holds. See reports/1599-merged-tests.log\nHEAD fed5b271b"}
 {"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:32:40.582Z","evidence":"PR #1599 merged b65712b9a, Gemini ship df2563a3b, 11 CI checks passed. 98 focused tests passed on merge, including explicit tab selection and remote page failure holds. See reports/1599-merged-tests.log\nHEAD fed5b271b"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-12T12:11:18.266Z","note":"review by gemini-4-neon (google) at b65712b9aa27: ship · reports/reviews/review-gemini-4-neon-8.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T12:11:25.345Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T12:11:25.347Z","status":"completed"}
