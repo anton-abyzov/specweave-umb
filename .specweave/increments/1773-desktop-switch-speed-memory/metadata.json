@@ -1,12 +1,19 @@
 {
   "id": "1773-desktop-switch-speed-memory",
   "uuid": "aa443192-7145-41be-831b-6bf9e3968552",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
+  "kind": "fix",
   "priority": "P1",
   "created": "2026-12-10T21:05:58.351Z",
-  "updated": "2026-12-10T21:05:58.351Z",
-  "lastActivity": "2026-12-10T21:05:58.351Z",
+  "updated": "2026-12-12T23:10:33.401Z",
+  "lastActivity": "2026-12-12T23:10:33.401Z",
   "title": "Optimize Persi desktop switch speed and cut renderer memory 3x",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-12T23:10:33.398Z",
+  "approvedAt": "2026-12-12T23:10:33.401Z"
 }
