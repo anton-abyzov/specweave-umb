@@ -21,3 +21,6 @@
 {"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T04:15:15.687Z","note":"review by gemini-4-neon (google) at 2f9c82fc0ea3: ship · reports/reviews/review-gemini-4-neon-3.md"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-12T12:35:49.518Z","note":"review by gemini-4-neon (google) at 726850789012: fix first · reports/reviews/review-gemini-4-neon-6.md"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-12T12:36:45.456Z","note":"Restored original T-06 isolated server hang drill report, eight task logs and all five previous reviews to the umbrella reports folder. All 20 transferred files match the original linked worktree byte for byte. No code changes."}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-12T12:41:34.483Z","note":"review by gemini-4-neon (google) at 726850789012: ship · reports/reviews/review-gemini-4-neon-7.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T12:41:51.992Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T12:41:51.998Z","status":"completed"}
