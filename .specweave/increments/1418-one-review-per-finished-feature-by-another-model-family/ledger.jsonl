@@ -26,3 +26,5 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T13:14:18.524Z","note":"review by gemini-4-neon (google) at 66d4e9a5974c: fix first · reports/reviews/review-gemini-4-neon-3.md"}
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T13:26:00.310Z","note":"review by gemini-4-neon (google) at 629558ebe524: ship · reports/reviews/review-gemini-4-neon-4.md"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-12T13:34:31.336Z","note":"Persi PR #1616 merged as d25ae4fa9 on main. Gemini 4 Neon approved 629558ebe. CI 17 passed, 9 skipped. App tasks T-06 and T-08 through T-11 verified. T-07 and T-12 remain open. See reports/persi-pr-1616.md."}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T13:35:47.689Z","note":"session 01a26a77-1d1f-7ba2-ae64-a2bae28bd63b"}
+{"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T13:35:47.690Z","line":"Checking cross-family reviewer fallback"}
