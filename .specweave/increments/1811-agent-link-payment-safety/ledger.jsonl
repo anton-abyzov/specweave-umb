@@ -17,3 +17,5 @@
 {"t":"T-05","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:17:03.347Z","note":"Remote Chrome stops on an unreadable page but omits the required confirmation card.","link":"studio://thread/thread%3Aproject%3Aaed6d625-728f-47fa-a2be-fca0b276b965%3A7580963d-3da0-4c3a-859a-b2964529f276"}
 {"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:22:39.773Z","line":"Fixing the reviewed browser payment safeguards"}
 {"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T09:22:44.676Z","line":"Fixing the reviewed browser payment safeguards"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T09:28:50.889Z","note":"review by gemini-4-neon (google) at df2563a3b133: ship · reports/reviews/review-gemini-4-neon-7.md"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T09:32:37.235Z","evidence":"PR #1599 merged b65712b9a, Gemini ship df2563a3b, 11 CI checks passed. 98 focused tests passed on merge, including explicit tab selection and remote page failure holds. See reports/1599-merged-tests.log\nHEAD fed5b271b"}
