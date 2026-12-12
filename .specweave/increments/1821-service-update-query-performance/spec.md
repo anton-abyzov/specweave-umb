@@ -2,36 +2,33 @@
 
 ## Problem
 
-Persi performance and log analysis
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Two watchdog stalls on December 12, 2026 coincided with update readiness queries taking 13.06 and 14.03 seconds on the service event loop. SQLite 3.53.4 in the packaged server plans a walk through all 290,538 nodes for one live subagent. SQLite 3.50.4 in Node 22 uses the existing partial index. Both read provider history unrelated to the three threads with pending requests.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Investigate the available server and desktop traces, lifecycle, crash and recovery evidence. Fix the dominant synchronous query in the update preview. Keep the update policy, stop and recovery paths, schema, desktop switching and rendering, and release operations unchanged.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Update previews use the live subagent partial index and keyed provider lookups on both SQLite runtimes, with no history scan. At 290,538 nodes and 2,859 provider rows the packaged runtime median is below 10 ms and at least 10 times faster than the previous query on the same fixture.
+- [ ] AC-02: A preview flags only eligible requests waiting on a person. Live subagents, pending provider tasks and unreadable candidate work still prevent the flag. Unrelated provider payloads are never needed. With no eligible candidate the background query does not run.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Measure the slow-statement events separately from overlapping spans. Compare the old and new plans on both runtimes and replay the query on synthetic data in a private home. Exercise the existing preparation API and the large projection fixture before changing the read. Derive candidates with the existing person-wait classifier, pin the migration 074 partial index, and look up only candidate provider rows by thread. Keep all reads in one statement and preserve conservative failure handling.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- None.
+
+### Defaulted
+- Reuse the existing indexes and fresh blocker rows on every preview. A cached readiness result could hide work that just started.
+
 ### Open
-- none
+- None.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
-
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-01 Bound the background work lookup and verify update previews
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/serviceUpdate/ServiceUpdatePreparation.ts, repositories/anton-abyzov/specwithcode/apps/server/src/serviceUpdate/ServiceUpdateBackgroundWork.ts, repositories/anton-abyzov/specwithcode/apps/server/src/serviceUpdate/ServiceUpdatePreparation.closedQuestions.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.slowQueries.fixture.ts, repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations/074_ShellReadIndexes.test.ts, .specweave/increments/1821-service-update-query-performance/reports/performance.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/serviceUpdate/ServiceUpdatePreparation.closedQuestions.test.ts apps/server/src/serviceUpdate/ServiceUpdateBlockers.test.ts apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts apps/server/src/persistence/Migrations/074_ShellReadIndexes.test.ts

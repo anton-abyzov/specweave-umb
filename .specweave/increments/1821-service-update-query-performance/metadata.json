@@ -8,5 +8,6 @@
   "updated": "2026-12-12T08:53:41.920Z",
   "lastActivity": "2026-12-12T08:53:41.920Z",
   "title": "Persi performance and log analysis",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
