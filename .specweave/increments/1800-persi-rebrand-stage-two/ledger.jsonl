@@ -4,3 +4,22 @@
 {"t":"*","e":"note","by":"cli@Antons-MacBook-M4MAX.local","at":"2026-12-11T16:24:29.106Z","note":"renumbered from 1799-persi-rebrand-stage-two to 1800-persi-rebrand-stage-two (lost to 1799-persi-mark-remaining-surfaces)"}
 {"t":"T-07","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:22:15.231Z","note":"The install matrix lacks a verified upgrade over the old Windows installation and a complete three-platform readback.","link":"https://github.com/anton-abyzov/specwithcode/pull/1462"}
 {"t":"T-08","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T09:22:18.433Z","note":"The brand audit failed three of 25 checks on the merged app checkout at 174d9e521.","link":"/Users/anton/.specwithcode/m4/evidence/board-0412-88fd/brand"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T12:28:11.971Z","note":"session 01a26a37-dcae-73c3-b592-4c68be86e04d"}
+{"t":"T-08","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:28:11.972Z"}
+{"t":"T-09","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:29:37.931Z"}
+{"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:29:38.956Z"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:29:40.073Z"}
+{"t":"T-09","e":"release","by":"codex@antonm5axproled","at":"2026-12-12T12:30:03.648Z"}
+{"t":"T-09","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:30:05.253Z"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:33:45.017Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:33:49.832Z","evidence":"Merged b8ffe314d (#1462). Combined task tests on 143ca5cd1 passed 3671, skipped 35. /Users/anton/.specwithcode/m4/evidence/1800-73a33a99/retest. Live upgrade remains T-07.\nHEAD 002a3f0cd","line":"Merged in #1462. Focused tests passed on 143ca5cd1.","link":"https://github.com/anton-abyzov/specwithcode/pull/1462"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:33:57.541Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:34:01.663Z","evidence":"Merged b8ffe314d (#1462). Combined task tests on 143ca5cd1 passed 3671, skipped 35. /Users/anton/.specwithcode/m4/evidence/1800-73a33a99/retest. Live upgrade remains T-07.\nHEAD 002a3f0cd","line":"Merged in #1462. Focused tests passed on 143ca5cd1.","link":"https://github.com/anton-abyzov/specwithcode/pull/1462"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:34:04.519Z"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:34:07.136Z","evidence":"Merged b8ffe314d (#1462). Combined task tests on 143ca5cd1 passed 3671, skipped 35. /Users/anton/.specwithcode/m4/evidence/1800-73a33a99/retest. Live upgrade remains T-07.\nHEAD 002a3f0cd","line":"Merged in #1462. Focused tests passed on 143ca5cd1.","link":"https://github.com/anton-abyzov/specwithcode/pull/1462"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:34:10.019Z"}
+{"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:34:12.370Z","evidence":"Merged b8ffe314d (#1462). Combined task tests on 143ca5cd1 passed 3671, skipped 35. /Users/anton/.specwithcode/m4/evidence/1800-73a33a99/retest. Live upgrade remains T-07.\nHEAD 002a3f0cd","line":"Merged in #1462. Focused tests passed on 143ca5cd1.","link":"https://github.com/anton-abyzov/specwithcode/pull/1462"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T12:34:14.610Z"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:34:17.308Z","evidence":"Merged b8ffe314d (#1462). Combined task tests on 143ca5cd1 passed 3671, skipped 35. /Users/anton/.specwithcode/m4/evidence/1800-73a33a99/retest. Live upgrade remains T-07.\nHEAD 002a3f0cd","line":"Merged in #1462. Focused tests passed on 143ca5cd1.","link":"https://github.com/anton-abyzov/specwithcode/pull/1462"}
+{"t":"T-07","e":"block","by":"codex@antonm5axproled","at":"2026-12-12T12:34:38.547Z","note":"Windows upgrade and three-machine continuity and screenshots remain unverified.","link":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1800-persi-rebrand-stage-two/reports/install-matrix.md"}
+{"t":"T-08","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T12:34:42.271Z","evidence":"Merged 1530b4997 (#1493). Icon and token review passed. Brand audit 25/25 at 143ca5cd1. /Users/anton/.specwithcode/m4/evidence/1800-73a33a99/final-audit. AC-08 remains open in T-07.\nHEAD 002a3f0cd","link":"https://github.com/anton-abyzov/specwithcode/pull/1493"}
