@@ -2,7 +2,7 @@
 
 ## December 12, 2026 follow-up
 
-The pilot required fixes. [#1478](https://github.com/anton-abyzov/specwithcode/pull/1478) restored 20 guards after a recheck of all 449 applied pilot cuts. Six subsequent lanes had two passes each. Only joint clears were eligible for the second batch. The original cuts had samples, so the results do not establish that every deletion was safe. The saved-video guard found in the follow-up is pending [#1615](https://github.com/anton-abyzov/specwithcode/pull/1615).
+The pilot required fixes. [#1478](https://github.com/anton-abyzov/specwithcode/pull/1478) restored 20 guards after a recheck of all 449 applied pilot cuts. Six subsequent lanes had two passes each. Only joint clears were eligible for the second batch. The original cuts had samples, so the results do not establish that every deletion was safe. Three further checks for saved videos, file uploads and grant lookups are pending in [#1615](https://github.com/anton-abyzov/specwithcode/pull/1615).
 
 | Lane | Rows reviewed A / B, including samples | Joint clears | Decision |
 |---|---:|---:|---|
@@ -63,6 +63,15 @@ At `8b679abc8` the `projectPlaces` assertion in `apps/web/src/hooks/useProjectFo
 The duplicate review included draft promotion isolation, clipboard images with captions, editor resize and keyboard shortcuts. `apps/web/src/components/chat/CardAnswerNote.test.tsx:250` and line 286 already exercise disabled access and sign-in actions on a paired machine. The review found no reason to duplicate those checks.
 
 One cut marked trivial had a real branch. `apps/web/src/components/chat/ExpandedImagePreview.tsx:130` decides whether a video without a URL can be opened using a machine-scoped attachment. The restored local-file test cannot detect a missing asset or a download offered for an unavailable attachment. [#1615](https://github.com/anton-abyzov/specwithcode/pull/1615) checks both outcomes. All seven focused cases passed on M5.
+
+## Independent follow-up
+
+[Round two](reviews/review-gemini-4-neon-2.md) verified all 15 pilot findings and the 14 web restores. The reviewer cleared `afe061590` and identified two other losses. The follow-up commit `5211f3e8f` on [#1615](https://github.com/anton-abyzov/specwithcode/pull/1615) adds both checks.
+
+- `apps/web/src/lib/attachmentUploadQueue.test.ts` checks the actual upload header alongside the upload URL request. A correct request for a signed URL alone would miss a missing HTTP header.
+- `apps/web/src/components/settings/AccessGrantsList.test.tsx` distinguishes a failed list request from an empty list. The retained removal failure case requires a successful initial list and cannot exercise this state.
+
+The third finding concerns pre-existing panel wiring and failure handling in `PendingAccessRequestPanel`. The [coverage backlog](missing-coverage.md) tracks it. The paired-machine button states have separate coverage.
 
 The earlier reports below preserve the original review record. A later fix cannot change when a historical review ran.
 
