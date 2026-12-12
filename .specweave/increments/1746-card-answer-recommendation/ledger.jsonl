@@ -11,3 +11,7 @@
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T19:55:03.258Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T19:55:03.261Z","evidence":"Commit 22350bb9a in PR 1451. Targeted tests passed in /Users/anton/.specwithcode/worktrees/specweave-umb/1746-card-answer-recommendation/repositories/anton-abyzov/specwithcode: 438 web, shared and server tests, plus 3 Expo tests. Headless light and dark receipt in reports/screens/receipt.json\nHEAD ea12614dd4","link":"https://github.com/anton-abyzov/specwithcode/pull/1451","model":"claude-opus-5-5[1m]"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-12T09:32:12.932Z","note":"Matched the linked copy by UUID. Gemini round two cleared abc5555b3842 with zero findings. PR #1451 passed 14 checks, merged at 193f8e95c and shipped by v1.1.79. The merge matches all reviewed paths. Strict verification and a subsequent review remain."}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T12:21:52.438Z","note":"review by gemini-4-neon (google) at 726850789012: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-12T12:23:13.513Z","note":"review by gemini-4-neon (google) at 726850789012: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T12:23:18.738Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T12:23:18.740Z","status":"completed"}

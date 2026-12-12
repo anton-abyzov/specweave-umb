@@ -1,15 +1,18 @@
 {
   "id": "1746-card-answer-recommendation",
   "uuid": "730c3c73-275c-4362-a915-67340b8b9d95",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T19:42:21.174Z",
-  "updated": "2026-12-12T09:32:12.932Z",
-  "lastActivity": "2026-12-12T09:32:12.932Z",
+  "updated": "2026-12-12T12:23:18.740Z",
+  "lastActivity": "2026-12-12T12:23:18.740Z",
   "title": "Answered decision cards show the recommended option",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T12:23:18.738Z",
+  "approvedAt": "2026-12-12T12:23:18.740Z"
 }
