@@ -1,0 +1,16 @@
+{
+  "id": "1824-pull-request-sync-retries",
+  "uuid": "02d43ecd-5e21-4e65-9227-7fd4fc834894",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-12T09:22:51.936Z",
+  "updated": "2026-12-12T09:22:51.937Z",
+  "lastActivity": "2026-12-12T09:22:51.937Z",
+  "title": "Persi performance and log analysis: repeated pull request sync failures",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
