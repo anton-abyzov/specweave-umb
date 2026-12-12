@@ -35,3 +35,6 @@ Use WatchConnectivity messages and finite UIKit task time, close on expiry, pres
 
 ### T-02 Establish the Watch device build
 - AC: AC-02 | Files: .specweave/increments/1825-watch-relay-background-time/reports/build.md | Test: test -s .specweave/increments/1825-watch-relay-background-time/reports/build.md
+
+### T-03 Address settings accuracy and background transitions from review
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/ios/App/WatchLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/VoiceSettings.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Settings/GlobalSettingsSheet.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/WatchLiveRelayTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter 'WatchLiveRelay|VoiceSettings'
