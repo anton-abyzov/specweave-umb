@@ -2,7 +2,7 @@
 
 ![Proposed dark appearance](proposed-dark.png)
 
-[Try the comparison](study.html) · [Current dark](current-dark.png) · [Current light](current-light.png) · [Proposed light](proposed-light.png)
+[Try the comparison](study.html) · [Current dark](current-dark.png) · [Current light](current-light.png) · [Proposed light](proposed-light.png) · [Search](search-light.png)
 
 I recommend Subtle as an opt-in. The strongest light falls on the narrow space between panes. The chat stays close to a solid color. Rich is useful for judging the upper limit. Off preserves the hierarchy without the light.
 

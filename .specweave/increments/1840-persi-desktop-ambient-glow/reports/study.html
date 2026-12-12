@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Persi · Desktop appearance</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:var(--background,#f4f3f1);color:var(--foreground,#25232b);font:400 1rem/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
-button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--iris,#7051b0)}button,select,summary{cursor:pointer}button{border:0;background:none;display:inline-flex;align-items:center;gap:10px;min-height:32px;padding:4px 8px;border-radius:var(--md,.5rem);white-space:nowrap}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--iris,#7051b0)}button,select,summary{cursor:pointer}button{min-width:32px;border:0;background:none;display:inline-flex;align-items:center;gap:10px;min-height:32px;padding:4px 8px;border-radius:var(--md,.5rem);white-space:nowrap}
 button:hover,summary:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 :focus-visible{outline:2px solid currentColor;outline-offset:2px}
 [hidden]{display:none!important}svg{width:17px;height:17px;stroke-width:1.7;flex:none}b,strong,h2,h3{font-weight:600}
@@ -9,7 +9,7 @@ button:hover,summary:hover{background:color-mix(in srgb,currentColor 8%,transpar
 #tools{padding:10px 4px 14px;flex-wrap:wrap;font-size:.875rem;gap:12px}
 .group{border:1px solid color-mix(in srgb,currentColor 24%,transparent);border-radius:.65rem;gap:2px;padding:2px}
 .group button[aria-pressed=true]{background:var(--foreground,#24232a);color:var(--background,#fff)}
-.sp{flex:1}select{background:var(--background,#fff);border:1px solid currentColor;border-radius:.4rem;padding:5px}
+.sp{flex:1}select{min-height:32px;background:var(--background,#fff);border:1px solid currentColor;border-radius:.4rem;padding:5px}
 #view{--md:.5rem;--lg:.625rem;--xl:.875rem;--fg:#faf9ff;--sub:#d0ccd9;--iris:#a88cf6;--on:#1b1328;--ring:#c8b1ff;--gold:#ffd15c;--floor:#16151c;--rail:#1c1b23;--plate:#292731;--field:#928ba2;--line:#ffffff25;--edge:#ffffff38;--glint:#ffe3aa;--strength:1;--low:color-mix(in srgb,var(--fg) 7%,transparent);--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--mono:"SF Mono",Menlo,Consolas,monospace;color:var(--fg);font:400 .875rem/1.45 var(--sans);color-scheme:dark;container-type:inline-size}
 #view.light{--fg:#201d28;--sub:#4c4856;--iris:#6d4fb5;--on:#fff;--ring:#5b3ba3;--gold:#7a5800;--floor:#fcfbfa;--rail:#f7f6f8;--plate:#fff;--field:#82798e;--line:#30214024;--edge:#30214036;--glint:#f6ce80;color-scheme:light}
 #view :focus-visible{outline-color:var(--ring)}
@@ -147,7 +147,8 @@ function render(i){
  $('question').textContent=a[1]||'';$('answer').replaceChildren(...a.slice(2,4).map(v=>{let p=document.createElement('p');p.textContent=v;return p}))
  $('proof').hidden=i!==0;$('proof').open=false;$('detail').textContent=a[5]||''
  Array.from($('list').children).forEach((x,j)=>j===i?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'))
- $('shell').classList.remove('show');$('feed').scrollTop=0
+ if($('shell').classList.contains('show')){ $('shell').classList.remove('show'); $('toggle').focus() }
+ $('feed').scrollTop=0
 }
 entries.forEach((a,i)=>{let b=document.createElement('button');b.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-square" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg> <span>'+a[0]+'</span><time>'+['1:13','12:42','11:28','10:16','9:54','Fri','Fri','Thu','Thu','Wed','Tue','Mon'][i]+'</time>';b.onclick=()=>render(i);$('list').append(b)})
 function sync(){
