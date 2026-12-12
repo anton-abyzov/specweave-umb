@@ -97,3 +97,6 @@ Risks: a sole guard is deleted (mitigated by AC-05 and the restore list); a pack
 
 ### T-13 Shared-file cleanup, after measurement, final report
 - AC: AC-10, AC-11 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/testUtils/shardWeights.json, repositories/anton-abyzov/specwithcode/knip.jsonc, repositories/anton-abyzov/specwithcode/package.json, repositories/anton-abyzov/specwithcode/pnpm-lock.yaml, .specweave/increments/1744-test-suite-signal-cleanup/reports/final-report.md | Test: full `Checks` dispatch on `main` is green
+
+### T-14 Restore persisted chat video access coverage found in the follow-up audit
+- AC: AC-05, AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ExpandedImagePreview.test.ts | Test: focused preview suite and full Checks on the restore branch
