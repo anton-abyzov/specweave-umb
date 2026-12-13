@@ -1,12 +1,15 @@
 {
   "id": "1848-scheduled-release-recovery",
   "uuid": "4fb0ddd3-5cea-4ef4-8f49-c59f27e3507c",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-13T07:25:09.454Z",
-  "updated": "2026-12-13T07:25:09.454Z",
-  "lastActivity": "2026-12-13T07:25:09.454Z",
+  "updated": "2026-12-13T07:27:21.087Z",
+  "lastActivity": "2026-12-13T07:27:21.087Z",
   "title": "Recover scheduled releases and support a board-approved minor",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

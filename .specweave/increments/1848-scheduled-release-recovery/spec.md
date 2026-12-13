@@ -33,7 +33,7 @@ Trace the M1 verification failure, test the correction, and review the planner i
 - AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/scripts/release/verify-built-app.mjs, repositories/anton-abyzov/specwithcode/scripts/release/verify-built-app.test.mjs | Test: node --test repositories/anton-abyzov/specwithcode/scripts/release/verify-built-app.test.mjs
 
 ### T-02 Add dormant one-time minor planning and regression tests
-- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/scripts/release/release_plan.py, repositories/anton-abyzov/specwithcode/scripts/release/test-release-plan.py | Test: python3 -B repositories/anton-abyzov/specwithcode/scripts/release/test-release-plan.py
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/scripts/release/release_plan.py, repositories/anton-abyzov/specwithcode/scripts/release/test-release-plan.py, repositories/anton-abyzov/specwithcode/scripts/release/minor-request.json, repositories/anton-abyzov/specwithcode/.github/workflows/release-macos.yml | Test: python3 -B repositories/anton-abyzov/specwithcode/scripts/release/test-release-plan.py
 
 ### T-03 Verify scheduled stable publication after board confirmation
 - AC: AC-03 | Files: .specweave/increments/1848-scheduled-release-recovery/reports/release.md | Test: bash scripts/release/release.sh verify studio
