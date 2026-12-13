@@ -4,3 +4,5 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-13T07:35:32.172Z","note":"review by gemini-4-neon (google) at f49ee5ee7610: ship · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:36:35.952Z","evidence":"f49ee5ee76100e9dd69cd924f1a5f85048fcb39f, PR 1633. python3 -B scripts/release/test-release-plan.py passed 79 tests. CLI refused a staged patch in a temporary directory. Gemini 4 Neon review passed.\nHEAD 589ee8efa"}
 {"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T12:41:46.722Z"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-13T12:46:52.179Z","note":"review by gemini-4-neon (google) at fa4bd4686632: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T12:47:34.307Z","evidence":"PR #1652 fa4bd4686632b0af28e5788c5a332610a863cfdb. Agent tests 63 and launch tests 11 passed. Two priority cases rechecked. Negative control 1 1 on Python 3.9 and 3.15. Gemini ship. Scheduled verification remains under T-01.\nHEAD 589ee8efa"}
