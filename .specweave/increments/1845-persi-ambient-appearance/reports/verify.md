@@ -1,11 +1,11 @@
 # Verify — 1845-persi-ambient-appearance
 
-PASS · 2026-12-13T07:07:26.267Z · commands from config testing.commands
+PASS · 2026-12-13T07:36:32.788Z · commands from config testing.commands
 
 ## Commands
 
 - Working directory: . (config testing.commands)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (13s)
+### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (42s)
 
 ```
 test_absent_and_idempotent (__main__.SafetyTests) ... ok
@@ -23,18 +23,18 @@ test_unpushed_commit_preserved (__main__.SafetyTests) ... ok
 test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 12.507s
+Ran 13 tests in 41.620s
 
 OK
 ```
 
 - Working directory: . (config testing.commands)
-### `python3 -m unittest discover -s tests -p test_handoff_evidence.py` → exit 0 (0s)
+### `python3 -m unittest discover -s tests -p test_handoff_evidence.py` → exit 0 (1s)
 
 ```
 ..............................................
 ----------------------------------------------------------------------
-Ran 46 tests in 0.378s
+Ran 46 tests in 1.222s
 
 OK
 ```
@@ -45,7 +45,7 @@ OK
 ```
 .................
 ----------------------------------------------------------------------
-Ran 17 tests in 0.108s
+Ran 17 tests in 0.253s
 
 OK
 recorded
@@ -55,14 +55,14 @@ recorded
 ### `npm run verify:pr -- --jobs 1 --no-server` → exit 0 (0s)
 
 ```
-Verified by green GitHub CI on anton-abyzov/specwithcode@ab556c34896e (17 passing checks): https://github.com/anton-abyzov/specwithcode/actions/runs/49077739858/job/150972559742
+Verified by green GitHub CI on anton-abyzov/specwithcode@c004acfc5460 (17 passing checks): https://github.com/anton-abyzov/specwithcode/actions/runs/49081307557/job/150980070055
 ```
 
 - Working directory: repositories/anton-abyzov/specwithcode (config testing.ownerCommands)
 ### `npm run test:server:sharded -- --shards 6 --out "$(mktemp -d)"` → exit 0 (0s)
 
 ```
-Verified by green GitHub CI on anton-abyzov/specwithcode@ab556c34896e (17 passing checks): https://github.com/anton-abyzov/specwithcode/actions/runs/49077739858/job/150972559742
+Verified by green GitHub CI on anton-abyzov/specwithcode@c004acfc5460 (17 passing checks): https://github.com/anton-abyzov/specwithcode/actions/runs/49081307557/job/150980070055
 ```
 
 ## Acceptance criteria
