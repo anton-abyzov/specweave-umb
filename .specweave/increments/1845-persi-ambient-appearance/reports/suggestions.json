@@ -1,0 +1,254 @@
+[
+  {
+    "w": 1280,
+    "t": "light",
+    "px": 12,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      28,
+      14,
+      28,
+      28
+    ]
+  },
+  {
+    "w": 1280,
+    "t": "light",
+    "px": 20,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      71,
+      47,
+      47,
+      47
+    ]
+  },
+  {
+    "w": 1280,
+    "t": "light",
+    "px": 16,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      38,
+      38,
+      38,
+      38
+    ]
+  },
+  {
+    "w": 1280,
+    "t": "dark",
+    "px": 12,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      28,
+      14,
+      28,
+      28
+    ]
+  },
+  {
+    "w": 1280,
+    "t": "dark",
+    "px": 20,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      71,
+      47,
+      47,
+      47
+    ]
+  },
+  {
+    "w": 1280,
+    "t": "dark",
+    "px": 16,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      38,
+      38,
+      38,
+      38
+    ]
+  },
+  {
+    "w": 900,
+    "t": "light",
+    "px": 12,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      28,
+      28,
+      28,
+      28
+    ]
+  },
+  {
+    "w": 900,
+    "t": "light",
+    "px": 20,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      94,
+      71,
+      71,
+      71
+    ]
+  },
+  {
+    "w": 900,
+    "t": "light",
+    "px": 16,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      57,
+      38,
+      38,
+      57
+    ]
+  },
+  {
+    "w": 900,
+    "t": "dark",
+    "px": 12,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      28,
+      28,
+      28,
+      28
+    ]
+  },
+  {
+    "w": 900,
+    "t": "dark",
+    "px": 20,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      94,
+      71,
+      71,
+      71
+    ]
+  },
+  {
+    "w": 900,
+    "t": "dark",
+    "px": 16,
+    "cards": 4,
+    "clip": 0,
+    "overflow": 0,
+    "wide": false,
+    "padding": [
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px",
+      "9px 34px 9px 10px"
+    ],
+    "height": [
+      57,
+      38,
+      38,
+      57
+    ]
+  }
+]
