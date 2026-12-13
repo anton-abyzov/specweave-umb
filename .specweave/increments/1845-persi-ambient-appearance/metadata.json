@@ -8,5 +8,6 @@
   "updated": "2026-12-13T05:58:18.887Z",
   "lastActivity": "2026-12-13T05:58:18.887Z",
   "title": "Implement Persi desktop ambient light and accessible spacing",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
