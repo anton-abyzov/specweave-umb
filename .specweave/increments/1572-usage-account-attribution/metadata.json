@@ -1,16 +1,18 @@
 {
   "id": "1572-usage-account-attribution",
   "uuid": "9d70a5df-30b4-4549-af29-eb64e7e785e2",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-11-30T18:27:15.643Z",
-  "updated": "2026-12-13T08:02:50.644Z",
-  "lastActivity": "2026-12-13T08:02:50.644Z",
+  "updated": "2026-12-13T13:50:32.211Z",
+  "lastActivity": "2026-12-13T13:50:32.211Z",
   "title": "Usage by machine names the Claude account of every session it can, and an account grid per machine",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-13T13:50:32.208Z",
+  "approvedAt": "2026-12-13T13:50:32.211Z"
 }
