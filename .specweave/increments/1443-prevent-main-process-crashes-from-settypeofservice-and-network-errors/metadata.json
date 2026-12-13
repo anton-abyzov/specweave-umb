@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T03:19:44.965Z",
-  "updated": "2026-12-13T08:09:54.847Z",
-  "lastActivity": "2026-12-13T08:09:54.847Z",
+  "updated": "2026-12-13T08:43:27.747Z",
+  "lastActivity": "2026-12-13T08:43:27.747Z",
   "title": "Prevent main-process crashes from setTypeOfService and network errors",
   "project": "specweave-umb",
   "repositories": [
