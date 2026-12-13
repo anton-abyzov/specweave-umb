@@ -89,3 +89,6 @@ Risks: a worker delegated by a thread that runs Ultracode inherits its parent's 
 
 ### T-06 Review, merge, release and close 1441
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09 | Files: none | Test: specweave verify 1441-ultracode-on-model-track-rows-so-threads-started-on-a-track-run-with-it
+
+### T-07 Keep automatic baseline choices separate from caller choices and fit remote switches
+- AC: AC-04, AC-05, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunchModel.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunch.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/handlers.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/TracksLaunch.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/modelTracks.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/modelTracks.test.ts | Test: focused launch, track and remote routing tests
