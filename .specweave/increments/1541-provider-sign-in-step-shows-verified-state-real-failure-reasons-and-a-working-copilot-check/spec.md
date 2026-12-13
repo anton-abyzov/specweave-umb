@@ -74,3 +74,6 @@ Risk: the Account row is shared by every provider. The derivation keeps today's 
 
 ### T-04 Verify and close 1541
 - AC: AC-01, AC-09 | Files: .specweave/increments/1541-provider-sign-in-step-shows-verified-state-real-failure-reasons-and-a-working-copilot-check/reports | Test: specweave verify 1541
+
+### T-05 Correct sign-in reason masking and distinguish temporary Copilot launch failures
+- AC: AC-02, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/AcpRegistryAuth.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/AcpRegistryAuth.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/provider/acp/AcpRegistryAuth.test.ts
