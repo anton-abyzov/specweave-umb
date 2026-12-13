@@ -37,3 +37,7 @@ Trace the M1 verification failure, test the correction, and review the planner i
 
 ### T-03 Verify scheduled stable publication after board confirmation
 - AC: AC-03 | Files: .specweave/increments/1848-scheduled-release-recovery/reports/release.md | Test: bash scripts/release/release.sh verify studio
+
+### T-04 Stabilize the scheduled fleet priority check
+
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-update-agent.py, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-update-agent-launch.py | Test: python3 -B repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-update-agent.py && python3 -B repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-update-agent-launch.py
