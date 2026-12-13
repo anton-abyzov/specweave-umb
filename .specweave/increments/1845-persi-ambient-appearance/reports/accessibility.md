@@ -62,3 +62,16 @@ Gemini 4 Neon returned a ship verdict on `c004acfc5`. I reproduced two medium fi
 ## Production CSS confirmation
 
 The web build on `95ecbc60457862692185b4425d4ee9b3eeafc9d5` passed. I repeated the six [tab and chrome measurements](tab-checks.json) in the isolated headless fixture with only the final production stylesheet loaded. All six result objects matched the saved measurements exactly. The stylesheet SHA-256 was `08daf60c97c7407efcd10882eaaa9164f509fd771a53d03a7a2bd1215f93e706`. This run did not exercise the signed-in renderer or a native window.
+
+## Merge and verification
+
+[App PR 1630](https://github.com/anton-abyzov/specwithcode/pull/1630) merged into main as `266c3a5e5a0f99a9df42dd8a9ff370319f1e903b`. The stable patch ID of both the reviewed change and the merge was `8fa1f36b7ef3b8f3cf8b060b3addcba61caf25ad`. The final [review](reviews/review-gemini-4-neon-3.md) returned ship with no findings. [Verification](verify.md) passed using 17 passing CI checks on the reviewed commit. Nine checks were skipped. SpecWeave marked 1845 completed with no linked external items. Release follows the regular schedule.
+
+The closure command reported these diagnostics. External tracker synchronization was unavailable.
+
+```text
+Coverage validation skipped: Coverage data not found. Run tests with --coverage flag.
+config.json: ignoring unknown key(s): increment — see `specweave doctor`
+[2026-12-13T08:06:59.037Z] [LifecycleHookDispatcher.onIncrementDone:closure] Hook dispatch error: Provider closure errors for 1845-persi-ambient-appearance: JIRA issue closure error: Jira credentials not found. Please set JIRA_API_TOKEN and JIRA_EMAIL in .env file.
+For domain, use .specweave/config.json (issueTracker.domain).; ADO work item closure error: Azure DevOps PAT not found. Set one of AZURE_DEVOPS_PAT, AZURE_DEVOPS_TOKEN, ADO_PAT in .env or AZURE_DEVOPS_PAT_EASYCHAMP for an organization-specific PAT.
+```
