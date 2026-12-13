@@ -42,3 +42,4 @@
 {"t":"*","e":"status","by":"codex@macbookpro-685","at":"2026-12-13T08:10:48.522Z","status":"active"}
 {"t":"*","e":"session","by":"codex@macbookpro-685","at":"2026-12-13T08:11:01.334Z","note":"session 01a26e68-4610-7e81-9bb9-2a9073bbf94a"}
 {"t":"T-08","e":"claim","by":"codex@macbookpro-685","at":"2026-12-13T08:11:01.336Z"}
+{"t":"T-08","e":"done","by":"codex@macbookpro-685","at":"2026-12-13T08:24:50.848Z","evidence":"ad319ceb0, 981397aea, 64f9b196f. 323 adapter tests passed. Local OpenCode 1.17.7 fixture checked normal commands and parent subtask summaries. Claude background reuse remains outside T-08 and blocks closure. See reports/m1-reply-followup.md.\nHEAD 37007f52"}
