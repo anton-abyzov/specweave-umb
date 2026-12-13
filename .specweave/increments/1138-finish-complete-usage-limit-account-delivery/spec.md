@@ -38,3 +38,6 @@ Use the existing worktree and branch, preserve its original commits, merge curre
 
 ### T-05 Keep API rows during probe failures and distinguish all local hub URL forms
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/usageLimits.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/usageLimits.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/UsageLimitsPooled.tsx | Test: Focused quota and billing tests
+
+### T-06 Assert the native observation time at the Claude SDK boundary
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/ClaudeCapabilitiesProbe.test.ts | Test: ClaudeCapabilitiesProbe, ClaudeProvider, ClaudeQuotaFailure and shared usageLimits tests
