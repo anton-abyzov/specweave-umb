@@ -41,3 +41,12 @@ The focused run passed 273 tests across eleven files. It includes settings decod
 ## Localization follow-up
 
 The [web check](https://github.com/anton-abyzov/specwithcode/actions/runs/49076467643/job/150961675272) flagged the existing glass opacity sentence as unused in eight language catalogs. Commit `ab556c348` restored the exact sentence and moved the explanation of opaque menus, dialogs and composer to Ambient glow. The screenshots and text samples above precede this copy-only edit. The focused rerun included the localization suite and passed 666 tests in 12 files.
+
+## First review corrections
+
+[Regression results](review-checks.json) cover both themes at 12, 16 and 20 px. The fresh headless tab required sign-in, so these checks used the production stylesheet with isolated markup at 820 × 700. They supplement the earlier renderer screenshots. The earlier menu measurements show the previous selector height.
+
+- Quick Ask had zero inset and no ambient gradient. The browser header and its inline controls shared a center at 30 px.
+- The selector measured 24, 32 and 40 px respectively. The reset and toolbar buttons stayed at least 24 px tall.
+- The match field compares computed size, color and line height before and after enabling Subtle for the offline icon, muted message, item inspector and file preview. All matched. Primary message text followed the interface scale.
+- The production build and 666 focused tests passed. These checks do not exercise a native Quick Ask window.
