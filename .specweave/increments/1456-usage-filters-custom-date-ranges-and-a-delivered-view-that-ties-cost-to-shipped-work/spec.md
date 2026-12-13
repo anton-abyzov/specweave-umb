@@ -149,3 +149,9 @@ Risks:
 
 ### T-07 Headless screenshots and typecheck
 - AC: AC-09 | Files: [repositories/anton-abyzov/specwithcode/apps/web/tests/usage-dashboard/mocks.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/usage-dashboard/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/usage-dashboard/vite.config.ts, repositories/anton-abyzov/specwithcode/apps/web/tests/usage-dashboard/deliveredFixture.ts, .specweave/increments/1456-usage-filters-custom-date-ranges-and-a-delivered-view-that-ties-cost-to-shipped-work/reports/] | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/typescript/bin/tsc --noEmit --project apps/web/tsconfig.json
+
+### T-08 Preserve linked merge dates and resolve planning evidence for bound and unspent work
+- AC: AC-05, AC-06, AC-07, AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/usage/UsageDeliveredReport.ts, repositories/anton-abyzov/specwithcode/apps/server/src/usage/usageDeliveredCore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/usage/usageDeliveredCore.test.ts | Test: Delivered core tests for linked PR snapshots, binding, planning copies and merge evidence
+
+### T-09 Respect reported day boundaries and machine scope in usage ranges
+- AC: AC-02, AC-04, AC-06, AC-07, AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/UsagePage.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/UsageLimitsSection.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/subscriptions/SubscriptionsView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/delivered/usageDeliveredMerge.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/delivered/usageDeliveredMerge.test.ts | Test: Delivered day-boundary and subscription scope tests and web build
