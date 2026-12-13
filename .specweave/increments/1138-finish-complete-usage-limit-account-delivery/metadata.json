@@ -1,12 +1,12 @@
 {
   "id": "1138-finish-complete-usage-limit-account-delivery",
   "uuid": "7e09c3ea-4772-4185-ad53-b1a06ea1b9e3",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-10-29T03:45:54.047Z",
-  "updated": "2026-12-13T08:09:55.482Z",
-  "lastActivity": "2026-12-13T08:09:55.482Z",
+  "updated": "2026-12-13T19:57:09.100Z",
+  "lastActivity": "2026-12-13T19:57:09.100Z",
   "title": "Finish complete usage-limit account delivery",
   "project": "specweave-umb",
   "externalLinks": {},
@@ -14,5 +14,7 @@
   "coverageTarget": 80,
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-13T19:57:09.098Z",
+  "approvedAt": "2026-12-13T19:57:09.100Z"
 }
