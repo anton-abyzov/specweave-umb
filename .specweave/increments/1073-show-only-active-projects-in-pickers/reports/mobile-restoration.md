@@ -13,3 +13,13 @@ Headless Persi preview exercised the actual web Code Review menus on the reviewe
 - `/Users/antonabyzov/Projects/github/specweave-umb/.specweave/increments/1073-show-only-active-projects-in-pickers/reports/narrow-reselected.png`
 
 Closure remains open for the native simulator, strict verification, coordinated deployment and installed acceptance of this fix. The October installed evidence predates T-11.
+
+## Verification on the merge commit
+
+The verification copy on m1 ran both owner commands at `7fb339ae80a819e32dca3f040755b4c596b45e38`. All 18 first-stage jobs passed on retry after restoring the Linux helper's tracked executable permissions. Six server shards covered 1,716 files, with 22,351 tests passed, 70 skipped and zero failures.
+
+- [First-stage log](owner-passed.log)
+- [Server results](server-shards-summary.json)
+- [Initial failure and correction](verification-mode.md)
+
+The strict verifier recognizes the first-stage result. The configured server command uses `$(mktemp -d)`, so the expanded output directory in the runner receipt does not match the literal command. Strict verification remains separate. The installed version on m1 was `1.1.82`, 53 commits before the merge. No device or release changes were made.

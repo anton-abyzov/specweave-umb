@@ -1,0 +1,24 @@
+
+PR gate: HEAD 7fb339ae80 against origin/main (merge base 96fa0ea4fd); logs in /var/folders/6t/17b25tcj3mg9mwb5pr4m90xr0000gn/T//studio-pr-gate.N8Pb72
+Stage 1: 18 jobs, 1 at a time
+STAGE 1                                      RESULT     SECS
+contrast                                     pass          7
+typecheck                                    pass         96
+fleet                                        pass        304
+apps/chrome-extension                        pass          1
+apps/desktop                                 pass         38
+apps/marketing                               pass          1
+apps/mobile                                  pass         29
+apps/web                                     pass        423
+infra/relay                                  pass         31
+oxlint-plugin-studio                         pass         18
+packages/client-runtime                      pass         27
+packages/contracts                           pass          8
+packages/effect-acp                          pass          5
+packages/effect-codex-app-server             pass          0
+packages/shared                              pass         23
+packages/ssh                                 pass          9
+packages/tailscale                           pass          0
+scripts                                      pass         26
+Stage 2: not run here (--no-server); the server suite runs in jobs of its own
+PR gate: stage 1 passed, server passed, 1048s
