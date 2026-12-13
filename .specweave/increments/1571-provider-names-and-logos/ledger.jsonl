@@ -12,3 +12,14 @@
 {"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:39:45.025Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:39:45.026Z","evidence":"cd /Users/anton/.specwithcode/m5/scratch/2026-11-30-acp-provider-logos/specwithcode/apps/web && env -u ELECTRON_RUN_AS_NODE npx tsc --noEmit → exit 0\nlog: .specweave/increments/1571-provider-names-and-logos/reports/task-T-06.txt\nsrc/components/studio/CapacityFleet.test.tsx(95,21): suggestion TS377112: This input is already assignable to the schema's Encoded type. Use `decodeSync` to preserve compile-time type checking instead of discarding the input type through `decodeUnknownSync`. effect(preferTypedSchemaDecoder)\nHEAD ca7dc841f9","line":"PR #1105 merged bcce869bf","link":"https://github.com/anton-abyzov/specwithcode/pull/1105","model":"claude-opus-5-5[1m]"}
 {"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-04T17:37:01.717Z","note":"review by gemini-4-neon (google) at b0e3368f8006: fix first · reports/reviews/review-gemini-4-neon-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"codex@macbookpro-685","at":"2026-12-13T08:10:51.717Z","status":"active"}
+{"t":"*","e":"session","by":"codex@macbookpro-685","at":"2026-12-13T08:11:10.405Z","note":"session 01a26e68-4610-7e81-9bb9-2a9073bbf94a"}
+{"t":"T-07","e":"claim","by":"codex@macbookpro-685","at":"2026-12-13T08:11:10.406Z"}
+{"t":"T-08","e":"claim","by":"codex@macbookpro-685","at":"2026-12-13T08:19:22.900Z"}
+{"t":"T-08","e":"done","by":"codex@macbookpro-685","at":"2026-12-13T08:20:14.933Z","evidence":"ac45df138 17 Delivered tests passed. First and final grouping share the agent key. No range, binding or merge date edits.\nHEAD 8dd72f6f"}
+{"t":"T-07","e":"done","by":"codex@macbookpro-685","at":"2026-12-13T08:35:43.067Z","evidence":"93d53b17f includes M5 e75bc01d4 once as d10e7e726 after #1640 and #1642. 31 tests passed across five web files with fresh module cache. API probe and history keys retained. See reports/m1-filters-93d53b17f.log.\nHEAD ce46956d"}
+{"t":"T-09","e":"claim","by":"codex@macbookpro-685","at":"2026-12-13T08:49:18.847Z"}
+{"t":"T-09","e":"done","by":"codex@macbookpro-685","at":"2026-12-13T08:51:26.133Z","evidence":"9e15606dc fixes three integrated review findings. 50 tests passed across six files for recorded usage, historical aliases, host row identity and provider selection. See reports/m1-9e15606dc.log.\nHEAD 32cb12ab"}
+{"t":"*","e":"note","by":"codex@macbookpro-685","at":"2026-12-13T09:20:12.876Z","note":"review by gemini-4-neon (google) at 9e15606dc621: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"codex@macbookpro-685","at":"2026-12-13T09:20:18.620Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@macbookpro-685","at":"2026-12-13T09:20:18.623Z","status":"completed"}
