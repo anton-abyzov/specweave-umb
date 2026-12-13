@@ -1,0 +1,13 @@
+{
+  "id": "1844-iphone-mac-waiting-items",
+  "uuid": "b6487df1-df15-4d04-afcc-4d99817cebc3",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-13T05:43:55.128Z",
+  "updated": "2026-12-13T05:43:55.128Z",
+  "lastActivity": "2026-12-13T05:43:55.128Z",
+  "title": "Match iPhone and Mac waiting items and trace model routing",
+  "project": "specweave-umb",
+  "kind": "fix"
+}
