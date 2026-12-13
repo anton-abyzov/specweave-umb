@@ -1,12 +1,12 @@
 {
   "id": "1138-finish-complete-usage-limit-account-delivery",
   "uuid": "7e09c3ea-4772-4185-ad53-b1a06ea1b9e3",
-  "status": "paused",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-10-29T03:45:54.047Z",
-  "updated": "2026-12-04T17:23:27.249Z",
-  "lastActivity": "2026-12-04T17:23:27.249Z",
+  "updated": "2026-12-13T07:40:44.114Z",
+  "lastActivity": "2026-12-13T07:40:44.114Z",
   "title": "Finish complete usage-limit account delivery",
   "project": "specweave-umb",
   "externalLinks": {},
@@ -14,7 +14,5 @@
   "coverageTarget": 80,
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ],
-  "pausedReason": "Fix first: Sol closing review high at 4b8220a644 (ClaudeProvider.ts:975 cached quota read can clear a newer rejection)",
-  "pausedAt": "2026-12-04T17:23:27.249Z"
+  ]
 }
