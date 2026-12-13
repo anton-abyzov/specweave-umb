@@ -72,3 +72,6 @@ Risks: shared runners are slower, so timing caps are generous and a cap hit is `
 
 ### T-06 Reject incomplete quiet windows, unproved disposal and missing ping-pong completion
 - AC: AC-02, AC-03, AC-04, AC-07 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-chaos/check.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-chaos/check.test.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-chaos/fallback-storm.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-chaos/README.md | Test: node --test repositories/anton-abyzov/specwithcode/scripts/studio-chaos/check.test.mjs
+
+### T-07 Preserve confirmed violations at the cap and require stopped launchers
+- AC: AC-02, AC-04, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-chaos/check.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-chaos/check.test.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-chaos/fallback-storm.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-chaos/README.md | Test: node --test repositories/anton-abyzov/specwithcode/scripts/studio-chaos/check.test.mjs
