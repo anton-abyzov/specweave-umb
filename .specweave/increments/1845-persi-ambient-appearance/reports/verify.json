@@ -3,7 +3,7 @@
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2026-12-13T07:36:32.788Z",
+  "ranAt": "2026-12-13T08:01:40.170Z",
   "increment": "1845-persi-ambient-appearance",
   "commands": [
     {
@@ -31,11 +31,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "c004acfc54609cc464b6dc851dc26ff96bce52e0",
+        "sha": "95ecbc60457862692185b4425d4ee9b3eeafc9d5",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/specwithcode/actions/runs/49081307557/job/150980070055",
+        "url": "https://github.com/anton-abyzov/specwithcode/actions/runs/49082982939/job/150986599116",
         "checksPassed": 17,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@c004acfc5460 (17 passing checks): https://github.com/anton-abyzov/specwithcode/actions/runs/49081307557/job/150980070055"
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@95ecbc604578 (17 passing checks): https://github.com/anton-abyzov/specwithcode/actions/runs/49082982939/job/150986599116"
       }
     },
     {
@@ -45,11 +45,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "c004acfc54609cc464b6dc851dc26ff96bce52e0",
+        "sha": "95ecbc60457862692185b4425d4ee9b3eeafc9d5",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/specwithcode/actions/runs/49081307557/job/150980070055",
+        "url": "https://github.com/anton-abyzov/specwithcode/actions/runs/49082982939/job/150986599116",
         "checksPassed": 17,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@c004acfc5460 (17 passing checks): https://github.com/anton-abyzov/specwithcode/actions/runs/49081307557/job/150980070055"
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@95ecbc604578 (17 passing checks): https://github.com/anton-abyzov/specwithcode/actions/runs/49082982939/job/150986599116"
       }
     }
   ],
