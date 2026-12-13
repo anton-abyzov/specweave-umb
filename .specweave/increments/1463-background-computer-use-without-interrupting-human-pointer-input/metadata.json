@@ -1,16 +1,18 @@
 {
   "id": "1463-background-computer-use-without-interrupting-human-pointer-input",
   "uuid": "3b6abd46-b173-45fc-b8e2-e3e9861f8674",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-20T17:50:43.509Z",
-  "updated": "2026-12-13T08:11:54.021Z",
-  "lastActivity": "2026-12-13T08:11:54.021Z",
+  "updated": "2026-12-13T11:38:57.010Z",
+  "lastActivity": "2026-12-13T11:38:57.010Z",
   "title": "Background computer use without interrupting human pointer input",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-13T11:38:57.008Z",
+  "approvedAt": "2026-12-13T11:38:57.010Z"
 }
