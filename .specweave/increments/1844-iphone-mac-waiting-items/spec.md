@@ -6,17 +6,20 @@ The phone groups every failed turn and every quiet held queue under Needs you. T
 
 ## Scope
 
-Compare the December 12 mobile sends and the midnight transition with stored run, request, attempt and decision history. Match the phone thread list and badge to the desktop rule for failures and holds. Preserve real asks, Stop, and the owner's model selections. Exclude live mutations, provider changes, credential changes and restarting work.
+Compare the December 12 mobile sends and the midnight transition with stored run, request, attempt and decision history. Match the phone thread list and badge to the desktop rule for failures and holds. Preserve real asks, Stop, and the owner's model selections. Recover a confirmed silent Antigravity stream that strands queued work. Exclude live mutations, provider configuration changes, credential changes and manually restarting work.
 
 ## Acceptance Criteria
 
 - [ ] AC-01: An ordinary failure stays visible with its failure details and adds no request. A held queue keeps its status without raising attention.
 - [ ] AC-02: A pending request, proposed plan, or unresolved personal decision still counts. A usage stop counts on its responsible machine until continued or resolved. A fenced copy or worker reporting to its lead cannot raise a duplicate limit stop.
 - [ ] AC-03: Both clients agree on the same failed, stopped, held and recovered thread inputs. Model history distinguishes a manual selection from automatic fallback and a queued message from a request.
+- [ ] AC-04: The existing 45-minute, two-sweep watchdog can interrupt a silent Antigravity stream with queued work when the only open tools are earlier foreground reads and edits followed by that turn's output. Requests, active commands, other tools, subagents, background work and Stop holds remain protected.
 
 ## Approach
 
 Use the wire failure class, lineage, execution machine and current status in the Swift summary. Feed the existing group, badge, row and Watch paths. Extend the existing cross-client fixture and exercise desktop attention and provider routing tests. Reconstruct the incident with supported read-only queries. Keep private thread details outside the public repository.
+
+Use the existing system interrupt path for a live silent turn only. Require a later Antigravity stream in the same provider turn before discounting its earlier foreground file activity. Keep the ended-session rule unchanged.
 
 ## Decisions
 
@@ -48,3 +51,7 @@ Use the wire failure class, lineage, execution machine and current status in the
 ### T-02 Trace routing and distinguish quiet runs from waits
 
 - AC: AC-03 | Files: [.specweave/increments/1844-iphone-mac-waiting-items/reports/incident.md] | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/shared/src/projectSettings.test.ts apps/server/src/orchestration-v2/ProviderFallbackWorker.wayBackSteer.test.ts apps/server/src/orchestration-v2/OrphanedRuns.test.ts
+
+### T-03 Recover a silent provider stream behind completed foreground activity
+
+- AC: AC-04 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/OrphanedRuns.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/OrphanedRuns.test.ts] | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/OrphanedRuns.test.ts apps/server/src/orchestration-v2/StaleRunWatchdog.test.ts apps/server/src/orchestration-v2/HeldQueueRelease.test.ts
