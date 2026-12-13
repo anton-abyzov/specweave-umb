@@ -19,7 +19,7 @@ Compare the December 12 mobile sends and the midnight transition with stored run
 
 Use the wire failure class, lineage, execution machine and current status in the Swift summary. Feed the existing group, badge, row and Watch paths. Extend the existing cross-client fixture and exercise desktop attention and provider routing tests. Reconstruct the incident with supported read-only queries. Keep private thread details outside the public repository.
 
-Use the existing system interrupt path for a live silent turn only. Require a later Antigravity stream in the same provider turn before discounting its earlier foreground file activity. Keep the ended-session rule unchanged.
+Use the existing system interrupt path for a live silent turn only. Require a later Antigravity stream in the active attempt’s latest provider turn before discounting its earlier foreground file activity. Keep the ended-session rule unchanged.
 
 ## Decisions
 
@@ -54,4 +54,4 @@ Use the existing system interrupt path for a live silent turn only. Require a la
 
 ### T-03 Recover a silent provider stream behind completed foreground activity
 
-- AC: AC-04 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/OrphanedRuns.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/OrphanedRuns.test.ts] | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/OrphanedRuns.test.ts apps/server/src/orchestration-v2/StaleRunWatchdog.test.ts apps/server/src/orchestration-v2/HeldQueueRelease.test.ts
+- AC: AC-04 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/OrphanedRuns.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/OrphanedRuns.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/StaleRunWatchdog.ts] | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/OrphanedRuns.test.ts apps/server/src/orchestration-v2/StaleRunWatchdog.test.ts apps/server/src/orchestration-v2/HeldQueueRelease.test.ts
