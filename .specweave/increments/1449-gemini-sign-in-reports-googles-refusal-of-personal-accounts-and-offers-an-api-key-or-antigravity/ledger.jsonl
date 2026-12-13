@@ -9,3 +9,5 @@
 {"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:51:33.852Z","evidence":"3b3bdbf3d, 475 UI and i18n tests passed. English source plus all 8 translated catalogs in current main.\nHEAD 477ee451c"}
 {"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T08:01:57.262Z","line":"Match structured refusals consistently during probe, sign-in and session startup"}
 {"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T08:03:39.396Z","evidence":"4f4b074c5, 223 server tests and bundle passed for Gemini and non-Gemini structured errors.\nHEAD 2c2231d01","link":"https://github.com/anton-abyzov/specwithcode/pull/1645"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T08:08:43.247Z","line":"Keep masked project details and use agent identity for text-only errors"}
+{"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T08:09:46.176Z","evidence":"b5b5b0080, 224 focused server tests passed and server bundle built. Preserves masked project ID and handles text-only Gemini refusal.\nHEAD df6b2c2b3","link":"https://github.com/anton-abyzov/specwithcode/pull/1645"}
