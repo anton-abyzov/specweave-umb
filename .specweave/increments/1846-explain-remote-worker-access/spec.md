@@ -10,9 +10,9 @@ Trace saved modes and the remote launch path. Correct the access menu and notice
 
 ## Acceptance Criteria
 
-- [ ] AC-01 Compare manual, delegated and remote starts and record the limits of the incident evidence.
-- [ ] AC-02 Both desktop pickers and notices distinguish the tighter carried ceiling from a local team limit, including on existing chats.
-- [ ] AC-03 Mobile labels avoid false team attribution. Local restrictions and unlocked choices still work.
+- [x] AC-01 Compare manual, delegated and remote starts and record the limits of the incident evidence.
+- [x] AC-02 Both desktop pickers and notices distinguish the tighter carried ceiling from a local team limit, including on existing chats.
+- [x] AC-03 Mobile labels avoid false team attribution. Local restrictions and unlocked choices still work.
 
 ## Approach
 
