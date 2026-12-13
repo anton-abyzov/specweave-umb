@@ -8,5 +8,6 @@
   "updated": "2026-12-13T07:29:31.819Z",
   "lastActivity": "2026-12-13T07:29:31.819Z",
   "title": "Restricted HTML preview notice and user-opened interactive pages",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
