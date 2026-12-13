@@ -14,3 +14,6 @@
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-13T07:35:04.059Z","note":"session 01a26e50-0e0d-7731-8270-fb10812dfa64"}
 {"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:35:04.073Z","line":"Mask account details and keep temporary launch failures retryable"}
 {"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:37:36.859Z","evidence":"f30808aa8, 87 server tests and 70 web tests passed, server bundle built. Existing AC-09 receipt and five PNGs in reports/screenshots.\nHEAD 589ee8efa","link":"https://github.com/anton-abyzov/specwithcode/pull/1635"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-13T07:43:59.205Z","note":"review by gemini-4-neon (google) at f30808aa8511: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:45:10.180Z","line":"Close three edge cases from the first Gemini review"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:46:01.236Z","evidence":"3cbe0dff0, 87 focused tests and server build passed after all three review fixes\nHEAD a953210fc","link":"https://github.com/anton-abyzov/specwithcode/pull/1635"}

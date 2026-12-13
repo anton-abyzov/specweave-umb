@@ -59,7 +59,10 @@ Risk: the Account row is shared by every provider. The derivation keeps today's 
 
 ## Review
 
-- Reviewer: Gemini 4 Neon on Copilot Enterprise, then GPT-6.2 Sol (decision of November 20, 2026). A first pass by Muse Wonder was started by the app's default order and is kept as extra input only.
+- Reviewer: google (gemini-4-neon)
+- Required: yes
+
+Use the Antigravity subscription only for the board follow-up.
 
 ## Tasks
 
@@ -76,4 +79,7 @@ Risk: the Account row is shared by every provider. The derivation keeps today's 
 - AC: AC-01, AC-09 | Files: .specweave/increments/1541-provider-sign-in-step-shows-verified-state-real-failure-reasons-and-a-working-copilot-check/reports | Test: specweave verify 1541
 
 ### T-05 Correct sign-in reason masking and distinguish temporary Copilot launch failures
+- AC: AC-02, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/AcpRegistryAuth.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/AcpRegistryAuth.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/provider/acp/AcpRegistryAuth.test.ts
+
+### T-06 Cover quoted addresses, empty agent labels and missing working directories
 - AC: AC-02, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/AcpRegistryAuth.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/AcpRegistryAuth.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/provider/acp/AcpRegistryAuth.test.ts
