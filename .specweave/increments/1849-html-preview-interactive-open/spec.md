@@ -10,10 +10,10 @@ In: a notice in the HTML file viewer when the page has scripts that the preview 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The locked page's hashed link script reports, once and with no payload, when the page holds script elements or inline event handlers that the preview blocks; the wrapper relay forwards that report to the app and nothing else new. The locked and wrapper policies keep their directives (script-src stays the two hashes).
-- [ ] AC-02: The file viewer shows a notice "Preview only: this page's scripts don't run here" for such a page, and no notice for a script-free page.
-- [ ] AC-03: The notice carries an "Open in browser" button that, only on a click, opens the file's own path (from the app, never from the page) with the host machine's default app through the existing `shell.openInEditor` `file-manager` route; the button is hidden when that route is unavailable, and names the machine when the file lives on another one.
-- [ ] AC-04: Focused server and web tests pass headless, and web and server typechecks are clean.
+- [x] AC-01: The locked page's hashed link script reports, once and with no payload, when the page holds script elements or inline event handlers that the preview blocks; the wrapper relay forwards that report to the app and nothing else new. The locked and wrapper policies keep their directives (script-src stays the two hashes).
+- [x] AC-02: The file viewer shows a notice "Preview only: this page's scripts don't run here" for such a page, and no notice for a script-free page.
+- [x] AC-03: The notice carries an "Open in browser" button that, only on a click, opens the file's own path (from the app, never from the page) with the host machine's default app through the existing `shell.openInEditor` `file-manager` route; the button is hidden when that route is unavailable, and names the machine when the file lives on another one.
+- [x] AC-04: Focused server and web tests pass headless, and web and server typechecks are clean.
 
 ## Approach
 
