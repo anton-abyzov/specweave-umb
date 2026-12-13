@@ -1,0 +1,12 @@
+{
+  "id": "1846-explain-remote-worker-access",
+  "uuid": "74d98d6c-06f9-4374-9bf4-ecae2ec5fea9",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-13T07:03:43.095Z",
+  "updated": "2026-12-13T07:03:43.095Z",
+  "lastActivity": "2026-12-13T07:03:43.095Z",
+  "title": "Explain Supervised access for remote Persi workers",
+  "project": "specweave-umb"
+}
