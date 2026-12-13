@@ -1,18 +1,16 @@
 {
   "id": "1457-keep-awake-respects-battery-and-counts-only-this-machines-work",
   "uuid": "a9814499-38bb-4b2c-bf79-f0639991d4ab",
-  "status": "paused",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-24T06:36:20.467Z",
-  "updated": "2026-12-04T17:23:31.337Z",
-  "lastActivity": "2026-12-04T17:23:31.337Z",
+  "updated": "2026-12-13T07:48:18.902Z",
+  "lastActivity": "2026-12-13T07:48:18.902Z",
   "title": "Keep awake respects battery and counts only this machine's work",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {},
-  "pausedReason": "Fix first: closing review blockers still present at daab97f1a (keepAwake.ts:110 no Linux battery signal; notices missing in project windows, AC-03)",
-  "pausedAt": "2026-12-04T17:23:31.337Z"
+  "externalLinks": {}
 }
