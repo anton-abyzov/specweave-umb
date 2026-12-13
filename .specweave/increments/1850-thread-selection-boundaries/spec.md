@@ -30,3 +30,6 @@ Use the existing conversation find scopes and install a single document listener
 
 ### T-01 Bound native selection and verify selection and copy
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/routes/__root.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/lib/conversationSelection.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/conversationSelection.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/lib/conversationSelection.test.ts
+
+### T-02 Verify native Edit menu with a trailing composer
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/lib/conversationSelection.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/conversationSelection.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/lib/conversationSelection.test.ts
