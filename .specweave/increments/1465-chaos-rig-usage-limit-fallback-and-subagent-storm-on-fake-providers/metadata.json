@@ -1,16 +1,18 @@
 {
   "id": "1465-chaos-rig-usage-limit-fallback-and-subagent-storm-on-fake-providers",
   "uuid": "c24a6c9f-4650-429f-b141-ffe5d92871f6",
-  "status": "active",
+  "status": "completed",
   "type": "experiment",
   "priority": "P1",
   "created": "2026-11-24T15:57:13.218Z",
-  "updated": "2026-12-13T07:51:38.721Z",
-  "lastActivity": "2026-12-13T07:51:38.721Z",
+  "updated": "2026-12-13T17:44:50.317Z",
+  "lastActivity": "2026-12-13T17:44:50.317Z",
   "title": "Chaos rig: usage-limit fallback and subagent storm on fake providers",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-13T17:44:50.313Z",
+  "approvedAt": "2026-12-13T17:44:50.317Z"
 }
