@@ -58,3 +58,7 @@ Gemini 4 Neon returned a ship verdict on `c004acfc5`. I reproduced two medium fi
 - At 12 px a short PR label had measured 11.9 px across and the close button extended 3 px above and below its pill. In both themes at 12, 16 and 20 px, each button measured at least 24 × 24 px and stayed inside the pill. The short project button also stayed at least 24 px wide. Each button entry records width, height and vertical containment.
 - The main pane now paints its tint beneath the grain as a background image. Its transparent background color lets the theme sync fall back to the opaque body. With a deliberately stale inline color, the computed body switched to RGB (252, 252, 251) in light and (38, 38, 36) in dark. The check covered the computed values, not a physical browser toolbar.
 - All 666 focused tests passed on the corrected commit.
+
+## Production CSS confirmation
+
+The web build on `95ecbc60457862692185b4425d4ee9b3eeafc9d5` passed. I repeated the six [tab and chrome measurements](tab-checks.json) in the isolated headless fixture with only the final production stylesheet loaded. All six result objects matched the saved measurements exactly. The stylesheet SHA-256 was `08daf60c97c7407efcd10882eaaa9164f509fd771a53d03a7a2bd1215f93e706`. This run did not exercise the signed-in renderer or a native window.
