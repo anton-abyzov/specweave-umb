@@ -7,3 +7,5 @@
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:48:23.415Z","line":"Localize guidance and suppress the refused login"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:51:26.758Z","evidence":"6b27394bc, 141 server tests passed including retryable session/new harness, fixed refusal code and plain message.\nHEAD 477ee451c"}
 {"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:51:33.852Z","evidence":"3b3bdbf3d, 475 UI and i18n tests passed. English source plus all 8 translated catalogs in current main.\nHEAD 477ee451c"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T08:01:57.262Z","line":"Match structured refusals consistently during probe, sign-in and session startup"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T08:03:39.396Z","evidence":"4f4b074c5, 223 server tests and bundle passed for Gemini and non-Gemini structured errors.\nHEAD 2c2231d01","link":"https://github.com/anton-abyzov/specwithcode/pull/1645"}

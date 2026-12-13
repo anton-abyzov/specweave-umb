@@ -83,3 +83,6 @@ Rejected:
 ## Delivery
 
 PR https://github.com/anton-abyzov/specwithcode/pull/828, merged as `32b4a28d7`. Neon review: round 1 changes requested, round 2 approve; one low finding left (stale `retryable` label after a failed method refresh). Release requested: joined run 45137865621.
+
+### T-04 Carry known registry identity when classifying structured account refusals
+- AC: AC-01, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/providerAccountRefusal.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/providerAccountRefusal.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/AcpRegistryAuth.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/AcpRegistryAuth.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/AcpRegistryProbe.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/AcpRegistryAdapterV2.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/AcpRegistryAdapterV2.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/provider/acp/AcpRegistryAuth.test.ts apps/server/src/provider/acp/AcpRegistryProbe.test.ts apps/server/src/orchestration-v2/Adapters/AcpRegistryAdapterV2.test.ts
