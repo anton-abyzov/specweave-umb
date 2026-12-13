@@ -1,17 +1,19 @@
 {
   "id": "1847-watch-inactive-recovery",
   "uuid": "bce5af16-08e2-470a-b808-ca114a36c9ef",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-13T07:15:16.500Z",
-  "updated": "2026-12-13T07:33:08.650Z",
-  "lastActivity": "2026-12-13T07:33:08.650Z",
+  "updated": "2026-12-13T08:16:58.674Z",
+  "lastActivity": "2026-12-13T08:16:58.674Z",
   "title": "Recover Watch Live Talk after display inactivity",
   "project": "specweave-umb",
   "kind": "fix",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-13T08:16:58.668Z",
+  "approvedAt": "2026-12-13T08:16:58.674Z"
 }
