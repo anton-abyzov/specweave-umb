@@ -64,6 +64,9 @@ Rejected: bumping the scan cache to carry the owner per record (a full transcrip
 ### T-05 Share learned owners across the owner's machines
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/usage/claudeSharedOwners.ts, repositories/anton-abyzov/specwithcode/apps/server/src/usage/claudeSharedOwners.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/ClaudeOwnerSync.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/ClaudeOwnerSync.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/usage/UsageMachineReport.ts, repositories/anton-abyzov/specwithcode/apps/server/src/server.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/usage/claudeSharedOwners.test.ts apps/server/src/fleet/ClaudeOwnerSync.test.ts
 
+### T-06 Learn signed-in owners on registry changes and measure the displayed period
+- AC: AC-02, AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/usage/UsageMachineReport.ts, repositories/anton-abyzov/specwithcode/apps/server/src/usage/claudeSessionOwners.ts, repositories/anton-abyzov/specwithcode/apps/server/src/usage/claudeSessionOwners.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/machines/UsageMachinesSection.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/machines/machineAccountGridModel.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/machines/machineAccountGridModel.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/usageMachineShareView.ts | Test: Focused provider and usage tests, web and server builds
+
 ## Progress (November 30, 2026)
 
 - PR 1 (T-01 to T-03): https://github.com/anton-abyzov/specwithcode/pull/1104, merged as `4298507e59840af82c58c4b6e69d68aef979f1aa`, sent to the 1.1 release thread.
