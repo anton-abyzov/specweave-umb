@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-24T06:36:20.467Z",
-  "updated": "2026-12-13T08:01:00.908Z",
-  "lastActivity": "2026-12-13T08:01:00.908Z",
+  "updated": "2026-12-13T08:03:40.864Z",
+  "lastActivity": "2026-12-13T08:03:40.864Z",
   "title": "Keep awake respects battery and counts only this machine's work",
   "project": "specweave-umb",
   "repositories": [
