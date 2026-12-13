@@ -22,6 +22,7 @@ Trace the M1 verification failure, test the correction, and review the planner i
 
 ### Asked
 - Anton requested stable 1.2.0 after the board is complete.
+- The transferred log identified a lost saved journal marker. Preserve it in the server writer and retain the existing upgrade checks.
 ### Defaulted
 - Separate activation from support with a reviewed change after board approval.
 ### Open
@@ -30,7 +31,7 @@ Trace the M1 verification failure, test the correction, and review the planner i
 ## Tasks
 
 ### T-01 Repair upgraded verification and prove scheduled recovery
-- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/scripts/release/verify-built-app.mjs, repositories/anton-abyzov/specwithcode/scripts/release/verify-built-app.test.mjs | Test: node --test repositories/anton-abyzov/specwithcode/scripts/release/verify-built-app.test.mjs
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/serverSettingsPendingOverrides.ts, repositories/anton-abyzov/specwithcode/apps/server/src/serverSettings.applyThenPersist.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/serverSettings.applyThenPersist.test.ts
 
 ### T-02 Add dormant one-time minor planning and regression tests
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/scripts/release/release_plan.py, repositories/anton-abyzov/specwithcode/scripts/release/test-release-plan.py, repositories/anton-abyzov/specwithcode/scripts/release/minor-request.json, repositories/anton-abyzov/specwithcode/.github/workflows/release-macos.yml | Test: python3 -B repositories/anton-abyzov/specwithcode/scripts/release/test-release-plan.py
