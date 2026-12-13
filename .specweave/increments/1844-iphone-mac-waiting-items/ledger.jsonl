@@ -14,3 +14,4 @@
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T06:56:42.070Z","note":"review by gemini-4-neon (google) at ab17008993fc: ship · reports/reviews/review-gemini-4-neon-4.md"}
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T06:56:43.747Z","status":"ready_for_review"}
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T06:56:43.750Z","status":"completed"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T07:15:50.164Z","note":"Reused the M4 receipt from 1842 at f8eed162d. Internal TestFlight 1.0.2 (69) is VALID / IN_BETA_TESTING at a69f04b977112e45c1d5e2927ac0b7507bc6ed10, the 1844 merge. All 21 files matched the reviewed revision. M4 reported 251 focused Swift tests passed. AntonDuo and Watch last verified on 68. No new upload or installation. Server release verification is separate."}
