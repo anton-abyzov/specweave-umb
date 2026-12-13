@@ -1,0 +1,5 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T16:39:18.590Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-13T16:39:18.592Z","note":"session 01a27044-a835-7392-b7a9-80889b08e6f1"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T16:39:18.593Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T16:42:34.093Z","evidence":"3e38b66da, 73 tests passed, headless split selection and Markdown copy before/after in reports/selection.md\nHEAD b9888cc70"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-13T16:51:20.839Z","note":"review by gemini-4-neon (google) at 3e38b66da484: fix first · reports/reviews/review-gemini-4-neon-1.md"}
