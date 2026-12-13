@@ -12,7 +12,7 @@ Headless Persi preview exercised the actual web Code Review menus on the reviewe
 - `/Users/antonabyzov/Projects/github/specweave-umb/.specweave/increments/1073-show-only-active-projects-in-pickers/reports/narrow-automated.png`
 - `/Users/antonabyzov/Projects/github/specweave-umb/.specweave/increments/1073-show-only-active-projects-in-pickers/reports/narrow-reselected.png`
 
-Closure remains open for the native simulator, strict verification, coordinated deployment and installed acceptance of this fix. The October installed evidence predates T-11.
+Closure remains open for the native simulator, coordinated deployment and installed acceptance of this fix. The October installed evidence predates T-11.
 
 ## Verification on the merge commit
 
@@ -22,4 +22,8 @@ The verification copy on m1 ran both owner commands at `7fb339ae80a819e32dca3f04
 - [Server results](server-shards-summary.json)
 - [Initial failure and correction](verification-mode.md)
 
-The strict verifier recognizes the first-stage result. The configured server command uses `$(mktemp -d)`, so the expanded output directory in the runner receipt does not match the literal command. Strict verification remains separate. The installed version on m1 was `1.1.82`, 53 commits before the merge. No device or release changes were made.
+[Strict verification](verify.md) passed on December 13, 2026 at 5:48 a.m. EST. SpecWeave accepted the first-stage receipt and ran the configured six-shard server command again inside the verification copy. All five commands exited zero, with 11 of 11 tasks and 5 of 5 criteria counted from the ledger. The [machine-readable report](verify.json) has no strict closure errors.
+
+The installed version on m1 was `1.1.82`, 53 commits before the merge. The ledger attributes AC-05 to an earlier installed build. The T-11 fix still needs coordinated deployment, installed acceptance and a native simulator check. No device or release changes were made.
+
+[Desktop picker](desktop-archived.png) · [Narrow picker](narrow-automated.png) · [Explicit replacement](narrow-reselected.png)
