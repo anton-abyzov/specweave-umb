@@ -1,17 +1,19 @@
 {
   "id": "1092-refresh-and-revalidate-folder-copy-scans",
   "uuid": "0a043140-9787-40ca-a380-23a83292cce9",
-  "status": "paused",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-10-27T03:34:48.782Z",
-  "updated": "2026-12-04T17:23:26.018Z",
-  "lastActivity": "2026-12-04T17:23:26.018Z",
+  "updated": "2026-12-13T08:16:39.136Z",
+  "lastActivity": "2026-12-13T08:16:39.136Z",
   "title": "Refresh and revalidate folder-copy scans",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
   "coverageTarget": 80,
   "pausedReason": "Fix first: Sol closing review high at daab97f1a (handoffCopyAuto.ts:152,162 Replace everything without a destination revision); needs an owner flow decision",
-  "pausedAt": "2026-12-04T17:23:26.018Z"
+  "pausedAt": "2026-12-04T17:23:26.018Z",
+  "readyForReviewAt": "2026-12-13T08:16:39.132Z",
+  "approvedAt": "2026-12-13T08:16:39.136Z"
 }
