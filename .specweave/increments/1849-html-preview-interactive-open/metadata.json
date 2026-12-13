@@ -1,13 +1,16 @@
 {
   "id": "1849-html-preview-interactive-open",
   "uuid": "3a3f4edb-efe6-4c70-b607-7e97621fb181",
-  "status": "planned",
+  "status": "active",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-13T07:29:31.819Z",
-  "updated": "2026-12-13T07:29:31.819Z",
-  "lastActivity": "2026-12-13T07:29:31.819Z",
+  "updated": "2026-12-13T07:39:09.873Z",
+  "lastActivity": "2026-12-13T07:39:09.873Z",
   "title": "Restricted HTML preview notice and user-opened interactive pages",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
