@@ -4,3 +4,4 @@
 {"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-13T05:44:42.116Z","evidence":"Four measured intervals replayed with no repeated speech. Legacy, lock revocation, retained reply and Stop covered. 76 focused tests pass at c11e3263a.\nHEAD 1586817230","link":"https://github.com/anton-abyzov/specwithcode/pull/1628"}
 {"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-13T05:44:47.768Z"}
 {"t":"T-02","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-13T05:44:47.777Z","evidence":"Tested numbered tone packet, playback cancellation, bounded trace and short tail. Signed Debug iPhone and Watch build 1842 verified. Device playback open.\nHEAD 1586817230","link":"https://github.com/anton-abyzov/specwithcode/pull/1628"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-13T05:57:27.497Z","note":"review by gemini-4-neon (google) at c11e3263a918: fix first · reports/reviews/review-gemini-4-neon-1.md"}
