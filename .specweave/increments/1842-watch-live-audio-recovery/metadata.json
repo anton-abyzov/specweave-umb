@@ -1,12 +1,17 @@
 {
   "id": "1842-watch-live-audio-recovery",
   "uuid": "7cf21f9f-7a8f-4795-b2f3-44dc7f7e5daa",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-13T05:35:32.906Z",
-  "updated": "2026-12-13T05:35:32.906Z",
-  "lastActivity": "2026-12-13T05:35:32.906Z",
+  "updated": "2026-12-13T05:44:47.777Z",
+  "lastActivity": "2026-12-13T05:44:47.777Z",
   "title": "Improve Apple Watch Live Talk audio and recovery",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
