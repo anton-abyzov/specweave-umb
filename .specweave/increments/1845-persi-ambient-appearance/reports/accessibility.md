@@ -50,3 +50,11 @@ The [web check](https://github.com/anton-abyzov/specwithcode/actions/runs/490764
 - The selector measured 24, 32 and 40 px respectively. The reset and toolbar buttons stayed at least 24 px tall.
 - The match field compares computed size, color and line height before and after enabling Subtle for the offline icon, muted message, item inspector and file preview. All matched. Primary message text followed the interface scale.
 - The production build and 666 focused tests passed. These checks do not exercise a native Quick Ask window.
+
+## Second review corrections
+
+Gemini 4 Neon returned a ship verdict on `c004acfc5`. I reproduced two medium findings in the review evidence and corrected both in `95ecbc604`. [Tab and chrome checks](tab-checks.json) used the prior compiled CSS with the updated appearance stylesheet loaded last on isolated markup in headless Chromium. The original renderer screenshots predate these corrections.
+
+- At 12 px a short PR label had measured 11.9 px across and the close button extended 3 px above and below its pill. In both themes at 12, 16 and 20 px, each button measured at least 24 × 24 px and stayed inside the pill. The short project button also stayed at least 24 px wide. Each button entry records width, height and vertical containment.
+- The main pane now paints its tint beneath the grain as a background image. Its transparent background color lets the theme sync fall back to the opaque body. With a deliberately stale inline color, the computed body switched to RGB (252, 252, 251) in light and (38, 38, 36) in dark. The check covered the computed values, not a physical browser toolbar.
+- All 666 focused tests passed on the corrected commit.
