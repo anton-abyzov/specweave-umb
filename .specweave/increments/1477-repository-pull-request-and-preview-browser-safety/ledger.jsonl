@@ -25,3 +25,4 @@
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T07:39:10.566Z","status":"active"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T07:39:15.507Z","note":"M5 resumed review fixes. PR https://github.com/anton-abyzov/specwithcode/pull/1637 at dc8bee5d39d979ae27cd7d109fa9d38a6ef5335f addresses AC-15, JPEG aliases and credit parsing. Seven files, 336 focused tests passed. Server build passed without client bundle. Review and CI pending. No closure."}
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-13T07:45:10.462Z","note":"review by gemini-4-neon (google) at dc8bee5d39d9: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T08:00:50.592Z","note":"PR #1637 merged with passing PR Gate and Gemini 4 Neon approval at 50c1b2e7126088064f291c0c09e3b2645f4d7557. SpecWeave verification queued on that merge commit."}
