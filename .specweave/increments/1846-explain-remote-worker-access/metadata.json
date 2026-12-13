@@ -5,10 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-13T07:03:43.095Z",
-  "updated": "2026-12-13T07:04:45.947Z",
-  "lastActivity": "2026-12-13T07:04:45.947Z",
+  "updated": "2026-12-13T07:09:33.493Z",
+  "lastActivity": "2026-12-13T07:09:33.493Z",
   "title": "Explain Supervised access for remote Persi workers",
   "project": "specweave-umb",
   "kind": "fix",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
