@@ -37,3 +37,7 @@ The headless browser used an isolated local server and production web build. The
 - The native VoiceOver experience, physical window controls, battery use, OS high-contrast rendering and real provider activity need separate device validation. The web renderer keeps the native font stack, machine identifiers, provider icons and existing motion preferences.
 
 The focused run passed 273 tests across eleven files. It includes settings decoding, persistence, search, theme initialization, contrast, design tokens and keyboard navigation in the right panel.
+
+## Localization follow-up
+
+The [web check](https://github.com/anton-abyzov/specwithcode/actions/runs/49076467643/job/150961675272) flagged the existing glass opacity sentence as unused in eight language catalogs. Commit `ab556c348` restored the exact sentence and moved the explanation of opaque menus, dialogs and composer to Ambient glow. The screenshots and text samples above precede this copy-only edit. The focused rerun included the localization suite and passed 666 tests in 12 files.
