@@ -48,3 +48,5 @@ Risk: an agent-started server the owner still uses after 2 idle hours is stopped
 ## Delivery
 
 Shipped in specwithcode PR 1511 (merged December 10, 2026, squash 1bff7ee56); 13 tests in `LeftoverProcesses.test.ts`. Not yet confirmed on the installed app: needs the release that carries 1511.
+
+The December 13, 2026 correction merged in [PR #1651](https://github.com/anton-abyzov/specwithcode/pull/1651) at `ed8e4aa66`. Cleanup stops at protected branches and thread boundaries. Strict verification passed on `d6641812c`, including [full CI](https://github.com/anton-abyzov/specwithcode/actions/runs/49090559480). The merged task files match that revision. Local checks used synthetic snapshots and mocked signals. Installed behavior remains unverified.
