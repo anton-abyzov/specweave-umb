@@ -17,3 +17,6 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-13T07:43:59.205Z","note":"review by gemini-4-neon (google) at f30808aa8511: ship · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:45:10.180Z","line":"Close three edge cases from the first Gemini review"}
 {"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:46:01.236Z","evidence":"3cbe0dff0, 87 focused tests and server build passed after all three review fixes\nHEAD a953210fc","link":"https://github.com/anton-abyzov/specwithcode/pull/1635"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T16:45:22.438Z","note":"review by gemini-4-neon (google) at 3cbe0dff0986: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T16:45:26.134Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T16:45:26.138Z","status":"completed"}
