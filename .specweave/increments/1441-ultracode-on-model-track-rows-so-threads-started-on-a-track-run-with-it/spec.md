@@ -95,3 +95,6 @@ Risks: a worker delegated by a thread that runs Ultracode inherits its parent's 
 
 ### T-08 Preserve narrow local defaults and legacy switches, and exclude dormant remote defaults
 - AC: AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunchModel.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunch.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunchModel.test.ts | Test: focused launch, remote routing, narrow mode and task routing tests
+
+### T-09 Retain a legacy top-level Ultracode effort on a coordinator launch
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpTaskRouting.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/effortLevel.ts | Test: focused task routing and effort tests
