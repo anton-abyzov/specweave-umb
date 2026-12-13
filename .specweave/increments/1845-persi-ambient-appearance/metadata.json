@@ -1,13 +1,16 @@
 {
   "id": "1845-persi-ambient-appearance",
   "uuid": "7775d152-e9ee-46c6-8b29-8c0ea1e80b3f",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-13T05:58:18.887Z",
-  "updated": "2026-12-13T05:58:18.887Z",
-  "lastActivity": "2026-12-13T05:58:18.887Z",
+  "updated": "2026-12-13T05:59:02.657Z",
+  "lastActivity": "2026-12-13T05:59:02.657Z",
   "title": "Implement Persi desktop ambient light and accessible spacing",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
