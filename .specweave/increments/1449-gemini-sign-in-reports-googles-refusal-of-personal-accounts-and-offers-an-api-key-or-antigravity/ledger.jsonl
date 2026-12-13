@@ -11,3 +11,6 @@
 {"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T08:03:39.396Z","evidence":"4f4b074c5, 223 server tests and bundle passed for Gemini and non-Gemini structured errors.\nHEAD 2c2231d01","link":"https://github.com/anton-abyzov/specwithcode/pull/1645"}
 {"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T08:08:43.247Z","line":"Keep masked project details and use agent identity for text-only errors"}
 {"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T08:09:46.176Z","evidence":"b5b5b0080, 224 focused server tests passed and server bundle built. Preserves masked project ID and handles text-only Gemini refusal.\nHEAD df6b2c2b3","link":"https://github.com/anton-abyzov/specwithcode/pull/1645"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T15:53:26.736Z","note":"review by gemini-4-neon (google) at b5b5b00803fb: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T15:53:28.355Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T15:53:28.357Z","status":"completed"}
