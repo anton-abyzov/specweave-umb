@@ -1,15 +1,16 @@
 {
   "id": "1449-gemini-sign-in-reports-googles-refusal-of-personal-accounts-and-offers-an-api-key-or-antigravity",
   "uuid": "4aae5892-9a9a-4d2f-b658-676f4737c3e9",
-  "status": "paused",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T07:10:13.078Z",
-  "updated": "2026-12-04T17:16:55.024Z",
-  "lastActivity": "2026-12-04T17:16:55.024Z",
+  "updated": "2026-12-13T07:51:33.852Z",
+  "lastActivity": "2026-12-13T07:51:33.852Z",
   "title": "Gemini sign-in reports Google's refusal of personal accounts and offers an API key or Antigravity",
   "project": "specweave-umb",
   "externalLinks": {},
-  "pausedReason": "Fix first: Sol closing review high (ProviderTurnStartService.ts:877) open since November 24",
-  "pausedAt": "2026-12-04T17:16:55.024Z"
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
