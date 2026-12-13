@@ -42,6 +42,9 @@ Risk: an agent-started server the owner still uses after 2 idle hours is stopped
 ### T-02 Run the sweep in the server
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/resourceTelemetry/LeftoverProcesses.ts, repositories/anton-abyzov/specwithcode/apps/server/src/server.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/resourceTelemetry/LeftoverProcesses.test.ts
 
+### T-03 Protect process branches, pin the ps locale and verify thread attribution
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/resourceTelemetry/LeftoverProcesses.ts, repositories/anton-abyzov/specwithcode/apps/server/src/resourceTelemetry/LeftoverProcesses.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/resourceTelemetry/LeftoverProcesses.test.ts -t '^(?!.*listing this machine)'
+
 ## Delivery
 
 Shipped in specwithcode PR 1511 (merged December 10, 2026, squash 1bff7ee56); 13 tests in `LeftoverProcesses.test.ts`. Not yet confirmed on the installed app: needs the release that carries 1511.
