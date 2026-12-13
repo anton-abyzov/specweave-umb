@@ -1,7 +1,7 @@
 [
   {
     "sample": "m1280darkoff",
-    "textRuns": 35,
+    "textRuns": 34,
     "lowestRatio": 5.947,
     "foreground": [
       176,
@@ -16,7 +16,7 @@
     "fontPx": 12,
     "answer": 9.302,
     "placeholder": 6.119,
-    "projectName": 7.054
+    "projectName": 6.818
   },
   {
     "sample": "m1280darkrich",
@@ -33,9 +33,9 @@
       46
     ],
     "fontPx": 12,
-    "answer": 14.266,
+    "answer": 14.507,
     "placeholder": 5.947,
-    "projectName": 8.839
+    "projectName": 8.828
   },
   {
     "sample": "m1280darksubtle",
@@ -52,13 +52,13 @@
       46
     ],
     "fontPx": 12,
-    "answer": 14.266,
+    "answer": 14.507,
     "placeholder": 5.947,
-    "projectName": 9.396
+    "projectName": 9.684
   },
   {
     "sample": "m1280lightoff",
-    "textRuns": 35,
+    "textRuns": 34,
     "lowestRatio": 6.446,
     "foreground": [
       92,
@@ -73,7 +73,7 @@
     "fontPx": 13,
     "answer": 8.473,
     "placeholder": 6.733,
-    "projectName": 7.603
+    "projectName": 6.615
   },
   {
     "sample": "m1280lightrich",
@@ -90,9 +90,9 @@
       244
     ],
     "fontPx": 13,
-    "answer": 16.017,
+    "answer": 15.821,
     "placeholder": 6.791,
-    "projectName": 9.154
+    "projectName": 9.136
   },
   {
     "sample": "m1280lightsubtle",
@@ -109,18 +109,18 @@
       246
     ],
     "fontPx": 13,
-    "answer": 16.017,
+    "answer": 15.821,
     "placeholder": 6.791,
-    "projectName": 8.96
+    "projectName": 9.615
   },
   {
     "sample": "m900darkoff",
     "textRuns": 31,
-    "lowestRatio": 6.728,
+    "lowestRatio": 6.233,
     "foreground": [
-      182,
-      181,
-      172
+      176,
+      174,
+      165
     ],
     "background": [
       37,
@@ -130,7 +130,7 @@
     "fontPx": 14,
     "answer": 9.302,
     "placeholder": 6.818,
-    "projectName": 6.728
+    "projectName": 6.233
   },
   {
     "sample": "m900darkrich",
@@ -147,14 +147,14 @@
       69
     ],
     "fontPx": 12,
-    "answer": 14.251,
+    "answer": 14.403,
     "placeholder": 7.137,
     "projectName": 6.75
   },
   {
     "sample": "m900darksubtle",
     "textRuns": 28,
-    "lowestRatio": 6.527,
+    "lowestRatio": 6.498,
     "foreground": [
       176,
       174,
@@ -162,22 +162,22 @@
     ],
     "background": [
       44,
-      39,
-      52
+      40,
+      48
     ],
-    "fontPx": 13,
-    "answer": 14.251,
+    "fontPx": 12,
+    "answer": 14.403,
     "placeholder": 7.137,
-    "projectName": 7.679
+    "projectName": 7.76
   },
   {
     "sample": "m900lightoff",
     "textRuns": 31,
-    "lowestRatio": 5.826,
+    "lowestRatio": 5.396,
     "foreground": [
-      87,
-      86,
-      84
+      92,
+      91,
+      88
     ],
     "background": [
       221,
@@ -187,7 +187,7 @@
     "fontPx": 14,
     "answer": 8.473,
     "placeholder": 6.615,
-    "projectName": 5.826
+    "projectName": 5.396
   },
   {
     "sample": "m900lightrich",
@@ -204,7 +204,7 @@
       241
     ],
     "fontPx": 13,
-    "answer": 15.89,
+    "answer": 15.919,
     "placeholder": 6.558,
     "projectName": 6.928
   },
@@ -223,9 +223,41 @@
       245
     ],
     "fontPx": 13,
-    "answer": 15.89,
+    "answer": 15.919,
     "placeholder": 6.558,
-    "projectName": 7.473
+    "projectName": 7.589
+  },
+  {
+    "sample": "overviewdark",
+    "textRuns": 68,
+    "lowestRatio": 5.399,
+    "foreground": [
+      176,
+      174,
+      165
+    ],
+    "background": [
+      41,
+      58,
+      52
+    ],
+    "fontPx": 13
+  },
+  {
+    "sample": "overviewlight",
+    "textRuns": 68,
+    "lowestRatio": 5.967,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      242,
+      239,
+      246
+    ],
+    "fontPx": 13
   },
   {
     "sample": "panelDark",
@@ -274,7 +306,7 @@
       46
     ],
     "fontPx": 12,
-    "answer": 14.266,
+    "answer": 14.403,
     "placeholder": 5.947,
     "projectName": 8.839,
     "inactive": 6.818
@@ -294,9 +326,77 @@
       243
     ],
     "fontPx": 13,
-    "answer": 15.919,
+    "answer": 15.909,
     "placeholder": 6.791,
     "projectName": 9.136,
     "inactive": 6.615
+  },
+  {
+    "sample": "usagedark",
+    "textRuns": 20,
+    "lowestRatio": 5.365,
+    "foreground": [
+      176,
+      174,
+      165
+    ],
+    "background": [
+      55,
+      55,
+      53
+    ],
+    "fontPx": 14
+  },
+  {
+    "sample": "usagelight",
+    "textRuns": 20,
+    "lowestRatio": 5.849,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      238,
+      238,
+      237
+    ],
+    "fontPx": 14
+  },
+  {
+    "sample": "workspacedark",
+    "textRuns": 47,
+    "lowestRatio": 5.593,
+    "foreground": [
+      168,
+      140,
+      246
+    ],
+    "background": [
+      38,
+      38,
+      36
+    ],
+    "fontPx": 13,
+    "projectName": 10.268,
+    "suggestion": 5.947
+  },
+  {
+    "sample": "workspacelight",
+    "textRuns": 47,
+    "lowestRatio": 5.954,
+    "foreground": [
+      109,
+      79,
+      181
+    ],
+    "background": [
+      252,
+      252,
+      251
+    ],
+    "fontPx": 13,
+    "projectName": 13.952,
+    "suggestion": 6.791
   }
 ]

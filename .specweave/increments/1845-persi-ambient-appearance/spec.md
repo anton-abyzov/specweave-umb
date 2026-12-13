@@ -10,9 +10,9 @@ Add a desktop appearance preference and static lighting to the existing web rend
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Appearance offers Off, Subtle and Rich. Older profiles decode to Off and the setting survives reload and reset.
-- [ ] AC-02: Both default appearances use the same inset spacing, readable chat typography, selected row marker and visible keyboard focus. Custom themes and opaque or high contrast preferences retain solid panes.
-- [ ] AC-03: Headless evidence covers light and dark with measured text contrast, keyboard, scaling and layout checks on real renderer content.
+- [x] AC-01: Appearance offers Off, Subtle and Rich. Older profiles decode to Off and the setting survives reload and reset.
+- [x] AC-02: Both default appearances use the same inset spacing, readable chat typography, selected row marker and visible keyboard focus. Custom themes and opaque or high contrast preferences retain solid panes.
+- [x] AC-03: Headless evidence covers light and dark with measured text contrast, keyboard, scaling and layout checks on real renderer content.
 
 ## Approach
 
