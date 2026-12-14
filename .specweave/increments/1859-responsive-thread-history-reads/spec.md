@@ -10,9 +10,9 @@ Remove competing history scans from the two read paths used while opening a thre
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Selecting the folder for one thread reads no global shell snapshot. Use the worktree only for a live active thread in that project. Preserve the project folder fallback for absent, deleted, archived, mismatched and unbound threads, the project-only behavior, and safe error handling.
-- [ ] AC-02: Classifying changes avoids scanning unrelated items in long threads, preserves the newest-first cursor and returns the same answers for documentation, code, subagents and rolled-back changes. Guard the plan on the real schema, including after statistics are present. Check how large pages affect other requests.
-- [ ] AC-03: On the sanitized profile, verify matching history and RPC responses, zero whole-list summaries for a thread rule check, at least 3× faster median competing history reads in both affected scenarios and a lower peak timer delay during first progress. Measure application clicks separately and preserve a negative control.
+- [x] AC-01: Selecting the folder for one thread reads no global shell snapshot. Use the worktree only for a live active thread in that project. Preserve the project folder fallback for absent, deleted, archived, mismatched and unbound threads, the project-only behavior, and safe error handling.
+- [x] AC-02: Classifying changes avoids scanning unrelated items in long threads, preserves the newest-first cursor and returns the same answers for documentation, code, subagents and rolled-back changes. Guard the plan on the real schema, including after statistics are present. Check how large pages affect other requests.
+- [x] AC-03: On the sanitized profile, verify matching history and RPC responses, zero whole-list summaries for a thread rule check, at least 3× faster median competing history reads in both affected scenarios and a lower peak timer delay during first progress. Measure application clicks separately and preserve a negative control.
 
 ## Approach
 
