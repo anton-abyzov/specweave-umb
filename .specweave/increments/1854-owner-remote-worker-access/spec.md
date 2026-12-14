@@ -10,9 +10,9 @@ Separate the worker limit from real team rules. Support existing single-hop work
 
 ## Acceptance Criteria
 
-- [ ] AC-01 An owner can explicitly raise a remote assistant worker to Full access or an intermediate mode. Opening a chat changes nothing.
-- [ ] AC-02 The next turn uses the saved mode. Lowering restores the cap. Agents, missing provenance and unrelated carried rules cannot bypass restrictions.
-- [ ] AC-03 Exercise legacy and new workers, genuine rules, ownership and the menu. Review, merge and request the urgent release.
+- [x] AC-01 An owner can explicitly raise a remote assistant worker to Full access or an intermediate mode. Opening a chat changes nothing.
+- [x] AC-02 The next turn uses the saved mode. Lowering restores the cap. Agents, missing provenance and unrelated carried rules cannot bypass restrictions.
+- [x] AC-03 Exercise legacy and new workers, genuine rules, ownership and the menu. Review, merge and request the urgent release.
 
 ## Approach
 

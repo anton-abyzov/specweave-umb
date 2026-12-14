@@ -1,17 +1,19 @@
 {
   "id": "1854-owner-remote-worker-access",
   "uuid": "c79d9019-1feb-4b92-9491-26b45e5d230d",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-14T06:52:43.351Z",
-  "updated": "2026-12-14T08:02:32.849Z",
-  "lastActivity": "2026-12-14T08:02:32.849Z",
+  "updated": "2026-12-14T08:08:32.934Z",
+  "lastActivity": "2026-12-14T08:08:32.934Z",
   "title": "Let owners change access on remote Persi workers",
   "project": "specweave-umb",
   "kind": "fix",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-14T08:08:32.930Z",
+  "approvedAt": "2026-12-14T08:08:32.934Z"
 }
