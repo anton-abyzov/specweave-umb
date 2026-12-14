@@ -54,3 +54,6 @@ Keep the 60 ms active audio exchange and system expiration authority. Never infe
 
 ### T-02 Measure device power and voice quality
 - AC: AC-04 | Files: .specweave/increments/1870-watch-iphone-battery-drain/reports/power.md
+
+### T-03 Bound stalled socket detection and avoid redundant refreshes
+- AC: AC-05, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/ios/App/WatchLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/App/CarPlay/CarPlaySceneDelegate.swift, repositories/anton-abyzov/specwithcode/apps/ios/App/Tests/CarPlaySceneTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchStore.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCTransport/RpcSocket.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCTransportTests/RpcSocketTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCLiveAudioTests/WatchPCMTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/WatchBridge.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/WatchBridgeTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --no-parallel --filter 'WatchPCM|RpcSocket|WatchBridge'
