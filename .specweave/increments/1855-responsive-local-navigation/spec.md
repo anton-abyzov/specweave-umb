@@ -235,3 +235,7 @@ Use the same headless browser, isolated local server and sanitized data per run.
 - AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/release-check.md, .specweave/increments/1855-responsive-local-navigation/reports/release-check.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/release-check.json'))"
 
 Confirm whether the scheduled release carrying the first fixes was published. Inspect the failed check and rerun only the server boot fixture in a private home. Capture cleanup and child exit order. Keep any fix with its own task. Do not start or resume a release.
+### T-46 Separate archive and folder waits from the first visible conversation
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/background-priority.md, .specweave/increments/1855-responsive-local-navigation/reports/background-priority.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/background-priority.json'))"
+
+Use private production builds to measure the effect of delaying the archive request, folder validation, both and neither until the first thread is visible. Release every deferred request or end the fixture on timeout. Measure the first and later clicks and the total, preserve negative results and distinguish this diagnostic from an implementation.
