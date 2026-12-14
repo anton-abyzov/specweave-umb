@@ -3,3 +3,4 @@
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T11:19:53.338Z","line":"Measure the two recovery statements against a private copy of sanitized history"}
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T11:23:53.787Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1858-first-project-history-reads/reports/plans.md\nHEAD b748a7906","line":"80 private comparisons matched recovery IDs. Peak cold call fell from 1039 ms to 300 ms."}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T11:26:24.662Z","line":"Cover archive order, active-only readers and startup counts with the existing fixtures"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T11:33:10.560Z","evidence":"/Users/anton/.specwithcode/m4/scratch/2026-12-14-local-ui-a963f98e/green185802.log\nHEAD edecb0370","line":"79 focused tests and server build passed. Active-only sync and archived links covered."}
