@@ -10,3 +10,4 @@
 {"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T07:24:07.738Z","evidence":"159 passing tests. New 500-shell guard failed at 7656 reads on baseline and passes at 500 or fewer now.\nHEAD 920340b8d","line":"Reduced pane grouping to one pass"}
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T07:24:14.283Z","line":"Replaying loaded peer matrix and verifying timing data"}
 {"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T07:25:14.038Z","line":"Checking the server independently of browser transport"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T07:26:17.035Z","evidence":"RemoteWorkers.load.test.ts, six passed. The local listing returned before releasing a suspended capability request. The later response restored the hardware row.\nHEAD 920340b8d","line":"Verified local reads against blocked server fleet transport"}
