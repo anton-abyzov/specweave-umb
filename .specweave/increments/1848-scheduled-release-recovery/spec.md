@@ -42,3 +42,7 @@ Trace the M1 verification failure, test the correction, and review the planner i
 ### T-04 Stabilize the scheduled fleet priority check
 
 - AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-update-agent.py, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-update-agent-launch.py | Test: python3 -B repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-update-agent.py && python3 -B repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-update-agent-launch.py
+
+### T-05 Prevent premature readiness during Windows ARM64 first-run verification
+
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/scripts/desktop-e2e/installed-e2e.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-verify/first-run-walk.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-verify/first-run-walk.test.mjs | Test: node --test repositories/anton-abyzov/specwithcode/scripts/studio-verify/first-run-walk.test.mjs
