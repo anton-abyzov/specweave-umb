@@ -54,3 +54,6 @@ Test the actual runtime text and replace the conflicting directions. Use one bou
 
 ### T-05 Guard the Android chart layout at large font scales
 - AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/android/app/src/androidTest/kotlin/com/specwithcode/android/MarkdownChartLayoutTest.kt | Test: cd repositories/anton-abyzov/specwithcode/apps/android && ./gradlew --console=plain :app:connectedDebugAndroidTest
+
+### T-06 Restore the JSON literal type in Android tests
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/android/app/src/test/kotlin/com/specwithcode/android/MarkdownRenderingTest.kt | Test: cd repositories/anton-abyzov/specwithcode/apps/android && ./gradlew --console=plain :app:testDebugUnitTest
