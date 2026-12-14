@@ -4,3 +4,4 @@
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T07:11:52.799Z","evidence":"8a9ff9969 baseline, 180 headless interactions, 3 starts, stalled socket recovered, offline reconnected\nHEAD a916c8e88","line":"Measured 180 interactions and traced database stalls"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T07:11:59.409Z","line":"Bounding delivery recovery and cleanup reads"}
 {"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T07:16:01.789Z","line":"Isolating per-machine message refreshes"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T07:18:10.928Z","evidence":"29 focused tests green after both new assertions failed on the baseline. Recovery 54.285 s and 54.837 s to 3.405 s and 3.695 s. Cleanup 97.97 ms to 0.26 ms.\nHEAD 920340b8d","line":"Bound restart recovery and cleanup by current work"}

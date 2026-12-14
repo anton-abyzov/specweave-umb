@@ -24,6 +24,8 @@ Treat 3× as the continuing performance goal across releases. Report each shortf
 
 The first profile found recovery replaying old delivery attempts and cleanup scanning the historical item index. Use the outstanding delivery IDs under the same thread lock and the active-only index from migration 068. No schema or ownership changes.
 
+The idle baseline recorded nine linked project reads in a burst every ten seconds on one machine. Group notification-only reads by environment on the same owner-restricted method. Keep the ordinary conversation query and compatibility with older peers. Verify disjoint projects, retries, hidden windows and independent peer progress.
+
 ## Decisions
 
 ### Asked
@@ -50,4 +52,4 @@ The first profile found recovery replaying old delivery attempts and cleanup sca
 - AC: AC-01, AC-02, AC-03, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/after.json, .specweave/increments/1855-responsive-local-navigation/reports/results.md | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/after.json'))"
 
 ### T-04 Reduce background peer traffic and verify independent progress
-- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/studio/useCoordinatorMessages.test.tsx
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/coordinatorMessage.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/CoordinatorMessageRpc.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/CoordinatorMessageRpc.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/CoordinatorStepNotifications.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/CoordinatorStepNotifications.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/CoordinatorMessageRpc.test.ts apps/web/src/components/CoordinatorStepNotifications.test.tsx apps/web/src/studio/useCoordinatorMessages.test.tsx
