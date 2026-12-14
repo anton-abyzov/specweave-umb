@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"claude@mac","at":"2026-12-14T14:08:13.637Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@mac","at":"2026-12-14T14:08:13.639Z","note":"session f4a7a8e5-926e-4085-9a52-782059cbdd0d","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@mac","at":"2026-12-14T14:08:13.640Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@mac","at":"2026-12-14T14:08:13.641Z","evidence":"7c1b3a444; 3 files 99 tests passed with T-02 files\nHEAD 5d6f4b37","model":"claude-fable-5-2[1m]"}
