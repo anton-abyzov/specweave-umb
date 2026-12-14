@@ -8,5 +8,6 @@
   "updated": "2026-12-14T21:16:42.524Z",
   "lastActivity": "2026-12-14T21:16:42.524Z",
   "title": "Reduce Apple Watch and iPhone battery drain 10x",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
