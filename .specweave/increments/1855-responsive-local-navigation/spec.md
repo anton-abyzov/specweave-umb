@@ -56,3 +56,6 @@ The idle baseline recorded nine linked project reads in a burst every ten second
 
 ### T-05 Reduce thread list work when opening projects and panes
 - AC: AC-01, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectWorkspaceModel.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/shellModel.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/shellModel.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ThreadsPane.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/studio/shellModel.test.ts apps/web/src/studio/projectWorkspaceModel.test.ts apps/web/src/components/studio/shell/ThreadsPane.test.tsx
+
+### T-06 Verify local fleet reads during a stalled capability probe
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.load.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/fleet/RemoteWorkers.load.test.ts

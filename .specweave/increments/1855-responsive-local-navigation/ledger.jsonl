@@ -9,3 +9,4 @@
 {"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T07:24:01.725Z","evidence":"7b6381344. 18 passing tests. Includes offline, pending, mixed server versions, project scope, and delivery retry.\nHEAD 920340b8d","line":"Grouped owner notification reads by machine"}
 {"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T07:24:07.738Z","evidence":"159 passing tests. New 500-shell guard failed at 7656 reads on baseline and passes at 500 or fewer now.\nHEAD 920340b8d","line":"Reduced pane grouping to one pass"}
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T07:24:14.283Z","line":"Replaying loaded peer matrix and verifying timing data"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T07:25:14.038Z","line":"Checking the server independently of browser transport"}
