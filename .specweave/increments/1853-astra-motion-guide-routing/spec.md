@@ -21,10 +21,10 @@ Out:
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A visual-first analysis report in `.specweave/increments/1853-astra-motion-guide-routing/reports/analysis.md` (and saved via `studio_report_save`) breaks down every step, prerequisite, trade-off, failure mode, live M5 Max Metal benchmark (with 4-pass visual proof), high-leverage Persi/SpecWeave scenarios for GPT-6.3 Astra, explicit non-use cases, and open owner decisions.
-- [ ] AC-02: Persi Tracks routing classifies 3D rendering, GPU shaders (Metal/HLSL/GLSL/WGSL/D3D11/Vulkan/WebGL/Three.js/Blender), motion guides/greybox animatics, custom renderers, and physics simulations into the `complex` lane (`packages/shared/src/modelLanes.ts` and `packages/shared/src/decisionModel.ts`) and tags motion-guide/greybox/animatic tasks accurately in `packages/shared/src/taskRouting.ts`.
-- [ ] AC-03: Routine edits/docs/chores that mention 3D tools and plain 2D storyboard/explainer drafts without 3D/shader/motion-guide signals stay on the `routine` (Daily) lane; focused unit tests and web/server typechecks pass.
-- [ ] AC-04: Reusable workspace skill `.agents/skills/cpp-motion-guide/SKILL.md` and project memory `reference_cpp_motion_guide_workflow.md` document the 5-step pipeline, 480p surgical patch workflow, and tool-selection guardrails using Persi branding only.
+- [x] AC-01: A visual-first analysis report in `.specweave/increments/1853-astra-motion-guide-routing/reports/analysis.md` (and saved via `studio_report_save`) breaks down every step, prerequisite, trade-off, failure mode, live M5 Max Metal benchmark (with 4-pass visual proof), high-leverage Persi/SpecWeave scenarios for GPT-6.3 Astra, explicit non-use cases, and open owner decisions.
+- [x] AC-02: Persi Tracks routing classifies 3D rendering, GPU shaders (Metal/HLSL/GLSL/WGSL/D3D11/Vulkan/WebGL/Three.js/Blender), motion guides/greybox animatics, custom renderers, and physics simulations into the `complex` lane (`packages/shared/src/modelLanes.ts` and `packages/shared/src/decisionModel.ts`) and tags motion-guide/greybox/animatic tasks accurately in `packages/shared/src/taskRouting.ts`.
+- [x] AC-03: Routine edits/docs/chores that mention 3D tools and plain 2D storyboard/explainer drafts without 3D/shader/motion-guide signals stay on the `routine` (Daily) lane; focused unit tests and web/server typechecks pass.
+- [x] AC-04: Reusable workspace skill `.agents/skills/cpp-motion-guide/SKILL.md` and project memory `reference_cpp_motion_guide_workflow.md` document the 5-step pipeline, 480p surgical patch workflow, and tool-selection guardrails using Persi branding only.
 
 ## Approach
 

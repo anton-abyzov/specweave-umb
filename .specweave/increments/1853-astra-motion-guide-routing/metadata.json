@@ -1,16 +1,19 @@
 {
   "id": "1853-astra-motion-guide-routing",
   "uuid": "2de74045-c2cb-4148-adc2-15532da75017",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-14T05:53:34.539Z",
-  "updated": "2026-12-14T05:59:17.088Z",
-  "lastActivity": "2026-12-14T05:59:17.088Z",
+  "updated": "2026-12-14T07:06:36.741Z",
+  "lastActivity": "2026-12-14T07:06:36.741Z",
   "title": "GPT-6.3 Astra C++ motion guide analysis and Complex routing",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-14T07:06:36.738Z",
+  "approvedAt": "2026-12-14T07:06:36.741Z"
 }
