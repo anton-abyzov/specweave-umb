@@ -53,3 +53,9 @@ Use the T-01 evidence. Keep the existing result suppression, runtime candidate a
 - AC: AC-01, AC-02, AC-03 | Files: .specweave/increments/1858-first-project-history-reads/reports/measurements.md, .specweave/increments/1858-first-project-history-reads/reports/measurements.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1858-first-project-history-reads/reports/measurements.json'))"
 
 Compare production builds on fresh private processes against the same seed, alternating order. Check response hashes, merged links, counts, timer gaps, recovery results and host load. Run focused tests and the server build. Separate from the signed release and native interaction timings in 1855.
+
+### T-05 Check the reported database contention and review findings
+
+- AC: AC-01, AC-02, AC-03 | Files: .specweave/increments/1858-first-project-history-reads/reports/review-checks.md, .specweave/increments/1858-first-project-history-reads/reports/review-checks.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1858-first-project-history-reads/reports/review-checks.json'))"
+
+Check the review claims against the exact implementation. Probe a second local database connection during recovery on an isolated disposable copy, measure lock duration separately from timer responsiveness and record which findings call for follow-up. No changes to the installation or user data.
