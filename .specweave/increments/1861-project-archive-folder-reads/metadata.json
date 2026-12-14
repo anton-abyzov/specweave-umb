@@ -1,0 +1,17 @@
+{
+  "id": "1861-project-archive-folder-reads",
+  "uuid": "6d0c6442-ba65-4e0e-9ce5-6c0b0c600e4c",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-14T13:34:17.618Z",
+  "updated": "2026-12-14T13:34:17.618Z",
+  "lastActivity": "2026-12-14T13:34:17.624Z",
+  "title": "Reduce archive and folder checks during project navigation",
+  "project": "specweave-umb",
+  "parent": "1855-responsive-local-navigation",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
