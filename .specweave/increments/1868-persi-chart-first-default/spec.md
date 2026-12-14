@@ -10,11 +10,11 @@ In scope are the shared runtime instructions, report and visual tool guidance, d
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Both response styles lead quantitative replies and reports with proportional layers for capacities, partitions, shares and percentages, bars for small comparisons, and a chart for trends. Concise takeaways follow in 1–3 sentences. One-line answers stay plain and qualitative lookups can use tables.
-- [ ] AC-02: The generated instructions give a working Markdown chart example, distinguish totals from independent comparisons, and agree with the report, show_visual and html_render tools.
-- [ ] AC-03: A closed chart fence renders directly in chat and saved Markdown with readable labels, values and units, proportional layers and calculated shares or independent zero-based bars. Light and dark layouts fit a phone width. A chart needs no script, network or tool call.
-- [ ] AC-04: Desktop and native phone readers agree on valid and malformed chart examples. Incomplete or invalid input stays source. The web reader retains copy and source controls. Charts never infer parts from ordinary tables.
-- [ ] AC-05: The two-drive example preserves each partition, counts the 238 GB shared pool once, distinguishes the 1 GB reporting difference from unallocated space and keeps even the small FAT32 partition legible.
+- [x] AC-01: Both response styles lead quantitative replies and reports with proportional layers for capacities, partitions, shares and percentages, bars for small comparisons, and a chart for trends. Concise takeaways follow in 1–3 sentences. One-line answers stay plain and qualitative lookups can use tables.
+- [x] AC-02: The generated instructions give a working Markdown chart example, distinguish totals from independent comparisons, and agree with the report, show_visual and html_render tools.
+- [x] AC-03: A closed chart fence renders directly in chat and saved Markdown with readable labels, values and units, proportional layers and calculated shares or independent zero-based bars. Light and dark layouts fit a phone width. A chart needs no script, network or tool call.
+- [x] AC-04: Desktop and native phone readers agree on valid and malformed chart examples. Incomplete or invalid input stays source. The web reader retains copy and source controls. Charts never infer parts from ordinary tables.
+- [x] AC-05: The two-drive example preserves each partition, counts the 238 GB shared pool once, distinguishes the 1 GB reporting difference from unallocated space and keeps even the small FAT32 partition legible.
 
 ## Approach
 
