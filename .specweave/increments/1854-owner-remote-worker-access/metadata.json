@@ -5,10 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-14T06:52:43.351Z",
-  "updated": "2026-12-14T07:22:50.900Z",
-  "lastActivity": "2026-12-14T07:22:50.900Z",
+  "updated": "2026-12-14T08:02:32.849Z",
+  "lastActivity": "2026-12-14T08:02:32.849Z",
   "title": "Let owners change access on remote Persi workers",
   "project": "specweave-umb",
   "kind": "fix",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
