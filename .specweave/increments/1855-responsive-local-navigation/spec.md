@@ -227,3 +227,7 @@ Join the three existing signed offscreen launches to the private server and rend
 - AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/navigation-reads.md, .specweave/increments/1855-responsive-local-navigation/reports/navigation-reads.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/navigation-reads.json'))"
 
 Use a private production server and authenticated loopback calls to isolate the rules lookup, project health check and file-change progress query. Record SQL volume and how much an overlapping local history read waits. Compare the first request with a repeat and separate database costs from UI and network time. No live application access or changes to the signed app.
+### T-44 Measure first thread clicks on the two matching production builds
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/first-thread-comparison.md, .specweave/increments/1855-responsive-local-navigation/reports/first-thread-comparison.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/first-thread-comparison.json'))"
+
+Use the same headless browser, isolated local server and sanitized data per run. Alternate the preceding build and competing-read fixes. Check trusted input and actual content, relate first-click delays to file classification and current folder checks, and separate repeat visits and full signed desktop results.
