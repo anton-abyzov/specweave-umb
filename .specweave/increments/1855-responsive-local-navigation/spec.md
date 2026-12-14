@@ -183,3 +183,18 @@ T-32's first eight launches found that fetching one reserved message still costs
 - AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/desktop-baseline.md, .specweave/increments/1855-responsive-local-navigation/reports/desktop-baseline.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/desktop-baseline.json'))"
 
 Use an unmodified private copy of the earlier signed Mac package and isolated homes, fresh loopback ports, mock keychain and explicit offscreen mode. Verify the real Electron profile, service, window state and offscreen records before accepting timing data. Fail closed on any contact with a live session. Keep native startup separate from the server and web harness. Preserve the baseline and document differences for the scheduled T-15 comparison.
+
+### T-35 Check a selected provider thread by direct ownership links
+- AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ProjectionStore.test.ts apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts
+
+Round five found that a provider ID lookup with an indirect owner or a wrong parent still builds a whole-thread list. Check indexed membership for the selected row. Keep list and timeline reads unchanged. Exercise direct, node, subagent and unowned IDs with SQLite, in-memory parity where supported, and verify the indirect query plans on analyzed data.
+
+### T-36 Avoid provider turn history when a mailbox steer has already ended
+- AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/NotificationMailbox.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts apps/server/src/orchestration-v2/SteeringCompletion.integration.test.ts apps/server/src/orchestration-v2/ProviderContinuationService.test.ts
+
+Use the existing undelivered mailbox rule. Skip turn reads when the run already qualifies, while preserving exact attempt filtering and retry behavior for a running steer. Trace SQL and check delivery decisions in an isolated test.
+
+### T-37 Verify the round five follow-up and compare plans
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/mailbox.md, .specweave/increments/1855-responsive-local-navigation/reports/mailbox.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/mailbox.json'))"
+
+Compare indirect matches, misses, direct hits and the status-guarded attempt path. Keep synthetic timings apart from desktop latency. Report the direct benefit and any remaining limits.
