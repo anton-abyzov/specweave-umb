@@ -1,0 +1,12 @@
+{
+  "id": "1859-responsive-thread-history-reads",
+  "uuid": "8370498c-ade7-457b-9f59-b90047089ffd",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-14T12:19:19.782Z",
+  "updated": "2026-12-14T12:19:19.782Z",
+  "lastActivity": "2026-12-14T12:19:19.782Z",
+  "title": "Keep local thread history responsive during background reads",
+  "project": "specweave-umb"
+}
