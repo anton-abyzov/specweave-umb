@@ -11,10 +11,10 @@ In scope are local navigation, project and thread selection, upper-right control
 ## Acceptance Criteria
 
 - [ ] AC-01: On the same loaded M5 profile, the identified slow interactions improve in repeated headless measurements with project, thread and panel timings reported separately.
-- [ ] AC-02: Local projects, threads and panels remain usable while a paired machine withholds replies past the warning threshold or goes offline. Visible local results precede peer recovery.
-- [ ] AC-03: A late peer cannot replace a newer choice, hide local results or redirect a machine-specific action. Remote data can recover when the peer returns.
+- [x] AC-02: Local projects, threads and panels remain usable while a paired machine withholds replies past the warning threshold or goes offline. Visible local results precede peer recovery.
+- [x] AC-03: A late peer cannot replace a newer choice, hide local results or redirect a machine-specific action. Remote data can recover when the peer returns.
 
-- [ ] AC-04: Measure time to first usable window and successful image attachment, report the gap to the 3× target per action, and identify what local resource pressure and peer behavior explain.
+- [x] AC-04: Measure time to first usable window and successful image attachment, report the gap to the 3× target per action, and identify what local resource pressure and peer behavior explain.
 
 ## Approach
 
