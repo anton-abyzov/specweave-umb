@@ -10,9 +10,9 @@ Reduce the history read by these two startup jobs and investigate the synchronou
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Startup cleanup remembers the same merged links from live and archived chats, without building full summaries. Exclude deleted chats. Keep the existing bounded set, failure behavior and actual sweeps intact.
-- [ ] AC-02: Startup telemetry reports the same project and non-deleted thread counts, including archived threads, without loading conversation summaries for that count. Test SQLite and memory behavior.
-- [ ] AC-03: On the same loaded, sanitized profile the first compact project list returns earlier, builds at least half fewer detailed summaries, and the median longest timer delay during recovery does not increase. Match project and thread content apart from generated roots. Preserve all candidate IDs, order, ownership and eligibility for recovery.
+- [x] AC-01: Startup cleanup remembers the same merged links from live and archived chats, without building full summaries. Exclude deleted chats. Keep the existing bounded set, failure behavior and actual sweeps intact.
+- [x] AC-02: Startup telemetry reports the same project and non-deleted thread counts, including archived threads, without loading conversation summaries for that count. Test SQLite and memory behavior.
+- [x] AC-03: On the same loaded, sanitized profile the first compact project list returns earlier, builds at least half fewer detailed summaries, and the median longest timer delay during recovery does not increase. Match project and thread content apart from generated roots. Preserve all candidate IDs, order, ownership and eligibility for recovery.
 
 ## Approach
 
