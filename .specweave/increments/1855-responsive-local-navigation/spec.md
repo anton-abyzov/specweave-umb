@@ -62,3 +62,12 @@ The idle baseline recorded nine linked project reads in a burst every ten second
 
 ### T-07 Preserve image removals during pending saves and avoid duplicate image restore
 - AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/lib/durableComposerDrafts.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/durableComposerDrafts.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/lib/durableComposerDrafts.test.ts
+
+### T-08 Avoid rebuilding unchanged notification state on every navigation
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/ThreadNotificationCoordinator.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ThreadNotificationCoordinator.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/ThreadNotificationCoordinator.test.tsx apps/web/src/components/ThreadNotificationCoordinator.badge.test.tsx
+
+### T-09 Avoid walking pull request stacks for the sole visible link
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/threadPullRequests.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/threadPullRequests.test.ts | Test: node node_modules/vite-plus/bin/vp test run packages/shared/src/threadPullRequests.test.ts apps/web/src/components/studio/shell/ThreadsPane.test.tsx
+
+### T-10 Measure time to request and paint a real thread row and time to see and upload an image
+- AC: AC-01, AC-02, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/rendering.md, .specweave/increments/1855-responsive-local-navigation/reports/rendering.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/rendering.json'))"
