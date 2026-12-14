@@ -1,16 +1,18 @@
 {
   "id": "1443-prevent-main-process-crashes-from-settypeofservice-and-network-errors",
   "uuid": "14e903f2-b701-4aea-9273-e7593777106f",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T03:19:44.965Z",
-  "updated": "2026-12-13T08:43:27.747Z",
-  "lastActivity": "2026-12-13T08:43:27.747Z",
+  "updated": "2026-12-14T00:54:00.053Z",
+  "lastActivity": "2026-12-14T00:54:00.053Z",
   "title": "Prevent main-process crashes from setTypeOfService and network errors",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-14T00:54:00.051Z",
+  "approvedAt": "2026-12-14T00:54:00.053Z"
 }
