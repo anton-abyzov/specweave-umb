@@ -16,10 +16,10 @@ Out: changing how private (non-product) feeds authenticate when the token works;
 
 ## Acceptance Criteria
 
-- [ ] AC-01: An install whose release repository is one of the product's own names (`anton-abyzov/specwithcode`, `anton-abyzov/persi`) checks for updates without a token on Windows, Linux and macOS, so a revoked or expired `gh` token cannot fail the check. No `gh auth token` call is made for it.
-- [ ] AC-02: For any other repository, a check that sends a token and fails with HTTP 401 or 403 retries once without the token on every OS, and that token is not sent again until the token source returns a different one. A check with no token behaves as before (no retry).
-- [ ] AC-03: The check-failure handler and the updater `error` handler log the underlying HTTP status and a scrubbed first line of the cause; no token appears in logs.
-- [ ] AC-04: The repository rename fallback in `releaseRepository.ts` still resolves the new name when it lists this platform's feed, and the old name otherwise (existing tests stay green).
+- [x] AC-01: An install whose release repository is one of the product's own names (`anton-abyzov/specwithcode`, `anton-abyzov/persi`) checks for updates without a token on Windows, Linux and macOS, so a revoked or expired `gh` token cannot fail the check. No `gh auth token` call is made for it.
+- [x] AC-02: For any other repository, a check that sends a token and fails with HTTP 401 or 403 retries once without the token on every OS, and that token is not sent again until the token source returns a different one. A check with no token behaves as before (no retry).
+- [x] AC-03: The check-failure handler and the updater `error` handler log the underlying HTTP status and a scrubbed first line of the cause; no token appears in logs.
+- [x] AC-04: The repository rename fallback in `releaseRepository.ts` still resolves the new name when it lists this platform's feed, and the old name otherwise (existing tests stay green).
 
 ## Approach
 
