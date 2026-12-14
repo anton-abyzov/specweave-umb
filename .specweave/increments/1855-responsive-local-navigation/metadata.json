@@ -1,13 +1,16 @@
 {
   "id": "1855-responsive-local-navigation",
   "uuid": "a98f3895-c260-40f4-810a-3fb34be43dc1",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-14T06:56:31.581Z",
-  "updated": "2026-12-14T06:56:31.581Z",
-  "lastActivity": "2026-12-14T06:56:31.581Z",
+  "updated": "2026-12-14T06:58:19.145Z",
+  "lastActivity": "2026-12-14T06:58:19.145Z",
   "title": "Keep project, thread and panel switches responsive under load with slow paired machines",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
