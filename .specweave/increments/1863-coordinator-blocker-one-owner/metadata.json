@@ -1,0 +1,12 @@
+{
+  "id": "1863-coordinator-blocker-one-owner",
+  "uuid": "ee3d4da5-fd4e-41cc-958a-c548e4450932",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-14T13:59:45.580Z",
+  "updated": "2026-12-14T13:59:45.580Z",
+  "lastActivity": "2026-12-14T13:59:45.580Z",
+  "title": "One owner per ask: coordinator never relays worker blockers",
+  "project": "specweave-umb"
+}
