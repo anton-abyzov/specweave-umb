@@ -49,3 +49,8 @@ Use the same TypeScript lineage policy as wire compaction and select small pages
 - AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts
 
 Extend the existing SQL trace test. An archive with only unpinned nested rows must issue zero detailed page statements on the compact path. A retained entry should need one page, and the ordinary caller must still see the entire archive.
+
+### T-05 Run the archive regression for both stores with the test runner's table API
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ShellSnapshotCache.store.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ShellSnapshotCache.store.test.ts
+
+Compare the changed-file lint output against the base and retain the SQLite and memory coverage.
