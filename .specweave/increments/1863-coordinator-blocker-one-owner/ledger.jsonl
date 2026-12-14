@@ -10,3 +10,4 @@
 {"t":"T-04","e":"claim","by":"claude@mac","at":"2026-12-14T14:34:58.242Z","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"note","by":"antigravity@mac","at":"2026-12-14T14:40:01.198Z","note":"review by gemini-4-neon (google) at 396e7330f8fb: fix first · reports/reviews/review-gemini-4-neon-2.md"}
 {"t":"T-04","e":"done","by":"claude@mac","at":"2026-12-14T14:55:06.636Z","evidence":"app commits 4ed9c967c 197bc14ee: projectAttention.test.ts 73 passed, fleet tests 1887 passed, web typecheck clean, headless attention-check and needs-you-entry-check exit 0\nHEAD 5d6f4b37","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@mac","at":"2026-12-14T14:55:07.292Z","model":"claude-fable-5-2[1m]"}
