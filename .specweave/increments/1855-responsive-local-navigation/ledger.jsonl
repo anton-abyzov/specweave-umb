@@ -80,3 +80,4 @@
 {"t":"T-38","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T10:31:27.893Z","line":"Break down the time to the first usable project on a large profile"}
 {"t":"T-38","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T10:38:06.459Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1855-responsive-local-navigation/reports/first-project.md\nHEAD 76cb5ae79","line":"Found startup waits in duplicate summary reads and first editor discovery"}
 {"t":"T-39","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T10:38:07.926Z","line":"Measure first and late editor discovery snapshots on the local server"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-14T10:39:51.062Z","note":"review by gemini-4-neon (google) at 27745aea4dbd: ship · reports/reviews/review-gemini-4-neon-6.md"}
