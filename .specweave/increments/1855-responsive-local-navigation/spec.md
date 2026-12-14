@@ -231,3 +231,7 @@ Use a private production server and authenticated loopback calls to isolate the 
 - AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/first-thread-comparison.md, .specweave/increments/1855-responsive-local-navigation/reports/first-thread-comparison.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/first-thread-comparison.json'))"
 
 Use the same headless browser, isolated local server and sanitized data per run. Alternate the preceding build and competing-read fixes. Check trusted input and actual content, relate first-click delays to file classification and current folder checks, and separate repeat visits and full signed desktop results.
+### T-45 Identify the scheduled desktop retest blocker
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/release-check.md, .specweave/increments/1855-responsive-local-navigation/reports/release-check.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/release-check.json'))"
+
+Confirm whether the scheduled release carrying the first fixes was published. Inspect the failed check and rerun only the server boot fixture in a private home. Capture cleanup and child exit order. Keep any fix with its own task. Do not start or resume a release.
