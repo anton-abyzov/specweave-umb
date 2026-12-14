@@ -39,3 +39,4 @@
 {"t":"T-19","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T08:51:30.391Z","line":"Check server scheduling and preserve ordered thread state."}
 {"t":"T-20","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T08:51:35.687Z","line":"Check server scheduling and preserve ordered thread state."}
 {"t":"T-19","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T08:54:20.225Z","evidence":"fa51639e7. The original failed the paging and index assertions. All 34 projection tests passed after the patch, including 3600-thread parity, a 51-row boundary, and a live older root behind a newer completed turn. Production server build passed. /Users/anton/.specwithcode/m4/scratch/2026-12-14-local-ui-a963f98e/green19.log\nHEAD 830dd0f8f","line":"Bound synchronous summary pages and skip inactive root history."}
+{"t":"T-21","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T08:56:00.340Z","line":"Retain the pre-fix trace and exercise the settlement filters."}
