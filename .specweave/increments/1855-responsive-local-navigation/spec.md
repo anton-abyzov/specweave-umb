@@ -88,3 +88,8 @@ The idle baseline recorded nine linked project reads in a burst every ten second
 - AC: AC-01, AC-02, AC-03, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/released.md, .specweave/increments/1855-responsive-local-navigation/reports/released.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/released.json'))"
 
 Confirm the published build contains the reviewed merge. Use an isolated, headless copy without changing any installed app, account or active worker. Separate process launch, navigation, first and repeated rows, panels, thumbnail, upload completion and the peer cases. Record the remaining gaps against each original 3× target.
+
+### T-16 Measure bundled server startup through first usable content before the scheduled release
+- AC: AC-01, AC-02, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/launch.md, .specweave/increments/1855-responsive-local-navigation/reports/launch.json, .specweave/increments/1855-responsive-local-navigation/reports/launch.svg | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/launch.json'))"
+
+Use fresh isolated copies of the same sanitized data. Measure the installed release's server and browser assets against the candidate bundle. Separate the process, authentication, first response, sidebar, composer, visible timeline, peer startup and harness scheduling. Record the difference between release and PR base explicitly. Exclude native presentation from this check and retain T-15 for the shipped desktop test.
