@@ -14,3 +14,4 @@
 {"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T11:57:06.388Z","line":"Keep one consistent snapshot without reserving a writer in the recovery scan."}
 {"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T11:59:57.691Z","evidence":"/Users/anton/.specwithcode/m4/scratch/2026-12-14-local-ui-a963f98e/green185806b.log\nHEAD edecb0370","line":"25 tests passed with write progress, repeatable reads and nested work after a failed snapshot."}
 {"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T11:59:59.159Z","line":"Keep usable links when a record is malformed and test cleanup after a failed startup read."}
+{"t":"T-07","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T12:02:06.222Z","evidence":"/Users/anton/.specwithcode/m4/scratch/2026-12-14-local-ui-a963f98e/green185807.log\nHEAD edecb0370","line":"65 tests passed. Malformed data no longer hides valid links. Failed reads keep cleanup safe."}
