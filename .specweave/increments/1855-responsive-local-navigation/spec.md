@@ -83,3 +83,8 @@ The idle baseline recorded nine linked project reads in a burst every ten second
 
 ### T-14 Exercise duplicate delivery attempts and a stale generation during recovery
 - AC: AC-01, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts
+
+### T-15 Recheck the scheduled desktop release against the same loaded profile
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/released.md, .specweave/increments/1855-responsive-local-navigation/reports/released.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/released.json'))"
+
+Confirm the published build contains the reviewed merge. Use an isolated, headless copy without changing any installed app, account or active worker. Separate process launch, navigation, first and repeated rows, panels, thumbnail, upload completion and the peer cases. Record the remaining gaps against each original 3× target.
