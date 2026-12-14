@@ -8,5 +8,6 @@
   "updated": "2026-12-14T12:19:19.782Z",
   "lastActivity": "2026-12-14T12:19:19.782Z",
   "title": "Keep local thread history responsive during background reads",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }

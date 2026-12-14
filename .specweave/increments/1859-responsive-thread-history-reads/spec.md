@@ -2,36 +2,49 @@
 
 ## Problem
 
-Keep local thread history responsive during background reads
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+On M5 the same history request took 44 ms alone, 308 ms while locating one thread's rules and 1,793 ms during the first progress read for a hundred threads. [Desktop traces](/Users/anton/Projects/github/specweave-umb/.specweave/increments/1855-responsive-local-navigation/reports/first-input.md) link these calls to the time when a new conversation opens. [Isolated server runs](/Users/anton/Projects/github/specweave-umb/.specweave/increments/1855-responsive-local-navigation/reports/navigation-reads.md) show 2,154 detailed summaries per rules lookup and a 1.77 s timer stall during file change detection.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Remove competing history scans from the two read paths used while opening a thread. Preserve rule selection and progress, including the classification of documentation and the existing rollbacks and pagination. No data migration, routing, auth changes, client changes, change to a real folder move or user session. The separate project health check and signed release comparisons remain tracked in parent 1855.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Selecting the folder for one thread reads no global shell snapshot. Use the worktree only for a live active thread in that project. Preserve the project folder fallback for absent, deleted, archived, mismatched and unbound threads, the project-only behavior, and safe error handling.
+- [ ] AC-02: Classifying changes avoids scanning unrelated items in long threads, preserves the newest-first cursor and returns the same answers for documentation, code, subagents and rolled-back changes. Guard the plan on the real schema, including after statistics are present. Check how large pages affect other requests.
+- [ ] AC-03: On the sanitized profile, verify matching history and RPC responses, zero whole-list summaries for a thread rule check, at least 3× faster median competing history reads in both affected scenarios and a lower peak timer delay during first progress. Measure application clicks separately and preserve a negative control.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Use the existing point read for a thread and check project and archive state before using its worktree. Test file change index selection and scheduling on fresh private processes. Use the existing type and status index only if the actual plan and full workload improve. Compare headless builds in alternating order. Stop only the fixture processes.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- none
+### Defaulted
+- Reuse the measured baseline and isolate server changes from the separate project health and client work.
 ### Open
 - none
 
+## Review
+- Reviewer: google (gemini-4-neon)
+- Depth: deep
+- Required: yes
+
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Restrict folder rule lookup to the selected thread
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/ws.ts, repositories/anton-abyzov/specwithcode/apps/server/src/ws.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/ws.test.ts
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+Cover the selected worktree, project fallback and ineligible threads. Preserve lookup failure behavior. Keep code for the other environment and session handlers unchanged.
+
+### T-02 Limit the file change read during first progress
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ThreadIncrementProgressService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ThreadIncrementProgressService.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ThreadIncrementProgressService.test.ts
+
+Check real query plans and the cursor on more than one page. Preserve ordering on ties, ignored rollbacks and status. Inspect the worst synchronous group as well as individual statements. Use a regression test for index choice or unrelated item reads.
+
+### T-03 Repeat the competing reads and compare content and responsiveness
+- AC: AC-01, AC-02, AC-03 | Files: .specweave/increments/1859-responsive-thread-history-reads/reports/competition.md, .specweave/increments/1859-responsive-thread-history-reads/reports/competition.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1859-responsive-thread-history-reads/reports/competition.json'))"
+
+Run focused checks and build the server. Compare the same profile and calls with content assertions, record load and timer delays and keep the full folder check as a control. Keep proof distinct from the next signed desktop run.
