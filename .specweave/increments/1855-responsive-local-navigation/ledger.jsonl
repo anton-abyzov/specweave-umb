@@ -99,3 +99,5 @@
 {"t":"T-46","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T13:02:57.654Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1855-responsive-local-navigation/reports/background-priority.md\nHEAD 7c0b77e63","line":"384 trusted clicks. Delaying both moves 730 ms of extra delay to the next project."}
 {"t":"T-47","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T13:03:50.210Z","line":"Time archive query fields and equivalent reads on isolated copies."}
 {"t":"T-47","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T13:15:13.303Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1855-responsive-local-navigation/reports/archive-costs.md\nHEAD 0801d59f8","line":"216 matching summaries. Selection 1069 to 381 ms. Smaller pages cut peak time with a total cost."}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-14T13:24:38.141Z","note":"session 01a274b5-c501-7142-bcfc-e8c0b4b295f3"}
+{"t":"T-48","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T13:24:38.142Z","line":"Reconcile 1774 memory evidence and its four navigation follow-ups"}

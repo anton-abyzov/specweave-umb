@@ -243,3 +243,8 @@ Use private production builds to measure the effect of delaying the archive requ
 - AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/archive-costs.md, .specweave/increments/1855-responsive-local-navigation/reports/archive-costs.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/archive-costs.json'))"
 
 Use the actual paged server SQL on a private copy of the sanitized profile. Compare the first and subsequent archive reads, attribute the extra work to specific queries or fields with controlled variants and query plans, and check content equality where a cheaper equivalent is available. Preserve original data, API behavior and project boundaries. Report whether delaying work or reducing it is justified.
+
+### T-48 Track the remaining desktop memory and navigation checks from 1774
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/desktop-handoff.md | Test: test -s .specweave/increments/1855-responsive-local-navigation/reports/desktop-handoff.md
+
+Reconcile the last worker handoff, integration review and measured memory ratios. Keep 1774 AC-04, T-03 and T-05 open pending the same-data Electron run and its memory target. Tie the four remaining correctness findings to their code paths. Keep the signed desktop test and isolated SQL experiment separate.
