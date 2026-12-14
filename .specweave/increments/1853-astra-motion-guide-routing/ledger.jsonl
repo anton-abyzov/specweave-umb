@@ -1,0 +1,3 @@
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-14T05:57:05.132Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-14T05:57:05.136Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-14T05:57:05.137Z","evidence":"test -s .specweave/increments/1853-astra-motion-guide-routing/reports/analysis.md && test -s .specweave/increments/1853-astra-motion-guide-routing/reports/m5-metal-4pass-contact-sheet.png → exit 0\nlog: .specweave/increments/1853-astra-motion-guide-routing/reports/task-T-01.txt\nHEAD a03394647","link":".specweave/increments/1853-astra-motion-guide-routing/reports/2026-12-14-gpt-6-3-astra-c-8da563-1134c0.md"}
