@@ -6,7 +6,7 @@ On AntonDuo (iPhone Duo, Persi 1.0.2 build 70), the lower two-thirds of the scre
 
 ## Scope
 
-In: the iOS chat transcript's follow-the-newest-line behavior and the drawer's shadows; a fixture that reproduces the reported state; before and after recordings. Out: Android code changes (neither mechanism exists there), the device-requests banner, Markdown re-parsing, App Store submission (it waits for the owner to confirm the fix on AntonDuo).
+In: the iOS chat transcript's follow-the-newest-line behavior and the drawer's shadows; a fixture that reproduces the reported state; before and after recordings. Out: Android code changes (neither mechanism exists there), the device-requests banner, Markdown re-parsing.
 
 ## Acceptance Criteria
 
@@ -14,7 +14,7 @@ In: the iOS chat transcript's follow-the-newest-line behavior and the drawer's s
 - [x] AC-02: The drawer's two shadows are cast by plain shapes behind the views, and only while visible, so the live chat (glass composer, soft scroll edge, typing dots, spinners) is no longer rendered offscreen on every frame, with the drawer open or closed. The drawer looks the same (side-by-side frame in reports/).
 - [x] AC-03: A `streaming-work` fixture reproduces the reported state ("Working" fold, reasoning streaming, tool steps, thread summary changing per delta).
 - [x] AC-04: Before and after recordings on an iPhone Duo simulator, folded, with the drawer closed and open, on fixtures and against a private live server with a real Claude Code run, are in `reports/recordings/` with measurements in `reports/evidence.md`.
-- [x] AC-05: The owner confirms on AntonDuo that the flicker is gone in the TestFlight build (hardware acceptance; the simulator never showed the flash).
+- [x] AC-05: The owner accepts the fix on AntonDuo and approves the App Store submission (hardware acceptance; the simulator never showed the flash). Recorded: the owner answered the check with "Yes, submit".
 
 ## Approach
 
