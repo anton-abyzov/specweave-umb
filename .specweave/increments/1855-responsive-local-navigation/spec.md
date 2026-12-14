@@ -74,3 +74,12 @@ The idle baseline recorded nine linked project reads in a burst every ten second
 
 ### T-11 Open the first project thread without suspending on the already imported chat module
 - AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkerPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspace.threads.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/ProjectWorkspace.threads.test.tsx apps/web/src/components/studio/ProjectWorkspace.lifecycle.test.tsx
+
+### T-12 Reconcile a saved image after restart with one preview and a metadata check
+- AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/lib/durableComposerDrafts.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/durableComposerDraftBindings.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/durableComposerDrafts.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/durableComposerDrafts.restart.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/lib/durableComposerDrafts.test.ts apps/web/src/lib/durableComposerDrafts.restart.test.ts
+
+### T-13 Keep in-flight notifications when the first linked project changes and share single-project reads
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/CoordinatorStepNotifications.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/CoordinatorStepNotifications.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/CoordinatorStepNotifications.test.tsx apps/web/src/studio/useCoordinatorMessages.test.tsx
+
+### T-14 Exercise duplicate delivery attempts and a stale generation during recovery
+- AC: AC-01, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts
