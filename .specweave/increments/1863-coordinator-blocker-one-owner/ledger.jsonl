@@ -5,3 +5,5 @@
 {"t":"T-02","e":"claim","by":"claude@mac","at":"2026-12-14T14:08:14.353Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"done","by":"claude@mac","at":"2026-12-14T14:08:14.354Z","evidence":"edaf13a2a; reportedBlockerState, ProjectionStore.reportedBlocker, openDecisionNote tests passed\nHEAD 5d6f4b37","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"claim","by":"claude@mac","at":"2026-12-14T14:09:12.198Z","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@mac","at":"2026-12-14T14:16:19.661Z","note":"review by gemini-4-neon (google) at edaf13a2a1b6: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-03","e":"done","by":"claude@mac","at":"2026-12-14T14:33:10.554Z","evidence":"396e7330f; web typecheck clean, 44 files 411 tests, headless needs-you-entry-check, coordinator-ask-check, attention-check exit 0\nHEAD 5d6f4b37","model":"claude-fable-5-2[1m]"}
