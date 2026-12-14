@@ -25,10 +25,10 @@ Out:
 
 ## Acceptance Criteria
 
-- [ ] AC-01: When `CodexAdapterV2` receives a `thread/closed` notification for a native thread, settled turns and their retained `runningCommandItemsByTurn` / `runningDynamicToolsByTurn` entries for that thread are pruned so `hasPendingBackgroundWork` returns `false` without dropping active turns.
-- [ ] AC-02: `CodexAdapterV2.reconcileBackgroundWork` verifies settled `runningCommandItemsByTurn` entries via `thread/backgroundTerminals/list` (bounded timeout); entries whose thread returns `"thread not found:"`, whose process exited, or whose `processId` is absent or no longer listed are pruned, while genuinely listed terminals and transient RPC failures remain preserved.
-- [ ] AC-03: `ProviderSessionManager` invokes `reconcileBackgroundWork` before checking `hasPendingBackgroundWork` in `open` (`restartRequired` / `replaceWhenIdle`), `replacementPending`, and `releaseIfStillIdle`, and `replacementPending` returns `true` for busy sessions with either `restartRequired` or `replaceWhenIdle`.
-- [ ] AC-04: `runtimeLayer.ts` wires `layerProviderSessionManagerProvided` into `UsageLimitRecoveryWorker.layer` so `replacementPending` runs in production, and `UsageLimitRecoveryWorker` holds `message.dispatch` resumes (including `:acct:`, `:signin:`, `:onsignin:`) while `replacementPending` is `true`, then dispatches once the process can be replaced.
+- [x] AC-01: When `CodexAdapterV2` receives a `thread/closed` notification for a native thread, settled turns and their retained `runningCommandItemsByTurn` / `runningDynamicToolsByTurn` entries for that thread are pruned so `hasPendingBackgroundWork` returns `false` without dropping active turns.
+- [x] AC-02: `CodexAdapterV2.reconcileBackgroundWork` verifies settled `runningCommandItemsByTurn` entries via `thread/backgroundTerminals/list` (bounded timeout); entries whose thread returns `"thread not found:"`, whose process exited, or whose `processId` is absent or no longer listed are pruned, while genuinely listed terminals and transient RPC failures remain preserved.
+- [x] AC-03: `ProviderSessionManager` invokes `reconcileBackgroundWork` before checking `hasPendingBackgroundWork` in `open` (`restartRequired` / `replaceWhenIdle`), `replacementPending`, and `releaseIfStillIdle`, and `replacementPending` returns `true` for busy sessions with either `restartRequired` or `replaceWhenIdle`.
+- [x] AC-04: `runtimeLayer.ts` wires `layerProviderSessionManagerProvided` into `UsageLimitRecoveryWorker.layer` so `replacementPending` runs in production, and `UsageLimitRecoveryWorker` holds `message.dispatch` resumes (including `:acct:`, `:signin:`, `:onsignin:`) while `replacementPending` is `true`, then dispatches once the process can be replaced.
 
 ## Approach
 
