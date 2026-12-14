@@ -203,3 +203,8 @@ Compare indirect matches, misses, direct hits and the status-guarded attempt pat
 - AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/first-project.md, .specweave/increments/1855-responsive-local-navigation/reports/first-project.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/first-project.json'))"
 
 Break down the isolated offscreen baseline and production server traces. Separate time before service readiness from the first thread list, route, data and paint delays. Profile the current server without attaching a renderer. Distinguish overlapping spans from serial work and pinpoint where historical data is still being read. Avoid attributing build or runtime differences to any single PR.
+
+### T-39 Isolate editor discovery from initial session readiness
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/editor-discovery.md, .specweave/increments/1855-responsive-local-navigation/reports/editor-discovery.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/editor-discovery.json'))"
+
+Measure first configuration on an authorized loopback WebSocket in isolated production server processes. Check whether slow editor discovery directly delays the initial config, distinguish cache hits from new probes and test whether a bounded initial wait with the existing late-editor snapshot can restore all actions. Keep one-shot configuration consumers and other fields intact. Report both the simulated and observed timings separately from real window startup.
