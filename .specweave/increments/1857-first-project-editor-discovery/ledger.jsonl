@@ -5,3 +5,4 @@
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T10:45:34.600Z","line":"Compare initial configuration, later actions and the first project list"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T10:48:43.242Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1857-first-project-editor-discovery/reports/connection.md\nHEAD 4046de39c","line":"Ten cold starts and ten reconnects matched. Slow-probe config improved 5.10 times."}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-14T11:06:16.952Z","note":"review by gemini-4-neon (google) at 46e3df8afb1a: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T11:07:21.509Z","line":"Reproduce the two blockers and protect late snapshots, reconnects and one-shot timeouts."}
