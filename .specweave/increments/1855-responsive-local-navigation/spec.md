@@ -153,3 +153,23 @@ Replay the same panel and project interactions with isolated diagnostic changes 
 - AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/startup-reads.md, .specweave/increments/1855-responsive-local-navigation/reports/startup-reads.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/startup-reads.json'))"
 
 Use an isolated production server copy with sanitized history to associate full and filtered shell reads, recovery and node replays with their callers. Measure the largest avoidable work. Test proposed changes against the original answers before modifying the reviewed code. Keep timing and attribution probes separate from shipping code.
+
+### T-29 Avoid loading parent history for results already delivered
+- AC: AC-01, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts apps/server/src/orchestration-v2/ProjectionRecovery.test.ts
+
+T-28 found 13 acknowledged results which all stopped after reading full parent history. Under the existing dispatch lock, consult the earlier transfers first. Retain the task, child, execution order, Stop, handoff and disposition rules. Exercise a genuinely newer result and detect repeat reads of parent nodes and messages through the real SQL path.
+
+### T-30 Bound startup work when offering outstanding notifications
+- AC: AC-01, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts apps/server/src/orchestration-v2/ProjectionStore.test.ts apps/server/src/orchestration-v2/SteeringCompletion.integration.test.ts apps/server/src/orchestration-v2/ProviderContinuationService.test.ts
+
+Trace the remaining delivery lookup under the same lock. Test and constrain the work to the reserved message and provider thread when the data supports it. Respect provider ownership through thread, node and child references. Keep active and failed mailbox steering, current generation and redelivery semantics. Preserve the in-memory projection behavior.
+
+### T-31 Exercise queued load and changing notification batches
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/CoordinatorStepNotifications.integration.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts apps/web/src/components/CoordinatorStepNotifications.integration.test.tsx
+
+Resolve the remaining test gaps identified in round four. Verify held, archived, waiting and duplicate queue candidates, including after SQLite analysis. Check request reuse after regrouping and an older peer or a retry using the shared atom. Only change shipping code for a demonstrated defect under a separately listed task.
+
+### T-32 Measure the recovery changes and record the remaining delays
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/recovery.md, .specweave/increments/1855-responsive-local-navigation/reports/recovery.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/recovery.json'))"
+
+Interleave fresh headless server launches on identical sanitized data before and after the implementation. Cover delivery decisions, stage durations, timer delay, OS contention and first compact response. Distinguish the prototype gains from the final builds and any remaining native release test.
