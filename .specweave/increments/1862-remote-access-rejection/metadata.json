@@ -1,12 +1,14 @@
 {
   "id": "1862-remote-access-rejection",
   "uuid": "ee68f12a-eda2-43e0-9567-0013a61608c0",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-14T13:53:15.837Z",
-  "updated": "2026-12-14T13:53:15.837Z",
-  "lastActivity": "2026-12-14T13:53:15.837Z",
+  "updated": "2026-12-14T13:53:50.088Z",
+  "lastActivity": "2026-12-14T13:53:50.088Z",
   "title": "Diagnose rejected access changes on remote Persi chats",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "externalLinks": {}
 }
