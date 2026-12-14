@@ -1,3 +1,5 @@
 {"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-14T16:39:10.377Z","status":"active"}
 {"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-14T16:44:16.010Z"}
 {"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-14T16:44:16.012Z","evidence":"specwithcode d602f33a4; 110 server tests (WorkspaceSensitivePaths 65, WorkspaceFileSystem 42, RpcDeadline 3) + 9 web tests (ViewerLinkedPane) passed\nHEAD 185ab3bed"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-14T16:48:21.492Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-14T16:48:21.493Z","evidence":"commit 7e16eecb4 in specwithcode; ViewerOverlayHost.test.tsx + viewerOverlayStore.test.tsx (4/4) + openInFront/overlay tests (27/27) passed\nHEAD 185ab3bed"}
