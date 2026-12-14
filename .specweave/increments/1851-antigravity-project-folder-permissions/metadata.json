@@ -1,0 +1,12 @@
+{
+  "id": "1851-antigravity-project-folder-permissions",
+  "uuid": "1f9e4f6f-31b4-4e52-9f97-6ff905bbeed1",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-14T05:46:32.786Z",
+  "updated": "2026-12-14T05:46:32.786Z",
+  "lastActivity": "2026-12-14T05:46:32.786Z",
+  "title": "Fix Antigravity additional project folder permissions and error diagnostics",
+  "project": "specweave-umb"
+}
