@@ -24,3 +24,4 @@
 {"t":"T-11","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T08:08:05.001Z","evidence":"8e18769d2. The first reader assertion failed on the lazy import. All 92 thread and lifecycle tests now pass. The scratch isolation experiment improved click-to-timeline from 430 to 272 ms. Final production measurement remains T-10.\nHEAD 6d09a4c4c","line":"Mounted the chat reader with the header on first open"}
 {"t":"T-12","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T08:08:11.399Z","line":"Verifying review findings against the real implementation and regression tests"}
 {"t":"T-13","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T08:08:17.583Z","line":"Verifying review findings against the real implementation and regression tests"}
+{"t":"T-14","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T08:08:23.604Z","line":"Verifying review findings against the real implementation and regression tests"}
