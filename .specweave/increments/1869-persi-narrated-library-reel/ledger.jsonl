@@ -8,3 +8,6 @@
 {"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T18:25:50.321Z","evidence":"cd .specweave/increments/1869-persi-narrated-library-reel/reports && test -s release/status.json && test -s review.html && grep -q 'Instagram' plan.md && grep -q 'YouTube' plan.md → exit 0\nlog: .specweave/increments/1869-persi-narrated-library-reel/reports/task-T-03.txt\nHEAD 77696aff4"}
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-14T18:33:54.410Z","note":"review by gemini-4-neon (google) at b2a6cd95d648: ship · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-14T18:35:25.299Z","note":"Review follow-up for T-02. Excluded two superseded phone checks from the ZIP and marked them as earlier evidence in the file list. All 112 retained entries match the reviewed archive byte for byte, including the final WebKit evidence. No change to videos, approvals or scheduling."}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-14T18:37:20.264Z","note":"review by gemini-4-neon (google) at a60278d14373: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T18:37:55.833Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T18:37:55.837Z","status":"completed"}
