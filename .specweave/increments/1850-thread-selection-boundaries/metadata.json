@@ -1,16 +1,19 @@
 {
   "id": "1850-thread-selection-boundaries",
   "uuid": "70bec291-5a5e-465d-8377-ce4d7104386b",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-13T16:38:08.718Z",
-  "updated": "2026-12-13T17:26:26.235Z",
-  "lastActivity": "2026-12-13T17:26:26.235Z",
+  "updated": "2026-12-14T03:04:41.623Z",
+  "lastActivity": "2026-12-14T03:04:41.623Z",
   "title": "Keep thread text selection inside its pane",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-14T03:04:41.615Z",
+  "approvedAt": "2026-12-14T03:04:41.623Z"
 }

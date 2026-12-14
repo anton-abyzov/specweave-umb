@@ -8,3 +8,6 @@
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T17:17:42.396Z"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T17:20:11.810Z","evidence":"9d00da135, 80 focused tests passed. 12 isolated macOS native Select All and Copy assertions passed, including Tiptap. Evidence in reports/native-menu.\nHEAD d19dfb0c2"}
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-13T17:26:26.235Z","note":"review by gemini-4-neon (google) at 9d00da135eb1: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-14T03:04:01.266Z","note":"review by gemini-4-neon (google) at a300a68a3891: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T03:04:41.615Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T03:04:41.623Z","status":"completed"}
