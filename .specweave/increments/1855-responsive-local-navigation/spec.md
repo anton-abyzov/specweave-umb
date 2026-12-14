@@ -6,7 +6,7 @@ On a loaded Mac, opening projects, threads and upper-right controls can feel unr
 
 ## Scope
 
-In scope are local navigation, project and thread selection, upper-right controls, peer isolation, focused regressions and loaded headless evidence. Preserve checkout identity, remote ownership, cached pages, reconnect, auth, and missing-thread recovery. Keep existing memory and restart work with its owners.
+In scope are local navigation, project and thread selection, upper-right controls, peer isolation, window startup, image attachment, CPU and memory, database growth, history paging, worktree and filesystem effects, focused regressions and loaded headless evidence. Preserve checkout identity, remote ownership, cached pages, reconnect, auth, and missing-thread recovery. Keep existing memory and restart work with its owners.
 
 ## Acceptance Criteria
 
@@ -14,9 +14,15 @@ In scope are local navigation, project and thread selection, upper-right control
 - [ ] AC-02: Local projects, threads and panels remain usable while a paired machine withholds replies past the warning threshold or goes offline. Visible local results precede peer recovery.
 - [ ] AC-03: A late peer cannot replace a newer choice, hide local results or redirect a machine-specific action. Remote data can recover when the peer returns.
 
+- [ ] AC-04: Measure time to first usable window and successful image attachment, report the gap to the 3× target per action, and identify what local resource pressure and peer behavior explain.
+
 ## Approach
 
 Begin at the merged desktop and shell changes. Measure click to visible content with an isolated copy of the sanitized profile, including a separately controlled peer. Inspect local server timing, global shell readiness, project inventory and panel rendering. Narrow changes to work proved to block interaction, and record the precise file set before implementing. Use regression tests for ordering and render work, then repeat the same timed run.
+
+Treat 3× as the continuing performance goal across releases. Report each shortfall and keep subsequent implementation increments focused on measured bottlenecks.
+
+The first profile found recovery replaying old delivery attempts and cleanup scanning the historical item index. Use the outstanding delivery IDs under the same thread lock and the active-only index from migration 068. No schema or ownership changes.
 
 ## Decisions
 
@@ -35,10 +41,13 @@ Begin at the merged desktop and shell changes. Measure click to visible content 
 ## Tasks
 
 ### T-01 Measure baseline and isolate peer effects
-- AC: AC-01, AC-02 | Files: .specweave/increments/1855-responsive-local-navigation/reports/before.json, .specweave/increments/1855-responsive-local-navigation/reports/measurement.md | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/before.json'))"
+- AC: AC-01, AC-02, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/before.json, .specweave/increments/1855-responsive-local-navigation/reports/measurement.md | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/before.json'))"
 
-### T-02 Remove measured interaction bottlenecks and cover regressions
-- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/useProjectThreadInventory.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ProjectPaneBar.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ProjectPaneBar.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/shell/ProjectPaneBar.test.tsx
+### T-02 Recover only outstanding deliveries and bound the periodic cleanup read
+- AC: AC-01, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/LeakedNodeSettlement.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/LeakedNodeSettlement.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/DelegatedCompletionDelivery.test.ts apps/server/src/orchestration-v2/LeakedNodeSettlement.test.ts
 
 ### T-03 Replay loaded interactions and check late peer recovery
-- AC: AC-01, AC-02, AC-03 | Files: .specweave/increments/1855-responsive-local-navigation/reports/after.json, .specweave/increments/1855-responsive-local-navigation/reports/results.md | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/after.json'))"
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/after.json, .specweave/increments/1855-responsive-local-navigation/reports/results.md | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/after.json'))"
+
+### T-04 Reduce background peer traffic and verify independent progress
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/studio/useCoordinatorMessages.test.tsx
