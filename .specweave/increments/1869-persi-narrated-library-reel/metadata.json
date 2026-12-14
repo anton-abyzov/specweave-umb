@@ -1,0 +1,13 @@
+{
+  "id": "1869-persi-narrated-library-reel",
+  "uuid": "8df1ea98-670c-45fa-bf54-70a722d79267",
+  "status": "planned",
+  "type": "experiment",
+  "priority": "P1",
+  "created": "2026-12-14T18:11:02.317Z",
+  "updated": "2026-12-14T18:11:02.317Z",
+  "lastActivity": "2026-12-14T18:11:02.326Z",
+  "title": "Score and narrate the Persi video library reel",
+  "project": "specweave-umb",
+  "parent": "1867-persi-video-library-reel"
+}
