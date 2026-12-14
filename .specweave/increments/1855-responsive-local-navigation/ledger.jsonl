@@ -6,3 +6,4 @@
 {"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T07:16:01.789Z","line":"Isolating per-machine message refreshes"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T07:18:10.928Z","evidence":"29 focused tests green after both new assertions failed on the baseline. Recovery 54.285 s and 54.837 s to 3.405 s and 3.695 s. Cleanup 97.97 ms to 0.26 ms.\nHEAD 920340b8d","line":"Bound restart recovery and cleanup by current work"}
 {"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T07:22:31.892Z","line":"Eliminating duplicate grouping and repeated timestamp parsing on pane open"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T07:24:01.725Z","evidence":"7b6381344. 18 passing tests. Includes offline, pending, mixed server versions, project scope, and delivery retry.\nHEAD 920340b8d","line":"Grouped owner notification reads by machine"}
