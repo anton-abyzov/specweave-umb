@@ -51,3 +51,6 @@ Test the actual runtime text and replace the conflicting directions. Use one bou
 
 ### T-04 Keep breakdowns concise and reconcile each stack with its stated total
 - AC: AC-01, AC-02, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.test.ts, repositories/anton-abyzov/specwithcode/scripts/prompt-size.baseline.json | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/provider/RuntimeInstructions.test.ts apps/server/src/mcp/promptSize.test.ts
+
+### T-05 Guard the Android chart layout at large font scales
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/android/app/src/androidTest/kotlin/com/specwithcode/android/MarkdownChartLayoutTest.kt | Test: cd repositories/anton-abyzov/specwithcode/apps/android && ./gradlew --console=plain :app:connectedDebugAndroidTest
