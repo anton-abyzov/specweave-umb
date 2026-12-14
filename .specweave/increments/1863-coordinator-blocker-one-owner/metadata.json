@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-14T13:59:45.580Z",
-  "updated": "2026-12-14T14:55:07.292Z",
-  "lastActivity": "2026-12-14T14:55:07.292Z",
+  "updated": "2026-12-14T14:55:07.989Z",
+  "lastActivity": "2026-12-14T14:55:07.989Z",
   "title": "One owner per ask: coordinator never relays worker blockers",
   "project": "specweave-umb",
   "repositories": [
