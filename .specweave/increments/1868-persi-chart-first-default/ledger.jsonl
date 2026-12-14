@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T18:11:27.617Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-14T18:11:27.619Z","note":"session 01a275be-04e8-7732-98f0-b76f846b874d"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T18:11:27.619Z","line":"Aligning concise replies, reports and visual tools"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T18:13:07.828Z","evidence":"6f5419240 121 tests passed across runtime, managed agents, Claude, Codex and HTML\nHEAD 07a1e0a29","line":"Aligned chart guidance for chat, reports and HTML tools"}
