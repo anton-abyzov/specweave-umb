@@ -49,3 +49,4 @@
 {"t":"T-23","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T09:17:14.473Z","evidence":"216 trusted clicks and 26 attachments on fe87d7f79, including held replies over 46 seconds and the stopped peer. 32 extra project clicks compared panel visibility. /Users/anton/Projects/github/specweave-umb/.specweave/increments/1855-responsive-local-navigation/reports/input.md\nHEAD e065f8a92","line":"Separated dispatch, layout and attachment feedback in an isolated session."}
 {"t":"T-24","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T09:17:54.313Z","line":"Verify query plans, scopes and native run counts."}
 {"t":"T-25","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T09:17:59.385Z","line":"Check identity and timers using actual query atoms."}
+{"t":"T-26","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T09:18:02.151Z","line":"Measure the remaining reads on sanitized and active data."}
