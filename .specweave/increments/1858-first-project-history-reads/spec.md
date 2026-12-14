@@ -74,3 +74,7 @@ Test unreadable storage at startup. Preserve seed links from other valid rows in
 - AC: AC-01, AC-02, AC-03 | Files: .specweave/increments/1858-first-project-history-reads/reports/recheck.md, .specweave/increments/1858-first-project-history-reads/reports/recheck.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1858-first-project-history-reads/reports/recheck.json'))"
 
 Verify the corrected build against the same baseline. Repeat four contention launches and the separate eight process comparison. Verify timing, hashes and the lack of write reservations during the paged scan. Require fresh review on the changed commit.
+### T-09 Check cancellation and competing connections on the reviewed build
+- AC: AC-03 | Files: .specweave/increments/1858-first-project-history-reads/reports/snapshot-cases.md, .specweave/increments/1858-first-project-history-reads/reports/snapshot-cases.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1858-first-project-history-reads/reports/snapshot-cases.json'))"
+
+Exercise the exact reviewed helper in private WAL databases under an already active writer, a second nested client and an interrupted read. Check that a writer can still acquire after cancellation, that a fresh read sees the update, and that the recovery path only reads. Keep the reviewed tree untouched.
