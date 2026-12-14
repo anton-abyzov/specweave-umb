@@ -8,3 +8,5 @@
 {"t":"*","e":"note","by":"antigravity@mac","at":"2026-12-14T14:16:19.661Z","note":"review by gemini-4-neon (google) at edaf13a2a1b6: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"T-03","e":"done","by":"claude@mac","at":"2026-12-14T14:33:10.554Z","evidence":"396e7330f; web typecheck clean, 44 files 411 tests, headless needs-you-entry-check, coordinator-ask-check, attention-check exit 0\nHEAD 5d6f4b37","model":"claude-fable-5-2[1m]"}
 {"t":"T-04","e":"claim","by":"claude@mac","at":"2026-12-14T14:34:58.242Z","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@mac","at":"2026-12-14T14:40:01.198Z","note":"review by gemini-4-neon (google) at 396e7330f8fb: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-04","e":"done","by":"claude@mac","at":"2026-12-14T14:55:06.636Z","evidence":"app commits 4ed9c967c 197bc14ee: projectAttention.test.ts 73 passed, fleet tests 1887 passed, web typecheck clean, headless attention-check and needs-you-entry-check exit 0\nHEAD 5d6f4b37","model":"claude-fable-5-2[1m]"}
