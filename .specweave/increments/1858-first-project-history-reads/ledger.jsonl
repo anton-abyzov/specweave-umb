@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T11:19:53.337Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-14T11:19:53.338Z","note":"session 01a27355-332f-7270-a0dd-0d131ec78755"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T11:19:53.338Z","line":"Measure the two recovery statements against a private copy of sanitized history"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T11:23:53.787Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1858-first-project-history-reads/reports/plans.md\nHEAD b748a7906","line":"80 private comparisons matched recovery IDs. Peak cold call fell from 1039 ms to 300 ms."}
