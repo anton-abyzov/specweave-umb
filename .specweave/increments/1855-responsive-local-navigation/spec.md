@@ -59,3 +59,6 @@ The idle baseline recorded nine linked project reads in a burst every ten second
 
 ### T-06 Verify local fleet reads during a stalled capability probe
 - AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.load.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/fleet/RemoteWorkers.load.test.ts
+
+### T-07 Preserve image removals during pending saves and avoid duplicate image restore
+- AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/lib/durableComposerDrafts.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/durableComposerDrafts.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/lib/durableComposerDrafts.test.ts
