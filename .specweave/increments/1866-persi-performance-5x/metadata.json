@@ -3,6 +3,7 @@
   "uuid": "853627ab-c819-4f09-bc09-5959f6015e0a",
   "status": "completed",
   "type": "feature",
+  "kind": "feature",
   "priority": "P1",
   "created": "2026-12-14T16:38:22.285Z",
   "updated": "2026-12-14T20:13:17.667Z",
