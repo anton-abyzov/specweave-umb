@@ -48,3 +48,8 @@ Check real query plans and the cursor on more than one page. Preserve ordering o
 - AC: AC-01, AC-02, AC-03 | Files: .specweave/increments/1859-responsive-thread-history-reads/reports/competition.md, .specweave/increments/1859-responsive-thread-history-reads/reports/competition.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1859-responsive-thread-history-reads/reports/competition.json'))"
 
 Run focused checks and build the server. Compare the same profile and calls with content assertions, record load and timer delays and keep the full folder check as a control. Keep proof distinct from the next signed desktop run.
+
+### T-04 Close review gaps in folder rules and longer edit histories
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ThreadIncrementProgressService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ThreadIncrementProgressService.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/ws.ts, repositories/anton-abyzov/specwithcode/apps/server/src/ws.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ThreadIncrementProgressService.test.ts apps/server/src/ws.test.ts
+
+Check ineligible, foreign and failed thread reads and avoid a lookup for an absent project. Record a diagnostic on failed classification. Keep pagination and rollback behavior for sparse and dense edits, including more than fifty changes buried under tool outputs. Check real plans before and after SQLite statistics, the count plan and tied ordinal boundaries.
