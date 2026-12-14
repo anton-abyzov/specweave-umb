@@ -8,5 +8,9 @@
   "updated": "2026-12-14T12:48:47.981Z",
   "lastActivity": "2026-12-14T12:48:47.981Z",
   "title": "Keep desktop release verification reliable when the server test exits",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
