@@ -1,0 +1,12 @@
+{
+  "id": "1866-persi-performance-5x",
+  "uuid": "853627ab-c819-4f09-bc09-5959f6015e0a",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-14T16:38:22.285Z",
+  "updated": "2026-12-14T16:38:22.285Z",
+  "lastActivity": "2026-12-14T16:38:22.285Z",
+  "title": "Persi 5x document loading and 3x overall performance",
+  "project": "specweave-umb"
+}
