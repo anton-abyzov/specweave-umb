@@ -8,5 +8,6 @@
   "updated": "2026-12-14T15:44:49.305Z",
   "lastActivity": "2026-12-14T15:44:49.305Z",
   "title": "Desktop update checks succeed when the gh token is dead",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
