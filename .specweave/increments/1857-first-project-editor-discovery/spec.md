@@ -43,3 +43,13 @@ Exercise the first response, late results, cache, service scope and file manager
 - AC: AC-01, AC-02, AC-03 | Files: .specweave/increments/1857-first-project-editor-discovery/reports/connection.md, .specweave/increments/1857-first-project-editor-discovery/reports/connection.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1857-first-project-editor-discovery/reports/connection.json'))"
 
 Use a private server, authenticated loopback socket and returning profile. Compare the same dataset between builds in both orders. Confirm the full streamed editor result, cached reconnect, one-shot response, project list content and proof limits. Reuse the signed baseline in parent 1855.
+
+### T-03 Preserve live rules and share editor probes across connections
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/ws.ts, repositories/anton-abyzov/specwithcode/apps/server/src/ws.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/process/externalLauncher.ts, repositories/anton-abyzov/specwithcode/apps/server/src/process/externalLauncher.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/ws.test.ts apps/server/src/process/externalLauncher.test.ts
+
+Reproduce the first review's dropped and restored team rules on late snapshots and the repeated Windows and WSL reveal probes. Preserve current rules including a clear, share reveal checks in the service scope with expiry and cache misses, allow editor work to overlap other initialization, and include results already complete at first delivery. Protect one-shot timeouts and verify no extra scans or duplicate snapshots on reconnect. Keep legitimate empty results and client preferences intact.
+
+### T-04 Repeat the connection comparison on the corrected server
+- AC: AC-01, AC-02, AC-03 | Files: .specweave/increments/1857-first-project-editor-discovery/reports/recheck.md, .specweave/increments/1857-first-project-editor-discovery/reports/recheck.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1857-first-project-editor-discovery/reports/recheck.json'))"
+
+Compare the updated server against the same baseline with the controlled and real scans, cached connections, a one-shot request and parity checks. Include the review findings and their verification. Report all measurement boundaries and costs.
