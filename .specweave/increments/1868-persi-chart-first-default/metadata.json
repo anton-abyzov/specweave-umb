@@ -1,13 +1,16 @@
 {
   "id": "1868-persi-chart-first-default",
   "uuid": "fa7fce30-c2ab-4957-aead-ae24e6660f7c",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-14T18:10:28.415Z",
-  "updated": "2026-12-14T18:10:28.415Z",
-  "lastActivity": "2026-12-14T18:10:28.415Z",
+  "updated": "2026-12-14T18:11:27.619Z",
+  "lastActivity": "2026-12-14T18:11:27.619Z",
   "title": "Make chart-first and layered visualization the default in Persi",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
