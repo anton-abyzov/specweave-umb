@@ -1,0 +1,12 @@
+{
+  "id": "1860-desktop-boot-test-cleanup",
+  "uuid": "fb427404-76b8-47c4-ad5c-fe4d6a4dd89a",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-14T12:48:47.981Z",
+  "updated": "2026-12-14T12:48:47.981Z",
+  "lastActivity": "2026-12-14T12:48:47.981Z",
+  "title": "Keep desktop release verification reliable when the server test exits",
+  "project": "specweave-umb"
+}
