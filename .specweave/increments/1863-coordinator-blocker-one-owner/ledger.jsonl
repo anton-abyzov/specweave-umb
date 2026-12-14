@@ -12,3 +12,9 @@
 {"t":"T-04","e":"done","by":"claude@mac","at":"2026-12-14T14:55:06.636Z","evidence":"app commits 4ed9c967c 197bc14ee: projectAttention.test.ts 73 passed, fleet tests 1887 passed, web typecheck clean, headless attention-check and needs-you-entry-check exit 0\nHEAD 5d6f4b37","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@mac","at":"2026-12-14T14:55:07.292Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@mac","at":"2026-12-14T14:55:07.989Z","evidence":"app commit 54b2e230d: docs/notifications.md, docs/studio/thread-status.md, CHANGELOG.md; pointer alert covered by T-02 store test; Android unchanged and unbuilt here; brand audit cannot run in the shallow clone, left to CI\nHEAD 5d6f4b37","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@mac","at":"2026-12-14T15:02:51.758Z","note":"review by gemini-4-neon (google) at 00607d9e13fa: fix first · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@mac","at":"2026-12-14T15:14:56.063Z","note":"review by gemini-4-neon (google) at 298f24b8cabe: fix first · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@mac","at":"2026-12-14T15:21:39.073Z","note":"review by gemini-4-neon (google) at 36834a32f52b: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"claude@mac","at":"2026-12-14T16:45:43.148Z","note":"review by gemini-4-neon (google) at 36834a32f52b: ship · reports/reviews/review-gemini-4-neon-6.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@mac","at":"2026-12-14T16:45:44.065Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@mac","at":"2026-12-14T16:45:44.067Z","status":"completed","model":"claude-fable-5-2[1m]"}

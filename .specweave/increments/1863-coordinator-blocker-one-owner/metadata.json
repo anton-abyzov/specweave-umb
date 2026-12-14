@@ -1,15 +1,18 @@
 {
   "id": "1863-coordinator-blocker-one-owner",
   "uuid": "ee3d4da5-fd4e-41cc-958a-c548e4450932",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-14T13:59:45.580Z",
-  "updated": "2026-12-14T14:55:07.989Z",
-  "lastActivity": "2026-12-14T14:55:07.989Z",
+  "updated": "2026-12-14T16:45:44.067Z",
+  "lastActivity": "2026-12-14T16:45:44.067Z",
   "title": "One owner per ask: coordinator never relays worker blockers",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-14T16:45:44.065Z",
+  "approvedAt": "2026-12-14T16:45:44.067Z"
 }
