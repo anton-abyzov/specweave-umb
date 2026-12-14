@@ -103,3 +103,13 @@ Address the second review. Verify changing project membership across slots canno
 - AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/history-cost.md, .specweave/increments/1855-responsive-local-navigation/reports/history-cost.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/history-cost.json'))"
 
 Measure individual and paged shell reads against the independent sanitized seed. Compare results, indexes, historical and live rows, and costs per expression. Do not change the schema or any user data.
+
+### T-19 Bound time spent on idle thread summaries in the server
+- AC: AC-01, AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts apps/server/src/orchestration-v2/ProjectionStore.test.ts
+
+Use the existing live root index to skip idle child searches. Preserve the newest root's semantics even if an older one remains live. Compare real event-loop progress between pages and choose a smaller page or scheduler adjustment only when the stall measurement supports it. Cover query plans, stable order, mixed and finished root turns, individual lookups and paged reads.
+
+### T-20 Verify server scheduling under load and review the alert and summary changes
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/server-pauses.md, .specweave/increments/1855-responsive-local-navigation/reports/server-pauses.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/server-pauses.json'))"
+
+Interleave isolated before and after production server builds on fresh copies of the same sanitized profile. Separate synchronous query duration, work between event-loop turns, total startup, session and compact snapshot latency. Record the review, remaining stalls and limits of attribution.
