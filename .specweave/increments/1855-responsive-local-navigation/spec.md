@@ -93,3 +93,13 @@ Confirm the published build contains the reviewed merge. Use an isolated, headle
 - AC: AC-01, AC-02, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/launch.md, .specweave/increments/1855-responsive-local-navigation/reports/launch.json, .specweave/increments/1855-responsive-local-navigation/reports/launch.svg | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/launch.json'))"
 
 Use fresh isolated copies of the same sanitized data. Measure the installed release's server and browser assets against the candidate bundle. Separate the process, authentication, first response, sidebar, composer, visible timeline, peer startup and harness scheduling. Record the difference between release and PR base explicitly. Exclude native presentation from this check and retain T-15 for the shipped desktop test.
+
+### T-17 Keep deliveries alive across 64-project boundaries and share refresh work
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/CoordinatorStepNotifications.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/CoordinatorStepNotifications.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/CoordinatorStepNotifications.test.tsx apps/web/src/studio/useCoordinatorMessages.test.tsx
+
+Address the second review. Verify changing project membership across slots cannot duplicate or interrupt in-flight alerts. Share refresh work only between readers of the same request in one environment. Preserve visibility changes, separate peer progress, legacy peers, refresh on return and retry after errors.
+
+### T-18 Attribute shell costs in the loaded profile before any further server edits
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/history-cost.md, .specweave/increments/1855-responsive-local-navigation/reports/history-cost.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/history-cost.json'))"
+
+Measure individual and paged shell reads against the independent sanitized seed. Compare results, indexes, historical and live rows, and costs per expression. Do not change the schema or any user data.
