@@ -1,12 +1,12 @@
 {
   "id": "1867-persi-video-library-reel",
   "uuid": "2398ebf8-8350-4188-8f71-14ef560ec143",
-  "status": "planned",
+  "status": "active",
   "type": "experiment",
   "priority": "P1",
   "created": "2026-12-14T16:41:56.104Z",
-  "updated": "2026-12-14T16:41:56.104Z",
-  "lastActivity": "2026-12-14T16:41:56.104Z",
+  "updated": "2026-12-14T16:42:45.476Z",
+  "lastActivity": "2026-12-14T16:42:45.476Z",
   "title": "Persi organizes a video project across three computers",
   "project": "specweave-umb"
 }
