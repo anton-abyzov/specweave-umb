@@ -148,3 +148,8 @@ Record the controlled before and after probes, query plans and limits on coverag
 - AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/layout.md, .specweave/increments/1855-responsive-local-navigation/reports/layout.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/layout.json'))"
 
 Replay the same panel and project interactions with isolated diagnostic changes to the production renderer. Compare the whole visible result and layout passes. Reject any change that simply moves the work or presents an incorrect width or reading position.
+
+### T-28 Trace the startup callers of history and shell reads
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/startup-reads.md, .specweave/increments/1855-responsive-local-navigation/reports/startup-reads.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/startup-reads.json'))"
+
+Use an isolated production server copy with sanitized history to associate full and filtered shell reads, recovery and node replays with their callers. Measure the largest avoidable work. Test proposed changes against the original answers before modifying the reviewed code. Keep timing and attribution probes separate from shipping code.
