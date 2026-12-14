@@ -87,3 +87,4 @@
 {"t":"T-15","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T10:54:50.824Z","line":"Prepare the isolated signed desktop and peer replay, then verify the published release."}
 {"t":"T-41","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T11:46:59.554Z","line":"Find which parts of the active thread list still spend four seconds reading history."}
 {"t":"T-41","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T11:53:36.300Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1855-responsive-local-navigation/reports/active-reads.md\nHEAD edecb0370","line":"Same list 4,185 to 164 ms when reopened in a new process. Kernel reads 895 MB to zero."}
+{"t":"T-42","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T12:11:18.852Z","line":"Trace the first and repeated local choices against the three private desktop server timelines."}
