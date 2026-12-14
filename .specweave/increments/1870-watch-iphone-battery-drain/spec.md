@@ -63,3 +63,6 @@ Keep the 60 ms active audio exchange and system expiration authority. Never infe
 
 ### T-05 Stop retries when locked voice releases its connection
 - AC: AC-01, AC-02, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/LiveEngine/RpcLiveRelayChannel.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/RpcLiveRelayChannelTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/WatchBridge.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --no-parallel --filter 'RpcLiveRelayChannel|WatchBridge|VoiceTalk|WatchLiveRelay|LockedVoice'
+
+### T-06 End quiet capture when a locked login disappears
+- AC: AC-01, AC-02, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/LiveEngine/RpcLiveRelayChannel.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/RpcLiveRelayChannelTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/WatchBridgeTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --no-parallel --filter 'RpcLiveRelayChannel|WatchBridge|VoiceTalk|WatchLiveRelay|LockedVoice'
