@@ -57,3 +57,8 @@ Check ineligible, foreign and failed thread reads and avoid a lookup for an abse
 - AC: AC-02, AC-03 | Files: .specweave/increments/1859-responsive-thread-history-reads/reports/review-competition.md, .specweave/increments/1859-responsive-thread-history-reads/reports/review-competition.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1859-responsive-thread-history-reads/reports/review-competition.json'))"
 
 Rerun targeted competing requests and trusted clicks with the final build. Exercise the 51-edit case, verify that membership checks precede payload access with and without statistics and record the dense case cost. Keep any losses visible.
+
+### T-06 Bound repeated work on long documentation histories
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/ThreadIncrementProgressService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ThreadIncrementProgressService.test.ts, .specweave/increments/1859-responsive-thread-history-reads/reports/long-edits.json, .specweave/increments/1859-responsive-thread-history-reads/reports/long-edits.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/project/ThreadIncrementProgressService.test.ts apps/server/src/ws.test.ts
+
+Avoid rebuilding the entire edit membership set per ordered page. Guard both real indexes with statistics, rollback filtering and a long history. Check the 51-edit case with a long unrelated tail, dense documentation histories, actual RPC handling and a loaded profile after the revision. The observed SQLite bytecode belongs in evidence because instruction layout changes with the SQLite version.
