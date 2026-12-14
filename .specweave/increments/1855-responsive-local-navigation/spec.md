@@ -71,3 +71,6 @@ The idle baseline recorded nine linked project reads in a burst every ten second
 
 ### T-10 Measure time to request and paint a real thread row and time to see and upload an image
 - AC: AC-01, AC-02, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/rendering.md, .specweave/increments/1855-responsive-local-navigation/reports/rendering.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/rendering.json'))"
+
+### T-11 Open the first project thread without suspending on the already imported chat module
+- AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkerPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspace.threads.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/ProjectWorkspace.threads.test.tsx apps/web/src/components/studio/ProjectWorkspace.lifecycle.test.tsx
