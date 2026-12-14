@@ -1,13 +1,16 @@
 {
   "id": "1870-watch-iphone-battery-drain",
   "uuid": "ea8885a8-3cd1-446d-b093-1ef0a28317a6",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-14T21:16:42.524Z",
-  "updated": "2026-12-14T21:16:42.524Z",
-  "lastActivity": "2026-12-14T21:16:42.524Z",
+  "updated": "2026-12-14T21:17:39.035Z",
+  "lastActivity": "2026-12-14T21:17:39.035Z",
   "title": "Reduce Apple Watch and iPhone battery drain 10x",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
