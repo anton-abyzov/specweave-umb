@@ -12,3 +12,7 @@
 {"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T12:45:19.873Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1859-responsive-thread-history-reads/reports/review-competition.md\nHEAD 9416c2556","line":"64 matching pages. 192 clicks. First thread 2746 to 1032 ms. Dense edit tradeoff reported."}
 {"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T12:50:41.320Z","line":"Bound membership filtering and verify very long documentation histories."}
 {"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T13:02:26.456Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1859-responsive-thread-history-reads/reports/long-edits.md\nHEAD 7c0b77e63","line":"75 tests, 128 matching responses and 192 trusted clicks. First thread 2573 to 1010 ms."}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-14T13:02:29.178Z","note":"review by gemini-4-neon (google) at 3a4cf6f5bf6a: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-14T13:13:06.633Z","note":"review by gemini-4-neon (google) at 3a4cf6f5bf6a: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T13:13:12.898Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T13:13:12.901Z","status":"completed"}
