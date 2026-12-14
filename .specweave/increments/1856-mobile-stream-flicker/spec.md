@@ -14,7 +14,7 @@ In: the iOS chat transcript's follow-the-newest-line behavior and the drawer's s
 - [x] AC-02: The drawer's two shadows are cast by plain shapes behind the views, and only while visible, so the live chat (glass composer, soft scroll edge, typing dots, spinners) is no longer rendered offscreen on every frame, with the drawer open or closed. The drawer looks the same (side-by-side frame in reports/).
 - [x] AC-03: A `streaming-work` fixture reproduces the reported state ("Working" fold, reasoning streaming, tool steps, thread summary changing per delta).
 - [x] AC-04: Before and after recordings on an iPhone Duo simulator, folded, with the drawer closed and open, on fixtures and against a private live server with a real Claude Code run, are in `reports/recordings/` with measurements in `reports/evidence.md`.
-- [ ] AC-05: The owner confirms on AntonDuo that the flicker is gone in the TestFlight build (hardware acceptance; the simulator never showed the flash).
+- [x] AC-05: The owner confirms on AntonDuo that the flicker is gone in the TestFlight build (hardware acceptance; the simulator never showed the flash).
 
 ## Approach
 
