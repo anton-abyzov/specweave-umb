@@ -11,3 +11,5 @@
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T18:58:30.474Z"}
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T18:58:30.475Z","evidence":"PR #1653 merged 93b9d6cc4. 119 settings + 27 continuity + 10 post-update tests. Scheduled run 49139188631 at 90f3ef8f8da4aa75421613b19671b11de7f1aae9 passed fleet, fresh and upgraded 1.1.82 fixture and server. Train 49149022194 promoted 1.1.83. Installed device continuity separate and pending.\nHEAD e7e7b2bfd"}
 {"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T03:26:49.322Z"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-14T03:31:24.225Z","note":"review by gemini-4-neon (google) at 714806b5567b: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T03:32:13.921Z","evidence":"PR 1664 commit 714806b5567bf1cb0d7fffdec578ebcc76320046. Both new regressions failed before change. 37 pass plus 1 Windows-only skip on macOS. Five headless walks passed. Gemini ship. Platform CI and scheduled ARM64 result still pending.\nHEAD e7e7b2bfd"}
