@@ -1,0 +1,13 @@
+{
+  "id": "1852-codex-account-switch-restart",
+  "uuid": "f7602213-79d9-43b0-8313-c9bda9a42726",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-14T05:48:37.937Z",
+  "updated": "2026-12-14T05:48:37.937Z",
+  "lastActivity": "2026-12-14T05:48:37.937Z",
+  "title": "Fix Codex account-switch restart wedge and stale background work",
+  "project": "specweave-umb",
+  "kind": "fix"
+}
