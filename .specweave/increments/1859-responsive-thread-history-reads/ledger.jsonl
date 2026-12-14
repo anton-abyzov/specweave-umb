@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-14T12:20:04.182Z","note":"session 01a27355-332f-7270-a0dd-0d131ec78755"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T12:20:04.183Z","line":"Read the selected active thread for folder rules without materializing unrelated threads."}
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T12:21:00.856Z","evidence":"/Users/anton/.specwithcode/m4/scratch/2026-12-14-local-ui-a963f98e/green185901.log\nHEAD 0de6b45e4","line":"16 tests passed, including the selected worktree and project fallbacks. Project-only queries skip t…"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T12:21:02.331Z","line":"Guard the query plan for completed file changes and preserve the ordered cursor and rollback rules."}
