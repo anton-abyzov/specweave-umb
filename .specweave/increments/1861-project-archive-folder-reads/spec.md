@@ -54,3 +54,8 @@ Extend the existing SQL trace test. An archive with only unpinned nested rows mu
 - AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ShellSnapshotCache.store.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ShellSnapshotCache.store.test.ts
 
 Compare the changed-file lint output against the base and retain the SQLite and memory coverage.
+
+### T-06 Verify the project workspace requests folder health on its own machine
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspace.threads.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/ProjectWorkspace.threads.test.tsx apps/web/src/studio/useProjectFolderHealth.test.tsx apps/web/src/components/studio/ProjectFolderChange.test.tsx
+
+Reproduce the failed web shard for the workspace and make the component test require the full health request. Preserve the machine, project, root and missing-folder assertions. Keep the explicit change dialog on full checks.
