@@ -128,3 +128,23 @@ The loaded trace recorded a 430 ms walk to return two turn items. Specialize the
 - AC: AC-01, AC-02, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/input.md, .specweave/increments/1855-responsive-local-navigation/reports/input.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/input.json'))"
 
 Trace real browser pointer events through the supported headless preview on an isolated current production build, including active and hidden panel paths. Separate event wait, processing and the verified content paint estimate. Trace both placeholder feedback and uploaded image readiness. Record app and peer conditions, desktop isolation requirements and the timing method's limits. No changes to the app under review.
+
+### T-24 Protect the other single-run and machine-load reads
+- AC: AC-01, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.shellSnapshotCache.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts apps/server/src/orchestration-v2/ProjectionStore.shellSnapshotCache.test.ts
+
+Measure round 3's remaining SQLite paths on the same sanitized profile. Bound singular and equivalent duplicate run IDs, without weakening intersections or changing empty, runless or mixed lists. Check real query plans, the latest native turn and active, waiting, queued and idle machine counts.
+
+### T-25 Exercise alert ownership with the real shared query
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/CoordinatorStepNotifications.integration.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/CoordinatorStepNotifications.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/CoordinatorStepNotifications.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useCoordinatorMessages.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/CoordinatorStepNotifications.integration.test.tsx apps/web/src/components/CoordinatorStepNotifications.test.tsx apps/web/src/studio/useCoordinatorMessages.test.tsx
+
+Exercise the real atom family and both foreground and background readers across the batch boundary, a hidden window, return and request changes. Reduce avoidable allocation inside notification readers while keeping the keyed owner, old-peer fallback, delivery lifetime and failure semantics.
+
+### T-26 Verify the review follow-up under load
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/follow-up.md, .specweave/increments/1855-responsive-local-navigation/reports/follow-up.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/follow-up.json'))"
+
+Record the controlled before and after probes, query plans and limits on coverage, including an active workload, with the review findings and regressions for the alert path.
+
+### T-27 Check whether the first layout read causes extra work
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/layout.md, .specweave/increments/1855-responsive-local-navigation/reports/layout.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/layout.json'))"
+
+Replay the same panel and project interactions with isolated diagnostic changes to the production renderer. Compare the whole visible result and layout passes. Reject any change that simply moves the work or presents an incorrect width or reading position.
