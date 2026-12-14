@@ -44,3 +44,8 @@ Use the same TypeScript lineage policy as wire compaction and select small pages
 
 ### T-03 Compare the two builds and record the remaining delays
 - AC: AC-01, AC-02, AC-03 | Files: .specweave/increments/1861-project-archive-folder-reads/reports/navigation.md, .specweave/increments/1861-project-archive-folder-reads/reports/navigation.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1861-project-archive-folder-reads/reports/navigation.json'))"
+
+### T-04 Prove an omitted archive page does no detailed reads
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts
+
+Extend the existing SQL trace test. An archive with only unpinned nested rows must issue zero detailed page statements on the compact path. A retained entry should need one page, and the ordinary caller must still see the entire archive.
