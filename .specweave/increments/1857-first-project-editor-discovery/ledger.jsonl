@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T10:43:48.259Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-14T10:43:48.262Z","note":"session 01a27355-332f-7270-a0dd-0d131ec78755"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T10:43:48.262Z","line":"Bound streamed discovery and verify late capabilities and one-shot callers"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T10:45:33.139Z","evidence":"55f0d58813d1b87c05fe6d4d6bf8dbf678ecb735 /Users/anton/.specwithcode/m4/scratch/2026-12-14-local-ui-a963f98e/green5701.log /Users/anton/.specwithcode/m4/scratch/2026-12-14-local-ui-a963f98e/build5701.log\nHEAD 4046de39c","line":"Bound each editor probe on the stream while preserving late and one-shot results"}
