@@ -198,3 +198,8 @@ Use the existing undelivered mailbox rule. Skip turn reads when the run already 
 - AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/mailbox.md, .specweave/increments/1855-responsive-local-navigation/reports/mailbox.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/mailbox.json'))"
 
 Compare indirect matches, misses, direct hits and the status-guarded attempt path. Keep synthetic timings apart from desktop latency. Report the direct benefit and any remaining limits.
+
+### T-38 Locate the largest remaining delay before the first local project
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/first-project.md, .specweave/increments/1855-responsive-local-navigation/reports/first-project.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/first-project.json'))"
+
+Break down the isolated offscreen baseline and production server traces. Separate time before service readiness from the first thread list, route, data and paint delays. Profile the current server without attaching a renderer. Distinguish overlapping spans from serial work and pinpoint where historical data is still being read. Avoid attributing build or runtime differences to any single PR.
