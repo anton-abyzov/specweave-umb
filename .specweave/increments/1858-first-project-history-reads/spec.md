@@ -59,3 +59,18 @@ Compare production builds on fresh private processes against the same seed, alte
 - AC: AC-01, AC-02, AC-03 | Files: .specweave/increments/1858-first-project-history-reads/reports/review-checks.md, .specweave/increments/1858-first-project-history-reads/reports/review-checks.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1858-first-project-history-reads/reports/review-checks.json'))"
 
 Check the review claims against the exact implementation. Probe a second local database connection during recovery on an isolated disposable copy, measure lock duration separately from timer responsiveness and record which findings call for follow-up. No changes to the installation or user data.
+
+### T-06 Keep recovery reads from reserving the writer
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/nodeSqliteClient.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/nodeSqliteClient.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionRecovery.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts | Test: node node_modules/vite-plus/bin/vp test run packages/shared/src/nodeSqliteClient.test.ts apps/server/src/orchestration-v2/ProjectionRecovery.test.ts apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts
+
+Use a stable read snapshot for paged child results. Keep ordinary transactions immediate and nested transactions on the same connection. Exercise another WAL writer, repeatable reads and release on failure. Skip soft-deleted rows inside each page as well as in final ordering.
+
+### T-07 Isolate malformed startup records and test unavailable storage
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionSettlement.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanup.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ProjectionSettlement.test.ts apps/server/src/storageCleanup.test.ts
+
+Test unreadable storage at startup. Preserve seed links from other valid rows in the presence of malformed JSON syntax. Keep ordinary pull request sync semantics and each store’s existing order.
+
+### T-08 Repeat full launch and contention checks
+- AC: AC-01, AC-02, AC-03 | Files: .specweave/increments/1858-first-project-history-reads/reports/recheck.md, .specweave/increments/1858-first-project-history-reads/reports/recheck.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1858-first-project-history-reads/reports/recheck.json'))"
+
+Verify the corrected build against the same baseline. Repeat four contention launches and the separate eight process comparison. Verify timing, hashes and the lack of write reservations during the paged scan. Require fresh review on the changed commit.
