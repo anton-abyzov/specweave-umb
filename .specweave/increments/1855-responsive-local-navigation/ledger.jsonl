@@ -82,3 +82,4 @@
 {"t":"T-39","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T10:38:07.926Z","line":"Measure first and late editor discovery snapshots on the local server"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-14T10:39:51.062Z","note":"review by gemini-4-neon (google) at 27745aea4dbd: ship · reports/reviews/review-gemini-4-neon-6.md"}
 {"t":"T-39","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T10:41:00.423Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1855-responsive-local-navigation/reports/editor-discovery.md\nHEAD 4dd2d0302","line":"A two-second editor probe directly delayed the initial session configuration"}
+{"t":"T-40","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T10:41:26.356Z","line":"Check the remaining review cases against the reviewed implementation"}
