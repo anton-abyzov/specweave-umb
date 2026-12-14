@@ -10,9 +10,9 @@ Limit the delay that editor and file manager discovery can add to the first stre
 
 ## Acceptance Criteria
 
-- [ ] AC-01: With editor discovery or the reveal probe parked, the stream can send settings within 100 ms of simulated time spent in these probes. The one-shot configuration still waits for the normal result and respects its existing timeout.
-- [ ] AC-02: Cached and fast editor results remain in the initial snapshot. A slow editor list or reveal capability arrives through the existing stream without reverting newer settings, losing the preferred editor or starting a second concurrent editor scan.
-- [ ] AC-03: In interleaved isolated production server runs with a two-second editor stall, median first configuration is at least three times faster and the same local project list finishes earlier. Report effect on the real search, cached reconnects and one-shot callers separately.
+- [x] AC-01: With editor discovery or the reveal probe parked, the stream can send settings within 100 ms of simulated time spent in these probes. The one-shot configuration still waits for the normal result and respects its existing timeout.
+- [x] AC-02: Cached and fast editor results remain in the initial snapshot. A slow editor list or reveal capability arrives through the existing stream without reverting newer settings, losing the preferred editor or starting a second concurrent editor scan.
+- [x] AC-03: In interleaved isolated production server runs with a two-second editor stall, median first configuration is at least three times faster and the same local project list finishes earlier. Report effect on the real search, cached reconnects and one-shot callers separately.
 
 ## Approach
 
