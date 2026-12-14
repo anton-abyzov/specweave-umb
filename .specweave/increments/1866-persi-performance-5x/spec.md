@@ -2,36 +2,87 @@
 
 ## Problem
 
-Persi 5x document loading and 3x overall performance
+On M5 (`v1.1.86`, predating PRs #1672-#1683 on `main`, and with major bottlenecks still unaddressed on `main` at `6bd8820bb`), Persi exhibits severe UI and backend slowness:
 
-[What is wrong today, for whom, and the evidence. Not the solution.]
+1. **Document and artifact loading hangs on `Loading…` (10.7s to 31.1s per `projects.readFile`)**: Live M5 traces show `WorkspaceFileSystem.refuseSensitiveTarget` taking 10,674 ms and `readCheckedFile` taking 13,254 ms (`RpcClient.projects.readFile` timing out at 31,133 ms). `WorkspaceSensitivePaths.loadIdentities()` records its 5s cache timestamp at the start of `readIdentities()` (causing an infinite self-invalidating scan storm whenever a scan exceeds 5s) and walks `writeDirectories` (`attachments`, `browser-artifacts`, `logs`, `runtime`, `install`, etc.) even on read-only checks. On the frontend, `projects.readFile` and `assets.createUrl` have no RPC deadline, `useProjectFileQuery` omits `relativePath !== null`, and `ViewerLinkedPane` displays `Loading…` indefinitely with no timeout or retry action.
+2. **Notification toasts cover viewer modal header controls and overlay stacking lacks depth cues**: `.viewer-overlay` (`z-50`, `top: 2.75rem`, header `3rem` tall) sits directly underneath top-right `Toast.Viewport` (`z-100`, `top: calc(var(--toast-inset) + var(--workspace-topbar-height))`), so persistent `Input needed on <machine>` toasts (`timeout: 0`) cover `Open in panel`, `Hide thread`, `Close Esc`, and `Artifacts N`. `viewerOverlayStore` holds only a single `linked` slot with no navigation stack history or visible depth indicator, and modal framing feels cramped.
+3. **Chat and report scroll edge cases show stale `Jump to latest` and over-eager `Load earlier` controls**: When a report collapses or swaps into a compact `<ReportArtifact>`, the browser clamps `scrollTop` downward; both `ChatView` and `useConversationFollow` keep `Jump to latest` visible even when the viewport is at the bottom. In `CoordinatorConversation`, the `IntersectionObserver` sentinel (`rootMargin: "400px"`) cascades on short/collapsed windows and forces loading/mounting all earlier messages.
+4. **Local SQLite contention, full-table scans, and trace-log spam**: `nodeSqliteClient` routes every read and write through a single `DatabaseSync` connection and 1-permit semaphore defaulting to `BEGIN IMMEDIATE`. `ProjectionStore.selectShellThreadRowPages` yields to the event loop while holding `BEGIN IMMEDIATE`, blocking `SessionStore.verify` up to 16,248 ms in live M5 traces. `orchestration_v2_projection_threads` has no archive/active index (`EXPLAIN QUERY PLAN` shows `SCAN t` + `USE TEMP B-TREE FOR ORDER BY` with `json_extract(payload_json, '$.archivedAt')`), and `WorktreeOwnership.decodeBindings` emits 5,862 spans per 15 minutes (`server.trace.ndjson` rotating 2 MB/min).
+5. **Storage visibility and window-switch / cross-machine amplification**: `homeUsageLayout` hides multi-GB `userdata/transfers` (11 GB on M5), `userdata/attachments` (1.0 GB), `userdata/browser-artifacts` (211 MB), and `userdata/providers` (10 GB) inside uncategorized "other". Every window focus fires duplicate `useInstalledArtifactApps` IPC calls per mounted component and unthrottled `DesktopApp.checkIfStale("focus")` (878 ms in desktop traces); `ws.ts` runs independent 22-subquery `getThreadShell` scans per connected client (local + remote windows) on every 50 ms shell batch; and `fleet.ts` polls every 10 s per project per window.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+In:
+- Fix `WorkspaceSensitivePaths` read/write split, completion-based 5s cache + single-flight deduplication, `nlink > 1` lazy hard-link scan for read checks while preserving descriptor-level `isProtectedFileIdentity` protection, RPC deadlines for `projects.readFile`/`assets.createUrl`, `useProjectFileQuery` null-path guard, and `ViewerLinkedPane` timeout/retry UX.
+- Keep top-right notification toasts clear of `ViewerOverlayHost` header controls when the viewer overlay is open, upgrade `viewerOverlayStore` to a bounded linked-navigation history stack with Back, visible depth cue, focus restoration, and refined overlay margins/borders.
+- Decouple `Jump to latest` button visibility from follow-pause state so `Jump to latest` hides whenever the viewport is at the bottom (including after report collapse or streaming-to-card swap), and prevent `CoordinatorConversation` from cascading `Load earlier` on short or collapsed windows.
+- Add a dedicated read-only WAL connection path in `Sqlite` / `nodeSqliteClient` for `withReadSnapshot` and genuinely read-only transactions (`ProjectionStore`, `ws.ts`, `SessionStore.getSessionRow`), add an additive-only `CREATE INDEX IF NOT EXISTS` migration for `orchestration_v2_projection_threads` active/archived ordering, replace `json_extract(t.payload_json, '$.archivedAt')` with indexed `t.archived_at`, coalesce WS shell delta fan-out across connected clients, and eliminate per-row span spam + memoize paths in `WorktreeOwnership.decodeBindings`.
+- Surface `transfers`, `attachments`, `browser-artifacts`, and `providers` in `homeUsageLayout` without altering or deleting existing user files.
+- Share `useInstalledArtifactApps` across mounts in a singleton store with structural equality, throttle `DesktopApp.checkIfStale("focus")`, and reduce redundant `fleet.ts` polling across hidden/background windows.
+- Run reproducible identical-workload benchmarks comparing `v1.1.86`, `main` (`6bd8820bb`), and this increment, saved to `.specweave/increments/1866-persi-performance-5x/reports/benchmark-report.md`.
+
+Out:
+- Caching `SessionStore.verify` in memory (rejected: cross-process revocations and principal changes must stay authoritative).
+- Extending `WorkspaceSensitivePaths` cache TTL beyond 5 seconds or skipping descriptor-level `isProtectedFileIdentity` after `open()`.
+- Changing `liveDatabaseSnapshot.ts` from single-step to stepped backup (rejected: stepped backup risks infinite restarts under continuous writes).
+- Modifying `REPLAY_MARKER_MAX_AGE` (24h) or auto-pruning `mcp-session-*.bin`, `userdata/transfers`, or `statev2.sqlite` data destructively.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Cold and warm `WorkspaceFileSystem.readFile` latency under a realistic multi-thousand-file `userdata/` tree improves by at least 5x over `main` (and >10x over cache-thrash conditions), while preserving all sensitive-path, symlink, hard-link, and descriptor-level TOCTOU security tests.
+- [ ] AC-02: `projects.readFile` and `assets.createUrl` enforce bounded deadlines, `useProjectFileQuery` skips empty/null paths, and `ViewerLinkedPane` surfaces clear retryable error/timeout UI instead of hanging on `Loading…`.
+- [ ] AC-03: While `ViewerOverlayHost` is open, top-right toasts do not overlap `.viewer-overlay-head` controls (`Open in panel`, `Hide thread`, `Close Esc`); linked navigation maintains a bounded single-surface history stack with Back, visible depth indicator when depth > 1, focus restoration, and clear outer framing.
+- [ ] AC-04: Collapsing a report or swapping a completed message into `<ReportArtifact>` hides `Jump to latest` when the viewport is at the bottom while preserving pause-on-clamp follow semantics; `CoordinatorConversation` does not cascade `Load earlier` automatically when content is shorter than the viewport or near the bottom.
+- [ ] AC-05: Read-only snapshots and `SessionStore.getSessionRow` execute on a dedicated WAL read-only connection without queueing behind writer `BEGIN IMMEDIATE` transactions; `orchestration_v2_projection_threads` active/archived shell queries use covering indexes (verified by `EXPLAIN QUERY PLAN` with zero `SCAN t` / `TEMP B-TREE`); WS shell delta fan-out shares `getThreadShell` work across subscribers; `WorktreeOwnership.decodeBindings` emits bounded spans and memoizes canonical paths.
+- [ ] AC-06: `homeUsageLayout` reports `transfers`, `attachments`, `browser-artifacts`, and `providers` accurately; `useInstalledArtifactApps` shares one IPC subscription across mounts without re-render churn; `DesktopApp.checkIfStale("focus")` is throttled; `fleet.ts` pauses/paces polling when the window is hidden.
+- [ ] AC-07: Reproducible benchmarks comparing `v1.1.86`, `main`, and this increment are saved in `.specweave/increments/1866-persi-performance-5x/reports/benchmark-report.md` demonstrating >=5x document loading speedup and >=3x overall latency reduction across measured backend and UI workloads, and GPT-6.3-Astra adversarial review issues a ship verdict.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Execute in 7 disjoint tasks ordered from highest user-visible impact (document loading, overlays, scroll UX) through local SQLite/backend concurrency, storage visibility & focus/isolation, and reproducible benchmarking + adversarial review.
+
+Key architectural decisions:
+- **Authoritative auth + concurrent WAL reads**: Instead of caching `SessionStore.verify` in memory, open a dedicated read-only WAL `DatabaseSync` connection alongside the read-write connection in `nodeSqliteClient.ts` / `Sqlite.ts` (when `filename !== ":memory:"`) and route `withReadSnapshot` and read-only queries (`SessionStore.getSessionRow`, `ProjectionStore` read snapshots, `ws.ts` shell snapshot loads) through it. Keep `SessionStore.verify` 100% authoritative while eliminating 16s stalls behind writer locks.
+- **Read/write sensitive-path split**: Split `WorkspaceSensitivePaths` identity caches into read-base (directories + explicit credential files, ~50 stats, <3 ms), lazy read-folder hard-link files (loaded on demand when `stat.nlink > 1` or direct `isProtectedFileIdentity` miss), and write-only identities (loaded only when `access === "write"`). Keep 5s TTL measured from completion with single-flight deduplication and keep descriptor-level `isProtectedFileIdentity` in `readCheckedFile`.
+- **Single visible viewer with history stack**: Avoid stacked overlapping dialogs by upgrading `viewerOverlayStore` `linked` into a bounded `linkedStack` (cap 12) rendered inside the single `ViewerOverlayHost` surface with Back stepping one level, clickable trail, depth badge when depth > 1, and focus restoration. Shift `Toast.Viewport` clear of `.viewer-overlay-head` via CSS attribute/data-state when `[data-viewer-overlay="true"]` is mounted.
+- **Additive-only SQLite migration**: Add `081_ShellThreadArchiveIndexes.ts` with `CREATE INDEX IF NOT EXISTS` statements only (preserving `additive_migrations.py` compliance) and switch `ProjectionStore` active/archived filters from `json_extract(t.payload_json, '$.archivedAt')` to indexed `t.archived_at`.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
+- none (no destructive migrations, auth weakenings, or data deletions; user already specified performance targets and GPT-6.3-Astra review model).
+
 ### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- D-01: Keep `SessionStore.verify` authoritative in SQLite via dedicated WAL read-only connection instead of in-memory caching → default (reconciled with advisor P0; avoids stale cross-process revocation/principal bugs).
+- D-02: Keep `WorkspaceSensitivePaths` 5s TTL (timestamped on completion with single-flight) and keep descriptor-level `isProtectedFileIdentity` → default (reconciled with advisor P0; preserves security window while eliminating >10s read storms).
+- D-03: Retain single-step `liveDatabaseSnapshot` and defer `REPLAY_MARKER_MAX_AGE` / `mcp-session-*.bin` pruning → default (reconciled with advisor P0; avoids backup livelock and auth lifecycle regressions).
+- D-04: Keep one visible `ViewerOverlayHost` with a bounded history stack (max 12) instead of stacking extra dialog boxes → default (reconciled with advisor P1).
+- D-05: Decouple `Jump to latest` visibility from `following` pause state → default (reconciled with advisor P1; preserves tested clamp-pause behavior while fixing stuck button at bottom).
+
 ### Open
 - none
 
+## Review
+
+- Reviewer: `openai (gpt-6.3-astra)` on Codex (`providerInstanceId: "codex"`, `model: "gpt-6.3-astra"`, deep adversarial review, required per user instruction).
+- Scope: Full diff of `repositories/anton-abyzov/specwithcode` against `origin/main` plus benchmark methodology and security invariants (`WorkspaceSensitivePaths`, `SessionStore`, `Sqlite`, `additive_migrations.py`).
+
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Document loading 5x speedup and zero stuck Loading state
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSensitivePaths.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSensitivePaths.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceFileSystem.ts, repositories/anton-abyzov/specwithcode/apps/server/src/observability/RpcDeadline.ts, repositories/anton-abyzov/specwithcode/apps/server/src/observability/RpcDeadline.test.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/rpc/client.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/files/projectFilesQueryState.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ViewerLinkedPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ViewerLinkedPane.test.tsx | Test: pnpm --dir repositories/anton-abyzov/specwithcode --filter @specweave-studio/server exec vitest run src/workspace/WorkspaceSensitivePaths.test.ts src/workspace/WorkspaceFileSystem.test.ts src/observability/RpcDeadline.test.ts && pnpm --dir repositories/anton-abyzov/specwithcode --filter @specweave-studio/web exec vitest run src/components/chat/ViewerLinkedPane.test.tsx
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Viewer overlay history stack, framing, and toast collision fix
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/viewerOverlayStore.ts, repositories/anton-abyzov/specwithcode/apps/web/src/viewerOverlayStore.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/ViewerOverlayHost.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ViewerOverlayHost.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ui/toast.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/index.css | Test: pnpm --dir repositories/anton-abyzov/specwithcode --filter @specweave-studio/web exec vitest run src/viewerOverlayStore.test.ts src/components/ViewerOverlayHost.test.tsx
+
+### T-03 Chat and report Jump to latest and Load earlier edge cases
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/useConversationFollow.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/useConversationFollow.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorConversation.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorConversation.test.tsx | Test: pnpm --dir repositories/anton-abyzov/specwithcode --filter @specweave-studio/web exec vitest run src/components/studio/useConversationFollow.test.tsx src/components/studio/CoordinatorConversation.test.tsx src/components/chat/MessagesTimeline.logic.test.ts
+
+### T-04 SQLite WAL reader pool, archive indexes, WS shell fan-out, and WorktreeOwnership
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/nodeSqliteClient.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/nodeSqliteClient.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Sqlite.ts, repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations.ts, repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations/081_ShellThreadArchiveIndexes.ts, repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations/081_ShellThreadArchiveIndexes.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/SessionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/ws.ts, repositories/anton-abyzov/specwithcode/apps/server/src/git/worktreeOwnership.ts, repositories/anton-abyzov/specwithcode/apps/server/src/git/worktreeOwnership.test.ts | Test: pnpm --dir repositories/anton-abyzov/specwithcode --filter @specweave-studio/shared exec vitest run src/nodeSqliteClient.test.ts && pnpm --dir repositories/anton-abyzov/specwithcode --filter @specweave-studio/server exec vitest run src/persistence/Migrations/081_ShellThreadArchiveIndexes.test.ts src/git/worktreeOwnership.test.ts
+
+### T-05 Storage layout visibility, window-focus storm, and cross-machine polling isolation
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/homeUsage/measure.ts, repositories/anton-abyzov/specwithcode/apps/server/src/homeUsage/measure.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useInstalledArtifactApps.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/useInstalledArtifactApps.test.tsx, repositories/anton-abyzov/specwithcode/apps/desktop/src/main/DesktopApp.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/fleet.ts | Test: pnpm --dir repositories/anton-abyzov/specwithcode --filter @specweave-studio/server exec vitest run src/homeUsage/measure.test.ts && pnpm --dir repositories/anton-abyzov/specwithcode --filter @specweave-studio/web exec vitest run src/studio/useInstalledArtifactApps.test.tsx
+
+### T-06 Reproducible benchmarks (v1.1.86 vs main vs patched) and GPT-6.3-Astra review
+- AC: AC-07 | Files: .specweave/increments/1866-persi-performance-5x/reports/benchmark-report.md | Test: test -f .specweave/increments/1866-persi-performance-5x/reports/benchmark-report.md
