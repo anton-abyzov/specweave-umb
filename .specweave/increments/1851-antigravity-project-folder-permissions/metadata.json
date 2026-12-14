@@ -8,5 +8,6 @@
   "updated": "2026-12-14T05:46:32.786Z",
   "lastActivity": "2026-12-14T05:46:32.786Z",
   "title": "Fix Antigravity additional project folder permissions and error diagnostics",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
