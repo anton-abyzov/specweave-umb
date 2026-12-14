@@ -8,5 +8,6 @@
   "updated": "2026-12-14T06:56:31.581Z",
   "lastActivity": "2026-12-14T06:56:31.581Z",
   "title": "Keep project, thread and panel switches responsive under load with slow paired machines",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
