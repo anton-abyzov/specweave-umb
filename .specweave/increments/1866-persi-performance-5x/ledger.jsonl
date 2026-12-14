@@ -5,3 +5,5 @@
 {"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-14T16:48:21.493Z","evidence":"commit 7e16eecb4 in specwithcode; ViewerOverlayHost.test.tsx + viewerOverlayStore.test.tsx (4/4) + openInFront/overlay tests (27/27) passed\nHEAD 185ab3bed"}
 {"t":"T-03","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-14T16:52:01.596Z"}
 {"t":"T-03","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-14T16:52:01.597Z","evidence":"commit ff0f5cd98 in specwithcode; useConversationFollow.test.tsx (19/19) + MessagesTimeline.logic.test.ts (142/142) + ProjectWorkspace.render.test.tsx (12/12) = 173/173 passed\nHEAD 185ab3bed"}
+{"t":"T-04","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-14T17:06:28.573Z"}
+{"t":"T-04","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-14T17:06:28.575Z","evidence":"commit d922c547a: nodeSqliteClient.test.ts 15/15, 081_ShellThreadArchiveIndexes.test.ts 1/1, ProjectionStore.slowQueries.test.ts 4/4, worktreeOwnership.test.ts 6/6, ws.shellResume.test.ts 5/5, SessionStore.test.ts 29/29, test-page-continuity.py 101/101, test-update-migration-coverage.py 9/9\nHEAD 185ab3bed"}
