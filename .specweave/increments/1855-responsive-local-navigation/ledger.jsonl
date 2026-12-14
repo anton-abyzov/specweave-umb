@@ -85,3 +85,4 @@
 {"t":"T-40","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T10:41:26.356Z","line":"Check the remaining review cases against the reviewed implementation"}
 {"t":"T-40","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T10:42:34.992Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1855-responsive-local-navigation/reports/review-coverage.md\nHEAD 5d633ad8a","line":"All seven additional checks passed on the reviewed commit"}
 {"t":"T-15","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T10:54:50.824Z","line":"Prepare the isolated signed desktop and peer replay, then verify the published release."}
+{"t":"T-41","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T11:46:59.554Z","line":"Find which parts of the active thread list still spend four seconds reading history."}

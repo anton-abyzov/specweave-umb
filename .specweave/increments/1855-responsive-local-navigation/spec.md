@@ -213,3 +213,9 @@ Measure first configuration on an authorized loopback WebSocket in isolated prod
 - AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProviderOwners.probe.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/MailboxRetry.probe.test.ts, .specweave/increments/1855-responsive-local-navigation/reports/review-coverage.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ProviderOwners.probe.test.ts apps/server/src/orchestration-v2/MailboxRetry.probe.test.ts
 
 Exercise ownership through the typed SQLite store and plans with and without statistics. Check that a finished turn triggers a retry for a still-live run, and each of five terminal run states retries without a turn read. Keep production and the reviewed branch unchanged. Use temporary focused probes in the assigned worktree and preserve their source, hashes and test evidence in private scratch. Leave memory replay semantics alone unless a new production defect is proved.
+
+### T-41 Identify the remaining first active history costs
+
+- AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/active-reads.md, .specweave/increments/1855-responsive-local-navigation/reports/active-reads.json | Test: node -e "JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/active-reads.json'))"
+
+Measure the first active list that still precedes startup after the cleanup and telemetry changes. Compare repeated and fresh reads on private sanitized copies, determine which parts of the detailed thread query account for the time and test an equivalent read if justified. Keep authentication, permissions, data and releases unchanged. Distinguish a diagnostic that omits fields from a candidate that preserves every row and field.
