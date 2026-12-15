@@ -41,14 +41,14 @@ In: measurements on the installed M4 app against 1305's numbers, and the nine 13
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `reports/measurements.md` records, on the installed M4 app on a quiet machine, the readings for 1305 AC-01 (server CPU and fff samples), AC-03 (idle window CPU), AC-04 (idle trace MB per minute), AC-05 (idle Claude CLI children older than 20 minutes), AC-06 (slow-statement warnings over 30 minutes) and AC-07 (load average with three suites requested), each beside 1305's target, with the app version, date and the command used.
-- [ ] AC-02: With an un-ignored 100,000-file clone under `<root>/scratch/`, a rescan of the root opens no file inside it (1307 AC-01).
-- [ ] AC-03: On Linux, 200 file changes in 1 s cause at most one rescan and no fff thread stays busy while idle (1307 AC-02).
-- [ ] AC-04: An idle window makes at most one remote-workers request every 10 s (1307 AC-03).
-- [ ] AC-05: `providerSessionIdleMinutes` and `storageCleanup.removeMergedClones` can be changed in Settings on the machine they apply to (1307 AC-04).
-- [ ] AC-06: `checks run --expect-ref <commit>` refuses when the copy is on another commit; a dead holder is taken over after a hostname change; Windows detects PID reuse or refuses the lock with a clear message (1307 AC-05).
-- [ ] AC-07: The sweep keeps a clone holding ignored files outside dependency and build folders, scans tmp folders only when asked, and its docs state what happens to archived threads' clones and on Windows (1307 AC-06).
-- [ ] AC-08: After a watch error the index refreshes again on the next change, and the update page proof no longer forces the full read on an auto-vacuum database with an additive migration (1307 AC-07 and gap 9).
+- [x] AC-01: `reports/measurements.md` records, on the installed M4 app on a quiet machine, the readings for 1305 AC-01 (server CPU and fff samples), AC-03 (idle window CPU), AC-04 (idle trace MB per minute), AC-05 (idle Claude CLI children older than 20 minutes), AC-06 (slow-statement warnings over 30 minutes) and AC-07 (load average with three suites requested), each beside 1305's target, with the app version, date and the command used.
+- [x] AC-02: With an un-ignored 100,000-file clone under `<root>/scratch/`, a rescan of the root opens no file inside it (1307 AC-01).
+- [x] AC-03: On Linux, 200 file changes in 1 s cause at most one rescan and no fff thread stays busy while idle (1307 AC-02).
+- [x] AC-04: An idle window makes at most one remote-workers request every 10 s (1307 AC-03).
+- [x] AC-05: `providerSessionIdleMinutes` and `storageCleanup.removeMergedClones` can be changed in Settings on the machine they apply to (1307 AC-04).
+- [x] AC-06: `checks run --expect-ref <commit>` refuses when the copy is on another commit; a dead holder is taken over after a hostname change; Windows detects PID reuse or refuses the lock with a clear message (1307 AC-05).
+- [x] AC-07: The sweep keeps a clone holding ignored files outside dependency and build folders, scans tmp folders only when asked, and its docs state what happens to archived threads' clones and on Windows (1307 AC-06).
+- [x] AC-08: After a watch error the index refreshes again on the next change, and the update page proof no longer forces the full read on an auto-vacuum database with an additive migration (1307 AC-07 and gap 9).
 
 ## Approach
 
