@@ -8,5 +8,6 @@
   "updated": "2026-12-15T15:35:40.367Z",
   "lastActivity": "2026-12-15T15:35:40.367Z",
   "title": "Card options select exactly what was clicked",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
