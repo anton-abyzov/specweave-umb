@@ -1,0 +1,12 @@
+{
+  "id": "1873-persi-dev-changelog-page",
+  "uuid": "5656cfae-706a-46de-97cb-e251117036e7",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-15T00:03:20.776Z",
+  "updated": "2026-12-15T00:03:20.776Z",
+  "lastActivity": "2026-12-15T00:03:20.776Z",
+  "title": "Persi changelog page on persi.dev",
+  "project": "specweave-umb"
+}
