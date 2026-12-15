@@ -29,3 +29,5 @@
 {"t":"T-14","e":"claim","by":"live-lead","at":"2026-12-15T00:55:33.806Z"}
 {"t":"T-13","e":"done","by":"live-lead","at":"2026-12-15T00:56:21.781Z","evidence":"342b7b82f. Focused typecheck with tsconfig.base.json and focused lint passed. All 10 launcher tests and all 37 integration tests passed. reports/timer-focused-test.log and reports/final-integration.log.\nHEAD 559f515eb"}
 {"t":"T-14","e":"done","by":"live-lead","at":"2026-12-15T00:56:22.299Z","evidence":"342b7b82f. The Mac SDK declares kAXPopoverRole. Direct and nested sheet and popover checks share the same policy. Missing roles deny. All access, resolver, panel and desktop suites passed. reports/final-integration.log.\nHEAD 559f515eb"}
+{"t":"T-15","e":"claim","by":"live-lead","at":"2026-12-15T00:56:54.718Z"}
+{"t":"T-15","e":"done","by":"live-lead","at":"2026-12-15T00:57:44.694Z","evidence":"94d1ab844. Reproduced false warning before the fix. Confirmed disabled button stays silent, enabled synthetic click refused and stop still available. All three Swift suites and 37 desktop tests passed. reports/disabled-before.log and reports/round-3-integration.log.\nHEAD ad23a4224"}

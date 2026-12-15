@@ -109,3 +109,8 @@ Full project verification reported TS377072 on the helper shutdown timer. Match 
 - AC: AC-02, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveAccess.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AccessTests.swift | Test: bash native/live-control/tests/check.sh access
 
 Refuse a window with a direct popover as well as a sheet. Stop the scan if either is encountered during traversal. Explain that a timed-out press can arrive late and never retry automatically. Use only local test windows for additional permission-free checks.
+
+### T-15 Leave the panel message intact on disabled clicks
+- AC: AC-01, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveOverlay.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/PanelTests.swift | Test: bash native/live-control/tests/check.sh panel
+
+Review 2 identified that disabled controls could replace valid instructions with a warning about remapped input. Ignore those clicks before evaluating the gesture. Keep cancellation available during active listening and exercise disabled and enabled buttons without delivering input to the desktop.
