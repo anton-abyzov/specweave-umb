@@ -21,3 +21,4 @@
 {"t":"*","e":"note","by":"pa-web","at":"2026-12-15T00:35:31.990Z","note":"pa-web: done. Main and topic continuation, protected drafts and shared credential scans."}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-15T00:36:09.353Z","note":"review by gpt-6.3-astra (openai) at 9754f6edccbe: fix first · reports/reviews/review-gpt-6.3-astra-1.md"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-15T00:36:14.415Z","note":"review by gemini-4-neon (google) at 9754f6edccbe: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-11","e":"claim","by":"pa-server","at":"2026-12-15T00:37:00.995Z","line":"Keep existing CLI tests closed to the three owner RPCs"}
