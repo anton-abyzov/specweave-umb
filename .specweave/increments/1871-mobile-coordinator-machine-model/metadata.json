@@ -8,5 +8,6 @@
   "updated": "2026-12-15T00:00:15.714Z",
   "lastActivity": "2026-12-15T00:00:15.714Z",
   "title": "Choose the coordinator machine and model on mobile",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
