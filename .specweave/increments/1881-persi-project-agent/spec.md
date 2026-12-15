@@ -59,3 +59,6 @@ Bind the project page to a dedicated regular thread with the existing guarded or
 
 ### T-05 Document direct project work, voice cancellation and access boundaries
 - AC: AC-01, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/AGENTS.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md | Test: cd repositories/anton-abyzov/specwithcode && git diff --check 12068516f -- README.md AGENTS.md CHANGELOG.md docs/user/computer-use.md
+
+### T-06 Use compatible promise controls in the cancelled Mac call regression test
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/VoiceCall.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/VoiceCall.test.tsx
