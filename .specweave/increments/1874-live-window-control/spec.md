@@ -99,3 +99,13 @@ Verify the selected window after a user requests focus and before consuming a re
 - AC: AC-01, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/window/LiveControl.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/LiveControl.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlDeps.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlDeps.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/window/LiveControl.test.ts apps/desktop/src/screenShare/ScreenControlDeps.test.ts
 
 Abort development compilation on Stop. Terminate a hung helper with a bounded escalation, retaining exclusion through actual exit. Protect the remote gate against rejected termination promises.
+
+### T-13 Keep the native shutdown timer independent of an Effect fiber
+- AC: AC-01, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/window/LiveControl.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/window/LiveControl.test.ts
+
+Full project verification reported TS377072 on the helper shutdown timer. Match the existing native screen-control timer policy. The main process must be able to terminate a hung child during app shutdown even after the Effect runtime stops.
+
+### T-14 Refuse popovers and explain an uncertain press
+- AC: AC-02, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveAccess.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AccessTests.swift | Test: bash native/live-control/tests/check.sh access
+
+Refuse a window with a direct popover as well as a sheet. Stop the scan if either is encountered during traversal. Explain that a timed-out press can arrive late and never retry automatically. Use only local test windows for additional permission-free checks.
