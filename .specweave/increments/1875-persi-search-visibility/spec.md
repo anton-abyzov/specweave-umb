@@ -59,3 +59,7 @@ Keep the existing translated routes. Reuse the server-rendered Markdown, metadat
 ### T-05 Include the published English demo found outside the localized route table
 
 - AC: AC-02, AC-03, AC-04 | Files: [repositories/anton-abyzov/persi-site/src/app/(en)/demo/page.tsx, repositories/anton-abyzov/persi-site/src/app/sitemap.ts, repositories/anton-abyzov/persi-site/src/site/jsonld.ts, repositories/anton-abyzov/persi-site/src/i18n/locales/en.ts, repositories/anton-abyzov/persi-site/public/llms.txt, repositories/anton-abyzov/persi-site/tests/footer.test.ts, repositories/anton-abyzov/persi-site/scripts/check-seo.mjs] | Test: cd repositories/anton-abyzov/persi-site && BASE=http://localhost:45372 node scripts/check-seo.mjs
+
+### T-06 Align homepage store links and check sitemap calendar dates
+
+- AC: AC-02, AC-04 | Files: [repositories/anton-abyzov/persi-site/src/views/HomeStory.tsx, repositories/anton-abyzov/persi-site/scripts/check-seo.mjs, repositories/anton-abyzov/persi-site/src/app/(en)/demo/page.tsx] | Test: cd repositories/anton-abyzov/persi-site && BASE=http://localhost:45372 node scripts/check-seo.mjs
