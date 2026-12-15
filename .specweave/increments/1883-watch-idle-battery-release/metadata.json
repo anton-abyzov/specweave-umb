@@ -1,0 +1,17 @@
+{
+  "id": "1883-watch-idle-battery-release",
+  "uuid": "daf33e56-1f46-4c6d-b360-0410e83b1f53",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-15T15:59:57.163Z",
+  "updated": "2026-12-15T16:12:04.100Z",
+  "lastActivity": "2026-12-15T16:12:04.100Z",
+  "title": "Stop Persi on Apple Watch from holding the microphone, audio and radio when idle or wrist-down",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {}
+}
