@@ -1,3 +1,17 @@
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-15T18:24:02.558Z","note":"review by gemini-4-neon (google) at f951f09a1808: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-15T18:36:04.079Z","note":"review by gemini-4-neon (google) at b9c571542878: ship · reports/reviews/review-gemini-4-neon-2.md"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-15T19:23:30.005Z","note":"review by gemini-4-neon (google) at d18028ec5ed7: fix first · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-15T19:41:29.465Z","note":"review by gemini-4-neon (google) at 26834128d068: fix first · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-15T19:48:32.025Z","note":"review by gemini-4-neon (google) at 97984670fa50: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-15T20:30:07.590Z","note":"review by gemini-4-neon (google) at 5b8ad574d9e4: ship · reports/reviews/review-gemini-4-neon-6.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:14.537Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:14.540Z","note":"session 01a27b73-0e62-7cd1-b823-6e8574519eb8"}
+{"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:14.541Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:14.542Z","evidence":"Merged #1711 and #1714 (f22362cceb). VoiceTalk and VoiceSettingsStore passed on the merged tree, including status timeout, engine choice and turn traces. Physical turn timing pending.\nHEAD b99b41ac42"}
+{"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:22.086Z"}
+{"t":"T-02","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:22.087Z","evidence":"Merged #1711 and #1714. The f22362cceb device build includes the Watch app. LiveInterrupt, LiveTurn, RelayLiveTransport, BargeIn and WatchLiveRelay tests passed. Hardware speech and echo remain unmeasured.\nHEAD b99b41ac42"}
+{"t":"T-03","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:22.156Z"}
+{"t":"T-03","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:22.157Z","evidence":"Merged #1711 and #1714. VoiceBridge, liveRelay and liveConversation passed on 53ce67970, tree identical to f22362cceb. Both server 2 and PR Gate passed on attempt 2 of Actions run 49640442686. Rollout follows the regular release.\nHEAD b99b41ac42"}
+{"t":"T-05","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:22.228Z"}
+{"t":"T-05","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:22.229Z","evidence":"f22362cceb includes early microphone capture, per-answer voice selection, spoken text and Watch fixes. 261 focused Swift tests passed. Server voice and contract tests passed at the identical source tree. Device latency is unverified.\nHEAD b99b41ac42"}
+{"t":"T-04","e":"block","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:49.082Z","note":"Both phones report 1.0.4 (1890) from f22362cceb. Unlock for launch proof and connect the paired phone for the Watch install."}
