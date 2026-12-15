@@ -130,3 +130,7 @@ Use one atomic event batch and a deterministic receipt bound to the snapshot and
 ### T-25 Count only assistant rows when validating the linked-machine drawer
 - AC: AC-01, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/UITests/OnePercyUITests.swift | Test: cd repositories/anton-abyzov/specwithcode && swiftc -parse apps/ios/UITests/OnePercyUITests.swift
 - **Dependencies**: T-09
+
+### T-26 Parameterize provider history examples with the test runner
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/personalContinuationVisibility.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/personalContinuationVisibility.test.ts
+- **Dependencies**: T-17
