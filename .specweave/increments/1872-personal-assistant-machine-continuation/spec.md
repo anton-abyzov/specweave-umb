@@ -134,3 +134,7 @@ Use one atomic event batch and a deterministic receipt bound to the snapshot and
 ### T-26 Parameterize provider history examples with the test runner
 - AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/personalContinuationVisibility.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/personalContinuationVisibility.test.ts
 - **Dependencies**: T-17
+
+### T-27 Run draft and retry regression cases through the existing test harnesses
+- AC: AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/composerDrafts/ComposerDrafts.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/personalContinuationHistory.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/PersonalContinuationDialogHost.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/composerDrafts/ComposerDrafts.test.ts apps/server/src/orchestration-v2/personalContinuationHistory.test.ts apps/web/src/components/chat/PersonalContinuationDialogHost.test.tsx
+- **Dependencies**: T-21, T-22
