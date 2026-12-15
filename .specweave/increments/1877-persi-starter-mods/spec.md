@@ -30,3 +30,6 @@ Defaulted to the 1627 demo set plus a timer to let people try a mod without shar
 
 ### T-02 Discover, approve and use mods
 - AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModsSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StarterMods.tsx, repositories/anton-abyzov/specwithcode/scripts/studio-mods/verify-starters.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-mods/harness.mjs | Test: cd repositories/anton-abyzov/specwithcode && node scripts/studio-mods/verify-starters.mjs
+
+### T-03 Restore the catalog sandbox regression check
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-mods/verify-examples.mjs | Test: cd repositories/anton-abyzov/specwithcode && node scripts/studio-mods/verify-examples.mjs
