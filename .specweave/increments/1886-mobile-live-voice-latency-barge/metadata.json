@@ -8,5 +8,6 @@
   "updated": "2026-12-15T17:48:32.721Z",
   "lastActivity": "2026-12-15T17:48:32.721Z",
   "title": "Fix mobile and Watch live voice latency and barge-in",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
