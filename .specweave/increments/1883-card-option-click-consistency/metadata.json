@@ -1,13 +1,19 @@
 {
   "id": "1883-card-option-click-consistency",
   "uuid": "f3d5b8e8-6e36-43f4-bba1-660acb0be8f2",
-  "status": "planned",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-15T15:35:40.367Z",
-  "updated": "2026-12-15T15:35:40.367Z",
-  "lastActivity": "2026-12-15T15:35:40.367Z",
+  "updated": "2026-12-15T17:21:55.210Z",
+  "lastActivity": "2026-12-15T17:21:55.210Z",
   "title": "Card options select exactly what was clicked",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-15T17:21:55.206Z",
+  "approvedAt": "2026-12-15T17:21:55.210Z"
 }

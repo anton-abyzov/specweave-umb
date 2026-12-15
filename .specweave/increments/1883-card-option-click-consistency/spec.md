@@ -27,10 +27,8 @@ Out: the iPhone and Android transcript cards (read-only, no option taps); provid
 
 - [x] AC-01: On a multi-select whose options are recommended, a first click on A ticks A and only A, on the chat thread card and the coordinator card. What the card shows ticked, what a click changes and what Submit sends come from one function, whatever wrapper the host puts around the stored draft.
 - [x] AC-02: Only an optional multi-select (`required: false`) opens with its recommended options ticked, and the card shows those ticks. Every other card opens with nothing chosen. The all-projects card (1687 AC-07) keeps its pre-ticks.
-- [x] AC-03: After a card moves to another question or another waiting card, pointer presses and option letter keys on the new question are ignored for 400 ms. A press on the same question is never ignored.
-- [x] AC-04: A pending auto-advance is dropped when the question changes by another route.
-- [x] AC-05: With several answerable cards on screen, a letter, number or Cmd/Ctrl+Enter goes to the card that contains the key's target, else to the card last pressed or focused, else to none. With one card it works as before.
-- [x] AC-06: The card does not switch between its roomy and compact layouts, or open a row on focus, while a pointer press is in progress.
+- [x] AC-03: After a card moves to another question or another waiting card, pointer presses and option letter keys on the new question are ignored for 400 ms. A press on the same question is never ignored. A pending auto-advance is dropped when the question changes by another route.
+- [x] AC-05: With several answerable cards on screen, a letter, number or Cmd/Ctrl+Enter goes to the card that contains the key's target, else to the card last pressed or focused, else to none. With one card it works as before. The card does not switch between its roomy and compact layouts, or open a row on focus, while a pointer press is in progress.
 - [x] AC-07: `ask_user` refuses a question with two options that would be stored as the same answer, with a message naming the question, the label and both positions.
 - [x] AC-08: The Expo card and the watch card apply the same opening-tick rule and accept an optional multi-select with nothing ticked. Watch rows are identified by position.
 - [x] AC-09: The answer history on web and phone shows the labels that were pressed; typed answers stay as typed.
@@ -63,7 +61,7 @@ Risk: the 400 ms guard drops a deliberate press made within 400 ms of a new ques
 
 ## Proof limits
 
-- The watch change compiles and its unit test runs only in CI (`iOS Device Layout`, which now includes `WatchWireTests`): this machine has no Xcode. No watch or phone device run was made.
+- The watch rule (`openingChoices`) is in the Swift package and its unit test runs only in CI (`iOS Device Layout`, which now includes `WatchWireTests`): this machine has no Xcode. The watch view that uses it (`apps/ios/Watch/WatchQuestionView.swift`) is not compiled by any CI job or locally, so that file was checked by reading only. No watch or phone device run was made.
 - The Expo card was verified through its draft helpers' unit tests, not on a device.
 
 ## Tasks
@@ -72,7 +70,7 @@ Risk: the 400 ms guard drops a deliberate press made within 400 ms of a new ques
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/questionRecommendation.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/questionRecommendation.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/pendingUserInput.ts, repositories/anton-abyzov/specwithcode/apps/web/src/pendingUserInput.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/useCoordinatorQuestion.ts | Test: node node_modules/vite-plus/bin/vp test run packages/shared/src/questionRecommendation.test.ts apps/web/src/pendingUserInput.test.ts
 
 ### T-02 The card ignores carried-over presses and routes keys to the right card
-- AC: AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ComposerPendingUserInputPanel.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/questionCard.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/questionOptionsLayout.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ComposerPendingUserInputPanel.clicks.dom.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/chat/ComposerPendingUserInputPanel.clicks.dom.test.tsx apps/web/src/components/chat/ComposerPendingUserInputPanel.test.tsx apps/web/src/components/chat/ComposerPendingUserInputPanel.compact.dom.test.tsx
+- AC: AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ComposerPendingUserInputPanel.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/questionCard.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/questionOptionsLayout.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ComposerPendingUserInputPanel.clicks.dom.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/chat/ComposerPendingUserInputPanel.clicks.dom.test.tsx apps/web/src/components/chat/ComposerPendingUserInputPanel.test.tsx apps/web/src/components/chat/ComposerPendingUserInputPanel.compact.dom.test.tsx
 
 ### T-03 ask_user refuses repeated option labels
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.callerLoad.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/mcp/OrchestratorMcpService.callerLoad.test.ts
