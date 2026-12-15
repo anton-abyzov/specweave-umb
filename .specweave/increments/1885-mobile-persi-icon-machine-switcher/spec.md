@@ -19,7 +19,7 @@ In: iPhone and Duo. The Persi mark wherever iOS shows Persi. A machine switcher 
 - [ ] AC-02: The mark's Swift geometry is written by `scripts/brand/persi-glyph.mjs` and its `--check` fails when the Swift file is out of step.
 - [ ] AC-03: With no saved choice, the seat the phone talks to does not change because another machine answers later, in either arrival order, including a machine that answers after the connecting grace. It moves only when its machine is no longer reachable or cannot take sends. The last automatic seat is kept across launches.
 - [ ] AC-04: The coordinator sheet of a linked Persi lists its machines with their state, lets the person view another seat and has a "New chats start on" menu with Automatic and each machine. An assistant that is not linked shows no switcher.
-- [ ] AC-05: A saved machine is where Persi opens from its row, on a cold start, for a new chat, for voice and for the Watch, while that machine is reachable. When it is offline Persi opens on the automatic seat and returns to the saved one for the next open once it is back. Automatic clears the choice. The choice survives a relaunch.
+- [ ] AC-05: A saved machine is where Persi opens from its row, on a cold start and for a new chat, while that machine is reachable. When it is offline Persi opens on the automatic seat and returns to the saved one for the next open once it is back. Automatic clears the choice. The choice survives a relaunch.
 - [ ] AC-06: An open Persi chat stays on its machine while that machine is reachable, whatever the choice or the automatic seat becomes. Viewing a seat does not change the saved choice.
 - [ ] AC-07: Project switching and its phone default behave as before.
 
@@ -48,7 +48,7 @@ Risk: the first pick may briefly show a machine as connecting while another is r
 ### Defaulted
 
 - D-02 The automatic seat is sticky. A routine owner that comes back no longer takes Persi from a reachable seat, which changes 1448. The owner still leads a fresh pick.
-- D-03 The saved choice also moves voice and the Watch, since both read the seat the phone talks to. The menu is labelled "New chats start on".
+- D-03 The saved choice moves everything that reads the seat the phone talks to (the row, restore, a new chat, the Watch's Persi entry). Voice keeps its own pick of a machine with live voice ready (1719) and falls back to this seat. The menu is labelled "New chats start on" and promises no more.
 - D-04 The choice is per linked Persi on this phone. It moves no chat and changes no machine's routines.
 - D-05 A bell on a code project draws as a plain bell.
 
