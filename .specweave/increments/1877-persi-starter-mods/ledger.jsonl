@@ -6,3 +6,4 @@
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T01:21:15.249Z"}
 {"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T01:22:35.120Z"}
 {"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-15T01:22:59.818Z","evidence":"3fb7ccab6, 125 focused tests passed including origin changes in both directions and manifest parity\nHEAD 9ac492369"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-15T01:23:27.402Z","evidence":"14a07a8b0, 20 of 20 examples verified headless with empty, sample and capped data, reports/catalog.json\nHEAD 9ac492369"}
