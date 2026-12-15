@@ -1,16 +1,19 @@
 {
   "id": "1877-persi-starter-mods",
   "uuid": "5b6d798f-3921-4e8c-96f8-9e0c21eabe88",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "kind": "feature",
   "priority": "P1",
   "created": "2026-12-15T01:14:56.719Z",
-  "updated": "2026-12-15T01:34:39.131Z",
-  "lastActivity": "2026-12-15T01:34:39.131Z",
+  "updated": "2026-12-15T01:53:20.212Z",
+  "lastActivity": "2026-12-15T01:53:20.212Z",
   "title": "Persi mods support and practical starter mods",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-15T01:53:20.210Z",
+  "approvedAt": "2026-12-15T01:53:20.212Z"
 }
