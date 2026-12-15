@@ -113,3 +113,4 @@
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-15T02:34:26.655Z","note":"All 38 tasks recorded. T-36 to T-38 cover local file links in copied history and drafts, portable encoded web links, and the original reply after verified limit or context recovery. Rebased the 35 application commits on aa33f7411eb3c08be5e8d98c5392ec10949951c2 for PR 1695. Verified both Unreleased entries, unchanged iOS tree f0b7a343aaf8f7a5b06cb6667fd04d7dd5c8fb54, and the exact merge result at 881e6f389c9bc23c3abec6d11a65c29746a99c76. The iPhone build and 112 focused tests including six UI tests passed on m4."}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-15T02:45:35.789Z","note":"review by gpt-6.3-astra (openai) at 881e6f389c9b: fix first · reports/reviews/review-gpt-6.3-astra-6.md"}
 {"t":"T-39","e":"claim","by":"pa-history","at":"2026-12-15T02:46:06.193Z"}
+{"t":"T-40","e":"claim","by":"pa-web","at":"2026-12-15T02:46:08.096Z"}
