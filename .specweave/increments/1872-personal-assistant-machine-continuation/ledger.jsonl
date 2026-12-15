@@ -39,3 +39,4 @@
 {"t":"*","e":"note","by":"pa-web","at":"2026-12-15T00:50:16.591Z","note":"pa-web: T-14 complete. Handed the updated app commit to the lead for canonical checks."}
 {"t":"T-15","e":"claim","by":"pa-server","at":"2026-12-15T00:50:44.413Z","line":"Repair peer fixtures and type diagnostics without suppressions"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-15T00:51:46.495Z","note":"review by gpt-6.3-astra (openai) at 0fee3ee8081f: fix first · reports/reviews/review-gpt-6.3-astra-2.md"}
+{"t":"T-16","e":"claim","by":"pa-server","at":"2026-12-15T00:52:12.298Z","line":"Keep the legacy peer compatibility check strict about added paths"}
