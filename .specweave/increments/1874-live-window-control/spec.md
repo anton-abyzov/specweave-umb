@@ -64,3 +64,8 @@ Build a separate executable with all production Swift files in `native/live-cont
 ### T-05 Document the usage and verify integrated behavior
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/docs/user/computer-use.md, repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md, .specweave/increments/1874-live-window-control/reports/ | Test: bash native/live-control/tests/check.sh all
 
+
+### T-06 Cover late remote-control requests and microphone disclosure
+- AC: AC-01, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlDeps.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlDeps.test.ts, repositories/anton-abyzov/specwithcode/scripts/desktop-naming.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/liveControlGate.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/ScreenControlDeps.test.ts
+
+A controller can connect after the panel starts. Check the same synchronous exclusion at remote helper start and at agent admission. Existing microphone permission descriptions mention calls alone. Keep the permission scopes unchanged and describe on-device voice commands too.
