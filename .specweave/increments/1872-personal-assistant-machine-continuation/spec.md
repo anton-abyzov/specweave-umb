@@ -177,3 +177,6 @@ Use one atomic event batch and a deterministic receipt bound to the snapshot and
 
 ### T-40 Check inline document references before showing the draft confirmation
 - AC: AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/personalContinuationDraft.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/personalContinuationDraft.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/PersonalContinuationDialogHost.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/PersonalContinuationDialogHost.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/studio/personalContinuationDraft.test.ts apps/web/src/components/chat/PersonalContinuationDialogHost.test.tsx
+
+### T-41 Verify the combined machine menu after the coordinator controls merged
+- AC: AC-01, AC-02, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/OrchestratorSwitcher.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/OrchestratorSwitcher.test.tsx apps/web/src/studio/projectCoordinatorMachine.test.ts
