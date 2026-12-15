@@ -1,0 +1,12 @@
+{
+  "id": "1874-live-window-control",
+  "uuid": "eac709bf-7095-49cf-8cdf-82de1007e3b4",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-15T00:13:07.589Z",
+  "updated": "2026-12-15T00:13:07.589Z",
+  "lastActivity": "2026-12-15T00:13:07.589Z",
+  "title": "Guide and operate a Mac window by voice or text with a choice of models",
+  "project": "specweave-umb"
+}
