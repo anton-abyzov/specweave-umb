@@ -1,0 +1,12 @@
+{
+  "id": "1871-mobile-coordinator-machine-model",
+  "uuid": "206109b1-0ca2-467d-ac5d-3fda744d9025",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-15T00:00:15.714Z",
+  "updated": "2026-12-15T00:00:15.714Z",
+  "lastActivity": "2026-12-15T00:00:15.714Z",
+  "title": "Choose the coordinator machine and model on mobile",
+  "project": "specweave-umb"
+}
