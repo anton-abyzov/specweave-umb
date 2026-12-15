@@ -10,10 +10,10 @@ Ship the five recommended examples plus a zero-permission timer offline. Keep lo
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A clean host offers Quota gauge, Needs me, PR radar, Headroom, Morning brief and Focus timer without writing mod folders or returning unapproved code.
-- [ ] AC-02: A local folder takes precedence without inheriting starter approval. Stale hashes fail. Turning off removes executable source.
-- [ ] AC-03: Settings shows what changes in the workbench, the command and permissions before approval, with guidance for authoring a local mod.
-- [ ] AC-04: A person can approve, run a command, see a pane and sidebar status, reload and disable. Local mods retain review and change detection.
+- [x] AC-01: A clean host offers Quota gauge, Needs me, PR radar, Headroom, Morning brief and Focus timer without writing mod folders or returning unapproved code.
+- [x] AC-02: A local folder takes precedence without inheriting starter approval. Stale hashes fail. Turning off removes executable source.
+- [x] AC-03: Settings shows what changes in the workbench, the command and permissions before approval, with guidance for authoring a local mod.
+- [x] AC-04: A person can approve, run a command, see a pane and sidebar status, reload and disable. Local mods retain review and change detection.
 
 ## Approach
 
