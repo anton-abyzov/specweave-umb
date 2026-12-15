@@ -84,3 +84,18 @@ An authorized read-only Calculator probe found zero controls. The menu bar and D
 - AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveOverlay.swift, repositories/anton-abyzov/specwithcode/native/live-control/LivePanel.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/PanelTests.swift | Test: bash native/live-control/tests/check.sh panel
 
 The main queue may receive a legitimate down after release. Compare each event to the corresponding HID transition. Re-arm the confirmation after panel moves. Test missing transitions with synthetic events that never leave the test process.
+
+### T-10 Repair click handling and handle speech permission dialogs
+- AC: AC-02, AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LivePanel.swift, repositories/anton-abyzov/specwithcode/native/live-control/LiveOverlay.swift, repositories/anton-abyzov/specwithcode/native/live-control/LiveSpeech.swift, repositories/anton-abyzov/specwithcode/native/live-control/LiveResolver.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/PanelTests.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/ResolverTests.swift | Test: bash native/live-control/tests/check.sh panel
+
+Review 1 found short trackpad taps and drag cancellations could erase permission and question state. Preserve state on refusal, require a local gesture for sensitive starts and let the user always stop listening. Recheck focus after speech permission. Handle mixed locales with a local-only fallback.
+
+### T-11 Validate the selected window, modal sheets and click timing
+- AC: AC-02, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveAccess.swift, repositories/anton-abyzov/specwithcode/native/live-control/LivePanel.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AccessTests.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/PanelTests.swift | Test: bash native/live-control/tests/check.sh access
+
+Verify the selected window after a user requests focus and before consuming a reply. Refuse sheets and incomplete direct-child reads on scan and confirmation. Keep expensive AX revalidation off the periodic main-loop timer.
+
+### T-12 Bound shutdown of local helpers and release completed remote reservations
+- AC: AC-01, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/window/LiveControl.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/LiveControl.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlDeps.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlDeps.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/window/LiveControl.test.ts apps/desktop/src/screenShare/ScreenControlDeps.test.ts
+
+Abort development compilation on Stop. Terminate a hung helper with a bounded escalation, retaining exclusion through actual exit. Protect the remote gate against rejected termination promises.
