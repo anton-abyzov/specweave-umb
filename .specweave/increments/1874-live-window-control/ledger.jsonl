@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"live-access","at":"2026-12-15T00:15:03.532Z","note":"session 01a27701-f6f1-77e2-b5a3-06ac9288938b"}
 {"t":"T-01","e":"claim","by":"live-access","at":"2026-12-15T00:15:03.533Z","line":"Checking an app's controls before pointing or pressing"}
 {"t":"T-02","e":"claim","by":"live-panel","at":"2026-12-15T00:15:11.460Z","line":"Building the Mac panel and local confirmation"}
+{"t":"T-03","e":"claim","by":"live-resolver","at":"2026-12-15T00:15:20.335Z","line":"Implementing offline speech and target selection"}
