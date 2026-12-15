@@ -97,3 +97,10 @@ Use one atomic event batch and a deterministic receipt bound to the snapshot and
 
 ### T-15 Update the three peer test fixtures and use typed server identifiers and encoding
 - AC: AC-02, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/handoff/handoffMove.test.fixture.ts, repositories/anton-abyzov/specwithcode/apps/server/src/handoff/handoffTransfer.test.fixture.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/limitHandoffPreflight.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/personalContinuationAccess.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/personalContinuationSnapshot.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/PersonalContinuation.test.ts apps/server/src/project/personalContinuationAccess.test.ts apps/server/src/handoff/handoffMove.test.ts apps/server/src/handoff/handoffTransferCompat.test.ts apps/server/src/orchestration-v2/limitHandoffPreflight.test.ts
+
+### T-16 Account for the additive personal route in the existing compatibility contract
+- AC: AC-02, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/handoff/handoffTransferCompat.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/handoff/handoffTransferCompat.test.ts
+
+### T-17 Preserve real visible replies and exclude unsent or inherited messages
+- AC: AC-01, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/personalContinuationSnapshot.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/personalContinuationVisibility.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/personalContinuationVisibility.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/personalContinuationVisibility.test.ts apps/server/src/project/PersonalContinuation.test.ts
+- **Dependencies**: T-15
