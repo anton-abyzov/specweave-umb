@@ -1,0 +1,12 @@
+{
+  "id": "1875-persi-search-visibility",
+  "uuid": "9576c3bd-9dbc-4552-9b06-d71ba197304a",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-15T00:19:42.240Z",
+  "updated": "2026-12-15T00:19:42.240Z",
+  "lastActivity": "2026-12-15T00:19:42.240Z",
+  "title": "Win first position for Persi in search",
+  "project": "specweave-umb"
+}
