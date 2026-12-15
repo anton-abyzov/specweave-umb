@@ -86,3 +86,4 @@
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-15T01:40:15.861Z","note":"review by gpt-6.3-astra (openai) at e7522588deac: fix first · reports/reviews/review-gpt-6.3-astra-4.md"}
 {"t":"T-31","e":"claim","by":"pa-server","at":"2026-12-15T01:40:51.863Z","line":"Trace both signed peer sessions and recheck live grants at publication"}
 {"t":"T-32","e":"claim","by":"pa-web","at":"2026-12-15T01:40:57.625Z"}
+{"t":"T-33","e":"claim","by":"pa-history","at":"2026-12-15T01:41:05.010Z"}
