@@ -76,3 +76,6 @@ Use one atomic event batch and a deterministic receipt bound to the snapshot and
 
 ### T-08 Protect a destination draft created in another window
 - AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/composerDraft.ts, repositories/anton-abyzov/specwithcode/apps/server/src/composerDrafts/draftFiles.ts, repositories/anton-abyzov/specwithcode/apps/server/src/composerDrafts/draftFiles.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/composerDrafts/ComposerDrafts.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/composerDrafts/ComposerDrafts.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/composerDrafts/draftFiles.test.ts apps/server/src/composerDrafts/ComposerDrafts.test.ts
+
+### T-09 Exercise the iPhone continuation with a local fixture and verify current guidance
+- AC: AC-01, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/FixtureEngine.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/ShellSummariesTests.swift | Test: cd repositories/anton-abyzov/specwithcode && swiftc -frontend -parse apps/ios/SWCKit/Sources/SWCSync/FixtureEngine.swift apps/ios/SWCKit/Tests/SWCSyncTests/ShellSummariesTests.swift
