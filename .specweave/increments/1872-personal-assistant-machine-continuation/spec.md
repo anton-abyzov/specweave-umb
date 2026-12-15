@@ -79,3 +79,6 @@ Use one atomic event batch and a deterministic receipt bound to the snapshot and
 
 ### T-09 Exercise the iPhone continuation with a local fixture and verify current guidance
 - AC: AC-01, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/FixtureEngine.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/ShellSummariesTests.swift | Test: cd repositories/anton-abyzov/specwithcode && swiftc -frontend -parse apps/ios/SWCKit/Sources/SWCSync/FixtureEngine.swift apps/ios/SWCKit/Tests/SWCSyncTests/ShellSummariesTests.swift
+
+### T-10 Apply the existing secret check consistently before copying a saved draft
+- AC: AC-04, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/memorySecretScan.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/memorySecretScan.test.ts apps/server/src/project/personalShareLink.test.ts apps/web/src/studio/personalContinuationDraft.test.ts
