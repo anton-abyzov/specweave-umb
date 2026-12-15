@@ -82,3 +82,6 @@ Use one atomic event batch and a deterministic receipt bound to the snapshot and
 
 ### T-10 Apply the existing secret check consistently before copying a saved draft
 - AC: AC-04, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/memorySecretScan.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/memorySecretScan.test.ts apps/server/src/project/personalShareLink.test.ts apps/web/src/studio/personalContinuationDraft.test.ts
+
+### T-11 Keep the existing assistant CLI and its test server compatible with the new owner RPCs
+- AC: AC-02, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cli/percy.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/PersonalShare.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/cli/percy.test.ts apps/server/src/project/PersonalShare.test.ts apps/server/src/project/personalContinuationAccess.test.ts
