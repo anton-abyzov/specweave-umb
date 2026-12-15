@@ -69,3 +69,13 @@ Build a separate executable with all production Swift files in `native/live-cont
 - AC: AC-01, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlDeps.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlDeps.test.ts, repositories/anton-abyzov/specwithcode/scripts/desktop-naming.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/liveControlGate.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/ScreenControlDeps.test.ts
 
 A controller can connect after the panel starts. Check the same synchronous exclusion at remote helper start and at agent admission. Existing microphone permission descriptions mention calls alone. Keep the permission scopes unchanged and describe on-device voice commands too.
+
+### T-07 Decline compound requests before model selection
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveResolver.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/ResolverTests.swift | Test: bash native/live-control/tests/check.sh resolver
+
+On-device testing found that “Rotate left then print” returned a single suggestion. Decline common multi-action and negated requests before submitting a question. Cover the counterexample and check the on-device path again.
+
+### T-08 Find real Calculator buttons behind transparent system surfaces
+- AC: AC-02, AC-05 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveAccess.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AccessTests.swift | Test: bash native/live-control/tests/check.sh access
+
+An authorized read-only Calculator probe found zero controls. The menu bar and Dock use display-sized transparent surfaces. Only exclude those two exact system surfaces, strictly check system-wide hit identity and keep real occluders. Calculator also returned an illegal argument for visible children while its ordinary children were available. Recheck with the live read-only probe.
