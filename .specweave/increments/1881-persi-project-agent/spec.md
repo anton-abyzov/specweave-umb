@@ -62,3 +62,6 @@ Bind the project page to a dedicated regular thread with the existing guarded or
 
 ### T-06 Use compatible promise controls in the cancelled Mac call regression test
 - AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/VoiceCall.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/VoiceCall.test.tsx
+
+### T-07 Give the cancellation action a visible boundary during the spoken review interval
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectAgent.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/quietLabelledButtons.guard.test.ts apps/web/src/designTokens.guard.test.ts apps/web/src/iconSystem.guard.test.ts apps/web/src/retiredIcons.guard.test.ts apps/web/src/components/studio/ProjectAgent.test.tsx apps/web/src/components/studio/VoiceCall.test.tsx
