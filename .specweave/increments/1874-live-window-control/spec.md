@@ -79,3 +79,8 @@ On-device testing found that “Rotate left then print” returned a single sugg
 - AC: AC-02, AC-05 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveAccess.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AccessTests.swift | Test: bash native/live-control/tests/check.sh access
 
 An authorized read-only Calculator probe found zero controls. The menu bar and Dock use display-sized transparent surfaces. Only exclude those two exact system surfaces, strictly check system-wide hit identity and keep real occluders. Calculator also returned an illegal argument for visible children while its ordinary children were available. Recheck with the live read-only probe.
+
+### T-09 Check the time of both hardware events and disarm after a move
+- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveOverlay.swift, repositories/anton-abyzov/specwithcode/native/live-control/LivePanel.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/PanelTests.swift | Test: bash native/live-control/tests/check.sh panel
+
+The main queue may receive a legitimate down after release. Compare each event to the corresponding HID transition. Re-arm the confirmation after panel moves. Test missing transitions with synthetic events that never leave the test process.
