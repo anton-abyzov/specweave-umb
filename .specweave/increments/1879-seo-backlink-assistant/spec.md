@@ -47,3 +47,6 @@ Keep scripts outside the Next.js app and public assets. Use fixed curated source
 
 ### T-03 Validate the queue result types and live observations
 - AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/persi-site/tests/backlinks.test.ts, repositories/anton-abyzov/persi-site/scripts/backlinks.mjs, repositories/anton-abyzov/persi-site/scripts/backlinks/inspect.mjs, repositories/anton-abyzov/persi-site/scripts/backlinks/requests.mjs, repositories/anton-abyzov/persi-site/scripts/backlinks/catalog.mjs, repositories/anton-abyzov/persi-site/README.md | Test: npm test -- tests/backlinks.test.ts
+
+### T-04 Hold ambiguous listings and reject invalid watcher startup
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/persi-site/scripts/backlinks/inspect.mjs, repositories/anton-abyzov/persi-site/scripts/backlinks.mjs, repositories/anton-abyzov/persi-site/tests/backlinks.test.ts, repositories/anton-abyzov/persi-site/README.md, .specweave/increments/1879-seo-backlink-assistant/reports/ | Test: npm test -- tests/backlinks.test.ts
