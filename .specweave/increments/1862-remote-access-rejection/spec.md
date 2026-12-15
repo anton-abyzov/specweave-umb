@@ -10,9 +10,9 @@ Find the failed authorization check, preserve agent and team restrictions, and s
 
 ## Acceptance Criteria
 
-- [ ] AC-01 Trace the exact remote worker and distinguish stopped state, sender policy and server support.
-- [ ] AC-02 Show the server's reason when the destination rejects a change. Preserve the prior selection.
-- [ ] AC-03 Regress verified owner and rejected requests. Preserve the original chat.
+- [x] AC-01 Trace the exact remote worker and distinguish stopped state, sender policy and server support.
+- [x] AC-02 Show the server's reason when the destination rejects a change. Preserve the prior selection.
+- [x] AC-03 Regress verified owner and rejected requests. Preserve the original chat.
 
 ## Approach
 
