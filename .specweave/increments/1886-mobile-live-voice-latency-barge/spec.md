@@ -35,6 +35,11 @@ Out: WebRTC from the phone direct to OpenAI (Skydive's shape). It needs a third-
 - [ ] AC-08: The live model answers greetings, small talk and general questions itself and delegates only what needs the person's projects, mail, calendar or work. When Persi is busy and the request is queued, the model is told to say so.
 - [ ] AC-09: The phone logs each turn's path (live or built-in and why), the voice id sent, tap to listening, tap to first audio and interrupt to silence, in milliseconds, with no speech content.
 - [ ] AC-10: AntonDuo runs the merged build with GPT-Live and Sarah selected; iPhoneA and the Watch run the same build. The report names version, build and commit, and what was not measured on a device.
+- [ ] AC-11: On the phone the microphone opens at the tap. Words said while the session opens are sent, in order, once it is open; a session that fails to open closes the microphone.
+- [ ] AC-12: A session start never waits on ElevenLabs for the voice list: an old list answers at once and is refreshed beside the call. The first clause of an answer is sent to ElevenLabs after 45 characters, not 90.
+- [ ] AC-13: The chosen voice is one tap from Talk. With an ElevenLabs voice chosen, the phone prefers a ready computer that offers it. When a session spoke in another voice, the phone shows which, logs it and records it in the turn trace.
+- [ ] AC-14: Text read aloud carries no markdown marks, and a voice message is shown as the words that were said, without the note for the agent.
+- [ ] AC-15: On the Watch a dimmed screen does not pause the live link, and the reply is not cut by the Watch's own speaker: level interrupts need headphones; the Interrupt button and the computer hearing speech remain.
 
 ## Approach
 
@@ -81,6 +86,9 @@ Risks: device behaviour of echo cancellation and the detector is not measured he
 
 ### T-03 Mac bridge: interrupt, start and delegation
 - AC: AC-06, AC-07, AC-08 | Files: apps/server/src/voice/live, packages/contracts/src/voice.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/voice/live
+
+### T-05 Speed, voice choice and spoken text
+- AC: AC-11, AC-12, AC-13, AC-14, AC-15 | Files: apps/ios/SWCKit/Sources/SWCLiveAudio/LiveTurn.swift, apps/ios/SWCKit/Sources/SWCLiveAudio/RelayLiveTransport.swift, apps/ios/SWCKit/Sources/SWCFeatures/Support/VoiceTalk.swift, apps/ios/SWCKit/Sources/SWCFeatures/Drawer/DrawerView.swift, apps/ios/SWCKit/Sources/SWCWatchCore/VoiceText.swift, apps/ios/SWCKit/Sources/SWCSync/RoutedMessageDisplay.swift, apps/ios/Watch/WatchLiveView.swift, apps/server/src/voice/live/liveVoices.ts, apps/server/src/voice/live/elevenLabsSpeaker.ts | Test: swift test --package-path apps/ios/SWCKit --filter "LiveInterruptTests|VoiceTalk|VoiceTextTests"
 
 ### T-04 Review, merge and install on the owner's devices
 - AC: AC-10 | Files: .specweave/increments/1886-mobile-live-voice-latency-barge/reports | Test: xcrun devicectl device info apps --device 00008160-00166C840A80000A
