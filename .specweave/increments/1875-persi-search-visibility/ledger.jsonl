@@ -3,3 +3,4 @@
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T00:20:30.199Z","line":"Checking the search results and public pages"}
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-15T00:23:17.262Z","evidence":"test -s .specweave/increments/1875-persi-search-visibility/reports/baseline/audit.json → exit 0\nlog: .specweave/increments/1875-persi-search-visibility/reports/task-T-01.txt\nHEAD 509ebcfd8","line":"Audited 63 public pages, search results, listings and owned links"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T00:24:00.526Z","line":"Connecting the localized pages and verified brand accounts"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T00:24:01.460Z","line":"Matching the current release and translated installer instructions"}
