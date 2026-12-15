@@ -43,3 +43,6 @@ Use production aggregate reads with the relay's four timestamp sources. Keep raw
 
 ### T-02 Reconcile Founders and prepare the outreach and growth playbook
 - AC: AC-03, AC-04 | Files: .specweave/increments/1876-founder-feedback-github-stars/reports/ | Test: node .specweave/increments/1876-founder-feedback-github-stars/reports/check-report.mjs
+
+### T-03 Keep the star count on the demo and full navigation on wide screens
+- AC: AC-01, AC-02 | Files: persi-site/src/app/(en)/demo/page.tsx, persi-site/src/home/header.css, persi-site/src/styles/github.css, persi-site/tests/github.test.ts, .specweave/increments/1876-founder-feedback-github-stars/reports/site/ | Test: cd persi-site && npm test -- tests/github.test.ts tests/header-menu.test.ts
