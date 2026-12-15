@@ -1,37 +1,32 @@
-# Persi mods support and practical starter mods
+# 1877 Persi mods support and practical starter mods
 
 ## Problem
 
-Persi mods support and practical starter mods
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+A new host has an empty Mods page. Developers have to find a folder before they can try a command. The demand ranking in increment 1627 is a design input, not install telemetry.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Ship the five recommended examples plus a zero-permission timer offline. Keep local and agent-written folders editable and easy to validate. No remote downloads, new powers, background installs or changes to authentication.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: A clean host offers Quota gauge, Needs me, PR radar, Headroom, Morning brief and Focus timer without writing mod folders or returning unapproved code.
+- [ ] AC-02: A local folder takes precedence without inheriting starter approval. Stale hashes fail. Turning off removes executable source.
+- [ ] AC-03: Settings shows what changes in the workbench, the command and permissions before approval, with guidance for authoring a local mod.
+- [ ] AC-04: A person can approve, run a command, see a pane and sidebar status, reload and disable. Local mods retain review and change detection.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Bundle exact example bytes as inert data. Resolve the same bounded inventory for list and approval. Pin origin and hash and reuse the person-only approval gate and sandbox. Group starters in a responsive grid with local mods separate, a compact authoring guide and no new default workbench chrome.
 
 ## Decisions
 
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Defaulted to the 1627 demo set plus a timer to let people try a mod without sharing data.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Ship a bounded offline inventory
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mods/StudioMods.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mods/StudioMods.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mods/starters.json, repositories/anton-abyzov/specwithcode/packages/contracts/src/mods.ts, repositories/anton-abyzov/specwithcode/scripts/studio-mods/bundle.mjs | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/mods/StudioMods.test.ts
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Discover, approve and use mods
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModsSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StarterMods.tsx, repositories/anton-abyzov/specwithcode/scripts/studio-mods/verify-starters.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-mods/harness.mjs | Test: cd repositories/anton-abyzov/specwithcode && node scripts/studio-mods/verify-starters.mjs
