@@ -1,13 +1,16 @@
 {
   "id": "1872-personal-assistant-machine-continuation",
   "uuid": "69de707f-4247-4c07-b084-ce2b79c5df4d",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-15T00:01:48.533Z",
-  "updated": "2026-12-15T00:01:48.533Z",
-  "lastActivity": "2026-12-15T00:01:48.533Z",
+  "updated": "2026-12-15T00:18:00.139Z",
+  "lastActivity": "2026-12-15T00:18:00.139Z",
   "title": "For personal assistant, why is there no way to migrate it and use it on another machine, so run this thread on another machine, or is it really not supposed to be? Rethink this whole concept.",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
