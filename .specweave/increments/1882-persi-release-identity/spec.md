@@ -10,9 +10,9 @@ Use Persi in the upcoming release and verify the reviewed replay helpers. Keep p
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A new release shows Persi in its GitHub title, notes heading, job labels, build messages and merge request. Technical download and verification names remain usable.
-- [ ] AC-02: A failed automatic bump under either name is eligible for safe retirement after main advances. An extra fix or tagged release still prevents deletion. Generated notes omit both automatic bump subjects.
-- [ ] AC-03: The brand audit validates both reviewed interrupt helpers at the exact bytes from PR #1687. A new change to either file fails verification. The audit continues to protect all other files and modes.
+- [x] AC-01: A new release shows Persi in its GitHub title, notes heading, job labels, build messages and merge request. Technical download and verification names remain usable.
+- [x] AC-02: A failed automatic bump under either name is eligible for safe retirement after main advances. An extra fix or tagged release still prevents deletion. Generated notes omit both automatic bump subjects.
+- [x] AC-03: The brand audit validates both reviewed interrupt helpers at the exact bytes from PR #1687. A new change to either file fails verification. The audit continues to protect all other files and modes.
 
 ## Approach
 

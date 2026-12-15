@@ -1,15 +1,18 @@
 {
   "id": "1882-persi-release-identity",
   "uuid": "b0472fc6-6066-46c2-9853-c7d29dfbe4a8",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-15T06:56:47.854Z",
-  "updated": "2026-12-15T07:07:01.051Z",
-  "lastActivity": "2026-12-15T07:07:01.051Z",
+  "updated": "2026-12-15T07:25:43.998Z",
+  "lastActivity": "2026-12-15T07:25:43.998Z",
   "title": "Use Persi in release titles and verify the brand audit",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-15T07:25:43.997Z",
+  "approvedAt": "2026-12-15T07:25:43.998Z"
 }
