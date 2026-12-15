@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"pa-server","at":"2026-12-15T00:18:00.137Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"pa-server","at":"2026-12-15T00:18:00.138Z","note":"session 01a27700-aa95-73d3-98f9-0268481d2b2c"}
 {"t":"T-01","e":"claim","by":"pa-server","at":"2026-12-15T00:18:00.139Z","line":"Defining the conversation API and checking both machines"}
+{"t":"T-05","e":"claim","by":"pa-history","at":"2026-12-15T00:18:10.462Z","line":"Adding portable topic history and first-turn context"}
