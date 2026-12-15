@@ -1,0 +1,16 @@
+{
+  "id": "1879-seo-backlink-assistant",
+  "uuid": "35dc28f2-4509-491d-8a48-9f5431429b8a",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-15T04:43:13.907Z",
+  "updated": "2026-12-15T04:44:44.553Z",
+  "lastActivity": "2026-12-15T04:44:44.553Z",
+  "title": "Boost SEO for Persi, SpecWeave and EasyChamp with a backlink acquisition assistant",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ]
+}
