@@ -103,3 +103,4 @@
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-15T02:20:06.637Z","note":"review by gpt-6.3-astra (openai) at bf6058f70d50: fix first · reports/reviews/review-gpt-6.3-astra-5.md"}
 {"t":"T-36","e":"claim","by":"pa-web","at":"2026-12-15T02:20:28.681Z"}
 {"t":"T-37","e":"claim","by":"pa-history","at":"2026-12-15T02:20:33.678Z"}
+{"t":"T-38","e":"claim","by":"pa-server","at":"2026-12-15T02:20:39.472Z","line":"Block destination-local Windows references in iPhone drafts and preserve remote URLs"}
