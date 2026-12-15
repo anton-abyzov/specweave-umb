@@ -1,0 +1,12 @@
+{
+  "id": "1886-mobile-live-voice-latency-barge",
+  "uuid": "3bceef0d-caab-4208-bd8d-227ad0a8512b",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-15T17:48:32.721Z",
+  "updated": "2026-12-15T17:48:32.721Z",
+  "lastActivity": "2026-12-15T17:48:32.721Z",
+  "title": "Fix mobile and Watch live voice latency and barge-in",
+  "project": "specweave-umb"
+}
