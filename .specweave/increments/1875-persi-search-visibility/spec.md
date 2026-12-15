@@ -55,3 +55,7 @@ Keep the existing translated routes. Reuse the server-rendered Markdown, metadat
 ### T-03 Compare quality, verify production and prioritize acquisition
 
 - AC: AC-05 | Files: [.specweave/increments/1875-persi-search-visibility/reports] | Test: test -s .specweave/increments/1875-persi-search-visibility/reports/strategy.md && curl -fsS https://persi.dev/about/ | grep -q getpersi
+
+### T-05 Include the published English demo found outside the localized route table
+
+- AC: AC-02, AC-03, AC-04 | Files: [repositories/anton-abyzov/persi-site/src/app/(en)/demo/page.tsx, repositories/anton-abyzov/persi-site/src/app/sitemap.ts, repositories/anton-abyzov/persi-site/src/site/jsonld.ts, repositories/anton-abyzov/persi-site/src/i18n/locales/en.ts, repositories/anton-abyzov/persi-site/public/llms.txt, repositories/anton-abyzov/persi-site/tests/footer.test.ts, repositories/anton-abyzov/persi-site/scripts/check-seo.mjs] | Test: cd repositories/anton-abyzov/persi-site && BASE=http://localhost:45372 node scripts/check-seo.mjs
