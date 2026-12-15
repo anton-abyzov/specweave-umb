@@ -1,0 +1,12 @@
+{
+  "id": "1877-persi-starter-mods",
+  "uuid": "5b6d798f-3921-4e8c-96f8-9e0c21eabe88",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-15T01:14:56.719Z",
+  "updated": "2026-12-15T01:14:56.719Z",
+  "lastActivity": "2026-12-15T01:14:56.719Z",
+  "title": "Persi mods support and practical starter mods",
+  "project": "specweave-umb"
+}
