@@ -1,0 +1,8 @@
+{"t":"*","e":"status","by":"live-lead","at":"2026-12-15T01:10:07.280Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"live-lead","at":"2026-12-15T01:10:07.283Z","note":"session 01a27701-f6f1-77e2-b5a3-06ac9288938b"}
+{"t":"T-01","e":"claim","by":"live-lead","at":"2026-12-15T01:10:07.284Z"}
+{"t":"T-02","e":"claim","by":"live-lead","at":"2026-12-15T01:11:04.260Z"}
+{"t":"T-03","e":"claim","by":"live-lead","at":"2026-12-15T01:13:37.711Z"}
+{"t":"T-01","e":"done","by":"live-lead","at":"2026-12-15T01:18:19.062Z","evidence":"Offline resolver and AppKit session fixtures pass. Reproduced aliases, incomplete and negated speech, ambiguous controls and a correction. reports/local.log\nHEAD b89933d13"}
+{"t":"T-04","e":"claim","by":"live-lead","at":"2026-12-15T01:18:20.733Z"}
+{"t":"*","e":"note","by":"cli@AntonM5AXPROLED.lan","at":"2026-12-15T01:25:57.339Z","note":"renumbered from 1876-live-control-model-selection to 1878-live-control-model-selection"}
