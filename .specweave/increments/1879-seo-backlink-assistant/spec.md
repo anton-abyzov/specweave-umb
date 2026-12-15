@@ -44,3 +44,6 @@ Keep scripts outside the Next.js app and public assets. Use fixed curated source
 
 ### T-02 Run the live pilot and document the decision
 - AC: AC-04 | Files: .specweave/increments/1879-seo-backlink-assistant/reports/ | Test: node repositories/anton-abyzov/persi-site/scripts/backlinks.mjs --live
+
+### T-03 Validate the queue result types and live observations
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/persi-site/tests/backlinks.test.ts, repositories/anton-abyzov/persi-site/scripts/backlinks.mjs, repositories/anton-abyzov/persi-site/scripts/backlinks/inspect.mjs, repositories/anton-abyzov/persi-site/scripts/backlinks/requests.mjs, repositories/anton-abyzov/persi-site/scripts/backlinks/catalog.mjs, repositories/anton-abyzov/persi-site/README.md | Test: npm test -- tests/backlinks.test.ts
