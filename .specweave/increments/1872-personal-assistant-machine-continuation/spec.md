@@ -159,3 +159,6 @@ Use one atomic event batch and a deterministic receipt bound to the snapshot and
 
 ### T-34 Carry replies from verified provider retries without including the generated prompt
 - AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/personalContinuationVisibility.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/personalContinuationVisibility.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/personalContinuationVisibility.test.ts
+
+### T-35 Encode approval identities with the typed server codec
+- AC: AC-02, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/personalContinuationPeer.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/personalContinuationPeer.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/personalContinuationPeer.test.ts apps/server/src/project/PersonalContinuation.test.ts
