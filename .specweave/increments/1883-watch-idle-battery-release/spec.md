@@ -12,12 +12,12 @@ In: the watch live conversation, hands-free listening, reply playback, reply del
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Sound without words does not keep a live conversation open: the Mac closes it 2 minutes after the last words, answer or interrupt.
-- [ ] AC-02: With the wrist down and no words either way for 3 minutes, the watch ends the conversation itself, releases the microphone and says why. Raising the wrist restarts the count.
-- [ ] AC-03: With the wrist down and 10 seconds without traffic, the watch asks the phone at most twice a second. Speech, an interrupt, a raised wrist or hanging up ends that wait at once.
-- [ ] AC-04: The microphone never opens by itself, and heard words never send by themselves, unless the app is in front with the wrist raised.
-- [ ] AC-05: While a run streams its reply, the phone does not send each piece to the watch. The finished reply, approvals and problems still arrive.
-- [ ] AC-06: A reply that is replaced or cancelled closes its audio session, and a start answered after the person left does not open the microphone.
+- [x] AC-01: Sound without words does not keep a live conversation open: the Mac closes it 2 minutes after the last words, answer or interrupt.
+- [x] AC-02: With the wrist down and no words either way for 3 minutes, the watch ends the conversation itself, releases the microphone and says why. Raising the wrist restarts the count.
+- [x] AC-03: With the wrist down and 10 seconds without traffic, the watch asks the phone at most twice a second. Speech, an interrupt, a raised wrist or hanging up ends that wait at once.
+- [x] AC-04: The microphone never opens by itself, and heard words never send by themselves, unless the app is in front with the wrist raised.
+- [x] AC-05: While a run streams its reply, the phone does not send each piece to the watch. The finished reply, approvals and problems still arrive.
+- [x] AC-06: A reply that is replaced or cancelled closes its audio session, and a start answered after the person left does not open the microphone.
 
 ## Approach
 
