@@ -102,3 +102,4 @@
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-15T02:10:29.497Z","note":"The third review found stale authority after staging, expired management access, Markdown paths, lost retry replies and local iPhone draft links. T-31 through T-35 correct all five at bf6058f70d5011d42869eb766fed0d07e1ab5ebc. The server now rechecks the authenticated session and device. In-process HTTP and SQL tests cover revocation and recovery. An independent probe now blocks all three previously active local path cases."}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-15T02:20:06.637Z","note":"review by gpt-6.3-astra (openai) at bf6058f70d50: fix first · reports/reviews/review-gpt-6.3-astra-5.md"}
 {"t":"T-36","e":"claim","by":"pa-web","at":"2026-12-15T02:20:28.681Z"}
+{"t":"T-37","e":"claim","by":"pa-history","at":"2026-12-15T02:20:33.678Z"}
