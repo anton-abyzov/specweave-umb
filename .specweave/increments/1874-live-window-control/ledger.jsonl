@@ -31,3 +31,6 @@
 {"t":"T-14","e":"done","by":"live-lead","at":"2026-12-15T00:56:22.299Z","evidence":"342b7b82f. The Mac SDK declares kAXPopoverRole. Direct and nested sheet and popover checks share the same policy. Missing roles deny. All access, resolver, panel and desktop suites passed. reports/final-integration.log.\nHEAD 559f515eb"}
 {"t":"T-15","e":"claim","by":"live-lead","at":"2026-12-15T00:56:54.718Z"}
 {"t":"T-15","e":"done","by":"live-lead","at":"2026-12-15T00:57:44.694Z","evidence":"94d1ab844. Reproduced false warning before the fix. Confirmed disabled button stays silent, enabled synthetic click refused and stop still available. All three Swift suites and 37 desktop tests passed. reports/disabled-before.log and reports/round-3-integration.log.\nHEAD ad23a4224"}
+{"t":"*","e":"note","by":"live-lead","at":"2026-12-15T02:26:22.056Z","note":"review by gemini-4-neon (google) at 94d1ab84463d: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"live-lead","at":"2026-12-15T02:26:22.962Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"live-lead","at":"2026-12-15T02:26:22.964Z","status":"completed"}

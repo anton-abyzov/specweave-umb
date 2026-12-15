@@ -1,15 +1,18 @@
 {
   "id": "1874-live-window-control",
   "uuid": "eac709bf-7095-49cf-8cdf-82de1007e3b4",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-15T00:13:07.589Z",
-  "updated": "2026-12-15T00:57:44.694Z",
-  "lastActivity": "2026-12-15T00:57:44.694Z",
+  "updated": "2026-12-15T02:26:22.964Z",
+  "lastActivity": "2026-12-15T02:26:22.964Z",
   "title": "Guide and operate a Mac window by voice or text with a choice of models",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-15T02:26:22.962Z",
+  "approvedAt": "2026-12-15T02:26:22.964Z"
 }
