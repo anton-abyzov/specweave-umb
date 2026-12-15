@@ -7,3 +7,4 @@
 {"t":"T-02","e":"claim","by":"pa-server","at":"2026-12-15T00:21:33.710Z","line":"Importing confirmed assistant history and attachments into an idle topic"}
 {"t":"T-03","e":"claim","by":"pa-web","at":"2026-12-15T00:21:52.140Z","line":"Add Continue on to main and topic controls and copy editable portable drafts safely"}
 {"t":"T-07","e":"claim","by":"pa-server","at":"2026-12-15T00:22:55.874Z","line":"Using only credentials that are already current"}
+{"t":"T-08","e":"claim","by":"pa-web","at":"2026-12-15T00:23:33.292Z","line":"Protect the destination composer from racing edits with a create-only draft write"}
