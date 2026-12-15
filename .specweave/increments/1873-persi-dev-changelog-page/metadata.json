@@ -1,15 +1,18 @@
 {
   "id": "1873-persi-dev-changelog-page",
   "uuid": "5656cfae-706a-46de-97cb-e251117036e7",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-15T00:03:20.776Z",
-  "updated": "2026-12-15T02:00:55.326Z",
-  "lastActivity": "2026-12-15T02:00:55.326Z",
+  "updated": "2026-12-15T02:18:52.379Z",
+  "lastActivity": "2026-12-15T02:18:52.379Z",
   "title": "Persi changelog page on persi.dev",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/persi-site"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-15T02:18:52.377Z",
+  "approvedAt": "2026-12-15T02:18:52.379Z"
 }
