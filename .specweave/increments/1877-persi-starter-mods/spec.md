@@ -33,3 +33,6 @@ Defaulted to the 1627 demo set plus a timer to let people try a mod without shar
 
 ### T-03 Restore the catalog sandbox regression check
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-mods/verify-examples.mjs | Test: cd repositories/anton-abyzov/specwithcode && node scripts/studio-mods/verify-examples.mjs
+
+### T-04 Distinguish starter origin and verify packaged bytes
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mods/StudioMods.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mods/StudioMods.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/cli/mods.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/mods/StudioMods.test.ts
