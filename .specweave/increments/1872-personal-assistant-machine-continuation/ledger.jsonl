@@ -75,3 +75,4 @@
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-15T01:19:01.655Z","note":"review by gpt-6.3-astra (openai) at 1ec8240a7b2d: fix first · reports/reviews/review-gpt-6.3-astra-3.md"}
 {"t":"T-28","e":"claim","by":"pa-server","at":"2026-12-15T01:19:31.964Z","line":"Require reciprocal proof before export and bound all staged writes"}
 {"t":"T-29","e":"claim","by":"pa-web","at":"2026-12-15T01:19:41.381Z"}
+{"t":"T-30","e":"claim","by":"pa-history","at":"2026-12-15T01:19:47.921Z"}
