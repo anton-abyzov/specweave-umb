@@ -1,5 +1,5 @@
 {
-  "id": "1883-watch-idle-battery-release",
+  "id": "1887-watch-idle-battery-release",
   "uuid": "daf33e56-1f46-4c6d-b360-0410e83b1f53",
   "status": "completed",
   "type": "bug",
@@ -15,5 +15,8 @@
   ],
   "externalLinks": {},
   "readyForReviewAt": "2026-12-15T19:33:41.483Z",
-  "approvedAt": "2026-12-15T19:33:41.487Z"
+  "approvedAt": "2026-12-15T19:33:41.487Z",
+  "previousIds": [
+    "1883-watch-idle-battery-release"
+  ]
 }
