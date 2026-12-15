@@ -60,3 +60,7 @@ Match checkout origin and location inside the repository. Do not infer a link fr
 ### T-03 Keep the catalog, confirmed revision and listed machines current
 
 - AC: AC-02, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/LiveEngine.swift, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/OrchestratorSwitcher.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/OrchestratorSwitcher.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMachine.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMachine.test.ts | Test: swift test --package-path repositories/anton-abyzov/specwithcode/apps/ios/SWCKit --filter 'CoordinatorPickTests|LinkedProjectResolverTests|CoordinatorSettingsTests|LiveEngineTests|FleetSummariesTests|ShellSummariesTests|OrchestratorSwitcherChoiceTests' && cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/OrchestratorSwitcher.test.tsx apps/web/src/studio/projectCoordinatorMachine.test.ts apps/web/src/studio/projectDomain.test.ts apps/server/src/project/ProjectCoordinatorService.test.ts packages/shared/src/coordinatorDefault.test.ts
+
+### T-04 Explain machine choices and saving a coordinator model
+
+- AC: AC-02, AC-03, AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md

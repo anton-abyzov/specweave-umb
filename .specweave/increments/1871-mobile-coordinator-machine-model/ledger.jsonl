@@ -5,3 +5,4 @@
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-15T00:20:04.644Z","evidence":"85c7cfd1f. All 151 targeted web, server and shared tests passed. The production web build passed. The switcher test opens the linked group only after menu dismissal and never calls the saved-view handler.\nHEAD 5ae3c3dfe","line":"The machine menu opens a separate linked project without changing the default","link":"https://github.com/anton-abyzov/specwithcode/pull/1693"}
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T00:31:31.518Z","line":"Keep provider, project and machine updates in order"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-15T00:35:59.740Z","note":"review by gemini-4-neon (google) at 85c7cfd1f66c: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T00:39:57.304Z","line":"Document the coordinator menu, defaults and focused checks"}
