@@ -36,3 +36,6 @@ Defaulted to the 1627 demo set plus a timer to let people try a mod without shar
 
 ### T-04 Distinguish starter origin and verify packaged bytes
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mods/StudioMods.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mods/StudioMods.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/cli/mods.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/mods/StudioMods.test.ts
+
+### T-05 Remove obsolete Mods translations caught by independent review
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/de.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/es.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/fr.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ja.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ko.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/pt.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ru.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/zh.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/i18n/i18n.test.ts
