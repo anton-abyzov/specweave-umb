@@ -50,3 +50,4 @@
 {"t":"*","e":"note","by":"pa-web","at":"2026-12-15T00:54:57.574Z","note":"pa-web: T-18 complete. The draft now validates file signatures and keeps the machine action visible."}
 {"t":"T-22","e":"claim","by":"pa-web","at":"2026-12-15T00:56:35.163Z","line":"Bind the editable draft to the authorized copy and restore only the confirmed destination"}
 {"t":"T-23","e":"claim","by":"pa-server","at":"2026-12-15T00:57:12.631Z","line":"Bind portable drafts to the confirmation and report whether they arrived"}
+{"t":"T-21","e":"claim","by":"pa-history","at":"2026-12-15T00:57:20.232Z"}
