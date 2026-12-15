@@ -126,3 +126,7 @@ Use one atomic event batch and a deterministic receipt bound to the snapshot and
 
 ### T-24 Keep translations and menu behavior in sync with Continue on…
 - AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/hooks/useThreadActionMenu.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/de.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/es.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/fr.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ja.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ko.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/pt.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ru.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/zh.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/hooks/useThreadActionMenu.test.ts apps/web/src/i18n/i18n.test.ts
+
+### T-25 Count only assistant rows when validating the linked-machine drawer
+- AC: AC-01, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/UITests/OnePercyUITests.swift | Test: cd repositories/anton-abyzov/specwithcode && swiftc -parse apps/ios/UITests/OnePercyUITests.swift
+- **Dependencies**: T-09
