@@ -64,3 +64,7 @@ Match checkout origin and location inside the repository. Do not infer a link fr
 ### T-04 Explain machine choices and saving a coordinator model
 
 - AC: AC-02, AC-03, AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md
+
+### T-05 Keep the default and effort visible on the unfolded Duo
+
+- AC: AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/CoordinatorSheet.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/CoordinatorSettings.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/CoordinatorSettingsTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/LinkedProjectsUITests.swift, repositories/anton-abyzov/specwithcode/apps/ios/README.md
