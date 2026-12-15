@@ -1,12 +1,12 @@
 {
   "id": "1878-live-control-model-selection",
   "uuid": "71e78514-c24a-4f1c-b31f-63540888dfb6",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-15T01:09:00.073Z",
-  "updated": "2026-12-15T02:04:41.425Z",
-  "lastActivity": "2026-12-15T02:04:41.425Z",
+  "updated": "2026-12-15T02:21:39.077Z",
+  "lastActivity": "2026-12-15T02:21:39.077Z",
   "title": "Give Live Control fast local feedback and interchangeable model selection",
   "project": "specweave-umb",
   "repositories": [
@@ -14,5 +14,8 @@
   ],
   "previousIds": [
     "1876-live-control-model-selection"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-15T02:21:39.074Z",
+  "approvedAt": "2026-12-15T02:21:39.077Z"
 }
