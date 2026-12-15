@@ -82,4 +82,4 @@ Risk: the first pick may briefly show a machine as connecting while another is r
 
 ### T-05 Simulator evidence
 
-- AC: AC-01, AC-04 | Files: .specweave/increments/1884-mobile-persi-icon-machine-switcher/reports/evidence/
+- AC: AC-01, AC-04 | Files: .specweave/increments/1885-mobile-persi-icon-machine-switcher/reports/evidence/
