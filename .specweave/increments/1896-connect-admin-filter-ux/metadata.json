@@ -1,12 +1,15 @@
 {
   "id": "1896-connect-admin-filter-ux",
   "uuid": "ca3667fc-f3b5-4e9a-8337-7a29c749f0fb",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T17:09:24.955Z",
-  "updated": "2026-12-16T17:09:24.955Z",
-  "lastActivity": "2026-12-16T17:09:24.955Z",
+  "updated": "2026-12-16T17:31:00.933Z",
+  "lastActivity": "2026-12-16T17:31:00.933Z",
   "title": "Easier Accounts filtering in Connect admin",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
