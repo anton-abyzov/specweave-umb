@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"antigravity@mac","at":"2026-12-16T08:05:38.735Z","note":"review by gemini-4-neon (google) at 60d72d791877: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@mac","at":"2026-12-16T08:15:18.584Z","note":"review by gemini-4-neon (google) at 9288cda5773f: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@mac","at":"2026-12-16T08:16:34.372Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@mac","at":"2026-12-16T08:16:34.374Z","note":"session e4b0639a-a717-453c-8440-fd6c8fd4a9dd","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@mac","at":"2026-12-16T08:16:34.375Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@mac","at":"2026-12-16T08:16:34.376Z","evidence":"specwithcode a21dc371d ecf93aeb7 60d72d791; A/A small n=2 runs; held-out large idle+writer 6 pairs each, 0 errors (heldout-large-*/summary.json)\nHEAD 79537561a","model":"claude-opus-5-5[1m]"}
