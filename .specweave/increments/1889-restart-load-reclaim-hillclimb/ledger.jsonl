@@ -10,3 +10,5 @@
 {"t":"T-04","e":"skip","by":"claude@mac","at":"2026-12-16T08:16:37.080Z","note":"Reverted in c97a16fd4: warm thread +96 ms was flagged worse.","model":"claude-opus-5-5[1m]"}
 {"t":"T-05","e":"claim","by":"claude@mac","at":"2026-12-16T08:16:37.998Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-05","e":"done","by":"claude@mac","at":"2026-12-16T08:16:37.999Z","evidence":"specwithcode c7a86ea33 9288cda57; restore_reload_ok 0/8 -> 8/8 small, 0 px drift; vp test 3 files 77 tests pass\nHEAD 79537561a","model":"claude-opus-5-5[1m]"}
+{"t":"T-06","e":"claim","by":"claude@mac","at":"2026-12-16T08:16:38.925Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-06","e":"done","by":"claude@mac","at":"2026-12-16T08:16:38.926Z","evidence":"specwithcode 1b32d887b; handoff orphan root; reclaim +8.4 MB fixture, invariants ok; storageCleanup tests 47 pass\nHEAD 79537561a","model":"claude-opus-5-5[1m]"}
