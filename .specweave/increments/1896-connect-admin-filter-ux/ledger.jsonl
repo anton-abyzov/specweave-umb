@@ -8,3 +8,7 @@
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-16T17:31:06.625Z","evidence":"ConnectAdminSettings.test.tsx: quick filter one read, empty-state Clear, Escape; web 2289 tests passed\nHEAD 4ce4d41fd","model":"claude-opus-5-5[1m]"}
 {"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-16T17:31:08.689Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-16T17:31:08.690Z","evidence":".specweave/increments/1896-connect-admin-filter-ux/reports/screens/checks.txt: 60 headless checks OK at 390/700/1100 light+dark; harness in .specweave/increments/1896-connect-admin-filter-ux/reports/harness/\nHEAD 4ce4d41fd","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-16T17:38:47.283Z","note":"review by gemini-4-neon (google) at b772a642531f: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-16T17:46:57.702Z","note":"review by gemini-4-neon (google) at ddc86c09dafd: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-16T18:10:44.617Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-16T18:10:44.618Z","evidence":"PR #1726 merged 16d0831f09; review round 2 Verdict: ship (Gemini 4 Neon on Antigravity), round-2 findings fixed in a016e2a577; CI green after rerun of apt 403 flake\nHEAD 6064a3351","model":"claude-opus-5-5[1m]"}
