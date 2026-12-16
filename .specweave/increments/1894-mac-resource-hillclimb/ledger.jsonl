@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-16T14:49:43.713Z","status":"active"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-16T14:57:10.317Z","note":"session 01a27f52-840e-7b30-af7c-7889b9f749bd"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-16T14:57:10.318Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-16T14:57:10.319Z","evidence":"test -s /tmp/persi-af923321/live.txt → exit 0\nlog: .specweave/increments/1894-mac-resource-hillclimb/reports/task-T-01.txt\nHEAD 9fb660485"}
