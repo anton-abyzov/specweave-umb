@@ -6,3 +6,7 @@
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-16T14:57:20.943Z","evidence":"test -s /tmp/persi-af923321/pairs.json → exit 0\nlog: .specweave/increments/1894-mac-resource-hillclimb/reports/task-T-02.txt\nHEAD 9fb660485"}
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-16T14:57:32.848Z"}
 {"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-16T14:57:32.849Z","evidence":"node -e \"if (!require('/tmp/persi-af923321/core.json').passed) process.exit(1)\" → exit 0\nlog: .specweave/increments/1894-mac-resource-hillclimb/reports/task-T-03.txt\nHEAD 9fb660485"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-16T15:04:24.280Z","note":"review by gemini-4-neon (google) at b7286e2e0f9b: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-16T15:48:31.286Z","note":"review by gemini-4-neon (google) at b7286e2e0f9b: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-16T15:49:18.625Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-16T15:49:18.629Z","status":"completed"}

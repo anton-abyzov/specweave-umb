@@ -1,17 +1,19 @@
 {
   "id": "1894-mac-resource-hillclimb",
   "uuid": "89341880-9fec-4ca5-9627-95b3e322662d",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T14:48:13.717Z",
-  "updated": "2026-12-16T14:57:32.849Z",
-  "lastActivity": "2026-12-16T14:57:32.849Z",
+  "updated": "2026-12-16T15:49:18.629Z",
+  "lastActivity": "2026-12-16T15:49:18.629Z",
   "title": "Reduce Persi CPU and memory use on Mac",
   "project": "specweave-umb",
   "kind": "fix",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-16T15:49:18.625Z",
+  "approvedAt": "2026-12-16T15:49:18.629Z"
 }
