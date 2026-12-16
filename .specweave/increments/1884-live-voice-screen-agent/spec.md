@@ -271,3 +271,7 @@ Rejected: porting Freefall code (clean-room only, nothing copied), a Python brai
 ### T-37 Keep the voice practice test compatible with the web target
 
 - AC: AC-14, AC-20 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/LiveAgentSettings.test.tsx | Test: Reproduce TS2550 in the web package, run the practice check with focus during and after the open panel, and verify the same package typecheck without changing the ES2023 target or diagnostic baseline.
+
+### T-38 Keep Guide captions readable and settle interrupted voice practice
+
+- AC: AC-01, AC-08, AC-13, AC-14, AC-19, AC-20 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveInk.swift, repositories/anton-abyzov/specwithcode/native/live-control/LiveAgent.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AgentTests.swift, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/LiveAgentSession.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts | Test: Render a labelled point followed by a circle on both M5 display maps and check that the stroke leaves the caption readable. Verify hidden native Guide, takeover, Escape and Stop with local frames and event objects. Check permission request completion on termination, no successful result after cancellation, and practice during an exiting permission check. Use no microphone, visible window or model. Keep live criteria separate.
