@@ -1,16 +1,19 @@
 {
   "id": "1888-skill-studio-grader-loop",
   "uuid": "63ba3f9e-6e40-4687-bcc8-695f906cfadd",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T05:39:08.110Z",
-  "updated": "2026-12-16T05:57:24.391Z",
-  "lastActivity": "2026-12-16T05:57:24.391Z",
+  "updated": "2026-12-16T06:06:54.838Z",
+  "lastActivity": "2026-12-16T06:06:54.838Z",
   "title": "Skill Studio graders and bounded hill climbing",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/vskill"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-16T06:06:54.837Z",
+  "approvedAt": "2026-12-16T06:06:54.838Z"
 }

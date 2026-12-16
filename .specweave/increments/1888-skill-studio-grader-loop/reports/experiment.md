@@ -33,3 +33,7 @@ A user can reuse a holdout across runs or provide paraphrases. The experiment ch
 [Independent review](reviews/review-gemini-4-neon-2.md) cleared the seven design findings. A malformed second proposal can terminate an experiment and lose an earlier unsaved improvement. A non-JSON server error can look like a case-format problem. The local model name must be a bare model tag. Use Node 22. The merge establishes source availability only.
 
 The transport only evaluates text. A skill whose body mentions a shell command may pass preflight if it has no recognized tool declaration. The experiment cannot execute that command or establish that it worked. Only use this grader for textual contracts.
+
+## Closure
+
+The older shared checkout failed a timing assertion in the first completed verification. The merged revision passed the unmodified suite inside the Persi checks copy. For the final run, the owner command invoked the same npm test through Persi checks on the pinned merge commit. The [verification report](verify.md) records all four accepted criteria. The [post-verification review](reviews/review-gemini-4-neon-3.md) confirmed identical Git trees and upheld the ship verdict. SpecWeave completed the increment without external tracker sync. No coverage data was available. The optional skill specification check used the built-in nesting validator because skills-ref was unavailable.
