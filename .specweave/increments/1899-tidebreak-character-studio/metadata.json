@@ -1,13 +1,14 @@
 {
   "id": "1899-tidebreak-character-studio",
   "uuid": "f15cb19f-30af-4889-bbea-a52ca2616bc8",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T20:16:14.517Z",
-  "updated": "2026-12-16T20:16:14.517Z",
-  "lastActivity": "2026-12-16T20:16:14.517Z",
+  "updated": "2026-12-16T20:17:10.725Z",
+  "lastActivity": "2026-12-16T20:17:10.725Z",
   "title": "Tidebreak Run character studio and Unreal demo",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "externalLinks": {}
 }
