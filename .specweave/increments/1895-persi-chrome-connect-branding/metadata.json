@@ -1,0 +1,12 @@
+{
+  "id": "1895-persi-chrome-connect-branding",
+  "uuid": "ea04ac5c-bfc9-40da-ad11-484beddedb06",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-16T15:18:23.695Z",
+  "updated": "2026-12-16T15:18:23.695Z",
+  "lastActivity": "2026-12-16T15:18:23.695Z",
+  "title": "Use Persi across the Chrome extension and Connect",
+  "project": "specweave-umb"
+}
