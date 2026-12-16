@@ -1,0 +1,12 @@
+{
+  "id": "1898-persi-repository-rename",
+  "uuid": "2898a1ae-66be-4684-8c53-276a6429330b",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-16T17:20:53.451Z",
+  "updated": "2026-12-16T17:20:53.451Z",
+  "lastActivity": "2026-12-16T17:20:53.451Z",
+  "title": "Rename the app repository to anton-abyzov/persi",
+  "project": "specweave-umb"
+}
