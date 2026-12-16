@@ -267,3 +267,7 @@ Rejected: porting Freefall code (clean-room only, nothing copied), a Python brai
 ### T-36 Keep voice practice and the following session independent
 
 - AC: AC-01, AC-11, AC-14, AC-20 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/LiveAgentSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/LiveAgentSettings.test.tsx, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/LiveAgentSession.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts | Test: Close a helper before a pending permission reply and immediately start Hands. Verify the stale cleanup cannot cancel the replacement. Check that voice practice cannot replace Act permissions while open and that checking works again after it closes.
+
+### T-37 Keep the voice practice test compatible with the web target
+
+- AC: AC-14, AC-20 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/LiveAgentSettings.test.tsx | Test: Reproduce TS2550 in the web package, run the practice check with focus during and after the open panel, and verify the same package typecheck without changing the ES2023 target or diagnostic baseline.
