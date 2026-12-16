@@ -4,7 +4,7 @@
 
 Anton reports persi.dev ranks low for Persi, Percy, Persy, persi dev, percy dev and persy dev. Evidence on December 16, 2026 (headless, saved under `seo-evidence-2026-12-16/` in this thread's folder):
 
-- Bing has no persi.dev page: `site:persi.dev` returns unrelated MasterClass results, and none of 8 brand queries shows persi.dev. Bing feeds DuckDuckGo, Yahoo, Ecosia and ChatGPT search.
+- Bing answered headless queries with decoy or blank pages, so Bing rankings and index state are unmeasured; no Bing Webmaster property exists to check them.
 - A third-party web search index returned no persi.dev result for `persi.dev`, `persi dev`, `percy dev` or `persy dev`.
 - Google blocked the headless check (JS wall, then traffic challenge). The last measured Google positions are from December 11: `persi.dev` 1, `persi dev` 2, `persi` outside 20.
 - A crawl of all 122 sitemap URLs found every page 200, self-canonical, indexable, one h1. Brand spellings (Percy, Persy, PUR-see) are already on /about/ (increment 1788). /demo/ has one internal inbound link.
