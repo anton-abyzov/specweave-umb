@@ -34,4 +34,4 @@ Use offline fixtures and measure local code only. Do not attribute OS latency to
 
 ### T-03 Verify provider outcomes and publish limitations
 
-- AC: AC-03 | Files: reports/resources.md | Test: node -e "if (!require('.specweave/increments/1894-mac-resource-hillclimb/reports/evidence/matched.json').passed) process.exit(1)"
+- AC: AC-03 | Files: reports/resources.md | Test: node -e "if (!require('./.specweave/increments/1894-mac-resource-hillclimb/reports/evidence/matched.json').passed) process.exit(1)"
