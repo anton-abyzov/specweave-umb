@@ -349,3 +349,23 @@ Rejected: porting Freefall code (clean-room only, nothing copied), a Python brai
 ### T-56 Restore a reopened Mac preview and confirm visible search results
 
 - AC: AC-01, AC-04, AC-08, AC-12, AC-17 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.mjs, repositories/anton-abyzov/specwithcode/apps/desktop/scripts/dev-electron.mjs, repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.test.mjs, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgentLoop.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts
+
+### T-57 Retire a previous Mac preview before restarting and recognize installed apps consistently
+
+- AC: AC-01, AC-04, AC-08, AC-12, AC-17, AC-18 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.mjs, repositories/anton-abyzov/specwithcode/apps/desktop/scripts/dev-electron.mjs, repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.test.mjs, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/LiveAgentSession.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts, repositories/anton-abyzov/specwithcode/native/live-control/LiveInput.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AgentTests.swift
+
+### T-58 Verify window arrangement inside disposable bundled Mac fixtures
+
+- AC: AC-01, AC-04, AC-08, AC-12, AC-18 | Files: repositories/anton-abyzov/specwithcode/native/live-control/tests/check.sh, repositories/anton-abyzov/specwithcode/native/live-control/tests/AgentTests.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AgentFixtureApp.swift
+
+### T-59 Consume a Mac restart request even if it predates the watcher
+
+- AC: AC-01, AC-14, AC-17 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.mjs, repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.test.mjs
+
+### T-60 Verify the exact app macOS opened and diagnose unavailable test frames
+
+- AC: AC-01, AC-04, AC-08, AC-12, AC-14, AC-18 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveInput.swift, repositories/anton-abyzov/specwithcode/native/live-control/LiveAgent.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AgentTests.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/check.sh, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/protocol.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/fixtures.json, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgentLoop.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/scripts/dev-electron.mjs
+
+### T-61 Measure native frame availability and test invalid preview state
+
+- AC: AC-01, AC-08, AC-12, AC-14, AC-17 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.mjs, repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.test.mjs, repositories/anton-abyzov/specwithcode/native/live-control/LiveCapture.swift
