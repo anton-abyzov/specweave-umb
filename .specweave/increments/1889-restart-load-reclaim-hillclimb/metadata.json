@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T06:08:09.883Z",
-  "updated": "2026-12-16T08:16:36.238Z",
-  "lastActivity": "2026-12-16T08:16:36.238Z",
+  "updated": "2026-12-16T08:16:37.080Z",
+  "lastActivity": "2026-12-16T08:16:37.080Z",
   "title": "Hill-climb Persi restart, update, load time and disk reclaim",
   "project": "specweave-umb",
   "kind": "feature"
