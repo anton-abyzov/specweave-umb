@@ -5,10 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T06:18:42.839Z",
-  "updated": "2026-12-16T06:19:43.589Z",
-  "lastActivity": "2026-12-16T06:19:43.589Z",
+  "updated": "2026-12-16T06:36:35.939Z",
+  "lastActivity": "2026-12-16T06:36:35.939Z",
   "title": "Core workflow regression graders and evals",
   "project": "specweave-umb",
   "kind": "feature",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
