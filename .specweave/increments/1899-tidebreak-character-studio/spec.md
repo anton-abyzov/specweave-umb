@@ -33,3 +33,9 @@ Use MLX locally. Preserve skeleton and interaction contracts. Test an opt-in pre
 
 ### T-03 Engine and skill
 - AC: AC-03 | Files: tidebreak-run/skills/character-studio/SKILL.md, .specweave/increments/1899-tidebreak-character-studio/reports/unreal.md | Test: test -s .specweave/increments/1899-tidebreak-character-studio/reports/unreal.md
+
+## Local preview release hold
+
+The studio preview lives in the local game checkout. The normal build and portable packager copy its public folder. Keep this checkout out of release and portable publication until the studio is removed from those outputs or approved for distribution after testing. No production deployment or public source update is part of this study.
+
+The source archive and recordings stay local. The browser workflow is a prototype. Humanoit authoring, Unreal playback and final broadcast coverage remain open.
