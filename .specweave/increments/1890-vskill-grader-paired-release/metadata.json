@@ -1,0 +1,12 @@
+{
+  "id": "1890-vskill-grader-paired-release",
+  "uuid": "eac1723b-33c7-45c4-ae21-a3ddd5e7bf0c",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-16T06:13:29.230Z",
+  "updated": "2026-12-16T06:13:29.230Z",
+  "lastActivity": "2026-12-16T06:13:29.230Z",
+  "title": "Ship the vskill grader and update fleet installs",
+  "project": "specweave-umb"
+}
