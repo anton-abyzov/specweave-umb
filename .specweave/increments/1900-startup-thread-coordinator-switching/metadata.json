@@ -1,12 +1,14 @@
 {
   "id": "1900-startup-thread-coordinator-switching",
   "uuid": "714452f1-3cf6-4d09-9f5b-fe79ffe28a69",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T23:23:41.398Z",
-  "updated": "2026-12-16T23:23:41.398Z",
-  "lastActivity": "2026-12-16T23:23:41.398Z",
+  "updated": "2026-12-16T23:32:52.228Z",
+  "lastActivity": "2026-12-16T23:32:52.228Z",
   "title": "Speed up Persi startup and switching between threads and coordinators",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "externalLinks": {}
 }
