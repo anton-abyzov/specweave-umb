@@ -31,3 +31,7 @@ In Persi run the existing grader in fresh processes. Keep every independent work
 
 ### T-02 Measure and display Skill Studio trials
 - AC: AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/vskill/src/eval/experiment.ts, repositories/anton-abyzov/vskill/src/eval-server/__tests__/experiment.test.ts, repositories/anton-abyzov/vskill/src/eval-ui/src/pages/workspace/Experiment.tsx, repositories/anton-abyzov/vskill/README.md | Test: npx vitest run src/eval-server/__tests__/experiment.test.ts
+
+## Design review decisions
+
+Count trial scores and mixed cases separately. Reuse each incumbent only for identical frozen rows, trial seeds and settings. Trial matching reduces sampling variation but cannot ensure deterministic inference. Stop without a candidate on any mixed case, loss, tie or incomplete run. Require stable original holdout and a perfect, strictly better finalist. Keep the ten-minute deadline. Enforce the per-plan generation limit before calls, excluding model inspection and separate drafting. Record attempted calls, partial usage, plan, completed trials and incomplete counts even on model failures. Export only numeric grades and fixed labels on user action. Exclude skill, prompts, answers, outputs and raw errors. The core runner emits one combined summary, fails closed on malformed or missing evidence and always uploads its score artifact after an attempted run.
