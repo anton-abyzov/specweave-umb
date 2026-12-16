@@ -1,0 +1,12 @@
+{
+  "id": "1889-restart-load-reclaim-hillclimb",
+  "uuid": "f8f8a996-6e07-463c-9b75-837d4fe28741",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-16T06:08:09.883Z",
+  "updated": "2026-12-16T06:08:09.883Z",
+  "lastActivity": "2026-12-16T06:08:09.883Z",
+  "title": "Hill-climb Persi restart, update, load time and disk reclaim",
+  "project": "specweave-umb"
+}
