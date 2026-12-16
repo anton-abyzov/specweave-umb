@@ -1,0 +1,12 @@
+{
+  "id": "1892-repeated-evaluation-trials-noise-aware",
+  "uuid": "b29e0fdc-4b62-4c87-bbc4-6f7547a7d056",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-16T07:20:30.518Z",
+  "updated": "2026-12-16T07:20:30.518Z",
+  "lastActivity": "2026-12-16T07:20:30.518Z",
+  "title": "Repeated evaluation trials and noise-aware grading",
+  "project": "specweave-umb"
+}
