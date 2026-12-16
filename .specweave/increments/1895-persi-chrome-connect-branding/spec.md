@@ -10,8 +10,8 @@ Chrome, app and phone copy, translations, help, packaging and listing sources. P
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The packaged extension, action, popup, pairing and listing say Persi. Identify how old installations receive changes.
-- [ ] AC-02: App and Connect copy use Persi and existing pairing and account compatibility checks pass.
+- [x] AC-01: The packaged extension, action, popup, pairing and listing say Persi. Identify how old installations receive changes.
+- [x] AC-02: App and Connect copy use Persi and existing pairing and account compatibility checks pass.
 
 ## Approach
 
