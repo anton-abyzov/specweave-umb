@@ -38,7 +38,7 @@ Review the version and changelog PR, merge on green checks, then run the paired 
 - AC: AC-01 | Files: repositories/anton-abyzov/vskill/package.json, repositories/anton-abyzov/vskill/package-lock.json, repositories/anton-abyzov/vskill/CHANGELOG.md | Test: bash scripts/release/release.sh verify vskill-npm --version 1.2.25
 
 ### T-02 Verify the signed desktop release
-- AC: AC-02 | Files: .specweave/increments/1890-vskill-grader-paired-release/reports/distribution.md | Test: bash scripts/release/release.sh verify vskill-desktop --version 1.0.78
+- AC: AC-02 | Files: .specweave/increments/1891-vskill-grader-paired-release/reports/distribution.md | Test: bash scripts/release/release.sh verify vskill-desktop --version 1.0.78
 
 ### T-03 Update the fleet installer
 - AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/fleetSkills.ts | Test: grep -F 'FLEET_VSKILL_VERSION = "1.2.25"' repositories/anton-abyzov/specwithcode/apps/server/src/fleet/fleetSkills.ts

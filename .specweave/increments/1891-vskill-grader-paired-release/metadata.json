@@ -1,5 +1,5 @@
 {
-  "id": "1890-vskill-grader-paired-release",
+  "id": "1891-vskill-grader-paired-release",
   "uuid": "eac1723b-33c7-45c4-ae21-a3ddd5e7bf0c",
   "status": "active",
   "type": "feature",
@@ -12,5 +12,8 @@
   "repositories": [
     "repositories/anton-abyzov/specwithcode",
     "repositories/anton-abyzov/vskill"
+  ],
+  "previousIds": [
+    "1890-vskill-grader-paired-release"
   ]
 }
