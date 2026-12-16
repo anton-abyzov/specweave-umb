@@ -6,3 +6,5 @@
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-16T17:56:58.602Z","evidence":"reports/old-clients.md: tested against a really renamed repository, installed Windows and Linux apps not run\nHEAD f5199099e","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-16T18:52:25.724Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-16T18:52:25.726Z","evidence":"test \"$(gh api repos/anton-abyzov/persi --jq .id)\" = 1434606433 → exit 0\nlog: .specweave/increments/1898-persi-repository-rename/reports/task-T-03.txt\nHEAD f5199099e","line":"Repository renamed, old addresses answer 200","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-16T19:04:32.681Z","note":"review by gemini-4-neon (google) at 7381e8ba37c6: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-16T19:08:46.949Z","note":"review by gemini-4-neon (google) at be781a5a30e5: ship · reports/reviews/review-gemini-4-neon-3.md"}

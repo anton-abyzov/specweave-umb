@@ -904,7 +904,7 @@ check "downloads: a page that states no version fails" "fail|$DL_PAGE states no 
 serve "$DL_PAGE" 200 "$(page 2.0.0 2.0.0)"
 r="$(STUB_RELEASE_VIEW="" run_dl)"
 check "downloads: a release that cannot be read fails" "fail|cannot read release v2.0.0 of $DL_REPO" "$(dl_row baked)|$(dl_detail baked)"
-check "downloads: the studio track checks the latest link and the website" "download_latest true|site_latest_link true|site_release false" \
+check "downloads: the studio track checks the latest link and both websites" "download_latest true|site_latest_link true|site_latest_link true|site_release false" \
   "$(jq -r '.tracks.studio.verify[] | select(.kind == "download_latest" or .kind == "site_latest_link" or .kind == "site_release") | "\(.kind) \(.blocking != false)"' "$REPO_ROOT/.specweave/release/manifest.json" | paste -sd'|' -)"
 
 # ---- ship from origin: a track with run_script_from=origin reads its version
