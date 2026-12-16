@@ -24,7 +24,7 @@ Prints:
       "$C" db query "SELECT t.thread_id t, default_provider p, json_extract(je.value,'$.number') n,
         json_extract(je.value,'$.snapshot.mergedAt') m FROM orchestration_v2_projection_threads t,
         json_each(json_extract(t.payload_json,'$.pullRequests')) je
-        WHERE json_extract(je.value,'$.repository')='anton-abyzov/specwithcode'" > <machine>.jsonl
+        WHERE json_extract(je.value,'$.repository') IN ('anton-abyzov/specwithcode','anton-abyzov/persi')" > <machine>.jsonl
     This is a floor: deleted threads, machines you did not pass, and history older than a
     machine's records are missing. Say "at least" in the copy.
 Then edit docs-site/src/components/code/BuiltWithItself.tsx, src/pages/code.tsx,
@@ -37,7 +37,7 @@ umb = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 subprocess.run(["git", "-C", umb, "fetch", "-q", "origin", "main"], check=True)
 tar = subprocess.run(["git", "-C", umb, "archive", "origin/main", ".specweave/increments"], check=True, capture_output=True).stdout
-app = re.compile(r"anton-abyzov/specwithcode|apps/(server|web|desktop|mobile|ios|android)/")
+app = re.compile(r"anton-abyzov/(?:specwithcode|persi)(?![\w-])|apps/(server|web|desktop|mobile|ios|android)/")
 folders = collections.defaultdict(dict)
 with tarfile.open(fileobj=io.BytesIO(tar)) as t:
     for m in t.getmembers():
@@ -65,7 +65,7 @@ for path, f in folders.items():
         by_slug[slug] = status
 print(f"specs: {len(by_slug)} ({sum(s == 'completed' for s in by_slug.values())} completed)")
 
-out = subprocess.run(["gh", "pr", "list", "-R", "anton-abyzov/specwithcode", "--state", "merged", "--limit", "10000",
+out = subprocess.run(["gh", "pr", "list", "-R", "anton-abyzov/persi", "--state", "merged", "--limit", "10000",
                       "--json", "number,mergedAt,headRefName"], check=True, capture_output=True, text=True).stdout
 BASE_END = "2026-11-07"
 base = start <= BASE_END

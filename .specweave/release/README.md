@@ -24,7 +24,7 @@ Tracks and their scripts (each script supports `--dry-run`):
 | vskill-npm | anton-abyzov/vskill | `bash scripts/release/release-npm.sh [<v>]` |
 | vskill-desktop | anton-abyzov/vskill | `bash scripts/release/release-desktop.sh [<v>]`: tag `desktop-v<next>` on green main, no bump PR |
 | platform | anton-abyzov/vskill-platform (private) | `bash scripts/release.sh [--sha X] [--migrate\|--no-migrate]` |
-| studio | anton-abyzov/specwithcode | Nothing after a merge: `main` is released by itself every 6 hours. `bash scripts/release/request-release.sh --by "<who asks>"` only prints the next window. For an urgent fix, `bash scripts/release/request-release.sh --by "<who asks>" --urgent "<reason>" [--wait]` (from the umbrella: `release.sh ship studio -- --by "<who asks>" --urgent "<reason>" --wait`) asks Release macOS for a release now; the workflow picks the version and ends green when main is already released. Never pass or compute a version; continue a failed one with `gh workflow run release-macos.yml -R anton-abyzov/specwithcode -f version=X.Y.Z -f resume=true` |
+| studio | anton-abyzov/persi | Nothing after a merge: `main` is released by itself every 6 hours. `bash scripts/release/request-release.sh --by "<who asks>"` only prints the next window. For an urgent fix, `bash scripts/release/request-release.sh --by "<who asks>" --urgent "<reason>" [--wait]` (from the umbrella: `release.sh ship studio -- --by "<who asks>" --urgent "<reason>" --wait`) asks Release macOS for a release now; the workflow picks the version and ends green when main is already released. Never pass or compute a version; continue a failed one with `gh workflow run release-macos.yml -R anton-abyzov/persi -f version=X.Y.Z -f resume=true` |
 
 ## Policy
 
@@ -61,7 +61,7 @@ For long waits, start the command in the background and watch its output instead
 
 ```bash
 python3 scripts/release/timing.py ingest --gh anton-abyzov/vskill 38918885879 --cache-log
-python3 scripts/release/timing.py record --repo anton-abyzov/specwithcode --step "server suite" --seconds 1385 --kind suite
+python3 scripts/release/timing.py record --repo anton-abyzov/persi --step "server suite" --seconds 1385 --kind suite
 python3 scripts/release/timing.py check                      # exit 2 when something regressed
 python3 scripts/release/timing.py scan-ci repositories/anton-abyzov/*   # workflow lint
 python3 scripts/release/timing.py --self-test
