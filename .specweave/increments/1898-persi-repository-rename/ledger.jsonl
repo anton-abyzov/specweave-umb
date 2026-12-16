@@ -1,0 +1,4 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-16T17:51:28.741Z","note":"review by gemini-4-neon (google) at fce9853af452: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-16T17:56:57.965Z","note":"session c56735a4-545b-4e5f-ac4a-d081e3b0e009","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-16T17:56:57.966Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-16T17:56:57.967Z","evidence":"PR 1727 merged as 8fd43d7686; required CI green on fce9853af4; Gemini 4 Neon verdict ship; release self-test 148 of 149 locally under GITHUB_REPOSITORY=anton-abyzov/persi (the miss: checkout changed during the run)\nHEAD f5199099e","link":"https://github.com/anton-abyzov/specwithcode/pull/1727","model":"claude-fable-5-2[1m]"}

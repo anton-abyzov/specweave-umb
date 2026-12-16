@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T17:20:53.451Z",
-  "updated": "2026-12-16T17:20:53.451Z",
-  "lastActivity": "2026-12-16T17:20:53.451Z",
+  "updated": "2026-12-16T17:56:57.967Z",
+  "lastActivity": "2026-12-16T17:56:57.967Z",
   "title": "Rename the app repository to anton-abyzov/persi",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
