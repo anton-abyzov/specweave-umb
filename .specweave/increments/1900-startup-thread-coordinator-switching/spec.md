@@ -10,9 +10,9 @@ Measure comparable isolated production bundles and improve the measured hot path
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Record per-machine coverage, build, load and profile context with at least three comparable trials on accessible hosts or explicit gaps.
-- [ ] AC-02: Measure fresh and warm readiness plus correct editable thread and coordinator destinations. Preserve drafts and route state.
-- [ ] AC-03: Demonstrate a repeatable improvement on matched trials and an untouched workload, report regressions and pass focused checks.
+- [x] AC-01: Record per-machine coverage, build, load and profile context with at least three comparable trials on accessible hosts or explicit gaps.
+- [x] AC-02: Measure fresh and warm readiness plus correct editable thread and coordinator destinations. Preserve drafts and route state.
+- [x] AC-03: Demonstrate a repeatable improvement on matched trials and an untouched workload, report regressions and pass focused checks.
 
 ## Approach
 
