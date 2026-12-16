@@ -12,3 +12,5 @@
 {"t":"T-05","e":"done","by":"claude@mac","at":"2026-12-16T08:16:37.999Z","evidence":"specwithcode c7a86ea33 9288cda57; restore_reload_ok 0/8 -> 8/8 small, 0 px drift; vp test 3 files 77 tests pass\nHEAD 79537561a","model":"claude-opus-5-5[1m]"}
 {"t":"T-06","e":"claim","by":"claude@mac","at":"2026-12-16T08:16:38.925Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-06","e":"done","by":"claude@mac","at":"2026-12-16T08:16:38.926Z","evidence":"specwithcode 1b32d887b; handoff orphan root; reclaim +8.4 MB fixture, invariants ok; storageCleanup tests 47 pass\nHEAD 79537561a","model":"claude-opus-5-5[1m]"}
+{"t":"T-07","e":"claim","by":"claude@mac","at":"2026-12-16T08:16:39.882Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-07","e":"done","by":"claude@mac","at":"2026-12-16T08:16:39.883Z","evidence":"specwithcode 186e5af07 9288cda57 af6643cf7; drafts in protected backup-excluded file, ComposerDraftTests (7) in iOS CI filter; iOS reading anchor not implemented (proof limit); not compiled locally (no Xcode)\nHEAD 79537561a","model":"claude-opus-5-5[1m]"}
