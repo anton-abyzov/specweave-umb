@@ -1,12 +1,12 @@
 {
   "id": "1892-repeated-evaluation-trials-noise-aware",
   "uuid": "b29e0fdc-4b62-4c87-bbc4-6f7547a7d056",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T07:20:30.518Z",
-  "updated": "2026-12-16T07:59:35.829Z",
-  "lastActivity": "2026-12-16T07:59:35.829Z",
+  "updated": "2026-12-16T08:04:51.722Z",
+  "lastActivity": "2026-12-16T08:04:51.722Z",
   "title": "Repeated evaluation trials and noise-aware grading",
   "project": "specweave-umb",
   "kind": "feature",
@@ -14,5 +14,7 @@
   "repositories": [
     "repositories/anton-abyzov/specwithcode",
     "repositories/anton-abyzov/vskill"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-16T08:04:51.713Z",
+  "approvedAt": "2026-12-16T08:04:51.722Z"
 }
