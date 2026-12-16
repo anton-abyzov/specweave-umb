@@ -1,0 +1,12 @@
+{
+  "id": "1888-skill-studio-grader-loop",
+  "uuid": "63ba3f9e-6e40-4687-bcc8-695f906cfadd",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-16T05:39:08.110Z",
+  "updated": "2026-12-16T05:39:08.110Z",
+  "lastActivity": "2026-12-16T05:39:08.110Z",
+  "title": "Skill Studio graders and bounded hill climbing",
+  "project": "specweave-umb"
+}
