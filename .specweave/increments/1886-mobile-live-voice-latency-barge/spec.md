@@ -25,20 +25,34 @@ Out: WebRTC from the phone direct to OpenAI (Skydive's shape). It needs a third-
 
 ## Acceptance Criteria
 
-- [ ] AC-01: With no engine ever chosen, a turn runs on GPT-Live when the voice machine reports it ready, and on built-in silently otherwise. An explicit Built-in choice stays built-in.
-- [ ] AC-02: With GPT-Live wanted and the status read unanswered within 2.5 s, the phone sends `liveStart` anyway instead of falling back; a machine that answers "not ready" still falls back with its notice.
-- [ ] AC-03: A tap on Talk while a live reply plays stops the reply and keeps the session listening; a tap while nothing plays ends it. The Watch live screen has an Interrupt button that does the same while Persi speaks. A tap during a built-in reply stops the speaker before any wait.
-- [ ] AC-04: After a local or service flush the phone plays no answer audio until the Mac confirms the interrupt (`interrupted`) or 1.2 s pass; the interrupt leaves ahead of queued audio and does not wait for a send in flight.
-- [ ] AC-05: Speaking over a reply triggers with 120 ms of speech inside a 200 ms window, and the detector fires again for a second interruption in the same reply.
-- [ ] AC-06: On an interrupt (from the phone, or speech the service heard while answer audio was still playing) the Mac drops queued audio and keeps dropping the model's output until it has been quiet for 400 ms or the person's new words were heard and a new answer starts, at most 8 s, and tells the phone `interrupted`. An older phone ignores the new message.
-- [ ] AC-07: A new live start does not wait for the previous session's close; the old session is dropped at once.
+Each outcome includes every check listed beneath it. Original IDs identify checks cited in the implementation and review.
+
+- [ ] AC-01: Talk captures speech from the tap, respects the selected engine and starts promptly even if the computer is slow to report readiness.
+  - `AC-01` With no engine ever chosen, a turn runs on GPT-Live when the voice machine reports it ready, and on built-in silently otherwise. An explicit Built-in choice stays built-in.
+  - `AC-02` With GPT-Live wanted and the status read unanswered within 2.5 s, the phone sends `liveStart` anyway instead of falling back; a machine that answers "not ready" still falls back with its notice.
+  - `AC-11` On the phone the microphone opens at the tap. Words said while the session opens are sent, in order, once it is open; a session that fails to open closes the microphone.
+
+- [ ] AC-03: On the phone and Watch, users can stop a reply without hearing stale audio. Voice interruption works again during the same reply.
+  - `AC-03` A tap on Talk while a live reply plays stops the reply and keeps the session listening; a tap while nothing plays ends it. The Watch live screen has an Interrupt button that does the same while Persi speaks. A tap during a built-in reply stops the speaker before any wait.
+  - `AC-04` After a local or service flush the phone plays no answer audio until the Mac confirms the interrupt (`interrupted`) or 1.2 s pass; the interrupt leaves ahead of queued audio and does not wait for a send in flight.
+  - `AC-05` Speaking over a reply triggers with 120 ms of speech inside a 200 ms window, and the detector fires again for a second interruption in the same reply.
+
+- [ ] AC-06: The Mac discards interrupted speech, accepts the next answer and starts a new session without waiting for the previous one to close.
+  - `AC-06` On an interrupt (from the phone, or speech the service heard while answer audio was still playing) the Mac drops queued audio and keeps dropping the model's output until it has been quiet for 400 ms or the person's new words were heard and a new answer starts, at most 8 s, and tells the phone `interrupted`. An older phone ignores the new message.
+  - `AC-07` A new live start does not wait for the previous session's close; the old session is dropped at once.
+
 - [ ] AC-08: The live model answers greetings, small talk and general questions itself and delegates only what needs the person's projects, mail, calendar or work. When Persi is busy and the request is queued, the model is told to say so.
-- [ ] AC-09: The phone logs each turn's path (live or built-in and why), the voice id sent, tap to listening, tap to first audio and interrupt to silence, in milliseconds, with no speech content.
+
+- [ ] AC-09: Users can select a voice from Talk and tell which voice answered. Private diagnostics identify the route and timings without storing speech.
+  - `AC-09` The phone logs each turn's path (live or built-in and why), the voice id sent, tap to listening, tap to first audio and interrupt to silence, in milliseconds, with no speech content.
+  - `AC-13` The chosen voice is one tap from Talk. With an ElevenLabs voice chosen, the phone prefers a ready computer that offers it. When a session spoke in another voice, the phone shows which, logs it and records it in the turn trace.
+
 - [ ] AC-10: AntonDuo runs the merged build with GPT-Live and Sarah selected; iPhoneA and the Watch run the same build. The report names version, build and commit, and what was not measured on a device.
-- [ ] AC-11: On the phone the microphone opens at the tap. Words said while the session opens are sent, in order, once it is open; a session that fails to open closes the microphone.
-- [ ] AC-12: A session start never waits on ElevenLabs for the voice list: an old list answers at once and is refreshed beside the call. The first clause of an answer is sent to ElevenLabs after 45 characters, not 90.
-- [ ] AC-13: The chosen voice is one tap from Talk. With an ElevenLabs voice chosen, the phone prefers a ready computer that offers it. When a session spoke in another voice, the phone shows which, logs it and records it in the turn trace.
-- [ ] AC-14: Text read aloud carries no markdown marks, and a voice message is shown as the words that were said, without the note for the agent.
+
+- [ ] AC-12: Speech starts without waiting for the voice list and reads the answer naturally, without formatting or internal instructions.
+  - `AC-12` A session start never waits on ElevenLabs for the voice list: an old list answers at once and is refreshed beside the call. The first clause of an answer is sent to ElevenLabs after 45 characters, not 90.
+  - `AC-14` Text read aloud carries no markdown marks, and a voice message is shown as the words that were said, without the note for the agent.
+
 - [ ] AC-15: On the Watch a dimmed screen does not pause the live link, and the reply is not cut by the Watch's own speaker: level interrupts need headphones; the Interrupt button and the computer hearing speech remain.
 
 ## Approach
@@ -79,16 +93,16 @@ Risks: device behaviour of echo cancellation and the detector is not measured he
 ## Tasks
 
 ### T-01 Phone: engine default, start path and turn log
-- AC: AC-01, AC-02, AC-09 | Files: apps/ios/SWCKit/Sources/SWCVoice/VoiceSettings.swift, apps/ios/SWCKit/Sources/SWCFeatures/Support/VoiceTalk.swift, apps/ios/SWCKit/Tests/SWCFeaturesTests/VoiceTalkTests.swift, apps/ios/SWCKit/Tests/SWCVoiceTests/VoiceSettingsStoreTests.swift | Test: swift test --package-path apps/ios/SWCKit --filter VoiceTalk
+- AC: AC-01, AC-09 | Files: apps/ios/SWCKit/Sources/SWCVoice/VoiceSettings.swift, apps/ios/SWCKit/Sources/SWCFeatures/Support/VoiceTalk.swift, apps/ios/SWCKit/Tests/SWCFeaturesTests/VoiceTalkTests.swift, apps/ios/SWCKit/Tests/SWCVoiceTests/VoiceSettingsStoreTests.swift | Test: swift test --package-path apps/ios/SWCKit --filter VoiceTalk
 
 ### T-02 Phone and Watch: interruption
-- AC: AC-03, AC-04, AC-05 | Files: apps/ios/SWCKit/Sources/SWCLiveAudio, apps/ios/SWCKit/Sources/SWCVoice/LiveEngine/RpcLiveRelayChannel.swift, apps/ios/SWCKit/Sources/SWCWire/Voice.swift, apps/ios/Watch/WatchLiveView.swift, apps/ios/SWCKit/Tests | Test: swift test --package-path apps/ios/SWCKit --filter Live
+- AC: AC-03 | Files: apps/ios/SWCKit/Sources/SWCLiveAudio, apps/ios/SWCKit/Sources/SWCVoice/LiveEngine/RpcLiveRelayChannel.swift, apps/ios/SWCKit/Sources/SWCWire/Voice.swift, apps/ios/Watch/WatchLiveView.swift, apps/ios/SWCKit/Tests | Test: swift test --package-path apps/ios/SWCKit --filter Live
 
 ### T-03 Mac bridge: interrupt, start and delegation
-- AC: AC-06, AC-07, AC-08 | Files: apps/server/src/voice/live, packages/contracts/src/voice.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/voice/live
+- AC: AC-06, AC-08 | Files: apps/server/src/voice/live, packages/contracts/src/voice.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/voice/live
 
 ### T-05 Speed, voice choice and spoken text
-- AC: AC-11, AC-12, AC-13, AC-14, AC-15 | Files: apps/ios/SWCKit/Sources/SWCLiveAudio/LiveTurn.swift, apps/ios/SWCKit/Sources/SWCLiveAudio/RelayLiveTransport.swift, apps/ios/SWCKit/Sources/SWCFeatures/Support/VoiceTalk.swift, apps/ios/SWCKit/Sources/SWCFeatures/Drawer/DrawerView.swift, apps/ios/SWCKit/Sources/SWCWatchCore/VoiceText.swift, apps/ios/SWCKit/Sources/SWCSync/RoutedMessageDisplay.swift, apps/ios/Watch/WatchLiveView.swift, apps/server/src/voice/live/liveVoices.ts, apps/server/src/voice/live/elevenLabsSpeaker.ts | Test: swift test --package-path apps/ios/SWCKit --filter "LiveInterruptTests|VoiceTalk|VoiceTextTests"
+- AC: AC-01, AC-12, AC-09, AC-15 | Files: apps/ios/SWCKit/Sources/SWCLiveAudio/LiveTurn.swift, apps/ios/SWCKit/Sources/SWCLiveAudio/RelayLiveTransport.swift, apps/ios/SWCKit/Sources/SWCFeatures/Support/VoiceTalk.swift, apps/ios/SWCKit/Sources/SWCFeatures/Drawer/DrawerView.swift, apps/ios/SWCKit/Sources/SWCWatchCore/VoiceText.swift, apps/ios/SWCKit/Sources/SWCSync/RoutedMessageDisplay.swift, apps/ios/Watch/WatchLiveView.swift, apps/server/src/voice/live/liveVoices.ts, apps/server/src/voice/live/elevenLabsSpeaker.ts | Test: swift test --package-path apps/ios/SWCKit --filter "LiveInterruptTests|VoiceTalk|VoiceTextTests"
 
 ### T-04 Review, merge and install on the owner's devices
 - AC: AC-10 | Files: .specweave/increments/1886-mobile-live-voice-latency-barge/reports | Test: xcrun devicectl device info apps --device 00008160-00166C840A80000A
