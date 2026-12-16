@@ -4,3 +4,5 @@
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-16T14:57:10.319Z","evidence":"test -s /tmp/persi-af923321/live.txt → exit 0\nlog: .specweave/increments/1894-mac-resource-hillclimb/reports/task-T-01.txt\nHEAD 9fb660485"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-16T14:57:20.942Z"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-16T14:57:20.943Z","evidence":"test -s /tmp/persi-af923321/pairs.json → exit 0\nlog: .specweave/increments/1894-mac-resource-hillclimb/reports/task-T-02.txt\nHEAD 9fb660485"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-16T14:57:32.848Z"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-16T14:57:32.849Z","evidence":"node -e \"if (!require('/tmp/persi-af923321/core.json').passed) process.exit(1)\" → exit 0\nlog: .specweave/increments/1894-mac-resource-hillclimb/reports/task-T-03.txt\nHEAD 9fb660485"}
