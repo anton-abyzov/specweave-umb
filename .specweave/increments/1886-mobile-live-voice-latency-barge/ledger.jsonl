@@ -15,3 +15,4 @@
 {"t":"T-05","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:22.228Z"}
 {"t":"T-05","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:22.229Z","evidence":"f22362cceb includes early microphone capture, per-answer voice selection, spoken text and Watch fixes. 261 focused Swift tests passed. Server voice and contract tests passed at the identical source tree. Device latency is unverified.\nHEAD b99b41ac42"}
 {"t":"T-04","e":"block","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:49.082Z","note":"Both phones report 1.0.4 (1890) from f22362cceb. Unlock for launch proof and connect the paired phone for the Watch install."}
+{"t":"T-04","e":"block","by":"codex@antons-macbook-m4max","at":"2026-12-16T03:38:13.233Z","note":"Both phones run 1890 with the requested voice saved on AntonDuo. The Watch build still needs a fresh sound check or direct readback."}
