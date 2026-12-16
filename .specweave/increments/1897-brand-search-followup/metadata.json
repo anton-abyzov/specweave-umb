@@ -1,12 +1,13 @@
 {
   "id": "1897-brand-search-followup",
   "uuid": "766185c8-4cf1-431a-bc23-b34acbdf1ebc",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T17:12:39.475Z",
-  "updated": "2026-12-16T17:12:39.475Z",
-  "lastActivity": "2026-12-16T17:12:39.475Z",
+  "updated": "2026-12-16T17:19:27.608Z",
+  "lastActivity": "2026-12-16T17:19:27.608Z",
   "title": "persi.dev brand search follow-up: Bing index gap, demo link, IndexNow",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "marketing"
 }
