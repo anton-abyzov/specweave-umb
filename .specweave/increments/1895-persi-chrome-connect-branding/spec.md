@@ -2,36 +2,29 @@
 
 ## Problem
 
-Use Persi across the Chrome extension and Connect
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Chrome still shows an old name for Anton. Current sources also present Browser and Connect as separate product names.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Chrome, app and phone copy, translations, help, packaging and listing sources. Preserve existing installs, service IDs, legacy recognition, settings and attribution. No store submission.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: The packaged extension, action, popup, pairing and listing say Persi. Identify how old installations receive changes.
+- [ ] AC-02: App and Connect copy use Persi and existing pairing and account compatibility checks pass.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Trace the release inputs, inspect ZIP contents, check translation collisions and exercise pairing and account UI tests.
 
 ## Decisions
 
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Anton requested one name. Keep descriptive terms for Chrome and remote access.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Rename and package Chrome
+- AC: AC-01 | Files: apps/chrome-extension, scripts/studio-brand-audit.mjs | Test: cd /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-6f5b9399/repositories/anton-abyzov/specwithcode && node scripts/studio-brand-audit.mjs
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Align connected clients
+- AC: AC-02 | Files: apps/web, apps/server, apps/android, apps/ios, apps/mobile, apps/marketing, packages, docs | Test: cd /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-6f5b9399/repositories/anton-abyzov/specwithcode && git diff --check HEAD~1 HEAD
