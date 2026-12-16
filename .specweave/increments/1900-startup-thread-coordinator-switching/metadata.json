@@ -5,10 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T23:23:41.398Z",
-  "updated": "2026-12-16T23:32:52.228Z",
-  "lastActivity": "2026-12-16T23:32:52.228Z",
+  "updated": "2026-12-16T23:47:13.026Z",
+  "lastActivity": "2026-12-16T23:47:13.026Z",
   "title": "Speed up Persi startup and switching between threads and coordinators",
   "project": "specweave-umb",
   "kind": "fix",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
