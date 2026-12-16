@@ -8,5 +8,6 @@
   "updated": "2026-12-16T20:16:14.517Z",
   "lastActivity": "2026-12-16T20:16:14.517Z",
   "title": "Tidebreak Run character studio and Unreal demo",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
