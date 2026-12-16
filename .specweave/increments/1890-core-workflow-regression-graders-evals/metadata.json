@@ -1,12 +1,14 @@
 {
   "id": "1890-core-workflow-regression-graders-evals",
   "uuid": "d4053a65-d564-41c2-aeef-84efa155f526",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T06:18:42.839Z",
-  "updated": "2026-12-16T06:18:42.839Z",
-  "lastActivity": "2026-12-16T06:18:42.839Z",
+  "updated": "2026-12-16T06:19:43.589Z",
+  "lastActivity": "2026-12-16T06:19:43.589Z",
   "title": "Core workflow regression graders and evals",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {}
 }

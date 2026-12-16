@@ -2,36 +2,34 @@
 
 ## Problem
 
-Core workflow regression graders and evals
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Individual assertions cover provider changes and holds. A replayed command across a stop and fallback can still duplicate work, lose a message or change a queued choice without a visible score for that workflow.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Grade persisted transitions in isolated server fixtures and compare public evaluation practice. Exclude live traffic, paid models and changes to user data.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Replay send, stop, retry and switch against real orchestration. Fail CI on any lost critical outcome or missing case with separate workflow scores and frozen expectations.
+- [ ] AC-02: Exercise unseen permutations and detect known bad changes. Repeat and report spread, coverage gaps and source evidence including full captions and demonstrations.
+- [ ] AC-03: Resolve adversarial Review findings and merge after required checks.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Reuse queue orchestration fixtures in the server CI shard with an explicit run on job 1 independent of changed-file filtering. Pin existing approval, coordinator and projection outcome tests by title. Compare actual ordered projections to independent expected outcomes. Contrast with model evaluations and rank gaps using historical regressions.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- None
+
+### Defaulted
+- Require every deterministic case to pass. Use generated validation cases and preserve failing seeds.
+
 ### Open
-- none
+- None
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
-
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-01 Grade transitions and document evidence
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-verify/core-outcomes.mjs, repositories/anton-abyzov/specwithcode/.github/workflows/checks.yml, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.queueFollowsThread.test.ts, reports/research.md | Test: cd repositories/anton-abyzov/specwithcode && node scripts/studio-verify/core-outcomes.mjs
