@@ -30,7 +30,7 @@ In Persi run the existing grader in fresh processes. Keep every independent work
 - AC: AC-01, AC-04 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-verify/core-outcomes.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-verify/core-trials.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-verify/core-trials.test.mjs, repositories/anton-abyzov/specwithcode/.github/workflows/checks.yml | Test: node --test scripts/studio-verify/core-trials.test.mjs
 
 ### T-02 Measure and display Skill Studio trials
-- AC: AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/vskill/src/eval/experiment.ts, repositories/anton-abyzov/vskill/src/eval-server/__tests__/experiment.test.ts, repositories/anton-abyzov/vskill/src/eval-ui/src/pages/workspace/Experiment.tsx, repositories/anton-abyzov/vskill/README.md | Test: npx vitest run src/eval-server/__tests__/experiment.test.ts
+- AC: AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/vskill/src/eval/experiment-report.ts, repositories/anton-abyzov/vskill/src/eval/experiment.ts, repositories/anton-abyzov/vskill/src/eval-server/__tests__/experiment.test.ts, repositories/anton-abyzov/vskill/src/eval-ui/src/pages/workspace/Experiment.tsx, repositories/anton-abyzov/vskill/README.md | Test: npx vitest run src/eval-server/__tests__/experiment.test.ts
 
 ## Design review decisions
 

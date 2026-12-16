@@ -5,10 +5,14 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-16T07:20:30.518Z",
-  "updated": "2026-12-16T07:21:06.350Z",
-  "lastActivity": "2026-12-16T07:21:06.350Z",
+  "updated": "2026-12-16T07:37:23.831Z",
+  "lastActivity": "2026-12-16T07:37:23.831Z",
   "title": "Repeated evaluation trials and noise-aware grading",
   "project": "specweave-umb",
   "kind": "feature",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode",
+    "repositories/anton-abyzov/vskill"
+  ]
 }
