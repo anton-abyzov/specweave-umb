@@ -28,3 +28,6 @@ Anton requested one name. Keep descriptive terms for Chrome and remote access.
 
 ### T-02 Align connected clients
 - AC: AC-02 | Files: apps/web, apps/server, apps/android, apps/ios, apps/mobile, apps/marketing, packages, docs | Test: cd /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-6f5b9399/repositories/anton-abyzov/specwithcode && git diff --check HEAD~1 HEAD
+
+### T-03 Correct iOS recovery assertions after review
+- AC: AC-02 | Files: apps/ios/SWCKit/Tests/SWCSyncTests/OfflineRecoveryTests.swift, docs/operations/connect-launch.md | Test: cd /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-6f5b9399/repositories/anton-abyzov/specwithcode && swiftc -frontend -parse apps/ios/SWCKit/Tests/SWCSyncTests/OfflineRecoveryTests.swift
