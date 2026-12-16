@@ -17,3 +17,6 @@
 {"t":"T-04","e":"block","by":"codex@antons-macbook-m4max","at":"2026-12-15T21:23:49.082Z","note":"Both phones report 1.0.4 (1890) from f22362cceb. Unlock for launch proof and connect the paired phone for the Watch install."}
 {"t":"T-04","e":"block","by":"codex@antons-macbook-m4max","at":"2026-12-16T03:38:13.233Z","note":"Both phones run 1890 with the requested voice saved on AntonDuo. The Watch build still needs a fresh sound check or direct readback."}
 {"t":"T-04","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-16T03:47:21.627Z","evidence":"Merged #1711 and #1714 at f22362cceb. Both phones ran 1.0.4 (1890). AntonDuo kept GPT-Live and Sarah. The paired Watch reported running build 1890 during a fresh sound check. All 15 initial test requests timed out and 14 exchanges recovered. Actual voice, live latency, interruption timing and battery use remain unmeasured. See reports/device-1890.md.\nHEAD bd759c07e3"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-16T03:57:07.834Z","note":"review by gemini-4-neon (google) at 53ce679703d4: ship · reports/reviews/review-gemini-4-neon-7.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-16T03:57:09.131Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-16T03:57:09.133Z","status":"completed"}
