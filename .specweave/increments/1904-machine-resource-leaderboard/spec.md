@@ -161,3 +161,6 @@ Budget: summary path at most +0.3% of one core; open leaderboard at most 2% of o
 
 ### T-12 Exercise the native collector before caching Linux and Windows binaries
 - AC: AC-01, AC-06, AC-14 | Files: repositories/anton-abyzov/specwithcode/.github/workflows/native-cache.yml | Test: node node_modules/vite-plus/bin/vp test run scripts/release-windows-linux.test.ts
+
+### T-13 Keep the sanitized replay table below the repository line limit
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/resourceTelemetry/fixtures/2026-12-17-processes.jsonl, repositories/anton-abyzov/specwithcode/apps/server/src/resourceTelemetry/fixtures/readSnapshot.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/resourceTelemetry/ProcessOwners.test.ts apps/server/src/resourceTelemetry/MachineResources.test.ts
