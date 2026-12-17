@@ -82,3 +82,6 @@ Both Qwen3-VL models read the number and missed all three synthetic targets. Ver
 - AC: AC-01 | Files: apps/web/tests/writing-style/verify.mjs | Test: node scripts/studio-brand-audit.mjs
 
 The unchanged writing style fixture trips the required audit on two negative expectations. Keep its rejections at least as strong and avoid changing any writing style feature code. Skip this task if another branch lands the correction first.
+
+### T-10 Update the overview and focused check command
+- AC: AC-01 | Files: README.md, AGENTS.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/liveAgent/LiveAgentRouteCheck.test.ts
