@@ -43,7 +43,7 @@ Reproduce the overlap with a deferred start and permission read on the existing 
 
 ### T-02 Show key and registration feedback and explain who is using the screen
 
-- AC: AC-01, AC-02, AC-04, AC-05 | Files: apps/web/src/components/settings/HandsWelcome.tsx, apps/web/src/components/settings/TalkShortcut.tsx, apps/web/src/components/settings/HandsKeyboard.tsx, apps/web/src/components/settings/liveAgentBridge.ts, apps/web/src/components/settings/LiveAgentSettings.tsx, apps/web/src/components/settings/HandsWelcome.test.tsx, apps/web/src/components/settings/LiveAgentSettings.test.tsx, apps/web/src/components/AppSidebarLayout.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/HandsWelcome.test.tsx apps/web/src/components/settings/LiveAgentSettings.test.tsx
+- AC: AC-01, AC-02, AC-04, AC-05 | Files: apps/web/src/components/settings/HandsWelcome.tsx, apps/web/src/components/settings/AskPersiReadinessNote.tsx, apps/web/src/components/settings/TalkShortcut.tsx, apps/web/src/components/settings/HandsKeyboard.tsx, apps/web/src/components/settings/liveAgentBridge.ts, apps/web/src/components/settings/LiveAgentSettings.tsx, apps/web/src/components/settings/HandsWelcome.test.tsx, apps/web/src/components/settings/LiveAgentSettings.test.tsx, apps/web/src/components/AppSidebarLayout.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/HandsWelcome.test.tsx apps/web/src/components/settings/LiveAgentSettings.test.tsx
 
 ### T-03 Exercise the setup page headlessly and document the shortcut
 
