@@ -34,8 +34,8 @@ Out: the "Choose a model" step (increment for model routes), the welcome voice c
 
 ## Approach
 
-- `apps/web/src/components/settings/askPersiReadiness.ts` (new, pure): `setupReadiness({ reading, status, consent })` over `accessSummary`; `mergeVoiceGrants`.
-- `apps/web/src/components/settings/askPersiSummary.ts` (new, pure): `setupRoute(config)` with the field names agreed with the model routes worker (`id`, `name`, `recipient`, `local`, `cost`), to be replaced by `packages/shared/src/liveAgent/modelRoutes.ts` once that is on main; `setupSummary(input, tx)` returns the row texts.
+- `apps/web/src/components/settings/askPersiReadiness.ts` (new, pure): `setupReadiness({ report, check, status, consent })` over `accessSummary`; `mergeVoiceGrants`.
+- `apps/web/src/components/settings/askPersiSummary.ts` (new, pure): `liveAgentRoute(config)` from the shared route module agreed with the model routes worker; `setupSummary(input, tx)` returns the row texts.
 - `apps/web/src/components/settings/AskPersiReadinessNote.tsx` (new): the line under the summary.
 - `HandsWelcome.tsx`: `refresh()` keeps the last reading; `openReview()` reads inside the transition; the focus recheck also runs on the last page and is queued when another task holds the lock; `launch()` reads before start; rows call `setupSummary`. Edits stay in the ranges agreed with PR 1753 (merged) and the model routes worker.
 - Rejected: caching readiness in the desktop (a second source); enabling Start on an unconfirmed reading without a fresh read (a revoke would get through to a refusal with no reason); writing cloud speech-to-text copy (no such path exists: recognition requires on-device, and live replies use the Mac voice only).
@@ -56,18 +56,18 @@ Out: the "Choose a model" step (increment for model routes), the welcome voice c
 ## Tasks
 
 ### T-01 Readiness logic and its line
-- AC: AC-01, AC-03 | Files: apps/web/src/components/settings/askPersiReadiness.ts, apps/web/src/components/settings/askPersiReadiness.test.ts, apps/web/src/components/settings/AskPersiReadinessNote.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiReadiness.test.ts
+- AC: AC-01, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/askPersiReadiness.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/askPersiReadiness.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AskPersiReadinessNote.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiReadiness.test.ts
 
 ### T-02 Summary logic
-- AC: AC-05, AC-06, AC-07, AC-08 | Files: apps/web/src/components/settings/askPersiSummary.ts, apps/web/src/components/settings/askPersiSummary.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiSummary.test.ts
+- AC: AC-05, AC-06, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/askPersiSummary.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/askPersiSummary.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiSummary.test.ts
 
 ### T-03 Setup window uses both
-- AC: AC-01, AC-02, AC-03, AC-04, AC-05 | Files: apps/web/src/components/settings/HandsWelcome.tsx, apps/web/src/components/settings/HandsWelcome.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/HandsWelcome.test.tsx
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/HandsWelcome.test.tsx
 
 ### T-04 Headless fixture, guide and evidence
-- AC: AC-09 | Files: apps/web/tests/hands-welcome/main.tsx, apps/web/tests/hands-welcome/verify.mjs, docs/user/computer-use.md | Test: node apps/web/tests/hands-welcome/verify.mjs <site> <evidence>
+- AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome/verify.mjs, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md | Test: node apps/web/tests/hands-welcome/verify.mjs <site> <evidence>
 
 ### T-05 Share route names and billing facts with the model picker
-- AC: AC-05, AC-06 | Files: packages/shared/src/liveAgent/modelRoutes.ts, packages/shared/package.json | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiSummary.test.ts
+- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/modelRoutes.ts, repositories/anton-abyzov/specwithcode/packages/shared/package.json | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiSummary.test.ts
 
 The owner of 1916 requested that 1914 land the route-only section from its branch first. Use one shared implementation. Local means the first hop. A server on this Mac can forward data.
