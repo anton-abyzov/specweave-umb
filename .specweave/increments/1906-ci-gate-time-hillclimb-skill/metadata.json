@@ -8,5 +8,6 @@
   "updated": "2026-12-17T16:35:13.763Z",
   "lastActivity": "2026-12-17T16:35:13.763Z",
   "title": "Cut CI gate time and publish a portable hillclimb skill",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
