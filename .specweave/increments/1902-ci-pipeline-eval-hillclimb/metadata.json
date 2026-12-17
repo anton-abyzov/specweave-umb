@@ -8,5 +8,6 @@
   "updated": "2026-12-17T14:42:27.902Z",
   "lastActivity": "2026-12-17T14:42:27.902Z",
   "title": "Evaluate and hill-climb Persi GitHub Actions pipelines",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
