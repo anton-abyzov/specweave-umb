@@ -1,14 +1,16 @@
 {
   "id": "1916-jarvis-model-routes",
   "uuid": "9e711ca7-25cd-4af6-bb85-a72aecd80547",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-17T18:48:58.370Z",
-  "updated": "2026-12-17T20:51:06.476Z",
-  "lastActivity": "2026-12-17T20:51:06.476Z",
+  "updated": "2026-12-17T21:05:40.557Z",
+  "lastActivity": "2026-12-17T21:05:40.557Z",
   "title": "Persi Jarvis model routes: OpenRouter, Ollama and custom server with connection and vision checks",
   "project": "specweave-umb",
   "kind": "feature",
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-17T21:05:40.551Z",
+  "approvedAt": "2026-12-17T21:05:40.557Z"
 }
