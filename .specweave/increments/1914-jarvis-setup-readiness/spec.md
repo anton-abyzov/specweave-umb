@@ -36,7 +36,7 @@ Out: the "Choose a model" step (increment for model routes), the welcome voice c
 
 - `apps/web/src/components/settings/askPersiReadiness.ts` (new, pure): `setupReadiness({ reading, status, consent })` over `accessSummary`; `mergeVoiceGrants`.
 - `apps/web/src/components/settings/askPersiSummary.ts` (new, pure): `setupRoute(config)` with the field names agreed with the model routes worker (`id`, `name`, `recipient`, `local`, `cost`), to be replaced by `packages/shared/src/liveAgent/modelRoutes.ts` once that is on main; `setupSummary(input, tx)` returns the row texts.
-- `apps/web/src/components/settings/AskPersiReadiness.tsx` (new): the line under the summary.
+- `apps/web/src/components/settings/AskPersiReadinessNote.tsx` (new): the line under the summary.
 - `HandsWelcome.tsx`: `refresh()` keeps the last reading; `openReview()` reads inside the transition; the focus recheck also runs on the last page and is queued when another task holds the lock; `launch()` reads before start; rows call `setupSummary`. Edits stay in the ranges agreed with PR 1753 (merged) and the model routes worker.
 - Rejected: caching readiness in the desktop (a second source); enabling Start on an unconfirmed reading without a fresh read (a revoke would get through to a refusal with no reason); writing cloud speech-to-text copy (no such path exists: recognition requires on-device, and live replies use the Mac voice only).
 - Risk: other workers edit the same file; ranges are agreed and the branch is rebased before merge.
@@ -56,7 +56,7 @@ Out: the "Choose a model" step (increment for model routes), the welcome voice c
 ## Tasks
 
 ### T-01 Readiness logic and its line
-- AC: AC-01, AC-03 | Files: apps/web/src/components/settings/askPersiReadiness.ts, apps/web/src/components/settings/askPersiReadiness.test.ts, apps/web/src/components/settings/AskPersiReadiness.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiReadiness.test.ts
+- AC: AC-01, AC-03 | Files: apps/web/src/components/settings/askPersiReadiness.ts, apps/web/src/components/settings/askPersiReadiness.test.ts, apps/web/src/components/settings/AskPersiReadinessNote.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiReadiness.test.ts
 
 ### T-02 Summary logic
 - AC: AC-05, AC-06, AC-07, AC-08 | Files: apps/web/src/components/settings/askPersiSummary.ts, apps/web/src/components/settings/askPersiSummary.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiSummary.test.ts

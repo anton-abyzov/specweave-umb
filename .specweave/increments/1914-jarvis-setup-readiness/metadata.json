@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-17T18:44:12.468Z",
-  "updated": "2026-12-17T18:44:12.468Z",
-  "lastActivity": "2026-12-17T18:44:12.468Z",
+  "updated": "2026-12-17T18:57:13.412Z",
+  "lastActivity": "2026-12-17T18:57:13.412Z",
   "title": "Persi Jarvis setup shows one access readiness and a summary built from the selections",
   "project": "specweave-umb",
   "kind": "fix"
