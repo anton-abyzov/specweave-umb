@@ -60,7 +60,7 @@ Risks: a text-only model that guesses a five-digit number passes (one chance in 
 - AC: AC-03, AC-04 | Files: apps/desktop/src/liveAgent/LiveAgentServer.ts, apps/desktop/src/liveAgent/liveAgentIpc.ts, apps/desktop/src/ipc/channels.ts, apps/desktop/src/preload.ts, packages/contracts/src/ipc.ts | Test: node node_modules/typescript/bin/tsc --noEmit --project apps/desktop/tsconfig.json
 
 ### T-04 Setup step
-- AC: AC-01, AC-02, AC-05, AC-08 | Files: apps/web/src/components/settings/AskPersiRoutes.tsx, apps/web/src/components/settings/AskPersiRoutes.test.tsx, apps/web/src/components/settings/HandsWelcome.tsx, apps/web/src/components/settings/HandsWelcome.test.tsx, apps/web/src/components/settings/LiveAgentSettings.tsx, apps/web/src/components/settings/AskPersiConnect.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/HandsWelcome.test.tsx
+- AC: AC-01, AC-02, AC-05, AC-08 | Files: apps/web/src/components/settings/AskPersiRoutes.tsx, apps/web/src/components/settings/HandsWelcome.tsx, apps/web/src/components/settings/HandsWelcome.test.tsx, apps/web/src/components/settings/LiveAgentSettings.tsx, apps/web/src/components/settings/AskPersiConnect.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/HandsWelcome.test.tsx
 
 ### T-05 Fixture states and screenshots
 - AC: AC-08 | Files: apps/web/tests/hands-welcome/main.tsx, apps/web/tests/hands-welcome/verify.mjs | Test: node apps/web/tests/hands-welcome/verify.mjs <site> <evidence>
@@ -88,3 +88,13 @@ The unchanged writing style fixture trips the required audit on two negative exp
 - AC: AC-01, AC-03, AC-04, AC-08 | Files: apps/web/src/components/settings/AskPersiRoutes.tsx, apps/web/tests/hands-welcome/verify.mjs | Test: headless chooser fixture at 960 pixels
 
 Use a polite status for ordinary instructions, progress and successful checks. Reserve alerts for errors. A saved model with no picture result must say what remains to check.
+
+### T-12 Check proof before writing a model, and keep verified settings on return
+- AC: AC-01, AC-03, AC-04, AC-05, AC-07, AC-08 | Files: packages/shared/src/liveAgent/protocol.ts, packages/shared/src/liveAgent/modelRoutes.test.ts, apps/server/src/liveAgent/LiveAgentConfig.ts, apps/server/src/liveAgent/LiveAgentRouteCheck.ts, apps/server/src/liveAgent/LiveAgentRouteCheck.test.ts, apps/server/src/liveAgent/LiveAgentModels.ts, apps/web/src/components/settings/AskPersiRoutes.tsx, apps/web/src/components/settings/HandsWelcome.tsx, apps/web/src/components/settings/HandsWelcome.test.tsx, apps/web/tests/hands-welcome/main.tsx, apps/web/tests/hands-welcome/verify.mjs | Test: focused checks for the server store, web form and headless setup
+
+Require the server's matching picture result before setup writes settings or a key. Keep a verified saved choice on return without a network probe. Show the provider charge beside the picture button and apply model rules before truncating results.
+
+### T-13 Keep double clicks in the correct coordinate system
+- AC: AC-06, AC-08 | Files: apps/server/src/liveAgent/LiveAgentModels.ts, apps/server/src/liveAgent/liveAgentPrompt.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/liveAgent/liveAgentPrompt.test.ts
+
+Treat canonical double clicks like ordinary clicks in history on a normalized grid.
