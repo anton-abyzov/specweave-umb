@@ -8,7 +8,7 @@ December 17, 2026. Revised with subscription design input from the second model 
 | Choose a model | Continue | “Saved” means a configuration exists. “Connected” means the server listed models and, for OpenRouter, accepted the key. “Reads pictures” requires a correct answer to the test picture. |
 | Access on this Mac | Check again, Continue or Continue without Hear | Report actual macOS grants. Act and See are required. Hear needs both Microphone and Speech Recognition. |
 | Shortcut and speech | Continue | “Shortcut works” and “This was a test. Nothing started.” Reply speech stays optional. |
-| Review | Agree and start listening, or Agree and start with typing | The summary names the actual recipients and permissions. Omit “Agree and” after consent. Recheck both grants. A typing choice never escalates. |
+| Review | Agree and start listening, or Agree and start with typing | The summary names the actual recipients and permissions. The Voice row uses the same Hear result as the button and reports the reply mode separately. Omit “Agree and” after consent. Recheck both grants. A typing choice never escalates. |
 | First request | Speak or type in the bar | The first recognized request or the first typed keystroke closes the one-shot mic. Only the shortcut or an explicit mic click can open it again. |
 
 A matching model shows “Model found. Check that it can read pictures.” Only a correct synthetic number earns “Model found. It read the number in the test picture.” The check never captures the screen, clicks a control or proves a live request. Use status for routine hints and progress. Reserve alerts for problems.
