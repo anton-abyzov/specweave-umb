@@ -1,0 +1,11 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T18:27:08.514Z","note":"review by gemini-4-neon (google) at 19b0c6723e57: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T18:36:27.557Z","note":"review by gemini-4-neon (google) at 96dd0be79e2a: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-17T18:58:53.348Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T18:58:53.350Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T18:58:53.352Z","evidence":"Merged persi#1754 (52f66e8174); test-release-train.py 34/34 passed\nHEAD 05e20ebd8"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T18:58:56.496Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T18:58:56.498Z","evidence":"Merged persi#1754 (52f66e8174); platformFeed.test.ts 35/35 and ElectronMacSwapUpdater.test.ts 6/6 passed\nHEAD 05e20ebd8"}
+{"t":"T-03","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T18:58:59.655Z"}
+{"t":"T-03","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T18:58:59.657Z","evidence":"Merged persi#1754 (52f66e8174); release-train.yml, release-windows-linux.yml, release-macos.yml YAML OK\nHEAD 05e20ebd8"}
+{"t":"T-04","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T18:59:02.874Z"}
+{"t":"T-04","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T18:59:02.876Z","evidence":"Merged persi-site#47 (90ee8f66fe); deployed to persi.dev (HTTP 302 to v1.3.0 assets for /download/*)\nHEAD 05e20ebd8"}
