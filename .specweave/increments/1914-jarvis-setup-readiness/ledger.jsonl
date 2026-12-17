@@ -12,3 +12,6 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T19:15:24.869Z","note":"review by gemini-4-neon (google) at fbd7d045a9af: ship · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:18:42.223Z","line":"Addressing access and cost review findings"}
 {"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:21:47.277Z","evidence":"b2907d35d2 passed 52 focused tests. First reproduced missing Jev billing, duplicate access alerts and erased limit validation. The fixes also handle missing server names. Headless comparison confirmed the false access prompt stays gone.\nHEAD 3a104cd82","link":"https://github.com/anton-abyzov/persi/pull/1757"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T19:48:02.714Z","note":"review by gemini-4-neon (google) at b2907d35d2d9: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-17T19:49:11.159Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-17T19:49:11.161Z","status":"completed"}
