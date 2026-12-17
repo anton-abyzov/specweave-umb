@@ -66,3 +66,8 @@ Out: the "Choose a model" step (increment for model routes), the welcome voice c
 
 ### T-04 Headless fixture, guide and evidence
 - AC: AC-09 | Files: apps/web/tests/hands-welcome/main.tsx, apps/web/tests/hands-welcome/verify.mjs, docs/user/computer-use.md | Test: node apps/web/tests/hands-welcome/verify.mjs <site> <evidence>
+
+### T-05 Share route names and billing facts with the model picker
+- AC: AC-05, AC-06 | Files: packages/shared/src/liveAgent/modelRoutes.ts, packages/shared/package.json | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiSummary.test.ts
+
+The owner of 1916 requested that 1914 land the route-only section from its branch first. Use one shared implementation. Local means the first hop. A server on this Mac can forward data.
