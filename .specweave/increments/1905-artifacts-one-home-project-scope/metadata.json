@@ -1,16 +1,19 @@
 {
   "id": "1905-artifacts-one-home-project-scope",
   "uuid": "85371a1b-8bd4-405c-82ba-b5ea4155ab5d",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-17T15:05:11.099Z",
-  "updated": "2026-12-17T18:11:44.273Z",
-  "lastActivity": "2026-12-17T18:11:44.273Z",
+  "updated": "2026-12-17T18:15:39.751Z",
+  "lastActivity": "2026-12-17T18:15:39.751Z",
   "title": "Artifacts: one home, this project only",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-17T18:15:39.749Z",
+  "approvedAt": "2026-12-17T18:15:39.751Z"
 }

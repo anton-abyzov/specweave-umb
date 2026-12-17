@@ -11,3 +11,6 @@
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-17T16:37:59.845Z","evidence":"test -s .specweave/increments/1905-artifacts-one-home-project-scope/reports/screenshots/after-overview-open.png → exit 0\nlog: .specweave/increments/1905-artifacts-one-home-project-scope/reports/task-T-04.txt\nHEAD 643183aa5","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-17T18:11:44.272Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-17T18:11:44.273Z","evidence":"test -s .specweave/increments/1905-artifacts-one-home-project-scope/reports/artifacts-model.md → exit 0\nlog: .specweave/increments/1905-artifacts-one-home-project-scope/reports/task-T-05.txt\nHEAD 643183aa5","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T18:15:05.164Z","note":"review by gemini-4-neon (google) at b104fe4669c8: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-17T18:15:39.749Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-17T18:15:39.751Z","status":"completed","model":"claude-fable-5-2[1m]"}
