@@ -13,3 +13,4 @@
 {"t":"T-08","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:06:09.380Z","line":"Checking coordinates from the two measured OpenRouter models"}
 {"t":"T-09","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:06:20.309Z","line":"Keeping negative brand assertions out of visible copy"}
 {"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:10:24.147Z","evidence":"b733c67463 Verified the chooser, price and key gates with 90 focused web tests\nHEAD 464df757a","line":"Verified the chooser, price and key gates with 90 focused web tests"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:10:34.664Z","evidence":"b733c67463 Verified 5 targets on three live models and recorded the mock and local limits\nHEAD 464df757a","line":"Verified 5 targets on three live models and recorded the mock and local limits"}
