@@ -1,0 +1,12 @@
+{
+  "id": "1906-ci-gate-time-hillclimb-skill",
+  "uuid": "763763b5-6a56-43f0-b233-ec76ac7346f2",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T16:35:13.763Z",
+  "updated": "2026-12-17T16:35:13.763Z",
+  "lastActivity": "2026-12-17T16:35:13.763Z",
+  "title": "Cut CI gate time and publish a portable hillclimb skill",
+  "project": "specweave-umb"
+}
