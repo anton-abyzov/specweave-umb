@@ -6,8 +6,8 @@
   "kind": "feature",
   "priority": "P1",
   "created": "2026-12-17T14:58:32.472Z",
-  "updated": "2026-12-17T19:16:48.956Z",
-  "lastActivity": "2026-12-17T19:16:48.956Z",
+  "updated": "2026-12-17T19:24:30.334Z",
+  "lastActivity": "2026-12-17T19:24:30.334Z",
   "title": "Machine resource leaderboard: CPU and RAM by Persi task, Persi core and other apps",
   "project": "specweave-umb",
   "repositories": [
