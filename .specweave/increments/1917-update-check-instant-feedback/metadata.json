@@ -1,0 +1,16 @@
+{
+  "id": "1917-update-check-instant-feedback",
+  "uuid": "671d63eb-5ab7-4e72-8bfc-dad04115b02a",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-17T18:53:03.508Z",
+  "updated": "2026-12-17T19:00:53.203Z",
+  "lastActivity": "2026-12-17T19:00:53.203Z",
+  "title": "Update check gives no popup until the check and download finish",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "previousIds": [
+    "1911-update-check-instant-feedback"
+  ]
+}
