@@ -1,0 +1,16 @@
+{
+  "id": "1908-live-processes-screen",
+  "uuid": "8b047856-a1f6-49b1-924b-e749090a30e7",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T16:50:34.421Z",
+  "updated": "2026-12-17T17:42:11.660Z",
+  "lastActivity": "2026-12-17T17:42:11.660Z",
+  "title": "Live Processes as its own screen",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-17T17:42:11.658Z",
+  "approvedAt": "2026-12-17T17:42:11.660Z"
+}

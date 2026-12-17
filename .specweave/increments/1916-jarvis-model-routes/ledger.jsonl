@@ -1,0 +1,29 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-17T18:51:08.906Z","status":"active","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-17T18:57:56.260Z","note":"session 01a2855d-324f-7851-abaf-1c1000742a82"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T18:57:56.265Z","line":"Checking the shared routes and check contract"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T18:58:11.506Z","line":"Implementing the model routes and verifying setup"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T18:58:20.068Z","line":"Implementing the model routes and verifying setup"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T18:58:26.055Z","line":"Implementing the model routes and verifying setup"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T18:58:31.604Z","line":"Implementing the model routes and verifying setup"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T18:58:36.623Z","line":"Implementing the model routes and verifying setup"}
+{"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T18:58:40.316Z","line":"Implementing the model routes and verifying setup"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:01:06.710Z","evidence":"b8441f171 shared route tests 3 passed\nHEAD ef4b6372e","line":"b8441f171 shared route tests 3 passed"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:01:12.480Z","evidence":"34ec3fd1b7 desktop scoped typecheck and 4 bridge checks passed\nHEAD ef4b6372e","line":"34ec3fd1b7 desktop scoped typecheck and 4 bridge checks passed"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:05:04.842Z","evidence":"0ff110dbd7 server checks and 100 focused tests passed\nHEAD ef4b6372e","line":"Checked the server, pinned requests and saved model gates"}
+{"t":"T-08","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:06:09.380Z","line":"Checking coordinates from the two measured OpenRouter models"}
+{"t":"T-09","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:06:20.309Z","line":"Keeping negative brand assertions out of visible copy"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:10:24.147Z","evidence":"b733c67463 Verified the chooser, price and key gates with 90 focused web tests\nHEAD 464df757a","line":"Verified the chooser, price and key gates with 90 focused web tests"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:10:34.664Z","evidence":"b733c67463 Verified 5 targets on three live models and recorded the mock and local limits\nHEAD 464df757a","line":"Verified 5 targets on three live models and recorded the mock and local limits"}
+{"t":"T-07","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:10:45.998Z","evidence":"b733c67463 Updated Mac setup help and changelog and passed all 25 brand checks\nHEAD 464df757a","line":"Updated Mac setup help and changelog and passed all 25 brand checks"}
+{"t":"T-10","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:10:57.442Z","line":"Aligning the overview and focused model check command"}
+{"t":"T-08","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:11:05.085Z","evidence":"b733c67463 Retested both OpenRouter models with normalized coordinates and passed 14 tests\nHEAD 464df757a","line":"Retested both OpenRouter models with normalized coordinates and passed 14 tests"}
+{"t":"T-09","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:11:21.190Z","evidence":"b733c67463 Preserved both negative assertions and passed all four writing style fixture views\nHEAD 464df757a","line":"Preserved both negative assertions and passed all four writing style fixture views"}
+{"t":"T-10","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:14:15.749Z","evidence":"161309d52d Documented the setup choices and reran the documented test with 4 passes\nHEAD 464df757a","line":"Documented the model choices and focused test command"}
+{"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:16:23.634Z","evidence":"b733c67463 Passed all 104 shots in light dark and reduced motion after one keyboard retry\nHEAD 464df757a","line":"Verified the model step and its error states in headless Chromium"}
+{"t":"T-11","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:23:19.670Z","line":"Distinguishing a saved model from a passed check"}
+{"t":"T-11","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:26:18.849Z","evidence":"815a5c8349 Passed 54 focused tests and the 104-state headless fixture with status and alert checks\nHEAD deaafed2c","line":"Separated saved models from connection and picture results"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:33:21.495Z","note":"review by gemini-4-neon (google) at 161309d52dbf: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-12","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:34:00.417Z","line":"Addressing verified model setup review findings"}
+{"t":"T-13","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:34:03.682Z","line":"Addressing verified model setup review findings"}
+{"t":"T-13","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:34:43.205Z","evidence":"4a1e71689a Passed 10 prompt tests including grid history and unchanged pixel history\nHEAD 820c21ef4","line":"Removed old pixel positions from double-click history on grid routes"}
+{"t":"T-12","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:39:17.568Z","evidence":"1b931defe4 Passed 205 tests and 105 headless screenshots including a verified model on return\nHEAD 820c21ef4","line":"Required server proof before saving and kept verified choices on return"}

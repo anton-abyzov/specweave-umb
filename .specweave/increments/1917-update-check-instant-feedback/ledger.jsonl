@@ -1,0 +1,7 @@
+{"t":"*","e":"note","by":"cli@Antons-MacBook-M4MAX.local","at":"2026-12-17T18:59:23.873Z","note":"renumbered from 1911-update-check-instant-feedback to 1917-update-check-instant-feedback"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-17T18:59:31.478Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-17T18:59:31.481Z","note":"session 01a2855c-605b-75b3-97fc-65620f5661f1"}
+{"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-17T18:59:31.483Z"}
+{"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-17T18:59:32.573Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-17T19:00:52.183Z","evidence":"persi 39a66830978770b84bef40ffe9249b215c58b2e2, 55 tests passed across four focused files. reports/tests.log\nHEAD 39024171cb"}
+{"t":"T-02","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-17T19:00:53.203Z","evidence":"Headless Chromium with reduced motion, before and after. First visible toast 1104 to 22 ms and 9732 to 24 ms. One check on repeat. reports/timings.json\nHEAD 39024171cb"}
