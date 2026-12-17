@@ -21,3 +21,4 @@
 {"t":"T-10","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:14:15.749Z","evidence":"161309d52d Documented the setup choices and reran the documented test with 4 passes\nHEAD 464df757a","line":"Documented the model choices and focused test command"}
 {"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:16:23.634Z","evidence":"b733c67463 Passed all 104 shots in light dark and reduced motion after one keyboard retry\nHEAD 464df757a","line":"Verified the model step and its error states in headless Chromium"}
 {"t":"T-11","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:23:19.670Z","line":"Distinguishing a saved model from a passed check"}
+{"t":"T-11","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:26:18.849Z","evidence":"815a5c8349 Passed 54 focused tests and the 104-state headless fixture with status and alert checks\nHEAD deaafed2c","line":"Separated saved models from connection and picture results"}
