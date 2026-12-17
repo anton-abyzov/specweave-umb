@@ -1,12 +1,14 @@
 {
   "id": "1901-startup-coordinator-load",
   "uuid": "d42dff1a-270d-4dd6-a976-fa4335947565",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-17T00:05:37.033Z",
-  "updated": "2026-12-17T00:05:37.033Z",
-  "lastActivity": "2026-12-17T00:05:37.033Z",
+  "updated": "2026-12-17T00:06:41.889Z",
+  "lastActivity": "2026-12-17T00:06:41.889Z",
   "title": "Improve Persi startup and coordinator switching under realistic load",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "externalLinks": {}
 }
