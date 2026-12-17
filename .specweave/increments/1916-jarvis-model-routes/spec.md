@@ -14,16 +14,14 @@ Out: new provider ids in the saved settings (the three routes stay `openai-compa
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The step lists OpenRouter, Ollama and Custom server as separate choices with official names. OpenRouter needs no address input, Ollama is prefilled with `http://127.0.0.1:11434/v1` and asks for no key or price, the custom server asks for address, model, optional key and prices.
+- [ ] AC-01: The step lists OpenRouter, Ollama and Custom server as separate choices with official names. OpenRouter needs no address input, Ollama is prefilled with `http://127.0.0.1:11434/v1` and asks for no key or price, the custom server asks for address, model, optional key and prices. The badge "Not tested with Persi Jarvis yet" is gone. Each route shows its own state: not checked yet, reads pictures, cannot read pictures, saved.
 - [ ] AC-02: Each of the three choices states in one plain line where screen pictures and words are sent (this Mac for a local server; OpenRouter and the company behind the chosen model; the server's host) and in one plain line how it is paid (free on this Mac; billed by that provider per use). No line implies Persi sells tokens.
 - [ ] AC-03: "Check connection" reports, in plain text, one of: reachable with the model found, model not found (with the endpoint's models offered as suggestions), key refused, key missing, address not reachable, not an OpenAI-compatible model list, timed out. On OpenRouter the key is checked against the key endpoint, since its model list is public.
 - [ ] AC-04: "Check pictures" sends one small made-up picture with a known number through the planner's own adapter and connection rules and passes only when the answer holds that number. It runs only on its button. For a hosted route the text beside it says the provider bills it.
 - [ ] AC-05: The server saves the vision result bound to the exact address and model and drops it when either changes. The setup step continues on these routes only after a pass for the values shown. A saved route whose check failed is not ready (`vision_failed`) and cannot start a session.
-- [ ] AC-06: The badge "Not tested with Persi Jarvis yet" is gone. Each route shows its own state: not checked yet, reads pictures, cannot read pictures, saved.
+- [ ] AC-06: A route table records, per route and model, live or mocked or untested, both checks, planning results on synthetic screens and the median time per step where measured live.
 - [ ] AC-07: A typed key reaches only the checked origin, is never stored by a check, and appears in no response, log or settings file. Keys are saved only by the existing config save into the server secret store. No hosted call is made without a click.
-- [ ] AC-08: Unit tests cover route recognition, the probe's request shape and result codes (including the key never echoed), the saved result's binding, and the step's gate. A mocked loopback server proves the Ollama default address through the real pinned connection.
-- [ ] AC-09: Headless fixture screenshots of every state of the step are saved outside the repository; the existing fixture checks still pass.
-- [ ] AC-10: A route table records, per route and model, live or mocked or untested, both checks, planning results on synthetic screens and the median time per step where measured live.
+- [ ] AC-08: Unit tests cover route recognition, the probe's request shape and result codes (including the key never echoed), the saved result's binding, and the step's gate. A mocked loopback server proves the Ollama default address through the real pinned connection. Headless fixture screenshots of every state of the step are saved outside the repository; the existing fixture checks still pass.
 
 ## Approach
 
@@ -62,19 +60,19 @@ Risks: a text-only model that guesses a five-digit number passes (one chance in 
 - AC: AC-03, AC-04 | Files: apps/desktop/src/liveAgent/LiveAgentServer.ts, apps/desktop/src/liveAgent/liveAgentIpc.ts, apps/desktop/src/ipc/channels.ts, apps/desktop/src/preload.ts, packages/contracts/src/ipc.ts | Test: node node_modules/typescript/bin/tsc --noEmit --project apps/desktop/tsconfig.json
 
 ### T-04 Setup step
-- AC: AC-01, AC-02, AC-05, AC-06, AC-08 | Files: apps/web/src/components/settings/AskPersiRoutes.tsx, apps/web/src/components/settings/AskPersiRoutes.test.tsx, apps/web/src/components/settings/HandsWelcome.tsx, apps/web/src/components/settings/HandsWelcome.test.tsx, apps/web/src/components/settings/LiveAgentSettings.tsx, apps/web/src/components/settings/AskPersiConnect.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/HandsWelcome.test.tsx
+- AC: AC-01, AC-02, AC-05, AC-08 | Files: apps/web/src/components/settings/AskPersiRoutes.tsx, apps/web/src/components/settings/AskPersiRoutes.test.tsx, apps/web/src/components/settings/HandsWelcome.tsx, apps/web/src/components/settings/HandsWelcome.test.tsx, apps/web/src/components/settings/LiveAgentSettings.tsx, apps/web/src/components/settings/AskPersiConnect.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/HandsWelcome.test.tsx
 
 ### T-05 Fixture states and screenshots
-- AC: AC-09 | Files: apps/web/tests/hands-welcome/main.tsx, apps/web/tests/hands-welcome/verify.mjs | Test: node apps/web/tests/hands-welcome/verify.mjs <site> <evidence>
+- AC: AC-08 | Files: apps/web/tests/hands-welcome/main.tsx, apps/web/tests/hands-welcome/verify.mjs | Test: node apps/web/tests/hands-welcome/verify.mjs <site> <evidence>
 
 ### T-06 Planning evaluation and route table
-- AC: AC-10 | Files: reports/route-table.md | Test: evaluation scripts outside the repository, results in reports/
+- AC: AC-06 | Files: reports/route-table.md | Test: evaluation scripts outside the repository, results in reports/
 
 ### T-07 Changelog and user doc
 - AC: AC-01 | Files: CHANGELOG.md, docs/user/computer-use.md | Test: node scripts/studio-brand-audit.mjs
 
 ### T-08 Match the two measured OpenRouter models to the planner coordinate system
-- AC: AC-10 | Files: apps/server/src/liveAgent/LiveAgentModels.ts, apps/server/src/liveAgent/liveAgentPrompt.test.ts, apps/server/src/liveAgent/LiveAgentRouteCheck.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/liveAgent/liveAgentPrompt.test.ts apps/server/src/liveAgent/LiveAgentRouteCheck.test.ts
+- AC: AC-06 | Files: apps/server/src/liveAgent/LiveAgentModels.ts, apps/server/src/liveAgent/liveAgentPrompt.test.ts, apps/server/src/liveAgent/LiveAgentRouteCheck.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/liveAgent/liveAgentPrompt.test.ts apps/server/src/liveAgent/LiveAgentRouteCheck.test.ts
 
 Both Qwen3-VL models read the number and missed all three synthetic targets. Verify the existing grid parser on their normalized output with new layouts, and restrict any correction to the measured endpoint and model IDs. Keep grants, safety checks and execution in the existing pipeline.
 
