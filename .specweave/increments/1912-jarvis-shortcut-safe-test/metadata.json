@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-17T18:42:26.079Z",
-  "updated": "2026-12-17T19:32:54.997Z",
-  "lastActivity": "2026-12-17T19:32:54.997Z",
+  "updated": "2026-12-17T19:58:36.445Z",
+  "lastActivity": "2026-12-17T19:58:36.445Z",
   "title": "Talk shortcut on the Persi Jarvis setup page is a safe test",
   "project": "specweave-umb",
   "kind": "fix"
