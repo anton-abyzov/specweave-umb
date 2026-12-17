@@ -8,5 +8,6 @@
   "updated": "2026-12-17T16:46:07.567Z",
   "lastActivity": "2026-12-17T16:46:07.567Z",
   "title": "Keep Watch dimmed-screen battery cutoff and permission fallback safe",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
