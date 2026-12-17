@@ -20,14 +20,14 @@ Out: retries inside a required gate, cached typecheck state, moving the release 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The report shows where run `50080111825` spent its 32 minutes, per attempt, job and step, with the root cause of each failure.
-- [ ] AC-02: The packages gate runs as 3 groups on 3 runners that together run the same 15 suites, the verdict job requires all 3, and a rerun of one failed group repeats only that group.
+- [x] AC-01: The report shows where run `50080111825` spent its 32 minutes, per attempt, job and step, with the root cause of each failure.
+- [x] AC-02: The packages gate runs as 3 groups on 3 runners that together run the same 15 suites, the verdict job requires all 3, and a rerun of one failed group repeats only that group.
 - [ ] AC-03: A pull request that changes only `scripts/release/minor-request.json` runs a validation of that file and none of the packages, typecheck or release jobs.
-- [ ] AC-04: The typecheck job deletes toolchains only when free disk is below a stated threshold, and the 4 Playwright cache steps in `checks.yml` use the key and paths that `main` saves.
-- [ ] AC-05: The release self-test runs its independent groups in parallel, reports the same 149 checks, and takes under 400 s on the macOS runner.
+- [x] AC-04: The typecheck job deletes toolchains only when free disk is below a stated threshold, and the 4 Playwright cache steps in `checks.yml` use the key and paths that `main` saves.
+- [x] AC-05: The release self-test runs its independent groups in parallel, reports the same 149 checks, and takes under 400 s on the macOS runner.
 - [ ] AC-06: No stage-1 unit test fails on a wall-clock limit tighter than 10 times its measured time on a slow runner, and the lint baseline for wall-clock tests does not grow.
-- [ ] AC-07: `npx vskill info anton-abyzov/vskill/hillclimb` shows the published skill, its page on verified-skill.com returns HTTP 200, and the skill names no host-specific tool and needs no API key.
-- [ ] AC-08: Checks on the pull request are green, an adversarial review by another model family has no open high finding, and the pull requests are merged.
+- [x] AC-07: `npx vskill info anton-abyzov/vskill/hillclimb` shows the published skill, its page on verified-skill.com returns HTTP 200, and the skill names no host-specific tool and needs no API key.
+- [x] AC-08: Checks on the pull request are green, an adversarial review by another model family has no open high finding, and the pull requests are merged.
 
 ## Approach
 
@@ -50,7 +50,8 @@ Rejected: a retry inside the gate (turns an intermittent regression green), `tsB
 - D-01 The metric stays deterministic (timestamps from the Actions API), so no model and no API spend is needed. The skill tells readers how to pick a model only for model-graded metrics, through a subscription CLI.
 - D-02 The general skill lives in `anton-abyzov/vskill` under `skills/hillclimb`, next to `html-report` and `rea`.
 ### Open
-- none
+- AC-03 is implemented and simulated on 5 file lists, but no pull request that changes only `minor-request.json` has run since the merge. Tick it when the next minor request shows packages, typecheck and release skipped.
+- AC-06 is not met: 14 clock assertions are fixed, but `apps/desktop/src/screenShare/screenCaptureKeys.logic.test.ts` lines 211 and 311 still assert on elapsed time (133 ms measured against a 200 ms limit). The time is the property under test, so they need a rewrite around fake timers. T-04 stays open for that.
 
 ## Tasks
 
