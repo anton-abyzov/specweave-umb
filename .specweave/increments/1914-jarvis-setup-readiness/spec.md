@@ -71,3 +71,8 @@ Out: the "Choose a model" step (increment for model routes), the welcome voice c
 - AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/modelRoutes.ts, repositories/anton-abyzov/specwithcode/packages/shared/package.json | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiSummary.test.ts
 
 The owner of 1916 requested that 1914 land the route-only section from its branch first. Use one shared implementation. Local means the first hop. A server on this Mac can forward data.
+
+### T-06 Keep access failures and spending information accurate during edits
+- AC: AC-02, AC-03, AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/askPersiSummary.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/askPersiSummary.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiSummary.test.ts apps/web/src/components/settings/HandsWelcome.test.tsx
+
+Keep a single error for a failed check on return to review. Preserve limit validation while refreshing. Show pending Jev billing and a limit even for a plan or a local model. Handle an empty server address.
