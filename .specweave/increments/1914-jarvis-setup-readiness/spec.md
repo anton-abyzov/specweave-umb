@@ -30,7 +30,10 @@ Out: the "Choose a model" step (increment for model routes), the welcome voice c
 - [ ] AC-06: A setup where model and check run on this Mac says nothing leaves this Mac. A model on this Mac with a cloud check names only the check's company and says it gets the request and each step as text, never a screen picture. OpenAI is never named unless OpenAI receives something. No company is named twice. No text implies Persi sells or resells usage.
 - [ ] AC-07: Cost names who bills the model and the check, and shows the spending limit whenever anything is billed per use.
 - [ ] AC-08: "What leaves this Mac" is at most 2 sentences and under 200 characters for every combination (today: 3 sentences, about 290 characters).
-- [ ] AC-09: Unit tests cover the readiness states (all allowed, partial, revoked after allowed, pending, read failed) and the summary across the routes above; the headless fixture saves a screenshot of each state outside the repository.
+
+## Verification
+
+Unit tests cover all grants, partial grants, revocation, pending and failed reads, and every model and safety route above. The headless fixture saves a screenshot of each state outside the repository. T-04 verifies AC-01 through AC-08 and records the proof limits for real macOS grants.
 
 ## Approach
 
@@ -65,7 +68,7 @@ Out: the "Choose a model" step (increment for model routes), the welcome voice c
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/HandsWelcome.test.tsx
 
 ### T-04 Headless fixture, guide and evidence
-- AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome/verify.mjs, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md | Test: node apps/web/tests/hands-welcome/verify.mjs <site> <evidence>
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome/verify.mjs, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md | Test: node apps/web/tests/hands-welcome/verify.mjs <site> <evidence>
 
 ### T-05 Share route names and billing facts with the model picker
 - AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/modelRoutes.ts, repositories/anton-abyzov/specwithcode/packages/shared/package.json | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/askPersiSummary.test.ts
