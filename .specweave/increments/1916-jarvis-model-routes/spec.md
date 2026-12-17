@@ -98,3 +98,8 @@ Require the server's matching picture result before setup writes settings or a k
 - AC: AC-06, AC-08 | Files: apps/server/src/liveAgent/LiveAgentModels.ts, apps/server/src/liveAgent/liveAgentPrompt.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/liveAgent/liveAgentPrompt.test.ts
 
 Treat canonical double clicks like ordinary clicks in history on a normalized grid.
+
+### T-14 Preserve the helper label in the required brand check after rebase
+- AC: AC-08 | Files: apps/web/src/components/machineResources/machineResources.logic.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/machineResources/machineResources.logic.test.ts and node scripts/studio-brand-audit.mjs
+
+After #1742 the required brand audit fails on two occurrences of one historical helper name in a regression test. Keep the same simulated process label, both assertions and the audit rules. Do not change any machine resource behavior. Skip this task if another branch lands the correction first.

@@ -27,3 +27,4 @@
 {"t":"T-13","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:34:03.682Z","line":"Addressing verified model setup review findings"}
 {"t":"T-13","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:34:43.205Z","evidence":"4a1e71689a Passed 10 prompt tests including grid history and unchanged pixel history\nHEAD 820c21ef4","line":"Removed old pixel positions from double-click history on grid routes"}
 {"t":"T-12","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:39:17.568Z","evidence":"1b931defe4 Passed 205 tests and 105 headless screenshots including a verified model on return\nHEAD 820c21ef4","line":"Required server proof before saving and kept verified choices on return"}
+{"t":"T-14","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T20:18:05.488Z","line":"Preserve the simulated process name while checking the model setup branch"}
