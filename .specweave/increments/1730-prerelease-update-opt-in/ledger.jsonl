@@ -15,3 +15,5 @@
 {"t":"T-07","e":"done","by":"claude@minisforum","at":"2026-12-17T18:08:09.342Z","evidence":"PR https://github.com/anton-abyzov/persi/pull/1752 head f8e9ae263; focused vitest 1086 files 13583 passed; agent python suites OK\nHEAD efedc8bdc","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"claim","by":"claude@minisforum","at":"2026-12-17T18:08:10.400Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"done","by":"claude@minisforum","at":"2026-12-17T18:08:10.401Z","evidence":"PR https://github.com/anton-abyzov/persi/pull/1752 head f8e9ae263; focused vitest 1086 files 13583 passed; agent python suites OK\nHEAD efedc8bdc","model":"claude-fable-5-2[1m]"}
+{"t":"T-09","e":"claim","by":"claude@minisforum","at":"2026-12-17T19:08:28.154Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-09","e":"done","by":"claude@minisforum","at":"2026-12-17T19:08:28.157Z","evidence":"PR 1752 merged as 1a8c7adc8; 24 checks passed (6 skipped); review round 1 fix-first fixed, round 2 ship\nHEAD efedc8bdc","model":"claude-fable-5-2[1m]"}
