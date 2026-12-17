@@ -8,3 +8,4 @@
 {"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T18:58:36.623Z","line":"Implementing the model routes and verifying setup"}
 {"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T18:58:40.316Z","line":"Implementing the model routes and verifying setup"}
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:01:06.710Z","evidence":"b8441f171 shared route tests 3 passed\nHEAD ef4b6372e","line":"b8441f171 shared route tests 3 passed"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:01:12.480Z","evidence":"34ec3fd1b7 desktop scoped typecheck and 4 bridge checks passed\nHEAD ef4b6372e","line":"34ec3fd1b7 desktop scoped typecheck and 4 bridge checks passed"}
