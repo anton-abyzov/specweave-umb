@@ -164,3 +164,6 @@ Budget: summary path at most +0.3% of one core; open leaderboard at most 2% of o
 
 ### T-13 Keep the sanitized replay table below the repository line limit
 - AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/resourceTelemetry/fixtures/2026-12-17-processes.jsonl, repositories/anton-abyzov/specwithcode/apps/server/src/resourceTelemetry/fixtures/readSnapshot.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/resourceTelemetry/ProcessOwners.test.ts apps/server/src/resourceTelemetry/MachineResources.test.ts
+
+### T-14 Retain a new terminal when the first scan overlaps its launch
+- AC: AC-02, AC-08, AC-12 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/resourceTelemetry/MachineResources.ts, repositories/anton-abyzov/specwithcode/apps/server/src/resourceTelemetry/MachineResources.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/resourceTelemetry/MachineResources.test.ts apps/server/src/resourceTelemetry/ProcessOwners.test.ts apps/server/src/resourceTelemetry/MachineResourceActions.test.ts
