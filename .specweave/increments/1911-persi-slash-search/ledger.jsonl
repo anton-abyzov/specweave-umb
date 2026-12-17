@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-17T19:03:49.342Z","status":"active","note":"auto-started from planned"}
 {"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T19:03:49.345Z"}
 {"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T19:17:04.074Z","evidence":"Commit 2bc1f31 pushed to PR #49 (anton-abyzov/persi-site); persi checks run passed: next typegen, eslint, tsc --noEmit, vitest 17/17 files 371/371 tests, next build 194/194 pages.\nHEAD 529a04e97"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T19:17:14.528Z"}
