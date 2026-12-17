@@ -48,7 +48,7 @@ Out:
 - [ ] AC-09: The top-bar pill shows a CPU meter split into Persi tasks, Persi app and other. When one owner uses more than 25% of the machine's cores for 15 s the pill names that owner. Hover opens a popover with CPU and memory bars, the top owners with their kind badge, and a link to the leaderboard. It works by keyboard, in light and dark, and at 390 px.
 - [ ] AC-10: Overview has a leaderboard section: stacked CPU and memory bars, one row per owner, sort by CPU or memory, filter by kind, expandable process tree, and Open thread that works for a thread in another project. Other apps are visually distinct from Persi rows without relying on colour alone.
 - [ ] AC-11: Choosing another connected machine in the leaderboard shows that machine's data over its own connection. A machine on an older version or without `diagnostics:read` shows a plain reason, not an empty table.
-- [ ] AC-12: Stop actions exist only for owners Persi started and only at owner level: Close preview (`preview.close` for the thread), Stop thread, Close terminal. Each needs a confirmation, is owner-only on the wire, re-checks pid and start time, and is refused for `app` and `system` owners. (Subject to D-02.)
+- [ ] AC-12: Stop actions exist only for owners Persi started and only at owner level: Close preview (`preview.close` for the thread), Stop thread, Close terminal. Each needs a confirmation, is owner-only on the wire, re-checks pid and start time, and is refused for `app` and `system` owners.
 - [ ] AC-13: Overhead on M5 with about 870 processes: the summary path adds at most 0.3% of one core averaged over 10 minutes against the current sidecar baseline (0.23% measured), the open leaderboard at most 2% of one core, sampling writes nothing to SQLite, and a summary frame is at most 4 KB. The measurement script and its output are in `reports/`.
 - [ ] AC-14: No user-visible text says "SpecWithCode". CPU is labelled in cores with the machine's core count, and memory names its metric.
 
@@ -109,8 +109,8 @@ Budget: summary path at most +0.3% of one core; open leaderboard at most 2% of o
 ## Decisions
 
 ### Asked
-- D-01 Where the pill lives → pending (card sent December 17, 2026).
-- D-02 Stop controls in the first version → pending (card sent December 17, 2026).
+- D-01 Where the pill lives → top bar, next to Artifacts; also in the Overview header, and the sidebar machine chip turns amber when the machine is hot (Anton, December 17, 2026).
+- D-02 Stop controls in the first version → stop Persi-started work only: Close preview, Stop thread, Close terminal, each with a confirmation. Nothing stops other apps or macOS services (Anton, December 17, 2026).
 ### Defaulted (change any before sw-do)
 - D-03 CPU unit is cores ("12.4 of 18 cores"), not percent of one core.
 - D-04 Memory is physical footprint on macOS, RSS on Linux (PSS only in the expanded tree), private bytes on Windows.
@@ -119,7 +119,7 @@ Budget: summary path at most +0.3% of one core; open leaderboard at most 2% of o
 - D-07 The pill shows the window's own machine. Other machines are reached from the leaderboard.
 - D-08 Shipped behind a server setting that defaults to on, plus a capability flag for version skew.
 ### Open
-- none beyond D-01 and D-02
+- none
 
 ## Tasks
 
