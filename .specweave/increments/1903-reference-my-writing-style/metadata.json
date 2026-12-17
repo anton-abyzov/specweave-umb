@@ -5,10 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-17T14:57:34.248Z",
-  "updated": "2026-12-17T14:59:32.667Z",
-  "lastActivity": "2026-12-17T14:59:32.667Z",
+  "updated": "2026-12-17T16:24:52.849Z",
+  "lastActivity": "2026-12-17T16:24:52.849Z",
   "title": "Reference my writing style: learn the owner's voice from sent Gmail and Slack and apply it to drafts",
   "project": "specweave-umb",
   "kind": "feature",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
