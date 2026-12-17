@@ -19,13 +19,13 @@ Out: sharing between accounts (1747, 1784); listing an increment's reports in th
 
 ## Acceptance Criteria
 
-- [ ] AC-01: With the Overview tab bar showing, the coordinator header has no `Artifacts N` button. With the Overview closed, or a thread open in the panel, the button shows, opens the Artifacts tab and moves focus to that tab.
-- [ ] AC-02: The Threads-tab shelf of a project with artifacts is titled `Latest` with no count. Its View all card shows the same number as the Artifacts tab badge.
-- [ ] AC-03: The thread chip uses the file-stack icon, not the project's shapes. Its name and tooltip say "in this thread", its list is headed "Artifacts in this thread", and inside a project the list ends with "All project artifacts", which opens the Artifacts tab.
-- [ ] AC-04: An output file in an increment that threads of another project claimed, and no thread of this project claimed from any folder, is not in this project's artifacts, badge or shelf. An increment with no claim, with a claim from this project, or claimed only from an unrelated repository, stays.
-- [ ] AC-05: The office scan does not list boards, sheets or forms under another registered project's root nested in this project's folder.
-- [ ] AC-06: When such files exist, the Artifacts tab shows an `Other projects N` chip. Pressing it lists those files in place of this project's, each row naming its project; the tab badge does not change. A file that is pinned, hub-registered or named by one of this project's threads always counts as this project's.
-- [ ] AC-07: Headless before and after screenshots of the project view show the counters of AC-01 and AC-02. An older client reading a newer server lists this project's files only; a newer client reading an older server lists what it lists today.
+- [x] AC-01: With the Overview tab bar showing, the coordinator header has no `Artifacts N` button. With the Overview closed, or a thread open in the panel, the button shows, opens the Artifacts tab and moves focus to that tab.
+- [x] AC-02: The Threads-tab shelf of a project with artifacts is titled `Latest` with no count. Its View all card shows the same number as the Artifacts tab badge.
+- [x] AC-03: The thread chip uses the file-stack icon, not the project's shapes. Its name and tooltip say "in this thread", its list is headed "Artifacts in this thread", and inside a project the list ends with "All project artifacts", which opens the Artifacts tab.
+- [x] AC-04: An output file in an increment that threads of another project claimed, and no thread of this project claimed from any folder, is not in this project's artifacts, badge or shelf. An increment with no claim, with a claim from this project, or claimed only from an unrelated repository, stays.
+- [x] AC-05: The office scan does not list boards, sheets or forms under another registered project's root nested in this project's folder.
+- [x] AC-06: When such files exist, the Artifacts tab shows an `Other projects N` chip. Pressing it lists those files in place of this project's, each row naming its project; the tab badge does not change. A file that is pinned, hub-registered or named by one of this project's threads always counts as this project's.
+- [x] AC-07: Headless before and after screenshots of the project view show the counters of AC-01 and AC-02. An older client reading a newer server lists this project's files only; a newer client reading an older server lists what it lists today.
 
 ## Approach
 
