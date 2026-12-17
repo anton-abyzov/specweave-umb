@@ -72,3 +72,13 @@ Risks: a text-only model that guesses a five-digit number passes (one chance in 
 
 ### T-07 Changelog and user doc
 - AC: AC-01 | Files: CHANGELOG.md, docs/user/computer-use.md | Test: node scripts/studio-brand-audit.mjs
+
+### T-08 Match the two measured OpenRouter models to the planner coordinate system
+- AC: AC-10 | Files: apps/server/src/liveAgent/LiveAgentModels.ts, apps/server/src/liveAgent/liveAgentPrompt.test.ts, apps/server/src/liveAgent/LiveAgentRouteCheck.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/liveAgent/liveAgentPrompt.test.ts apps/server/src/liveAgent/LiveAgentRouteCheck.test.ts
+
+Both Qwen3-VL models read the number and missed all three synthetic targets. Verify the existing grid parser on their normalized output with new layouts, and restrict any correction to the measured endpoint and model IDs. Keep grants, safety checks and execution in the existing pipeline.
+
+### T-09 Unblock the required brand audit
+- AC: AC-01 | Files: apps/web/tests/writing-style/verify.mjs | Test: node scripts/studio-brand-audit.mjs
+
+The unchanged writing style fixture trips the required audit on two negative expectations. Keep its rejections at least as strong and avoid changing any writing style feature code. Skip this task if another branch lands the correction first.
