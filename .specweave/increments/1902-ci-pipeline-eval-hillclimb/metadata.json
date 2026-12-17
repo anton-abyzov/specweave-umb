@@ -1,0 +1,12 @@
+{
+  "id": "1902-ci-pipeline-eval-hillclimb",
+  "uuid": "8fd4eb2e-ca82-4b14-9506-dae6c4ca3ff0",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T14:42:27.902Z",
+  "updated": "2026-12-17T14:42:27.902Z",
+  "lastActivity": "2026-12-17T14:42:27.902Z",
+  "title": "Evaluate and hill-climb Persi GitHub Actions pipelines",
+  "project": "specweave-umb"
+}
