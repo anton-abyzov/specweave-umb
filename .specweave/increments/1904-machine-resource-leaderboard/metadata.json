@@ -1,0 +1,12 @@
+{
+  "id": "1904-machine-resource-leaderboard",
+  "uuid": "b8a5b8dd-ed8f-4e7d-81a7-10b126e95955",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T14:58:32.472Z",
+  "updated": "2026-12-17T14:58:32.472Z",
+  "lastActivity": "2026-12-17T14:58:32.472Z",
+  "title": "Machine resource leaderboard: CPU and RAM by Persi task, Persi core and other apps",
+  "project": "specweave-umb"
+}
