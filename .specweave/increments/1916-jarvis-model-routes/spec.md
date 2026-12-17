@@ -8,9 +8,9 @@ Facts gathered before the work are in `reports/part1-own-server-today.md` and `r
 
 ## Scope
 
-In: explicit OpenRouter, Ollama and custom-server choices in the setup step, each with its own inputs, a line on where pictures and words go and a line on cost; a connection check and a vision check run by the server over the same pinned connection and adapter the planner uses; the vision result saved by the server and shown per route; a failed vision check keeps the route from being ready; unit tests; headless fixture screenshots; a planning evaluation on synthetic screens for the routes available on this Mac without paid spend.
+In: explicit OpenRouter, Ollama and custom-server choices in the setup step, each with its own inputs, a line on where pictures and words go and a line on cost; a connection check and a vision check run by the server over the same pinned connection and adapter the planner uses; the vision result saved by the server and shown per route; a failed vision check keeps the route from being ready; unit tests; headless fixture screenshots; a planning evaluation on synthetic screens with the signed-in ChatGPT plan and, under the later test approval, two OpenRouter models for less than $1 total.
 
-Out: new provider ids in the saved settings (the three routes stay `openai-compatible`, told apart by address); the Settings page's own-server rows beyond the new not-ready reason; the consent recipient names the server writes; the welcome voice check; the text output window; the last page's summary rows (increment 1914); installing Ollama or downloading models; live calls to OpenRouter or a paid OpenAI key.
+Out: new provider ids in the saved settings (the three routes stay `openai-compatible`, told apart by address); the Settings page's own-server rows beyond the new not-ready reason; the consent recipient names the server writes; the welcome voice check; the text output window; the last page's summary rows (increment 1914); installing Ollama or downloading models; live calls to a paid OpenAI key or any production credential.
 
 ## Acceptance Criteria
 
@@ -41,7 +41,7 @@ Risks: a text-only model that guesses a five-digit number passes (one chance in 
 ## Decisions
 
 ### Asked
-- none
+- December 17, 2026. The owner approved live OpenRouter tests in the lead thread after the initial plan. Use only the designated test key at runtime. Run both checks and the same synthetic cases on two models for under $1 combined. No paid calls from tests or CI. No automatic provider selection.
 ### Defaulted (change any before sw-do)
 - D-01 Routes stay `openai-compatible`, recognized by address: host `openrouter.ai` is OpenRouter; loopback on port 11434 is Ollama; anything else is custom.
 - D-02 A key change alone keeps a saved vision result: reading pictures belongs to the model at that address, and no key fingerprint is stored.
