@@ -1,0 +1,12 @@
+{
+  "id": "1910-per-platform-release-promotion",
+  "uuid": "b324fac6-b50f-491f-a353-5ecef915d38c",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T18:08:54.221Z",
+  "updated": "2026-12-17T18:08:54.221Z",
+  "lastActivity": "2026-12-17T18:08:54.221Z",
+  "title": "Release each Persi platform independently",
+  "project": "specweave-umb"
+}
