@@ -46,7 +46,39 @@ Out (follow-up): camera input, mutating actions on partial speech, drag and held
 
 - [ ] AC-20: First use offers a local spoken walkthrough without a planner, spending, screen capture or desktop control. The mic starts only after a deliberate click and a visible test explains how to stop. Distinguish the Mac being controlled from where the planner runs. Show example requests for the selected mode and make the microphone easy to find without expanding the floating panel.
 
+- [ ] AC-21: A short pause never cuts a spoken request in two. A follow-up in the same session knows the recent requests. A request for an action never ends as done when nothing was done. Common browser and app requests run without a model call. Evidence: before and after numbers on the same task set.
+
+- [ ] AC-22: The setup row "What leaves this Mac" offers the whole screen (default) or one running app and saves at once. While one app is shared, every other pixel sent is black, no other app's elements or name are sent, and Ask Persi acts only in that app. If that app has no window on screen, nothing is sent.
+
+- [ ] AC-23: A cancelled model call is charged a ceiling for the chosen model, never less than the provider can bill, and the spending limit is never passed.
+
+- [ ] AC-24: The feature's visible name is Persi Jarvis in setup, settings, menus, the sidebar, the floating mark, spoken text and the user guide. The assistant and the iPhone Siri shortcut keep the name Ask Persi. Saved settings and ids do not change.
+
+- [ ] AC-25: A signed-in ChatGPT plan can plan each step through the Codex CLI. Setup and Settings show its true state, a recheck and the next action. The model is always named, sign-in details are never read, and a paid key is never used by itself. Setup says what goes to OpenAI and that the safety check and voice are separate.
+
+- [ ] AC-26: After the model is connected, setup shows Act, See and Hear with their real macOS state, a count, a recheck on return and a ready state. The optional ones can wait.
+
+- [ ] AC-27: A voice step shows the talk shortcut, where speech becomes text, and spoken replies off by default.
+
+- [ ] AC-28: Star on GitHub at the top of setup and settings opens the repository page. The star stays the visitor's own click.
+
+- [ ] AC-29: With a ChatGPT plan connected, the person can choose the model in setup and Settings from the image models the plan offers. The choice is saved, named on every request with its effort, and never follows the Codex settings by accident.
+
+- [ ] AC-30: An opt-in fast voice mode uses the best OpenAI Realtime model to hear and act in one step. It is off by default, says that voice goes to OpenAI, and keeps the same rules, risk check, limit and Stop for every action. If it cannot connect, it says so and uses on-Mac hearing.
+
 - [ ] AC-31: The speed fixes from the December 16 study are in, with before and after numbers for the same requests.
+
+- [ ] AC-32: Every screen capture that starts is stopped before the helper exits, also when the stop arrives during the start, the start or stop fails, or the desktop disconnects. Proven with a fake stream and no live capture.
+
+- [ ] AC-33: It can drag, draw freehand and write by hand in a drawing app, hold keys, write and draw on the screen overlay, place windows in named parts of a chosen display, type long text, zoom in on small details, and keep working on a long task while the person adds or corrects something. Every step keeps the rules, the risk check, takeover and Stop.
+
+- [ ] AC-34: The tasks seen in the two reference videos are listed with a result each: works, works in part, or left out with the reason. The ones that should work were run on a real Mac from typed requests, with a screenshot of each result.
+
+- [ ] AC-35: "Maximize", "full screen", "fill the screen", "make it bigger", "smaller" and "put it back" each do what they say to the window in front, in any common phrasing, also while macOS shows its purple sharing mark instead of the window buttons. The result is measured, and a window that cannot change says why.
+
+- [ ] AC-36: A person can hold a spoken conversation while work goes on: give a long job to a background agent, add to it or correct it, ask how it is going, start a second job, mute the microphone or the voice on its own, and have a result brought to the front. The voice never says a thing is done before it is.
+
+- [ ] AC-37: Persi Jarvis has its own icon built from the Persi mark. persi.dev has a page for it, a lead place on the home page, and titles, structured data, sitemap, llms.txt and README wording that let people find it by "Persi Jarvis" and "Jarvis for Mac" searches. Every claim matches the released app, and nothing goes public before Anton approves it.
 
 ## Approach
 
@@ -372,6 +404,71 @@ Rejected: porting Freefall code (clean-room only, nothing copied), a Python brai
 
 - AC: AC-01, AC-08, AC-12, AC-14, AC-17 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.mjs, repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.test.mjs, repositories/anton-abyzov/specwithcode/native/live-control/LiveCapture.swift
 
+### T-62 Close an inner setup page back to the page that opened it
+
+- AC: AC-20 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome/verify.mjs
+
+### T-63 Fix decisions, pauses, memory, speed, cost, text placement and the listening look from the December 16 run
+
+- AC: AC-04, AC-12, AC-19, AC-21, AC-23 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md
+
+### T-64 Share the whole screen or only one app
+
+- AC: AC-08, AC-22 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/DesktopSnapShot.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/channels.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md
+
+### T-65 Put Star on GitHub at the top of setup and settings
+
+- AC: AC-28 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/github, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome
+
+### T-66 Support the ChatGPT plan, the permissions step and the voice step
+
+- AC: AC-25, AC-26, AC-27 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md
+
+### T-67 Rename the feature to Persi Jarvis
+
+- AC: AC-24 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/web, repositories/anton-abyzov/specwithcode/apps/desktop, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md
+
+### T-68 Choose the model used with the ChatGPT plan
+
+- AC: AC-29 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome
+
+### T-69 Add the fast voice mode on OpenAI Realtime
+
+- AC: AC-30 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md
+
+### T-70 Remove the waits between voice and action
+
+- AC: AC-31 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent
+
+### T-71 Stop the screen capture fully before the helper exits
+
+- AC: AC-32 | Files: repositories/anton-abyzov/specwithcode/native/live-control
+
+### T-72 Add drag, drawing, held keys, overlay writing, window places and steering during a task
+
+- AC: AC-33 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md
+
+### T-73 Run the reference tasks on a real Mac and keep a screenshot of each
+
+- AC: AC-34 | Files: repositories/anton-abyzov/specwithcode/native/live-control/tests, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent
+
+### T-74 Make window size requests work, also under the macOS sharing mark
+
+- AC: AC-35 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md
+
+### T-75 Talk while jobs run in the background
+
+- AC: AC-36 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/native/live-control
+
+### T-76 Icon, landing page and search for Persi Jarvis
+
+- AC: AC-37 | Files: repositories/anton-abyzov/persi-site, repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings
+
 ### T-107 Recover the microphone after a route change and make local app requests visible and unambiguous
 
 - AC: AC-03, AC-04, AC-08, AC-09, AC-18, AC-31 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent
+
+### T-108 Show startup failures and reduce the delay before opening a named Mac app
+
+- AC: AC-03, AC-04, AC-08, AC-09, AC-18, AC-31 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent
+- Check typed and final spoken app opens, grant refusal, takeover, Stop, startup and observation errors. Compare the same requests before and after with offline fixtures. Keep permission checks and prove the foreground app by identity.
