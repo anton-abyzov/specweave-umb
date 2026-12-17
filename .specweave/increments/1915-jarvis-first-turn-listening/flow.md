@@ -5,11 +5,13 @@ December 17, 2026. Revised with subscription design input from the second model 
 | Step | Action | Evidence shown |
 | --- | --- | --- |
 | Welcome | Turn on Persi Jarvis or Continue | An optional, explicitly requested voice check can prove this Mac recognized the test phrase. End with “The microphone is off.” No command runs. |
-| Choose a model | Continue | Distinguish “Saved” from a successful check. Name the service checked. No screen image was sent. |
+| Choose a model | Continue | “Saved” means a configuration exists. “Connected” means the server listed models and, for OpenRouter, accepted the key. “Reads pictures” requires a correct answer to the test picture. |
 | Access on this Mac | Check again, Continue or Continue without Hear | Report actual macOS grants. Act and See are required. Hear needs both Microphone and Speech Recognition. |
 | Shortcut and speech | Continue | “Shortcut works” and “This was a test. Nothing started.” Reply speech stays optional. |
 | Review | Agree and start listening, or Agree and start with typing | The summary names the actual recipients and permissions. Omit “Agree and” after consent. Recheck both grants. A typing choice never escalates. |
 | First request | Speak or type in the bar | The first recognized request or the first typed keystroke closes the one-shot mic. Only the shortcut or an explicit mic click can open it again. |
+
+A matching model shows “Model found. Check that it can read pictures.” Only a correct synthetic number earns “Model found. It read the number in the test picture.” The check never captures the screen, clicks a control or proves a live request. Use status for routine hints and progress. Reserve alerts for problems.
 
 Use sentence case, Back on the left, Continue on the right and Done in subviews. Use Retry for a failed load. Pair icons with words and semantic tokens. Ready means proven, Needs you means action required, Not allowed means explicitly denied, Optional means skippable. Use Checking… while busy. Use gold only for highlights. Describe failures and fixes inline in one or two lines with the error token and alert role. Use the warning token and status role for optional cautions. Name what was tested. Keep tests separate from live commands.
 
