@@ -50,3 +50,7 @@ Risk: one more toast per manual check. It replaces itself, so the stack does not
 
 ### T-02 Headless before and after timing
 - AC: AC-06 | Files: [repositories/anton-abyzov/specwithcode/apps/web/tests/update-check-feedback/] | Test: node apps/web/tests/update-check-feedback/verify.mjs <evidence-dir>
+
+## Provider notification follow-up
+
+Measure the three-provider prompt after snapshot and management access arrive. Compare its local-secondary check against the catalog and remove redundant remote presentation subscriptions. Keep the permission and WSL behavior. Verify the additional change independently.
