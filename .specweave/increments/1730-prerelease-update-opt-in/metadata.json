@@ -1,0 +1,12 @@
+{
+  "id": "1730-prerelease-update-opt-in",
+  "uuid": "ad3db28a-5267-4136-bd18-82c4468013d7",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T16:53:26.866Z",
+  "updated": "2026-12-17T16:53:26.866Z",
+  "lastActivity": "2026-12-17T16:53:26.866Z",
+  "title": "Setting to automatically install Persi pre-releases",
+  "project": "specweave-umb"
+}
