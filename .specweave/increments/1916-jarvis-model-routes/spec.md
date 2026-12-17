@@ -83,3 +83,8 @@ The unchanged writing style fixture trips the required audit on two negative exp
 
 ### T-10 Update the overview and focused check command
 - AC: AC-01 | Files: README.md, AGENTS.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/liveAgent/LiveAgentRouteCheck.test.ts
+
+### T-11 Distinguish saved models, check results and errors
+- AC: AC-01, AC-03, AC-04, AC-08 | Files: apps/web/src/components/settings/AskPersiRoutes.tsx, apps/web/tests/hands-welcome/verify.mjs | Test: headless chooser fixture at 960 pixels
+
+Use a polite status for ordinary instructions, progress and successful checks. Reserve alerts for errors. A saved model with no picture result must say what remains to check.
