@@ -8,5 +8,6 @@
   "updated": "2026-12-17T16:53:26.866Z",
   "lastActivity": "2026-12-17T16:53:26.866Z",
   "title": "Setting to automatically install Persi pre-releases",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
