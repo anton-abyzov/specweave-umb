@@ -1,0 +1,3 @@
+{"t":"*","e":"status","by":"antigravity@macbookpro-16","at":"2026-12-17T16:53:34.609Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"antigravity@macbookpro-16","at":"2026-12-17T16:53:34.611Z"}
+{"t":"T-01","e":"done","by":"antigravity@macbookpro-16","at":"2026-12-17T16:53:34.612Z","evidence":"Commit 7dd1f3c73 (PR #1744): decoupled active vs conserving in WatchLiveChannel and WatchLiveView; 117 SWCKit tests passed; watchOS Simulator build passed.\nHEAD 97c5c445","link":"https://github.com/anton-abyzov/persi/pull/1744"}
