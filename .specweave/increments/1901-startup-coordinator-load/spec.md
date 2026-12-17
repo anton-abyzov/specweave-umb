@@ -24,16 +24,17 @@ Adapt the public Claude API guides to objective offline evaluation. Alternate ma
 - Continue the remaining startup and coordinator investigation under load and use only approved worktrees.
 ### Defaulted
 - Use the 405-thread case for development and 3,209 threads for the held-out case. Keep visible position restoration bounded to one prior page for this experiment.
+- The original large holdout failed setup in 12 of 12 launches. Production paging on 600-tool synthetic turns required two earlier pages to reach the preceding turn. Allow at most two pages and require an advancing cursor before the second automatic request. Keep all original distance and timing thresholds. Retain the failed trials, and reserve an unseen 1,605-thread mix under writer load before claiming a speed gain.
 ### Open
 - none
 
 ## Tasks
 
 ### T-01 Investigate earlier history restoration
-- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/chat/MessagesTimeline.test.tsx
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-bench/hillclimb/restart-load.mjs, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/chat/MessagesTimeline.test.tsx
 
 ### T-02 Profile startup and switching
-- AC: AC-02 | Files: .specweave/increments/1901-startup-coordinator-load/reports/profile.md | Test: test -s .specweave/increments/1901-startup-coordinator-load/reports/profile.md
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/SidebarProjectList.tsx, .specweave/increments/1901-startup-coordinator-load/reports/profile.md | Test: test -s .specweave/increments/1901-startup-coordinator-load/reports/profile.md
 
 ### T-03 Validate candidates and delivery
 - AC: AC-03 | Files: .specweave/increments/1901-startup-coordinator-load/reports/results.md | Test: test -s .specweave/increments/1901-startup-coordinator-load/reports/results.md
