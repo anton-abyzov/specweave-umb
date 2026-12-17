@@ -1,0 +1,12 @@
+{
+  "id": "1905-artifacts-one-home-project-scope",
+  "uuid": "85371a1b-8bd4-405c-82ba-b5ea4155ab5d",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T15:05:11.099Z",
+  "updated": "2026-12-17T15:05:11.099Z",
+  "lastActivity": "2026-12-17T15:05:11.099Z",
+  "title": "Artifacts: one home, this project only",
+  "project": "specweave-umb"
+}
