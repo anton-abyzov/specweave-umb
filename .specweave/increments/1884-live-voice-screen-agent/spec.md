@@ -46,6 +46,8 @@ Out (follow-up): camera input, mutating actions on partial speech, drag and held
 
 - [ ] AC-20: First use offers a local spoken walkthrough without a planner, spending, screen capture or desktop control. The mic starts only after a deliberate click and a visible test explains how to stop. Distinguish the Mac being controlled from where the planner runs. Show example requests for the selected mode and make the microphone easy to find without expanding the floating panel.
 
+- [ ] AC-31: The speed fixes from the December 16 study are in, with before and after numbers for the same requests.
+
 ## Approach
 
 Three processes, keeping Persi's trust lines: the target Mac owns identity, consent, action and Stop; the server owns keys, rules and spend.
@@ -369,3 +371,7 @@ Rejected: porting Freefall code (clean-room only, nothing copied), a Python brai
 ### T-61 Measure native frame availability and test invalid preview state
 
 - AC: AC-01, AC-08, AC-12, AC-14, AC-17 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.mjs, repositories/anton-abyzov/specwithcode/apps/desktop/scripts/electron-launcher.test.mjs, repositories/anton-abyzov/specwithcode/native/live-control/LiveCapture.swift
+
+### T-107 Recover the microphone after a route change and make local app requests visible and unambiguous
+
+- AC: AC-03, AC-04, AC-08, AC-09, AC-18, AC-31 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent
