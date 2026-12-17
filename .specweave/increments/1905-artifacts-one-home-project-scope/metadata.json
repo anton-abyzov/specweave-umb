@@ -8,5 +8,6 @@
   "updated": "2026-12-17T15:05:11.099Z",
   "lastActivity": "2026-12-17T15:05:11.099Z",
   "title": "Artifacts: one home, this project only",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
