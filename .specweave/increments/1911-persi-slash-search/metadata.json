@@ -1,0 +1,12 @@
+{
+  "id": "1911-persi-slash-search",
+  "uuid": "186ef415-2a4f-48b1-a672-cabd2ce3db54",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T18:29:00.445Z",
+  "updated": "2026-12-17T18:29:00.445Z",
+  "lastActivity": "2026-12-17T18:29:00.445Z",
+  "title": "persi.dev search for per/si: diagnose punctuation, indexing and ranking, ship organic fixes",
+  "project": "specweave-umb"
+}
