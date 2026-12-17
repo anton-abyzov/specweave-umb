@@ -12,3 +12,7 @@
 {"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-16T20:17:15.498Z","evidence":"App PR 1729 merged as 2bdb0a6eb9 with required CI green and review verdict ship; persi-site PR 45 and specweave PR 2386 merged and live; umbrella PR 517 merged; brand audit 25/25\nHEAD 76dad2e1e","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-17T16:11:01.622Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-17T16:11:01.626Z","evidence":"Persi 1.2.4 released from anton-abyzov/persi on macOS, Windows and Linux by the scheduled run; npm 1.2.4 published by Release npm run 50092944341 after the trusted publisher for anton-abyzov/persi was added; npm repository.url names persi\nHEAD 7e62d6848","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T16:58:35.502Z","note":"review by gemini-4-neon (google) at f2b592b58556: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T16:58:51.752Z","note":"review by gemini-4-neon (google) at 9c235e0c4e25: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-17T16:59:22.440Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-17T16:59:22.442Z","status":"completed","model":"claude-fable-5-2[1m]"}
