@@ -57,3 +57,9 @@ Match the homepage reference in the app only. Use the native bar’s listening a
 
 ### T-08 Clarify audio sharing and renewal notices and fit a shared screen and speech provider
 - AC: AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/LiveAgentSession.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts, repositories/anton-abyzov/specwithcode/native/live-control/LiveCompanion.swift | Test: node node_modules/vite-plus/bin/vp test run --exclude 'repositories/**' apps/desktop/src/liveAgent/liveAgent.test.ts && bash native/live-control/tests/check.sh render-companion "$(mktemp -d)" && bash native/live-control/tests/check.sh agent
+
+### T-09 Keep the second Hear permission reachable by keyboard
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AskPersiAccess.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome/verify.mjs | Test: node node_modules/vite-plus/bin/vp test run --exclude 'repositories/**' apps/web/src/components/settings/HandsWelcome.test.tsx && HANDS_ONLY=light,960 node apps/web/tests/hands-welcome/verify.mjs "$site" "$evidence"
+
+### T-10 Explain when speech retries end even if the first connection never succeeded
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/LiveAgentSession.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts | Test: node node_modules/vite-plus/bin/vp test run --exclude 'repositories/**' apps/desktop/src/liveAgent/liveAgent.test.ts
