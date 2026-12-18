@@ -1,0 +1,14 @@
+{
+  "id": "1732-cross-surface-thread-status-dependencies",
+  "uuid": "17c49098-c0d2-4a32-941c-44558ef0589a",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T16:54:14.615Z",
+  "updated": "2026-12-18T18:02:00.647Z",
+  "lastActivity": "2026-12-18T18:02:00.647Z",
+  "title": "Cross-surface thread status engine and dependency chains",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {}
+}
