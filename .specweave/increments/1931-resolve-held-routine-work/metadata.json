@@ -1,0 +1,12 @@
+{
+  "id": "1931-resolve-held-routine-work",
+  "uuid": "55e6a110-4adc-4cc8-86fd-1f605cac16f0",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-18T04:48:34.552Z",
+  "updated": "2026-12-18T04:48:34.552Z",
+  "lastActivity": "2026-12-18T04:48:34.552Z",
+  "title": "Resolve failed threads with held routine work",
+  "project": "specweave-umb"
+}
