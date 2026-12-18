@@ -79,3 +79,7 @@ Risk: a building task launched with no increment now starts in the project folde
 
 ### T-04 Descriptions and server typecheck
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/tools.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectEnvironmentContext.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectEnvironmentContext.test.ts | Test: node node_modules/typescript/bin/tsc --noEmit --project apps/server/tsconfig.json
+
+## Closure
+
+Closed past the verify gate on Anton's decision (December 18, 2026, decision card). Merged as anton-abyzov/persi#1780 (squash `5dabcf741`) after CI 18 pass, 0 fail on `6a3055d1d`. Gemini 4 Neon on Antigravity review: Verdict: ship (round 2); every finding fixed. Local verify fails only in unrelated suites: the linux-mini checks copy under `~/.specwithcode` hits the file guard (`EACCES`, "Credential and app state files are protected."), and the same tests fail on the pre-PR commit `8e86c4c30`.
