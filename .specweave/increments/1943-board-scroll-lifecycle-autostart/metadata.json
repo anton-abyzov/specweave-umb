@@ -1,12 +1,18 @@
 {
   "id": "1943-board-scroll-lifecycle-autostart",
   "uuid": "50353939-1aea-4b20-9e5e-6f35c3e80fae",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T14:36:42.502Z",
-  "updated": "2026-12-18T14:36:42.502Z",
-  "lastActivity": "2026-12-18T14:36:42.502Z",
+  "updated": "2026-12-18T16:40:47.640Z",
+  "lastActivity": "2026-12-18T16:40:47.640Z",
   "title": "Board column scroll, lifecycle states and auto-start",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T16:40:47.634Z",
+  "approvedAt": "2026-12-18T16:40:47.640Z"
 }
