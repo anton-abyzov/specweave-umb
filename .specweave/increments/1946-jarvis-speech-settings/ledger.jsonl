@@ -5,3 +5,4 @@
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-18T15:31:32.192Z","evidence":"06dc9b91d36e6b262e457c6a9090137d8247a6e9 · 234 navigation, scope, search, shared menu and sidebar tests passed, including legacy links\nHEAD ea2dfc811"}
 {"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-18T15:31:34.930Z","evidence":"06dc9b91d36e6b262e457c6a9090137d8247a6e9 · Shared Settings menu and web sync passed in the focused navigation check\nHEAD ea2dfc811"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T15:31:37.081Z","line":"Expose optional OpenAI speech with separate consent and verify both speech paths"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T15:34:58.332Z","line":"Match the speech wave and replace basic examples in the app"}
