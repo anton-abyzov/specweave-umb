@@ -20,3 +20,7 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T09:19:05.762Z","note":"review by gemini-4-neon (google) at 01c69428dfbc: ship · reports/reviews/review-gemini-4-neon-10.md"}
 {"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T09:27:15.245Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T09:27:17.827Z","evidence":"PR 1814 merged as 2d9bdbc0d27315198bbbfa3f74532ccd25375aa2; 27 checks green on 01c69428df; owner review 3 rounds, Gemini 4 Neon round 5 verdict ship with 0 findings (95,000 differential fuzz trials on the path conflict check); worker run: 309+ bundle tests pass\nHEAD 65531fc68","link":"https://github.com/anton-abyzov/persi/pull/1814","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T09:53:00.254Z","note":"review by gemini-4-neon (google) at bae3c839f7e1: fix first · reports/reviews/review-gemini-4-neon-11.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T10:15:20.581Z","note":"review by gemini-4-neon (google) at 95e8d1f216da: fix first · reports/reviews/review-gemini-4-neon-12.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T10:22:46.360Z","note":"review by gemini-4-neon (google) at be0055805d78: ship · reports/reviews/review-gemini-4-neon-13.md"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T10:23:23.971Z","model":"claude-fable-5-2[1m]"}
