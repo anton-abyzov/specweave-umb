@@ -1,0 +1,12 @@
+{
+  "id": "1731-worktree-placement-policy",
+  "uuid": "97771e29-c785-417d-8e03-6c2d456b36c9",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T01:37:32.896Z",
+  "updated": "2026-12-18T01:37:32.896Z",
+  "lastActivity": "2026-12-18T01:37:32.896Z",
+  "title": "Worktrees only for real building work",
+  "project": "specweave-umb"
+}
