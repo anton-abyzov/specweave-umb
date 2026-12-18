@@ -57,6 +57,8 @@ Risks: decode time on slower Macs (M1) is unmeasured; real-microphone accuracy i
 
 ### Open
 - The brief calls the download a guarded WebSocket RPC; a desktop IPC method would match the other Jarvis settings. Built as the brief says; raised with the lead.
+- Shipped hidden in PR 1789 (`adc5bd75d5`): `LIVE_AGENT_LOCAL_SPEECH` is false. Paired runs on one Apple silicon Mac gave 33/35, 35/35 and 33/35 commands against Apple's 35/35 each; under CPU load a final can miss the 2 s window and the command is lost.
+- Before the flag is turned on: stop a final decode waiting behind a partial one and rerun under load with about 20 rounds a clip; check rooms with less than 20 dB between speech and noise; do not load the model or write `load-failed` on a read-only permission probe; deliver a `speechFallback` that arrives between hello and start, with a test for a model load that fails after hello; gate the web choice on the helper's `localSpeech`; reword the hearing check's "Allow Microphone and Speech Recognition"; decide whether setup still asks for Speech Recognition as the fallback's grant; prove a packaged, signed build with the engine (`PERSI_LOCAL_SPEECH_BUILD=1`).
 
 ## Tasks
 
