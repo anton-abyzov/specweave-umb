@@ -1,15 +1,18 @@
 {
   "id": "1938-readable-usage-machines-view",
   "uuid": "cf722347-bfad-4206-b42d-c82630d54481",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T06:06:17.221Z",
-  "updated": "2026-12-18T07:50:57.808Z",
-  "lastActivity": "2026-12-18T07:50:57.808Z",
+  "updated": "2026-12-18T08:45:21.029Z",
+  "lastActivity": "2026-12-18T08:45:21.029Z",
   "title": "Readable Usage Machines view",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T08:45:21.026Z",
+  "approvedAt": "2026-12-18T08:45:21.029Z"
 }
