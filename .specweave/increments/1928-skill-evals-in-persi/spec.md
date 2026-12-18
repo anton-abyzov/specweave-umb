@@ -111,3 +111,9 @@ Risks:
 
 ### T-09 Document the Evals view and verify the save destination
 - AC: AC-01, AC-08 | Files: repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md, repositories/anton-abyzov/specwithcode/apps/web/src/components/skills/SkillEvalsPanel.test.tsx | Test: vp test run apps/web/src/components/skills/SkillEvalsPanel.test.tsx and check the documented controls against the sheet
+
+### T-10 Protect save previews, long case IDs and run confirmation after review
+- AC: AC-01, AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/skillEvals/SkillEvalStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/skillEvals/SkillEvalStore.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/skills/SkillEvalCases.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/skills/SkillEvalRun.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/skills/SkillEvalsPanel.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/skills/SkillEvalsPanel.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/skills/SkillEvalsPanel.test.tsx | Test: vp test run apps/server/src/skillEvals/SkillEvalStore.test.ts apps/web/src/components/skills/SkillEvalsPanel.logic.test.ts apps/web/src/components/skills/SkillEvalsPanel.test.tsx
+
+### T-11 Keep Git maintenance out of the temporary server gate fixture
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mergedCloneSweep.test.ts | Test: vp test run apps/server/src/mergedCloneSweep.test.ts and verify the server gate on the new head
