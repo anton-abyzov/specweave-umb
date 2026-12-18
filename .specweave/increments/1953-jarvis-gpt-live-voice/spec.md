@@ -37,7 +37,7 @@ Out: video and screen sharing to GPT-Live; GPT-Live as planner, risk check or ap
 - [ ] AC-07: The choice shows the price line ("$0.05 a minute while the session is open"), says it is billed to the OpenAI API key and not to the ChatGPT plan, and counts toward the Jarvis session cap. No speed badge or speed wording appears unless `reports/measurement.md` records a measured result that beats both Apple and `gpt-live-transcribe` with `AVSpeechSynthesizer` on the same clips, with word error no worse.
 - [ ] AC-08: Fake-socket tests cover the port model field, config, consent, the voice service, settings and the native PCM path, and need no paid call, no key and no network.
 - [ ] AC-09: No live microphone run happens without asking the owner first. All test audio is generated locally with the macOS `say` command. No screen capture is used.
-- [ ] AC-10: Route B is built only after a recorded owner decision. If built, it is WebRTC only, removes `OPENAI_API_KEY` (and `OPENAI_ACCESS_TOKEN`, `CODEX_ACCESS_TOKEN`, `OPENAI_BASE_URL`) from the Codex process environment, runs only on Codex versions tested for realtime voice, kept in its own list separate from the planner's `LIVE_AGENT_PLAN_TESTED_CODEX` (only 0.177.3 today; 0.178.0 and 0.179.0 are planner-tested, not realtime-tested), and refuses others, is off by default, is labelled "Experimental", and never shows "GPT-Live-1.2" or a speed claim.
+- [ ] AC-10: Route B (owner decided to build it, D-08) is WebRTC only, removes `OPENAI_API_KEY` (and `OPENAI_ACCESS_TOKEN`, `CODEX_ACCESS_TOKEN`, `OPENAI_BASE_URL`) from the Codex process environment, runs only on Codex versions tested for realtime voice, kept in its own list separate from the planner's `LIVE_AGENT_PLAN_TESTED_CODEX` (only 0.177.3 today; 0.178.0 and 0.179.0 are planner-tested, not realtime-tested), and refuses others, is off by default, is named "ChatGPT voice, on your ChatGPT plan" with no "experimental" or "beta" wording anywhere a person reads, shows a model version only when the session itself reports one, makes no speed claim, and is offered only when its end-to-end check passes on this Mac.
 - [ ] AC-11: Review by Gemini 4 Neon and green CI before merge. The change rides an automatic release train, with no release request.
 
 ## Approach
@@ -52,9 +52,9 @@ Route A (API key, documented):
 4. Desktop and native: PCM uplink, a 24 kHz player, input muted while playing, Stop sends `session.close`.
 5. Web settings: third option, price line, model picker, consent title "Who receives your screen, audio and replies" and the added sentences (audio streams for the whole open session; Persi's replies, which describe the screen, go to OpenAI as text).
 
-Route B (ChatGPT plan, experimental): a separate service that drives the person's own `codex app-server` `thread/realtime/*` over WebRTC with the guards in AC-10. It is not documented by OpenAI, the published sign-in limits lean against third-party audio use, and it can break with any Codex update. No build until the owner decides.
+Route B (ChatGPT plan): a separate service that drives the person's own `codex app-server` `thread/realtime/*` over WebRTC with the guards in AC-10. The owner decided to build it (D-08). It worked 4 of 4 on December 18, 2026 on Codex 0.177.3 with a ChatGPT sign-in and no API key. The server did not name the model. OpenAI does not document it for other apps, so the version list and the end-to-end check guard it. Node has no WebRTC stack, so the peer connection lives in a hidden desktop window; a design step settles the audio path before the build.
 
-Model default: 1.1 unless the paid measurement shows 1.2 at least as fast and accurate. On WebSocket 1.2 offers no documented advantage, since video needs WebRTC.
+Model default for Jarvis on route A: `gpt-live-1.2`, marked "Recommended" (D-07). Measured December 18, 2026 (`reports/measurement.md`): 1.2 made 8 word errors in 188 against 15 for 1.1 and never delegated unasked; 1.1 answered about 200 ms sooner in 20 of 24 pairs. Persi acts on the transcript, so accuracy wins. The port default stays `gpt-live-1.1` so the phone is unchanged. No speed wording (AC-07).
 
 Risks: the act path may be slower than transcription if Persi waits for GPT-Live's transcript to settle (500 ms) plus two local hops; a WebSocket session bills through silence and a 15 s start charge; Mac speakers feed the model its own voice without echo cancellation.
 
@@ -65,16 +65,16 @@ Rejected: GPT-Live as planner or risk check (it cannot act or score); OpenRouter
 ### Asked
 - D-01 Consider GPT-Live for Jarvis → yes, as an opt-in voice layer only (owner request).
 - D-02 Hard cap for the paid measurement → $50 total (this increment's brief). The evidence files name smaller caps ($5 in the owner's earlier question, $3.00 in `measurement.md`, a $1 stop in the design note). The estimated cost of the planned rounds is about $0.70.
+- D-10 Paid run of T-02 on the owner's test key → approved, hard cap $50 (owner, December 18, 2026). Spent $1.21 by the conservative ledger.
+- D-08 Build route B → yes (owner, December 18, 2026). It must work end to end before it is offered, and nothing a person reads calls it experimental.
 ### Defaulted (change any before sw-do)
-- D-03 Route A ships first; route B waits for an owner decision.
+- D-03 Route A ships first as its own pull request; route B follows as a second one.
 - D-04 Half duplex in the first version.
 - D-05 Voice minutes count inside the Jarvis session cap ($2 default), not outside it.
 - D-06 Small talk: GPT-Live speaks only "Checking." plus Persi's released results.
-- D-07 Model default `gpt-live-1.1` until the measurement says otherwise.
+- D-07 Jarvis model default `gpt-live-1.2`, "Recommended" (owner, December 18, 2026: "GPT Live 1.2 is the recommended approach"; the measurement backs it on accuracy, not speed). `gpt-live-1.1` stays selectable and stays the phone default.
 ### Open
-- D-10 Go-ahead for the paid run of T-02 on the owner's test key, read from the Jarvis speech key slot and never printed or saved? Owner only. Blocks T-02.
-- D-08 Build route B (experimental ChatGPT plan through Codex) at all? Owner only. Blocks T-07.
-- D-09 Approve the live microphone run of T-08? Owner only, asked first.
+- D-09 Approve the live microphone run of T-08? Owner only. Asked on a card on December 18, 2026; the switch `LIVE_AGENT_LIVE_VOICE` stays off until T-08 passes.
 
 ## Review
 
@@ -87,7 +87,7 @@ Rejected: GPT-Live as planner or risk check (it cannot act or score); OpenRouter
 ### T-01 Fake-socket harness and generated clips
 - AC: AC-08, AC-09 | Files: .specweave/increments/1953-jarvis-gpt-live-voice/reports/fixtures, repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/gptLivePort.ts, repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/gptLivePort.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/voice/live/gptLivePort.test.ts apps/server/src/voice/live/liveConversation.test.ts apps/server/src/voice/live/liveRelay.test.ts
 
-### T-02 Paid measurement of route A under the $50 cap (gated on D-10)
+### T-02 Paid measurement of route A under the $50 cap
 - AC: AC-01, AC-02, AC-09 | Files: .specweave/increments/1953-jarvis-gpt-live-voice/reports/measurement.md, .specweave/increments/1953-jarvis-gpt-live-voice/reports/spend.md, .specweave/increments/1953-jarvis-gpt-live-voice/reports/scripts | Test: r=.specweave/increments/1953-jarvis-gpt-live-voice/reports; test -s $r/measurement.md && grep -q "gpt-live-1.2" $r/measurement.md && grep -q "gpt-live-1.1" $r/measurement.md && grep -q "not measured\|measured" $r/measurement.md && grep -q "Running total" $r/spend.md
 
 ### T-03 Shared contract and config for the GPT-Live choice
@@ -102,7 +102,7 @@ Rejected: GPT-Live as planner or risk check (it cannot act or score); OpenRouter
 ### T-06 Settings option, price line, model picker and consent text
 - AC: AC-03, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SpeechBackendChoice.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/jarvisSpeech.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/LiveAgentSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SpeechBackendChoice.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/LiveAgentSettings.test.tsx, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/SpeechBackendChoice.test.tsx apps/web/src/components/settings/LiveAgentSettings.test.tsx apps/web/src/components/settings/HandsWelcome.test.tsx && node node_modules/typescript/bin/tsc --noEmit --project apps/web/tsconfig.json
 
-### T-07 Route B: experimental ChatGPT-plan voice through Codex (gated on D-08)
+### T-07 Route B: ChatGPT-plan voice through Codex
 - AC: AC-10, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent/LiveAgentCodexVoice.ts, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent/LiveAgentCodexVoice.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent/planStatus.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/liveAgent/LiveAgentCodexVoice.test.ts
 
 ### T-08 Live microphone check (only after the owner says yes, D-09)
