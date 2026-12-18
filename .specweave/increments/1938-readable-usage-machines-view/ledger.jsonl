@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T07:24:43.433Z","note":"review by gemini-4-neon (google) at 401189b68050: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T07:44:38.849Z","note":"review by gemini-4-neon (google) at f6e44b5597f8: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-18T07:50:02.997Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-18T07:50:03.006Z","note":"session 5e1f93ce-3514-48fd-9958-a98f9be53b11","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T07:50:03.009Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T07:50:03.064Z","evidence":"bfdee12952 401189b680 f6e44b5597: machineReadState, machineReadRound with tests, section rounds; verify pending/warm-pending/partial/refreshing/settling/failed/retry-warm 0 problems\nHEAD 870556dd3","link":"https://github.com/anton-abyzov/persi/pull/1811","model":"claude-opus-5-5[1m]"}
