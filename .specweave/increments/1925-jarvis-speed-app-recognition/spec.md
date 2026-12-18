@@ -52,3 +52,7 @@ Parse directives in the shared command grammar. Request Ultrafast through existi
 ### T-04 Guard questions and negations across speed directives
 
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/instantCommands.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/openRequests.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/openApps.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/shared/src/liveAgent/openApps.test.ts
+
+### T-05 Keep Guide on the shared display and normalize spoken requests
+
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgentLoop.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveRequests.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/liveAgent/liveAgent.test.ts
