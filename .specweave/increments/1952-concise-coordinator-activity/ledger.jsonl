@@ -8,3 +8,4 @@
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-18T19:50:54.183Z","note":"review by gemini-4-neon (google) at 0a8f6d692d43: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"T-03","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:50:55.392Z","evidence":"439253f61 shared cases and focused tests passed on Android (14), Swift (20), web (309). See reports/activity.md.\nHEAD 3d833ebcbb","link":"https://github.com/anton-abyzov/persi/pull/1849"}
 {"t":"T-04","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:52:15.798Z"}
+{"t":"T-04","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:53:27.983Z","evidence":"d4f008ce4 web 311 passed, Android 15 passed, Swift 20 passed. See reports/activity.md.\nHEAD b0c2b4d2f5","link":"https://github.com/anton-abyzov/persi/pull/1849"}
