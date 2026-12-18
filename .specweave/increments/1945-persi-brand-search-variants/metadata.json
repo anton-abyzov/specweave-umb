@@ -1,15 +1,18 @@
 {
   "id": "1945-persi-brand-search-variants",
   "uuid": "52536e5b-3b79-4ecd-8c5a-8de27f2a1f88",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T15:25:15.407Z",
-  "updated": "2026-12-18T15:40:18.268Z",
-  "lastActivity": "2026-12-18T15:40:18.268Z",
+  "updated": "2026-12-18T15:52:34.643Z",
+  "lastActivity": "2026-12-18T15:52:34.643Z",
   "title": "Persi branded search variants and product-intent discovery",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/persi-site"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T15:52:34.641Z",
+  "approvedAt": "2026-12-18T15:52:34.643Z"
 }
