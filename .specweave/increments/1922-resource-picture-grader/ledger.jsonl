@@ -2,3 +2,5 @@
 {"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-18T02:09:15.858Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-18T02:09:15.860Z","note":"session 07266b2c-fe50-4936-b867-670abb95849c","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T02:09:15.861Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T02:09:17.848Z","evidence":"cd repositories/anton-abyzov/specwithcode && node scripts/studio-verify/machine-resources/grade.mjs /Users/anton/.specwithcode/m5/scratch/2026-12-17-resource-grader/runs/run1 | tail -3 → exit 0\nlog: .specweave/increments/1922-resource-picture-grader/reports/task-T-01.txt\n},\n \"pass\": true\n}\nHEAD 0648b11a1","line":"Grader passes on installed 1.3.2 and the branch build","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T02:09:18.661Z","model":"claude-fable-5-2[1m]"}
