@@ -10,5 +10,8 @@
   "title": "Cross-surface thread status engine and dependency chains",
   "project": "specweave-umb",
   "kind": "feature",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
