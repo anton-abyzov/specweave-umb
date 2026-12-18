@@ -15,3 +15,4 @@
 {"t":"T-08","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T09:49:02.565Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T09:49:04.082Z","evidence":"reports/models-on-m5.md; fe26641650 on branch 1939-jarvis-vscode-run-tests, PR https://github.com/anton-abyzov/persi/pull/1818\nHEAD cdf575ad0","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"block","by":"claude@antonm5axproled","at":"2026-12-18T09:49:12.343Z","note":"The M5 screen was locked all night, so the live block has not run; see reports/live.md.","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T11:37:19.508Z","note":"review by gemini-4-neon (google) at e904dcafa99f: fix first · reports/reviews/review-gemini-4-neon-1.md"}
