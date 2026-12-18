@@ -29,7 +29,7 @@ Out:
 ## Acceptance Criteria
 
 - [ ] AC-01: With Use worktrees on, a `studio_thread_launch` that names no workspace starts in the project folder (`{type:"root"}`) unless a building signal applies: `increment: "none"`, no increment and no other signal, a `taskClass` of review, research, summary, translation, transcript, animation-draft or animation-final, or an existing increment whose kind is marketing, social-post, owner-task or release.
-- [ ] AC-02: It gets today's worktree (single worktree, empty thread folder, or increment worktree set, as before) when the launch passes `increment: "new"`, or names an open or inherited increment whose kind is feature or fix (or has no kind metadata, which reads as feature).
+- [ ] AC-02: It gets today's worktree (single worktree, empty thread folder, or increment worktree set, as before) when the launch passes `increment: "new"`, or names an open or inherited increment whose kind is feature or fix (or has no kind metadata, which reads as feature), unless its task class is review, research or summary, which only read.
 - [ ] AC-03: An edit-capable launch that would start in the project folder gets a worktree instead when another thread of the same project, other than its coordinator, has a run going or queued in the project folder (no worktree) on this machine. Read-only task classes (review, research, summary) still start in the project folder.
 - [ ] AC-04: An explicit `workspaceStrategy` (root, worktree or existing worktree) is honored as before, and with Use worktrees off every launch starts in the project folder as before.
 - [ ] AC-05: A root pick made by the selector carries a notice, in the launcher's `workspaceNotice` and the thread's first message, that names the reason and says how to get a worktree if the work grows into a feature, many files, or a long-lived pull request: `studio_worktree_handoff`, or in a folder of separate clones (which may not be a Git repository) a relaunch with `increment: "new"` or an explicit worktree.
@@ -38,7 +38,7 @@ Out:
 
 ## Approach
 
-1. `launchWorkspace.ts`: add `launchPlacement({ incrementRef, incrementKind, taskClass, rootBusy })` returning `{ placement: "root" | "worktree", reason }`, plus `ROOT_PLACEMENT_NOTICE(reason)`. Order: `"new"` → worktree; a resolved increment → its kind (`boardWorkKind`), feature/fix → worktree, others → root; `"none"` → root; read-only task class → root; else root. A root pick for an edit-capable launch turns into a worktree when `rootBusy`.
+1. `launchWorkspace.ts`: add `launchPlacement({ incrementRef, incrementKind, taskClass, rootBusy })` returning `{ placement: "root" | "worktree", reason }`, plus `ROOT_PLACEMENT_NOTICE(reason)`. Order: `"new"` → worktree; review/research/summary → root; a resolved increment → its kind (`boardWorkKind`), feature/fix → worktree, others → root; `"none"` → root; read-only task class → root; else root. A root pick for an edit-capable launch turns into a worktree when `rootBusy`.
 2. `handlers.ts` `projectLaunchWorkspace`: take the raw `increment` ref, the resolved increment's kind, `taskClass`, and a `rootBusy` read from `listProjectThreads` shells (`worktreePath === null`, `activeRunId !== null`, not the caller). Ask the selector after the switch check, before the worktree-set and separate-clones branches.
 3. Read the increment kind (`readIncrementKind` in `launchWorkspace.ts`) from `metadata.json` (`kind`, `category`, `type`, `tags`, never the title) through `boardWorkKind`.
 4. `OrchestratorMcpService.ts`: `scheduledTaskWorkspaceStrategy` returns root for unbound routines.
@@ -57,6 +57,8 @@ Risk: a building task launched with no increment now starts in the project folde
 - D-03 Increment kind fix gets a worktree (a planned fix is code work); release gets root (ops).
 - D-04 Routines start in the project folder; existing saved routines keep their strategy.
 - D-05 A busy project folder means a run going or queued in the project folder on this machine, by any thread but the project's coordinator (it runs there and only routes work). Truly simultaneous launches can still both pick the folder (check then act, no reservation); accepted as a proof limit.
+- D-07 Read-only task classes (review, research, summary) start in the project folder even for a feature or fix increment; only `increment: "new"` overrides (round 1 review, medium).
+- D-08 A remote launch forwards `taskClass` with `increment`, so the destination machine places the thread by the same rules (round 1 review, high).
 - D-06 An increment's kind comes from `metadata.json` `kind`, `category`, `type` and `tags` only; titles and folder names never count (review finding).
 ### Open
 - none
@@ -71,6 +73,9 @@ Risk: a building task launched with no increment now starts in the project folde
 
 ### T-03 Routines start in the project folder
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.routineWorkspace.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/mcp/OrchestratorMcpService.routineWorkspace.test.ts
+
+### T-05 Review fixes: remote task class, run machine, read-only classes
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunch.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/launchWorkspace.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/launchWorkspace.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/fleet/RemoteWorkers.test.ts apps/server/src/mcp/toolkits/project/launchWorkspace.test.ts
 
 ### T-04 Descriptions and server typecheck
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/tools.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectEnvironmentContext.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/projectEnvironmentContext.test.ts | Test: node node_modules/typescript/bin/tsc --noEmit --project apps/server/tsconfig.json
