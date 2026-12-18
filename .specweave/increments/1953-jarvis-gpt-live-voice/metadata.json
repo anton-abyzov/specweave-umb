@@ -1,0 +1,12 @@
+{
+  "id": "1953-jarvis-gpt-live-voice",
+  "uuid": "ac11e74c-666d-46fa-afde-fedac20ac40b",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T20:17:47.842Z",
+  "updated": "2026-12-18T20:17:47.842Z",
+  "lastActivity": "2026-12-18T20:17:47.842Z",
+  "title": "Persi Jarvis: measured opt-in voice layer over GPT-Live",
+  "project": "specweave-umb"
+}
