@@ -67,6 +67,7 @@ Rejected: GPT-Live as planner or risk check (it cannot act or score); OpenRouter
 - D-02 Hard cap for the paid measurement → $50 total (this increment's brief). The evidence files name smaller caps ($5 in the owner's earlier question, $3.00 in `measurement.md`, a $1 stop in the design note). The estimated cost of the planned rounds is about $0.70.
 - D-10 Paid run of T-02 on the owner's test key → approved, hard cap $50 (owner, December 18, 2026). Spent $1.21 by the conservative ledger.
 - D-08 Build route B → yes (owner, December 18, 2026). It must work end to end before it is offered, and nothing a person reads calls it experimental.
+- D-09 Live microphone run of T-08 on M5 → approved (owner, December 18, 2026, on a card): generated sentences through the speakers into the microphone, about 5 minutes, about $0.25. The switch `LIVE_AGENT_LIVE_VOICE` stays off until T-08 passes.
 ### Defaulted (change any before sw-do)
 - D-03 Route A ships first as its own pull request; route B follows as a second one.
 - D-04 Half duplex in the first version.
@@ -74,7 +75,6 @@ Rejected: GPT-Live as planner or risk check (it cannot act or score); OpenRouter
 - D-06 Small talk: GPT-Live speaks only "Checking." plus Persi's released results.
 - D-07 Jarvis model default `gpt-live-1.2`, "Recommended" (owner, December 18, 2026: "GPT Live 1.2 is the recommended approach"; the measurement backs it on accuracy, not speed). `gpt-live-1.1` stays selectable and stays the phone default.
 ### Open
-- D-09 Approve the live microphone run of T-08? Owner only. Asked on a card on December 18, 2026; the switch `LIVE_AGENT_LIVE_VOICE` stays off until T-08 passes.
 
 ## Review
 
