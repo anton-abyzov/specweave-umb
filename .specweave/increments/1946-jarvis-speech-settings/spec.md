@@ -45,3 +45,6 @@ Match the homepage reference in the app only. Use the native bar’s listening a
 
 ### T-04 Align speech activity and examples with the public reference
 - AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/apps/web/src/components/sidebar, repositories/anton-abyzov/specwithcode/apps/web/src/styles, repositories/anton-abyzov/specwithcode/apps/web/tests, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md | Test: bash native/live-control/tests/check.sh render-companion "$(mktemp -d)" && node node_modules/vite-plus/bin/vp test run apps/web/src/components/sidebar/SidebarHands.test.tsx apps/desktop/src/liveAgent/liveAgent.test.ts
+
+### T-05 Keep the full Jarvis menu within the existing provider prompt limits
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/StudioOrchestrationInstructions.ts | Test: node node_modules/vite-plus/bin/vp test run --exclude 'repositories/**' apps/server/src/mcp/promptSize.test.ts apps/server/src/provider/StudioOrchestrationInstructions.test.ts && node scripts/prompt-size.ts --check
