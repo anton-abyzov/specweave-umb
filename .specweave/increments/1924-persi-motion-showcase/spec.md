@@ -35,3 +35,6 @@ Measure the public reference locally. Select privacy-safe product footage and co
 
 ### T-03 Deliver the script and operator guide
 - AC: AC-03 | Files: .specweave/increments/1924-persi-motion-showcase/reports/guide/, .specweave/increments/1924-persi-motion-showcase/reports/Watch.html | Test: cd .specweave/increments/1924-persi-motion-showcase/reports/guide && shasum -a 256 -c guide.sha256
+
+### T-04 Align the installation insert with the verified release instructions
+- AC: AC-02, AC-03 | Files: .specweave/increments/1924-persi-motion-showcase/reports/film/, .specweave/increments/1924-persi-motion-showcase/reports/out/, .specweave/increments/1924-persi-motion-showcase/reports/guide/, .specweave/increments/1924-persi-motion-showcase/reports/Watch.html, .specweave/increments/1924-persi-motion-showcase/reports/qa/ | Test: cd .specweave/increments/1924-persi-motion-showcase/reports && python3 -I qa/validate.py && (cd out && shasum -a 256 -c delivery.sha256) && (cd guide && shasum -a 256 -c guide.sha256)
