@@ -1,16 +1,19 @@
 {
   "id": "1952-concise-coordinator-activity",
   "uuid": "ab5fea20-3f73-4487-a93a-13fe3e32fc9b",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T19:37:42.206Z",
-  "updated": "2026-12-18T20:03:22.160Z",
-  "lastActivity": "2026-12-18T20:03:22.160Z",
+  "updated": "2026-12-18T20:33:21.413Z",
+  "lastActivity": "2026-12-18T20:33:21.413Z",
   "title": "Improve Concise mode across desktop and mobile",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T20:33:21.411Z",
+  "approvedAt": "2026-12-18T20:33:21.413Z"
 }

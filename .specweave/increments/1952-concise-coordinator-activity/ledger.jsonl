@@ -12,3 +12,6 @@
 {"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:02:32.569Z","note":"session 01a28ab9-e52d-7462-b192-d939767765d9"}
 {"t":"T-05","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:02:32.570Z"}
 {"t":"T-05","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:03:22.160Z","evidence":"bc0079b88: 206 focused web tests passed. Reproduced TS4104 twice before and zero after. Scoped compiler still reports unrelated TS7006. CI pending. See reports/activity.md.\nHEAD 92b8eddf14","link":"https://github.com/anton-abyzov/persi/pull/1849"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:33:11.888Z","note":"review by gemini-4-neon (google) at bc0079b88b0f: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:33:21.411Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:33:21.413Z","status":"completed"}
