@@ -7,3 +7,4 @@
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T15:31:37.081Z","line":"Expose optional OpenAI speech with separate consent and verify both speech paths"}
 {"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T15:34:58.332Z","line":"Match the speech wave and replace basic examples in the app"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-18T15:50:51.626Z","evidence":"ae7ea23058. 1028 focused tests passed. 185 loopback checks. 34 headless settings screenshots. See reports/verification.md for limits.\nHEAD ec5bfe4f2"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-18T15:50:53.728Z","evidence":"ae7ea23058. 5377 Mac checks passed. 164 offscreen renders plus speech practice and simulated command-loop proof in reports/verification.md.\nHEAD ec5bfe4f2"}
