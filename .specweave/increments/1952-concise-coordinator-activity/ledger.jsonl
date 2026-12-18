@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:38:28.991Z","note":"session 01a28aa8-1285-7280-8dfb-16c4fc21f655"}
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:38:28.991Z"}
 {"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:38:30.459Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:44:09.630Z","evidence":"0a8f6d692 60 web tests passed, React remount and append, Chrome 320/760 fixture, reports/after-320.png\nHEAD 5a5372960b","link":"https://github.com/anton-abyzov/persi/pull/1849"}
