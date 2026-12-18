@@ -1,13 +1,16 @@
 {
   "id": "1929-scheduled-routine-routing",
   "uuid": "b294c27d-e34e-4a86-9e20-edfa2c357af9",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T03:58:32.058Z",
-  "updated": "2026-12-18T03:58:32.058Z",
-  "lastActivity": "2026-12-18T03:58:32.058Z",
+  "updated": "2026-12-18T03:59:33.755Z",
+  "lastActivity": "2026-12-18T03:59:33.755Z",
   "title": "Configurable scheduled routine routing",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
