@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T15:25:15.407Z",
-  "updated": "2026-12-18T15:25:15.407Z",
-  "lastActivity": "2026-12-18T15:25:15.407Z",
+  "updated": "2026-12-18T15:28:15.069Z",
+  "lastActivity": "2026-12-18T15:28:15.069Z",
   "title": "Persi branded search variants and product-intent discovery",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ]
 }
