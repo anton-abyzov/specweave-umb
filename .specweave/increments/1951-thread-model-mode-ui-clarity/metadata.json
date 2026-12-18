@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T16:05:47.164Z",
-  "updated": "2026-12-18T16:05:47.164Z",
-  "lastActivity": "2026-12-18T16:05:47.164Z",
+  "updated": "2026-12-18T16:16:43.911Z",
+  "lastActivity": "2026-12-18T16:16:43.911Z",
   "title": "Clarify New threads use scope and multi-machine breakdown",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

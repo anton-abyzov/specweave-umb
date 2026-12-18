@@ -1,0 +1,6 @@
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-18T16:08:02.369Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-18T16:10:19.197Z","evidence":"c79ee6d50; vp test run --project unit src/components/settings/settingValueLabels.test.ts (2 passed)\nHEAD 8208b265b"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-18T16:10:20.933Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-18T16:12:26.356Z","evidence":"0fb89ffce; vp test run --project unit src/components/settings/ThreadModelModeSetting.test.tsx (5 passed)\nHEAD 8208b265b"}
+{"t":"T-03","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-18T16:12:27.291Z"}
+{"t":"T-03","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-18T16:16:43.911Z","evidence":"commit 4e1cb634be; ProjectModelsTab, ThreadModelModeSetting, settingValueLabels, i18n, retiredPhrases, ProjectWorkspaceSettings unit tests all pass (520 tests)\nHEAD 8208b265b"}
