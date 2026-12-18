@@ -1,5 +1,5 @@
 {
-  "id": "1925-persi-pause-challenge-film",
+  "id": "1927-persi-pause-challenge-film",
   "uuid": "a18936c1-66c1-41f7-a838-cdba14d2d29d",
   "status": "completed",
   "type": "feature",
@@ -11,5 +11,8 @@
   "project": "specweave-umb",
   "externalLinks": {},
   "readyForReviewAt": "2026-12-18T03:32:11.464Z",
-  "approvedAt": "2026-12-18T03:32:11.470Z"
+  "approvedAt": "2026-12-18T03:32:11.470Z",
+  "previousIds": [
+    "1925-persi-pause-challenge-film"
+  ]
 }

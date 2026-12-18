@@ -28,10 +28,10 @@ Keep the reference in private scratch. Use a new interactive page, first-party c
 ## Tasks
 
 ### T-01 Analyze the source and define proof
-- AC: AC-01 | Files: .specweave/increments/1925-persi-pause-challenge-film/reports/research/ | Test: cd .specweave/increments/1925-persi-pause-challenge-film/reports/research && shasum -a 256 -c sources.sha256
+- AC: AC-01 | Files: .specweave/increments/1927-persi-pause-challenge-film/reports/research/ | Test: cd .specweave/increments/1927-persi-pause-challenge-film/reports/research && shasum -a 256 -c sources.sha256
 
 ### T-02 Build the game and record real product proof
-- AC: AC-02 | Files: .specweave/increments/1925-persi-pause-challenge-film/reports/game/, .specweave/increments/1925-persi-pause-challenge-film/reports/qa/ | Test: cd .specweave/increments/1925-persi-pause-challenge-film/reports && shasum -a 256 -c qa/proof.sha256
+- AC: AC-02 | Files: .specweave/increments/1927-persi-pause-challenge-film/reports/game/, .specweave/increments/1927-persi-pause-challenge-film/reports/qa/ | Test: cd .specweave/increments/1927-persi-pause-challenge-film/reports && shasum -a 256 -c qa/proof.sha256
 
 ### T-03 Produce and verify the finished film
-- AC: AC-03 | Files: .specweave/increments/1925-persi-pause-challenge-film/reports/film/, .specweave/increments/1925-persi-pause-challenge-film/reports/out/, .specweave/increments/1925-persi-pause-challenge-film/reports/qa/, .specweave/increments/1925-persi-pause-challenge-film/reports/Watch.html | Test: cd .specweave/increments/1925-persi-pause-challenge-film/reports/out && shasum -a 256 -c delivery.sha256
+- AC: AC-03 | Files: .specweave/increments/1927-persi-pause-challenge-film/reports/film/, .specweave/increments/1927-persi-pause-challenge-film/reports/out/, .specweave/increments/1927-persi-pause-challenge-film/reports/qa/, .specweave/increments/1927-persi-pause-challenge-film/reports/Watch.html | Test: cd .specweave/increments/1927-persi-pause-challenge-film/reports/out && shasum -a 256 -c delivery.sha256
