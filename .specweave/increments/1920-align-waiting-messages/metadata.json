@@ -1,12 +1,15 @@
 {
   "id": "1920-align-waiting-messages",
   "uuid": "6cb8708a-0f05-4dd2-8d3a-0dd9cbd3ad7b",
-  "status": "planned",
+  "status": "active",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-18T00:32:50.065Z",
-  "updated": "2026-12-18T00:32:50.065Z",
-  "lastActivity": "2026-12-18T00:32:50.065Z",
+  "updated": "2026-12-18T00:34:02.942Z",
+  "lastActivity": "2026-12-18T00:34:02.942Z",
   "title": "Display and align those kinds of messages properly in the desktop application, and check on the mobile as well.",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
