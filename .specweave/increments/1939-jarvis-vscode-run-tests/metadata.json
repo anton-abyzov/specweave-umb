@@ -1,0 +1,17 @@
+{
+  "id": "1939-jarvis-vscode-run-tests",
+  "uuid": "3c0e56eb-3996-42e2-a5d8-51f515077216",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T06:34:45.328Z",
+  "updated": "2026-12-18T06:34:45.328Z",
+  "lastActivity": "2026-12-18T06:34:45.338Z",
+  "title": "Run tests in Visual Studio Code with Persi Jarvis",
+  "project": "specweave-umb",
+  "parent": "1884-live-voice-screen-agent",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
