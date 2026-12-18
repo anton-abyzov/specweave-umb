@@ -108,3 +108,6 @@ Risks:
 
 ### T-08 Real run and HTML report
 - AC: AC-08 | Files: .specweave/increments/1928-skill-evals-in-persi/reports/ | Test: grep of the report for home paths, thread ids, handles and the owner name returns nothing; screenshots of the four sections exist
+
+### T-09 Document the Evals view and verify the save destination
+- AC: AC-01, AC-08 | Files: repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md, repositories/anton-abyzov/specwithcode/apps/web/src/components/skills/SkillEvalsPanel.test.tsx | Test: vp test run apps/web/src/components/skills/SkillEvalsPanel.test.tsx and check the documented controls against the sheet
