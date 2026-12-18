@@ -46,3 +46,7 @@ Exercise the production dialog with the project workspace fixture. Constrain the
 ### T-05 Respect dialog and selector spacing at enlarged text
 
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/HostLimits.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/studio/ProjectUsage.test.tsx src/components/studio/ProjectWorkspaceSettings.test.tsx src/designTokens.guard.test.ts
+
+### T-06 Align the standalone Usage check with the current provider names
+
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-tab-check.mjs, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/serve.mjs | Test: node --check repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-tab-check.mjs && node --check repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/serve.mjs
