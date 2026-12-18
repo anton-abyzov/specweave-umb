@@ -1,0 +1,16 @@
+{
+  "id": "1942-jarvis-claude-planner",
+  "uuid": "4d42403a-ff36-4109-89f1-941acb4457df",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T13:43:49.163Z",
+  "updated": "2026-12-18T14:04:05.759Z",
+  "lastActivity": "2026-12-18T14:04:05.759Z",
+  "title": "Add Claude support to Persi Jarvis",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
