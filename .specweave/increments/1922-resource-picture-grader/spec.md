@@ -45,7 +45,7 @@ Limits recorded by the grader: other users' processes are labelled estimates out
 - D-01 Disk shown is the volume of Persi's data folder, where worktrees and the database live. Free space is the `df` figure; Finder can show more because it adds purgeable space.
 - D-02 Low-space thresholds: low under 10% or 25 GB, critical under 5% or 10 GB.
 - D-03 Reading the installed app used `persi pair --scope diagnostics:read --ttl 5m`: one read-only session, revoked after the run.
-- D-04 The attribution tolerance gained two named buckets after the first run (shared agent children, orphans bounded at 0.5% of thread CPU). All other tolerances were fixed before any run was read.
+- D-04 The grader's rules were tightened after reading the first runs, so its pass is not a blind test. Changes made after seeing data: readable CPU became a pair of bounds (`ps` cannot see CPU used after a process's last sighting); thread CPU became one-sided for threads whose processes start or exit, and subtracts the finished-children part on builds that report it; process CPU and memory are graded for this user's processes only (others are unreadable estimates); reused pids and pids whose start time does not match are excluded; attribution gained two named buckets (shared-agent children, orphans bounded at 0.5% of thread CPU); a thread whose agent process serves several threads is reported, not graded; the workload baseline is the median idle level. Host CPU, host memory, disk, duplicates and the known-answer tolerances (5% or 1 CPU-s, 3% memory) were fixed before any run was read. The known-answer workload is the check that does not depend on these adjustments.
 ### Open
 - none
 
@@ -65,8 +65,10 @@ Limits recorded by the grader: other users' processes are labelled estimates out
 
 ## Evidence
 
-- Installed 1.3.2, 5 minutes, 146 frames: `reports/grades/installed-1.3.2-5min.json`, all checks pass. Host CPU 9.50 vs kernel 9.42 cores (0.86%). Process CPU for 25 processes: median 0.1%, p95 0.55%, total 360.9 vs 360.9 CPU-seconds. Memory for 104 processes: median 0.2%, total 24.08 vs 24.38 GiB. Host memory 60.56 vs 60.39 GiB. 0 duplicate processes, 0 processes under a wrong thread.
-- Known answer on 1.3.2: `reports/grades/installed-1.3.2-workload.json`. Steady 28.82 vs 30.01 CPU-seconds (−3.95%), 426 short-lived children 105.47 vs 107.95 (−2.3%), memory 1,610,122,632 vs 1,610,612,736 bytes (−0.03%).
-- Branch build on a private data folder, 90 seconds: `reports/grades/branch-build-90s.json`, all checks pass, disk 372.4 free of 1,857.9 GiB vs `df` 372.3 of 1,857.9.
-- Tests: 248 passed, 1 skipped in `apps/server/src/resourceTelemetry` and `apps/web/src/components/machineResources`. Web and server typecheck: 0 errors. Lint on changed files: clean.
-- Headless fixture verifier, light and dark at 1280 and 390 px: 18 screenshots in `/Users/anton/.specwithcode/m5/evidence/1922-resource-picture-grader/ui/`.
+Grades name no thread, project or path. Raw runs stay outside the repository.
+
+- Installed 1.3.2, 5 minutes, 146 frames: `reports/grades/installed-1.3.2-5min.json`, all checks pass. Host CPU 9.50 vs kernel 9.42 cores (0.86%). Process CPU for 25 processes: median 0.1%, total 360.9 vs 360.9 CPU-seconds. Memory for 104 processes: median 0.2%, total 24.08 vs 24.38 GiB. Host memory 60.56 vs 60.39 GiB. 0 duplicate processes. 0 of 299 marked processes under another thread, apart from 2 orphans counted under Persi (0.03 of 1,750 thread CPU-seconds) and 2 children of an agent process shared by several threads.
+- Known answer on 1.3.2: `reports/grades/installed-1.3.2-workload.json` (window: `installed-1.3.2-workload-window.json`). Steady 30.01 vs 30.01 CPU-seconds (+0.01%), 426 short-lived children 107.90 vs 107.95 (−0.05%), memory −0.03%. On 1.3.2 per-thread CPU is verified exactly for the workload thread only; other threads with short-lived processes are checked from below.
+- Branch build on a private data folder, 115 seconds, 59 frames: `reports/grades/branch-build-115s.json`, all checks pass. Host CPU 9.165 vs 9.163 cores (0.03%), process CPU median 0.15%, memory median 0.16%, disk 370.9 free of 1,857.9 GiB vs `df` 370.5. Known answer `reports/grades/branch-build-workload.json`: steady 30.62 vs 30.01 (+2.03%), 450 short-lived children 114.02 vs 113.75 (+0.24%), memory +0.19%.
+- Review round 1 (`reports/reviews/review-gemini-4-neon-1.md`): 2 high, 4 medium, 1 low, all confirmed and fixed in the second commit of PR #1779.
+- Screens (headless, fixture data) are kept outside the repository with the machine's evidence.
