@@ -1,15 +1,18 @@
 {
   "id": "1947-persi-site-jarvis-demo",
   "uuid": "fbbd951c-965e-4541-bf49-cff1b8f9d318",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T15:32:33.936Z",
-  "updated": "2026-12-18T16:36:27.349Z",
-  "lastActivity": "2026-12-18T16:36:27.349Z",
+  "updated": "2026-12-18T16:39:45.832Z",
+  "lastActivity": "2026-12-18T16:39:45.832Z",
   "title": "Unify Persi site artwork and animate Jarvis",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/persi-site"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T16:39:45.827Z",
+  "approvedAt": "2026-12-18T16:39:45.832Z"
 }
