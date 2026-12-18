@@ -1,12 +1,15 @@
 {
   "id": "1949-project-usage-scroll",
   "uuid": "8fd98d01-2543-4b5a-8507-910737bede8f",
-  "status": "planned",
+  "status": "active",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-18T15:38:51.240Z",
-  "updated": "2026-12-18T15:38:51.240Z",
-  "lastActivity": "2026-12-18T15:38:51.240Z",
+  "updated": "2026-12-18T15:39:20.172Z",
+  "lastActivity": "2026-12-18T15:39:20.172Z",
   "title": "Keep project Usage readable while scrolling",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
