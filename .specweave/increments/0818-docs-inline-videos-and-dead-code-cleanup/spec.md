@@ -1,10 +1,12 @@
 ---
 increment: 0818-docs-inline-videos-and-dead-code-cleanup
-title: "Inline /watch videos on 4 /docs pages, delete dead VideoHero + orphan video assets, lift unique scene-kit components"
+title: >-
+  Inline /watch videos on 4 /docs pages, delete dead VideoHero + orphan video
+  assets, lift unique scene-kit components
 type: feature
 priority: P2
-status: backlog
-created: 2026-05-01
+status: abandoned
+created: 2026-05-01T00:00:00.000Z
 structure: user-stories
 test_mode: TDD
 coverage_target: 90

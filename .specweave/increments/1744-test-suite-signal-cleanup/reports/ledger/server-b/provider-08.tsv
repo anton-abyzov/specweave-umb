@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/provider/acp/AcpRegistryProbe.test.ts	ACP Registry probe	handles long unmatched backtick runs in linear time	1	fix		Wall-clock 500ms performance.now() bounds; flaky on slow CI. Replace with a step counter or input-doubling ratio check for the linear-time guard	
+apps/server/src/provider/acp/AcpSessionRuntime.processTree.test.ts	terminatePosixOwnedProcessTree	polls only known descendants and stops with its scope	1	fix		Real 80ms/60ms sleeps and a wall-clock timerDelay<250 plus call-count bound tied to elapsed time; use TestClock to make it deterministic	

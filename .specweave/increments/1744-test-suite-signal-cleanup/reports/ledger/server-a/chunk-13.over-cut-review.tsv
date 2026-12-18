@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 post-settle continuation	reads $name child metadata without using the parent model	1/row4	delete	each-row	Fable row returns a valid top-level model like the Sol row; only the model string differs, same branch and assertions	1/row3
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 post-settle continuation	reads $name child metadata without using the parent model	1/row5	delete	each-row	Astra row returns a valid top-level model like the Sol row; only the model string differs, same branch and assertions	1/row3

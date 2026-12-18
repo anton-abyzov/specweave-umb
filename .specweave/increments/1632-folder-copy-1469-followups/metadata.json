@@ -1,0 +1,13 @@
+{
+  "id": "1632-folder-copy-1469-followups",
+  "uuid": "f7dc38d4-1b5a-4692-a25b-7112f25aa308",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P2",
+  "created": "2026-12-04T17:29:43.888Z",
+  "updated": "2026-12-04T17:29:43.888Z",
+  "lastActivity": "2026-12-04T17:29:43.896Z",
+  "title": "Folder copy review fixes moved out of 1469",
+  "project": "specweave-umb",
+  "parent": "1469-fix-folder-copy-approval-binding-and-snapshot-review-defects"
+}

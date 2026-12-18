@@ -1,0 +1,2 @@
+18-components-design	apps/web/src/components/design/slides/slideActions.test.ts	stores speaker notes on the page (AC-04)	setSlideNotes builds the update_page write and its no-change null; only this test covers it (SpeakerNotes test mocks onSave)
+19-components-design	apps/web/src/components/design/systems/workspace/starterSets.test.ts	names nothing after a sample brand	standing guard against copying sample-brand names, plus unique token names written into a user system; not a one-off

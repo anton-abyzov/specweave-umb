@@ -1,0 +1,13 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/coordinatorIdleRestart.test.ts
+# exit 0 — 2026-11-30T21:10:57.267Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/token-spend-cuts/repositories/anton-abyzov/specwithcode
+
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  16:10:57
+   Duration  176ms (transform 39%, setup 29%, tests 11%, worker 11%, import 10%)
+

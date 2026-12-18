@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/design/systems/extractors.test.ts	collectDtcg	names modes and collections from Figma export file names	1	delete	duplicate	modeFromFileName parsing is exercised by the Figma export case that reads Primitives.Light/Dark file names	maps a Figma variables export to tokens with figma-export provenance

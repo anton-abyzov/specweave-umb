@@ -1,10 +1,10 @@
 ---
 increment: 0689-e2e-github-seed-mock-fixture
-title: "Replace GitHub seed repo with local fixture for E2E versioning flow"
+title: Replace GitHub seed repo with local fixture for E2E versioning flow
 type: bug
 priority: P3
-status: backlog
-created: 2026-04-23
+status: abandoned
+created: 2026-04-23T00:00:00.000Z
 structure: user-stories
 test_mode: TDD
 coverage_target: 90

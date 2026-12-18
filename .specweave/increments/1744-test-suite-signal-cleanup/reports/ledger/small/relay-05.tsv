@@ -1,0 +1,3 @@
+infra/relay/src/http/Api.test.ts	relay routing fallback	redirects the relay root to the API docs	1	delete	trivial	Asserts a one-line redirect route; no branch, failure shows at once	
+infra/relay/src/http/Api.test.ts	relay request tracing	records one server span inside the worker's disabled HTTP tracer	1	delete	heuristic	Tracing diagnostics only; redaction is kept in the first tracing test and HookForwarder span test	
+infra/relay/src/spanAttributes.test.ts		adds schema error fields to spans on the current tracer	1	delete	heuristic	Span attribute enrichment for diagnostics; no user relies on it	

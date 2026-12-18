@@ -1,0 +1,5 @@
+scripts/update-release-package-versions.test.ts	update-release-package-versions	preserves manifest write context and the filesystem cause	1	delete	duplicate	Same error-context shape as the manifest read case	preserves manifest read context and the filesystem cause
+scripts/update-release-package-versions.test.ts	update-release-package-versions	preserves GITHUB_OUTPUT write context and the filesystem cause	1	delete	duplicate	Same error-context shape as the manifest read case	preserves manifest read context and the filesystem cause
+scripts/update-release-package-versions.test.ts	update-release-package-versions	logs when nothing changed	1	delete	copy-style	Asserts one log line wording	
+scripts/update-release-package-versions.test.ts	update-release-package-versions	rejects unknown flags during cli parsing	1	delete	type-redundant	Tests the CLI framework's own unknown-option error	
+scripts/update-release-package-versions.test.ts	update-release-package-versions	rejects a missing version positional during cli parsing	1	delete	type-redundant	Tests the CLI framework's own missing-argument error	

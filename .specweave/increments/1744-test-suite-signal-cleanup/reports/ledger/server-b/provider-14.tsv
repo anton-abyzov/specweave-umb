@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/provider/providerSnapshot.test.ts	providerModelsFromSettings	applies the provided capabilities to custom models	1	delete	duplicate	bare slug gets driver default capabilities; 4693 asserts the same bare entry plus a named one	keeps an entry's own name and capabilities over the driver default
+apps/server/src/provider/providerSnapshot.test.ts	parseGenericCliVersion	parses a bare version	1	delete	duplicate	same regex match path as the embedded-version case	parses a version embedded in other output
+apps/server/src/provider/providerSnapshot.test.ts	parseGenericCliVersion	returns null when no version is present	1	delete	duplicate	null result path already asserted by the glued-version case	ignores versions glued to other word characters
+apps/server/src/provider/providerSnapshot.test.ts	a check that gives no answer	gives up after the second silence, and says how long it waited	1	trim	copy-style	drop lines 227-229 (noAnswerMessage wording); keep the retry and give-up timing assertions	

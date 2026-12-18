@@ -1,0 +1,20 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/AgentSessionPrompt.test.ts	humanPromptText	reads %s	1/row8	delete	each-row	scheduled-task block takes the same closed-harness-block branch as the setup block row	1/row1
+apps/server/src/project/AgentSessionPrompt.test.ts	humanPromptText	reads %s	1/row13	delete	each-row	reminder before prompt takes the same strip-then-keep-rest branch as setup followed by a prompt	1/row5
+apps/server/src/project/AgentSessionPrompt.test.ts	humanPromptText	leaves a typed prompt alone: %s	1/row2	delete	each-row	non-harness tag name breaks the loop at once, same branch as the Button row	1/row1
+apps/server/src/project/AgentSessionPrompt.test.ts	humanPromptText	leaves a typed prompt alone: %s	1/row3	delete	each-row	non-harness tag name breaks the loop at once, same branch as the Button row	1/row1
+apps/server/src/project/AgentSessionPrompt.test.ts	humanPromptText	leaves a typed prompt alone: %s	1/row8	delete	each-row	non-harness tag name breaks the loop at once, same branch as the Button row	1/row1
+apps/server/src/project/AgentSessionPrompt.test.ts	humanPromptText	leaves a typed prompt alone: %s	1/row9	delete	each-row	non-harness tag name breaks the loop at once, same branch as the Button row	1/row1
+apps/server/src/project/AgentSessionPrompt.test.ts	humanPromptText	leaves a typed prompt alone: %s	1/row11	delete	each-row	harness name with unclosed text on the line, same break branch as the image src row	1/row10
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	flags %s	1/row5	delete	each-row	plain harness block name ending at > or space, same branch as environment_context	1/row1
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	flags %s	1/row7	delete	each-row	plain harness block name ending at > or space, same branch as environment_context	1/row1
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	flags %s	1/row8	delete	each-row	plain harness block name ending at > or space, same branch as environment_context	1/row1
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	flags %s	1/row6	delete	each-row	attribute-gated harness name with its attribute, same branch as the wake row	1/row2
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	flags %s	1/row9	delete	each-row	attribute-gated harness name with its attribute, same branch as the wake row	1/row2
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	keeps %s	1/row3	delete	each-row	no tag at the start, same branch as the plain title row	1/row1
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	keeps %s	1/row4	delete	each-row	no tag at the start, same branch as the plain title row	1/row1
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	keeps %s	1/row5	delete	each-row	tag name not a harness block, same branch as the Button row	1/row2
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	keeps %s	1/row6	delete	each-row	tag name not a harness block, same branch as the Button row	1/row2
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	keeps %s	1/row11	delete	each-row	attribute-gated name without its attribute, same branch as the wake handler row	1/row10
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	keeps %s	1/row12	delete	each-row	attribute-gated name without its attribute, same branch as the wake handler row	1/row10
+apps/server/src/project/AgentSessionPrompt.test.ts	isHarnessMarkupTitle	keeps %s	1/row13	delete	each-row	attribute-gated name without its attribute, same branch as the wake handler row	1/row10

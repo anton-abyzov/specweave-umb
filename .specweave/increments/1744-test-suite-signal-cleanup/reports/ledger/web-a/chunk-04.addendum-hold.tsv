@@ -1,0 +1,4 @@
+apps/web/src/components/chat/ComposerSkillsPopover.logic.test.ts	collectSessionSkillUses	keeps token-only uses and gives a stable key	1	delete	duplicate	Same token parsing as the first collectSessionSkillUses test	collects Claude Skill calls and $name tokens
+apps/web/src/components/chat/ContextWindowMeter.logic.test.ts	shouldOfferResumeCompaction	does not show Claude's resume prompt for another provider	1	delete	trivial	Single provider check	
+apps/web/src/components/chat/ContextWindowMeter.logic.test.ts	hasDismissedResumeCompaction	ignores the same answer on an unrelated question	1	delete	duplicate	Same unrelated-question branch as the compaction-suffix test	ignores unrelated questions that end with
+apps/web/src/components/chat/ContextWindowMeter.logic.test.ts	hasDismissedResumeCompaction	ignores pending questions and malformed resolved payloads	1	delete	exotic-edge	Malformed payload shapes	

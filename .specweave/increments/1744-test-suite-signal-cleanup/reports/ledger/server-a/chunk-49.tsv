@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/testkit/ProviderSwitch.integration.test.ts	orchestration v2 provider switching	preserves handoffs through %s	1	keep-unsure		Rows 5-8 (1-2 screenshot) share the 8-image branch; apply.mjs cannot cut rows from an as-const table; candidate each-row cut by hand	1/row9, 1/row10

@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/limitLifted.test.ts	limitResumeText	says when the repeat leaves attachments behind	1	delete	copy-style	Asserts the wording of the attachment-count sentence in the resume text; display copy only	
+apps/server/src/orchestration-v2/LimitHandoffAdapter.test.ts	limitHandoffNote	names the source's limit, the machine and the model	1	delete	copy-style	Exact wording of the move note; the same format is asserted by the adapter's move test	apps/server/src/orchestration-v2/LimitHandoffAdapter.test.ts :: LimitHandoffAdapter > a move puts why it moved on the source thread's link

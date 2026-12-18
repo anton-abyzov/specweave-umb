@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/provider/AntigravityInstallation.test.ts	Antigravity installation	resolves all supported platform release assets including Intel Mac	1	trim		Drop lines 978-979: they pin the bundled release number 1.3.0 and break on every bump; keep the per-platform presence checks	

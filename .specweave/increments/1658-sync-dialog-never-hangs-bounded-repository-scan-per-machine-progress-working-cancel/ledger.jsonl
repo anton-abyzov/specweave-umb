@@ -1,0 +1,13 @@
+{"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-11-24T18:49:31.781Z","note":"session c0ff659e-1c62-43d8-93bc-da9948d4a470","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-11-24T18:49:31.782Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-11-24T18:49:32.380Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@anton-m5max-proled","at":"2026-11-24T18:49:33.065Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@anton-m5max-proled","at":"2026-11-24T18:49:33.727Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-11-24T18:49:34.368Z","evidence":"PR #886 @ 1a454343b; handoffGit.test.ts 50/50 incl. 3 new discover walk tests\nHEAD fb8fbc904","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-11-24T18:49:34.998Z","evidence":"PR #886 @ 1a454343b; ProjectSync.scan.test.ts 5/5 (budget, shared walk, reuse, run forgets); all ProjectSync suites 305 pass\nHEAD fb8fbc904","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@anton-m5max-proled","at":"2026-11-24T18:49:35.624Z","evidence":"PR #886 @ 1a454343b; runtime.test.ts abort interrupts command effect; ProjectSync.scan.test.ts interrupted fetch releases admission lock; dialog Cancel test\nHEAD fb8fbc904","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@anton-m5max-proled","at":"2026-11-24T18:49:36.246Z","evidence":"PR #886 @ 1a454343b; ProjectSyncDialog.test.tsx 34 pass (per-machine lines, 3-min backstop, Cancel, StrictMode); phrase coverage in logic test; web+server builds ok\nHEAD fb8fbc904","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T18:28:55.208Z","note":"review by gemini-4-neon (google) at a113ffb74556: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T23:01:44.452Z","note":"review by gemini-4-neon (google) at 41a3281b121d: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T23:02:15.515Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T23:02:15.518Z","status":"completed"}

@@ -1,0 +1,6 @@
+packages/client-runtime/src/state/attachments.test.ts	file attachment limits	formats attachment row sizes	1	delete	copy-style	Size label wording for a row; no branch a user would stop work for
+packages/client-runtime/src/state/attachments.test.ts	file attachment limits	keeps whole-MB upload limits for standard server caps	1	delete	copy-style	Message wording for MB limits; branch format shared with the small-limit case	formats small upload limits without rounding them to zero MB
+packages/client-runtime/src/state/composerDispatch.test.ts	resolveComposerDispatchMode	names the alternate action so the affordance can be labelled	1	delete	trivial	Two-way flip already exercised by the resolveComposerDispatchMode cases	uses configured %s behavior only during a running turn
+packages/client-runtime/src/state/customSnooze.test.ts	custom snooze	rejects invalid duration %s	1/row3	delete	each-row	Negative amount takes the same <=0 branch as 0	1/row2
+packages/client-runtime/src/state/customSnooze.test.ts	custom snooze	rejects invalid or non-future calendar input %s %s	1/row6	delete	each-row	09:60 rolls over like 24:00	1/row5
+packages/client-runtime/src/state/customSnooze.test.ts	custom snooze	rejects invalid or non-future calendar input %s %s	1/row8	delete	each-row	Empty time fails the same format regex as empty date	1/row7

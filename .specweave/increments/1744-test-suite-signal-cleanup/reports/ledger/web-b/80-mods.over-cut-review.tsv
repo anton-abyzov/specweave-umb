@@ -1,0 +1,1 @@
+apps/web/src/mods/protocol.test.ts	decideModRequest	needs the declared permission	1	delete	duplicate	same refuse-without-permission branch as the usage/Git/artifacts refusal case	protocol.test.ts::decideModRequest::refuses usage, Git and artifacts without their own permission

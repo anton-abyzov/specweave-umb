@@ -1,0 +1,2 @@
+apps/web/src/teamRules/teamRulesView.test.ts	team rules view	describes this machine's own rules	1	delete	copy-style	Asserts display label strings and a fingerprint slice; peer view test covers the same branches	flags each way a peer can differ
+apps/web/src/teamRules/teamRulesView.test.ts	team rules view	lists connections and updates only when the rules set them	1	delete	copy-style	Same only-rows-the-rules-set branch as the kept rows test; only adds two row titles	shows only the rows the rules set

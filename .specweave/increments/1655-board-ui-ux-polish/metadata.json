@@ -1,0 +1,18 @@
+{
+  "id": "1655-board-ui-ux-polish",
+  "uuid": "6f29349a-0a09-4259-b391-e7b00aa4a385",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T18:05:44.269Z",
+  "updated": "2026-12-05T20:52:51.072Z",
+  "lastActivity": "2026-12-05T20:52:51.072Z",
+  "title": "Board UI/UX polish, overflow fixes, clickable provenance, and accurate counts",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T20:52:51.070Z",
+  "approvedAt": "2026-12-05T20:52:51.072Z"
+}

@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/provider/AntigravityProvider.test.ts	Antigravity provider snapshots	publishes the configured sign-in method before any account is checked	1	delete	trivial	Initial snapshot copies options.auth.type through unchanged (AntigravityProvider.ts:165); no branch to break	
+apps/server/src/provider/ClaudeModelCatalog.test.ts	Claude model catalog	names the cost of fast mode on every bundled model that offers it	1	delete	copy-style	Asserts every bundled fastMode descriptor carries the description constant; wording only, no dispatch or cost logic	
+apps/server/src/provider/ClaudePromptCache.test.ts	claudePromptCacheTtlMs	returns the lifetime in milliseconds for each TTL mode	1	delete	trivial	Three-way constant lookup asserted against the same constants it returns; adapter TTL logic is covered by 2670	

@@ -1,0 +1,7 @@
+packages/contracts/src/adversarialReview.test.ts	thread.review-mode.set	accepts %s	1/row2	delete	each-row	off row decodes the same way as the on row	1/row1
+packages/contracts/src/advisor.test.ts	thread.advisor-mode.set	accepts %s	1/row2	delete	each-row	off row decodes the same way as the on row	1/row1
+packages/contracts/src/checkpointDiff.test.ts		parses turn diff input with whitespace ignoring enabled	1	delete	type-redundant	optional boolean field passes through; the type already guarantees it	
+packages/contracts/src/checkpointDiff.test.ts		parses full thread diff input with whitespace ignoring enabled	1	delete	duplicate	same optional boolean pass-through as the turn diff case	parses turn diff input when fromTurnCount <= toTurnCount
+packages/contracts/src/browserProfile.test.ts	resolveBrowserProfiles	keeps incognito ephemeral	1	delete	duplicate	same assertion as the built-in incognito case below	still lets the built-in incognito profile stay ephemeral
+packages/contracts/src/browserProfile.test.ts	isBuiltInBrowserProfileId	separates built-ins from user profiles	1	delete	trivial	set membership lookup with no branch	
+packages/contracts/src/baseSchemas.test.ts	trimmed non-empty strings	`${name}: generated values round-trip`	1	delete	duplicate	round trip already covered by the make/encode/decode property	`${name}: whatever make accepts encodes to something that decodes back`

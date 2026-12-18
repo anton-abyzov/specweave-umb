@@ -1,15 +1,18 @@
 {
   "id": "1452-specweave-setup-finds-nodejs-on-windows",
   "uuid": "0e09121a-0047-440b-8720-ba310f2cee57",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T17:38:24.478Z",
-  "updated": "2026-11-24T07:58:07.592Z",
-  "lastActivity": "2026-11-24T07:58:07.592Z",
+  "updated": "2026-12-01T00:10:20.547Z",
+  "lastActivity": "2026-12-01T00:10:20.547Z",
   "title": "SpecWeave setup finds Node.js on Windows",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-01T00:10:20.546Z",
+  "approvedAt": "2026-12-01T00:10:20.547Z"
 }

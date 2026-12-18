@@ -1,0 +1,9 @@
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-13T07:16:00.293Z","status":"active"}
+{"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-13T07:23:56.309Z","note":"session 01a26986-cda7-75e3-8d8f-dbc5f687d727"}
+{"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-13T07:23:56.312Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-13T07:23:56.315Z","evidence":"f984f236e, 82 focused Swift tests passed, both wake orders, five probes max, Stop and expiry\nHEAD e36d71fa67","link":"https://github.com/anton-abyzov/specwithcode/pull/1632"}
+{"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-13T07:24:00.951Z"}
+{"t":"T-02","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-13T07:24:00.955Z","evidence":"f984f236e, stale tap rejected, signed paired targets verified. Physical run remains open.\nHEAD e36d71fa67","link":"https://github.com/anton-abyzov/specwithcode/pull/1632"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-13T07:33:08.650Z","note":"review by gemini-4-neon (google) at f984f236e073: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-13T08:16:58.668Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-13T08:16:58.674Z","status":"completed"}

@@ -1,0 +1,2 @@
+packages/contracts/src/externalBrowser.test.ts	externalBrowserTargetLabel	adds the folder only to tell same-named profiles apart	1	delete	copy-style	Settings label wording only; nothing acts on it	names the browser and profile
+packages/contracts/src/externalBrowser.test.ts	externalBrowserTargetLabel	still labels a target that is no longer installed	1	delete	copy-style	Settings label wording only; nothing acts on it	names the browser and profile

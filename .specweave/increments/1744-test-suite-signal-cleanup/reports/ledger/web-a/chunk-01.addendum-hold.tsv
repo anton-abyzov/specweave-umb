@@ -1,0 +1,12 @@
+apps/web/src/components/chat/AccessRequestCard.test.tsx	AccessRequestCardView	notes a pending request in the timeline without answering there	1	delete	duplicate	Same no-decision-buttons check as the inherited-request case.	only waits on a request inherited from another thread
+apps/web/src/components/chat/AccessRequestCard.test.tsx	AccessRequestCardView	collapses an answered card to one line (%o)	1	delete	copy-style	Four rows assert one-line label wording per outcome on static markup.	
+apps/web/src/components/chat/AddToMachineDialog.test.tsx		shows the source, the destination folder and the clone URL	1	delete	copy-style	Static labels plus the inspectDestination call the test expects from its own props; clone behaviour is covered below.	
+apps/web/src/components/chat/AdvisorConsultRow.test.tsx	AdvisorConsultRow	says the advisor is still working	1	delete	copy-style	Label wording.	
+apps/web/src/components/chat/AdvisorConsultRow.test.tsx	AdvisorConsultRow	shows the message of a %s consult	1/row2	delete	each-row	Refused and failed take the same branch: label plus message on expand.	1/row1
+apps/web/src/components/chat/AdvisorConsultRow.test.tsx	AdvisorConsultRow	reads Asking the advisor while it runs	1	delete	copy-style	Label wording.	
+apps/web/src/components/chat/AdvisorConsultRow.test.tsx	AdvisorConsultRow	shows Claude's own advisor: advice, hidden and unavailable	1	delete	copy-style	Three label strings for the built-in advisor.	
+apps/web/src/components/chat/AssistantCitationSource.test.ts	assistant citation comment source lifecycle	rejects an already detached source without registering a highlight	1	delete	duplicate	Same onUnavailable-once branch as the closes-once cases.	
+apps/web/src/components/chat/AssistantCitationSource.test.ts	assistant citation comment source lifecycle	repairs a %s range after a virtual ancestor move	1/row2	delete	each-row	Escaped and collapsed ranges are repaired by the same code path.	1/row1
+apps/web/src/components/chat/cardAnswerLine.test.ts	cardAnswerLine (1550 AC-09)	names the person's own machine	1	delete	copy-style	Answered-by wording for own machine.	
+apps/web/src/components/chat/cardAnswerLine.test.ts	cardAnswerLine (1550 AC-09)	names the device for a Connect device or phone	1	delete	copy-style	Answered-by wording for devices.	
+apps/web/src/components/chat/cardAnswerLine.test.ts	cardAnswerLine (1550 AC-09)	names the agent's thread and machine	1	delete	copy-style	Answered-by wording for agents.	

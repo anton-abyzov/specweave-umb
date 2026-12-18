@@ -1,0 +1,583 @@
+{
+  "base": "http://localhost:4310",
+  "date": "2026-12-09T19:34:15.421Z",
+  "lighthouse": [
+    {
+      "page": "/",
+      "form": "mobile",
+      "theme": "light",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.9 s",
+      "cls": "0",
+      "tbt": "30 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/",
+      "form": "mobile",
+      "theme": "dark",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.9 s",
+      "cls": "0",
+      "tbt": "30 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/",
+      "form": "desktop",
+      "theme": "light",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.2 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/",
+      "form": "desktop",
+      "theme": "dark",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.2 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/compare/orca/",
+      "form": "mobile",
+      "theme": "light",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.9 s",
+      "cls": "0.001",
+      "tbt": "30 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/compare/orca/",
+      "form": "mobile",
+      "theme": "dark",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.9 s",
+      "cls": "0.001",
+      "tbt": "30 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/compare/orca/",
+      "form": "desktop",
+      "theme": "light",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.3 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/compare/orca/",
+      "form": "desktop",
+      "theme": "dark",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.2 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/download/",
+      "form": "mobile",
+      "theme": "light",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.9 s",
+      "cls": "0",
+      "tbt": "20 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/download/",
+      "form": "mobile",
+      "theme": "dark",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.9 s",
+      "cls": "0",
+      "tbt": "30 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/download/",
+      "form": "desktop",
+      "theme": "light",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.2 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/download/",
+      "form": "desktop",
+      "theme": "dark",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.2 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/compare/orca/",
+      "width": 1440,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/download/",
+      "width": 1440,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/compare/orca/",
+      "width": 1440,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/download/",
+      "width": 1440,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/compare/orca/",
+      "width": 390,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/download/",
+      "width": 390,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/compare/orca/",
+      "width": 390,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/download/",
+      "width": 390,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    }
+  ],
+  "firstLoad": [
+    {
+      "route": "/",
+      "firstLoadScripts": 7,
+      "firstLoadKb": 145,
+      "gsap": {
+        "loadedAfterLoadEvent": true,
+        "kb": 27.9
+      }
+    },
+    {
+      "route": "/compare/orca/",
+      "firstLoadScripts": 7,
+      "firstLoadKb": 145,
+      "gsap": "not loaded"
+    },
+    {
+      "route": "/download/",
+      "firstLoadScripts": 7,
+      "firstLoadKb": 145,
+      "gsap": "not loaded"
+    }
+  ],
+  "theme": {
+    "flags": {
+      "light": "rgb(248, 247, 249)",
+      "dark": "rgb(22, 19, 29)"
+    },
+    "steps": [
+      {
+        "label": "light system, no saved choice",
+        "attr": null,
+        "canvas": "rgb(248, 247, 249)",
+        "icon": "moon",
+        "saved": null,
+        "metas": "next,next",
+        "themeColor": "#f8f7f9"
+      },
+      {
+        "label": "light system, switch pressed",
+        "attr": "dark",
+        "canvas": "rgb(22, 19, 29)",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "light system, dark chosen, in-app link to /compare/",
+        "attr": "dark",
+        "canvas": "rgb(22, 19, 29)",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "light system, dark saved, /compare/orca/",
+        "attr": "dark",
+        "canvas": "rgb(22, 19, 29)",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)",
+        "firstFrame": "rgb(22, 19, 29)",
+        "atBody": "dark",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "light system, dark saved, /download/",
+        "attr": "dark",
+        "canvas": "rgb(22, 19, 29)",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)",
+        "firstFrame": "rgb(22, 19, 29)",
+        "atBody": "dark",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "light system, dark saved, /de/",
+        "attr": "dark",
+        "canvas": "rgb(22, 19, 29)",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)",
+        "firstFrame": "rgb(22, 19, 29)",
+        "atBody": "dark",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "light system, dark saved, /no-such-page/",
+        "attr": "dark",
+        "canvas": "rgb(22, 19, 29)",
+        "icon": null,
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)",
+        "firstFrame": "rgb(22, 19, 29)",
+        "atBody": "dark",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "light system, dark saved, reload then in-app link to /compare/",
+        "attr": "dark",
+        "canvas": "rgb(22, 19, 29)",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "light system, dark saved, reload then in-app link to /download/",
+        "attr": "dark",
+        "canvas": "rgb(22, 19, 29)",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "light system, switched back",
+        "attr": "light",
+        "canvas": "rgb(248, 247, 249)",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "light system, switched by keyboard",
+        "attr": "dark",
+        "canvas": "rgb(22, 19, 29)",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "dark system, no saved choice",
+        "attr": null,
+        "canvas": "rgb(22, 19, 29)",
+        "icon": "sun",
+        "saved": null,
+        "metas": "next,next",
+        "themeColor": "#16131d"
+      },
+      {
+        "label": "dark system, switch pressed",
+        "attr": "light",
+        "canvas": "rgb(248, 247, 249)",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "dark system, light chosen, in-app link to /compare/",
+        "attr": "light",
+        "canvas": "rgb(248, 247, 249)",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "dark system, light saved, /compare/orca/",
+        "attr": "light",
+        "canvas": "rgb(248, 247, 249)",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)",
+        "firstFrame": "rgb(248, 247, 249)",
+        "atBody": "light",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "dark system, light saved, /download/",
+        "attr": "light",
+        "canvas": "rgb(248, 247, 249)",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)",
+        "firstFrame": "rgb(248, 247, 249)",
+        "atBody": "light",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "dark system, light saved, /de/",
+        "attr": "light",
+        "canvas": "rgb(248, 247, 249)",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)",
+        "firstFrame": "rgb(248, 247, 249)",
+        "atBody": "light",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "dark system, light saved, /no-such-page/",
+        "attr": "light",
+        "canvas": "rgb(248, 247, 249)",
+        "icon": null,
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)",
+        "firstFrame": "rgb(248, 247, 249)",
+        "atBody": "light",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "dark system, light saved, reload then in-app link to /compare/",
+        "attr": "light",
+        "canvas": "rgb(248, 247, 249)",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "dark system, light saved, reload then in-app link to /download/",
+        "attr": "light",
+        "canvas": "rgb(248, 247, 249)",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "dark system, switched back",
+        "attr": "dark",
+        "canvas": "rgb(22, 19, 29)",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "dark system, switched by keyboard",
+        "attr": "light",
+        "canvas": "rgb(248, 247, 249)",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "light system, no JavaScript",
+        "canvas": "rgb(248, 247, 249)",
+        "switchVisible": false
+      },
+      {
+        "label": "dark system, no JavaScript",
+        "canvas": "rgb(22, 19, 29)",
+        "switchVisible": false
+      }
+    ],
+    "consoleErrors": 0
+  },
+  "noJs": {
+    "words": 1589,
+    "headings": 12,
+    "orbitMarks": 7
+  },
+  "reducedMotion": {
+    "gsapFetched": false,
+    "layersMoved": false,
+    "hiddenSections": []
+  },
+  "failures": []
+}

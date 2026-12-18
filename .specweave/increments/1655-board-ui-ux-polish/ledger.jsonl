@@ -1,0 +1,18 @@
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T18:09:59.483Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T18:09:59.484Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T18:23:03.263Z","evidence":"Commit 5922376e7; vp check 0 errors, typecheck 0 errors, 186/186 Board tests green\nHEAD a3577cd5d0"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T18:23:04.939Z"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T18:23:06.552Z","evidence":"Commit 5922376e7; clickable machine chips, worktree source, blocked reasons, PR & thread tooltips tested in BoardPane.test.tsx (186/186 green)\nHEAD a3577cd5d0"}
+{"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T18:23:08.009Z"}
+{"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T18:23:09.448Z","evidence":"Headless Playwright audit at 900px & 1800px (dark, light, expanded): 0 overflows, 0 overlaps, 0 orphaned move buttons; 6 screenshots in reports/\nHEAD a3577cd5d0"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:29:05.634Z","note":"review by gpt-6.2-sol (openai) at 5922376e79bc: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T18:58:57.381Z","note":"review by gpt-6.2-sol (openai) at adcb7195ec7b: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T19:08:59.193Z","note":"review by gpt-6.2-sol (openai) at fd495fb34763: ship · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T19:35:59.570Z"}
+{"t":"T-04","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T19:35:59.572Z","evidence":"commit e349bd458 on PR #1304; vp check 0 errors; tsc --noEmit 0 errors (shared/contracts/server/web); 256/256 unit tests pass; Playwright polish-audit AC-01..AC-08 passes (900x900 & 1800x1000, dark & light)\nHEAD a3577cd5d0"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T19:38:01.890Z","note":"review by gpt-6.2-sol (openai) at e349bd458839: fix first · reports/reviews/review-gpt-6.2-sol-5.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T20:06:49.884Z","note":"review by gpt-6.2-sol (openai) at f1a7608c81f3: fix first · reports/reviews/review-gpt-6.2-sol-6.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T20:51:40.405Z","note":"review by gpt-6.2-sol (openai) at 5118229eae7c: fix first · reports/reviews/review-gpt-6.2-sol-7.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T20:52:49.934Z","note":"review by gpt-6.2-sol (openai) at 5118229eae7c: ship · reports/reviews/review-gpt-6.2-sol-8.md"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T20:52:51.070Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T20:52:51.072Z","status":"completed"}

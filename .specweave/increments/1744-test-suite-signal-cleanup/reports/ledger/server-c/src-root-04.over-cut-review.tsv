@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/storageCleanupRpc.test.ts		needs the settings write scope for the plan and for Clean up now	1	delete	duplicate	Scope mapping is asserted again by the refusal test via requiredPermission on both methods	refuses both methods without the settings scope and never reaches the cleanup
+apps/server/src/storageCleanupRpc.test.ts		returns the service's plan and the result of one cleanup run	1	delete	mock-mirror	Handler passes a faked service's plan and result through unchanged; no real cleanup runs	
+apps/server/src/serverSettings.test.ts	server settings	saves a sidebar project order whose pinned or unpinned list is empty	1	delete	one-off-fix	Guard for a past schema bug rejecting empty pinned/unpinned lists; UI ordering only	
+apps/server/src/serverSettings.test.ts	server settings	defaults blank binary paths to provider executables	1	delete	type-redundant	Blank binary path fallback is makeBinaryPathSetting in the contracts schema	

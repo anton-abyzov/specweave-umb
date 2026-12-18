@@ -39,6 +39,8 @@ Codex GPT-6.2 Sol (Copilot Enterprise was at 100%). Round 1 ended when Codex's s
 
 Shipped in PR 837 (`a739fcde5`), release 1.0.415 (macOS, Windows, Linux) on November 24, 2026.
 
+Closing review (November 30, 2026, GPT-6.2 Sol, 8 rounds): an nvm Node first on PATH was moved behind the system's, and Retry missed a registry PATH naming a variable added after start. Both fixed in PR 1121 (`90feecf6c`); last verdict ship at `4a5326f63`. `specweave verify` passed at `90feecf6c`.
+
 ## Decisions
 
 ### Asked

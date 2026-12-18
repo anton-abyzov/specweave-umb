@@ -1,0 +1,18 @@
+{
+  "id": "1608-m5-message-latency-memory",
+  "uuid": "27ca80ca-5eac-4c69-96e6-982c113398fd",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-03T15:21:11.511Z",
+  "updated": "2026-12-05T22:22:39.528Z",
+  "lastActivity": "2026-12-05T22:22:39.528Z",
+  "title": "Reduce SpecWithCode message latency, renderer memory growth, and polling storms",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T22:22:39.523Z",
+  "approvedAt": "2026-12-05T22:22:39.528Z"
+}

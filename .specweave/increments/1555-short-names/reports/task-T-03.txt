@@ -1,0 +1,12 @@
+$ cd /Users/antonabyzov/.specwithcode/m4/verify/specwithcode/packages/shared && npx vp test run --config ../../vite.config.ts src/shortName.test.ts src/git.test.ts src/threadReport.test.ts
+# exit 0 — 2026-11-28T22:11:49.813Z
+
+
+ RUN  v5.1.0 /Users/antonabyzov/.specwithcode/m4/verify/specwithcode/packages/shared
+
+
+ Test Files  3 passed (3)
+      Tests  83 passed (83)
+   Start at  17:11:49
+   Duration  149ms (transform 60%, import 17%, setup 10%, tests 10%, worker 4%)
+

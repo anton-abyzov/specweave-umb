@@ -1,0 +1,18 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-17T18:57:57.084Z","status":"active"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-17T19:11:24.758Z","note":"session 01a2855c-7636-75d3-9c1b-8d690d11d7de"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:11:24.762Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:11:24.764Z","evidence":"Design input applied to flow.md. Setup owners received the shared wording.\nHEAD 464df757a"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:11:38.461Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:11:38.465Z","evidence":"ff12ce6797. Shared wire fixtures passed with the focused desktop tests.\nHEAD 464df757a"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:11:48.842Z"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:11:48.846Z","evidence":"ff12ce6797. Real pipe and loopback first-command tests passed. Grant race and Stop are covered.\nHEAD 464df757a"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:12:03.226Z"}
+{"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:12:03.229Z","evidence":"ff12ce6797. Both directions of a grant change at click passed. Checked both final buttons headlessly.\nHEAD 464df757a"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:17:19.212Z"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:17:19.214Z","evidence":"4,786 agent checks. Recovery cancellation, timeout, typing, failure, Stop and one-shot recognition ran offline.\nHEAD 529a04e97"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:17:26.094Z"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:17:26.096Z","evidence":"124 native renders, a 4-second 24 fps recording, static Reduce Motion and headless review fixtures. Synthetic audio returned one final and Mic off.\nHEAD 529a04e97"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T19:26:21.653Z","note":"review by gemini-4-neon (google) at c3b6db593c22: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T21:07:53.047Z","note":"review by gemini-4-neon (google) at 51b883ed9edf: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-17T21:09:14.286Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-17T21:09:14.294Z","status":"completed"}

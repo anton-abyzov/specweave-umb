@@ -1,0 +1,6 @@
+apps/web/src/components/releases/ReleasesView.test.tsx	the 1.0.192 release record	names the github channel's publish and canary stages for what they do	1	delete	copy-style	Stage label text and static markup; no branch a user depends on	
+apps/web/src/components/releases/ReleasesView.test.tsx	the 1.0.192 release record	lays the graph out by its own width, wrapping columns instead of a fixed-width row	1	delete	copy-style	Asserts CSS class names in static markup	
+apps/web/src/components/releases/ReleasesView.test.tsx	ReleasesView	shows the newest run's stage graph with each stage's state	1	delete	copy-style	Static markup strings; model state logic is covered by the model tests	
+apps/web/src/components/releases/ReleasesView.test.tsx	ReleasesView	shows the run picked in the list	1	delete	copy-style	Static markup text for a selection that selectedRun test already covers	release graph model > times stages, a running one up to now
+apps/web/src/components/releases/ReleasesView.test.tsx	ReleasesView	says when there is nothing yet, when it cannot read, and what it skipped	1	delete	copy-style	Empty and error message wording only	
+apps/web/src/components/releases/ReleasesView.test.tsx	speed by version	says so when there are no timings, and stays out of the way of a failed read	1	delete	copy-style	Empty-state wording and presence of a section marker	

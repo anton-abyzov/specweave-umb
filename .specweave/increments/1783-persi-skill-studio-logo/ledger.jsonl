@@ -1,0 +1,23 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T05:51:20.395Z","note":"review by gemini-4-neon (google) at 114568a9bffc: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T05:55:49.500Z","note":"review by gemini-4-neon (google) at 87ddd0a67d4c: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:22:13.026Z","note":"review by gemini-4-neon (google) at 377aefbd5ed7: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:23:32.126Z","note":"review by gemini-4-neon (google) at 5daa15649b9b: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:26:56.810Z","note":"review by gemini-4-neon (google) at 972e3671390a: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T07:25:43.387Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T07:25:43.390Z","note":"session 1f8cc023-7d52-48e1-8981-35b4e7c37309","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:25:43.391Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:25:43.393Z","evidence":"specweave PR #2374 merged ea512b776; lint:docs-refs OK; live page shows Persi and Skill Studio section\nHEAD 85e382d4a","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:25:48.948Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:25:48.951Z","evidence":"specweave PR #2372 merged 4b7ebbbb3; live favicon-32x32 sha256 2a107f2d matches develop\nHEAD 85e382d4a","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:25:52.686Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:25:52.688Z","evidence":"specweave PR #2375 merged 6ea0b246b; live page serves code-window-20261211\nHEAD 85e382d4a","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:25:56.534Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:25:56.537Z","evidence":"specwithcode PR #1537 merged 5d1e941f2; 34 checks green\nHEAD 85e382d4a","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:26:00.073Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:26:00.075Z","evidence":"test -s .specweave/increments/1783-persi-skill-studio-logo/reports/persi-logo-audit.md → exit 0\nlog: .specweave/increments/1783-persi-skill-studio-logo/reports/task-T-05.txt\nHEAD 85e382d4a","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T08:18:57.754Z","note":"review by gemini-4-neon (google) at eb7ce63554dd: ship · reports/reviews/review-gemini-4-neon-6.md"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T08:49:53.637Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T08:49:53.640Z","evidence":"specweave PR #2376 merged c088dcb48; deploy run 48745486947 success; live /tutorials/start-specwithcode/ redirects to /tutorials/start-persi/ with the note\nHEAD 14ccb85d4","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T09:27:34.151Z","note":"review by gemini-4-neon (google) at 4e954c226: ship · reports/reviews/review-gemini-4-neon-7.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T09:27:34.993Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T09:27:34.994Z","status":"completed","model":"claude-opus-5-5[1m]"}

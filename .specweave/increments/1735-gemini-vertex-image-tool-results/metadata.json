@@ -1,0 +1,18 @@
+{
+  "id": "1735-gemini-vertex-image-tool-results",
+  "uuid": "0deea792-899e-4449-a151-cbaba63cd89a",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-09T07:30:44.818Z",
+  "updated": "2026-12-09T09:38:21.622Z",
+  "lastActivity": "2026-12-09T09:38:21.622Z",
+  "title": "Gemini CLI on Vertex AI fails after reading an image; the app reports it as a failed history restore",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-09T09:38:21.620Z",
+  "approvedAt": "2026-12-09T09:38:21.622Z"
+}

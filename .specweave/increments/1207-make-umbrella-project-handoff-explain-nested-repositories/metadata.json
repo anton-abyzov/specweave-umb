@@ -1,15 +1,17 @@
 {
   "id": "1207-make-umbrella-project-handoff-explain-nested-repositories",
   "uuid": "aa458ff8-afdd-4577-9383-5c6da16d64b7",
-  "status": "active",
+  "status": "abandoned",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-03T14:39:03.694Z",
-  "updated": "2026-11-03T14:47:25.082Z",
-  "lastActivity": "2026-11-03T14:47:25.082Z",
+  "updated": "2026-12-04T17:28:09.677Z",
+  "lastActivity": "2026-12-04T17:28:09.677Z",
   "title": "Make umbrella project handoff explain nested repositories",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "abandonedReason": "Superseded by 1390 sync and hand off; the November 3 work (T-01) never reached the current specwithcode repository; idle a month",
+  "abandonedAt": "2026-12-04T17:17:18.021Z"
 }

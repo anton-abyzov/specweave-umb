@@ -1,0 +1,4 @@
+apps/web/src/components/settings/UsageProviderSettings.test.tsx		finds agent setup by provider name %s	1/row2	delete	each-row	Settings-search keyword rows take the same lookup branch as the Copilot row.	1/row1
+apps/web/src/components/settings/UsageProviderSettings.test.tsx		finds agent setup by provider name %s	1/row3	delete	each-row	Settings-search keyword rows take the same lookup branch as the Copilot row.	1/row1
+apps/web/src/components/settings/UsageProviderSettings.test.tsx		keeps quota settings discoverable under %s	1/row2	delete	each-row	Settings-search keyword rows take the same lookup branch as the first row.	1/row1
+apps/web/src/components/settings/UsageProviderSettings.test.tsx		keeps quota settings discoverable under %s	1/row3	delete	each-row	Settings-search keyword rows take the same lookup branch as the first row.	1/row1

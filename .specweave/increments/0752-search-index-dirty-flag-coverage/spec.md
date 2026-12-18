@@ -3,7 +3,7 @@ increment: 0752-search-index-dirty-flag-coverage
 title: "Search-index dirty-flag on all state transitions"
 type: bug
 priority: P2
-status: planned
+status: paused
 created: 2026-04-26
 structure: user-stories
 test_mode: TDD

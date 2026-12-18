@@ -6,3 +6,5 @@
 {"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-11-21T00:12:11.855Z","note":"session 01a1fb70-1598-7dc0-9592-6024ab897ec8"}
 {"t":"T-03","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-11-21T00:12:11.857Z"}
 {"t":"T-03","e":"done","by":"codex@antons-macbook-m4max","at":"2026-11-21T00:12:11.858Z","evidence":"specwithcode-dev PR #751 merged 62ba2f1d88, released v1.0.87\nHEAD 8633dc65"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-01T02:11:23.579Z","note":"review by gpt-6.2-sol (openai) at 11100aa81c14: ship · reports/reviews/review-gpt-6.2-sol-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-01T02:11:24.021Z","note":"Closing review SHIP (GPT-6.2 Sol at specwithcode 4b8220a644e9) with 2 medium follow-ups: apps/web/src/components/studio/shell/LibraryFileViewer.tsx:193 relative links resolve from the workspace root, not the document folder; apps/web/src/components/ChatMarkdown.tsx:2978 a late file lookup can open into another document's overlay.","model":"claude-opus-5-5[1m]"}

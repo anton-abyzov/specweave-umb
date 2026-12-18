@@ -1,0 +1,19 @@
+{
+  "id": "1860-desktop-boot-test-cleanup",
+  "uuid": "fb427404-76b8-47c4-ad5c-fe4d6a4dd89a",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-14T12:48:47.981Z",
+  "updated": "2026-12-14T13:51:50.331Z",
+  "lastActivity": "2026-12-14T13:51:50.331Z",
+  "title": "Keep desktop release verification reliable when the server test exits",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-14T13:51:50.330Z",
+  "approvedAt": "2026-12-14T13:51:50.331Z"
+}

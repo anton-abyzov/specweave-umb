@@ -1,12 +1,12 @@
 {
   "id": "1353-a-runaway-check-cannot-freeze-a-linux-worker-agent-commands-get-their-own-memory-limit",
   "uuid": "f6a3faae-c4e4-413c-9b70-fdc8f5ee3913",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-15T05:50:28.924Z",
-  "updated": "2026-11-25T01:26:54.749Z",
-  "lastActivity": "2026-11-25T01:26:54.749Z",
+  "updated": "2026-12-04T17:16:50.855Z",
+  "lastActivity": "2026-12-04T17:16:50.855Z",
   "title": "A runaway check cannot freeze a Linux worker: agent commands get their own memory limit",
   "project": "specweave-umb",
   "externalLinks": {},
@@ -14,5 +14,7 @@
   "coverageTarget": 80,
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "pausedReason": "Blocked on owner: T-05 live proof on linux-mini; code shipped with a Muse ship review (November 15)",
+  "pausedAt": "2026-12-04T17:16:50.855Z"
 }

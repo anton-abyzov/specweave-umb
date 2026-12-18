@@ -1,0 +1,1 @@
+apps/web/src/components/skills/skillsPage.logic.test.ts	the Skills page's built-in block	names where a built-in skill comes from	1	delete	copy-style	Asserts the Source label text shown on the page; a display string with no gate	

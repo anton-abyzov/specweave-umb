@@ -1,0 +1,13 @@
+{
+  "id": "1928-skill-evals-in-persi",
+  "uuid": "ae05237d-c1ad-4bde-8e5b-552180f83c95",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T03:38:28.918Z",
+  "updated": "2026-12-18T03:38:28.918Z",
+  "lastActivity": "2026-12-18T03:38:28.918Z",
+  "title": "Skill evals in Persi: measure whether a skill beats the bare model, with noise, holdout and graders",
+  "project": "specweave-umb",
+  "kind": "feature"
+}

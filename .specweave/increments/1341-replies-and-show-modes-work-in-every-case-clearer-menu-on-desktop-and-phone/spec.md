@@ -62,9 +62,11 @@ Web first (the control the owner showed), then the two phones in parallel, then 
 
 ## Review
 
-- Reviewer: meta (muse-wonder-1.0)
+- Reviewer: openai (gpt-6.2-sol)
 - Depth: deep
 - Required: yes
+
+The reviewer was meta (muse-wonder-1.0) until December 1, 2026. Changed under Anton's November 20, 2026 decision ("for all tasks, switch the adversarial model to something else, for example, GPT 6.2 Sol"): a pinned Muse line becomes the reviewer that ran. The Muse review that day failed with a billing error (402), and Gemini 4 Neon on Copilot was out.
 
 ## Tasks
 

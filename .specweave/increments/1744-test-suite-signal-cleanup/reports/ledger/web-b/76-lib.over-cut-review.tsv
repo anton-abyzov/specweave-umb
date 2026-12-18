@@ -1,0 +1,3 @@
+apps/web/src/lib/lastSessionLocation.test.ts	lastSessionLocation	reopens a thread	1	delete	duplicate	Same reopen branch as the first case with a thread path	reopens the page the main window last showed
+apps/web/src/lib/lastSessionLocation.test.ts	lastSessionLocation	keeps an encoded restored pathname stable through resolved navigation	1	delete	exotic-edge	Space-in-project-key router echo; the encoded-key compare case runs the same decode	compares encoded project keys using decoded pathnames
+apps/web/src/lib/lastSessionLocation.test.ts	lastSessionLocation	reopens a project without a thread as it was	1	delete	duplicate	Same stored-route read as the project-with-thread case, minus the thread	reopens a project with its open thread through the thread correction

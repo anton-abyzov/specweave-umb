@@ -1,0 +1,8 @@
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T21:02:56.626Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T21:02:56.628Z","evidence":"ee8b3cbaf7 · LiveAgentSpeech.immediateRecoveryFailure + recoverAttempt emit single noRecognizer before onMic(false) in authorized inline mode; bash native/live-control/tests/check.sh agent (4968 checks) and check.sh voicecheck (/Users/anton/.specwithcode/evidence/1919-jarvis-voice-check-followup/voicecheck/output.txt) passed\nHEAD ee1297f21"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T21:02:59.581Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T21:02:59.584Z","evidence":"ee8b3cbaf7 · Shortened resting welcome intro in AskPersiHearingCheck.tsx; 54 web tests, apps/web tsc + vp build, and headless hands-welcome verify.mjs (/Users/anton/.specwithcode/evidence/1919-jarvis-voice-check-followup/welcome/metrics.txt: 960px 2 lines, 1440px 2 lines, 390px 3 lines, overflowX=0px) passed\nHEAD ee1297f21"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T21:08:19.952Z","note":"review by gpt-6.3-astra (openai) at 8a03ef2ab0a0: ship · reports/reviews/review-gpt-6.3-astra-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T21:15:44.669Z","note":"review by gemini-4-neon (google) at 0df287365270: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-17T21:24:14.817Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-17T21:24:14.819Z","status":"completed"}

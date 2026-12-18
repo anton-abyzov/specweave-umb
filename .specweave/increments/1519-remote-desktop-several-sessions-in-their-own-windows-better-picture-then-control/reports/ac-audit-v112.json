@@ -1,0 +1,375 @@
+{
+  "summary": "Read-only AC-by-AC audit of remote desktop increments 1490 and 1519 against shipped v1.1.2, with a skeptic pass per slice",
+  "agentCount": 8,
+  "result": {
+    "slices": [
+      {
+        "slice": "picture: 1490 AC-01 to AC-17, 1519 AC-01 to AC-08 (code at v1.1.2 = bd2b9afc1; read-only via git show/grep)",
+        "acs": [
+          {
+            "id": "1490 AC-01",
+            "summary": "Screen sharing is off on every machine until the owner turns it on there; while off a viewer gets \"off\" at once with no prompt, capture or banner.",
+            "status": "shipped_tested",
+            "evidence": "apps/desktop/src/screenShare/ScreenShareStore.ts:199 (enabled: false default); screenShareSession.logic.ts:426 refuse(\"off\"); apps/server/src/screenShare/ScreenShareRelay.ts:345 refused off. Tests: ScreenShareStore.test.ts:54 \"is off with no grants on first run, and writes nothing until asked\"; screenShareSession.logic.test.ts:37 \"while sharing is off: refused at once, no prompt, no capture, no banner\"; ScreenShareRelay.test.ts:116 \"refuses a viewer until the app says sharing is on\".",
+            "gap": ""
+          },
+          {
+            "id": "1490 AC-02",
+            "summary": "Switch and grants change only in the target app behind main-process system authentication tied to one change; store is AES-256-GCM under a safeStorage-wrapped key, tampered/unreadable store reads as off and Settings says so; no route/RPC/MCP/settings key changes them.",
+            "status": "shipped_tested",
+            "evidence": "apps/desktop/src/ipc/methods/screenShare.ts:410 Electron.systemPreferences.promptTouchID (no canPromptTouchID anywhere in apps/desktop/src); screenShareSeal.ts:39,63 aes-256-gcm; ScreenShareStore.ts:244-265; ScreenShareSettings.tsx:426 store-reset notice; screenShareSession.logic.ts:514 authenticate. Tests: screenShareSession.logic.test.ts:846 \"turns on only with the system's authentication, and off without it\", :807 \"changes nothing on disk when the person is not there\", :727 \"counts only for the choice it was asked for\"; ScreenShareStore.test.ts:74,105,121,155,175; screenShareSeal.test.ts:48,56,69; verify.mjs:110 \"a taken link, a missing permission and an unreadable store are each said\"; noAgentPath.test.ts:40,50.",
+            "gap": "Password fallback on a Mac with no Touch ID sensor in reach is still unverified (spec Decisions, Open); only fake authenticators are tested."
+          },
+          {
+            "id": "1490 AC-03",
+            "summary": "Viewer socket only for a Connect/phone-link session whose jkt key is approved and holds no coordinator principal; each other class refused by name; knock signature in 5 s, at most 8 waiting sockets, replayed tickets open nothing.",
+            "status": "shipped_tested",
+            "evidence": "apps/server/src/auth/personDevice.ts:78-106 (personDeviceCandidate/personDeviceOf, :81 coordinator, :85 boundDevice); ScreenShareHttp.ts:333 MAX_WAITING drop-oldest, :345-360 knock check before relay.openViewer, :399 SCREEN_SHARE_KNOCK_MS; packages/shared/src/screenShareChannel.ts:551 screenShareKnockHolds. Tests: personDevice.test.ts:182 \"refuses ${name}\" table (management key, mcp-client, local-cli-owner, startup link, dev tokens, phone link without key, unapproved key, boundDevice, coordinator); ScreenShareHttp.test.ts:476 \"answers 403 to every session of the wrong kind\", :680 \"a copy of the device's ticket without its key opens nothing, costs the device nothing and never reaches the app\" (loops SCREEN_SHARE_MAX_WAITING+1 at :731); screenShareChannel.test.ts:488-590 \"the knock\".",
+            "gap": ""
+          },
+          {
+            "id": "1490 AC-04",
+            "summary": "Host socket only from the app's own loopback desktop-bootstrap session with an owner or launch host proof (not the bootstrap token), 10-minute windows, renewed every 4 min, rechecked on viewer open and every minute; later host replaces earlier; app reports refusal/replacement.",
+            "status": "shipped_tested",
+            "evidence": "personDevice.ts:164-247 (isOwnAppSession, isOwnApp, ownAppProofKind, ownAppStanding, ownAppStandingHolds); ScreenShareHttp.ts:83 hostHelloProof, :135 HOST_RECHECK_MS=60_000 used at :396; contracts screenShare.ts:486 RENEW 4 min. Tests: personDevice.test.ts:204,209,239,250,261,273,325,344,356,366; ScreenShareHttp.test.ts:405 \"attaches this machine's app once its hello carries the host proof\", :419 \"refuses the bootstrap token the app's window holds\", :451 \"closes a host that says nothing before the hello deadline\"; ScreenShareRelay.test.ts:275,363,458; ScreenShareHost.test.ts:214,226,269,286.",
+            "gap": "The minute's recheck timer has no test (stated in the AC itself)."
+          },
+          {
+            "id": "1490 AC-05",
+            "summary": "Session starts only after the viewer signs the handshake (machine id, nonce, keys, mode, commitment) in a non-DPoP JWS; target refuses other key, unattested key, stale/replayed nonce and changed handshake; DPoP and session verifiers reject each other.",
+            "status": "shipped_tested",
+            "evidence": "packages/shared/src/screenShareChannel.ts:37 SCREEN_SHARE_PROOF_TYP, :180 screenShareTranscriptHash, :371 answerScreenShareChallenge, :458 startScreenShareTarget, :587 acceptScreenShareProof. Tests: screenShareChannel.test.ts:147,185,210,279,292,312,337,379,426 \"is not a DPoP proof, and a DPoP proof is not a session proof\"; screenShareSession.logic.test.ts:66 \"refuses a hello for another device key than the server named\".",
+            "gap": ""
+          },
+          {
+            "id": "1490 AC-06",
+            "summary": "Target signs with its screen-sharing key, viewer pins it; first use decided by the target's own record; 6-digit code typed on the viewer, no frame or saved key until it matches; three wrong codes end the session; removing a device forgets the record.",
+            "status": "shipped_tested",
+            "evidence": "screenShareSession.logic.ts:643-644 firstUse from store.knowsDevice, :702-711 code check and wrong_code; ScreenShareStore.ts:379-384 knowsDevice/rememberDevice; screenShareChannel.ts:209 screenShareSessionCode. Tests: screenShareSession.logic.test.ts:266,278,299 \"with the wrong code Allow never reaches live\", :317 \"is decided by this machine's record, not by what the viewer says\", :345; screenViewer.logic.test.ts:125,138,148,163,178; screenShareChannel.test.ts:251 \"the viewer refuses a machine key other than the one it saved\"; screenShareClient.test.ts:219,263; ScreenShareStore.test.ts:283.",
+            "gap": ""
+          },
+          {
+            "id": "1490 AC-07",
+            "summary": "Every post-handshake message sealed end to end; bit flip, replay or reorder ends the session; relay holds only sealed bytes; no frame in logs/threads/list or on disk except the fallback file in a 0700 folder deleted after read.",
+            "status": "shipped_tested",
+            "evidence": "screenShareChannel.ts:683 makeScreenShareSealer, :736 makeScreenShareOpener; apps/desktop/src/screenShare/ScreenCapture.ts:151-171 (mkdtemp 0700 folder, rmSync in finally). Tests: screenShareChannel.test.ts:628 \"refuses a flipped bit\", :647 \"refuses a replayed record\", :655 \"refuses two records swapped\"; ScreenShareRelay.test.ts:259 \"holds only sealed bytes\"; ScreenShareHttp.test.ts:575 \"passes one whole handshake and a sealed record that only the two ends can open\"; screenShareSession.logic.test.ts:494, :578 \"...and never a frame\".",
+            "gap": "The fallback capture's 0700 folder and delete-after-read (ScreenCapture.ts) is Electron-only and untested."
+          },
+          {
+            "id": "1490 AC-08",
+            "summary": "Prompt with Deny / Allow once / Always allow naming the approved-list device; system dialog rules (one at a time, bound to session and choice, 3 s gap); answers only from the prompt's own frame; 60 s timeout; one handshake at a time; 15 s handshake; cooldown 3 in 10 min kept across restarts; relay size and time bounds.",
+            "status": "shipped_tested",
+            "evidence": "ScreenShareWindows.ts:66 senderFrame === mainFrame; screenShareSession.logic.ts:424 busy, :428 cooldown; ScreenShareStore.ts:409-420 inCooldown/addStrike; ScreenShareRelay.ts:46-50 relay deadlines. Tests: screenShareSession.logic.test.ts:123,145,165,185,198,215,230,242,672,708,727,744,786,818,834; screenShareSession.logic.test.ts:77 \"gives a handshake 15 seconds\", :97 \"does not hold failures before a proof against the device\"; ScreenShareStore.test.ts:230,248,273; screenShareWindows.logic.test.ts:25,47,102; ScreenShareRelay.test.ts:235,379,396,404,415,437.",
+            "gap": ""
+          },
+          {
+            "id": "1490 AC-09",
+            "summary": "Always-on-top banner on every desktop naming the device with elapsed time and Stop from before the first frame; Stop ends within 1 s; no banner (or missing preload) ends the session; late display gets a banner; frame being sealed at the end is not sent; switch off ends it.",
+            "status": "shipped_tested",
+            "evidence": "ScreenShareWindows.ts:37 setAlwaysOnTop, :39 setVisibleOnAllWorkspaces, :154 display-added; screenShareSession.logic.ts:777 banner.show before live. Tests: screenShareSession.logic.test.ts:376 \"puts the banner up before the first frame, and shows nothing without it\", :520 \"Stop, a lost banner, the switch, a removed grant, the viewer leaving and quitting each end it\", :610 \"a frame still being sealed when Stop is pressed is not sent after the banner is down\"; screenShareWindows.logic.test.ts:74.",
+            "gap": "The banner for a display connected mid-session and the missing-preload check have no test (spec line 156 says so); the packaged preload load is a release check."
+          },
+          {
+            "id": "1490 AC-10",
+            "summary": "Slice 1 is view-only: target accepts only frame received, show display N, end and the code; anything else ends the session; host code imports nothing from computerUse; no sealed record opened before the proof.",
+            "status": "superseded",
+            "evidence": "Replaced by 1519 D-05/D-09 (control inside a view session) and 1519 AC-04/AC-05 (viewport record 20). At v1.1.2 screenShareSession.logic.ts:730-741 reads viewport and :106-112 (control block after showDisplay) reads controlRequest/input/controlEnd when control was announced. The surviving parts are still tested: screenShareSession.logic.test.ts:474 \"is view-only: any other record, a bad body or a frame never sent ends it\", :88, :357.",
+            "gap": "The \"imports nothing from computerUse\" clause no longer holds and no decision lifts it explicitly: ScreenControlDeps.ts:17 and ipc/methods/screenShare.ts:45 import currentPermissions from computerUse/MacComputerUse.ts (absent at v1.0.443)."
+          },
+          {
+            "id": "1490 AC-11",
+            "summary": "Session ends at 2 h, 2 min with no confirm, device removed (5 s), sign-in revoked (at once here, 30 s elsewhere), sign-in expiry (timer; no-expiry refused), grant removed or switch off, viewer socket close, app quit; grant ends 30 days after last use; one session at a time.",
+            "status": "shipped_tested",
+            "evidence": "screenShareSession.logic.ts:602 grant_removed, :608 app_quit, :802 time_limit, :883 viewer_silent; ScreenShareHttp.ts:131 session_without_expiry, :394-396 expiry timer; ScreenShareHttp.ts uses serveSocketUntilSessionEnds (auth/http.ts:325), EnvironmentAuth.ts:145 DEVICE_TRUST_SOCKET_CHECK 5 s, SessionStore.ts:567 30 s recheck. Tests: screenShareSession.logic.test.ts:520,554,566; ScreenShareStore.test.ts:187; ScreenShareRelay.test.ts:150 \"allows one session at a time\"; noAgentPath.test.ts:124 \"lets in no viewer whose session has no end\"; generic: deviceApproval.test.ts:315 \"a removed device's open socket ends within 10 seconds\", websocketSession.test.ts:550,583,662.",
+            "gap": "Device removal, revocation and the expiry timer are tested only through the shared socket-watch tests, not on the screen-share socket; the removal test advances 6 s, not the AC's 5 s."
+          },
+          {
+            "id": "1490 AC-12",
+            "summary": "Target keeps the last 500 attempts that reached it with time, device, outcome, start, end and reason; Settings lists them; no entry holds a frame; a session whose entry cannot be written does not start.",
+            "status": "shipped_tested",
+            "evidence": "ScreenShareStore.ts:400-404 recordAudit slice(-SCREEN_SHARE_AUDIT_LIMIT); screenShareSession.logic.ts:421, :782 (no entry, no live). Tests: ScreenShareStore.test.ts:211 \"keeps the newest sessions and replaces an entry by id\"; screenShareSession.logic.test.ts:578 \"records each attempt ... and never a frame\", :657 \"a session that cannot be written to the list does not start\"; verify.mjs:80 \"settings show the switch, the allowed device and the sessions\".",
+            "gap": ""
+          },
+          {
+            "id": "1490 AC-13",
+            "summary": "While locked the viewer gets a placard and no frame; lock read from powerMonitor events and getSystemIdleState before and after every capture, unknown = locked; display kept awake; after 10 s with no picture the viewer says the display may be asleep.",
+            "status": "shipped_tested",
+            "evidence": "screenCapture.logic.ts:58-77 makeLockWatch, :115 and :122 lock checked before and after; ScreenCapture.ts:100-102 powerMonitor events, :211 powerSaveBlocker prevent-display-sleep. Tests: screenCapture.logic.test.ts:45,91 \"takes no picture at all while locked or while the state is unknown\", :99 \"throws away a picture when the Mac locked while it was being taken\"; screenShareSession.logic.test.ts:438 \"while the Mac is locked sends a placard state and no frame\"; screenViewer.logic.test.ts:251, :299 \"says the display may be asleep after 10 seconds\"; verify.mjs:188.",
+            "gap": "The keep-awake call (ScreenCapture.ts:211) is Electron-only and untested."
+          },
+          {
+            "id": "1490 AC-14",
+            "summary": "Frames at most 1920 px long edge, sent only when changed, one unconfirmed at a time; pointer from getCursorScreenPoint mapped to the frame, cursor left out of the picture; fixture draws each frame and the pointer mark.",
+            "status": "shipped_tested",
+            "evidence": "screenSharePicture.logic.ts:31-34 CLASSIC_PICTURE 1920/q60, :66; ScreenCapture.ts:187 getCursorScreenPoint, :156 screencapture -x (no -C); screenCapture.logic.ts:35 pointerInFrame; screenShareSession.logic.ts:909 one frame in flight. Tests: screenCapture.logic.test.ts:13,24 \"maps screen points to frame pixels on a second, larger display\"; screenShareSession.logic.test.ts:400 \"sends a frame with its size and pointer, then waits for the viewer\", :424 \"sends nothing while the picture has not changed\"; verify.mjs:148-171 (canvas drawn, not blank).",
+            "gap": "The fixture paints the pointer (main.tsx:252) but verify.mjs asserts no pointer position. 1519 AC-05/D-07 amended the 1920 px cap, which now holds only for viewers with no viewport or on \"classic\". Cursor exclusion is untested. reports/capture-spike.md (T-01) is not in 1490's reports on origin/main."
+          },
+          {
+            "id": "1490 AC-15",
+            "summary": "\"View screen\" shows when the machine reports the capability; refusal from the server is the approval answer; settings block on another machine says where to go; viewer checks the named machine id, keys saved per machine; every state in words; two displays switchable; End closes.",
+            "status": "shipped_tested",
+            "evidence": "apps/web/src/components/screenShare/ViewScreenButton.tsx:72 capability gate; screenViewer.logic.ts:663 REASON_WORDS. Tests: screenShareClient.test.ts:284 \"ends when the server names another machine than the one asked for, and sends nothing\"; screenViewer.logic.test.ts:262 \"asks for another display...\", :330, :375 \"has plain words for every reason\"; verify.mjs:116 \"away from the machine there is no switch\", :171 (two display radios), :188.",
+            "gap": "The capability gate in ViewScreenButton.tsx:72 has no test."
+          },
+          {
+            "id": "1490 AC-16",
+            "summary": "No MCP tool, RPC or thread item reaches screen sharing; only the socket paths answer (others 404 before sign-in), refusal decision is a tested function, source check limits the relay to the feature folder; computer use on the viewing machine refuses a whole-screen screenshot while a remote screen is shown.",
+            "status": "shipped_tested",
+            "evidence": "ScreenShareHttp.ts:101 screenShareSocketOf, :122 screenShareSocketRefusal; apps/desktop/src/ipc/methods/computerUse.ts:199-200 SCREEN_SHARE_VIEWING_REFUSAL. Tests: noAgentPath.test.ts:40 \"no RPC method names it\", :50 \"no MCP toolkit mentions it\", :58, :102 \"answers only the two socket paths, and only as a WebSocket\", :136, :165; ScreenShareHttp.test.ts:476; screenViewing.logic.test.ts:9.",
+            "gap": "The computerUse.ts refusal branch itself is untested; only registry.active() is. 1519 AC-18 added two POST routes, so \"only the two socket paths\" now reads as four guarded routes."
+          },
+          {
+            "id": "1490 AC-17",
+            "summary": "Windows/Linux do not report the capability, so no View screen and no switch; a Mac whose app is not running or has not reported answers \"not available right now\" and the viewer says why.",
+            "status": "shipped_untested",
+            "evidence": "apps/server/src/environment/ServerEnvironment.ts:332 screenShare: hostPlatform === \"darwin\"; ViewScreenButton.tsx:72; ScreenShareRelay.ts:187-188 not_running/connecting; screenViewer.logic.ts:669 no_host words. Partial tests: ScreenShareRelay.test.ts:110 \"refuses a viewer while no app is attached\", :116; screenShareReadiness.logic.test.ts:124 (card for screenShare: false).",
+            "gap": "No test checks that the capability is reported on darwin only or that a Windows/Linux card shows no View screen or switch; a server-test grep for screenShare capability found nothing."
+          },
+          {
+            "id": "1519 AC-01",
+            "summary": "On desktop, View screen opens a native window per machine on the viewer route titled \"Screen of <name>\" or brings the open one forward; resizable, remembers bounds per machine, route-locked; two machines give two windows and two sessions.",
+            "status": "shipped_untested",
+            "evidence": "apps/desktop/src/screenShare/ScreenViewerWindows.ts:116-138 open (reveal existing, ownerOf, limit 8 at :31/:131), :200-207 holdWindow/release, :209 keep title, :215-220 save bounds, :221-238 navigation guard; screenViewerWindows.logic.ts:42-44 title; apps/web/src/routes/screen.$environmentId.tsx:26. Tests: screenViewerWindows.logic.test.ts:15 \"opens on the viewer route for one machine\", :21 \"names itself after the machine...\", :28 \"follows no other address\", :36, :46 \"remembers places per machine...\", :66.",
+            "gap": "The ScreenViewerWindows class (bring-forward, one window per machine, two windows, two sessions) has no test, and no fixture opens it. The T-05 two-window screenshot is not done (proof-status.md: \"Not done: the two-window screenshot\").",
+            "auditorStatus": "shipped_tested",
+            "verifyReason": "The AC's main behaviour is opening a native window per machine, bringing the open one forward, and two machines giving two windows with two sessions. That logic is only in the ScreenViewerWindows class: apps/desktop/src/screenShare/ScreenViewerWindows.ts:116-138 (open: live(), reveal, 'focused', the limit of 8) and :186-201 (windows.set, holdWindow, the closed handler). `git grep ScreenViewerWindows v1.1.2 -- '*.test.ts'` finds no test, and apps/web/tests/screen-share/verify.mjs has no check for it. screenViewerWindows.logic.test.ts:15-66 tests only helpers: the URL (:15), the title (:21), the navigation guard (:28, :36) and saved bounds (:46, :66). The planned proof, T-05 'manual: screenshot of two viewer windows on M5' (1519 spec.md:164), is listed as 'Not done' in reports/proof-status.md ('Not done: the two-window screenshot'). The screenshot was blocked by a locked screen, not ruled out by design, and the AC text asks for no real-machine check, so owner_proof does not apply."
+          },
+          {
+            "id": "1519 AC-02",
+            "summary": "Card also offers \"View in this window\"; if a view of that machine is open anywhere, either choice brings it forward instead of a second session; a browser tab with no bridge uses the in-page viewer.",
+            "status": "shipped_tested",
+            "evidence": "ViewScreenButton.tsx:83-92 browser fallback, :112-134 View screen plus menu \"View in its own window\" and \"View in this window\"; ScreenViewerRun.tsx:102-107 beginView -> \"elsewhere\"; ipc/methods/screenShare.ts:210-212 revealOwner; screenViewing.logic.ts:85-101 begin returns elsewhere. Tests: screenViewing.logic.test.ts:39 \"sends a second view of the same machine to the window that shows it\".",
+            "gap": "ViewScreenButton (menu, browser-tab fallback) and the \"already open in another window\" note in ScreenViewerRun have no test or fixture coverage."
+          },
+          {
+            "id": "1519 AC-03",
+            "summary": "Main process counts views by token from start to end (idempotent), drops a renderer's tokens on reload/crash/close, counts a native viewer window from creation to close; computer use refuses whole-screen screenshots while count > 0; test with two views in one window.",
+            "status": "shipped_tested",
+            "evidence": "screenViewing.logic.ts:67 active, :85-101 begin, :109 end, :123 dropViews, :129 holdWindow, :134 release; ipc/methods/screenShare.ts:171-176 did-navigate/render-process-gone/destroyed wiring; ScreenViewerWindows.ts:202; computerUse.ts:199-200. Tests: screenViewing.logic.test.ts:9 \"keeps computer use paused until the last of two views in one window ends\", :19 \"treats a repeated start or end of one view as one\", :47 \"drops a page's views when it reloads or crashes\", :55 \"counts a viewer window from creation to close whatever its page says\".",
+            "gap": "The computerUse.ts refusal branch and the Electron event wiring are untested; the registry is tested."
+          },
+          {
+            "id": "1519 AC-04",
+            "summary": "Machine announces features in the sealed live state; viewer sends new records only to a machine that announced them; machine sends new frame fields only after a new record from that viewer; frozen slice-1 test both directions.",
+            "status": "shipped_tested",
+            "evidence": "screenShareSession.logic.ts:818-825 features in live state, :946-958 stats only when session.viewport !== null; screenViewer.logic.ts:261-270 viewportToSend gated on features. Tests: screenShareSession.logic.test.ts:900 \"a new machine runs a whole session with a slice-1 viewer: nothing it would reject\" (schemas frozen from 1.0.443 at :875-897), :925 \"announces its features in the sealed live state\"; screenViewer.logic.test.ts:413 \"sends a slice-1 machine nothing it does not read, whatever happens here\" (SLICE1_VIEWER_RECORDS 16-19 at :405), :430.",
+            "gap": "T-04 names screenShareSkew.test.ts, which is not in the v1.1.2 tree; the skew tests live in the two files cited."
+          },
+          {
+            "id": "1519 AC-05",
+            "summary": "Viewer sends viewport (integer device pixels, window size times pixel ratio) when live and on resize, at most 4 a second; machine clamps long edge to 640..min(native, 2880), ignores extra viewports beyond the rate, ends on a malformed one.",
+            "status": "shipped_tested",
+            "evidence": "ScreenViewerRun.tsx:214-222 devicePixelRatio and 250 ms ResizeObserver debounce; screenSharePicture.logic.ts:46-53 parseViewport, :62-81 pictureFor clamp, :87-92 takeViewportTurn; screenShareSession.logic.ts:730-741. Tests: screenSharePicture.logic.test.ts:23 \"fits the display into the viewer's window, between the floor and the cap\", :44, :57 \"reads at most four viewports a second\"; screenShareSession.logic.test.ts:981, :997 \"ignores viewports past the rate and ends on a malformed one\"; screenViewer.logic.test.ts:430.",
+            "gap": "The viewer-side 4-per-second limit (a 250 ms debounce in ScreenViewerRun.tsx) is untested. Over the rate the machine keeps the newest viewport and applies it later, so it does not simply ignore it (tested at :981)."
+          },
+          {
+            "id": "1519 AC-06",
+            "summary": "While the picture changes the machine looks again after 100 ms, back to 330 ms after 3 unchanged looks; one unconfirmed frame; unchanged picture detected before JPEG encode; frames over 3.5 MB re-encoded smaller, never over the record limit.",
+            "status": "shipped_tested",
+            "evidence": "screenSharePicture.logic.ts:103-116 nextLookDelay/fastLooksAfter, :128-141 encodeWithinBudget; contracts screenShare.ts:367-371 (100 ms, 3 looks, 3.5 MB); ScreenCapture.ts:61-62 SHA-1 of bitmap before toJPEG at :69; screenShareSession.logic.ts:909. Tests: screenSharePicture.logic.test.ts:64 \"looks again soon while the picture changes, then slows down\", :80 \"encodes rougher, then smaller, to stay under the budget\"; screenCapture.logic.test.ts:124 \"passes on an unchanged picture as `same`...\"; screenShareSession.logic.test.ts:935, :963.",
+            "gap": "The skip-encode-when-unchanged path in ScreenCapture.ts:61-62 is Electron-only and untested. AC-26 made the next look come straight after a confirm while the picture changes (screenShareSession.logic.ts:726), so 100 ms is now the fallback timer."
+          },
+          {
+            "id": "1519 AC-07",
+            "summary": "Viewer has \"Low bandwidth\" (1,280 px, q50) and on request shows fps, KB per frame and the machine's capture-to-confirm time from the next frame's header; before/after measurements M5 to m1 over Connect in reports/picture-measurements.md.",
+            "status": "owner_proof",
+            "evidence": "ScreenViewer.tsx:271-281 Low bandwidth button, :282-292 stats toggle; screenViewer.logic.ts:798 screenViewerStatsLine; screenSharePicture.logic.ts:73-77 low = 1280/q50; screenShareSession.logic.ts:720-722 lastConfirmMs and :947-958 stats.confirmMs. Tests: screenSharePicture.logic.test.ts:37 \"caps low bandwidth at 1,280 px and quality 50\"; screenShareSession.logic.test.ts:935 (stats confirmMs: 10). reports/picture-measurements.md does not exist; proof-status.md: \"Not done: the before and after measurements over Connect from M5 to m1 (AC-07...)\"; spec D-16: agents have no path to screen sharing.",
+            "gap": "The owner's before and after measurements are not recorded. screenViewerStatsLine and the Low bandwidth button have no test or fixture check."
+          },
+          {
+            "id": "1519 AC-08",
+            "summary": "PR 1 changes no access rule: server guards, knock, handshake, transcript, prompt, grants, banner and store byte-for-byte the same; noAgentPath.test.ts stays green.",
+            "status": "shipped_tested",
+            "evidence": "git show --stat ea7668757 (PR #1019 merge) touches no file under apps/server or packages/shared, nor ScreenShareStore.ts, screenShareSeal.ts or ScreenShareWindows.ts. Its contracts diff only adds things (record viewport: 20, SCREEN_SHARE_FEATURES, picture constants, optional live.features, optional frame stats, view bridge types). Its session-logic diff touches only picture pacing, viewport and stats. noAgentPath.test.ts exists at v1.1.2 (:40-165).",
+            "gap": "Tests were not run here (read-only audit). proof-status.md reports CI green only for #1028's merged head, so PR 1's green run is not re-shown. The claim is about PR 1; later PRs changed access rules on purpose (1519 AC-10, AC-18)."
+          }
+        ],
+        "verified": true
+      },
+      {
+        "slice": "control (1519 AC-09 to AC-16) at v1.1.2 (bd2b9afc1c). Result: 5 shipped_tested (AC-10, AC-11, AC-12, AC-14, AC-15), 1 shipped_untested (AC-13, the D-04 typing and click gate), 2 partial (AC-09 spike report, AC-16 review gate). AC-13 matters most: D-04 is enforced only in native/screen-control/main.swift, and no automated test runs that code.",
+        "acs": [
+          {
+            "id": "1519 AC-09",
+            "summary": "The spike report shows, under the installed signed app on a Mac, whether a signed helper inside the bundle posting CGEvents runs under the app's Accessibility grant, and how secure input and a focused system prompt are detected; PR 2 stops if it cannot work safely.",
+            "status": "partial",
+            "evidence": "reports/control-spike.md section 1 (the grant is charged to the responsible process: a normal start gives AXIsProcessTrusted true, a disclaimed start false), section 3 (IsSecureEventInputEnabled, front app, SecurityAgent/coreautha/loginwindow window owners) and the 'Not measured here' list. Supplements: reports/control-missing-root-cause.md ('Helper: Resources/screen-control/studio-screen-control is present ... signed (team TEAM_ID, hardened runtime)' on m1). reports/speed-and-keyboard.md (helper on M5 reported {\"blocked\":\"secure_input\",\"holder\":\"SpecWithCode\"}; owner 'Remote control seems to be working', November 29). The helper ships in the bundle via scripts/build-desktop-artifact.ts:3052 and :4120 at v1.1.2.",
+            "gap": "The spike probe was an ad-hoc-signed scratch binary started through app > claude > zsh. It was not the signed helper inside the bundle (which also ships at Resources/screen-control, not Contents/Helpers as the Approach said). The report itself lists as unmeasured: secure input turning on, the owner of the Touch ID sheet window ('coreautha' assumed), loginwindow windows on an unlocked Mac, and real clicks and keys posted. A later report on M5 shows one secure_input reading. No report records a SecurityAgent or Touch ID block observed with the shipped helper."
+          },
+          {
+            "id": "1519 AC-10",
+            "summary": "Control is its own grant (D-05). Request control goes inside the sealed session, only when the machine announced `control`. The first time, a person at the machine sees '<device> wants to control this Mac' with Deny and 'Always allow control', and Always allow needs main-process system authentication. After that, unattended control until 30 days after last use. A view grant never allows control, and a control grant never skips the view rules.",
+            "status": "shipped_tested",
+            "evidence": "Code: apps/desktop/src/screenShare/screenShareSession.logic.ts:754-763 (control records only when controlAvailable), :1107-1145 (requestControl: hasControlGrant, else prompt kind control), :1148-1176 (no 'once'; 'always' needs personPresent), :1197-1256 (startControl; the grant is touched only when control really started); screenShareWindows.logic.ts:132-143 (Deny and 'Always allow control' prompt); ipc/methods/screenShare.ts:409-413 (Electron.systemPreferences.promptTouchID in the main process); ScreenShareStore.ts:339-376 (controlGrants, 30-day idle via SCREEN_SHARE_GRANT_IDLE_MS, contracts/screenShare.ts:46). Viewer: apps/web/src/components/screenShare/screenViewer.logic.ts:220-225 and :576-582. Tests: screenShareControl.session.test.ts 'the control grant (AC-10, D-05)' cases: 'a view grant does not skip the control prompt', 'Always allow control asks the system, then banner, list, grant, pause and helper, in that order', 'offers no Allow once for control', 'with a control grant, control starts with nobody here, and the grant's clock restarts', 'control that does not start does not restart the grant's clock', 'a control grant ends 30 days after its last use', 'Deny goes back to viewing...', 'a prompt nobody answers ends after 60 seconds...', 'system dialogs that end without a person three times are a refusal'. screenShareWindows.logic.test.ts 'asks to control with Deny and Always allow control only, and never shows a code'. screenViewer.logic.test.ts 'never asks a machine that did not offer control, and sends it no input'.",
+            "gap": "No test shows that a device holding only a control grant still gets the view prompt. That rests on code alone: the view gate checks hasGrant only (screenShareSession.logic.ts:672). The testkit's live() always answers the view prompt 'once' but never asserts that the prompt appeared. Touch ID is a fake in tests. No report records the first real 'Always allow control' approval at m1 (proof-status.md lists it as not done; speed-and-keyboard.md quotes the owner using control on November 29)."
+          },
+          {
+            "id": "1519 AC-11",
+            "summary": "The new store opens a slice-1 store as it is: switch, view grants, machine key, devices that typed the code, cooldowns and audit all kept, shown by a fixture test from a 1.0.443 store. A PR 2 store opened by an older app reads as slice 1 did, or as reset with the reason shown, never as a broken session.",
+            "status": "shipped_tested",
+            "evidence": "Code: apps/desktop/src/screenShare/ScreenShareStore.ts:55-61 (optional controlGrants keeps v:1), :163-178 (an unreadable control list is dropped whole, the rest kept), :205. Tests in ScreenShareStore.test.ts, describe 'ScreenShareStore and slice 1 (1519, AC-11)': 'opens a store written by 1.0.443 as it is', 'writes a store an older app still opens, with control left out of what it reads' (slice1Opens plus the frozen Slice1AuditEntry schema at :343-377), 'a control list that does not read drops control only', 'removing a device removes its control grant too'.",
+            "gap": "The '1.0.443 store' is hand-built JSON behind the test's stand-in 'm1:' seal, not bytes written by a 1.0.443 build. slice1Opens is the test's own model of the old reader. Its Schema.Struct ignores extra keys, so the new audit 'control' field passes by construction. No test covers the 'reset with the reason shown' branch on an older app."
+          },
+          {
+            "id": "1519 AC-12",
+            "summary": "While a device controls the machine, the banner reads '<device> is controlling this screen', Stop ends control and the session within 1 second, and computer use on the machine is paused.",
+            "status": "shipped_tested",
+            "evidence": "Code: apps/desktop/src/screenShare/screenShareWindows.logic.ts:156-157 (banner '... is controlling this screen' with Stop); screenShareSession.logic.ts:1209-1210 (no banner, no control), :1228 (deps.controlled(true)), :568-570 and :1017-1027 (Stop ends the session and runs endControl first); ScreenControlDeps.ts:124 sets screenControlled; ipc/methods/computerUse.ts:197-198 refuses with SCREEN_SHARE_CONTROLLED_REFUSAL (ipc/methods/screenShare.ts:84-85). Tests: screenShareWindows.logic.test.ts 'the banner says controlling while it controls'. screenShareControl.session.test.ts 'Stop at the machine ends control and the session at once' (release, helper stop, controlled false and banner hidden, all synchronous), 'no banner, no control: the session ends', 'no entry in the list, no control: back to viewing', 'a helper without Accessibility: back to viewing, computer use not left paused'.",
+            "gap": "The computer-use refusal gate (computerUse.ts:197-198) has no test. A grep for screenControlled and CONTROLLED_REFUSAL across test files at v1.1.2 finds nothing, and tests assert only the fake controlled dep. The 1-second bound is never timed; it holds because Stop is synchronous in the logic. No owner check of the real banner during control is recorded."
+          },
+          {
+            "id": "1519 AC-13",
+            "summary": "Pointer, buttons, scroll and keys are forwarded only while live and in control mode, mapped from frame pixels to the display. Typed text is not forwarded while secure input is on, a system prompt (SecurityAgent, loginwindow) has focus, or a browser is in front (D-04); clicks are not sent while a system prompt has focus. The viewer says why typing is off.",
+            "status": "shipped_untested",
+            "evidence": "Forwarding and mapping: screenShareSession.logic.ts:1258-1288, screenControl.logic.ts:178-237. Gate (only here): native/screen-control/main.swift:100-117 (currentBlock: loginwindow is locked; SecurityAgent and coreautha are system_prompt; IsSecureEventInputEnabled is secure_input; a browser bundle is browser), :361-430 (keys blocked on any block; button down and scroll blocked on system_prompt or locked). Browser list: screenControl.logic.ts:27-55, sent to the helper at ScreenControlHelper.ts:130, and in docs/studio/screen-sharing.md:151-155 and :192-196. Viewer words: apps/web/src/components/screenShare/screenViewer.logic.ts:823-840. Tested parts: screenShareControl.session.test.ts 'maps frame fractions onto the shown display, in global points', 'drops events for a display that is not the one shown, and while the machine is locked', 'ends the session on input that is not what a viewer sends', 'tells the viewer why typing is off, and when it is back'; screenViewer.logic.test.ts 'asks once, waits for the machine, and sends input only while controlling', 'says why typing is off, and why control ended'; screenControl.logic.test.ts 'lists browsers by bundle identifier'.",
+            "gap": "The D-04 rule itself is not exercised by any test or fixture. It lives only in main.swift, and no test runs that code. A grep for currentBlock, IsSecureEventInput and main.swift in tests and .mjs at v1.1.2 finds only screenControl.logic.test.ts reading main.swift to compare key tables. The session tests fire onBlocked by hand, and the helper tests use a fake child. Real-machine evidence is manual and incomplete: one secure_input reading in speed-and-keyboard.md, and a spike SecurityAgent window seen with a different binary. Nothing shows a browser block or a click blocked under a system prompt with the shipped helper."
+          },
+          {
+            "id": "1519 AC-14",
+            "summary": "At every end of control (Stop, session end, viewer gone, helper exit, app quit) every held key, modifier and button is released. The helper runs only during a live control session, takes commands only over a pipe inherited from the app, and exits when the pipe closes or after 2 minutes of silence.",
+            "status": "shipped_tested",
+            "evidence": "Code: screenShareSession.logic.ts:1340-1384 (stopControl and endControl release held input and stop the link), :1017-1027 (every end calls endControl first), :1290-1297 and :1281-1287 (release after SCREEN_SHARE_HELD_SILENCE_MS, 5 s), :1332-1337 (helperGone), :607-608 and ipc/methods/screenShare.ts:576-581 (quit calls sessions.shutdown and waits up to 500 ms); ScreenControlHelper.ts:33-34 (spawn with stdio pipes and env {}), :73-86 (stdin end, SIGTERM after 1 s, SIGKILL after 2 s), :147-168 (rescue of unanswered releases by a fresh helper); main.swift:42 and :535-541 (120 s silence), :552-580 (reads fd 0 only; EOF calls finish), :343-351 and :475-479 (releaseAll on exit). Tests: screenShareControl.session.test.ts 'every end of control lets go of what is held (AC-14)': 'back to viewing...', 'Stop at the machine ends control and the session at once', 'a viewer that goes quiet with a key down has it let go...', 'showing another display lets go first', 'a helper that went away: a fresh one lets go...', 'the viewer leaving while controlling lets go and resumes computer use', 'a session that ends while the helper starts stops the helper and resumes computer use'. ScreenControlHelper.test.ts: 5 rescue cases. Bundling: scripts/build-desktop-artifact.test.ts:701 and :805.",
+            "gap": "No test ends control through shutdown() (app quit) or through the 2-hour limit. The 'app_quit' case in screenShareSession.logic.test.ts:520-545 runs on rig() without control. The helper's pipe-close exit, its 2-minute silence exit, its release on exit and 'listens on nothing else' are Swift-only and untested. The spike's exit-on-stdin-close was measured on a scratch helper, not the shipped one."
+          },
+          {
+            "id": "1519 AC-15",
+            "summary": "The viewer shows clearly whether it is viewing or controlling, and sends control records only to a machine that announced `control`. Old viewer against new machine and new viewer against old machine are tested as in AC-04.",
+            "status": "shipped_tested",
+            "evidence": "Code: apps/web/src/components/screenShare/ScreenViewer.tsx:227-238 (badge data-screen-status 'Live, you are controlling' or 'Live, view only'), :246-268 (Request control or Stop control), :346-348 (data-screen-controlling); screenViewer.logic.ts:220-235 and :576-610 (control records only with features.control and mode controlling); screenShareSession.logic.ts:1064-1066 (no control record to a viewer that never asked), :818-826 (features). Tests: screenShareControl.session.test.ts 'a machine without control announces only the picture, and a request ends the session as in slice 1', 'a machine that can be controlled says so, and sends nothing about control to a viewer that never asks' (the testkit viewer throws on unknown records, screenShareSession.testkit.ts:335). screenViewer.logic.test.ts 'never asks a machine that did not offer control, and sends it no input', 'sends a slice-1 machine nothing it does not read, whatever happens here', 'ends the view on a control record it did not ask for, or one it cannot read'. Fixture: apps/web/tests/screen-share/verify.mjs:157 ('Live, view only') and :366-402 ([data-screen-controlling]); reports/control-keys-fixture/receipt.json.",
+            "gap": "The frozen 1.0.443 decode ('a new machine runs a whole session with a slice-1 viewer', screenShareSession.logic.test.ts:901-923) runs on rig() without control deps. The control-capable machine every Mac runs (features control, control_status and gestures, plus controlList) never goes through the frozen Slice1State schema. The slice-1 viewer test at screenViewer.logic.test.ts:413 never fires request_control. verify.mjs never checks the 'Live, you are controlling' text."
+          },
+          {
+            "id": "1519 AC-16",
+            "summary": "Before merge, an adversarial security review on the project's reviewer order (not Claude) finds no open blocker or major.",
+            "status": "partial",
+            "evidence": "reports/reviews/review-muse-wonder-full-1.0-1.md (#1028 round 4, head 6415bb98a: fix first, two must-fix items); reports/reviews/review-muse-wonder-full-1.0-2.md (#1028 round 5, head 8222aff35: ship, nits only). Both must-fix items are fixed at v1.1.2 in ScreenControlHelper.ts:57-64, :139 and :153-161. Later control PRs end on ship: review-muse-wonder-full-1.0-4.md and review-muse-wonder-full-1.0-5.md (#1042, #1045), review-gpt-6.2-sol-5.md (#1085), review-gpt-6.2-sol-7.md (#1089), review-gpt-6.2-sol-8.md (#1090). spec.md 'Review' records 'Ran instead (November 28, 2026): meta (muse-wonder-full-1.0)'. proof-status.md lists 5 rounds.",
+            "gap": "The reviewer was off the project's order. The order is gemini-4-neon, then GPT-6.2 Sol; Muse was substituted, recorded only as 'Ran instead' in the Review section, not as a decision. proof-status.md says all rounds are in reports/reviews/, but rounds 1 to 3 of #1028 (0881e4543, 8f5989a92, 4e2def6b7) are recorded nowhere; their hashes appear only in proof-status.md and round 5's preamble. The round 5 header says depth=standard, where the spec requires deep for PR 2. The merged head 3b9be8c26 is one commit after the reviewed 8222aff35; round 5's notes say it only copies arrays."
+          }
+        ],
+        "verified": true
+      },
+      {
+        "slice": "readiness (1519 AC-17 to AC-25) at v1.1.2 (bd2b9afc1c3651a3b26b0ab3677abacba8afbfef)",
+        "acs": [
+          {
+            "id": "1519 AC-17",
+            "summary": "The Mac app reports readiness (screenRecording, control block, controlList, controlWasAllowed) in its host status to its own server, states only. It checks every 30 s and on each Settings read, and sends only on change. Older server and older app interoperate.",
+            "status": "shipped_tested",
+            "evidence": "Contract: packages/contracts/src/screenShare.ts:456-477 (ScreenShareReadiness, optional `readiness` on ScreenShareHostStatus). Tracker: apps/desktop/src/screenShare/screenShareReadiness.logic.ts:19 (READINESS_EVERY_MS 30_000), :50-55 and :132-135 (changed only when reading moves), :100-137. Wiring: apps/desktop/src/ipc/methods/screenShare.ts:435-457 (note file screen-control-allowed.json, changed -> host.publishStatus), :538-541 (check on every Settings getState), :573. Host: apps/desktop/src/screenShare/ScreenShareHost.ts:156-161. Server keeps only well-typed readiness: apps/server/src/screenShare/ScreenShareRelay.ts:84-97, :281-286. Tests: apps/desktop/src/screenShare/screenShareReadiness.logic.test.ts:44 'reports what is missing, and tells only when the reading moved', :61 'notes the version control was allowed on...', :105 'checks again on its own every while', :117, :126. apps/desktop/src/screenShare/ScreenShareHost.test.ts:298 'sends what this Mac still needs with its status, once it has a reading (1519)'. apps/server/src/screenShare/ScreenShareRelay.readiness.test.ts:59 'drops readiness with a wrong type or an overlong string, and keeps the status'. Old app: ScreenShareRelay.readiness.test.ts:82 (old_app).",
+            "gap": "ipc/methods/screenShare.ts has no test at v1.1.2. The check on each Settings read (:540) and the note file read and write (:441-448) are untested. 'An older server ignores the field' has no evidence, only the optional schema key. A deferred should-fix in reports/reviews/review-pr1064-merged-1.md says the status can go out before the first check ends, so a viewer briefly reads 'Update SpecWithCode'. T-10's manual per-machine reading is not in reports/machine-readiness.md, which says agents cannot read it."
+          },
+          {
+            "id": "1519 AC-18",
+            "summary": "POST /api/screen-share/readiness and /ask-setup answer only a person's approved device (personDeviceOf). Agents, worker grants, paired browsers, management keys, the machine's own app and unsigned requests get 401 or 403 and the refusal is logged. Neither route opens a session or changes anything. noAgentPath.test.ts names both routes, and a real-HTTP test proves each refusal.",
+            "status": "shipped_tested",
+            "evidence": "apps/server/src/screenShare/ScreenShareHttp.ts:438-480 (makeSetupHandler: 401 with log at :448-453, personDeviceOf refusal 403 with log at :455-461, then dropStaleHost and act), :503-520 (two POST registrations). Actions only read state or send a rate-limited notice: ScreenShareRelay.ts:185-219. Tests: apps/server/src/screenShare/noAgentPath.test.ts:58 'the server's HTTP routes reach it only through the two guarded sockets' (:60 regex names READINESS_PATH and ASK_SETUP_PATH, :75-76, :79 refusal before act). apps/server/src/screenShare/ScreenShareHttp.test.ts:772 'answer a person's approved device, and refuse every other kind of caller': unsigned, paired browser, DESKTOP_OWNER_SUBJECT, coordinator worker grant, FLEET_INVITATION_SUBJECT management key and unapproved Connect device all get 401/403 (:810-849); refusal line names the route and leaks no secret (:850-859).",
+            "gap": "The log is asserted only for the unsigned 401. The 403 log at ScreenShareHttp.ts:457-460 carries subject and reason but no route, and no test asserts it. The management key is tested only in its bearer form, not the proof-bound form (reports/machine-readiness.md Proof limits, reports/reviews/review-pr1090-1.md:9). The routes do not require AuthOrchestrationReadScope, as the view socket does (review-pr1064-merged-1.md:19, deferred). 'Opens no session or grant' is proved by source scan and relay unit tests, not by an HTTP-level assertion."
+          },
+          {
+            "id": "1519 AC-19",
+            "summary": "Another Mac's card shows a readiness line before any view, for example 'Viewing ready · control needs Device Control and Data Access on Mac Studio', with ordered steps each starting 'On <machine>: ...'. It re-reads every 30 s while visible and on focus. No route reads 'Update SpecWithCode on <machine> ...'; app not open reads 'SpecWithCode is not open on <machine>'.",
+            "status": "shipped_tested",
+            "evidence": "apps/web/src/components/screenShare/screenShareReadiness.logic.ts:53-156 (line, steps in order, :143 'Viewing ready · control needs {permission} on {machine}', :49-51 update text, :84-90 not open). apps/web/src/components/screenShare/MachineScreenReadiness.tsx:24 (30_000), :104-128 (visible-only poll, focus and visibilitychange). apps/web/src/components/screenShare/screenShareBrowser.ts:291-300 (non-200 non-5xx -> 'old'). Shown only on other machines' cards: apps/web/src/components/settings/MachinesSettings.tsx:247-252. Tests: apps/web/src/components/screenShare/screenShareReadiness.logic.test.ts:42 'names the control list in that Mac's words, with every step on that machine', :59 'lists every missing step in the order they are done...', :77 'says what it can when the machine cannot answer fully'. Fixture: apps/web/tests/screen-share/verify.mjs:255-283 and check at :305-306.",
+            "gap": "The 30 s and focus re-read (MachineScreenReadiness.tsx:104-122) and the HTTP status mapping (screenShareBrowser.ts:291-300) are untested. The fixture feeds MachineScreenReadinessView canned answers (apps/web/tests/screen-share/main.tsx:135). No owner reading of real cards is recorded. machine-readiness.md says only the owner can see them."
+          },
+          {
+            "id": "1519 AC-20",
+            "summary": "The card offers 'Ask <machine> to set up'. The server passes one ask to an app that reported readiness, at most once per device per 10 minutes. The app shows one quiet notification '<device> wants to view or control this Mac' whose click opens Settings > Machines > Screen sharing. It grants nothing, and the card says asked, already asked, app not open, update first or nothing missing.",
+            "status": "shipped_tested",
+            "evidence": "Contract: packages/contracts/src/screenShare.ts:27 (SCREEN_SHARE_ASK_SETUP_EVERY_MS 10*60_000), :448, :553-561. Server: apps/server/src/screenShare/ScreenShareRelay.ts:203-219. Host: apps/desktop/src/screenShare/ScreenShareHost.ts:260-263. Notice: apps/desktop/src/ipc/methods/screenShare.ts:467-489 (silent Notification, body '${device.label} wants to view or control this Mac.', click -> open-screen-share-settings). apps/web/src/components/AppSidebarLayout.tsx:313-314 (/settings/machines#screen-sharing). Card: MachineScreenReadiness.tsx:54-64, :138-147; words screenShareReadiness.logic.ts:159-190. Tests: ScreenShareRelay.readiness.test.ts:82 'sends one ask per device in the window, and only to an app that reports readiness', :99 'does not ask a machine that has nothing left to set up'. ScreenShareHttp.test.ts:900-911 (asked, then too_soon over real HTTP). ScreenShareHost.test.ts:314 'passes on an ask to set up only once attached, and only with a device that reads'. screenShareReadiness.logic.test.ts:108 'says what happened to the ask'. verify.mjs:271-274.",
+            "gap": "The Electron notification and its click through to Settings (ipc/methods/screenShare.ts:467-478, AppSidebarLayout.tsx:313-314) are untested. A deferred should-fix says the click is lost when no window is open (review-pr1064-merged-1.md:28). The notice title is 'Set up screen sharing', and the AC's sentence is in the body. No real notification was shown on a Mac."
+          },
+          {
+            "id": "1519 AC-21",
+            "summary": "Settings > Machines > Screen sharing on the Mac shows rows for the switch, Screen Recording and control, each with live state. A blocked row's 'Open System Settings' shows macOS's prompt the first time, then the exact pane. Screen Recording adds 'Quit and reopen'. Rows re-read every 5 s while visible and on focus.",
+            "status": "partial",
+            "evidence": "Rows: apps/web/src/components/screenShare/ScreenShareSettings.tsx:384-402 (switch), :251-318 (Screen Recording: Allowed, 'Allowed, reopen to apply' or 'Not allowed in macOS'; Open System Settings :294-303; Quit and reopen :304-313), :115-244 (control row with Open System Settings :219-228). Refresh: :614-622 (5_000 visible-only, focus and visibilitychange). Pending probe: apps/desktop/src/ipc/methods/screenShare.ts:505-520. Prompt attempt: apps/desktop/src/computerUse/MacComputerUse.ts:149-160 (accessibility isTrustedAccessibilityClient(true); Screen Recording only when getMediaAccessStatus('screen') === 'not-determined'). Fixture: apps/web/tests/screen-share/verify.mjs:91-101 (blocked recording row, relaunch call), :206-216 (control row, open-accessibility), :292-301 (pending row offers only Quit and reopen).",
+            "gap": "For Screen Recording, the first press of 'Open System Settings' does not show macOS's prompt. Chromium never reports 'not-determined', so the branch at MacComputerUse.ts:152 never runs. This is recorded in reports/machine-readiness.md (Proof limits) and reports/reviews/review-pr1090-1.md:13 ('AC-21 remains open'). The 5 s and focus re-read is untested. Grant followed by quit and reopen was proved only in the headless fixture, never on a signed Mac (machine-readiness.md)."
+          },
+          {
+            "id": "1519 AC-22",
+            "summary": "A permission that reads on but is refused gets the fix. Control: toggle, then 'Reset and ask again' (this app's entry only) or remove and add. Screen Recording: toggle, then quit and reopen, never the minus button. When controlWasAllowed, the row and the card say the switch is likely left from an earlier version.",
+            "status": "shipped_tested",
+            "evidence": "Settings control row: ScreenShareSettings.tsx:184-196 (stale wording when wasAllowed; toggle first, then Reset or remove and add), :229-238 (Reset and ask again). Reset is scoped to this bundle: apps/desktop/src/computerUse/MacComputerUse.ts:197-207 (tccutil reset <service> <bundleId>, guarded by isResettableBundleId). Screen Recording row: ScreenShareSettings.tsx:288 (toggle then quit and reopen, no minus). Card: screenShareReadiness.logic.ts:121-131 (:128 'likely left from an earlier version', toggle first). Tests: screenShareReadiness.logic.test.ts:59 'lists every missing step in the order they are done, toggle first for a stale switch' (no minus or remove in the recording step; toggle before Reset). apps/desktop/src/computerUse/permissionWait.test.ts:60 'isResettableBundleId'. Fixture: verify.mjs:97 (recording row has no minus or remove), :217-239 (Reset works, fails, fixes), :248-253 'a likely stale control switch is named, toggle first'.",
+            "gap": "The card's 'earlier version' text (screenShareReadiness.logic.ts:128) is not asserted by text. The unit test checks order only and the fixture checks only the Settings row. The card's Screen Recording step (:118) has no 'turn it off and on' step; only the Settings row has it. tccutil reset itself has no unit test, and the fixture mocks it."
+          },
+          {
+            "id": "1519 AC-23",
+            "summary": "After an update on which control was allowed before and is refused now, while sharing is on, the person at the Mac gets one quiet notification per version ('Screen control needs you again') that opens Screen sharing settings. Never while sharing is off.",
+            "status": "shipped_tested",
+            "evidence": "apps/desktop/src/screenShare/screenShareReadiness.logic.ts:111-122 (lost only when refused after allowedOn != version; notify when noticedOn != version and enabled()). apps/desktop/src/ipc/methods/screenShare.ts:449-454 (title 'Screen control needs you again', enabled: store.enabled), :467-478 (silent, click opens settings). Test: apps/desktop/src/screenShare/screenShareReadiness.logic.test.ts:86 'tells the person here once per version, and only while sharing is on' (also a restart on the same version stays quiet).",
+            "gap": "The notification and its click are untested (ipc/methods/screenShare.ts has no test). A deferred should-fix says it can repeat on each later version while control stays refused (review-pr1064-merged-1.md, slice 2). That fits 'once per version' literally. No real update on a Mac is recorded."
+          },
+          {
+            "id": "1519 AC-24",
+            "summary": "The viewer of a machine whose control is blocked keeps Request control disabled with the reason and the AC-22 steps in that machine's words, updated live.",
+            "status": "shipped_tested",
+            "evidence": "apps/web/src/components/screenShare/screenViewer.logic.ts:245-258 (reason words with {machine} and {permission}), :355-386 (controlBlocked and controlList taken from each live state, stale reason dropped). apps/web/src/components/screenShare/ScreenViewer.tsx:205-218, :264, :326-334 (aria-live note). Tests: apps/web/src/components/screenShare/screenViewer.logic.test.ts:595 'shows Request control disabled, with why, on a machine that says what blocks it', :629 'names the list as the machine's macOS shows it', :649 'turns Request control on as soon as the machine can be controlled, and drops the old reason'. Fixture: verify.mjs:191-201.",
+            "gap": "The viewer's words (screenViewer.logic.ts:252) give toggle, then remove and add. They omit 'Reset and ask again' and have no stale-switch variant, because the viewer receives no controlWasAllowed. So they are a subset of the AC-22 steps."
+          },
+          {
+            "id": "1519 AC-25",
+            "summary": "Windows and Linux are spec-only. Their cards say the machine cannot share its screen, and no route or row claims otherwise.",
+            "status": "shipped_tested",
+            "evidence": "Capability: apps/server/src/environment/ServerEnvironment.ts:332 (screenShare: hostPlatform === 'darwin'). Card: MachineScreenReadiness.tsx:131-136 with screenShareReadiness.logic.ts:27-33 (non-darwin or screenShare false -> 'unsupported'), :60-66 ('{machine} cannot share its screen.', not askable). View button gated on explicit true: apps/web/src/components/screenShare/ViewScreenButton.tsx:72. Desktop off Mac: apps/desktop/src/ipc/methods/screenShare.ts:265-285 (every channel returns NOT_HERE, supported false), shown as ScreenShareSettings.tsx 'This machine cannot show its screen yet...'. Tests: screenShareReadiness.logic.test.ts:97-104 (unsupported model), :120 'says Windows and Linux cannot share, even from an app older than the capability', :129. Fixture: verify.mjs:285-291 and check at :302-304.",
+            "gap": "ServerEnvironment.ts:332 and the off-Mac Settings row have no test. The readiness POST routes are registered on every platform; on Windows they would answer app 'not_running', but the card never calls them there. reports/readiness-fixture/receipt.json predates v1.1.2's verify.mjs and lacks the :302-304 check, so no recorded run proves the v1.1.2 fixture. No real Windows or Linux card was read; machine-readiness.md says win's card 'says so after 1.1.x' and linux-mini was unreachable."
+          }
+        ],
+        "verified": true
+      },
+      {
+        "slice": "speed (1519 AC-26 to AC-31, PR #1085 a06e73561 and #1089 3c7114a17, both ancestors of v1.1.2)",
+        "acs": [
+          {
+            "id": "1519 AC-26",
+            "summary": "The machine looks again as soon as a still-changing picture is confirmed and 16 ms after it reads input, with 50 ms quick looks while controlled. Slice 1 viewers (no viewport) and \"classic\" keep slice 1's pace.",
+            "status": "shipped_tested",
+            "evidence": "v1.1.2 apps/desktop/src/screenShare/screenShareSession.logic.ts:106 (INPUT_LOOK_MS = 16), :109 quickLooks (viewport set and not classic), :726 (lookSoon(session,0) on confirm while fastLooks>0), :895-906 (classic/no-viewport waits lastLookAt+SCREEN_SHARE_FRAME_MIN_MS), :1277-1280 (input sets fastLooks and lookSoon(16)), :1323-1330 lookSoon; apps/desktop/src/screenShare/screenSharePicture.logic.ts:96 CONTROL_FRAME_FAST_MS=50, :103-112 nextLookDelay. Tests: apps/desktop/src/screenShare/screenShareSpeed.session.test.ts:38 \"a changing picture is looked at again as soon as the viewer received it\", :51 \"a viewer that never said its viewport keeps slice 1's pace after a confirm\", :65 \"classic keeps the slice 1 pace after a confirm and after input\", :88 \"turning to classic after a quick look was armed keeps the slice 1 pace from the last look\", :109 \"input is looked at within a frame's time, the looks after it stay quick, and the frame names the input\" (advance(16), then CONTROL_FRAME_FAST_MS); apps/desktop/src/screenShare/screenSharePicture.logic.test.ts:64 \"looks again soon while the picture changes, then slows down\" (lines 75-77: 50 ms controlled, 330 for still or classic).",
+            "gap": "The tests use a fake clock and capture only. No real session has measured the speed-up: speed-and-keyboard.md (Proof limits) says no session was run and before/after numbers are left to the owner (D-16)."
+          },
+          {
+            "id": "1519 AC-27",
+            "summary": "Each frame to a 1519 viewer carries prepare time (resize and compare) besides capture and encode, plus the number of the last input record read when its look began. The viewer numbers its records, older machines ignore the number, and a number that is not a positive whole number is not echoed.",
+            "status": "shipped_untested",
+            "evidence": "v1.1.2 apps/desktop/src/screenShare/ScreenCapture.ts:56-82 (prepStart to encodeStart covers resize, toBitmap and SHA-1 compare; prepMs); apps/desktop/src/screenShare/screenCapture.logic.ts:88,134 (prepMs passed through); apps/desktop/src/screenShare/screenShareSession.logic.ts:914 (inputSeen read at look start), :946-960 (stats only when session.viewport!==null: grabMs, prepMs, encodeMs, input), :1275 (lastInput = record.n); apps/desktop/src/screenShare/screenControl.logic.ts:178-200 parseInputRecord (keeps n only if a safe integer > 0); packages/contracts/src/screenShare.ts:307 (n optional), :612-621 (stats.prepMs, stats.input); apps/web/src/components/screenShare/screenViewerMeasure.logic.ts:86-95 (numbers records from 1); apps/web/src/components/screenShare/ScreenViewerRun.tsx:239-241; apps/web/src/components/screenShare/screenViewer.logic.ts:606. Tests: screenShareSpeed.session.test.ts:109 (header.stats.input === 7) and :133 \"a record number that is not a positive whole number is not echoed\"; screenControl.logic.test.ts:107 \"keeps a record's number only when it is a positive whole number (1519)\"; screenViewer.logic.test.ts:582 \"numbers input records for a machine that times them (1519)\"; screenShareSession.logic.test.ts:935 \"a viewport changes the picture and the pace, and frames then carry stats\" (no stats before a viewport).",
+            "gap": "No desktop test checks that prepMs reaches the frame header. screenCapture.logic.test.ts:136-143 builds a Still without prepMs, and screenShareSession.logic.test.ts:949 checks only confirmMs and grabMs. Only the viewer side reads prepMs in a test (screenViewerMeasure.logic.test.ts:16). That an older machine ignores n follows from its schema and has no test.",
+            "auditorStatus": "shipped_tested",
+            "verifyReason": "The headline behaviour of AC-27 (the slice names it 'prepare time per frame') has no test at v1.1.2. Prepare time is computed in apps/desktop/src/screenShare/ScreenCapture.ts:56,62,81 (prepMs = encodeStart - prepStart), passed through at screenCapture.logic.ts:134, and put on the frame at screenShareSession.logic.ts:956. `git grep prepMs v1.1.2 -- apps packages` finds no desktop test. The only test hit is the viewer-side fixture screenViewerMeasure.logic.test.ts:16, which builds its own header with prepMs: 25 and never exercises the machine. screenShareSession.logic.test.ts:949 checks only { confirmMs: 10, grabMs: 0 }. The record-number half is tested (screenShareSpeed.session.test.ts:109 stats.input === 7, :133 n: -3 not echoed, screenViewer.logic.test.ts:582 n: 3 sent), but the per-frame prepare time is untested from capture through the header."
+          },
+          {
+            "id": "1519 AC-28",
+            "summary": "The viewer's stats line shows prepare time, input to picture (p50/p95, timed from the press itself to the first painted frame whose look read it, on the viewer's clock) and the route (relay, lan, tailnet, loopback, public).",
+            "status": "shipped_untested",
+            "evidence": "v1.1.2 apps/web/src/components/screenShare/screenViewer.logic.ts:798-821 screenViewerStatsLine ('prepare N ms', 'input p50/p95 ms', route); apps/web/src/components/screenShare/ScreenViewerRun.tsx:166-173 (measure.frame after a successful paint), :193-203 (stats line with route and measure.inputTimes()), :239-241 (measure.input with pressedAt); apps/web/src/components/screenShare/useScreenControlInput.ts:57 and screenControlInput.logic.ts:322-329 (pressedAt = first press time); apps/web/src/components/screenShare/screenViewerMeasure.logic.ts:98-118 (timing on the viewer's clock), :38-45 timesOf; apps/web/src/components/screenShare/screenShareBrowser.ts:138-162 screenShareRouteOf and routeOfPrepared; packages/contracts/src/screenShare.ts:824-832 ScreenShareRoute. Tested parts: screenViewerMeasure.logic.test.ts:29 \"times a press from its send to the first frame whose look had read it; moves are not timed\" and :22 (p50/p95); screenControlInput.logic.test.ts:80 \"gives each record the time of its own first press, across a split (1519)\".",
+            "gap": "The input-to-picture timing is tested, but the line itself is not. No test at v1.1.2 calls screenViewerStatsLine, so the prepare, input and route segments are unchecked. screenShareRouteOf and routeOfPrepared (relay, lan, tailnet, loopback, public) are also untested. A grep of apps/web/src and apps/web/tests for screenViewerStatsLine and routeOf finds only the call sites."
+          },
+          {
+            "id": "1519 AC-29",
+            "summary": "When a view ends in the desktop app, the viewing machine appends one numbers-only line to logs/screen-share-sessions.ndjson (route, picture, seconds, frames, fps, size, p50/p95 of frame size, confirm, capture, prepare, encode, draw, input, keys and keys pressed while typing was off, by reason). The line is checked against a schema in the main process, only a view the window began leaves a line, and the file is capped at 512 KB.",
+            "status": "shipped_tested",
+            "evidence": "v1.1.2 apps/desktop/src/screenShare/screenShareReceipt.ts:13-45 (file name, 512*1024 cap with rotation to .1, Schema.decodeUnknownOption(ScreenShareViewReceipt), mode 0600); packages/contracts/src/screenShare.ts:842-873 ScreenShareViewReceipt (all listed fields, keysBlocked by reason); apps/desktop/src/ipc/methods/screenShare.ts:189-209 (seed receipt at begin), :216-217 (receipts of views gone without ending), :219-228 (note validated by isKeptReceipt), :230-249 (end: screenViewing.holds gate, then final or last noted receipt); apps/desktop/src/screenShare/screenViewing.logic.ts:40-63,104; apps/web/src/components/screenShare/screenViewerMeasure.logic.ts:125-160 receipt(); apps/web/src/components/screenShare/ScreenViewerRun.tsx:82-118,153-156; apps/desktop/src/preload.ts:170-176. Tests: apps/desktop/src/screenShare/screenShareReceipt.test.ts:34 \"keeps a receipt as one line, with the time it ended\", :38 \"keeps nothing that is not a receipt: no extra fields, nothing malformed\", :62 \"appends to the log and starts a new file past the cap\", :79 \"never lets the file pass the cap, counting the line's newline\"; apps/desktop/src/screenShare/screenViewing.logic.test.ts:68,83,95,106,129 (\"keeps no seed for a view it did not accept\"); screenViewerMeasure.logic.test.ts:45,61 \"writes a receipt of numbers only: route, rate, sizes and times\", :87.",
+            "gap": "The holds() check in the SCREEN_SHARE_END_VIEW handler (ipc/methods/screenShare.ts:244-246) has no test; only the registry behind it is tested. No receipt from a real session is recorded in reports. D-16 leaves the before/after numbers to the owner's runs."
+          },
+          {
+            "id": "1519 AC-30",
+            "summary": "With typing off for macOS secure input, the machine names the likely holding app from kCGSSessionSecureInputPID, as a hint and not proof. The viewer says \"Typing is off: macOS secure input is on at {machine}, most likely from {app} ...\", any other block carries no name, and D-04 is unchanged.",
+            "status": "shipped_tested",
+            "evidence": "v1.1.2 native/screen-control/main.swift:119-139 secureInputHolder (IOConsoleUsers kCGSSessionSecureInputPID, NSRunningApplication or proc_name, 80 chars), :141-155 (holder only when value == \"secure_input\"); apps/desktop/src/screenShare/screenControl.logic.ts:296-311 (parse gate holder, cap 80); apps/desktop/src/screenShare/ScreenControlHelper.ts:137 (holder passed only for secure_input); apps/desktop/src/screenShare/screenShareSession.logic.ts:1302-1318 (named only for secure_input); packages/contracts/src/screenShare.ts:340-348; apps/web/src/components/screenShare/screenViewer.logic.ts:446-447, :829-831 (exact wording); apps/web/src/components/screenShare/ScreenViewer.tsx:333. Tests: screenShareSpeed.session.test.ts:151 \"says which app turned secure input on, and drops the name with any other block\"; screenControl.logic.test.ts:162-172 (gate holder parse, truncation, empty); screenViewer.logic.test.ts:554 \"names the app that holds secure input, and only with that block (1519)\". Swift helper checked by hand on M5: reports/speed-and-keyboard.md (Keyboard) records {\"blocked\":\"secure_input\",\"holder\":\"SpecWithCode\"}.",
+            "gap": "The Swift holder lookup has no automated test, only the one M5 check recorded in speed-and-keyboard.md. ScreenControlHelper.ts:137 (holder dropped for other blocks) is not covered in ScreenControlHelper.test.ts."
+          },
+          {
+            "id": "1519 AC-31",
+            "summary": "A headless fixture with the real input hook shows where keys go while controlling: to the machine as soon as control starts, still after seconds of re-rendering, not after a click outside the picture (the note says \"Click the screen\"), and again after one click on the picture.",
+            "status": "shipped_tested",
+            "evidence": "v1.1.2 apps/web/tests/screen-share/verify.mjs:356-405 (case control-keys: KeyA before any click, KeyB after 1.5 s of re-rendering, no KeyC after clicking [data-elsewhere] with the note 'Click the screen', then D, E and F after one click on [data-screen-picture]); apps/web/tests/screen-share/main.tsx:24,366 (real useScreenControlInput), :407-410 (control-keys section). Run record: reports/control-keys-fixture/receipt.json (headless: true; checks 'control-keys: keys go to the machine as soon as control starts, before any click', '... keep going while the page re-renders, with no click', '... a click elsewhere keeps keys here and the note says so', '... one click on the picture brings keys back for good').",
+            "gap": "The receipt was made before release, from the PR #1085 fixture on November 29, and it is not a rerun at the v1.1.2 tag. The fixture at v1.1.2 holds the same checks."
+          }
+        ],
+        "verified": true
+      }
+    ],
+    "dropped": 0
+  },
+  "totalTokens": 1178456,
+  "totalToolCalls": 283
+}

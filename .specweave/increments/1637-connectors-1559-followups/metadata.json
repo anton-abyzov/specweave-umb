@@ -1,0 +1,12 @@
+{
+  "id": "1637-connectors-1559-followups",
+  "uuid": "7f0fdcfb-58c9-4c0b-b9a9-eff564da5f67",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P2",
+  "created": "2026-12-04T17:41:24.317Z",
+  "updated": "2026-12-04T17:41:24.317Z",
+  "lastActivity": "2026-12-04T17:41:24.317Z",
+  "title": "Per-tool sign-in, connector overlap, phrases and release moved out of 1559",
+  "project": "specweave-umb"
+}

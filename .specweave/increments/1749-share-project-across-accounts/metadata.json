@@ -1,0 +1,12 @@
+{
+  "id": "1749-share-project-across-accounts",
+  "uuid": "93010a75-fe05-4309-9985-c12a315ac621",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T19:47:32.303Z",
+  "updated": "2026-12-09T20:43:31.433Z",
+  "lastActivity": "2026-12-09T20:43:31.433Z",
+  "title": "Share one project with another Connect account without sharing the machine",
+  "project": "specweave-umb"
+}

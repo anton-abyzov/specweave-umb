@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/V1ImportBoundary.test.ts		keeps the V1 agent runtime and engine deleted	1	delete	source-grep	Asserts retired V1 files stay absent and no source names them; imports of absent modules already fail typecheck	
+apps/server/src/orchestration-v2/workflowScriptQuery.test.ts	readWorkflowScript containment	serves a real script under the projects root	1	fix		Shared temp folder: fixed paths in real ~/.claude/projects and tmpdir/wf-outside.js; parallel runs collide, afterAll deletes them; use mkdtemp	
+apps/server/src/orchestration-v2/workflowScriptQuery.test.ts	readWorkflowScript containment	rejects relative and non-js paths	1	fix		Shared temp folder: fixed paths in real ~/.claude/projects and tmpdir/wf-outside.js; parallel runs collide, afterAll deletes them; use mkdtemp	
+apps/server/src/orchestration-v2/workflowScriptQuery.test.ts	readWorkflowScript containment	rejects paths outside the root and symlink escapes	1	fix		Shared temp folder: fixed paths in real ~/.claude/projects and tmpdir/wf-outside.js; parallel runs collide, afterAll deletes them; use mkdtemp	

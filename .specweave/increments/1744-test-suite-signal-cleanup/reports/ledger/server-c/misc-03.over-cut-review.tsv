@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/diagnostics/SessionDoctor.test.ts		says load is not reported where the OS has none	1	delete	trivial	Undefined-load early return with a fixed title; doctor display only	
+apps/server/src/diagnostics/SessionDoctor.test.ts		warns that timings are inflated when the machine is overloaded	1	delete	heuristic	Asserts a load-versus-cores doctor warning and its title text; best-effort hint no user relies on	

@@ -1,0 +1,15 @@
+{
+  "id": "1596-android-thread-controls",
+  "uuid": "3a7aa7c0-fbeb-4e4a-bc1c-42ce39c9bedf",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-29T01:30:15.205Z",
+  "updated": "2026-11-29T04:00:12.048Z",
+  "lastActivity": "2026-11-29T04:00:12.048Z",
+  "title": "Android thread controls: model picker, handoff, increment progress, thread info and withheld output",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-29T04:00:12.047Z",
+  "approvedAt": "2026-11-29T04:00:12.048Z"
+}

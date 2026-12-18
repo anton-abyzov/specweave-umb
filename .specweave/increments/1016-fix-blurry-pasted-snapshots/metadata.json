@@ -1,12 +1,12 @@
 {
   "id": "1016-fix-blurry-pasted-snapshots",
   "uuid": "acfabe59-ae90-44e7-8447-11c4232aa12b",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-10-23T05:39:14.653Z",
-  "updated": "2026-10-27T18:05:42.995Z",
-  "lastActivity": "2026-10-27T18:05:42.995Z",
+  "updated": "2026-12-01T18:15:36.082Z",
+  "lastActivity": "2026-12-01T18:15:36.082Z",
   "title": "Fix blurry pasted snapshots",
   "project": "specweave",
   "externalLinks": {},
@@ -22,5 +22,7 @@
       "approvedAt": "2026-10-23T05:56:23.421Z",
       "readyForReviewAt": "2026-10-23T05:56:23.420Z"
     }
-  ]
+  ],
+  "pausedReason": "The native snapshot and 150 percent annotation check requires Anton's acceptance.",
+  "pausedAt": "2026-12-01T18:15:36.082Z"
 }

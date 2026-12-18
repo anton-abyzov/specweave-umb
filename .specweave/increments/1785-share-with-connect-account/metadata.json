@@ -1,0 +1,12 @@
+{
+  "id": "1785-share-with-connect-account",
+  "uuid": "0fff3299-668f-4734-ad6e-5274c4b188d4",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-11T05:12:44.099Z",
+  "updated": "2026-12-11T05:12:44.099Z",
+  "lastActivity": "2026-12-11T05:12:44.099Z",
+  "title": "People: share a report, artifact or project with a named Connect account",
+  "project": "specweave-umb"
+}

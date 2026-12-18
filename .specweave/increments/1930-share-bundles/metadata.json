@@ -1,0 +1,12 @@
+{
+  "id": "1930-share-bundles",
+  "uuid": "ff0a0f2e-a2a0-46a1-8bd7-ea4054d75e28",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T04:04:23.724Z",
+  "updated": "2026-12-18T04:48:22.544Z",
+  "lastActivity": "2026-12-18T04:48:22.544Z",
+  "title": "Share bundles: multi-file artifact sharing with offline export, large handoff, scoped invites, links, expiry, revocation and audit",
+  "project": "specweave-umb"
+}

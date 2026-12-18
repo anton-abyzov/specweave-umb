@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 post-settle continuation	suppresses a second empty final answer	1	delete	duplicate	Same duplicateCompletion branch (completed texts non-empty, empty text) and same assertion as the trailing-empty twin	apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts :: CodexAdapterV2 post-settle continuation > suppresses a trailing empty final answer after a non-empty final answer

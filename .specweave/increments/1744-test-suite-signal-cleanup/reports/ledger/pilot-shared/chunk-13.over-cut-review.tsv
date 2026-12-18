@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+packages/shared/src/structuredPatch.test.ts	headedPatch	turns a delete holding the old content into an all-deleted patch	1	delete	duplicate	Delete operation; mirror of the add case through the same builder	turns an add holding plain content into an all-added patch
+packages/shared/src/structuredPatch.test.ts	countPatchLines	counts a patch larger than the 32 KiB wire bound exactly	1	delete	one-off-fix	Counts a patch larger than 32 KiB; guard for one past bound	excludes file headers, even when a content line looks like one

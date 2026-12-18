@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/provider/muse/MuseDiscovery.test.ts	Muse account discovery	keeps a real label and names a bare id readably	1	delete	copy-style	display-name prettifier for catalog rows; no later code compares the name	
+apps/server/src/provider/muse/MuseDiscovery.test.ts	Muse account discovery	labels the host's effort tiers, marks its default, and offers Ultra only when listed	1	trim	copy-style	drop lines 122-129 (effort label wording); keep id passthrough, default, description and ultra gating	
+apps/server/src/provider/muse/MuseRuntime.test.ts	Muse native MSP runtime	gives each failure one cause and at most one next step	1	trim	copy-style	drop lines 376-386 (sentence count and no-refresh wording loop); keep the kind and message mapping above	

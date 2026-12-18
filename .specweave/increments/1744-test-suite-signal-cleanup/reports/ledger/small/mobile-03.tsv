@@ -1,0 +1,10 @@
+apps/mobile/src/features/diagnostics/crash-log-model.test.ts	formatStartupCrashReport	says so when nothing was recorded	1	delete	copy-style	asserts the empty-report wording only	
+apps/mobile/src/features/diffs/nativeReviewDiffSurface.test.ts	isNativeReviewDiffDrawEvent	accepts only native events emitted after diff rows draw	1	delete	trivial	two-string comparison wrapper	
+apps/mobile/src/features/files/filePath.test.ts	file preview types	identifies SVG images that need web rendering	1	delete	trivial	one extension check wrapper	
+apps/mobile/src/features/files/filePath.test.ts	fileHeaderSubtitle	places a workspace file under its project	1	delete	copy-style	subtitle wording for a display header	shows only the directory for a host file outside the workspace
+apps/mobile/src/features/files/filePath.test.ts	fileHeaderSubtitle	shows only the project for a file at the workspace root	1	delete	copy-style	subtitle wording for a display header	shows only the directory for a host file outside the workspace
+apps/mobile/src/features/files/fileTree.test.ts	mobile file tree helpers	expands top-level directories by default	1	delete	trivial	default expansion of one-level directories, no branch	
+apps/mobile/src/features/files/nativeSourceFileAdapter.test.ts	nativeSourceFileAdapter	clears native tokens while highlighting is unavailable	1	delete	trivial	null returns empty object, one line	
+apps/mobile/src/features/files/sourceHighlightingState.test.ts	sourceHighlightingState	recomputes highlighting after the idle cache entry expires	1	fix	wall-clock	real 100 ms sleep waiting on a 5 ms idle TTL; use fake timers	
+apps/mobile/src/features/home/home-list-filter-menu.test.ts	buildHomeListFilterMenu	adds a project scope submenu that selects and clears the same scope as the chips	1	delete	mock-mirror	asserts menu labels and that onPress calls the passed callback	
+apps/mobile/src/features/devices/threadDevicePreviews.test.ts	thread device previews	offers no devices before state arrives or in a thread without sessions	1	delete	trivial	null and empty guards are one-line filter and default, no extra branch	

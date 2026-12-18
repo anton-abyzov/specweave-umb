@@ -1,0 +1,23 @@
+apps/web/src/studio/awayRequest.test.ts	awayRequest	keeps the last intent an entry point asked for	1	delete	trivial	Module-level variable get and set with no branch.	
+apps/web/src/studio/bulkThreadControl.test.ts	bulk copy	asks with a count	1	delete	copy-style	Confirm sentence wording and plural.	
+apps/web/src/studio/bulkThreadControl.test.ts	bulk copy	summarizes the project and the outcome	1	delete	copy-style	Status and result sentence wording.	
+apps/web/src/studio/composerAppCommands.test.ts	matchAwaySkillCommands	offers $away and $back in the skill menu by prefix	1	delete	duplicate	Prefix menu filter; /away and /back parsing is kept in parseComposerAppCommand test.	composerAppCommands.test.ts parseComposerAppCommand reads /away and /back
+apps/web/src/studio/composerAppCommands.test.ts	parseAwayAppCommand	reads only the Away commands, slash or dollar form	1	delete	duplicate	Same away and back parsing as parseComposerAppCommand test.	parseComposerAppCommand > reads /away and /back, and their $ forms, as the whole message
+apps/web/src/studio/connected.test.ts	connectedPhaseAtom	is the difference from reading the whole presentation, which restarts on every rebuild	1	delete	proof-harness	Demonstrates the atom library behavior with a test-local reader; no production code runs.	restarts the request when the connection drops and returns
+apps/web/src/studio/coordinatorFailure.test.ts	the coordinator failure card's text	parses the host's reset when an older host sent no structured time	1	delete	duplicate	Same fallback as coordinatorFailureResetAt text fallback plus the body wording.	falls back to the time in the host's text, and to nothing for a bad one
+apps/web/src/studio/coordinatorFailure.test.ts		says where a retry went	1	delete	trivial	String template with no branch.	
+apps/web/src/studio/coordinatorMessages.test.ts	stepNotification	leads with the machine the step is done on	1	delete	copy-style	Notification title and body wording.	
+apps/web/src/studio/coordinatorMessages.test.ts	stepsToRaise	keys the notification by machine and message, so a merged repeat stays silent	1	delete	trivial	Key concatenation equality; no dedupe behavior run.	
+apps/web/src/studio/boardIncrementModel.test.ts	viewThreadSections	shows five open threads, counts the rest, and keeps resolved ones apart	1	delete	copy-style	Truncation threshold of the thread list.	
+apps/web/src/studio/boardIncrementModel.test.ts	viewThreadSections	shows every open thread when expanded	1	delete	copy-style	Expand-list polish.	
+apps/web/src/studio/boardIncrementModel.test.ts	viewThreadSections	has nothing more with five or fewer	1	delete	copy-style	Truncation threshold edge.	
+apps/web/src/studio/boardIncrementModel.test.ts	threadTaskLabel	says nothing for a resolved thread	1	delete	duplicate	Resolved tone already excluded by taskHolder names-nobody rows.	taskHolder > names nobody when any one condition is missing
+apps/web/src/studio/boardIncrementModel.test.ts	blockerActions	says what it does not know when the ledger left it out	1	delete	copy-style	Prompt wording for missing ledger fields.	blockerActions > carries the task, the reason, who blocked it and when in both requests
+apps/web/src/studio/boardIncrementModel.test.ts	columnWhy	explains Ready to close by the tasks, and says an agent closes it	1	delete	copy-style	Explanatory sentence wording.	
+apps/web/src/studio/boardIncrementModel.test.ts	tasks and criteria	closes only done and skipped tasks	1	delete	trivial	Status membership check; viewPrimaryAction rows cover the effect.	
+apps/web/src/studio/coordinatorActivity.test.ts	summarizeRunItems	uses singular wording for one step	1	delete	copy-style	Singular and plural wording of the summary.	summarizeRunItems > counts each kind of step in past tense
+apps/web/src/studio/coordinatorActivity.test.ts	summarizeRunItems	names the coordinator's thread checks and messages to workers	1	delete	copy-style	Summary wording for thread check tools.	summarizeRunItems > counts each kind of step in past tense
+apps/web/src/studio/coordinatorActivity.test.ts	summarizeRunItems	says Thought for thinking alone and nothing for no work	1	delete	copy-style	One label word for reasoning only.	
+apps/web/src/studio/coordinatorActivity.test.ts	runActivity	marks a thought's detail as prose	1	delete	copy-style	Styling flag for thought detail.	
+apps/web/src/studio/coordinatorActivity.test.ts	runActivity	details a tool call by what it worked on	1	delete	copy-style	Which field is shown as step detail.	
+apps/web/src/studio/coordinatorActivity.test.ts	runActivity	words finished steps in the past and running ones in the present	1	delete	copy-style	Tense of step labels.	

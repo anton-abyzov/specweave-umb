@@ -1,0 +1,15 @@
+{
+  "id": "1593-android-file-viewer",
+  "uuid": "ab904fd0-8fe7-4e4b-84e7-8e539cac5cbe",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T20:42:11.499Z",
+  "updated": "2026-12-01T00:11:23.141Z",
+  "lastActivity": "2026-12-01T00:11:23.141Z",
+  "title": "Android host file viewer and reports",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-01T00:11:23.140Z",
+  "approvedAt": "2026-12-01T00:11:23.141Z"
+}

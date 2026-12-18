@@ -1,0 +1,18 @@
+{
+  "id": "1705-redesign-waiting-device-notices",
+  "uuid": "3bdecc59-ef99-4dc6-923a-de3186fb6b08",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-07T19:53:01.147Z",
+  "updated": "2026-12-07T20:59:05.682Z",
+  "lastActivity": "2026-12-07T20:59:05.682Z",
+  "title": "Redesign waiting device notices",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-07T20:59:05.678Z",
+  "approvedAt": "2026-12-07T20:59:05.682Z"
+}

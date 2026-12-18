@@ -1,0 +1,6 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/auth/ServerSecretStore.test.ts		replaces a secret after transient Windows EPERM and EBUSY rename refusals	1	fix		it.live waits on the real 10ms exponential rename retry schedule; provide TestClock or a zero-delay schedule	
+apps/server/src/auth/ServerSecretStore.test.ts		fails closed and keeps the previous secret when the replacement stays refused	1	fix		it.live sleeps through six real exponential retries (about 630ms); drive the schedule with TestClock	
+apps/server/src/auth/http.test.ts		refreshes verified browser-cookie attributes without auth-row churn and expires a legacy cookie on HTTPS	1	trim	proof-harness	drop lines 432-493 (Playwright block behind STUDIO_TEST_PLAYWRIGHT, unset in CI) and the createRequire import on line 3; keep all cookie checks	
+apps/server/src/auth/http.test.ts		warns once without the full cause for failed requests and stays quiet for client timeouts	1	keep-unsure	heuristic	log shape test, but it is the only guard that the full failure cause stays out of the warning log	
+apps/server/src/auth/principalCompatibility.test.ts		bearer revocation lookup uses the principal primary-key index	1	keep-unsure		query-plan guard on the per-request revocation lookup; no other test catches a table scan here	

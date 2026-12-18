@@ -1,0 +1,10 @@
+<!-- specweave review: reviewer=gpt-6.2-sol model=gpt-6.2-sol family=openai author=openai depth=standard repo=. base=ed9fff7ce5e9c02ea43e3126c37f18fc1e5ac139 head=daab97f1a91b5f5cb442a2485ce74f8c17c9c1bb at=2026-11-30T22:52:47.251Z -->
+# Review: 1092-refresh-and-revalidate-folder-copy-scans 1092 Refresh and revalidate folder-copy scans
+Verdict: fix first · risk: high · 58 files · 1 findings (0 critical, 1 high, 0 medium)
+
+## [high] apps/web/src/components/studio/handoffCopyAuto.ts:152 Replace everything can approve destination edits without a saved revision
+AC-03. Open a saved comparison made before destination revisions were recorded, or compare against an older destination that omits the revision. Click Replace everything, then edit an already conflicting destination file before the destination recompare reads it. If the choices, conflict IDs and counts stay the same, the missing revision at line 162 lets the new comparison pass. A pending click saved without a basis takes the unconditional path at line 152. The dialog sends the freshly computed preview revision at HandoffFolderCopy.tsx:547, and the background watcher does the same at HandoffFolderCopyWatcher.tsx:602. When no later edit intervenes, approval therefore validates the edited comparison and moves the unseen destination version to backup. A synthetic Node probe confirmed rejection with a recorded destination revision and acceptance for both missing-evidence cases. Fix: preserve the conflict choices and require explicit review of the refreshed comparison whenever the click lacks a destination revision.
+
+Reviewed SpecWithCode at `daab97f1a91b5f5cb442a2485ce74f8c17c9c1bb`, including 19 scoped files changed since the prior review. Source inspection confirmed the Refresh exclusion merge, component-by-component anchored lookup, early streamed-read timestamp, and revision-bound agent approval when the server supplies a revision. Existing umbrella verification passed and the focused app results came from an earlier release. No suites ran for this review. AC-06 was skipped with acceptance and remains unverified.
+
+Nits: none.

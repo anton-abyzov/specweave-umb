@@ -1,0 +1,101 @@
+rank	file	seconds	tests	source
+1	apps/server/src/orchestration-v2/testkit/OrchestratorReplayFixtures.integration.test.ts	233.1	124	server shard 1
+2	apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	87.8	126	server shard 5
+3	apps/server/src/vcs/GitVcsDriverCore.test.ts	85.8	177	server shard 2
+4	apps/server/src/htmlRender/motionDeck.browser.test.ts	79.3	15	server shard 5
+5	apps/server/src/orchestration-v2/testkit/ProviderSwitch.integration.test.ts	71.9	72	server shard 5
+6	apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.executeGrant.test.ts	65.7	40	server shard 2
+7	apps/server/src/storageCleanup.test.ts	60.9	42	server shard 3
+8	apps/server/src/git/GitManager.test.ts	56.1	124	server shard 6
+9	apps/server/src/fleet/MachineHandoff.test.ts	52.9	77	server shard 2
+10	apps/server/src/terminal/elevatedRun.test.ts	50.5	96	server shard 6
+11	apps/server/src/worktreeCleanupSweep.test.ts	42.4	32	server shard 2
+12	apps/server/src/fleet/handoffGit.test.ts	42.3	50	server shard 3
+13	apps/server/src/worktreeCleanupSweep.safety.test.ts	41.8	21	server shard 1
+14	apps/server/src/provider/acp/AcpJsonRpcConnection.test.ts	40.8	45	server shard 2
+15	apps/server/src/fleet/handoffGit.existingCopy.test.ts	34.7	32	server shard 5
+16	apps/server/src/orchestration-v2/CardAnswerProvenance.integration.test.ts	32.9	260	server shard 1
+17	apps/server/src/fleet/ProjectSyncExtras.round8.test.ts	28.2	12	server shard 6
+18	apps/server/src/fleet/folderTransfer/destinationService.realRunSecrets.test.ts	27.5	4	server shard 2
+19	apps/server/src/orchestration-v2/Adapters/AcpRegistryAdapterV2.devinPlan.test.ts	27.1	9	server shard 1
+20	apps/server/src/persistence/DatabaseReclaim.test.ts	24.5	20	server shard 2
+21	apps/server/src/project/AgentSessionScanner.test.ts	22.9	90	server shard 2
+22	apps/server/src/fleet/ProjectSync.test.ts	22.6	49	server shard 1
+23	apps/server/src/handoff/HandoffSetMoves.test.ts	22.5	47	server shard 5
+24	apps/server/src/handoff/handoffIncoming.test.ts	22.3	49	server shard 6
+25	apps/server/src/fleet/folderTransfer/twoServer.verify.test.ts	21.3	10	server shard 6
+26	apps/server/src/fleet/folderTransfer/sourceDrift.test.ts	21.0	29	server shard 6
+27	apps/server/src/fleet/folderTransfer/destinationService.test.ts	20.8	16	server shard 5
+28	apps/server/src/pullRequest/PullRequestService.test.ts	20.5	199	server shard 5
+29	apps/server/src/fleet/folderTransfer/twoServer.secrets.test.ts	20.1	8	server shard 2
+30	apps/server/src/fleet/folderTransfer/apply.test.ts	19.8	13	server shard 3
+31	apps/server/src/fleet/folderTransfer/destinationService.previewRevision.test.ts	18.9	9	server shard 1
+32	apps/server/src/studio/Capacity.test.ts	18.2	102	server shard 4
+33	apps/server/src/orchestration-v2/ProviderTurnStartService.memory.test.ts	17.8	4	server shard 6
+34	apps/server/src/fleet/folderTransfer/twoServer.lan.test.ts	17.7	49	server shard 4
+35	apps/server/src/rpcInitialItems.memory.test.ts	16.4	3	server shard 4
+36	apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts	16.1	1	server shard 4
+37	apps/server/src/provider/providerDiscovery.test.ts	15.4	38	server shard 2
+38	apps/web/src/components/studio/HandoffFolderCopy.test.tsx	15.2	87	web
+39	apps/server/src/serviceUpdate/ServiceUpdateHold.test.ts	15.0	50	server shard 3
+40	apps/server/src/auth/voiceSessionLifetime.test.ts	15.0	10	server shard 5
+41	apps/server/src/handoff/bundleParts.test.ts	14.4	11	server shard 1
+42	apps/server/src/handoff/HandoffTransferRunner.test.ts	14.2	47	server shard 3
+43	apps/server/src/vcs/GitVcsDriver.test.ts	14.1	62	server shard 4
+44	apps/server/src/observability/ProcessExitGuard.test.ts	13.9	14	server shard 1
+45	apps/server/src/orchestration-v2/OpenCode2OrchestratorV2.integration.test.ts	13.6	13	server shard 4
+46	apps/server/src/orchestration-v2/ProviderSessionManager.test.ts	13.3	88	server shard 6
+47	apps/server/src/orchestration-v2/testkit/ThreadMergeBack.integration.test.ts	13.3	4	server shard 3
+48	apps/server/src/fleet/folderTransfer/destinationService.held.test.ts	12.9	5	server shard 2
+49	apps/server/src/fleet/ProjectSync.guarded.test.ts	12.5	29	server shard 3
+50	apps/server/src/away/awayStatus.receiver.compat.test.ts	11.6	1	server shard 3
+51	apps/server/src/fleet/folderTransfer/portableGit.race.test.ts	11.5	15	server shard 4
+52	apps/server/src/observability/StallWatchdog.test.ts	11.4	24	server shard 6
+53	apps/server/src/fleet/folderTransfer/destinationService.grant.test.ts	11.3	6	server shard 3
+54	oxlint-plugin-studio/rules/no-unscoped-has.test.ts	11.3	24	package (Dec 8 artifact)
+55	oxlint-plugin-studio/rules/no-mobile-uniwind-theme-escape-hatches.test.ts	11.1	24	package (Dec 8 artifact)
+56	apps/server/src/provider/CodexChatGptAuth.test.ts	10.9	71	server shard 5
+57	apps/server/src/serverSettings.test.ts	10.7	111	server shard 4
+58	apps/server/src/handoff/handoffPlan.test.ts	10.6	52	server shard 6
+59	apps/server/src/handoff/handoffRepositoryIdentity.test.ts	10.5	16	server shard 1
+60	apps/server/src/bin.test.ts	10.5	6	server shard 6
+61	apps/server/src/orchestration-v2/SelectionRestart.integration.test.ts	10.4	15	server shard 3
+62	apps/server/src/auth/websocketSession.test.ts	10.3	13	server shard 6
+63	oxlint-plugin-studio/rules/no-hermes-unsupported-apis.test.ts	10.2	22	package (Dec 8 artifact)
+64	apps/server/src/provider/cursorSdk.test.ts	10.1	7	server shard 5
+65	apps/server/src/orchestration-v2/testkit/ThreadFork.integration.test.ts	10.0	6	server shard 6
+66	apps/server/src/handoff/ExtrasReceiver.test.ts	10.0	22	server shard 2
+67	apps/server/src/fleet/folderTransfer/portableGit.test.ts	10.0	8	server shard 2
+68	apps/server/src/orchestration-v2/Orchestrator.control-reads.test.ts	9.9	59	server shard 5
+69	apps/server/src/workspace/WorkspaceSearchFinder.test.ts	9.8	13	server shard 1
+70	apps/server/src/orchestration-v2/ThreadLaunchService.test.ts	9.8	70	server shard 3
+71	apps/server/src/mcp/OrchestratorMcpToolkit.integration.test.ts	9.8	2	server shard 5
+72	apps/server/src/handoff/handoffFollow.test.ts	9.6	14	server shard 2
+73	apps/web/src/components/chat/AddToMachineDialog.test.tsx	9.5	17	web
+74	apps/server/src/orchestration-v2/runtimeLayer.test.ts	9.3	91	server shard 1
+75	oxlint-plugin-studio/rules/no-raw-mcp-registration.test.ts	9.2	20	package (Dec 8 artifact)
+76	apps/server/src/provider/Drivers/AntigravityDriver.test.ts	9.0	12	server shard 2
+77	apps/server/src/project/ProjectWorktreeCleanup.test.ts	8.8	7	server shard 2
+78	apps/server/src/orchestration-v2/SteeringCompletion.integration.test.ts	8.8	15	server shard 6
+79	apps/server/src/fleet/ProjectSync.approved.test.ts	8.8	17	server shard 6
+80	packages/effect-acp/src/client.test.ts	8.5	32	package (Dec 8 artifact)
+81	apps/server/src/fleet/ProjectSyncExtras.test.ts	8.5	23	server shard 4
+82	oxlint-plugin-studio/rules/no-manual-effect-runtime-in-tests.test.ts	8.1	17	package (Dec 8 artifact)
+83	scripts/knip-schemas.test.ts	8.1	1	package (Dec 8 artifact)
+84	apps/server/src/orchestration-v2/ProjectionStore.largeProjects.test.ts	8.1	3	server shard 6
+85	apps/web/src/components/studio/ProjectWorkspace.test.tsx	8.0	72	web
+86	apps/server/src/orchestration-v2/BackgroundWorkStop.integration.test.ts	7.9	11	server shard 4
+87	apps/server/src/provider/acp/AcpSessionRuntime.environment.test.ts	7.8	3	server shard 2
+88	apps/server/src/mcp/toolkits/chrome/handlers.test.ts	7.7	19	server shard 4
+89	apps/web/src/components/studio/ProjectWorkspace.threads.test.tsx	7.5	56	web
+90	oxlint-plugin-studio/rules/no-rpc-permission-bypass.test.ts	7.5	16	package (Dec 8 artifact)
+91	apps/server/src/persistence/OrchestrationEventStore.test.ts	7.3	8	server shard 1
+92	apps/server/src/orchestration-v2/ProviderRuntimeRecoveryPerformance.test.ts	7.2	2	server shard 1
+93	apps/server/src/fleet/ProjectSync.service.test.ts	7.1	14	server shard 3
+94	apps/server/src/screenShare/ScreenShareHttp.test.ts	7.0	10	server shard 3
+95	apps/server/src/browserExtension/chromeTools.test.ts	6.9	29	server shard 2
+96	apps/server/src/handoff/handoffMove.test.ts	6.7	22	server shard 5
+97	apps/server/src/fleet/ProjectSync.admission.test.ts	6.7	23	server shard 5
+98	apps/server/src/orchestration-v2/ProviderTurnPreparation.integration.test.ts	6.6	6	server shard 2
+99	apps/server/src/textGeneration/TextGeneration.quotaDenial.test.ts	6.5	25	server shard 3
+100	packages/ssh/src/tunnel.test.ts	6.5	21	package (Dec 8 artifact)

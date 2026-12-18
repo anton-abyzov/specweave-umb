@@ -1,0 +1,16 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T05:02:58.311Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T05:02:58.312Z","note":"session 8f7aca88-e1fc-4190-be2b-8bc506179445","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T05:02:58.312Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T05:40:48.975Z","evidence":"vitest 140/140, tsc clean, lint clean, build ok, check-seo 1965 ok, check-links 81 ok, check-headers 34 ok\nHEAD d9617d0d0","line":"LIVE_LOCALES 7 in parity, redirect shim removed, lang on html and main","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T05:40:50.777Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T05:40:54.306Z","evidence":"vitest 140/140, tsc clean, lint clean, build ok, check-seo 1965 ok, check-links 81 ok, check-headers 34 ok\nHEAD d9617d0d0","line":"Home, cards, pricing, header, footer in de es fr ja ko ru","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T05:40:56.685Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T05:40:59.986Z","evidence":"vitest 140/140, tsc clean, lint clean, build ok, check-seo 1965 ok, check-links 81 ok, check-headers 34 ok; OG images reviewed in reports/og\nHEAD d9617d0d0","line":"Download, compare, metadata, JSON-LD and OG images localized","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T05:41:02.283Z","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T06:20:52.461Z","note":"review by gemini-4-neon (google) at 5044dbe64102: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T07:22:38.558Z","note":"review by gemini-4-neon (google) at 7585517d0a3e: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T07:46:57.593Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T07:46:57.598Z","evidence":"PR #17 merged as 63e211c (CI build green; reviews r1 SHIP, r2 FIX then fixed in 77d457c). Deployed prod. Live headless Chrome: /{de,es,fr,ja,ko,ru}/ at 1440x900 and 390x844, html+main lang correct, 0 English leaks, 0 console errors, 0 overflow; hreflang 7 + x-default; sitemap 63 locs. Screenshots reports/live/.\nHEAD 3f76d7483","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T07:50:38.896Z","note":"review by gemini-4-neon (google) at 77d457ceb2e6: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T07:51:36.941Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T07:51:36.945Z","status":"completed","model":"claude-opus-5-5[1m]"}

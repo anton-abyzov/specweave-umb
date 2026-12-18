@@ -1,0 +1,13 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/review/reviewRounds.test.ts
+# exit 0 — 2026-11-30T21:10:53.626Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/token-spend-cuts/repositories/anton-abyzov/specwithcode
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  16:10:50
+   Duration  3.32s (import 52%, transform 44%, setup 3%, tests 1%)
+

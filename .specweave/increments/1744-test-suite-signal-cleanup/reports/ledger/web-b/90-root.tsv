@@ -1,0 +1,40 @@
+apps/web/src/terminal-links.test.ts	extractTerminalLinks	finds the whole Windows or Unicode path %s	1/row3	delete	each-row	Same path branch as a kept Windows or Unicode row	1/row2
+apps/web/src/terminal-links.test.ts	extractTerminalLinks	finds the whole Windows or Unicode path %s	1/row4	delete	each-row	Same path branch as a kept Windows or Unicode row	1/row2
+apps/web/src/terminal-links.test.ts	extractTerminalLinks	finds the whole Windows or Unicode path %s	1/row7	delete	each-row	Same path branch as a kept Windows or Unicode row	1/row6
+apps/web/src/terminal-links.test.ts	extractTerminalLinks	finds the whole Windows or Unicode path %s	1/row8	delete	each-row	Same path branch as a kept Windows or Unicode row	1/row2
+apps/web/src/terminal-links.test.ts	extractTerminalLinks	finds the whole Windows or Unicode path %s	1/row9	delete	each-row	Same path branch as a kept Windows or Unicode row	1/row2
+apps/web/src/terminal-links.test.ts	resolvePathLinkTarget	keeps Windows absolute paths with forward slashes unchanged	1	delete	duplicate	Same absolute-path branch as the unchanged absolute path case	keeps absolute paths unchanged
+apps/web/src/themeBoot.test.ts	index.html boot script	accepts legacy CSS color formats before the runtime mounts	1	delete	exotic-edge	Rare legacy CSS color strings in custom themes; exponent OKLCH case covers parsing	accepts exponent-form OKLCH before the runtime mounts
+apps/web/src/themePalette.test.ts	theme files	keeps stock dark controls in the neutral-black surface hierarchy	1	delete	copy-style	Pins stock hex colors; contrast guards cover readability	
+apps/web/src/themePalette.test.ts	theme files	keeps the stock sidebar and chat on distinct surfaces in both appearances	1	delete	copy-style	Pins stock hex colors, a design choice	
+apps/web/src/themePalette.test.ts	theme files	keeps the Orchid palette faithful and readable	1	trim	copy-style	Drop the two expectThemeColors literal hex pins; keep the contrast loop	
+apps/web/src/themePalette.test.ts	theme files	keeps sidebar artwork disabled for custom theme files	1	delete	one-off-fix	Cosmetic sidebar artwork flag on imported themes	
+apps/web/src/themePalette.test.ts	theme files	suppresses sidebar artwork during a live custom-theme preview	1	delete	copy-style	Cosmetic sidebar artwork polish with stubbed document	
+apps/web/src/threadNotifications.test.ts	isNotificationOwner	owns alerts outside a browser window and in the browser	1	delete	trivial	Default true with no bridge; shell-cannot-answer case covers the fallback	owns alerts when the shell cannot answer
+apps/web/src/threadRoutes.test.ts	threadRoutes	builds canonical thread route params from a scoped ref	1	delete	trivial	Pass-through field mapping	
+apps/web/src/threadRoutes.test.ts	threadRoutes	builds canonical draft route params from a draft id	1	delete	trivial	Pass-through field mapping	
+apps/web/src/threadRoutes.test.ts	threadRoutes	renders authoritative server-thread shells when bootstrap is complete	1	delete	duplicate	Same input and result as first half of the ready-state case	renders server threads and local drafts when they are ready
+apps/web/src/threadSelectionStore.test.ts	threadSelectionStore > toggleThread	preserves existing selections when toggling a new thread	1	delete	duplicate	Toggle add covered by other toggle and range cases	adds a thread to empty selection
+apps/web/src/threadSelectionStore.test.ts	threadSelectionStore > toggleThread	sets anchor to the newly added thread	1	delete	duplicate	Anchor on add is asserted in the first toggle case	adds a thread to empty selection
+apps/web/src/threadSelectionStore.test.ts	threadSelectionStore > setAnchor	enables range select from a plain-click anchor	1	delete	duplicate	Same forward range with a setAnchor start	selects range from anchor to target (forward)
+apps/web/src/threadSelectionStore.test.ts	threadSelectionStore > setAnchor	is a no-op when anchor is already set to the same thread	1	delete	trivial	Reference-equality re-render guard	
+apps/web/src/threadSelectionStore.test.ts	threadSelectionStore > setAnchor	survives clearSelection followed by setAnchor	1	delete	duplicate	Same setAnchor behavior after a clear	sets anchor without adding to selection
+apps/web/src/threadSelectionStore.test.ts	threadSelectionStore > rangeSelectTo	selects the single thread when anchor equals target	1	delete	duplicate	Single-item range covered by no-anchor case	selects a single thread when no anchor exists
+apps/web/src/threadSelectionStore.test.ts	threadSelectionStore > clearSelection	is a no-op when already empty	1	delete	trivial	Reference-equality re-render guard	
+apps/web/src/threadSelectionStore.test.ts	threadSelectionStore > removeFromSelection	is a no-op when none of the specified threads are selected	1	delete	trivial	Reference-equality re-render guard	
+apps/web/src/threadSelectionStore.test.ts	threadSelectionStore > hasSelection	returns false when nothing is selected	1	delete	trivial	Getter on empty set; bulk deletion case asserts it	
+apps/web/src/threadSelectionStore.test.ts	threadSelectionStore > hasSelection	returns true when threads are selected	1	delete	trivial	Getter on non-empty set	
+apps/web/src/threadSelectionStore.test.ts	threadSelectionStore > hasSelection	returns false after clearing selection	1	delete	trivial	Getter after clear; bulk deletion case asserts it	
+apps/web/src/threadSync.test.ts	threadSyncLabel	uses the same loading and syncing language as mobile	1	delete	copy-style	UI wording	
+apps/web/src/threadSync.test.ts	threadSyncLabel	says when visible messages may be out of date	1	delete	copy-style	UI wording	
+apps/web/src/timelineDetail.test.ts	timeline detail levels	labels and describes every level	1	delete	copy-style	Label capitalization and non-empty description	
+apps/web/src/timestampFormat.test.ts	resolveTimestampLocale	uses a BCP-47 tag reported by the host	1	delete	trivial	Pass-through of a valid tag	
+apps/web/src/timestampFormat.test.ts	formatChatTimestampTooltip	keeps the English date label in a %s runtime	1/row2	delete	each-row	Same branch as the de-DE row	1/row1
+apps/web/src/timestampFormat.test.ts	resolveWeekStartsOn	starts the %s week on weekday %i	1/row3	delete	each-row	Same Monday branch as the en-GB row	1/row2
+apps/web/src/timestampFormat.test.ts	formatRelativeTimeUntilLabel	formats minutes remaining	1	delete	duplicate	Unit branch also exercised by formatExpiresInLabel minute cases	formats seconds remaining
+apps/web/src/timestampFormat.test.ts	formatRelativeTimeUntilLabel	formats hours remaining	1	delete	duplicate	Unit branch also exercised by formatExpiresInLabel hour cases	formats seconds remaining
+apps/web/src/timestampFormat.test.ts	invalid timestamp inputs	returns an empty short timestamp instead of throwing	1	delete	duplicate	Same invalid-date guard as the kept empty timestamp case	returns an empty timestamp instead of throwing
+apps/web/src/timestampFormat.test.ts	invalid timestamp inputs	returns an empty elapsed duration instead of a NaN label	1	delete	duplicate	Same invalid-date guard as the kept empty timestamp case	returns an empty timestamp instead of throwing
+apps/web/src/timestampFormat.test.ts	invalid timestamp inputs	returns an empty relative time until label instead of a NaN label	1	delete	duplicate	Same invalid-date guard as the kept empty timestamp case	returns an empty timestamp instead of throwing
+apps/web/src/timestampFormat.test.ts	invalid timestamp inputs	returns an empty expires-in label instead of a NaN label	1	delete	duplicate	Same invalid-date guard as the kept empty timestamp case	returns an empty timestamp instead of throwing
+apps/web/src/timestampFormat.test.ts	formatDayAwareTimestamp	returns an empty string for invalid input	1	delete	duplicate	Same invalid-date guard as the kept empty timestamp case	returns an empty timestamp instead of throwing

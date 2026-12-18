@@ -57,11 +57,11 @@ Measurements first (T-01), so the code work in T-02 targets what still misses on
 ## Decisions
 
 ### Asked
-- none
+- D-01: Validate upstream per-finder `extraIgnore` against the actual index walk, rescans and ignore precedence before adopting it. The owner accepted this approach on December 1, 2026. The app pins 0.9.4, stable 0.11.0 lacks the option, and the upstream nightly exposes it with zlob.
 ### Defaulted (change any before sw-do)
 - none
 ### Open
-- D-01: how to keep the index walk out of un-ignored folders: host fff in a child process with a private global ignore file, an upstream exclude option, or an in-tree `.ignore` (carried from 1307 D-01 and 1305 D-06).
+- none
 
 ## Tasks
 
@@ -73,3 +73,15 @@ Measurements first (T-01), so the code work in T-02 targets what still misses on
 
 ### T-03 Verify and close 1470
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08 | Files: .specweave/increments/1470-m4-slowness-follow-ups-installed-app-measurements-and-1307-gaps/spec.md | Test: specweave verify 1470-m4-slowness-follow-ups-installed-app-measurements-and-1307-gaps
+
+### T-04 Package the native search and Linux watch dependencies
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/package.json, repositories/anton-abyzov/specwithcode/pnpm-workspace.yaml, repositories/anton-abyzov/specwithcode/pnpm-lock.yaml, repositories/anton-abyzov/specwithcode/patches/@ff-labs__fff-node@0.9.4.patch, repositories/anton-abyzov/specwithcode/patches/@ff-labs__fff-node@0.11.1-nightly.eb58401.patch, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.ts, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchRoots.ts | Test: cd repositories/anton-abyzov/specwithcode/scripts && node ../node_modules/vite-plus/bin/vp test run --config ../vite.config.ts --dir . build-desktop-artifact.test.ts
+
+### T-05 Batch remote-worker reads and correct clone command help
+- AC: AC-04, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/studioFleetHttp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/cli/clones.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/studioFleet.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/studio/remoteWorkerRequests.test.ts
+
+### T-06 Fence native search roots and align finder test spies
+- AC: AC-02, AC-03, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceEntries.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchFinder.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchFinder.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/workspace/WorkspaceEntries.test.ts src/workspace/WorkspaceSearchFinder.test.ts
+
+### T-07 Make Windows contention and finder fixtures portable
+- AC: AC-02, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cli/heavyCheckLock.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/workspace/WorkspaceSearchFinder.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/cli/heavyCheckLock.test.ts src/workspace/WorkspaceSearchFinder.test.ts

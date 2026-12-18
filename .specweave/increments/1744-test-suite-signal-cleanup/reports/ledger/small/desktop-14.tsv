@@ -1,0 +1,36 @@
+apps/desktop/src/screenShare/screenViewerWindows.logic.test.ts	screen viewer window	names itself after the machine in one bounded plain line	1	delete	exotic-edge	window title bidi/length sanitising of a machine name; wording polish	
+apps/desktop/src/screenShare/screenViewerWindows.logic.test.ts	screen viewer window	remembers places per machine and forgets the oldest past the limit	1	delete	exotic-edge	remembered-place cap is window-position polish; no data at stake	
+apps/desktop/src/screenShare/screenViewerWindows.logic.test.ts	screen viewer window	forgets what it cannot read	1	delete	exotic-edge	unreadable saved window places just reset to the default position	
+apps/desktop/src/settings/DesktopAppSettings.test.ts	DesktopSettings	ignores a damaged saved monitor without losing the bounds	1	delete	exotic-edge	damaged saved monitor entry only affects which display a window opens on	
+apps/desktop/src/settings/DesktopAppSettings.test.ts	DesktopSettings	does not persist an unchanged project window that is already the newest	1	delete	duplicate	unchanged-write no-op is already covered for other settings	does not persist no-op semantic updates
+apps/desktop/src/settings/DesktopAppSettings.test.ts	DesktopSettings	moves a re-saved project window to the end of the list	1	delete	exotic-edge	list order of window bounds only changes which window is forgotten first	
+apps/desktop/src/settings/DesktopAppSettings.test.ts	DesktopSettings	keeps the last entry when a persisted project key repeats	1	delete	exotic-edge	duplicate project key in a hand-edited settings file	
+apps/desktop/src/settings/DesktopAppSettings.test.ts	DesktopSettings	loads a non-list project window value as empty without resetting settings	1	delete	duplicate	non-list value is dropped by the same entry filter as the damaged entry test	drops one damaged project window entry and keeps everything else
+apps/desktop/src/settings/DesktopAppSettings.test.ts	DesktopSettings	rejects empty and over-long project window keys	1	delete	exotic-edge	key length limits for window bounds; harmless fallback	
+apps/desktop/src/settings/DesktopAppSettings.test.ts	DesktopSettings	leaves project window bounds out of the document until one is saved	1	delete	trivial	asserts an empty field is not written to the document	
+apps/desktop/src/settings/DesktopClientSettings.test.ts	DesktopClientSettings	reports the failed client settings write operation and path	1	delete	duplicate	write-error shape and message already checked for app settings	reports the failed desktop settings write operation and path
+apps/desktop/src/settings/DesktopClientSettings.test.ts	DesktopClientSettings	loads defaults from empty client settings documents	1	delete	type-redundant	empty document decode is a schema default	
+apps/desktop/src/shell/DesktopShellEnvironment.cache.test.ts	DesktopShellEnvironment cache	marks the installIntoProcess span with whether the cache was used	1	delete	heuristic	telemetry span attribute, nobody relies on it	
+apps/desktop/src/shell/DesktopShellEnvironment.cache.test.ts	DesktopShellEnvironment cache	removes its temp file when the cache cannot be renamed into place	1	delete	exotic-edge	temp file cleanup after a failed rename of a rebuildable cache	
+apps/desktop/src/shell/DesktopShellEnvironment.cache.test.ts	DesktopShellEnvironment cache	returns from awaitInstalled at once when nothing was installed	1	delete	trivial	awaitInstalled with nothing installed returns at once	
+apps/desktop/src/shell/DesktopShellEnvironment.test.ts	DesktopShellEnvironment	does not apply the locale fallback on linux	1	delete	trivial	no-locale fallback is simply absent on linux	
+apps/desktop/src/shell/DesktopShellEnvironment.test.ts	DesktopShellEnvironment	overrides stale dbus session addresses from the login shell	1	delete	duplicate	same login-shell-wins override branch as the desktop session hints test	prefers login-shell desktop session hints over inherited values on linux
+apps/desktop/src/shell/DesktopShellEnvironment.test.ts	DesktopShellEnvironment	logs command failures with safe probe context and the exact cause	1	delete	heuristic	checks the shape of a diagnostic log entry	
+apps/desktop/src/snapShot/ActiveWindow.test.ts		omits an empty macOS bundle identifier	1	delete	exotic-edge	empty bundle id only trims one optional field	
+apps/desktop/src/snapShot/ActiveWindow.test.ts		resolves undefined on other platforms without querying the OS	1	delete	trivial	unsupported platform returns undefined	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		exports the %s icon at high density	1	delete	trivial	icon data url encoding detail	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		uses the primary display for portal flash feedback	1	delete	trivial	constant flash bounds	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		uses the operating system animation policy	1	delete	trivial	two-line reduced-motion switch	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		scales transition timing with travel distance	1	delete	copy-style	transition timing polish	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		bounds the transition surface to its displays	1	delete	copy-style	overlay bounds arithmetic for animation	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		covers straddling captures and intervening monitors without spanning unrelated displays	1	delete	copy-style	overlay display selection for animation	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		keeps cross-display handoff surfaces local to each display	1	delete	copy-style	cross-display animation surface polish	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		adds a newly selected destination display without resizing existing surfaces	1	delete	copy-style	animation surface polish	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		does not flash a dismissed overlay after its initial compositor receipt arrives	1	delete	copy-style	dismissed overlay flash timing polish	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		does not start a dismissed transition after its compositor receipt arrives	1	delete	copy-style	dismissed transition timing polish	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		keeps same-display motion inside one stable surface	1	delete	copy-style	animation surface polish	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		keeps the Windows transition above the revealed main window	1	delete	copy-style	window stacking order polish	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		bounds source thumbnails for large windows	1	delete	trivial	thumbnail size clamp	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		uses native opacity for a short-lived flash	1	delete	copy-style	flash opacity implementation detail	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		advises about the system menu for a meta pair on Windows	1	delete	copy-style	advice wording for a shortcut	
+apps/desktop/src/snapShot/DesktopSnapShot.test.ts		includes accessibility text as soon as a %d ms read completes	1/row1	delete	each-row	fast read takes the same early-completion branch as the 1350 ms row	1/row2

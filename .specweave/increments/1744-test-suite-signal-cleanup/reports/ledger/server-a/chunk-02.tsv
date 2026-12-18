@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	AcpAdapterV2	replaces the ACP session and clears conversation state on rollback	1	fix		Active-rollback refusal relies on STUDIO_ACP_PROMPT_DELAY_MS=100 keeping the turn open; gate the mock prompt on a signal instead of a delay	
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	AcpAdapterV2	cleans detached fixtures when an assertion aborts the test scope	1	keep-unsure		Guards only the test helper cleanupPublishedDetachedFixture (Linux only); a broken helper leaks processes silently, so not a tooling cut	

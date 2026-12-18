@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/vcs/GitVcsDriver.test.ts		checkpoint diff leaves out files a merge or checkout brought in during the turn	1	fix		it.live with a real 1100 ms sleep for reflog second resolution; set reflog/commit dates explicitly instead.	
+apps/server/src/vcs/GitVcsDriverCore.limits.test.ts	GitVcsDriver output and naming limits	keeps large change sets available for status and commit preparation	1	fix		120 s per-test timeout over a 6,000-file real fixture; shrink the fixture or lower the output cap in the test layer.	
+apps/server/src/vcs/GitVcsDriverCore.test.ts	GitVcsDriver core integration > shared .git/config lock	still creates the worktree when the base-branch config stays locked	1	fix		TestClock.withLive runs the full config-lock retry budget (10 x 50 ms) on the real clock; drive it with TestClock.adjust.	
+apps/server/src/vcs/GitVcsDriverCore.test.ts	GitVcsDriver core integration > shared .git/config lock	reports a push whose upstream could not be recorded	1	fix		TestClock.withLive waits out the full config-lock retry budget on the real clock; drive it with TestClock.adjust.	

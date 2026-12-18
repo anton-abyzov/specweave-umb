@@ -1,0 +1,2 @@
+scripts/studio-projects/release-version.test.mjs		owned acceptance MCP fixture emits real NDJSON and refuses external calls	1	delete	proof-harness	Tests a stub MCP server used only by acceptance scripts; the RPC guard case keeps the safety check	
+scripts/studio-projects/native-tool-detail.test.mjs		exact runtime wire projector omits required output details for all five approved operations	1	delete	trivial	Asserts constants recorded in the fixture metadata; the replay cases exercise the real projector	

@@ -1,0 +1,13 @@
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-10T16:36:01.181Z","note":"review by gemini-4-neon (google) at 567b659df1f4: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-10T16:49:34.288Z","note":"review by gemini-4-neon (google) at 7bfb96d22251: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T16:54:00.727Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-10T16:54:00.728Z","note":"session d7b7b039-82f5-4651-a003-d8dcca70099f","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T16:54:00.729Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T16:54:01.824Z","evidence":"persi-site PR #8 merged as 870fecd; live reduce-motion visit has class calm-os and the prompt displays, default visit hides it\nHEAD b11415daf8","link":"https://github.com/anton-abyzov/persi-site/pull/8","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T16:54:02.791Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T16:54:03.633Z","evidence":"persi-site 870fecd; Higgsfield jobs in reports/higgsfield-jobs.log; one 1600 px star, plates 2880 px\nHEAD b11415daf8","link":"https://github.com/anton-abyzov/persi-site/pull/8","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-10T16:54:04.460Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-10T16:54:05.378Z","evidence":"reports/gates/GATES.md all gates pass at 7bfb96d (mobile performance 95, best practices 100); review round 2 verdict ship; reports/persi-home-4k-1440.mp4\nHEAD b11415daf8","link":"https://github.com/anton-abyzov/persi-site/pull/8","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-10T16:55:14.989Z","note":"review by gemini-4-neon (google) at 7bfb96d22251: ship · reports/reviews/review-gemini-4-neon-3.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T16:55:16.093Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-10T16:55:16.095Z","status":"completed","model":"claude-fable-5-2[1m]"}

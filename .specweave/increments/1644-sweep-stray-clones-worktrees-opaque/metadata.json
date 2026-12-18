@@ -1,0 +1,18 @@
+{
+  "id": "1644-sweep-stray-clones-worktrees-opaque",
+  "uuid": "89714033-1fff-49ac-a208-42928ce15cd9",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T02:18:41.068Z",
+  "updated": "2026-12-05T06:03:38.933Z",
+  "lastActivity": "2026-12-05T06:03:38.933Z",
+  "title": "Sweep stray clones in worktrees, opaque scratch build dirs, and idle verify node_modules",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T06:03:38.929Z",
+  "approvedAt": "2026-12-05T06:03:38.933Z"
+}

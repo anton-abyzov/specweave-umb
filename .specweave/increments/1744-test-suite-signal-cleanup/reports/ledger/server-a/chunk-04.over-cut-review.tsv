@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	AcpAdapterV2	projects once when root-session then child-session complete the same carryover subagent	1	delete	duplicate	Same root-then-child terminal sequence, same non-empty wakeBuffer branch and exactly-once projection assert as the twin, which adds buffered text	apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts :: AcpAdapterV2 > preserves wakeBuffer when a child-session completes while a continuation is pending

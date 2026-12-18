@@ -1,0 +1,55 @@
+{"t":"*","e":"session","by":"benchmark","at":"2026-11-30T18:13:38.224Z","note":"session 01a22da7-c755-7630-8734-4b61037f1520"}
+{"t":"T-04","e":"claim","by":"benchmark","at":"2026-11-30T18:13:38.225Z"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-11-30T18:15:13.945Z","note":"session 01a22daa-151c-70f3-869b-0816c8efdbee"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-11-30T18:15:13.946Z"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-11-30T18:17:40.584Z"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-11-30T18:17:40.983Z"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-11-30T18:17:41.517Z"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-11-30T18:25:09.055Z"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-11-30T18:31:13.524Z","note":"session ed50ed60-52dd-4b49-a4d3-8a0bb4fc13f4","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T18:31:13.528Z","note":"Taken over from Codex rounds that died on provider errors","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T18:31:13.936Z","note":"Taken over from Codex rounds that died on provider errors","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T18:31:14.341Z","note":"Taken over from Codex rounds that died on provider errors","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T18:31:14.728Z","note":"Taken over from Codex rounds that died on provider errors","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T18:31:15.178Z","note":"Taken over from Codex rounds that died on provider errors","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T18:31:19.241Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T18:31:19.717Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:01.950Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:02.327Z","evidence":"app CodexSharedHistoryRepair.test.ts (6 pass); reports/cause/verify-repair.json\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:02.666Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:03.090Z","evidence":"app CodexManagedSpeed.test.ts; reports/composer-speed/report.json and PNGs\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:08.129Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:08.629Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:08.630Z","evidence":"app 1f2761ee6, 90c85f932; TraitsPicker.test.ts and CodexProvider.test.ts pass\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:08.988Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:09.371Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:09.372Z","evidence":"app TrackCodexSpeed.tsx in 90c85f932; ModelTracksSettings tests pass\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:09.727Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:10.391Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:10.393Z","evidence":"app OrchestratorMcpTaskRouting 'Codex speed on a Tracks project' and TrackRowUltracode tests pass\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:10.960Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:11.444Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:11.445Z","evidence":"reports/benchmark.json: median total 10.77 s vs 4.20 s (2.56x), first text 2.82 s vs 3.23 s\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:11.882Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:12.282Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:12.283Z","evidence":"app CodexManagedRuntime.test.ts; reports/cause/native-agent-flags.json, verify-managed-launch.json\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"release","by":"codex@antonm5axproled","at":"2026-11-30T19:14:24.767Z","note":"Codex round died on a provider error; Claude owns it (Sol thread handoff)","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"release","by":"codex@antonm5axproled","at":"2026-11-30T19:14:25.143Z","note":"Codex round died on a provider error; Claude owns it (Sol thread handoff)","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"release","by":"codex@antonm5axproled","at":"2026-11-30T19:14:25.514Z","note":"Codex round died on a provider error; Claude owns it (Sol thread handoff)","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"release","by":"codex@antonm5axproled","at":"2026-11-30T19:14:25.864Z","note":"Codex round died on a provider error; Claude owns it (Sol thread handoff)","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"release","by":"benchmark","at":"2026-11-30T19:14:26.304Z","note":"benchmark finished; results in reports/benchmark.json","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:26.832Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:27.234Z","evidence":"app 1f2761ee6, 90c85f932; TraitsPicker.test.ts and CodexProvider.test.ts pass\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:27.608Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:27.975Z","evidence":"app TrackCodexSpeed.tsx in 90c85f932; ModelTracksSettings tests pass\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:28.330Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:28.686Z","evidence":"app OrchestratorMcpTaskRouting 'Codex speed on a Tracks project' and TrackRowUltracode tests pass\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:29.048Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:29.416Z","evidence":"reports/benchmark.json: median total 10.77 s vs 4.20 s (2.56x), first text 2.82 s vs 3.23 s\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-11-30T19:14:29.768Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-11-30T19:14:30.123Z","evidence":"app CodexManagedRuntime.test.ts; reports/cause/native-agent-flags.json, verify-managed-launch.json\nHEAD 49cc4e934d","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T19:30:49.825Z","note":"review by gpt-6.2-sol (openai) at 173d9e4eab54: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T19:38:31.854Z","note":"review by gpt-6.2-sol (openai) at f3932c57bb1d: fix first · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T19:48:30.113Z","note":"review by gpt-6.2-sol (openai) at 3f559da3fa95: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T19:54:58.850Z","note":"review by gpt-6.2-sol (openai) at f749f751657f: ship · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-11-30T21:57:17.521Z","note":"review by gpt-6.2-sol (openai) at 9bebe5c3588c: ship · reports/reviews/review-gpt-6.2-sol-5.md"}

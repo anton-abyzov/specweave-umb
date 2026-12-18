@@ -2,7 +2,7 @@
 
 ## Problem
 
-SpecWithCode (anton-abyzov/specwithcode-dev) is a fork of T3 Code pinned to upstream nightly `10f39eb9ac` (October 7, 2026) and never synced. Upstream has since landed 2,472 commits on main (v0.1.2 stable October 22, v0.1.3 nightly October 23), 447 of them in `apps/server/src/orchestration-v2` and `packages/contracts`. This week we hit three orchestrator defects that upstream may already solve differently: limit fallback moving threads onto exhausted or unprepared providers, the "Insufficient context allowance" dead end on context handoff, and turns refused while background agents run. Nobody has compared the two orchestrators since the fork.
+SpecWithCode (anton-abyzov/specwithcode-dev) was last compared with T3 Code at nightly `10f39eb9ac` (October 7, 2026). T3 Code has since landed 2,472 commits on main (v0.1.2 stable October 22, v0.1.3 nightly October 23), 447 of them in `apps/server/src/orchestration-v2` and `packages/contracts`. This week we hit three orchestrator defects that upstream may already solve differently: limit fallback moving threads onto exhausted or unprepared providers, the "Insufficient context allowance" dead end on context handoff, and turns refused while background agents run. Nobody has compared the two orchestrators since then.
 
 ## Scope
 

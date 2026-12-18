@@ -1,0 +1,1 @@
+apps/web/src/components/studio/HandoffFolderCopy.cancel.test.tsx		reads a cancelled pointer with the person's choices	1	fold	type-redundant	Pure readPendingCopy parse of the cancelled flag, tested through a dialog file; unit belongs beside the module	handoffFolderCopyPending.test.ts: readPendingCopy keeps cancelled true and drops a non-boolean cancelled

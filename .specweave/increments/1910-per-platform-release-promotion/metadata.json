@@ -1,0 +1,16 @@
+{
+  "id": "1910-per-platform-release-promotion",
+  "uuid": "b324fac6-b50f-491f-a353-5ecef915d38c",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T18:08:54.221Z",
+  "updated": "2026-12-17T18:59:02.876Z",
+  "lastActivity": "2026-12-17T18:59:02.876Z",
+  "title": "Release each Persi platform independently",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site",
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

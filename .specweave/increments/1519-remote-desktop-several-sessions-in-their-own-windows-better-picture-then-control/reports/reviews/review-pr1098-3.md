@@ -1,0 +1,52 @@
+# Review of SpecWithCode PR #1098, increment 1519, round 3
+Verdict: fix first
+Risk: high · 21 changed files · 4 findings (0 critical, 2 high, 2 medium, 0 low)
+Reviewer context: fresh GPT-6.2-Sol on Codex reviewing Claude Opus 5.5 on Claude.
+
+Reviewed `41be25a0616a5eb7c7d728e61d6b1ccb83bb46e8` on `screen-share-keys-translation` against `c1c636001e07a7309b4300de505ad5a41d2b2bae` (`origin/main`). Verified that `26a6e0cd4` and round two's `7527f06c1` have the same tree. Read the round-three fixes first, then the full three-dot diff. The shared app worktree remained at `8d0c5c641`. [PR #1098](https://github.com/anton-abyzov/specwithcode/pull/1098)
+
+## [high] apps/desktop/src/screenShare/screenControl.logic.ts:290 One repeating key can cut short a different key's physical hold
+
+At the five-second threshold the host can prepend a synthetic A-up to a record that already supplies an A-up. If the record starts with a Shift-down, the Mac receives A-up before Shift. The native held-only gate skips the real A-up, so the application sees the wrong modifier state. The same sweep can cut short an intentional overlap. Hold A, then hold B so B becomes the source of keyboard repeats. The host learns that a key has repeated at `screenControl.logic.ts:266` and treats every silent key as released after five seconds. B's repeat can send a synthetic A-up while A is still physically down. A repeat from an already released key can also enable the sweep for a later silent hold. The repeat-off behavior in the round-two response covers a session with zero observed repeats.
+
+Re-verified in the offline sealed-session fixture. At five seconds, with no A-up from the viewer, the helper batch was `A-up, B-repeat`. In a second probe the viewer sent `Shift-down, A-up` at the threshold. The host posted `A-up, Shift-down, A-up`, and the native held-only gate would drop the second A-up. See `apps/desktop/src/screenShare/screenShareSession.logic.ts:1278`, `apps/desktop/src/screenShare/screenShareSession.logic.ts:1283`, and `native/screen-control/Gate.swift:102`. Resolve the silent-hold policy for overlapping keys using evidence for the specific hold, and preserve the original order of real transitions when a record already supplies one.
+
+## [high] native/screen-control/main.swift:327 Command-up still releases unrelated keys on the controlled Mac
+
+The round-three viewer fix only queues releases for keys first pressed under Command, and waits for the last Command-up. The helper then runs its own sweep after either Command-up, across all non-modifiers. That sweep runs on input from the current viewer too. Hold A before Command, then let go of Command while still holding A. The Mac receives an extra A-up, and the eventual physical A-up arrives for a key that the helper already forgot. Hold both Command keys with C pressed under them and releasing either side also releases C while the other Command remains held.
+
+Re-verified the exact `ControlInput` output, then ran the exact Swift `postKey` body and gate with a recording substitute for the Core Graphics event sink. The first Command-up produced `MetaLeft-up, A-up, C-up` with Right Command still held. In the single-Command case, the helper added A-up after the viewer's `C-up, MetaLeft-up`, and ignored the later physical A-up. See `apps/web/src/components/screenShare/screenControlInput.logic.ts:313`, `native/screen-control/Gate.swift:127`, and `native/screen-control/main.swift:410`. Make the native fallback honor key ownership within the chord and the remaining Command side, or limit it to a compatibility path with explicit protocol state. [Swift probe](local-evidence/main.swift) · [Output](local-evidence/native-command-probe.log)
+
+## [medium] apps/web/src/components/screenShare/useScreenControlInput.ts:118 Capture loss can still leave a remote button down
+
+The new listener reconciles correctly when `lostpointercapture` already reports the button up. Capture can also end while the physical button is still down. If the subsequent release happens outside the canvas while the picture keeps keyboard focus, the canvas misses it. Keyboard events have no `buttons` state, so the viewer keeps renewing the lost button and later remote pointer input may start from a stale drag state. Reconciliation can only correct it when a later pointer or wheel sample reports the button up, or another cleanup path runs.
+
+Re-verified with the exact hook and host session fixture. A capture-loss event with `buttons=1`, a physical release outside the canvas, and subsequent keyboard input produced five or more empty records across twelve seconds and no remote button-up or host watchdog release. Blurring the picture then released the button. The control probe with `buttons=0` on capture loss released immediately. The fixture verifies the event sequence offline. Its frequency on physical macOS/Electron hardware remains unverified. See `apps/web/src/components/screenShare/useScreenControlInput.ts:73`, `apps/web/src/components/screenShare/useScreenControlInput.ts:188`, and `apps/desktop/src/screenShare/screenShareSession.logic.ts:1298`. Close the release path when capture ownership ends or use a reliable source for later button-up before renewing the hold.
+
+## [medium] apps/web/src/components/screenShare/ScreenViewerRun.tsx:269 The first Cmd+Q can still beat local shortcut suppression
+
+The focus callback now requests suppression immediately. Forwarding becomes active in the renderer while the registry change still needs async IPC to reach the main process. If the first Cmd+Q reaches main before that update, the app window's before-input handler still consumes it. In direct quit mode that closes the viewing app, violating AC-39. The parallel React effect sends a second request and leaves the same first-event window.
+
+Re-verified the source order and ran the real quit handler and shortcut registry with the focus IPC delayed. Cmd+Q was consumed and invoked local quit while the update was pending. With the registry updated, the same handler passed it through. This race is plausible in Electron. The offline fixture does not establish physical timing. See `apps/desktop/src/preload.ts:178`, `apps/desktop/src/ipc/methods/screenShare.ts:273`, and `apps/desktop/src/window/DesktopWindow.ts:1022`. Make the first shortcut respect the same activation transition as forwarding.
+
+## Round-two dispositions
+
+- Ordered reconciliation now puts a known stale modifier-up or button-up before the action that reveals it. The explicit event still owns its own key or button. The exact hook reproduced Shift-up before unmodified A-down and button-up before movement.
+- The 64-event cap is fixed. The exact host kept a legitimate full batch and its last mouse-up intact, then posted the stale release when a later batch had room.
+- A normal `destroyed` event clears the shortcut registry. The exact registry probe emitted destruction alone.
+- The inherited crash interval for unacknowledged explicit releases remains the existing follow-up. The new findings cover active input behavior.
+- The renderer's Command fix and capture-loss handling work in the cases the new tests exercise. The helper fallback and the capture-loss case with the button still held are covered above.
+
+## Verification
+
+- Exact-head export from a read-only checkout, Node 22 and frozen pnpm dependencies. The 26 focused desktop and web files passed all 328 tests. Eight offline review probes passed. The native helper compiled and passed all 129 gate assertions. `git diff --check origin/main...41be25a06` was clean. All changed files other than the pre-existing `DesktopWindow.ts` overage are at or below 1,500 lines. [Focused tests](local-evidence/screen-share-exact.log) · [Probe source](local-evidence/review1098.round3.probe.test.ts) · [Probe results](local-evidence/probes-exact.log) · [Native tests](local-evidence/native-exact.log)
+- Checked the active control grant and display/lock guard on the host, the native lock gate, the trusted IPC sender check and the renderer's `keys2` feature negotiation. The reviewed paths kept the separate control grant, kept lock input blocked at the host, and gave no agent access to the screen. See `apps/desktop/src/screenShare/screenShareSession.logic.ts:1261`, `native/screen-control/Gate.swift:100`, `apps/desktop/src/ipc/DesktopIpc.ts:128`, and `apps/web/src/components/screenShare/ScreenViewerRun.tsx:260`. No live sharing session or HID input was used. Full PR gates were still running during this review. [CI](https://github.com/anton-abyzov/specwithcode/pull/1098/checks)
+
+## Response (fix commit `6a840686d`, November 30, 2026)
+
+1. High (one repeating key cuts short another key's hold, and the order problem): fixed by removing the host-side guess. The host cannot tell a physical hold from a missed key-up; only the viewer has that evidence. The host no longer sweeps silent letters (`takeStale`, `keepSilent` and the repeat flag are gone). It forwards the viewer's events unchanged and in order, and lets go only after 5 s of total silence. The viewer sends a keepalive while anything is held, and lets go on window blur, a hidden page, pointer-capture loss, the browser's modifier and button flags (before the event's own input), and Command-up for keys pressed under Command. Docs state that the viewer decides.
+2. High (the helper's Command-up sweep releases unrelated keys): fixed. The helper records keys first pressed while a Command was held (`underCommandKeys`), and `keysLetGoWithCommand` releases only those, only once no Command is left. Legacy viewers get the same rule. Swift tests: a key held from before Command stays, the other Command still down releases nothing, and modifiers stay (131 of 131).
+3. Medium (capture loss with the button still down): fixed. `lostpointercapture` releases every held button, so a release the page may never hear cannot leave a drag.
+4. Medium (first Cmd+Q races suppression): fixed. Shortcut suppression is now part of starting control, not of focus. The viewer asks the main process to set it aside when control starts and enables input only after that call resolves. In the browser, without the desktop app, input starts at once. Suppression lasts the whole control period and is given back when control ends, the page navigates or the renderer goes away.
+
+Checks: Swift gate 131 of 131, desktop and web screen-share 324 of 324, typechecks with no errors in changed files.

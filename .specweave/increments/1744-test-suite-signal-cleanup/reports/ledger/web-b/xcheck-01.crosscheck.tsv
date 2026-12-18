@@ -1,0 +1,1 @@
+05-cloud	apps/web/src/cloud/publicConfig.test.ts	reports the missing Clerk JWT template as structured configuration	Only test of resolveRelayClerkTokenOptions throwing when the Clerk JWT template is missing; it gates every relay sign-in token call (auth); cited twin tests hasCloudPublicConfig only

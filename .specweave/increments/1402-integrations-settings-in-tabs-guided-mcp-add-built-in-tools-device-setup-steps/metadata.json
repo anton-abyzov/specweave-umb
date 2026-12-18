@@ -1,16 +1,19 @@
 {
   "id": "1402-integrations-settings-in-tabs-guided-mcp-add-built-in-tools-device-setup-steps",
   "uuid": "091fadc3-2273-4ea2-9828-ab5793906ce2",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-18T08:14:03.601Z",
-  "updated": "2026-11-24T16:29:35.299Z",
-  "lastActivity": "2026-11-24T16:29:35.299Z",
+  "updated": "2026-12-01T17:31:41.177Z",
+  "lastActivity": "2026-12-01T17:31:41.177Z",
   "title": "Integrations settings in tabs: guided MCP add, built-in tools, device setup steps",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "closeReason": "All six merged app PRs have green CI and the closing Sol review ships the approved scope.",
+  "readyForReviewAt": "2026-12-01T17:31:41.176Z",
+  "approvedAt": "2026-12-01T17:31:41.177Z"
 }
