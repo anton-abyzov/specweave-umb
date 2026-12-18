@@ -14,26 +14,26 @@ Out: the macOS service archive (see D-03); server search-path changes; musl-libc
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `bundle.mjs` refuses a Linux bundle without `--resource-monitor`, needs `--no-resource-monitor` said aloud for macOS, keeps the `resourceTelemetry` manifest key that installed installers read, refuses a helper built for another target or a dynamically linked Linux one, and writes the helper to `resource-monitor/<platform>-<arch>/studio-resource-monitor` with mode 0755, indexed in `studio-manifest.json`.
-- [ ] AC-02: `verify-bundle.mjs` on a Linux archive fails when the helper is missing, not executable after extraction, or built for another target, and takes a real reading from it when the verifying machine matches the bundle's target.
-- [ ] AC-03: `release.sh` builds one helper per Linux archive and passes it to that `bundle.mjs` call; the release self-test and staging retention tests pass with the new staging folder.
-- [ ] AC-04: A static Linux x64 helper built by the same command gives a real reading on Linux in CI.
-- [ ] AC-05: The macOS archive built from the branch has no helper, says so in its manifest, and passes `verify-bundle.mjs`; the existing fleet install and update tests pass unchanged.
-- [ ] AC-06: A Linux x64 archive built from the branch with the helper cross-built on a Mac, extracted into a clean folder on a Linux host and started on a private port, serves frames with status `ok`, CPU and resident memory close to `/proc`.
-- [ ] AC-07: An independent review finds no open high finding, and required CI is green.
+- [x] AC-01: `bundle.mjs` refuses a Linux bundle without `--resource-monitor`, needs `--no-resource-monitor` said aloud for macOS, keeps the `resourceTelemetry` manifest key that installed installers read, refuses a helper built for another target or a dynamically linked Linux one, and writes the helper to `resource-monitor/<platform>-<arch>/studio-resource-monitor` with mode 0755, indexed in `studio-manifest.json`.
+- [x] AC-02: `verify-bundle.mjs` on a Linux archive fails when the helper is missing, not executable after extraction, or built for another target, and takes a real reading from it when the verifying machine matches the bundle's target.
+- [x] AC-03: `release.sh` builds one helper per Linux archive and passes it to that `bundle.mjs` call; the release self-test and staging retention tests pass with the new staging folder.
+- [x] AC-04: A static Linux x64 helper built by the same command gives a real reading on Linux in CI.
+- [x] AC-05: The macOS archive built from the branch has no helper, says so in its manifest, and passes `verify-bundle.mjs`; the existing fleet install and update tests pass unchanged.
+- [x] AC-06: A Linux x64 archive built from the branch with the helper cross-built on a Mac, extracted into a clean folder on a Linux host and started on a private port, serves frames with status `ok`, CPU and resident memory close to `/proc`.
+- [x] AC-07: An independent review finds no open high finding, and required CI is green.
 
 ## Approach
 
 1. `scripts/studio-fleet/resource-monitor-helper.mjs` (new): bundle path, Rust target per platform, executable header inspection (ELF machine and `PT_INTERP`, Mach-O CPU), a probe that speaks the sidecar protocol for one machine sample, and `build` and `probe` commands. Linux targets are `*-unknown-linux-musl`: static, so one file runs on any glibc, and a Mac links them with `rust-lld`, which rustup ships. Verified on the release Mac: both targets build in about 7 s with the existing toolchain.
-2. `bundle.mjs`: required `--resource-monitor <file>`, checked against the target, copied with mode 0755 before indexing; the manifest gets `resourceMonitor: { path, sha256 }` in place of the deferral note.
+2. `bundle.mjs`: exactly one of `--resource-monitor <file>` (required for Linux) or `--no-resource-monitor` (macOS); the helper is checked against the target and copied with mode 0755 before indexing; the manifest keeps `resourceTelemetry` and gains `resourceMonitor: { path, sha256 }` when a helper is inside.
 3. `verify-bundle.mjs`: place, digest, mode and target of the helper in the extracted archive; a probe when the host matches.
 4. `release.sh` `stage_bundle`: build each helper into `$STAGE/resource-monitor-<sha12>/`, pass it on; retention patterns learn the folder.
-5. CI Rust job: build the static Linux x64 helper and take a reading.
+5. PR gates in `checks.yml`: the fleet gate builds the helpers on macOS, the Linux worker rollout gate builds the static Linux x64 helper and takes a reading.
 6. `docs/studio/releasing.md`: the bundle stage row.
 
 Rejected: publishing the Linux single-executable archive that CI already builds with the helper (changes how every Linux service installs and arrives after the Mac publish); downloading the helper at install time (a second download and trust path); fetching CI-built glibc helpers into the Mac release (depends on a workflow that only runs when native sources change).
 
-Risks: the release Mac needs the two musl targets; the build command adds a missing target through rustup, and both are already installed there. The macOS helper in the archive is ad hoc signed by the linker, as other loose helpers are; a service starts it without Gatekeeper involvement because nothing quarantines it. The Linux reading in the release itself is by file format only; CI and AC-06 take the real one.
+Risks: the release runner needs the two musl targets; the release workflows now install them and the build command adds a missing one through rustup. The cross-link on the release runner itself is first exercised by the next release. The Linux reading in the release is by file format only; CI and AC-06 take the real one. The Linux memory guard counts the helper as the server's own process (review finding, fixed in the same PR).
 
 ## Decisions
 

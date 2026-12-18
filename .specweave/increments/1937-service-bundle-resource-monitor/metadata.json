@@ -1,12 +1,15 @@
 {
   "id": "1937-service-bundle-resource-monitor",
   "uuid": "96f4c1eb-5a99-4a17-b619-d590a30e5e8e",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T05:52:44.433Z",
-  "updated": "2026-12-18T05:52:44.433Z",
-  "lastActivity": "2026-12-18T05:52:44.433Z",
+  "updated": "2026-12-18T07:17:58.562Z",
+  "lastActivity": "2026-12-18T07:17:58.562Z",
   "title": "Ship the resource monitor in service archives",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
