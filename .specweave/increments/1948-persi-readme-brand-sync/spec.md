@@ -10,9 +10,9 @@ Update the public English and Chinese introductions, linked user guidance, insta
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Both introductions use readable light and dark GitHub artwork from the app brand masters and link to the working Jarvis demonstration. The examples show that sending needs confirmation.
+- [ ] AC-01: Both introductions use readable light and dark GitHub artwork from the app brand masters and link to the working Jarvis demonstration. The examples use the same speech waveform, separate release requests and on-screen pointing as the site. Sending requires confirmation.
 - [ ] AC-02: The public introduction uses current, accurate visuals and working links. Reproducing the artwork and checking for drift is documented.
-- [ ] AC-03: The installation guidance distinguishes desktop and server behavior and uses the branded command only after its response matches the working bootstrap in production. Existing commands still work.
+- [ ] AC-03: The installation guidance distinguishes desktop and server behavior and uses the branded command only after the published script and release bundle have been verified. Existing commands still work.
 
 ## Approach
 
@@ -33,4 +33,4 @@ Use the app's checked-in SVGs and a static preview of the demo from 1947. Keep e
 ## Tasks
 
 ### T-01 Update GitHub presentation and verify installation guidance
-- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/README.zh-CN.md, repositories/anton-abyzov/specwithcode/docs/user/install.md, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md, repositories/anton-abyzov/specwithcode/assets/readme/*, repositories/anton-abyzov/specwithcode/scripts/brand/persi-readme.mjs, repositories/anton-abyzov/specwithcode/scripts/brand/persi-jarvis-mark.mjs, repositories/anton-abyzov/specwithcode/scripts/brand/persi-wordmark.mjs | Test: cd repositories/anton-abyzov/specwithcode && node scripts/brand/persi-jarvis-mark.mjs --check && node scripts/brand/persi-wordmark.mjs --check
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/README.zh-CN.md, repositories/anton-abyzov/specwithcode/docs/user/install.md, repositories/anton-abyzov/specwithcode/assets/readme/*, repositories/anton-abyzov/specwithcode/scripts/brand/persi-readme.mjs, repositories/anton-abyzov/specwithcode/scripts/brand/persi-jarvis-mark.mjs, repositories/anton-abyzov/specwithcode/scripts/brand/persi-wordmark.mjs | Test: cd repositories/anton-abyzov/specwithcode && node scripts/brand/persi-jarvis-mark.mjs --check && node scripts/brand/persi-wordmark.mjs --check
