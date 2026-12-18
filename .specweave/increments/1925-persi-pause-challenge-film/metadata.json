@@ -1,12 +1,15 @@
 {
   "id": "1925-persi-pause-challenge-film",
   "uuid": "a18936c1-66c1-41f7-a838-cdba14d2d29d",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T02:56:46.724Z",
-  "updated": "2026-12-18T03:20:39.080Z",
-  "lastActivity": "2026-12-18T03:20:39.080Z",
+  "updated": "2026-12-18T03:32:11.470Z",
+  "lastActivity": "2026-12-18T03:32:11.470Z",
   "title": "Persi pause challenge YouTube film",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T03:32:11.464Z",
+  "approvedAt": "2026-12-18T03:32:11.470Z"
 }
