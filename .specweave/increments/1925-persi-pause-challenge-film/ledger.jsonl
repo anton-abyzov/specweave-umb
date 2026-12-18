@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-18T02:57:32.768Z","note":"session 01a2756c-ff75-7eb1-9e27-8ab4721d7b7f"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T02:57:32.770Z"}
 {"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-18T02:59:26.395Z","evidence":"cd .specweave/increments/1925-persi-pause-challenge-film/reports/research && shasum -a 256 -c sources.sha256 → exit 0\nlog: .specweave/increments/1925-persi-pause-challenge-film/reports/task-T-01.txt\nReference.md: OK\nreference.json: OK\nanalysis.json: OK\nHEAD 516c06136"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T02:59:31.748Z"}
