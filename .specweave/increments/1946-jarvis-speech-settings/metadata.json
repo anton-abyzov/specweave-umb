@@ -1,0 +1,12 @@
+{
+  "id": "1946-jarvis-speech-settings",
+  "uuid": "691d6832-9c01-4853-b010-4f33ac304168",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T15:29:09.394Z",
+  "updated": "2026-12-18T15:29:09.394Z",
+  "lastActivity": "2026-12-18T15:29:09.394Z",
+  "title": "Give Persi Jarvis its own settings and optional GPT-Live Transcribe",
+  "project": "specweave-umb"
+}
