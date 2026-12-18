@@ -14,6 +14,9 @@ Use the fastest eligible plan tier for explicit requests, improve local command 
 - [ ] AC-02: Resolve spoken app variants against installed bundles, preserve exact names and ties, and keep urgent simple commands local.
 - [ ] AC-03: A requested fast project launch overlaps independent app and project reads. Disk search stays conditional. UI effects retain their existing gates and order.
 
+- [ ] AC-04: Explicit parallel requests can queue a reviewed slide or document task while Jarvis works in the foreground. Only a physical Send submits. Cancellation and stale requests cannot start work.
+- [ ] AC-05: Explicit Guide watching samples a visible Photo Booth window serially, skips duplicate frames, stops on target change or budget, and never acts.
+
 ## Approach
 
 Parse directives in the shared command grammar. Request Ultrafast through existing plan admission and model-specific fallback. Expand the installed-app alias table. Start independent read-only lookups together for explicit folder requests.
@@ -41,3 +44,7 @@ Parse directives in the shared command grammar. Request Ultrafast through existi
 ### T-02 Accelerate active requests without restarting their actions
 
 - AC: AC-01, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgentLoop.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/protocol.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/instantCommands.ts, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent/LiveAgentModels.ts, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent/liveAgent.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/liveAgent/liveAgent.test.ts apps/server/src/liveAgent/liveAgent.test.ts
+
+### T-03 Coordinate foreground work, reviewed background tasks and visual guidance
+
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgentLoop.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveRequests.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/liveAgent/liveAgent.test.ts
