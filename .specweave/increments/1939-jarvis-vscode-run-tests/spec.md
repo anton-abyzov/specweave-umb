@@ -66,13 +66,13 @@ Risks: VS Code may change labels or class names (the reader then finds no run an
 - D-08: A half-typed shortcut already waiting in VS Code refuses the run ("waiting for the second key") instead of adding keys to it.
 - D-09: With VS Code not in front, the words are not turned into an app launch and go to the planner as before. Offering "Run them in VS Code?" when VS Code is open but behind is left for a follow-up.
 ### Open
+- O-02 (parent): the independent review has not run. On December 18, 2026 Gemini 4 Neon on Antigravity failed to open twice and every Gemini 4 Neon route was then at its usage limit. See reports/live.md.
 - O-01 (parent): offer "Save and run?" when a file has unsaved changes. It is the most common moment to ask for a test run. Needs the owner's yes because it saves a user file.
 
 ## Review
 - Reviewer: project Review track (Gemini 4 Neon), another model family than the builder
 - Depth: standard
 - Required: before the pull request is handed to the parent
-- State on December 18, 2026: not done. Gemini 4 Neon on Antigravity failed to open twice; every Gemini 4 Neon route was then at its usage limit. See reports/live.md.
 
 ## Tasks
 
