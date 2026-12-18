@@ -19,6 +19,6 @@ Keep writing style independent of transcript detail. Preserve uncertain prose.
 
 ## Tasks
 ### T-01 Group coordinator work
-- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/coordinatorActivity*.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/Coordinator*.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vitest run src/studio/coordinatorActivity.test.ts
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/coordinatorActivity*.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/Coordinator*.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspace.render.test.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm test src/studio/coordinatorActivity.test.ts
 ### T-02 Align native activity
 - AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/TimelineDetail.swift, repositories/anton-abyzov/specwithcode/apps/android/sync/src/main/kotlin/com/specwithcode/sync/TimelineDetail.kt, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/*Transcript*.swift, repositories/anton-abyzov/specwithcode/apps/android/sync/src/test/kotlin/com/specwithcode/sync/*Transcript*.kt | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter Transcript
