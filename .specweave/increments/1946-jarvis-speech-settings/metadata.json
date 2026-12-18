@@ -8,5 +8,9 @@
   "updated": "2026-12-18T15:29:09.394Z",
   "lastActivity": "2026-12-18T15:29:09.394Z",
   "title": "Give Persi Jarvis its own settings and optional GPT-Live Transcribe",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

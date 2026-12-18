@@ -2,36 +2,36 @@
 
 ## Problem
 
-Give Persi Jarvis its own settings and optional GPT-Live Transcribe
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Jarvis is buried under Models and Tracks. Speech recognition on this Mac is the only visible choice. The earlier cloud experiment left a verified transport behind a switch and the welcome flow cannot explain or record audio consent.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Give Jarvis a dedicated Settings destination and expose speech input separately from the planner and spoken replies. Cover the Mac, desktop, shared contract, server and web app. Preserve the first-mic and planner work owned by 1884 and 1942. Exclude private history, changes to account or billing settings, live microphone use, paid tests and changes to the general dictation service.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: The left Settings menu, search, existing menu actions and old Models links open Jarvis with the right scope and requested section. Other model links still work. Remote targets cannot control this Mac.
+- [ ] AC-02: Apple speech stays the default. Selecting OpenAI shows the audio recipient, separate API key billing, price and spend cap limits before consent, without changing the planner or reply choice. Users can return to the Mac.
+- [ ] AC-03: The selection persists. Both setup and Settings require explicit audio consent before a cloud request. A prior screen grant cannot authorize audio. Local practice never sends audio to OpenAI.
+- [ ] AC-04: Final transcripts can drive commands, partial input cannot. Stop, restart, a missing key and provider failure preserve a usable local path without duplicate actions. Technical name hints include Cloudflare and do not expand dictated text into commands.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Use the current Settings route registry, a machine-scoped page and a redirect retaining old anchors. Move the existing controls intact. Reuse the transcription-only WebSocket, the server's temporary key service, local fallback and final transcript gate from 1884. Bind disclosures and consent to the same saved speech choice throughout setup. Compare the public OpenAI and Wispr Flow guidance with the existing native hint list. Verify with a private test home, fake transports, a headless browser fixture and focused builds.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- Anton requested a dedicated entry and optional GPT-Live Transcribe despite longer final latency.
+### Defaulted
+- Use a short curated list of spelling hints. No history import, global rewriting or automatic cloud enrollment. Keep unmeasured real speech accuracy explicit.
 ### Open
 - none
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Give Jarvis its own Settings destination
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/routes, repositories/anton-abyzov/specwithcode/apps/web/src/routeTree.gen.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/apps/web/src/components/sidebar, repositories/anton-abyzov/specwithcode/apps/web/src/components/AppSidebarLayout.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/lib, repositories/anton-abyzov/specwithcode/apps/server/src/mcp | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/settingsEntryScope.test.ts apps/web/src/components/settings/settingsSearch.test.ts apps/web/src/components/sidebar/SidebarHands.test.tsx
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Expose and verify audio consent, recognition and vocabulary
+- AC: AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/apps/web/tests/jarvis-speech, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md, repositories/anton-abyzov/specwithcode/docs/operations/checks.md | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/HandsWelcome.test.tsx apps/web/src/components/settings/LiveAgentSettings.test.tsx apps/server/src/liveAgent/liveAgent.test.ts apps/desktop/src/liveAgent/liveAgent.test.ts && bash native/live-control/tests/check.sh cloudspeech
