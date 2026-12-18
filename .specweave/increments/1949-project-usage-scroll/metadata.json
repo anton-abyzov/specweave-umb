@@ -1,0 +1,12 @@
+{
+  "id": "1949-project-usage-scroll",
+  "uuid": "8fd98d01-2543-4b5a-8507-910737bede8f",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-18T15:38:51.240Z",
+  "updated": "2026-12-18T15:38:51.240Z",
+  "lastActivity": "2026-12-18T15:38:51.240Z",
+  "title": "Keep project Usage readable while scrolling",
+  "project": "specweave-umb"
+}
