@@ -5,8 +5,12 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T01:37:32.896Z",
-  "updated": "2026-12-18T01:37:32.896Z",
-  "lastActivity": "2026-12-18T01:37:32.896Z",
+  "updated": "2026-12-18T01:49:40.750Z",
+  "lastActivity": "2026-12-18T01:49:40.750Z",
   "title": "Worktrees only for real building work",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
