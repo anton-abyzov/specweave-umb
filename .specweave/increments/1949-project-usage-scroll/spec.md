@@ -29,7 +29,7 @@ Exercise the production dialog with the project workspace fixture. Constrain the
 
 ### T-01 Reproduce and guard project Usage in the dialog
 
-- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/serve.mjs, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-dialog-fixture.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-dialog-check.mjs, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/README.md, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectUsage.test.tsx | Test: node --check repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-dialog-check.mjs
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/serve.mjs, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/remote-workers-fixture.ts, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-dialog-fixture.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-dialog-check.mjs, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/README.md, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectUsage.test.tsx | Test: node --check repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-dialog-check.mjs
 
 ### T-02 Contain scrolling, reflow limits and handle report states
 
