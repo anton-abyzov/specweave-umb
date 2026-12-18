@@ -1,0 +1,12 @@
+{
+  "id": "1932-provider-identity-usage-layout",
+  "uuid": "ecf72529-a279-4330-beb2-77f4274a0ee5",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-18T04:53:41.967Z",
+  "updated": "2026-12-18T04:53:41.967Z",
+  "lastActivity": "2026-12-18T04:53:41.967Z",
+  "title": "Open-model provider identity and usage account layout",
+  "project": "specweave-umb"
+}
