@@ -34,7 +34,7 @@ A scratch Electron 44.10.1 app (Persi's Electron version, bundle `dev.persi.scra
 | No lock (Persi 1.3.3 on macOS today) | 2 | 2 |
 | Lock taken before ready (this increment) | 1 | 1 |
 
-With the lock, the second launch logged "lock refused: secondary quits" and the first logged "second-instance received". A normal app gets one Dock icon per Launch Services entry, so the control case is the duplicate the reporter saw. Persi's own wiring of the lock is covered by unit tests with Electron mocked (`macInstanceLock.test.ts`, `DesktopClerk.test.ts`). A packaged Persi with the fix has not been launched twice on a Mac yet; that happens after the next release.
+With the lock, the second launch logged "lock refused: secondary quits" and the first logged "second-instance received". A normal app gets one Dock icon per Launch Services entry, so the control case gives two Persi icons, the symptom the reporter saw (their exact trigger is unconfirmed). Persi's own wiring of the lock is covered by unit tests with Electron mocked (`macInstanceLock.test.ts`, `DesktopClerk.test.ts`). A packaged Persi with the fix has not been launched twice on a Mac yet; that happens after the next release.
 
 ## Artifacts
 
