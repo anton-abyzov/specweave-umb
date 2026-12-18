@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-18T01:52:13.958Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-18T01:52:13.963Z","note":"session 55db6d98-3bd5-4fa5-803f-594ebf2e68ae","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T01:52:13.964Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T01:52:13.966Z","evidence":"commit 93bb2abf3e72744343eb1b241fa6326ceb6ee56e on branch jarvis-local-speech-model; check.sh agent passed (5076 checks); check.sh voicecheck through the seam heard both clips, silence and missed noise\nHEAD af285ca17","model":"claude-fable-5-2[1m]"}

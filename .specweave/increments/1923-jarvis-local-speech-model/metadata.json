@@ -1,12 +1,13 @@
 {
   "id": "1923-jarvis-local-speech-model",
   "uuid": "bd84a9e2-77f6-44de-a6d9-21a33c68841d",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T01:30:54.661Z",
-  "updated": "2026-12-18T01:30:54.661Z",
-  "lastActivity": "2026-12-18T01:30:54.661Z",
+  "updated": "2026-12-18T01:52:13.966Z",
+  "lastActivity": "2026-12-18T01:52:13.966Z",
   "title": "Local speech model for Persi Jarvis on macOS",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
