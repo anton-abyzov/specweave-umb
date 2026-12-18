@@ -25,9 +25,16 @@ The app's only icon-reload dialog is "Persi has a new icon" (`apps/desktop/src/u
 - m3 (still on 1.2.2, never installed 1.3.x): one pinned tile, one process. Evidence on m3: `/Users/antonabyzov/.specwithcode/m4/evidence/persi-dock-duplicate/m3/evidence.txt`.
 - M5 (macOS 27.3): the shipped permission probe and Settings-window tracker scripts, run as children of Persi, did not appear in `lsappinfo list`. Evidence: `/Users/anton/.specwithcode/m4/evidence/persi-dock-duplicate/m5/osascript-probe-dock-attribution.txt`.
 
-## Simulation, not real macOS
+## Real macOS check of the lock (M5, macOS 27.3)
 
-The lock's behaviour is verified by unit tests with Electron mocked (`macInstanceLock.test.ts`, `DesktopClerk.test.ts`). A real second-launch check (`open -n /Applications/Persi.app` while Persi runs) was not run: there is no macOS VM on the fleet, m1 refuses work from M5, and launching a second app on M5 would add it to the user's recent-apps Dock section (`show-recents` is on by default). Run it on a test Mac before relying on it: the second process should exit within seconds, the window should come forward, and `lsappinfo` should list one Persi.
+A scratch Electron 44.10.1 app (Persi's Electron version, bundle `dev.persi.scratch.lockprobe`, `LSUIElement` so it never enters the Dock) was launched twice with `open -n` and a clean environment (`lock-probe-m5.txt`):
+
+| Case | Main processes after two launches | Launch Services entries |
+|---|---|---|
+| No lock (Persi 1.3.3 on macOS today) | 2 | 2 |
+| Lock taken before ready (this increment) | 1 | 1 |
+
+With the lock, the second launch logged "lock refused: secondary quits" and the first logged "second-instance received". A normal app gets one Dock icon per Launch Services entry, so the control case is the duplicate the reporter saw. Persi's own wiring of the lock is covered by unit tests with Electron mocked (`macInstanceLock.test.ts`, `DesktopClerk.test.ts`). A packaged Persi with the fix has not been launched twice on a Mac yet; that happens after the next release.
 
 ## Artifacts
 
