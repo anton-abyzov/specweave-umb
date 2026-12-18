@@ -11,3 +11,4 @@
 {"t":"T-04","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:53:27.983Z","evidence":"d4f008ce4 web 311 passed, Android 15 passed, Swift 20 passed. See reports/activity.md.\nHEAD b0c2b4d2f5","link":"https://github.com/anton-abyzov/persi/pull/1849"}
 {"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:02:32.569Z","note":"session 01a28ab9-e52d-7462-b192-d939767765d9"}
 {"t":"T-05","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:02:32.570Z"}
+{"t":"T-05","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:03:22.160Z","evidence":"bc0079b88: 206 focused web tests passed. Reproduced TS4104 twice before and zero after. Scoped compiler still reports unrelated TS7006. CI pending. See reports/activity.md.\nHEAD 92b8eddf14","link":"https://github.com/anton-abyzov/persi/pull/1849"}
