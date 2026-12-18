@@ -1,13 +1,16 @@
 {
   "id": "1941-skill-eval-teaching-videos",
   "uuid": "630a32c8-a9cb-41d0-9f74-c45cf3ff51f0",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T12:07:00.293Z",
-  "updated": "2026-12-18T12:30:55.360Z",
-  "lastActivity": "2026-12-18T12:30:55.360Z",
+  "updated": "2026-12-18T12:34:08.231Z",
+  "lastActivity": "2026-12-18T12:34:08.231Z",
   "title": "Teach skill evaluation in Persi with a short and a walkthrough",
   "project": "specweave-umb",
-  "kind": "marketing"
+  "kind": "marketing",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T12:34:08.229Z",
+  "approvedAt": "2026-12-18T12:34:08.231Z"
 }

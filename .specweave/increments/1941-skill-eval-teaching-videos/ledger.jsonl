@@ -7,3 +7,5 @@
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T12:19:14.170Z","line":"Testing playback, chapter navigation and the private review page"}
 {"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-18T12:19:42.908Z","evidence":"python3 -I /Users/anton/.specwithcode/m4/scratch/2026-12-18-skill-eval-films/ac3.py → exit 0\nlog: .specweave/increments/1941-skill-eval-teaching-videos/reports/task-T-03.txt\nTwo videos tested, eight working chapters, 79 reviewed caption frames, four page previews and byte-identical archived videos.\nHEAD af4824e91","line":"Tested both videos, all eight chapter links and phone and desktop layouts"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-18T12:30:55.360Z","note":"review by gemini-4-neon (google) at e1f611da8ffe: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-18T12:34:08.229Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-18T12:34:08.231Z","status":"completed"}
