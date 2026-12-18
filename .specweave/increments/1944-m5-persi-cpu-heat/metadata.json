@@ -1,16 +1,19 @@
 {
   "id": "1944-m5-persi-cpu-heat",
   "uuid": "56e23b10-d6af-4b15-ac8f-65cad445be0b",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T15:22:26.373Z",
-  "updated": "2026-12-18T16:11:36.551Z",
-  "lastActivity": "2026-12-18T16:11:36.551Z",
+  "updated": "2026-12-18T16:14:48.056Z",
+  "lastActivity": "2026-12-18T16:14:48.056Z",
   "title": "Diagnose and reduce sustained Persi CPU and heat on M5",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T16:14:48.054Z",
+  "approvedAt": "2026-12-18T16:14:48.056Z"
 }

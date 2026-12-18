@@ -9,3 +9,6 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T15:40:09.333Z","note":"review by gemini-4-neon (google) at 1dad171de45c: ship · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-18T15:44:30.547Z","note":"review by gemini-4-neon (google) at 9a0076e6f3c3: ship · reports/reviews/review-gemini-4-neon-2.md"}
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-18T16:11:36.551Z","note":"Persi PR #1833 merged as c801961e6c6377376cca4c38952974f48401179e. Its stable patch ID b639eebbeeb70b91154972f362319e879879e7f4 matches the reviewed branch. Hosted runs 50328779446 and 50331355743 covered both commands at 9a0076e6f3c3. Strict verification passed 4/4 criteria and 3/3 tasks. See reports/readiness.md and reports/verify.json. Installed CPU and heat after release remain unmeasured."}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-18T16:14:36.839Z","note":"review by gemini-4-neon (google) at 9da045d33a34: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-18T16:14:48.054Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-18T16:14:48.056Z","status":"completed"}
