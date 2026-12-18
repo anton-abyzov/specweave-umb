@@ -26,7 +26,7 @@ Use the app's checked-in SVGs and a static preview of the demo from 1947. Keep e
 
 ## Review
 
-- Reviewer: gemini (gemini-4-neon)
+- Reviewer: google (gemini-4-neon)
 - Depth: deep
 - Required: yes
 
