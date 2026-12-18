@@ -1,0 +1,12 @@
+{
+  "id": "1945-persi-brand-search-variants",
+  "uuid": "52536e5b-3b79-4ecd-8c5a-8de27f2a1f88",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T15:25:15.407Z",
+  "updated": "2026-12-18T15:25:15.407Z",
+  "lastActivity": "2026-12-18T15:25:15.407Z",
+  "title": "Persi branded search variants and product-intent discovery",
+  "project": "specweave-umb"
+}
