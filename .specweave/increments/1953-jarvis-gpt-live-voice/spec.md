@@ -21,7 +21,7 @@ In:
 - A model choice of `gpt-live-1.2` or `gpt-live-1.1`.
 - No label that claims speed ("Fastest", "Fastest reply" or similar) unless a measurement in this increment's reports backs it.
 - Route A: OpenAI API key over the documented Live WebSocket, reusing `apps/server/src/voice/live/gptLivePort.ts`.
-- Route B: experimental ChatGPT-plan route through the person's own Codex sign-in. Gated on an owner decision before any build.
+- Route B: ChatGPT-plan voice through the person's own Codex sign-in (owner decided to build it, D-08).
 - A paid measurement of route A, under a hard $50 cap.
 
 Out: video and screen sharing to GPT-Live; GPT-Live as planner, risk check or approver; full duplex on Mac speakers; changes to the phone voice feature beyond the model field; `VoiceKeyStore` reuse; offering route B to other users; any live microphone run without the owner's say-so; private audio or screen content.
