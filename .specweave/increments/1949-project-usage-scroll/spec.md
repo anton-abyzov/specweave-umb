@@ -38,3 +38,7 @@ Exercise the production dialog with the project workspace fixture. Constrain the
 ### T-03 Keep daily token scale labels readable in the scrolled report
 
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/projectSettingsDialog.css, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-dialog-check.mjs | Test: node --check repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-dialog-check.mjs
+
+### T-04 Guard pooled limits, report transitions and both dialog layers
+
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectUsage.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectUsage.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/projectSettingsDialog.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/projectUsage.css, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-dialog-check.mjs, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/usage-dialog-fixture.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/README.md | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/studio/ProjectUsage.test.tsx src/components/studio/ProjectWorkspaceSettings.test.tsx src/designTokens.guard.test.ts
