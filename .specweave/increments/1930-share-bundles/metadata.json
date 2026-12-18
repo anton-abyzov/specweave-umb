@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T04:04:23.724Z",
-  "updated": "2026-12-18T15:15:44.970Z",
-  "lastActivity": "2026-12-18T15:15:44.970Z",
+  "updated": "2026-12-18T18:39:07.577Z",
+  "lastActivity": "2026-12-18T18:39:07.577Z",
   "title": "Share bundles: multi-file artifact sharing with offline export, large handoff, scoped invites, links, expiry, revocation and audit",
   "project": "specweave-umb",
   "repositories": [
