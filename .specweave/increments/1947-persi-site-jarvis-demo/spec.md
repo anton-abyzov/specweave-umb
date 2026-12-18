@@ -15,6 +15,7 @@ Align published artwork with the app, show what each Jarvis request changes and 
 - [ ] AC-03: The demo supports keyboard playback, pause, reduced motion, light and dark themes, and legible static results without JavaScript.
 - [ ] AC-04: The branded installer serves the signed-release bootstrap, checks the current Persi Mac bundle, recognizes earlier installations and preserves the Linux server path and legacy URLs.
 - [ ] AC-05: Both demos have a stable in-frame playback control, a keyboard focus ring, clear action labels, at least a 44 px touch target and no overlap at narrow, medium, wide and zoomed layouts. Pause stops both the illustration and timed steps. Resume continues in place.
+- [ ] AC-06: Jarvis leads both home section menus and targets the local hero. The header logo always returns to scroll position zero on the current locale, including repeated activations after jumps. Keyboard, calm mode, sticky header spacing, inner pages and narrow widths work.
 
 ## Approach
 
@@ -45,3 +46,6 @@ Copy verified app masters and regenerate the menu and social images. Use a share
 
 ### T-03 Select a signed Linux server during platform rollout
 - AC: AC-04 | Files: repositories/anton-abyzov/persi-site/public/install.sh, repositories/anton-abyzov/persi-site/src/site/download.ts, repositories/anton-abyzov/persi-site/tests/download-route.test.ts, repositories/anton-abyzov/persi-site/tests/install.test.ts, repositories/anton-abyzov/persi-site/DEPLOY.md | Test: npm --prefix repositories/anton-abyzov/persi-site/ test -- tests/download-route.test.ts tests/install.test.ts
+
+### T-04 Put Jarvis first and restore the homepage logo jump
+- AC: AC-06 | Files: repositories/anton-abyzov/persi-site/src/home/SiteHeader.tsx, repositories/anton-abyzov/persi-site/src/home/sectionNav.ts, repositories/anton-abyzov/persi-site/src/home/header.css, repositories/anton-abyzov/persi-site/src/home/JarvisHero.tsx, repositories/anton-abyzov/persi-site/src/home/jarvis-hero.css, repositories/anton-abyzov/persi-site/src/i18n/same-as-english.json, repositories/anton-abyzov/persi-site/tests/header-menu.test.ts, repositories/anton-abyzov/persi-site/tests/nav-artifacts.test.ts, repositories/anton-abyzov/persi-site/tests/site.test.ts, repositories/anton-abyzov/persi-site/tests/jarvis.test.ts, repositories/anton-abyzov/persi-site/README.md | Test: npm --prefix repositories/anton-abyzov/persi-site/ test -- tests/header-menu.test.ts tests/nav-artifacts.test.ts tests/site.test.ts tests/jarvis.test.ts tests/locales.test.ts
