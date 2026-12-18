@@ -1,12 +1,15 @@
 {
   "id": "1926-pr-open-everywhere",
   "uuid": "8eed1d49-9ef3-4c18-98d4-2d9ab6e5e7b4",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T02:59:56.255Z",
-  "updated": "2026-12-18T02:59:56.255Z",
-  "lastActivity": "2026-12-18T02:59:56.255Z",
+  "updated": "2026-12-18T04:16:22.014Z",
+  "lastActivity": "2026-12-18T04:16:22.014Z",
   "title": "Open pull requests reliably across renamed repositories and unavailable text generation",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
