@@ -8,5 +8,6 @@
   "updated": "2026-12-18T15:22:26.373Z",
   "lastActivity": "2026-12-18T15:22:26.373Z",
   "title": "Diagnose and reduce sustained Persi CPU and heat on M5",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
