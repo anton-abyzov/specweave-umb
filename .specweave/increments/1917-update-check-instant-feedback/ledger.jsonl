@@ -5,3 +5,8 @@
 {"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-17T18:59:32.573Z"}
 {"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-17T19:00:52.183Z","evidence":"persi 39a66830978770b84bef40ffe9249b215c58b2e2, 55 tests passed across four focused files. reports/tests.log\nHEAD 39024171cb"}
 {"t":"T-02","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-17T19:00:53.203Z","evidence":"Headless Chromium with reduced motion, before and after. First visible toast 1104 to 22 ms and 9732 to 24 ms. One check on repeat. reports/timings.json\nHEAD 39024171cb"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-17T19:08:01.586Z","note":"review by gemini-4-neon (google) at 39a668309787: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-17T19:15:10.017Z","note":"review by gemini-4-neon (google) at d24853eae57a: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-18T00:25:34.579Z","note":"review by gemini-4-neon (google) at d24853eae57a: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-18T00:33:50.133Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-18T00:33:50.136Z","status":"completed"}
