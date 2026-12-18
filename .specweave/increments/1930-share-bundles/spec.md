@@ -208,7 +208,7 @@ Risks: a link exposes the machine's Connect hostname and uses the owner's uplink
 ## Decisions
 
 ### Asked
-- D-01 Web links for bundles, served by the owner's machine on its Connect hostname, off by default behind a setting → **open, asked December 17, 2026**. 1747 D-01 (owner, December 9, 2026) approved revocable links for single pages with "nothing goes public without a per-item approval". A multi-file public route with passcodes is a wider surface, and the coordinator's brief says no auth change without approval. Pull requests A, B, C and E1 do not depend on it; D and E2 do.
+- D-01 Web links for bundles, served by the owner's machine on its Connect hostname, off by default behind a setting → **yes, build it off by default** (owner, December 18, 2026, on the decision card). Pull requests D and E2 may merge once reviewed and green.
 
 ### Defaulted (change any before sw-do)
 - D-02 No hosted storage; links and account delivery need the owner's machine on (reversible; hosted encrypted storage is its own increment and needs the owner's yes for spend).
@@ -232,7 +232,7 @@ Risks: a link exposes the machine's Connect hostname and uses the owner's uplink
 - D-19 The address hash is keyed per grant and per day (reversible only toward stricter).
 
 ### Open
-- D-01 above.
+- none
 
 ## Tasks
 
