@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-18T15:30:00.554Z","note":"session 01a289c4-103e-7b11-9d07-1be8d6eac5a2"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T15:30:00.555Z","line":"Move Jarvis out of Tracks and preserve Settings links"}
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T15:30:20.553Z","line":"Keep menu guidance aligned with Settings"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-18T15:31:32.192Z","evidence":"06dc9b91d36e6b262e457c6a9090137d8247a6e9 · 234 navigation, scope, search, shared menu and sidebar tests passed, including legacy links\nHEAD ea2dfc811"}
