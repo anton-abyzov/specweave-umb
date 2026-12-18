@@ -1,0 +1,12 @@
+{
+  "id": "1938-readable-usage-machines-view",
+  "uuid": "cf722347-bfad-4206-b42d-c82630d54481",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T06:06:17.221Z",
+  "updated": "2026-12-18T06:06:17.221Z",
+  "lastActivity": "2026-12-18T06:06:17.221Z",
+  "title": "Readable Usage Machines view",
+  "project": "specweave-umb"
+}
