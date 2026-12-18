@@ -1,0 +1,12 @@
+{
+  "id": "1936-subagent-access-card",
+  "uuid": "7c473bf0-1489-482b-a669-78700747b2f0",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T05:42:45.444Z",
+  "updated": "2026-12-18T05:42:45.444Z",
+  "lastActivity": "2026-12-18T05:42:45.444Z",
+  "title": "Subagent access requests answerable and discoverable",
+  "project": "specweave-umb"
+}
