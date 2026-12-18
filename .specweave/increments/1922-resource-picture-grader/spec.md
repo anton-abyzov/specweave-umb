@@ -28,6 +28,8 @@ Out: per-thread history, disk usage by folder (that needs a scan), Linux and Win
 - [x] AC-07: The popover shows the disk row, says "Running low" under 10% or 25 GB free and "Almost full" under 5% or 10 GB, and lists the busiest projects with thread, working and process counts and Persi's own CPU and memory.
 - [x] AC-08: "By work" shows the disk row, the five biggest CPU users with project and thread, working counts on groups and a working or idle dot on threads. A machine on an older server shows everything it did before and none of the new rows.
 - [ ] AC-09: After the next automatic release is installed on this Mac, the grader passes against it, including the disk check, and a public-safe capture of the grouped view is saved.
+- [ ] AC-10: In the popover every project and owner row has a chevron and opens with the keyboard, apart from Open thread. An open row lists its busiest processes first with name, role, CPU and RAM, four at first with a way to the rest, and says when an idle thread's processes are still busy. Open rows survive new readings and closing the popover; closed rows ask for no full reading.
+- [ ] AC-11: On Overview, a jump to Machine resources or a focus never moves the shell around the page: the list uses the window's height and wheel, Home and End reach the last row at 2000×1135, 1280×720 and 900×600, also after a resize.
 
 ## Approach
 
@@ -63,6 +65,12 @@ Limits recorded by the grader: other users' processes are labelled estimates out
 ### T-04 Grade the released build in production
 - AC: AC-09 | Files: .specweave/increments/1922-resource-picture-grader/reports/grades/released-build.json | Test: node scripts/studio-verify/machine-resources/grade.mjs <private-run-dir>
 
+### T-05 Popover rows open onto their processes
+- AC: AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/machineResources/MachineResourcePill.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/machineResources/MachineResourcePill.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/machineResources/machineResources.work.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/machineResources/machineResources.work.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/machineResources/machineResources.css, repositories/anton-abyzov/specwithcode/apps/web/tests/machine-resources/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/machine-resources/verify.mjs | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/machineResources
+
+### T-06 Overview stays inside its shell
+- AC: AC-11 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/lib/scrollWithinPage.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/scrollWithinPage.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/StudioOverview.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/overview.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/machineResources/MachineResourceLeaderboard.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/machineResources/MachineResourceLeaderboard.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/lib/scrollWithinPage.test.ts
+
 ## Evidence
 
 Grades name no thread, project or path. Raw runs stay outside the repository.
@@ -72,3 +80,4 @@ Grades name no thread, project or path. Raw runs stay outside the repository.
 - Branch build on a private data folder, 115 seconds, 59 frames: `reports/grades/branch-build-115s.json`, all checks pass. Host CPU 9.165 vs 9.163 cores (0.03%), process CPU median 0.15%, memory median 0.16%, disk 370.9 free of 1,857.9 GiB vs `df` 370.5. Known answer `reports/grades/branch-build-workload.json`: steady 30.62 vs 30.01 (+2.03%), 450 short-lived children 114.02 vs 113.75 (+0.24%), memory +0.19%.
 - Reviews by Gemini 4 Neon on Antigravity, in `reports/reviews/`: round 1 found 2 high, 4 medium, 1 low; round 2 found 1 high, 1 medium; all confirmed and fixed. Round 3 at `3a65f7793e`: ship, 0 findings. PR #1779 merged to `main` as `77d752944c` with all 19 checks green.
 - Screens (headless, fixture data) are kept outside the repository with the machine's evidence.
+- Overview scroll fault (T-06): reproduced headless on a private server at 2000×1135 by adding one visually hidden label at the end of the page, as real data has: the shell gained 23,757 px of hidden scroll height, a jump moved it 720 px, the top bar sat at −712 px and the wheel could not undo it. On the fixed build the same steps leave the shell at 0 with no hidden height; End puts the last row at 784 of 1,127 px. The cause on the owner's desktop app was not observed directly: it is inferred from the matching picture and the reproduced mechanism.
