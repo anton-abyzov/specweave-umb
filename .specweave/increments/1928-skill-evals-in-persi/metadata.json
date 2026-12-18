@@ -8,5 +8,6 @@
   "updated": "2026-12-18T03:38:28.918Z",
   "lastActivity": "2026-12-18T03:38:28.918Z",
   "title": "Skill evals in Persi: measure whether a skill beats the bare model, with noise, holdout and graders",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
