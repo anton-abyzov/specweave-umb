@@ -1,15 +1,18 @@
 {
   "id": "1925-jarvis-speed-app-recognition",
   "uuid": "40a55b9f-0451-4df6-91b6-fd72f2fe8eff",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T02:20:41.181Z",
-  "updated": "2026-12-18T02:53:34.983Z",
-  "lastActivity": "2026-12-18T02:53:34.983Z",
+  "updated": "2026-12-18T03:07:56.898Z",
+  "lastActivity": "2026-12-18T03:07:56.898Z",
   "title": "Jarvis requested speed and spoken app recognition",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T03:07:56.896Z",
+  "approvedAt": "2026-12-18T03:07:56.898Z"
 }
