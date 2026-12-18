@@ -2,36 +2,59 @@
 
 ## Problem
 
-Ship the resource monitor in service archives
+A machine that runs Persi as a service from the release archive (`studio-<version>-<commit>.tar.gz` on macOS, `studio-<version>-linux-<arch>-<commit>.tar.gz` on Linux) has no machine-resource readings. The server starts, advertises the `machineResources` capability and answers every subscription with status `unavailable`: "The resource monitor is not running on this machine."
 
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Evidence, December 18, 2026: on the paired Linux host (server 1.3.3, systemd user service) 31 of 31 frames over 63 s were `unavailable`. Both v1.3.3 archives were listed and contain no `resource-monitor/` folder. `scripts/studio-fleet/bundle.mjs` on `main` (`938e2eefdf`) never copies the helper and writes `resourceTelemetry: "unavailable-until-verified-sidecar"` into the manifest. Only the desktop packages and the Windows CLI zips carry the helper. Receipt: `.specweave/increments/1904-machine-resource-leaderboard/reports/live/linux-mini-stream-1.3.3.json`.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+In: the helper inside every service archive the release builds (macOS arm64, Linux x64, Linux arm64), at the path the server already searches; a build step for it on the release Mac; archive verification of its place, mode, target and, where it can run, a real reading; a Linux reading in CI; release docs.
+
+Out: server search-path changes; musl-libc hosts (the server does not look for a bundled helper there); the Windows zips and desktop packages (already carry it); signing the macOS helper with the Developer ID; any forced update or special release.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: `bundle.mjs` refuses to build without `--resource-monitor`, refuses a helper built for another target or a dynamically linked Linux one, and writes the helper to `resource-monitor/<platform>-<arch>/studio-resource-monitor` with mode 0755, indexed in `studio-manifest.json`.
+- [ ] AC-02: `verify-bundle.mjs` on the archive fails when the helper is missing, not executable after extraction, or built for another target, and takes a real reading from it when the verifying machine matches the bundle's target.
+- [ ] AC-03: `release.sh` builds one helper per archive and passes it to every `bundle.mjs` call; the release self-test and staging retention tests pass with the new staging folder.
+- [ ] AC-04: A static Linux x64 helper built by the same command gives a real reading on Linux in CI.
+- [ ] AC-05: A macOS arm64 archive built from the branch, extracted into a clean folder and started as a server on a private port, serves machine-resource frames with status `ok`, a CPU count, memory totals and process rows.
+- [ ] AC-06: A Linux x64 archive built from the branch with the helper cross-built on a Mac, extracted into a clean folder on a Linux host and started on a private port, serves frames with status `ok`, CPU and resident memory close to `/proc`.
+- [ ] AC-07: An independent review finds no open high finding, and required CI is green.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+1. `scripts/studio-fleet/resource-monitor-helper.mjs` (new): bundle path, Rust target per platform, executable header inspection (ELF machine and `PT_INTERP`, Mach-O CPU), a probe that speaks the sidecar protocol for one machine sample, and `build` and `probe` commands. Linux targets are `*-unknown-linux-musl`: static, so one file runs on any glibc, and a Mac links them with `rust-lld`, which rustup ships. Verified on the release Mac: both targets build in about 7 s with the existing toolchain.
+2. `bundle.mjs`: required `--resource-monitor <file>`, checked against the target, copied with mode 0755 before indexing; the manifest gets `resourceMonitor: { path, sha256 }` in place of the deferral note.
+3. `verify-bundle.mjs`: place, digest, mode and target of the helper in the extracted archive; a probe when the host matches.
+4. `release.sh` `stage_bundle`: build each helper into `$STAGE/resource-monitor-<sha12>/`, pass it on; retention patterns learn the folder.
+5. CI Rust job: build the static Linux x64 helper and take a reading.
+6. `docs/studio/releasing.md`: the bundle stage row.
+
+Rejected: publishing the Linux single-executable archive that CI already builds with the helper (changes how every Linux service installs and arrives after the Mac publish); downloading the helper at install time (a second download and trust path); fetching CI-built glibc helpers into the Mac release (depends on a workflow that only runs when native sources change).
+
+Risks: the release Mac needs the two musl targets; the build command adds a missing target through rustup, and both are already installed there. The macOS helper in the archive is ad hoc signed by the linker, as other loose helpers are; a service starts it without Gatekeeper involvement because nothing quarantines it. The Linux reading in the release itself is by file format only; CI and AC-06 take the real one.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
+- none
 ### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- D-01 Linux helper libc → static musl, cross-linked on the release Mac (reversible).
+- D-02 A bundle without a helper → build failure, not a warning (reversible).
 ### Open
 - none
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Helper module, bundle and archive check
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-fleet/resource-monitor-helper.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-resource-monitor-helper.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/bundle.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/verify-bundle.mjs | Test: node --test repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-resource-monitor-helper.mjs
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Release stage, retention, CI and docs
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/scripts/release/release.sh, repositories/anton-abyzov/specwithcode/scripts/release/release_common.sh, repositories/anton-abyzov/specwithcode/scripts/release/staging_retention.py, repositories/anton-abyzov/specwithcode/.github/workflows/ci.yml, repositories/anton-abyzov/specwithcode/docs/studio/releasing.md | Test: bash repositories/anton-abyzov/specwithcode/scripts/release/release-self-test.sh
+
+### T-03 Built archives from a clean extract, macOS and Linux
+- AC: AC-05, AC-06 | Files: .specweave/increments/1937-service-bundle-resource-monitor/reports/ | Test: node repositories/anton-abyzov/specwithcode/scripts/studio-fleet/verify-bundle.mjs <built archive>
+
+### T-04 Review, CI and merge
+- AC: AC-07 | Files: .specweave/increments/1937-service-bundle-resource-monitor/reports/ | Test: gh pr checks <pr> --required
