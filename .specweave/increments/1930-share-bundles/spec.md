@@ -211,6 +211,7 @@ Risks: a link exposes the machine's Connect hostname and uses the owner's uplink
 
 ### Asked
 - D-01 Web links for bundles, served by the owner's machine on its Connect hostname, off by default behind a setting → **yes, build it off by default** (owner, December 18, 2026, on the decision card). Pull requests D and E2 may merge once reviewed and green.
+- D-23 Anton approved applying additive migration 082 on upgraded Persi servers on December 18, 2026. It creates four empty local tables (`share_grants`, `share_events`, `share_access_rollup`, `share_link_misses`) and their indexes. Existing tables and rows stay untouched. There is no backfill, upload or hosted storage. Rollback leaves the tables unused. Web links stay off by default.
 
 ### Defaulted (change any before sw-do)
 - D-02 No hosted storage; links and account delivery need the owner's machine on (reversible; hosted encrypted storage is its own increment and needs the owner's yes for spend).
