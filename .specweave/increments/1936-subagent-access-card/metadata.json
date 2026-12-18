@@ -1,15 +1,18 @@
 {
   "id": "1936-subagent-access-card",
   "uuid": "7c473bf0-1489-482b-a669-78700747b2f0",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T05:42:45.444Z",
-  "updated": "2026-12-18T07:53:35.758Z",
-  "lastActivity": "2026-12-18T07:53:35.758Z",
+  "updated": "2026-12-18T08:05:36.242Z",
+  "lastActivity": "2026-12-18T08:05:36.242Z",
   "title": "Subagent access requests answerable and discoverable",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T08:05:36.239Z",
+  "approvedAt": "2026-12-18T08:05:36.242Z"
 }
