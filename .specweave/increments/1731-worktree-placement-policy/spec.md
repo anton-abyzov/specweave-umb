@@ -34,7 +34,7 @@ Out:
 - [ ] AC-04: An explicit `workspaceStrategy` (root, worktree or existing worktree) is honored as before, and with Use worktrees off every launch starts in the project folder as before.
 - [ ] AC-05: A root pick made by the selector carries a notice, in the launcher's `workspaceNotice` and the thread's first message, that names the reason and says how to get a worktree if the work grows into a feature, many files, or a long-lived pull request: `studio_worktree_handoff`, or in a folder of separate clones (which may not be a Git repository) a relaunch with `increment: "new"` or an explicit worktree.
 - [ ] AC-06: A routine created or updated over MCP without a bound thread starts each run in the project folder; an existing routine keeps the strategy it was saved with.
-- [ ] AC-07: The project context line every thread reads, the `studio_thread_launch` description and its `increment` parameter hint say that the project folder is the default and that `increment: "new"`, a feature increment or an explicit worktree strategy gets a worktree.
+- [ ] AC-07: The project context line every thread reads, the `studio_thread_launch` description and its `workspaceStrategy` hint say that the project folder is the default and that `increment: "new"`, a feature or fix increment or an explicit worktree strategy gets a worktree, within the tool-text size ceiling (`scripts/prompt-size.baseline.json`).
 
 ## Approach
 
@@ -42,7 +42,7 @@ Out:
 2. `handlers.ts` `projectLaunchWorkspace`: take the raw `increment` ref, the resolved increment's kind, `taskClass`, and a `rootBusy` read from `listProjectThreads` shells (`worktreePath === null`, `activeRunId !== null`, not the caller). Ask the selector after the switch check, before the worktree-set and separate-clones branches.
 3. Read the increment kind (`readIncrementKind` in `launchWorkspace.ts`) from `metadata.json` (`kind`, `category`, `type`, `tags`, never the title) through `boardWorkKind`.
 4. `OrchestratorMcpService.ts`: `scheduledTaskWorkspaceStrategy` returns root for unbound routines.
-5. Descriptions in `tools.ts`. The shared increment hint in `packages/contracts/src/orchestratorMcp.ts` also serves `delegate_task`, so the launch-only sentence is appended in `tools.ts` instead.
+5. Descriptions in `tools.ts` (tool text and `workspaceStrategy` hint), kept under the `tools:project` size ceiling; the shared `increment` hint stays as it is.
 
 Rejected: keyword classification of the message (misfires, see Out); a worktree for every `taskClass: "code"` launch (most small fixes come through with it).
 
