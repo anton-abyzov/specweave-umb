@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-18T15:38:51.240Z",
-  "updated": "2026-12-18T15:50:18.342Z",
-  "lastActivity": "2026-12-18T15:50:18.342Z",
+  "updated": "2026-12-18T15:50:40.139Z",
+  "lastActivity": "2026-12-18T15:50:40.139Z",
   "title": "Keep project Usage readable while scrolling",
   "project": "specweave-umb",
   "repositories": [
