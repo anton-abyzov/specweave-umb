@@ -230,6 +230,9 @@ Risks: a link exposes the machine's Connect hostname and uses the owner's uplink
 - D-17 Symbolic links are never included or followed; hard-linked files are always left out (the owner can copy such a file to share it; reversible only toward stricter; matches 1749 AC-02 and 1758 AC-08).
 - D-18 Passcode misses lock one client, with a per-grant hourly ceiling, so one holder of the link cannot lock everyone out for long (reversible).
 - D-19 The address hash is keyed per grant and per day (reversible only toward stricter).
+- D-20 The viewer frame carries no `sandbox` attribute; containment is the `sandbox` directive in every `/f/` response's policy plus the wrapper's path-pinned `frame-src` (measured in Chrome 159, December 18, 2026). An attribute persists across in-frame navigation and blanks a PDF reached by a relative link. Known limit: the browser PDF viewer runs outside the response sandbox, so a clicked link inside a PDF opens its target and PDF JavaScript can show a dialog (reversible: a bundled PDF renderer inside a sandboxed frame).
+- D-21 The signed in-app view address lasts 12 hours and dies with the server process, so seeks and list clicks keep working through a long session (reversible).
+- D-22 A link inside a bundle page to a file the viewer does not show (unknown type) does not download; the file list and Download zip do. The response sandbox has no `allow-downloads`, so a scripted page cannot start downloads by itself (reversible; revisit with T-12).
 
 ### Open
 - none
