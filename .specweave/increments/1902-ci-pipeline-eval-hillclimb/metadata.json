@@ -1,16 +1,19 @@
 {
   "id": "1902-ci-pipeline-eval-hillclimb",
   "uuid": "8fd4eb2e-ca82-4b14-9506-dae6c4ca3ff0",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-17T14:42:27.902Z",
-  "updated": "2026-12-18T14:03:35.069Z",
-  "lastActivity": "2026-12-18T14:03:35.069Z",
+  "updated": "2026-12-18T14:23:03.465Z",
+  "lastActivity": "2026-12-18T14:23:03.465Z",
   "title": "Evaluate and hill-climb Persi GitHub Actions pipelines",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T14:23:03.464Z",
+  "approvedAt": "2026-12-18T14:23:03.465Z"
 }
