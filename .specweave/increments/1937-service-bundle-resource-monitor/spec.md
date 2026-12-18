@@ -8,17 +8,17 @@ Evidence, December 18, 2026: on the paired Linux host (server 1.3.3, systemd use
 
 ## Scope
 
-In: the helper inside every service archive the release builds (macOS arm64, Linux x64, Linux arm64), at the path the server already searches; a build step for it on the release Mac; archive verification of its place, mode, target and, where it can run, a real reading; a Linux reading in CI; release docs.
+In: the helper inside the Linux service archives the release builds (x64, arm64), at the path the server already searches; a build step for it on the release Mac; archive verification of its place, mode, target and, where it can run, a real reading; a Linux reading in CI; release docs.
 
-Out: server search-path changes; musl-libc hosts (the server does not look for a bundled helper there); the Windows zips and desktop packages (already carry it); signing the macOS helper with the Developer ID; any forced update or special release.
+Out: the macOS service archive (see D-03); server search-path changes; musl-libc hosts (the server does not look for a bundled helper there); the Windows zips and desktop packages (already carry it); signing the macOS helper with the Developer ID; any forced update or special release.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `bundle.mjs` refuses to build without `--resource-monitor`, refuses a helper built for another target or a dynamically linked Linux one, and writes the helper to `resource-monitor/<platform>-<arch>/studio-resource-monitor` with mode 0755, indexed in `studio-manifest.json`.
-- [ ] AC-02: `verify-bundle.mjs` on the archive fails when the helper is missing, not executable after extraction, or built for another target, and takes a real reading from it when the verifying machine matches the bundle's target.
-- [ ] AC-03: `release.sh` builds one helper per archive and passes it to every `bundle.mjs` call; the release self-test and staging retention tests pass with the new staging folder.
+- [ ] AC-01: `bundle.mjs` refuses a Linux bundle without `--resource-monitor`, needs `--no-resource-monitor` said aloud for macOS, keeps the `resourceTelemetry` manifest key that installed installers read, refuses a helper built for another target or a dynamically linked Linux one, and writes the helper to `resource-monitor/<platform>-<arch>/studio-resource-monitor` with mode 0755, indexed in `studio-manifest.json`.
+- [ ] AC-02: `verify-bundle.mjs` on a Linux archive fails when the helper is missing, not executable after extraction, or built for another target, and takes a real reading from it when the verifying machine matches the bundle's target.
+- [ ] AC-03: `release.sh` builds one helper per Linux archive and passes it to that `bundle.mjs` call; the release self-test and staging retention tests pass with the new staging folder.
 - [ ] AC-04: A static Linux x64 helper built by the same command gives a real reading on Linux in CI.
-- [ ] AC-05: A macOS arm64 archive built from the branch, extracted into a clean folder and started as a server on a private port, serves machine-resource frames with status `ok`, a CPU count, memory totals and process rows.
+- [ ] AC-05: The macOS archive built from the branch has no helper, says so in its manifest, and passes `verify-bundle.mjs`; the existing fleet install and update tests pass unchanged.
 - [ ] AC-06: A Linux x64 archive built from the branch with the helper cross-built on a Mac, extracted into a clean folder on a Linux host and started on a private port, serves frames with status `ok`, CPU and resident memory close to `/proc`.
 - [ ] AC-07: An independent review finds no open high finding, and required CI is green.
 
@@ -42,6 +42,7 @@ Risks: the release Mac needs the two musl targets; the build command adds a miss
 ### Defaulted (change any before sw-do)
 - D-01 Linux helper libc → static musl, cross-linked on the release Mac (reversible).
 - D-02 A bundle without a helper → build failure, not a warning (reversible).
+- D-03 macOS service archive → no helper in this increment (review finding, verified). The Mac update agent (`scripts/studio-fleet/quiescence.py` `_owned_tree`, `update_service.py` `descendant_names`) treats every process beneath the service that it does not know as unfinished work. A macOS archive with the helper makes the server start it at boot, and the agent already on each fleet Mac would then refuse the update and every later one. It needs two releases: first an agent that sets the helper apart, then the archive that carries it. A macOS archive with the helper was built and read from a clean extract (10 of 10 frames `ok`), so only the agent work remains. Follow-up increment.
 ### Open
 - none
 
