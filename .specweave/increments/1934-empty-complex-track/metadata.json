@@ -1,0 +1,12 @@
+{
+  "id": "1934-empty-complex-track",
+  "uuid": "c0da07aa-9786-4964-a7e7-f5923de2c991",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T04:59:27.071Z",
+  "updated": "2026-12-18T04:59:27.071Z",
+  "lastActivity": "2026-12-18T04:59:27.071Z",
+  "title": "Empty Complex track with a Daily fallback switch",
+  "project": "specweave-umb"
+}
