@@ -48,3 +48,6 @@ Match the homepage reference in the app only. Use the native bar’s listening a
 
 ### T-05 Keep the full Jarvis menu within the existing provider prompt limits
 - AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/StudioOrchestrationInstructions.ts | Test: node node_modules/vite-plus/bin/vp test run --exclude 'repositories/**' apps/server/src/mcp/promptSize.test.ts apps/server/src/provider/StudioOrchestrationInstructions.test.ts && node scripts/prompt-size.ts --check
+
+### T-06 Address speech disclosure and renewal findings from the independent review
+- AC: AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/askPersiSummary.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/askPersiSummary.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/LiveAgentSession.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts, repositories/anton-abyzov/specwithcode/native/live-control/LiveCompanion.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AgentTests.swift | Test: node node_modules/vite-plus/bin/vp test run --exclude 'repositories/**' apps/desktop/src/liveAgent/liveAgent.test.ts apps/web/src/components/settings/askPersiSummary.test.ts && bash native/live-control/tests/check.sh agent

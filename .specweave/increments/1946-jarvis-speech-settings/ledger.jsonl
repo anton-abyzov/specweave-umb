@@ -12,3 +12,5 @@
 {"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T16:00:35.808Z","line":"Keep the Jarvis menu in provider guidance within both prompt size limits"}
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T16:01:07.001Z","note":"review by gemini-4-neon (google) at ae7ea2305880: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-18T16:01:13.411Z","evidence":"d4d87d395fecd84d80de39e3ab14ac5982aec0d9. Reproduced both size failures. 29 tests in 5 files passed. Prompt check passed at 4507 characters with a 4515 ceiling. Server build passed. See reports/verification.md.\nHEAD ec5bfe4f2"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T16:02:23.189Z","line":"Show extra approved recipients, clarify incomplete setup and stop rejected key retries"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-18T16:07:26.973Z","evidence":"4fe7d6d7676018a1fd53c16f64323db034608e99. 646 tests, 5386 native checks, 187 speech checks, both builds and 100% and 175% recipient renders passed. See reports/verification.md.\nHEAD 8208b265b"}
