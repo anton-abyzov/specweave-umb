@@ -1,0 +1,12 @@
+{
+  "id": "1947-persi-site-jarvis-demo",
+  "uuid": "fbbd951c-965e-4541-bf49-cff1b8f9d318",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T15:32:33.936Z",
+  "updated": "2026-12-18T15:32:33.936Z",
+  "lastActivity": "2026-12-18T15:32:33.936Z",
+  "title": "Unify Persi site artwork and animate Jarvis",
+  "project": "specweave-umb"
+}
