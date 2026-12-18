@@ -1,0 +1,18 @@
+{
+  "id": "1950-coordinator-model-recovery",
+  "uuid": "41b414a0-ccc4-4964-a4ce-7a384487dcaf",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-18T16:01:07.462Z",
+  "updated": "2026-12-18T18:21:13.503Z",
+  "lastActivity": "2026-12-18T18:21:13.503Z",
+  "title": "Switch models from a coordinator failure without losing the draft",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T18:21:13.500Z",
+  "approvedAt": "2026-12-18T18:21:13.503Z"
+}
