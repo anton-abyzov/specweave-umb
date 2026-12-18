@@ -44,6 +44,7 @@ Risks: this is the code that decides whether a Mac service may restart. A wrong 
 - D-01 Two releases, agent first → yes (coordinator's instruction, December 18, 2026).
 - D-02 Match by exact release path and structure, not by basename → yes.
 - D-03 No version floor in the update plan (T-01, `reports/t01-update-path.md`): the tree checks run from the helpers of the release being installed (`updates/helpers/<version>/`), not from the installed agent, so the first release with the Mac helper is installed by helpers that know it. The two-step order stays for rollback and downgrade safety.
+- D-04 Phase 2 merge gate (coordinator, December 18, 2026): reachable Macs alone do not establish compatibility. Phase 2 merges only when every affected installed Mac, M1 included, is confirmed on a release with phase 1, or when a tested backwards-compatible rollout protects older and offline hosts. M1's grant is revoked and is respected: no workaround.
 ### Open
 - none
 
