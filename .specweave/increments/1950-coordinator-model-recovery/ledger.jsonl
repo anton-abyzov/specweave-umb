@@ -1,0 +1,10 @@
+{"t":"T-01","e":"claim","by":"codex","at":"2026-12-18T16:02:19.327Z"}
+{"t":"T-02","e":"claim","by":"codex","at":"2026-12-18T16:02:20.014Z"}
+{"t":"T-01","e":"done","by":"codex","at":"2026-12-18T16:10:30.563Z","evidence":"ff02e8a5c. Reproduced 3 failing assertions first. All 215 tests passed across 10 web files, including policy, double retry, separate draft, saving and no eligible alternate.\nHEAD 38a358b7f"}
+{"t":"T-02","e":"done","by":"codex","at":"2026-12-18T16:11:18.929Z","evidence":"Headless synthetic personal and project flows passed on ff02e8a5c. Saved reports/headless.json and five screenshots. Cancel and choose sent zero. Retry sent the earlier prompt and both original attachments once. Draft survived. One provider and one model hid Switch model and its advice.\nHEAD 38a358b7f"}
+{"t":"T-03","e":"claim","by":"codex","at":"2026-12-18T16:17:58.452Z"}
+{"t":"*","e":"note","by":"antigravity","at":"2026-12-18T16:19:05.571Z","note":"review by gemini-4-neon (google) at ff02e8a5c6bb: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-03","e":"done","by":"codex","at":"2026-12-18T16:22:03.530Z","evidence":"9c6af4bd50. 230 tests passed in 11 files in the verification copy, web typecheck passed with no diagnostics. One picker across requests, confirmed saves, pending guards, double retry, disabled and no-op choices. All eight headless scenarios passed at 1440 and 390 px. See reports/headless.json.\nHEAD 38a358b7f"}
+{"t":"*","e":"note","by":"antigravity","at":"2026-12-18T18:20:24.554Z","note":"review by gemini-4-neon (google) at 9c6af4bd50e3: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex","at":"2026-12-18T18:21:13.500Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex","at":"2026-12-18T18:21:13.503Z","status":"completed"}
