@@ -19,7 +19,7 @@ Out: any loosening for other children; Linux (done in 1937); the desktop app (ca
 - [ ] AC-01: A direct child of the service, owned by the service's user, whose executable is exactly `<install root>/releases/<20 hex>/resource-monitor/darwin-(arm64|x64)/studio-resource-monitor` of the running release, with nothing beneath it, is set apart in `_owned_tree`: never work, never in `passing`, never stopped or waited for. At most one.
 - [ ] AC-02: The same process is refused, as today, when any part differs: another path or release folder, another user, not a direct child, a child beneath it, a second copy, or the same basename elsewhere. Tests cover each case.
 - [ ] AC-03: `idle_provider_trees`, the page-mode proof after a restart (`update_apply.py`), the reap inventory and `update_service.py` `descendant_names` treat the set-apart helper consistently; the existing quiescence, page-mode and update tests pass unchanged apart from added cases.
-- [ ] AC-04: The agent release with AC-01 to AC-03 is confirmed installed (agent record version) on every Mac that runs the service from the archive, by a supported read, before phase 2 merges. The confirmation names each machine and version.
+- [ ] AC-04: A release with AC-01 to AC-03 is confirmed installed (service release version, agent record version beside it) on every Mac that runs the service from the archive, by a supported read, before phase 2 merges. The confirmation names each machine and version.
 - [ ] AC-05: `release.sh` builds the macOS helper and `bundle.mjs` carries it in the macOS archive; `bundle.mjs` no longer accepts `--no-resource-monitor`; `verify-bundle.mjs` requires the helper on every platform and takes a reading from the macOS one.
 - [ ] AC-06: After the phase 2 release installs by the normal schedule, each fleet Mac's update to it succeeds without a refusal, the next update after it also succeeds, and an authorized read of a Mac service's stream shows status `ok` with CPU and memory close to independent macOS samples.
 - [ ] AC-07: Each phase has an independent review by Gemini 4 Neon with no open high finding and green required CI before merge.
@@ -43,8 +43,9 @@ Risks: this is the code that decides whether a Mac service may restart. A wrong 
 ### Defaulted (change any before sw-do)
 - D-01 Two releases, agent first → yes (coordinator's instruction, December 18, 2026).
 - D-02 Match by exact release path and structure, not by basename → yes.
+- D-03 No version floor in the update plan (T-01, `reports/t01-update-path.md`): the tree checks run from the helpers of the release being installed (`updates/helpers/<version>/`), not from the installed agent, so the first release with the Mac helper is installed by helpers that know it. The two-step order stays for rollback and downgrade safety.
 ### Open
-- Whether the update plan can refuse the phase 2 archive to an older agent, or needs a new field. Settle in T-01.
+- none
 
 ## Tasks
 
@@ -52,7 +53,7 @@ Risks: this is the code that decides whether a Mac service may restart. A wrong 
 - AC: AC-04 | Files: .specweave/increments/1940-mac-service-resource-monitor/reports/ | Test: python3 -B repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-update-agent-refresh.py
 
 ### T-02 Set the helper apart in the Mac update agent
-- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-fleet/quiescence.py, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/update_service.py, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-quiescence.py, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-update-quiescence.py, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-update-page-mode.py | Test: bash repositories/anton-abyzov/specwithcode/scripts/studio-fleet/run-tests.sh
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-fleet/quiescence.py, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/update_service.py, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-quiescence.py, repositories/anton-abyzov/specwithcode/docs/studio/updates.md | Test: bash repositories/anton-abyzov/specwithcode/scripts/studio-fleet/run-tests.sh
 
 ### T-03 Review, CI and merge of phase 1
 - AC: AC-07 | Files: .specweave/increments/1940-mac-service-resource-monitor/reports/ | Test: gh pr checks <pr> --required
