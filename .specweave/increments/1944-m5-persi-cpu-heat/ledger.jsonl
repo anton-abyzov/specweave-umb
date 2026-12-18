@@ -7,3 +7,4 @@
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-18T15:37:45.076Z"}
 {"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-18T15:39:04.481Z","evidence":"python3 .specweave/increments/1944-m5-persi-cpu-heat/reports/workers.py → exit 0\nlog: .specweave/increments/1944-m5-persi-cpu-heat/reports/task-T-03.txt\nlocal single job: got 1, expected 1\nlocal override: got 3, expected 3\nlocal multiple jobs: got 4, expected 4\nCI default: got 4, expected 4\nCI override: got 2, expected 2\nHEAD 6b9388763"}
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T15:40:09.333Z","note":"review by gemini-4-neon (google) at 1dad171de45c: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-18T15:44:30.547Z","note":"review by gemini-4-neon (google) at 9a0076e6f3c3: ship · reports/reviews/review-gemini-4-neon-2.md"}
