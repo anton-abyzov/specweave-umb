@@ -1,0 +1,12 @@
+{
+  "id": "1933-single-dock-icon-mac-update",
+  "uuid": "c0519c9e-e2f1-4820-a799-7843a8b931b2",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T04:59:01.105Z",
+  "updated": "2026-12-18T04:59:01.105Z",
+  "lastActivity": "2026-12-18T04:59:01.105Z",
+  "title": "One stable Persi Dock icon across Mac install, update and relaunch",
+  "project": "specweave-umb"
+}
