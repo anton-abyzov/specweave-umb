@@ -1,0 +1,12 @@
+{
+  "id": "1952-concise-coordinator-activity",
+  "uuid": "ab5fea20-3f73-4487-a93a-13fe3e32fc9b",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T19:37:42.206Z",
+  "updated": "2026-12-18T19:37:42.206Z",
+  "lastActivity": "2026-12-18T19:37:42.206Z",
+  "title": "Improve Concise mode across desktop and mobile",
+  "project": "specweave-umb"
+}
