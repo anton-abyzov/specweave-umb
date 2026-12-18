@@ -1,0 +1,12 @@
+{
+  "id": "1925-jarvis-speed-app-recognition",
+  "uuid": "40a55b9f-0451-4df6-91b6-fd72f2fe8eff",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T02:20:41.181Z",
+  "updated": "2026-12-18T02:20:41.181Z",
+  "lastActivity": "2026-12-18T02:20:41.181Z",
+  "title": "Jarvis requested speed and spoken app recognition",
+  "project": "specweave-umb"
+}
