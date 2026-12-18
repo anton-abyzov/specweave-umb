@@ -5,9 +5,12 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T15:22:26.373Z",
-  "updated": "2026-12-18T15:23:18.769Z",
-  "lastActivity": "2026-12-18T15:23:18.769Z",
+  "updated": "2026-12-18T15:28:00.764Z",
+  "lastActivity": "2026-12-18T15:28:00.764Z",
   "title": "Diagnose and reduce sustained Persi CPU and heat on M5",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
