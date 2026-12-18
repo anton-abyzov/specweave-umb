@@ -76,3 +76,7 @@ Use the existing optional run-policy JSON and routine wire definitions. Check gu
 ### T-09 Exercise folder compatibility with readable interactive run history
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProviderFallbackProjectCompatibility.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/MachineLimitHandoff.test.ts apps/server/src/orchestration-v2/ProviderFallbackProjectCompatibility.test.ts apps/server/src/orchestration-v2/ProviderFallbackWorker.continuation.test.ts apps/server/src/orchestration-v2/ProviderFallbackWorker.policy.test.ts apps/server/src/orchestration-v2/ProviderFallbackWorker.sweepCost.test.ts
 **Dependencies**: T-08
+
+### T-10 Keep the worker binding default explicit within the scheduling tool budget
+- AC: AC-01, AC-02, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/orchestrator/tools.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/provider/StudioOrchestrationInstructions.test.ts apps/server/src/mcp/promptSize.test.ts apps/server/src/mcp/toolkits/orchestrator/tools.test.ts apps/server/src/mcp/OrchestratorMcpService.routineWorkspace.test.ts apps/server/src/mcp/OrchestratorMcpService.activity.test.ts --maxWorkers=3
+**Dependencies**: T-09
