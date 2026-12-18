@@ -1,37 +1,24 @@
-# Improve Concise mode across desktop and mobile
+# 1952 Improve Concise mode across desktop and mobile
 
 ## Problem
-
-Improve Concise mode across desktop and mobile
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Empty coordinator replies with run IDs render identical links. A trailing empty message can displace an answer.
 
 ## Scope
-
-In: [what this increment ships]. Out: [what it does not include].
+Conversation presentation on desktop, iOS and Android. Exclude Board, thread status and storage.
 
 ## Acceptance Criteria
-
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01 Six routine runs produce one contextual disclosure, a finding stays visible and later work starts another. Blank events add nothing.
+- [ ] AC-02 Preserve answers, requests, failures, changes, attachments, ordered detail and full mode during updates and reload.
+- [ ] AC-03 Native clients group adjacent work without crossing content. Narrow layouts retain controls.
 
 ## Approach
-
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Project adjacent activity from loaded steps. Use stable disclosure keys and existing detail destinations. Exercise live and restored histories and capture fixture evidence.
 
 ## Decisions
-
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Keep writing style independent of transcript detail. Preserve uncertain prose.
 
 ## Tasks
-
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
-
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-01 Group coordinator work
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/coordinatorActivity*.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/Coordinator*.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vitest run src/studio/coordinatorActivity.test.ts
+### T-02 Align native activity
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/TimelineDetail.swift, repositories/anton-abyzov/specwithcode/apps/android/sync/src/main/kotlin/com/specwithcode/sync/TimelineDetail.kt, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/*Transcript*.swift, repositories/anton-abyzov/specwithcode/apps/android/sync/src/test/kotlin/com/specwithcode/sync/*Transcript*.kt | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter Transcript
