@@ -7,3 +7,4 @@
 {"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-19T18:05:53.249Z","model":"claude-sonnet-5-5"}
 {"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-19T18:05:55.534Z","evidence":"reports/t01-update-path.md; test-update-agent-refresh.py 30 tests OK (reports/task-T-01.txt)\nHEAD 19a993741","line":"No plan floor needed: target release helpers check the process tree","model":"claude-sonnet-5-5"}
 {"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-19T18:05:57.029Z","model":"claude-sonnet-5-5"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-19T18:05:58.121Z","evidence":"PR anton-abyzov/persi#1813 merged c63ace1013; test-quiescence.py 69 tests OK (reports/task-T-02.txt)\nHEAD 19a993741","line":"Mac update agent sets the verified resource monitor apart","model":"claude-sonnet-5-5"}
