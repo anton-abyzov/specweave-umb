@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"codex@mac","at":"2026-12-19T17:29:39.117Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@mac","at":"2026-12-19T17:29:39.119Z","note":"session 01a28f58-01d8-73b2-ba9e-dbe69cbd0eae"}
+{"t":"T-01","e":"claim","by":"codex@mac","at":"2026-12-19T17:29:39.119Z"}
+{"t":"T-01","e":"done","by":"codex@mac","at":"2026-12-19T17:30:31.423Z","evidence":"5cf21b2bd shared synthetic suite passed 3 tests\nHEAD 89b6b802b"}
