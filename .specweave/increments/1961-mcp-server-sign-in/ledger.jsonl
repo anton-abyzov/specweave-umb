@@ -9,3 +9,4 @@
 {"t":"T-04","e":"claim","by":"codex@mac","at":"2026-12-19T05:34:09.486Z","line":"Updating all eight translations of the sign-in help"}
 {"t":"T-04","e":"done","by":"codex@mac","at":"2026-12-19T05:35:22.362Z","evidence":"Updated the sign-in help in all eight languages. Reproduced the stale phrase failure first. All 477 tests in eight suites, formatting and scoped lint passed.\nHEAD 653f3c3d6"}
 {"t":"T-05","e":"claim","by":"codex@mac","at":"2026-12-19T05:35:23.153Z","line":"Using the displayed server configuration for sign-in"}
+{"t":"T-05","e":"done","by":"codex@mac","at":"2026-12-19T05:37:04.865Z","evidence":"460abda75. Reproduced the wrong button with a same-name plugin, project and local configuration. Sign-in now uses the displayed declaration for each tool. Added search reset coverage. 478 tests, lint, formatting, whitespace and test signal passed.\nHEAD 653f3c3d6"}
