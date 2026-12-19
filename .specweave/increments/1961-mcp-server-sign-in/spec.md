@@ -37,3 +37,6 @@ Share the sign-in hook and results across the list and matrix. Limit a row check
 
 ### T-02 Document the server list and its checks
 - AC: AC-01, AC-03 | Files: repositories/anton-abyzov/specwithcode/docs/connections-library.md, repositories/anton-abyzov/specwithcode/docs/user/using-the-app.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/AGENTS.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/connections/NativeConnectionsPanel.test.tsx
+
+### T-03 Hide pending approval when settings access is lost and clarify scan limits
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/McpSignIn.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/McpSignIn.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/NativeConnectionsPanel.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/connections/McpSignIn.test.tsx
