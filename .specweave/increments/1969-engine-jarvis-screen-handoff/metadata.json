@@ -1,16 +1,19 @@
 {
   "id": "1969-engine-jarvis-screen-handoff",
   "uuid": "7659ad62-4ce1-4a23-b366-43cbfd11d97b",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T17:04:18.478Z",
-  "updated": "2026-12-19T17:58:37.418Z",
-  "lastActivity": "2026-12-19T17:58:37.418Z",
+  "updated": "2026-12-19T18:40:49.950Z",
+  "lastActivity": "2026-12-19T18:40:49.950Z",
   "title": "Engine-to-Jarvis handoff",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T18:40:49.948Z",
+  "approvedAt": "2026-12-19T18:40:49.950Z"
 }
