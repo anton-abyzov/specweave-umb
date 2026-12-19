@@ -1,12 +1,16 @@
 {
+  "kind": "fix",
   "id": "1962-jarvis-controls-and-navigation",
   "uuid": "d80abd2d-bd24-4716-b57d-7226dbb1fdac",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T05:29:56.035Z",
-  "updated": "2026-12-19T05:29:56.035Z",
-  "lastActivity": "2026-12-19T05:29:56.035Z",
+  "updated": "2026-12-19T05:30:09.075Z",
+  "lastActivity": "2026-12-19T05:30:09.075Z",
   "title": "Jarvis controls and navigation",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

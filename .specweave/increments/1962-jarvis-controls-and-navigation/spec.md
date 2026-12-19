@@ -2,36 +2,23 @@
 
 ## Problem
 
-Jarvis controls and navigation
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Rejected attempts can mask a later verified result. Persi Jarvis needs local settings commands and ordinary app navigation during sessions.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Desktop loop, companion, settings navigation and focused isolated checks. Preserve approvals, account, route and spending boundaries.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01 Quiet verified recovery and pending steps. Keep unknown effects and unrelated failures visible.
+- [ ] AC-02 Final explicit local commands use existing settings and available model choices, with effective readback. Questions never write.
+- [ ] AC-03 Click and navigate outside active controls without losing approval or focus.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
-
-## Decisions
-
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Match proof to the original request. Route self commands before capture. Limit interception to controls. Check synthetic data and independent review before merge.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
-
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-01 Fix completion, preferences and click-through
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/**, repositories/anton-abyzov/specwithcode/apps/web/src/components/**, repositories/anton-abyzov/specwithcode/native/live-control/**, repositories/anton-abyzov/specwithcode/apps/web/tests/** | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/liveAgent/liveAgent.test.ts
