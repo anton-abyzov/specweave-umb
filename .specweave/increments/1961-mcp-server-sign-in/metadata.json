@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T05:14:26.181Z",
-  "updated": "2026-12-19T05:55:40.390Z",
-  "lastActivity": "2026-12-19T05:55:40.390Z",
+  "updated": "2026-12-19T05:58:01.064Z",
+  "lastActivity": "2026-12-19T05:58:01.064Z",
   "title": "Show MCP sign-in on the server list",
   "project": "specweave-umb",
   "repositories": [

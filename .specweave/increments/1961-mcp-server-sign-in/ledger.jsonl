@@ -15,3 +15,4 @@
 {"t":"T-07","e":"claim","by":"codex@mac","at":"2026-12-19T05:41:41.206Z","line":"Guarding server rows while discovery is unavailable"}
 {"t":"T-07","e":"done","by":"codex@mac","at":"2026-12-19T05:42:35.789Z","evidence":"d930e9bad. Confirmed project settings failure, then reproduced reads while offline and denied. All 530 tests in nine focused suites passed, including all 51 project settings tests. Lint, formatting and test signal passed.\nHEAD 653f3c3d6"}
 {"t":"T-08","e":"claim","by":"codex@mac","at":"2026-12-19T05:55:40.390Z","line":"Bringing the sign-in card and Open link into view after a click"}
+{"t":"T-08","e":"done","by":"codex@mac","at":"2026-12-19T05:58:01.064Z","evidence":"d1cac9a1a. Three red tests reproduced missing focus. 532/532 tests across nine suites passed. A delayed link appeared on screen after sign-in in the 37-server list and comparison view in a headless preview. No live credentials used.\nHEAD d4e5b997b"}
