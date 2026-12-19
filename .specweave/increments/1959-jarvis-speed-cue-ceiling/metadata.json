@@ -8,5 +8,9 @@
   "updated": "2026-12-19T04:37:07.589Z",
   "lastActivity": "2026-12-19T04:37:07.589Z",
   "title": "Saved plan speed caps the Jarvis speed cue",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
