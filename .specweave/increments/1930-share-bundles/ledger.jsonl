@@ -63,3 +63,14 @@
 {"t":"T-10","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T20:00:39.367Z","evidence":"PR #1846 squash-merged as 8f4cf152d8 at head ab39d6869; 45 checks green; owner review rounds 1-3 and Gemini 4 Neon rounds 1-3 (round 3: ship, 0 findings); worker-reported 159 T-10 tests, 493 bundle tests\nHEAD 3e2244972","link":"https://github.com/anton-abyzov/persi/pull/1846","model":"claude-fable-5-2[1m]"}
 {"t":"T-13","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T20:00:54.582Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-16","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T20:23:53.256Z","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T20:35:34.209Z","note":"review by gemini-4-neon (google) at 78d81d1c2180: ship · reports/reviews/review-gemini-4-neon-28.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T21:20:10.446Z","note":"review by gemini-4-neon (google) at f802192044df: ship · reports/reviews/review-gemini-4-neon-29.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T21:55:52.749Z","note":"review by gemini-4-neon (google) at c9f0a2163b3f: fix first · reports/reviews/review-gemini-4-neon-30.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T22:16:37.953Z","note":"review by gemini-4-neon (google) at d9d241ac4005: ship · reports/reviews/review-gemini-4-neon-31.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T22:36:32.444Z","note":"review by gemini-4-neon (google) at 80bfc73dc12f: ship · reports/reviews/review-gemini-4-neon-32.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T23:18:58.738Z","note":"review by gemini-4-neon (google) at 17e6b1d52a24: ship · reports/reviews/review-gemini-4-neon-33.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T23:43:52.048Z","note":"review by gemini-4-neon (google) at f12b7958c6f9: fix first · reports/reviews/review-gemini-4-neon-34.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-19T00:07:58.499Z","note":"review by gemini-4-neon (google) at 6869fc08da39: ship · reports/reviews/review-gemini-4-neon-35.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-19T00:25:04.831Z","note":"review by gemini-4-neon (google) at d46de9b3e973: ship · reports/reviews/review-gemini-4-neon-36.md"}
+{"t":"T-13","e":"claim","by":"claude@antonm5axproled","at":"2026-12-19T01:03:12.624Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-13","e":"done","by":"claude@antonm5axproled","at":"2026-12-19T01:03:12.629Z","evidence":"PR #1850 merged as squash commit on main; Gemini 4 Neon rounds 1-6 (round 6 ship, 0 findings), owner reviews rounds 1-5, CI 16 pass at f6b9f9a9f7\nHEAD 52369322f","link":"https://github.com/anton-abyzov/persi/pull/1850","model":"claude-fable-5-2[1m]"}
