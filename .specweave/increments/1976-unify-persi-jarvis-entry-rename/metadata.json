@@ -1,5 +1,5 @@
 {
-  "id": "1972-unify-persi-jarvis-entry-rename",
+  "id": "1976-unify-persi-jarvis-entry-rename",
   "uuid": "8fbef23c-882a-4622-aedd-044109ae8cf5",
   "status": "completed",
   "type": "feature",
@@ -14,5 +14,8 @@
   ],
   "externalLinks": {},
   "readyForReviewAt": "2026-12-19T18:55:00.145Z",
-  "approvedAt": "2026-12-19T18:55:00.147Z"
+  "approvedAt": "2026-12-19T18:55:00.147Z",
+  "previousIds": [
+    "1972-unify-persi-jarvis-entry-rename"
+  ]
 }
