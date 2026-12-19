@@ -259,3 +259,7 @@ Rejected: a root daemon or LoginWindow agent (separate privileged product, out o
 ### T-33 Retain the viewer progress indicator across stale host updates
 - AC: AC-73, AC-74 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewer.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewerLock.logic.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/screenViewerLock.logic.test.ts apps/web/src/components/screenShare/screenShareClient.test.ts apps/web/src/retiredIcons.guard.test.ts
 **Dependencies**: T-32
+
+### T-34 Limit delayed-response test arguments to the viewer and host
+- AC: AC-69, AC-78 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareLock.logic.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/screenShareLock.logic.test.ts
+**Dependencies**: T-32
