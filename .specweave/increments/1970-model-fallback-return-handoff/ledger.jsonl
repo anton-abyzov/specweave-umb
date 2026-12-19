@@ -5,3 +5,4 @@
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:20:22.071Z","line":"Expose the preferred eligible entry on a capacity skip"}
 {"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:24:58.788Z","line":"Exercise recovery after a failed fallback with a current usage window"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:26:56.903Z","line":"Carry executed work across a cold model return"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:32:50.410Z","line":"Keep outstanding plan steps in a fresh return"}

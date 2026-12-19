@@ -59,3 +59,6 @@ Apply the existing handoff budget to both header and history. Derive the header 
 
 ### T-04 Exercise failed fallback recovery with live allowance windows
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProviderFallbackWorker.unopenable.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run ProviderFallbackWorker.unopenable.test
+
+### T-05 Keep open plan steps in the narrow history read used by a fresh session
+- AC: AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/TurnStartReads.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run TurnStartReads.test ContextHandoffService.test
