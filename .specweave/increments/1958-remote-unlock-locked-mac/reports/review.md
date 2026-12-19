@@ -66,3 +66,5 @@ The [integrated verification](./bridge-ca09a7c24c.log) at `ca09a7c24c79f7f16176b
 ### CI on the bridge
 
 The [first server attempt](https://github.com/anton-abyzov/persi/actions/runs/50451140910/job/155670706168) timed out inside an unrelated headless Chrome test. The HTML renderer and test runner have no changes in the diff. GitHub declined the [initial retry](./server-1875-attempt-1.log) while the workflow was running. A green rerun is required before merge.
+
+I ran the [timed-out test in isolation](./1875-html-4a1e67bfa0.log) through the checks service at the reviewed `4a1e67bfa0` commit on macOS. It passed in 333 ms with Chrome Headless Shell build 1223, the same browser build as CI. The name filter excluded 18 other tests. The Linux CI rerun remains required. The server 3 job was still active when GitHub declined the retry.
