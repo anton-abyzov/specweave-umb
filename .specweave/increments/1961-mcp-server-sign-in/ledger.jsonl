@@ -6,3 +6,4 @@
 {"t":"T-02","e":"done","by":"codex@mac","at":"2026-12-19T05:20:36.246Z","evidence":"969b81e91. The connection guide matches the checked list workflow. NativeConnectionsPanel.test.tsx passed, and all changed files passed formatting.\nHEAD 20bd7f20c","line":"Updated the connection guide and setup instructions","link":"https://github.com/anton-abyzov/persi/pull/1870"}
 {"t":"T-03","e":"claim","by":"codex@mac","at":"2026-12-19T05:24:20.590Z","line":"Checking the permission change during sign-in"}
 {"t":"T-03","e":"done","by":"codex@mac","at":"2026-12-19T05:25:14.951Z","evidence":"55eaba648. Permission-loss test failed before the change. 74/74 focused tests now pass. The card closes and drops the unsent address. Lint, formatting, test signal and whitespace passed.\nHEAD 20bd7f20c"}
+{"t":"T-04","e":"claim","by":"codex@mac","at":"2026-12-19T05:34:09.486Z","line":"Updating all eight translations of the sign-in help"}
