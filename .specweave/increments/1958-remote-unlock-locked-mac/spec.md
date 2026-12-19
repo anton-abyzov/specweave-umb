@@ -211,3 +211,7 @@ Rejected: a root daemon or LoginWindow agent (separate privileged product, out o
 ### T-21 Keep the session history and device removal behavior from the prior release
 - AC: AC-69, AC-75, AC-78 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenShareSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenShareSettings.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/DeviceName.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/ScreenShareSettings.test.tsx apps/web/src/components/devices/DeviceName.test.tsx
 **Dependencies**: T-08
+
+### T-22 Check the sealed marker through both real server sockets and capture route logs
+- AC: AC-77 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/ScreenShareHttp.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/screenShare/ScreenShareHttp.test.ts
+**Dependencies**: T-07
