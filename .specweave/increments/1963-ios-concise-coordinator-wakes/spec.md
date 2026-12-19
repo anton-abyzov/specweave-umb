@@ -20,3 +20,6 @@ Preserve ambiguous human text and non-routine notices. No changes to stored reco
 ## Tasks
 ### T-01 Filter coordinator receipts and render notice links
 - AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/TranscriptMapper.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/CoordinatorReceipts.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/AppModel.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/TimelineDetail.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ChatView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/TranscriptRowView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/CoordinatorReceiptsTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter CoordinatorReceiptsTests
+
+### T-02 Exercise native coordinator layout on the CI iPhone
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/App/Tests/PhoneWidthLayoutTests.swift | Test: Run the existing iPhone width job and inspect its coordinator images.
