@@ -1,0 +1,12 @@
+{
+  "id": "1972-unify-persi-jarvis-entry-rename",
+  "uuid": "8fbef23c-882a-4622-aedd-044109ae8cf5",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T17:20:41.070Z",
+  "updated": "2026-12-19T17:20:41.070Z",
+  "lastActivity": "2026-12-19T17:20:41.070Z",
+  "title": "Unify Persi Jarvis entry and rename Action risk check",
+  "project": "specweave-umb"
+}
