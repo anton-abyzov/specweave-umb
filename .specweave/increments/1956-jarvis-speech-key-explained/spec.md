@@ -21,12 +21,12 @@ Out: the transport, GPT-Live voice and ChatGPT-plan voice (increment 1953); `Han
 
 ## Acceptance Criteria
 
-- [ ] AC-01: With OpenAI speech chosen and the model on a ChatGPT plan, the app says the plan keeps running the model, that OpenAI does not let a ChatGPT plan pay for transcription in other apps, and that the key is billed separately.
-- [ ] AC-02: With OpenAI speech chosen and no usable key, the app says speech stays on this Mac until a key is saved, and links to the OpenAI page where a key is made.
-- [ ] AC-03: With OpenAI speech chosen, the app says this choice only turns speech into text, that it is not a GPT-Live voice conversation, and that the model still decides and acts.
-- [ ] AC-04: When speech would be billed to the key saved for the model, the app says so before any audio is sent. No key is used for speech without that line showing.
-- [ ] AC-05: Nothing changes for a person on "On this Mac": no new text shows.
-- [ ] AC-06: The same explanation shows in the setup window's voice step and in Settings > Persi Jarvis, from one source.
+- [x] AC-01: With OpenAI speech chosen and the model on a ChatGPT plan, the app says the plan keeps running the model, that OpenAI does not let a ChatGPT plan pay for transcription in other apps, and that the key is billed separately.
+- [x] AC-02: With OpenAI speech chosen and no usable key, the app says speech stays on this Mac until a key is saved, and links to the OpenAI page where a key is made.
+- [x] AC-03: With OpenAI speech chosen, the app says this choice only turns speech into text, that it is not a GPT-Live voice conversation, and that the model still decides and acts.
+- [x] AC-04: When speech would be billed to the key saved for the model, the app says so before any audio is sent. No key is used for speech without that line showing.
+- [x] AC-05: Nothing changes for a person on "On this Mac": no new text shows.
+- [x] AC-06: The same explanation shows in the setup window's voice step and in Settings > Persi Jarvis, from one source.
 
 ## Approach
 
