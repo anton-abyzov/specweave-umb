@@ -43,3 +43,13 @@ The Copilot High run reached its monthly quota. The Antigravity follow-up review
 The [regression run before the correction](./viewer-before.log) reproduced the incorrect progress, validation alert and connection error. The [focused repeat](./task-T-28.txt) passed all 45 checks. The integrated PR includes these changes in its review scope.
 
 The [verification copy at `6e92382bfb`](./viewer-6e92382bfb.log) passed 757 tests across 57 files. The web typecheck exited 0 with no new diagnostics.
+
+## Merges to main
+
+### Native helper and contracts
+
+On December 19, 2026, [#1873](https://github.com/anton-abyzov/persi/pull/1873) merged at [`845c4317c5b4e9a05003562f9efdc77540cb18e4`](https://github.com/anton-abyzov/persi/commit/845c4317c5b4e9a05003562f9efdc77540cb18e4). Git confirms two parents, `786c2777c0549ceb9f2181248d2fc406e7292fe0` and the reviewed `3b6daa5abbf59dd9146370bfc4f101940029e951`. I verified that the merge reached `origin/main`.
+
+GitHub reported 20 passed and 8 skipped checks, including a successful [PR Gate](https://github.com/anton-abyzov/persi/actions/runs/50450639494/job/155672780643). The [macOS job](https://github.com/anton-abyzov/persi/actions/runs/50450639429/job/155667740669) built the helper for the runner architecture and reported `gate tests: 760 of 760 passed`. The Intel link and packaged helper still need release evidence.
+
+I retargeted [#1874](https://github.com/anton-abyzov/persi/pull/1874) to `main`. Its reviewed commit stayed at `7389dfbf4a46440d356e4728271386c2d76e465d` and its diff still covers the same ten files.
