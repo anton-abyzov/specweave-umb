@@ -1,0 +1,15 @@
+{
+  "id": "1955-jarvis-m3-test-fixes",
+  "uuid": "2e2ec869-eaa5-4365-b47d-15a13a1670e5",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-19T03:06:31.064Z",
+  "updated": "2026-12-19T03:06:31.064Z",
+  "lastActivity": "2026-12-19T03:06:31.064Z",
+  "title": "Persi Jarvis: fix the ten problems from the M3 test",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
