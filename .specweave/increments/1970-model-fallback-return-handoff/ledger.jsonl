@@ -4,3 +4,4 @@
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:18:08.050Z","line":"Reproducing priority and idle recovery failures"}
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:20:22.071Z","line":"Expose the preferred eligible entry on a capacity skip"}
 {"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:24:58.788Z","line":"Exercise recovery after a failed fallback with a current usage window"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:26:56.903Z","line":"Carry executed work across a cold model return"}
