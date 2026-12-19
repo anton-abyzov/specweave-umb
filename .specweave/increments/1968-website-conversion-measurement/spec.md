@@ -32,4 +32,4 @@ Use bounded event labels and existing infrastructure. Test with headless navigat
 - AC: AC-01 | Files: repositories/anton-abyzov/persi-site/src/, repositories/anton-abyzov/persi-site/tests/ | Test: npm test -- tests/measurement.test.ts
 
 ### T-02 Verify site delivery and reporting
-- AC: AC-02 | Files: .specweave/increments/1968-website-conversion-measurement/reports/ | Test: Headless site probes and read-only reporting checks
+- AC: AC-02 | Files: .specweave/increments/1968-website-conversion-measurement/reports/, repositories/anton-abyzov/vskill-platform/src/app/layout.tsx, repositories/anton-abyzov/specweave/docs-site/src/pages/privacy.md | Test: Headless site probes and read-only reporting checks
