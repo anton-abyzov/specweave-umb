@@ -8,5 +8,6 @@
   "updated": "2026-12-19T19:14:19.739Z",
   "lastActivity": "2026-12-19T19:14:19.739Z",
   "title": "Keep coordinator chatter out of Concise on desktop and mobile",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
