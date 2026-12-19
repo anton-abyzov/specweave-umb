@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P2",
   "created": "2026-12-04T17:41:24.317Z",
-  "updated": "2026-12-19T20:22:29.815Z",
-  "lastActivity": "2026-12-19T20:22:29.815Z",
+  "updated": "2026-12-19T20:28:26.916Z",
+  "lastActivity": "2026-12-19T20:28:26.916Z",
   "title": "Per-tool sign-in, connector overlap, phrases and release moved out of 1559",
   "project": "specweave-umb",
   "repositories": [

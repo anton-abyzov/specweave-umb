@@ -45,3 +45,6 @@ Re-run each criterion's original check from 1559 on current main, fix what fails
 
 ### T-04 Document the two checks and the per-tool instructions
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/docs/connections-library.md, repositories/anton-abyzov/specwithcode/docs/user/using-the-app.md, repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md | Test: run the documented MCP server check and compare the labels and machine scope with the rendered UI.
+
+### T-05 Account for the server-only HMAC import in the Effect typecheck
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/connections/McpEndpoint.ts | Test: run connector discovery, account and add tests, check the import against the existing MCP HMAC pattern and require the CI typecheck to pass without expanding its baseline.
