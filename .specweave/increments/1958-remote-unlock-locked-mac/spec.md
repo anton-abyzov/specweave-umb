@@ -219,3 +219,7 @@ Rejected: a root daemon or LoginWindow agent (separate privileged product, out o
 ### T-23 Protect receipt and telemetry callbacks during lock transitions
 - AC: AC-77, AC-78 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewerRun.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewerMeasure.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewerMeasure.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareClient.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/screenViewerMeasure.logic.test.ts apps/web/src/components/screenShare/screenShareClient.test.ts
 **Dependencies**: T-09
+
+### T-24 Check the first click after a lock transition and the result deadline
+- AC: AC-59, AC-61, AC-62, AC-72 | Files: repositories/anton-abyzov/specwithcode/native/screen-control/Gate.swift, repositories/anton-abyzov/specwithcode/native/screen-control/GateTests.swift, repositories/anton-abyzov/specwithcode/native/screen-control/main.swift, repositories/anton-abyzov/specwithcode/native/screen-control/Unlock.swift | Test: cd repositories/anton-abyzov/specwithcode && bash native/screen-control/test.sh
+**Dependencies**: T-04
