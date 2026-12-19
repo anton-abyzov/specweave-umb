@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-19T17:18:36.322Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-19T17:18:36.324Z","note":"session 01a28f4d-24c3-7bc0-9923-10c70249b201"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:18:36.325Z","line":"Building and checking the two npm packages"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:22:16.282Z","line":"Updating npm install and release instructions"}

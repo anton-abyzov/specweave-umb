@@ -37,7 +37,7 @@ Package the verified release archive with distinct command sets. Check both inst
 
 ## Review
 
-- Reviewer: Project Review track
+- Reviewer: cross-family
 - Depth: deep
 - Required: yes
 
@@ -47,7 +47,7 @@ Package the verified release archive with distinct command sets. Check both inst
 - AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-package.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-package.test.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-release.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-release.test.mjs, repositories/anton-abyzov/specwithcode/.github/workflows/release-npm.yml, repositories/anton-abyzov/specwithcode/scripts/release/release_train.py, repositories/anton-abyzov/specwithcode/scripts/release/test-release-train.py, .specweave/increments/1971-persi-npm-package-migration/reports/checks.md | Test: cd repositories/anton-abyzov/specwithcode && node --test scripts/studio-fleet/npm-package.test.mjs scripts/studio-fleet/npm-release.test.mjs && python3 -B scripts/release/test-release-train.py && bash scripts/release/release-self-test.sh
 
 ### T-02 Update installation and operator guidance
-- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/docs/user/add-a-machine.md, repositories/anton-abyzov/specwithcode/docs/user/background-service.md, repositories/anton-abyzov/specwithcode/docs/user/install.md, repositories/anton-abyzov/specwithcode/docs/user/updating.md, repositories/anton-abyzov/specwithcode/docs/studio/release-train.md, repositories/anton-abyzov/specwithcode/docs/studio/releasing.md | Test: cd repositories/anton-abyzov/specwithcode && git grep -q 'npm i -g persi' docs/user/install.md && ! git grep -iE 'npm (install|i) .*specwithcode' -- 'README*' docs
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/docs/user/add-a-machine.md, repositories/anton-abyzov/specwithcode/docs/user/background-service.md, repositories/anton-abyzov/specwithcode/docs/user/install.md, repositories/anton-abyzov/specwithcode/docs/user/updating.md, repositories/anton-abyzov/specwithcode/docs/studio/release-train.md, repositories/anton-abyzov/specwithcode/docs/studio/releasing.md, repositories/anton-abyzov/specwithcode/docs/operations/release.md | Test: cd repositories/anton-abyzov/specwithcode && git grep -q 'npm i -g persi' docs/user/install.md && ! git grep -iE 'npm (install|i) .*specwithcode' -- 'README*' docs
 
 ### T-03 Verify trusted publication and a clean public install
 - AC: AC-05 | Files: .specweave/increments/1971-persi-npm-package-migration/reports/publication.md | Test: npm view persi version dist-tags.latest bin
