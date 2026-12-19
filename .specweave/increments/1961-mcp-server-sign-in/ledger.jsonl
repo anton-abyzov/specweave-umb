@@ -14,3 +14,4 @@
 {"t":"T-06","e":"done","by":"codex@mac","at":"2026-12-19T05:39:11.424Z","evidence":"99d96764b. Mixed transport label test failed before the change. 479/479 focused tests passed. Headless list and comparison showed sign-in only on the eligible tool. Formatting, test signal, lint and whitespace passed.\nHEAD 653f3c3d6"}
 {"t":"T-07","e":"claim","by":"codex@mac","at":"2026-12-19T05:41:41.206Z","line":"Guarding server rows while discovery is unavailable"}
 {"t":"T-07","e":"done","by":"codex@mac","at":"2026-12-19T05:42:35.789Z","evidence":"d930e9bad. Confirmed project settings failure, then reproduced reads while offline and denied. All 530 tests in nine focused suites passed, including all 51 project settings tests. Lint, formatting and test signal passed.\nHEAD 653f3c3d6"}
+{"t":"T-08","e":"claim","by":"codex@mac","at":"2026-12-19T05:55:40.390Z","line":"Bringing the sign-in card and Open link into view after a click"}

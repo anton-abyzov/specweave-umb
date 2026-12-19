@@ -52,3 +52,6 @@ Share the sign-in hook and results across the list and matrix. Limit a row check
 
 ### T-07 Keep cached connections out of sign-in while discovery is disabled
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/NativeConnectionsPanel.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/NativeConnectionsPanel.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/connections/NativeConnectionsPanel.test.tsx apps/web/src/components/studio/ProjectWorkspaceSettings.test.tsx
+
+### T-08 Reveal the approval card after a sign-in click in either view
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/McpSignIn.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/McpSignIn.test.tsx, repositories/anton-abyzov/specwithcode/docs/connections-library.md | Test: cd repositories/anton-abyzov/specwithcode/ && node node_modules/vite-plus/bin/vp test run apps/web/src/components/connections/McpSignIn.test.tsx
