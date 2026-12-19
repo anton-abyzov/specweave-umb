@@ -1,3 +1,5 @@
 {"t":"*","e":"status","by":"codex-1980-m5","at":"2026-12-19T20:26:16.738Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex-1980-m5","at":"2026-12-19T20:26:16.755Z","note":"session 01a28ff8-bb11-7d72-9c8f-69e39171d47d"}
 {"t":"T-01","e":"claim","by":"codex-1980-m5","at":"2026-12-19T20:26:16.767Z","line":"Check provider behavior and preserve MCP servers in chat"}
+{"t":"T-01","e":"done","by":"codex-1980-m5","at":"2026-12-19T20:29:33.253Z","evidence":"9f29627bdd. 100 tests passed across six suites. /Users/anton/.specwithcode/m4/scratch/2026-12-19-1980-mcp/provider.log\nHEAD ac9ad1e5b","line":"Preserved user servers on Antigravity and Cursor and scoped Gemini trust to project roots"}
+{"t":"T-02","e":"claim","by":"codex-1980-m5","at":"2026-12-19T20:29:39.071Z","line":"Use current Antigravity paths and explain availability in Integrations"}
