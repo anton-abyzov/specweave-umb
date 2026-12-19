@@ -11,3 +11,8 @@
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-19T17:20:21.918Z","note":"session 01a26b69-973e-7852-bb7c-027f6ceca3a1"}
 {"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:20:21.920Z"}
 {"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:20:23.429Z"}
+{"t":"T-07","e":"block","by":"codex@antonm5axproled","at":"2026-12-19T17:23:33.078Z","note":"The npm maintainer needs to sign in on M5 before deprecation can be verified."}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-19T17:25:07.269Z","note":"review by gemini-4-neon (google) at 140088becdc9: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-08","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:26:16.225Z"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-19T17:26:31.491Z","evidence":"PR 12 merged as 366f194. Node 22 CI passed and all five Worker tests passed. Production dpl_EiGeKATcBa6YsYdUzDz2DRuxnmCa passed 13 HTTP checks plus three end-to-end checks including www, bench, query removal, non-forwarded POST and API 410. The hosted endpoint README anchor and source are public.\nHEAD 281ab6723","link":"https://github.com/anton-abyzov/anymodel/pull/12"}
+{"t":"T-08","e":"done","by":"codex@antonm5axproled","at":"2026-12-19T17:26:45.229Z","evidence":"Verified PUBLIC and archived on main 366f194, homepage https://persi.dev/, no open issues or PRs, README and API notice anchor still public after archival. Node 22 main check passed at https://github.com/anton-abyzov/anymodel/actions/runs/50517149788/job/155874109752.\nHEAD 281ab6723","link":"https://github.com/anton-abyzov/anymodel"}
