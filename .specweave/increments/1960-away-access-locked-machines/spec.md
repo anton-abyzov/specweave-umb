@@ -6,32 +6,36 @@ SpecWeave moved this increment from `1957-away-access-locked-machines` on Decemb
 
 Anton will be away for 11 to 12 days. He wants to see and control m1 (MacBook Pro, macOS 27.3) and linux-mini (Ubuntu 26.04.1, GNOME 50.1 Wayland) from M5, including while they are locked, and to sign in only in ways the OS itself provides.
 
-Persi cannot do this today. All code facts below are from app `origin/main` `07e988ce62`, December 18, 2026.
+The original baseline is app `07e988ce62`, December 18, 2026. The local evidence in `reports/measurements.md` covers the Connect checks against `57ce9c9102` and the limits on the evidence.
 
-- **m1 locked:** Persi's viewer shows the "m1 is locked" placard and disables Request control. That is 1490 D-02 working as designed: Persi never sends the lock screen and never unlocks. Only a person at m1 brings the picture back. See `apps/desktop/src/screenShare/screenShareSession.logic.ts:985-993`, `native/screen-control/Gate.swift:61-80`, and the screenshot the coordinator attached on December 18, 2026.
+- **m1 locked.** The installed viewer in the December 18 screenshot showed the old 1490 D-02 placard and disabled Request control. Increment 1958 now owns the change to D-02 for an already signed-in, locked Mac. Its m1 probe established that macOS could provide lock-screen pixels and accept test input. It did not prove a full sign-in from M5, restart recovery or a released feature.
 - **m1 restart or app quit:**
   - FileVault is on and automatic login is off.
   - Persi's screen host lives in the Electron app, and the app is not a login item.
-  - So a restart, a crash or an update-on-quit ends viewing until someone signs in at m1.
-  - macOS updates install by themselves. The December 16 reboot followed the 27.3 install. Two later reboots, on December 16 and December 17, have no visible cause.
+  - Quitting the app stops its screen host until it runs again. A restart also stops access through Persi until someone unlocks the startup disk and signs in.
+  - An automatic macOS update and confirmed manual restarts both occurred. A restart left the machine at FileVault overnight. The local report records the timeline and the limits on attribution.
 - **m1 time limits:**
-  - A Persi view over Connect ends when the viewer's 1-hour DPoP session expires, between 1 and 60 minutes after it opens. The socket races `expiresAtMs` (`apps/server/src/screenShare/ScreenShareHttp.ts:219,396-400`), and `DPOP_SESSION_TTL` is 1 hour (`apps/server/src/auth/EnvironmentAuthPolicy.ts:17`). So the 2-hour cap is never reached over Connect.
+  - The host advertises a 2-hour maximum. The screen socket also ends at its own session expiry (`apps/server/src/screenShare/ScreenShareHttp.ts:219,396-400`). For a normal 1-hour DPoP session (`apps/server/src/auth/EnvironmentAuthPolicy.ts:17`), the remaining time may be less than an hour. This is a code finding. No timed live run has established the exact cutoff.
   - View and control grants end 30 days after their last use.
-  - The M5 Connect sign-in lasts a fixed 7 days.
+  - The Connect client expects a 7-day account sign-in. “Sign in again now” keeps the saved machines on renewal to the same account. An ordinary early sign-out removes them. The panel must show the earlier applicable end time and let the owner start a fresh authenticated session.
 - **linux-mini:**
   - Persi has no Linux host (`SCREEN_SHARE_SUPPORTED_PLATFORMS = ["darwin"]`).
   - Its screen never locks, but after any reboot it waits at GDM with nobody logged in.
   - A reboot has been pending since December 10.
 
-Both OSes ship a supported route to their own lock and login screens: Apple Screen Sharing and GNOME Remote Login. Both ask for the password in the OS's own UI, and Persi reaches neither.
+[Apple Screen Sharing](https://support.apple.com/guide/mac-help/share-the-screen-of-another-mac-mh14066/mac) and [GNOME Remote Login](https://ubuntu.com/desktop/docs/en/latest/how-to/share-your-desktop-remotely/) provide OS sign-in interfaces. Neither proposed path through Persi has been proved on these machines.
 
-Evidence, all in this increment's `reports/` folder:
-- `machine-facts.md`: both machines, read-only, December 19.
-- `research-design.md`: OS facilities and current Persi behavior, with sources.
+Local evidence stays in this increment’s `reports/` folder.
+- `machine-facts.md`: both machine checks and the restart follow-up.
+- `research-design.md`: original OS research. Where renewal or restart advice differs, use the later `measurements.md` and `before-travel.md`.
 - `critique.md`: completeness gaps.
 - `reviews/review-gemini-4-neon-1.md` to `-4.md`: design review rounds 1 to 4, each "fix first". All findings are folded in below.
 
 ## Scope
+
+**Implementation boundary, December 19, 2026.** The owner card describes the previous Mac lock rule. Its first question overstates the restriction on a locked Mac. This increment does not reopen 1958 D-19 or implement another Persi unlock flow. It owns the travel window, authenticated reconnects, readiness, the Linux proposal and both trip checks. The Apple Screen Sharing bridge below remains a separate proposal pending the card. A decision about 1958 does not enable that bridge or grant access here.
+
+The PR breakdown and native criteria below describe the reviewed proposal. T-01 must reconcile the selected routes before implementation. Reuse 1958 for the ordinary Mac viewer. Keep this task's OS-only sign-in boundary. Never collect a password in this feature, relay an automatic unlock or treat a sliding control grant as a fixed travel expiry. Before claiming shared files, integrate the reviewed 1958 work or agree the file split with its owner. The overlap includes the screen-share contracts, host, store, IPC, HTTP, guard test, viewer, settings and docs.
 
 **In:**
 - "Sign in remotely" (native access): an owner-only, opt-in, expiring Persi pipe from the Persi panel on M5 to one fixed OS service:
@@ -40,14 +44,14 @@ Evidence, all in this increment's `reports/` folder:
 - Grants created at the machine, fresh authentication for every open, end conditions, revocation and an audit log.
 - Re-locking m1 after each session.
 - Pausing agent screen access on the target during a session.
-- Fixing the 1-hour DPoP cut so that a Connect socket, a Persi view included, runs up to its 2-hour cap.
+- Showing the effective session deadline and requiring fresh authentication on reopen. Keep existing expiry enforcement unless the owner explicitly approves an authentication change.
 - A read-only readiness card per machine.
 - Docs.
 - Validation on the real m1 and linux-mini.
 - A before-travel checklist that the owner carries out at each machine.
 
 **Out:**
-- Persi drawing or typing into a lock screen or login window (Option A: a pre-login agent plus an Apple entitlement). That reverses D-02 and cannot be built before travel.
+- Implementing a Mac lock-screen input path here. The lock of a signed-in session belongs to 1958. No pre-login agent or privileged helper.
 - Any FileVault or LUKS unlock, automatic unlock or automatic login.
 - Turning on an OS service remotely.
 - A Persi-owned VNC or RDP client: it would have to handle the account password.
@@ -85,24 +89,24 @@ Evidence, all in this increment's `reports/` folder:
 
   A native session is its own session kind. It does not touch `screenShareSession.logic.ts`, and a Persi view of the same machine may run beside it.
 
-  With a live grant, Persi's Locked placard offers "Sign in with Screen Sharing" (m1) or "Sign in with Remote Login" (linux-mini), which starts this flow. linux-mini has no Persi view, so its entry point is its row in Persi Settings > Machines. Without a grant, the placard and the row are unchanged.
+  For a selected OS route, show the corresponding action only with a live grant and advertised support. On linux-mini use the machine row in the Shared Desktop panel, since Linux has no Persi view. Preserve 1958's lock panel on m1. A missing grant offers no native action.
 - [ ] AC-04: The pipe carries only sealed records over the existing guarded screen-share sockets, through the managed tunnel, with no TURN.
   - Within one native session it carries sequential TCP streams, one at a time: 1 on macOS, and up to 4 on Linux for GNOME Remote Login's 3-connection server redirection. A session with no open stream for 15 s ends, so closing Screen Sharing.app or Windows App ends it.
   - Flow control is end to end, by credit: each side grants the other a window of at most 256 KiB, and a sender stops reading its TCP socket when its credit runs out. The relay never holds more than the windows, far below its 8 MiB limit.
   - Its code imports no logger and writes no file.
-  - No Persi screen has a field for an OS password.
+  - This feature adds no Persi field for an OS password. The OS client handles sign-in.
 
   End bounds:
 
   | End | Bound |
   |---|---|
   | Stop, revoke, grant expiry, sharing off | 2 s |
-  | Device removal | 5 s, the existing device-trust check |
+  | Device removal | Target 5 s. Measure the full close. A 5 s polling interval alone does not prove this bound. |
   | OS viewer closed (no open stream) | 15 s |
   | Panel quiet or host-link loss | 120 s |
   | Session cap | 2 h |
 
-  Every Connect screen-share socket on a DPoP session, Persi views included, runs until revoke, device refusal or the 2-hour cap. A socket on a browser-cookie session still ends at its expiry. There is no automatic reconnect, and every new open needs a new Touch ID.
+  End at the earliest of grant expiry, session expiry, revocation, loss of trust, inactivity and the 2-hour cap. Cookie and DPoP expiry still apply. No automatic reconnect. Every open requires fresh authentication and a new Touch ID check on M5. The displayed deadline must never promise more time than the server can provide.
 - [ ] AC-05: On macOS, every native-session end leaves m1's console locked within 5 s. The Persi server enforces this, so it works even if the Persi app is gone:
   - It runs `pmset displaysleepnow`.
   - It confirms `CGSSessionScreenIsLocked`.
@@ -112,20 +116,20 @@ Evidence, all in this increment's `reports/` folder:
 
   M5 likewise refuses Persi computer use and agent screenshots while one of its native sessions is open, so an agent on M5 cannot capture the remote desktop through Persi. An open is refused while Ask Persi live control is running on M5 (`liveControlGate`), and asking for live control during a native session is refused.
 
-  On M5, the bridge listens on a fixed loopback port for that target. The port is open only while the session lives. It accepts one connection at a time, and only from a process that passes Apple's designated requirement for Screen Sharing or Microsoft's for Windows App. It finds the peer with `lsof` and checks it with `codesign --verify -R`, both measured in T-10.
-- [ ] AC-07: The viewer can revoke the grant. The target then deletes it, ends the session and records the revoke.
+  On M5 the bridge listens only on loopback, on a fixed port for that target, only while the session lives. It accepts one connection at a time from the approved OS client. T-10 must prove which process owns the live connection and verify its signing identity. Reject ambiguous, changed or unverifiable peers before forwarding any data. A signature check on a file alone is insufficient.
+- [ ] AC-07: The owner can revoke a travel grant at the target or from the approved viewer panel. The target deletes it, ends any session using it and records the revoke. An offline viewer shows a pending revoke until the target confirms it.
 
   Both ends keep an audit of open, end, device, duration, bytes each way and end reason, with no content, within the 500-entry cap.
 - [ ] AC-08: A read-only readiness card per machine changes no setting and lists every gap as a step starting "On <machine>: ...". It shows:
-  - the OS and Persi versions, and whether every Persi updater is paused (app and service updater);
+  - the OS and Persi versions, plus the app and service updater state;
   - whether the OS service answers on loopback;
   - sleep on AC, lid and battery;
   - FileVault or LUKS;
   - automatic macOS updates;
   - a pending reboot;
   - time left on the grant and on M5's sign-in;
-  - on Linux: linger, greeter suspend, port negotiation off, whether 3389 is firewalled to loopback, whether `sudo -n true` fails, and network at the greeter;
-  - every OS-native path reachable outside Persi (m1's 5900 and 22 over Tailscale today), labeled "not governed by Persi expiry".
+  - on Linux, linger, greeter suspend, port negotiation, loopback restrictions and network at the greeter. Report unknown where the service lacks visibility. Never invoke `sudo` as a readiness probe.
+  - known OS-native routes outside Persi, labeled "not governed by Persi expiry". Report unknown for routes that have not been verified.
 
 ## Approach
 
@@ -165,29 +169,29 @@ The readiness card, the docs and the before-travel checklist all say so.
 - **Target on Linux.** The native host runs in the Persi server, a lingering systemd user unit. linux-mini stays logged out at GDM, so no desktop app runs there. The sharing switch is the grant file (owner-owned, 0600) plus Remote Login being enabled. The server deletes the file on revoke.
 - **Sockets and routes.** Native records ride the existing guarded host and view sockets. The session kind (`view` or `native`) travels in the signed knock and in the host's `open` message, because `ScreenShareHttp.ts:365` admits the viewer before any hello. The relay admits a native session without a Persi view host on Linux, and beside a Persi view on macOS. `ScreenShareHost.ts` routes a native `open` to the new module, never to `screenShareSession.logic.ts`. No HTTP route is added, and `apps/server/src/server.ts` (1,999 lines) is not edited. The new session kind lives in new modules. `screenShareSession.logic.ts` (1,729 lines) is not edited.
 - **Server modules.** Every server-side native module lives in `apps/server/src/screenShare/native/`, behind one barrel that `ScreenShareHttp.ts` and `ScreenShareRelay.ts` import statically. There is no side-effect registration. That keeps `noAgentPath.test.ts:121-163` true: nothing outside `screenShare/` names the relay. The guard test's exact lists gain four named exceptions, and nothing else: `apps/server/src/nativeAccess/LinuxGrantFile.ts`, `apps/server/src/cli/nativeAccess.ts`, `apps/server/src/binCli.ts` (which registers that CLI), and `apps/server/src/environment/ServerEnvironment.ts` (the capability flag). None of them imports the relay.
-- **Shared session flag.** A neutral module holds the "native session active" flag that the computer-use gates read. `screenShareImports.test.ts:20-27` forbids screen-share code from importing computer use, and a neutral module keeps that rule.
-- **DPoP fix.** For DPoP sessions, `ScreenShareHttp.ts` replaces the expiry race with the existing revoke and device-trust watch (`apps/server/src/auth/EnvironmentAuth.ts:1775-1789`), bounded by `SCREEN_SHARE_SESSION_MAX_MS`. This also fixes today's Persi views over Connect.
+- **Shared session flag.** A neutral module holds the set of active native sessions that the computer-use gates read. `screenShareImports.test.ts:20-27` forbids screen-share code from importing computer use, and a neutral module keeps that rule.
+- **Session lifetime.** Retain both the explicit expiry timer in `ScreenShareHttp.ts` and the revoke and device-trust watch in `EnvironmentAuth.ts`. A 2-hour cap is an upper bound. Reopening goes through the panel and all AC-03 checks. Extending a socket beyond a credential's expiry is outside the current authorization.
 - **Re-lock on m1.** `pmset displaysleepnow` combined with the "require password immediately" setting. `PreventUserIdleDisplaySleep` does not block an explicit display sleep. There is no synthetic lock shortcut and no private `SACLockScreenImmediate`. Before coding, measure on m1 with a Persi view open, and record that a Screen Sharing disconnect does not wake the display.
-- **Remote Login on linux-mini.** It listens on every interface (`[::]:3389`), and port negotiation is on by default. Before travel (owner, at linux-mini), run `grdctl --system rdp set-port 3389` and `grdctl --system rdp disable-port-negotiation`, and firewall 3389 to loopback. The fallback then runs through SSH over Tailscale: `ssh -L 53389:127.0.0.1:3389 linux-mini`. SSH keys govern that route.
+- **Remote Login on linux-mini.** Keep it off pending the owner's decision. Require a local review of the existing firewall and an explicit plan to restrict the fixed RDP port to loopback before enabling the service. Preserve existing management connections. No generic firewall change, new forwarding route or ungoverned fallback is part of this plan. Reject an unverified configuration.
 - **Windows App.** The bridge launches it with a temporary `.rdp` file: `full address:s:127.0.0.1:<port>`, and server redirection kept on the same address. The owner accepts the certificate once, after comparing its SHA-256 fingerprint with the one read at linux-mini.
 
 ### Order and PRs
 
-**First, before any code:** T-10 measurements on m1 and linux-mini. Their results can change the wire format.
+**Before implementation.** Resolve the existing card in T-01. The real-client and host checks in T-10 gate the applicable routes. The wire format depends on those measurements. The following split is conditional on the choices and needs review again if changed.
 
-**PR 1, core plus macOS:** T-02 contracts, T-03 pipe core, T-04 sockets and DPoP fix, T-05 macOS host and re-lock, T-06 computer-use gates, T-07 M5 bridge, T-08 web panel, T-09 web readiness and the linux-mini row (shown only once a machine reports the Linux capability), T-11 docs, then T-12 validation on m1.
+**PR 1, core plus macOS:** T-02 contracts, T-03 pipe core, T-04 sockets and expiry enforcement, T-05 macOS host and re-lock, T-06 computer-use gates, T-07 M5 bridge, T-08 web panel, T-09 web readiness and the linux-mini row (shown only once a machine reports the Linux capability), T-11 docs, then T-12 validation on m1.
 
 **PR 2, Linux:** T-13 Linux host, grant CLI and capability flag, T-14 Linux readiness, then T-15 validation on linux-mini.
 
-m1 goes first, because its host, grants and relay already exist.
+The m1 scope depends on 1958 and the owner's decision about a separate OS client. Do not make Linux wait on a second Mac implementation that the owner has not selected.
 
-T-04, T-05, T-13 and T-14 all edit `screenShare/native/index.ts`, so they run in that order and never in parallel. T-04 writes typed stubs, and each later task swaps its stub for a static import. T-02 adds the Linux capability flag to `packages/contracts/src/environment.ts` in PR 1, so T-09 compiles before the Linux host exists.
+T-04, T-05, T-13 and T-14 share `screenShare/native/index.ts`. Serialize edits to it. After T-04, work only on selected routes. If both are selected, finish T-05 before T-13. T-04 writes typed stubs, and each later task swaps its stub for a static import. T-02 adds the Linux capability flag to `packages/contracts/src/environment.ts` in PR 1, so T-09 compiles before the Linux host exists.
 
 ### Rejected
 
 | Option | Why |
 |---|---|
-| A: Persi draws the lock screen or login window | Reverses D-02. Needs a root pre-login agent and the `persistent-content-capture` entitlement. Keyboard input at the login window is unmeasured. 20 to 30 days. |
+| A second Mac unlock implementation here | 1958 owns the locked user session. A pre-boot login is a different problem and remains excluded. |
 | C: Linux portal host | GNOME closes portal sessions at lock and refuses new ones. |
 | D: third-party tools | No Persi expiry. Adds a vendor root agent. |
 | Per-open Secure Enclave signature in v1 | Needs `keychain-access-groups`, an application identifier and a provisioning profile (Apple TN3137). It also needs the `RunAsNode` fuse off, and the build flips no fuses (`git grep FuseV1Options` finds nothing). Moved to a follow-up. |
@@ -199,13 +203,13 @@ T-04, T-05, T-13 and T-14 all edit `screenShare/native/index.ts`, so they run in
 
 | Risk | Handling |
 |---|---|
-| Typing at the macOS lock screen over Screen Sharing works widely, but Apple does not document it. | Measured on m1. |
+| A reachable service does not prove sign-in works through it. | Require an owner test from M5. The 1958 probe did not use Apple Screen Sharing. |
 | Apple Screen Sharing (5900) and SSH (22) on m1 accept clients outside Persi: LAN and Tailscale. While they stay open, Persi's expiry and revoke contain nothing; this increment adds a governed, audited route, not containment. Turning the OS service off at m1 is the only hard stop. | D-21 decides. Shown on the readiness card. |
-| Under D-31, an owner-level process on linux-mini can write the grant file, and `anton` there appears to have passwordless sudo. | The before-travel checklist recommends removing passwordless sudo (live auth, owner at the machine). Readiness shows whether `sudo -n true` fails. |
-| The loopback peer check on M5 may need `proc_pidfdinfo` (public libproc). | If it proves unreliable, AC-06 falls back to the D-31 statement, and the review hears about it. |
+| A process running as the Linux user can write files that user owns. | Treat system privileges as unknown. Do not infer human presence from a sudo result or claim protection from same-user processes. |
+| The OS client may use another process for the connection. | Refuse the connection until T-10 establishes a reliable check. Do not drop AC-06. |
 | A relay or tunnel outage blocks new opens. A tunnel down for 5 minutes or longer may be reaped (`docs/internals/studio-connect.md:108-143`). | Validation includes a 6-minute outage. |
 | A power cut sleeps m1 after 1 minute on battery. linux-mini had 2 unclean stops in its last 4 boots, one lasting 36 hours. | D-32. |
-| Two unexplained m1 reboots on December 16 and 17. One more ends m1 access for the trip. | Before-travel check of the shutdown cause and panic logs, read-only. |
+| A confirmed restart or an automatic update can leave m1 at FileVault. | Keep disk protection on. Arrange local recovery before relying on m1. See the local report in `reports/machine-facts.md`. |
 
 **Effort:** 9 to 11 working days for PR 1, 4 to 6 for PR 2, and about 2 days of validation. These are estimates, not measurements. See D-25.
 
@@ -217,31 +221,31 @@ T-04, T-05, T-13 and T-14 all edit `screenShare/native/index.ts`, so they run in
 
 ### Defaulted (change any before sw-do)
 
-- D-20: m1 updates for the trip. Install every pending update at m1 before travel. Then turn off "Install macOS updates" until return, and keep Security Responses on. The owner does this at m1. Reversible.
+- D-20: Review updates locally before departure. Keep security and update settings unchanged. Plan any needed maintenance while someone is there to sign in again.
 - D-23: Grants are absolute and never extended by use. A grant ends on a date chosen at creation, at most 21 days ahead. For this trip it is created on departure day and ends the day after return. A 1-hour choice exists for tests. Reversible.
-- D-24: Same session rules as today's screen sharing: at most 2 hours, an end after 2 minutes of panel quiet, Touch ID per open, no automatic reconnect, one native session per machine, and 12 opens per device per 10 minutes. Reversible.
-- D-25: If PR 1 is not merged, released, installed on M5 and m1, and validated on m1 at least 3 days before departure, the trip goes without Persi native access, on the D-21 fallback. Reversible.
-- D-26: FileVault stays on. An unplanned m1 restart ends m1 access until return. Reversible.
+- D-24: The proposed upper bounds are 2 hours per open and 2 minutes of panel silence. Enforce earlier expiry. Require Touch ID per open, no automatic reconnect, one native session per machine and at most 12 opens per device per 10 minutes.
+- D-25: Assess each machine separately at least 3 days before departure. Without a released build and the required real checks, mark it unverified. No fallback is assumed.
+- D-26: FileVault stays on. Assume no Persi access after an m1 restart until someone locally signs in.
 - D-27: m1 stays on its adapter with the lid open. "Prevent automatic sleeping on power adapter when the display is off" is on. Lock settings are not changed. Reversible.
 - D-28: linux-mini's pending reboot happens before travel, at a time the owner picks, with no live thread bound there. `Automatic-Reboot` stays false. Reversible.
-- D-29: Every Persi updater is paused for the trip on M5, m1 and linux-mini, with all three on one version. That covers the app's auto-update and the service updater agent; m1 runs `com.specweave.studio.m1.updater` every 600 s. Today m1 has 1.3.6 and linux-mini has 1.3.8. Reversible.
+- D-29: Record the client, host and service versions for every real test. Recheck after a version change. Leave updaters alone. m1 reported 1.3.6 and linux-mini 1.3.8.
 - D-30: Design and code reviews go to Gemini 4 Neon on Copilot (High) first, then on Antigravity. Round 1 ran on Antigravity, because both Copilot accounts were at 100% until January 1, 2027. Reversible.
 - D-31: The trust model of `docs/studio/screen-sharing.md:397-402` holds. Owner-level programs are out of scope, and the OS sign-in is the hard gate. "No agent path" means no Persi route, tool or CLI. Reversible.
 - D-32: Power. The owner decides at home whether to put a UPS on the router, m1 and linux-mini, and sets linux-mini's firmware "power on after AC loss". Neither is required to ship. Reversible.
 
 ### Open (owner, on the card)
 
-- D-18: Amend D-02?
-  - Under the amendment, a session that Persi carries as a sealed byte pipe to the OS's own Screen Sharing or Remote Login may show the OS's own lock screen or login window, and the owner types his password into that OS UI.
-  - Persi's own viewer still never sends the lock screen.
+- D-18: Does the owner want a separate, expiring connection to OS clients through Persi? The card's wording about changing D-02 is obsolete for the existing Mac viewer. 1958 D-19 covers that case.
+  - If selected, the owner signs in only in the OS client's own UI. Keep this separate from a Persi screen view.
+  - No extra Mac bridge by default while 1958 is active.
   - Persi relays the OS protocol's bytes without parsing them, and never draws, logs or stores the password.
-  - Recommended: yes.
+  - Recommendation for m1 is to validate 1958 first. No grant or new service follows from that choice.
 - D-19: linux-mini route? Recommended: GNOME Remote Login, set up at linux-mini with a new credential and TLS certificate, port 3389 fixed, firewalled to loopback, and the local session logged out at GDM. The alternative is Desktop Sharing inside today's logged-in session, which is lost at the first reboot.
-- D-21: Keep the ungoverned paths for the trip? m1's Screen Sharing (5900) and SSH (22) are already reachable from M5 over Tailscale, outside Persi.
-  - This is an exception to "no indefinite session", not a way to meet it.
-  - There is no expiry, and m1 stays unlocked after a disconnect until it locks.
-  - Recommended: keep them as the trip fallback, lock m1 with Ctrl-Cmd-Q before disconnecting, and review after return.
-  - Alternatives: block 5900 and 22 on the tailnet once the Persi path is verified, or turn Screen Sharing off.
+- D-21: Existing direct OS routes operate outside Persi. Should the owner rely on them as a separate fallback for this trip?
+  - Such a connection cannot establish that a Persi session ends on time.
+  - Never assume the OS console is locked when the client disconnects.
+  - Leave the existing configuration unchanged pending the decision. These routes cannot satisfy a Persi expiry or revocation check.
+  - No policy or service changes without additional authorization.
 - D-22: Departure and return dates. They set the D-25 deadline.
 
 ## Review
@@ -250,73 +254,86 @@ T-04, T-05, T-13 and T-14 all edit `screenShare/native/index.ts`, so they run in
 - Depth: deep
 - Required: yes
 
-Design review history: 4 rounds on Gemini 4 Neon on Antigravity, December 19, 2026, at `f94a3f071`, `ef4a4cf9a`, `31d30c6c6` and `b13503000`. Findings went 11, then 9, then 5, then 2. Every finding is folded in. Round 4 left two task-file blockers and nothing else, and both are fixed at `fa5389378`. The app stopped automatic rounds after round 4. No high or critical design finding is open. Code review rounds run on each PR.
+Gemini 4 Neon on Antigravity reviewed `f94a3f071`, `ef4a4cf9a`, `31d30c6c6` and `b13503000`. The four rounds returned 11, 9, 5 and 2 findings. The last two file ownership fixes landed in `fa5389378`. These reviews covered the earlier proposal. Recheck the selected design after T-01. Each PR still requires review and green required CI.
 
 ## Validation plan
 
-Tests on m1 and linux-mini are scheduled with the owner. Before any lock, sleep, network, logout, update or reboot test on a machine, run `specweave-studio db query` and confirm that no thread is bound there and no agent turn is running. Never open the sqlite file. Viewer tests run from M5 on a phone hotspot, so the path goes through Connect and the tunnel, not the LAN. Timers are shortened only in unit tests, with the fake clock. Release builds have no test overrides.
+No test window has been booked yet. Coordinate with each machine owner before any live sign-in, lock, sleep, network, logout, update or reboot test. Before each disruptive action run `specweave-studio db query` on that machine and check for bound threads and active turns. Defer when there is any live work at risk. Never open the SQLite file. Use a separate viewer test network and record the actual route. Shorten timers only with the unit-test clock. Release builds have no test overrides.
 
 | Event | On the real machine | Simulated | Real time | Proof limit stated |
 |---|---|---|---|---|
-| Lock | m1 locked: placard in Persi's view; the native session shows Apple's lock screen; sign-in works | gate and placard tests | none | macOS 27.3 and Ubuntu 26.04.1 only |
+| Lock | m1 locked while signed in, through the selected path. Only the owner signs in. Record the client and build. | gate and locked-state tests | none | ordinary lock only, no pre-boot |
 | Resume | Persi's view returns within 5 s after sign-in. linux-mini: GDM, sign-in, redirection to the headless session, then disconnect and reconnect resumes it | redirection test with 3 sequential streams | none | per version |
-| Re-lock | m1 locked within 5 s after End, quiet, Wi-Fi loss, and the app killed mid-session; also with a Persi view open | session tests | none | the mechanism is named |
-| Expiry | a real 1-hour grant expires. A real 2-hour native session and a real 2-hour Persi view over Connect both end with `time_limit` | each end condition with a fake clock; the 21-day grant | 1 h, 2 h | the 21-day expiry is not watched in real time |
-| Revocation | revoke from M5 and measure the close; remove the grant at m1; remove M5 as a device from the phone and measure the close (lost-M5 runbook) | store and session tests | none | under D-31, an owner process could undo a Linux revoke |
-| Reconnect | End, then reopen: Touch ID again. Exceed 12 opens in 10 minutes on purpose | session tests | none | none |
-| Sign-in renewal | sign out and in on M5, then open with no prompt at m1 | none | none | the plan fails if the device key changes |
-| Sleep | m1 on AC, display off, lock on: reachable at 0, 12 and 24 h | none | 24 h | 12 days not proven; lid close not tested |
-| Network loss | M5 Wi-Fi toggle; m1 Wi-Fi off for 60 s; router off for 6 minutes (past the 5-minute tunnel reaper) | host-link tests | about 10 min | ISP outages not simulated |
+| Re-lock | Verify the chosen path after End, loss of contact and exit of a disposable test instance. Apply AC-05 only to the proposed native session. Use the 1958 policy for its own viewer. | session tests | measure elapsed time | no forced exit of live apps |
+| Expiry | Observe real grant expiry and a real session ending at its earliest deadline. Check the 2-hour cap separately when the shorter limits allow it. | fake-clock tests for every deadline and a 21-day grant | record actual times | no 12-day claim from a shortened test |
+| Revocation | Revoke a disposable travel grant on each end. Use only a separately approved test device for device removal. Confirm immediate refusal of subsequent opens. | store and session tests | measure close time | no changes to existing owner approvals |
+| Reconnect | End, then open again with fresh authentication. | check the 12-open rate limit with a fake clock | measure each open | no rate-limit test on the owner account |
+| Sign-in renewal | On M5 use “Sign in again now” for the same account, reopen from the panel, verify no new device approval is needed | machine retention on day 6 | none so far | no account was used in the simulation |
+| Sleep | m1 on AC, display off and console locked. Observe reachability at 0, 12 and 24 hours. | none | 24 h planned | this checks display sleep only. No 12-day inference. |
+| Network loss | Use an isolated test network and coordinate with the owners. Confirm reconnection after a short outage and one exceeding 5 minutes. Never disconnect a shared router or a live machine. | host-link tests | record actual outage | no general ISP guarantee |
 | Reboot | linux-mini: a real reboot, reachable with nobody logged in. m1: one restart, no access until login (stated limit) | none | about 10 min each | an unattended macOS update restart and a power outage are not proven |
 | Agent refusal | during a native session, computer use, live control and agent screenshots on the target are refused | gate tests | none | under D-31, owner processes outside Persi are not covered |
 
 ## Tasks
 
-`P` is `repositories/anton-abyzov/specwithcode`. Test commands run inside a checks copy, through `specweave-studio checks run -- <command>`.
+App paths start at the umbrella root. Run app tests in the verification copy through `specweave-studio checks run -- <command>`. The dependency list reflects the proposed routes. T-01 must update it if a route changes.
 
 ### T-01 Record the owner's answers and apply them
-- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08 | Files: .specweave/increments/1960-away-access-locked-machines/spec.md, .specweave/increments/1960-away-access-locked-machines/reports/before-travel.md | Test: specweave verify 1960-away-access-locked-machines
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08 | Files: .specweave/increments/1960-away-access-locked-machines/spec.md, .specweave/increments/1960-away-access-locked-machines/reports/before-travel.md, .specweave/increments/1960-away-access-locked-machines/reports/machine-facts.md | Test: specweave verify 1960-away-access-locked-machines
 
 ### T-02 Native access contracts: session kind, stream records, grants, end reasons, bridge IPC
-- AC: AC-02, AC-04 | Files: P/packages/contracts/src/nativeAccess.ts, P/packages/contracts/src/nativeAccess.test.ts, P/packages/contracts/src/nativeAccessIpc.ts, P/packages/contracts/src/index.ts, P/packages/contracts/src/screenShare.ts, P/packages/contracts/src/environment.ts | Test: cd P && npx vp test run packages/contracts/src/nativeAccess.test.ts
+- AC: AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/nativeAccess.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/nativeAccess.test.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/nativeAccessIpc.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/index.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShare.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/environment.ts | Test: cd repositories/anton-abyzov/specwithcode && npx vp test run packages/contracts/src/nativeAccess.test.ts
+**Dependencies**: T-01, T-10
 
 ### T-03 Sealed pipe core: sequential streams, backpressure, byte counts, end reasons, no logging
-- AC: AC-04, AC-06 | Files: P/packages/shared/src/nativePipe.ts, P/packages/shared/src/nativePipe.test.ts, P/packages/shared/src/nativeSessionFlag.ts, P/packages/shared/package.json | Test: cd P && npx vp test run packages/shared/src/nativePipe.test.ts
+- AC: AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/nativePipe.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/nativePipe.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/nativeSessionFlag.ts, repositories/anton-abyzov/specwithcode/packages/shared/package.json | Test: cd repositories/anton-abyzov/specwithcode && npx vp test run packages/shared/src/nativePipe.test.ts
+**Dependencies**: T-02
 
-### T-04 Sockets: native session kind on the guarded sockets, DPoP lifetime fix, relay admission, agent-path guard, and the `screenShare/native/` barrel with typed stubs that T-05, T-13 and T-14 fill
-- AC: AC-01, AC-03, AC-04 | Files: P/apps/server/src/screenShare/ScreenShareHttp.ts, P/apps/server/src/screenShare/ScreenShareRelay.ts, P/apps/server/src/screenShare/ScreenShareRelay.test.ts, P/apps/server/src/screenShare/screenShareDpopLifetime.test.ts, P/apps/server/src/screenShare/noAgentPath.test.ts, P/apps/server/src/screenShare/native/index.ts | Test: cd P && npx vp test run apps/server/src/screenShare
+### T-04 Sockets: native session kind on the guarded sockets, credential expiry and reconnect, relay admission, agent-path guard, and the `screenShare/native/` barrel with typed stubs that T-05, T-13 and T-14 fill
+- AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/ScreenShareHttp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/ScreenShareRelay.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/ScreenShareRelay.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/screenShareDpopLifetime.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/noAgentPath.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/index.ts | Test: cd repositories/anton-abyzov/specwithcode && npx vp test run apps/server/src/screenShare
+**Dependencies**: T-03
 
 ### T-05 macOS native host in the app, desktop readiness probes, server re-lock and app reopen on every end
-- AC: AC-02, AC-03, AC-05, AC-07, AC-08 | Files: P/apps/desktop/src/screenShare/nativeHost.logic.ts, P/apps/desktop/src/screenShare/nativeHost.session.test.ts, P/apps/desktop/src/screenShare/ScreenShareHost.ts, P/apps/desktop/src/screenShare/ScreenShareStore.ts, P/apps/desktop/src/screenShare/ScreenShareStore.test.ts, P/apps/desktop/src/ipc/methods/screenShare.ts, P/apps/desktop/src/screenShare/screenShareReadiness.logic.ts, P/apps/desktop/src/screenShare/screenShareReadiness.logic.test.ts, P/apps/server/src/screenShare/native/macRelock.ts, P/apps/server/src/screenShare/native/macRelock.test.ts, P/apps/server/src/screenShare/native/macAppReopen.ts, P/apps/server/src/screenShare/native/macAppReopen.test.ts, P/apps/server/src/screenShare/native/index.ts | Test: cd P && npx vp test run apps/desktop/src/screenShare/nativeHost.session.test.ts apps/desktop/src/screenShare/ScreenShareStore.test.ts apps/desktop/src/screenShare/screenShareReadiness.logic.test.ts apps/server/src/screenShare/native
+- AC: AC-02, AC-03, AC-05, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/nativeHost.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/nativeHost.session.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareHost.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareStore.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareStore.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/screenShare.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareReadiness.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareReadiness.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/macRelock.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/macRelock.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/macAppReopen.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/macAppReopen.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/index.ts | Test: cd repositories/anton-abyzov/specwithcode && npx vp test run apps/desktop/src/screenShare/nativeHost.session.test.ts apps/desktop/src/screenShare/ScreenShareStore.test.ts apps/desktop/src/screenShare/screenShareReadiness.logic.test.ts apps/server/src/screenShare/native
+**Dependencies**: T-04
 
 ### T-06 Refuse computer use, live control and agent screenshots during a native session
-- AC: AC-06 | Files: P/apps/server/src/computerUse/ComputerUseBroker.ts, P/apps/server/src/liveAgent/LiveAgentHttp.ts, P/apps/desktop/src/ipc/methods/computerUse.ts, P/apps/desktop/src/window/liveControlGate.ts, P/apps/server/src/computerUse/nativeSessionRefusal.test.ts | Test: cd P && npx vp test run apps/server/src/computerUse/nativeSessionRefusal.test.ts
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/computerUse/ComputerUseBroker.ts, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent/LiveAgentHttp.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/computerUse.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/liveControlGate.ts, repositories/anton-abyzov/specwithcode/apps/server/src/computerUse/nativeSessionRefusal.test.ts | Test: cd repositories/anton-abyzov/specwithcode && npx vp test run apps/server/src/computerUse/nativeSessionRefusal.test.ts
+**Dependencies**: T-03
 
 ### T-07 M5 bridge: Touch ID per open, fixed-port listener, peer signature check, MessagePort, main-process heartbeat, `.rdp` and `vnc://` launch
-- AC: AC-03, AC-04, AC-06 | Files: P/apps/desktop/src/nativeAccess/nativePipeBridge.ts, P/apps/desktop/src/nativeAccess/nativePipeBridge.test.ts, P/apps/desktop/src/nativeAccess/loopbackPeer.ts, P/apps/desktop/src/ipc/methods/nativePipe.ts, P/apps/desktop/src/ipc/channels.ts, P/apps/desktop/src/ipc/DesktopIpcHandlers.ts, P/apps/desktop/src/preload.ts, P/apps/web/src/vite-env.d.ts | Test: cd P && npx vp test run apps/desktop/src/nativeAccess
+- AC: AC-03, AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/nativeAccess/nativePipeBridge.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/nativeAccess/nativePipeBridge.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/nativeAccess/loopbackPeer.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/nativePipe.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/channels.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/DesktopIpcHandlers.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/apps/web/src/vite-env.d.ts | Test: cd repositories/anton-abyzov/specwithcode && npx vp test run apps/desktop/src/nativeAccess
+**Dependencies**: T-03
 
 ### T-08 Web: placard button, native panel with countdown, End and Revoke, grant settings and audit
-- AC: AC-02, AC-03, AC-07 | Files: P/apps/web/src/components/screenShare/NativeAccessPanel.tsx, P/apps/web/src/components/screenShare/nativeAccessPanel.logic.ts, P/apps/web/src/components/screenShare/nativeAccessPanel.logic.test.ts, P/apps/web/src/components/screenShare/screenShareBrowser.ts, P/apps/web/src/components/screenShare/ScreenViewer.tsx, P/apps/web/src/components/screenShare/ScreenShareSettings.tsx | Test: cd P && npx vp test run apps/web/src/components/screenShare
+- AC: AC-02, AC-03, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/NativeAccessPanel.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/nativeAccessPanel.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/nativeAccessPanel.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareBrowser.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenShareSettings.tsx | Test: cd repositories/anton-abyzov/specwithcode && npx vp test run apps/web/src/components/screenShare
+**Dependencies**: T-02, T-07
 
 ### T-09 Web readiness card (read-only) and linux-mini's Machines-row entry point
-- AC: AC-03, AC-08 | Files: P/apps/web/src/components/screenShare/screenShareReadiness.logic.ts, P/apps/web/src/components/screenShare/screenShareReadiness.logic.test.ts, P/apps/web/src/components/screenShare/MachineScreenReadiness.tsx, P/apps/web/src/components/screenShare/linuxMachineRow.tsx | Test: cd P && npx vp test run apps/web/src/components/screenShare/screenShareReadiness.logic.test.ts
+- AC: AC-03, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareReadiness.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareReadiness.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/MachineScreenReadiness.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/linuxMachineRow.tsx | Test: cd repositories/anton-abyzov/specwithcode && npx vp test run apps/web/src/components/screenShare/screenShareReadiness.logic.test.ts
+**Dependencies**: T-02, T-08
 
 ### T-10 Measure before coding: re-lock on macOS 27.3 with a view open; Screen Sharing and Windows App on a loopback port, with the peer found by `lsof` and checked by `codesign`; `safeStorage` while m1 is locked; GNOME redirection over a relayed loopback port
 - AC: AC-04, AC-05 | Files: .specweave/increments/1960-away-access-locked-machines/reports/measurements.md | Test: test -s .specweave/increments/1960-away-access-locked-machines/reports/measurements.md
 
 ### T-11 Docs: what works while locked and after a restart, the trust model, ungoverned OS paths, the lost-M5 runbook
-- AC: AC-08 | Files: P/docs/studio/screen-sharing.md, P/docs/studio/away-access.md, P/docs/internals/studio-connect.md | Test: grep -q "not governed by Persi" P/docs/studio/away-access.md && grep -q "lost" P/docs/studio/away-access.md
+- AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md, repositories/anton-abyzov/specwithcode/docs/studio/away-access.md, repositories/anton-abyzov/specwithcode/docs/internals/studio-connect.md | Test: grep -q "not governed by Persi" repositories/anton-abyzov/specwithcode/docs/studio/away-access.md && grep -q "lost" repositories/anton-abyzov/specwithcode/docs/studio/away-access.md
+**Dependencies**: T-01, T-10
 
 ### T-12 Validate on m1 (macOS 27.3)
 - AC: AC-03, AC-04, AC-05, AC-06, AC-07 | Files: .specweave/increments/1960-away-access-locked-machines/reports/validation-m1.md | Test: test -s .specweave/increments/1960-away-access-locked-machines/reports/validation-m1.md
+**Dependencies**: T-05, T-06, T-07, T-08, T-09, T-11
 
 ### T-13 Linux native host in the server, owner-only grant file, local-console grant CLI, Linux capability flag
-- AC: AC-01, AC-02, AC-03, AC-04, AC-07 | Files: P/apps/server/src/screenShare/native/LinuxNativeHost.ts, P/apps/server/src/screenShare/native/LinuxNativeHost.test.ts, P/apps/server/src/nativeAccess/LinuxGrantFile.ts, P/apps/server/src/nativeAccess/LinuxGrantFile.test.ts, P/apps/server/src/cli/nativeAccess.ts, P/apps/server/src/cli/nativeAccess.test.ts, P/apps/server/src/binCli.ts, P/apps/server/src/environment/ServerEnvironment.ts, P/apps/server/src/screenShare/native/index.ts, P/apps/server/src/screenShare/noAgentPath.test.ts | Test: cd P && npx vp test run apps/server/src/screenShare/native/LinuxNativeHost.test.ts apps/server/src/nativeAccess apps/server/src/cli/nativeAccess.test.ts
+- AC: AC-01, AC-02, AC-03, AC-04, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/LinuxNativeHost.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/LinuxNativeHost.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/nativeAccess/LinuxGrantFile.ts, repositories/anton-abyzov/specwithcode/apps/server/src/nativeAccess/LinuxGrantFile.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/cli/nativeAccess.ts, repositories/anton-abyzov/specwithcode/apps/server/src/cli/nativeAccess.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/binCli.ts, repositories/anton-abyzov/specwithcode/apps/server/src/environment/ServerEnvironment.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/index.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/noAgentPath.test.ts | Test: cd repositories/anton-abyzov/specwithcode && npx vp test run apps/server/src/screenShare/native/LinuxNativeHost.test.ts apps/server/src/nativeAccess apps/server/src/cli/nativeAccess.test.ts
+**Dependencies**: T-04
 
 ### T-14 Linux readiness (read-only)
-- AC: AC-08 | Files: P/apps/server/src/screenShare/native/linuxReadiness.ts, P/apps/server/src/screenShare/native/linuxReadiness.test.ts, P/apps/server/src/screenShare/native/index.ts | Test: cd P && npx vp test run apps/server/src/screenShare/native/linuxReadiness.test.ts
+- AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/linuxReadiness.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/linuxReadiness.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/native/index.ts | Test: cd repositories/anton-abyzov/specwithcode && npx vp test run apps/server/src/screenShare/native/linuxReadiness.test.ts
+**Dependencies**: T-13
 
 ### T-15 Validate on linux-mini (Ubuntu 26.04.1)
 - AC: AC-01, AC-03, AC-04, AC-08 | Files: .specweave/increments/1960-away-access-locked-machines/reports/validation-linux-mini.md | Test: test -s .specweave/increments/1960-away-access-locked-machines/reports/validation-linux-mini.md
+**Dependencies**: T-06, T-07, T-08, T-09, T-11, T-14
 
 Verify and close 1960.
