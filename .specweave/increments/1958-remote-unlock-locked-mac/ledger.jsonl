@@ -2,3 +2,5 @@
 {"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-19T04:28:56.897Z","note":"session ec320cdb-fd0b-4f88-b3e2-e42dc573f082","model":"claude-opus-5-5[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-19T04:28:56.899Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-19T04:28:56.900Z","evidence":"grep -q \"D-19.5\" .specweave/increments/1958-remote-unlock-locked-mac/spec.md → exit 0\nlog: .specweave/increments/1958-remote-unlock-locked-mac/reports/task-T-01.txt\nHEAD f6db0c87f","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-19T04:39:38.195Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-19T04:39:38.198Z","evidence":"grep -qi \"tier\" .specweave/increments/1958-remote-unlock-locked-mac/reports/lock-spike-m1.md → exit 0\nlog: .specweave/increments/1958-remote-unlock-locked-mac/reports/task-T-02.txt\nHEAD 5db0d0758","model":"claude-opus-5-5[1m]"}
