@@ -2,36 +2,29 @@
 
 ## Problem
 
-Jarvis click delivery
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Persi Jarvis refused six clicks in a modal. Only one refusal distinguished a changed element. A preliminary hit check stops after six nodes even though the final path check supports 64. A timer also erases local approval guidance within 250 ms. The incident does not establish a specific accessibility tree.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Native click validation and the local approval card, with isolated fixtures. Keep physical approval, deadlines, takeover, secure input, window and target checks. Exclude account interactions, memory, unified entry and changes to policy.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: A deeply wrapped ordinary control passes both click paths only with the same observed target and safe ancestry. Changed, missing, nested actionable, secure and wrong-window targets and takeover still stop delivery. Stale diagnostics contain no labels.
+- [ ] AC-02: Rejected approval guidance survives countdown ticks. Timeout and cancel return control without authorizing a step. The card identifies the required local action.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Use bounded ancestry for clicks alone. Keep the final full-chain and identity checks. Exercise native synthetic paths and render the card offscreen.
 
 ## Decisions
 
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Keep voice informational. Protected prompts remain manual.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Validate nested hits and record refusal stages
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveElements.swift, repositories/anton-abyzov/specwithcode/native/live-control/LiveInput.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AgentTests.swift | Test: bash native/live-control/tests/check.sh agent
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Keep approval feedback visible
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveCompanion.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AgentTests.swift | Test: bash native/live-control/tests/check.sh agent
