@@ -15,9 +15,9 @@ Keep the domain registered, the GitHub source readable, and existing npm release
   - the hosted endpoint is retired (with the date);
   - AnyModel is free and open source (MIT) and never sells, pools or resells model access.
 
-- [ ] AC-06: Visitors to the apex, www and old paths including /bench reach the Persi homepage. The API still returns 410 with a valid README anchor. The source explains retirement and points to the saved benchmark and license notices.
-- [ ] AC-07: All published anymodel versions carry a retirement warning in npm. The version list, latest tag and tarball integrity values remain unchanged.
-- [ ] AC-08: GitHub reports the repository archived and public, with the retirement notice readable, a Persi homepage and no open pull requests or issues.
+- [x] AC-06: Visitors to the apex, www and old paths including /bench reach the Persi homepage. The API still returns 410 with a valid README anchor. The source explains retirement and points to the saved benchmark and license notices.
+- [x] AC-07: All published anymodel versions carry a retirement warning in npm. The version list, latest tag and tarball integrity values remain unchanged.
+- [x] AC-08: GitHub reports the repository archived and public, with the retirement notice readable, a Persi homepage and no open pull requests or issues.
 
 ## Approach
 
@@ -57,7 +57,7 @@ Keep the domain registered, the GitHub source readable, and existing npm release
 - AC: AC-06 | Files: repositories/anton-abyzov/anymodel/vercel.json, repositories/anton-abyzov/anymodel/retired/index.html, repositories/anton-abyzov/anymodel/README.md, repositories/anton-abyzov/anymodel/CHANGELOG.md | Test: curl -sSL -o /dev/null -w '%{url_effective} %{http_code}' https://anymodel.dev/bench and node --test worker/test/retired.test.mjs
 
 ### T-07 Deprecate published versions in place
-- AC: AC-07 | Files: .specweave/increments/1512-anymodel-dev-becomes-the-agent-bench/reports/npm-after.json | Test: npm view anymodel@'*' version deprecated dist.integrity --json
+- AC: AC-07 | Files: .specweave/increments/1512-anymodel-dev-becomes-the-agent-bench/reports/npm-after.json | Test: npm view anymodel@'>=0.0.0' version deprecated dist.integrity --json
 
 ### T-08 Archive the public source after the site ships
 - AC: AC-08 | Files: .specweave/increments/1512-anymodel-dev-becomes-the-agent-bench/reports/archive.json | Test: gh repo view anton-abyzov/anymodel --json isArchived,visibility,homepageUrl
