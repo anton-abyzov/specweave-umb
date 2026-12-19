@@ -2,3 +2,4 @@
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-19T17:18:08.048Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-19T17:18:08.050Z","note":"session 01a28f4c-9d7e-79b3-a484-800b491c5e94"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:18:08.050Z","line":"Reproducing priority and idle recovery failures"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:20:22.071Z","line":"Expose the preferred eligible entry on a capacity skip"}
