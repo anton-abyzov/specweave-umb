@@ -8,5 +8,8 @@
   "updated": "2026-12-19T02:04:39.711Z",
   "lastActivity": "2026-12-19T02:04:39.711Z",
   "title": "Persi Jarvis on Windows",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
