@@ -1,0 +1,21 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <verification copy>
+
+(node:95492) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:95487) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  58 passed (58)
+      Tests  786 passed (786)
+   Start at  01:38:00
+   Duration  14.75s (import 40%, tests 33%, transform 23%, environment 3%, setup 1%)
+
+Type checking 2 packages, 1 at a time; logs in <checks output>/type-fix-3bc813af06
+PACKAGE                            EXIT  DIAGS   NEW  RESULT
+apps/desktop                          1      2     2  NEW
+apps/web                              0      0     0  pass
+--- apps/desktop: NEW (log: <checks output>/type-fix-3bc813af06/apps__desktop.log)
+  new: apps/desktop/src/screenShare/screenShareLock.logic.test.ts TS2741 (+2)
+Typecheck gate: 2 packages, 2 new diagnostics, FAILED

@@ -7,7 +7,7 @@ December 19, 2026. Review remains open. The verdict in each row applies only to 
 | [#1873](https://github.com/anton-abyzov/persi/pull/1873) | `3b6daa5abbf59dd9146370bfc4f101940029e951` | Ship. Gemini 4 Neon on Antigravity found no remaining issues on the reviewed change. |
 | [#1874](https://github.com/anton-abyzov/persi/pull/1874) | `7389dfbf4a46440d356e4728271386c2d76e465d` | Ship. Gemini 4 Neon on Antigravity identified two low-severity findings. Both corrections belong to the integrated branch. |
 | [#1875](https://github.com/anton-abyzov/persi/pull/1875) | `4a1e67bfa050549bb448bd0ce2144bd4804476b1` | Ship. Gemini 4 Neon on Antigravity reported two low findings. Corrections are on the integrated branch. |
-| [#1876](https://github.com/anton-abyzov/persi/pull/1876) | `ca09a7c24c79f7f16176ba95f80020279fa6f7b3` | Pending |
+| [#1876](https://github.com/anton-abyzov/persi/pull/1876) | `e84437224143679506dffbef6f48d2d7acb29ea8` | Re-review pending after corrections to `ca09a7c24c`. |
 
 ## Native helper
 
@@ -74,3 +74,32 @@ I ran the [timed-out test in isolation](./1875-html-4a1e67bfa0.log) through the 
 On December 19, 2026, [#1874](https://github.com/anton-abyzov/persi/pull/1874) merged to `main` at [`7cbfd58e79102f9215db7e1433434fefa6489145`](https://github.com/anton-abyzov/persi/commit/7cbfd58e79102f9215db7e1433434fefa6489145). The two parents are `58ffdce08ad6e64494d32b36b7f1f2990539ffdb` and the reviewed `7389dfbf4a46440d356e4728271386c2d76e465d`. I confirmed the merge is on `origin/main`. GitHub reported 12 passed checks and 11 skipped. Both the [web job](https://github.com/anton-abyzov/persi/actions/runs/50451139447/job/155671737586) and the [aggregate gate](https://github.com/anton-abyzov/persi/actions/runs/50451139447/job/155678520978) succeeded.
 
 I retargeted [#1875](https://github.com/anton-abyzov/persi/pull/1875) to `main`. At `4a1e67bfa0`, the 16-file diff against the new base matched the reviewed diff byte for byte. The [second server attempt](https://github.com/anton-abyzov/persi/actions/runs/50451140910/job/155678028527) was running at retarget. GitHub cancelled a duplicate size job in favor of [the successful size label](https://github.com/anton-abyzov/persi/actions/runs/50451140927/job/155669321246) on the same commit.
+
+## Bridge CI rerun
+
+The [second server job](https://github.com/anton-abyzov/persi/actions/runs/50451140910/job/155678028527) passed. I downloaded its [result archive](https://github.com/anton-abyzov/persi/actions/runs/50451140910/artifacts/17295964550), checked that its SHA-256 matched the upload log and read the shard summary. Both shards exited 0. Shard 3 reported 4,066 tests and shard 4 reported 3,735, with no failures.
+
+The [aggregate job](https://github.com/anton-abyzov/persi/actions/runs/50451140910/job/155682506845) downloaded a different archive with the same name. Its ID was `17295965681`, dated to the first attempt. The job reported the earlier failure.
+
+```text
+failed: src/htmlRender/HtmlRender.test.ts
+Server shards: shard 4 failed
+##[error]Process completed with exit code 1.
+```
+
+GitHub accepted a [full workflow rerun](https://github.com/anton-abyzov/persi/actions/runs/50451140910/attempts/3) on `4a1e67bfa050549bb448bd0ce2144bd4804476b1` to regenerate the complete set of outputs. The required gate stays in effect.
+
+## Integrated review
+
+Gemini 4 Neon on Antigravity returned **fix first** on `ca09a7c24c79f7f16176ba95f80020279fa6f7b3` after Copilot High reached its quota. The reviewer read the 49-file change and identified one high, one medium and one low issue. I confirmed all three and the two smaller observations. The follow-up covers nine files.
+
+| Finding | Correction | Evidence |
+|---|---|---|
+| High. A picture became stale during a transition and the host ended the session as `banner_lost`. | At `3111966e8`, the host substitutes a safe state in the existing channel, redraws and accepts acknowledgements only for sent frames. Loss of the actual banner still ends the session. | [Three initial failures](./frame-before.log) and [139 passing tests](./task-T-31.txt) |
+| Medium. An unlock observed after control ended could leave no audit or re-lock deadline. | At `1ac789e47`, the host tracks pending results through teardown, keeps the original deadline and records success under the original session. Only an approved reconnect from the same device can inherit responsibility. Quit waits for verification within the app's existing limit. | [Initial results](./late-before.log), [quit and revocation regressions](./late-quit-before.log) and [172 passing tests](./task-T-32.txt) |
+| Low. A display switch invalidated a pending reading of the OS lock. | At `1ac789e47`, display changes invalidate the picture. A separate check binds the OS reading to its helper and authorization. A failed read can be retried at the next synchronization. | [Probe regressions](./late-before.log) and [repeat](./task-T-32.txt) |
+| A repeated rejection could clear the retry indicator early. | At `3bc813af0`, the previous rejection leaves progress active until the host responds. | [Initial failure](./progress-before.log) and [39 passing tests](./task-T-33.txt) |
+
+The [first combined run](./fix-3bc813af06.log) passed the tests but found two desktop test calls with a missing fixture property. At `e84437224`, the fixture asks for just the two fields it uses. The [37 affected tests](./task-T-34.txt) passed.
+
+The [verification copy](./fix-e844372241.log) at `e84437224143679506dffbef6f48d2d7acb29ea8` passed 786 tests across 58 files. Both desktop and web typechecks exited 0 with zero diagnostics in the gate. Formatting and lint passed on the changed files. The host session module has 1,449 lines. The tests used simulated lock state and helper replies. Packaged macOS validation remains a release step.
