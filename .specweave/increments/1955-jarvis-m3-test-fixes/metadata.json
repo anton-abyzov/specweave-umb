@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-19T03:06:31.064Z",
-  "updated": "2026-12-19T03:30:46.788Z",
-  "lastActivity": "2026-12-19T03:30:46.788Z",
+  "updated": "2026-12-19T04:01:01.131Z",
+  "lastActivity": "2026-12-19T04:01:01.131Z",
   "title": "Persi Jarvis: fix the ten problems from the M3 test",
   "project": "specweave-umb",
   "repositories": [
