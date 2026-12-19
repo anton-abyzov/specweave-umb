@@ -1,0 +1,9 @@
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-19T08:29:48.911Z","note":"review by gpt-6.3-astra (openai) at 28af1f4208a4: fix first · reports/reviews/review-gpt-6.3-astra-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-19T08:32:39.877Z","note":"review by gpt-6.3-astra (openai) at a22133ac3bef: ship · reports/reviews/review-gpt-6.3-astra-2.md"}
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-19T08:38:36.424Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-19T08:38:36.426Z","evidence":"PR #59 merged at 87472ba; checks receipt /Users/anton/.specwithcode/checks-receipts/87472ba0b971557ac7185c6ade34e67a93c30879.json (npm test 20/20 files 428/428 passed, npm run lint 0 errors, npm run build 204/204 pages)\nHEAD e930eb6a1","link":"https://github.com/anton-abyzov/persi-site/pull/59"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-19T08:38:37.588Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-19T08:38:37.590Z","evidence":"Round 2 GPT-6.3-Astra review Verdict: ship; CI/build green; Vercel prod deploy live at https://persi.dev; live check-seo 3148 ok, check-links 242 ok, IndexNow HTTP 200 (133 URLs)\nHEAD e930eb6a1","link":"https://persi.dev"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-19T08:39:53.005Z","note":"review by gpt-6.3-astra (openai) at 87472ba0b971: ship · reports/reviews/review-gpt-6.3-astra-3.md"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-19T08:40:12.409Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-19T08:40:12.411Z","status":"completed"}

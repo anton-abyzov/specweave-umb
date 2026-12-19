@@ -1,12 +1,18 @@
 {
   "id": "1967-persi-seo-clusters-schema",
   "uuid": "6f1f7e6e-8caa-4a79-8500-c11eadefec3a",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T08:22:01.815Z",
-  "updated": "2026-12-19T08:22:01.815Z",
-  "lastActivity": "2026-12-19T08:22:01.815Z",
+  "updated": "2026-12-19T08:40:12.411Z",
+  "lastActivity": "2026-12-19T08:40:12.411Z",
   "title": "Persi semantic clusters, changelog schema and linkable assets",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T08:40:12.409Z",
+  "approvedAt": "2026-12-19T08:40:12.411Z"
 }
