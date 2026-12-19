@@ -25,3 +25,6 @@ Match proof to the original request. Route self commands before capture. Limit i
 
 ### T-02 Resolve review findings and integrate brief replies
 - AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/ipc.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/**, repositories/anton-abyzov/specwithcode/apps/web/src/components/**, repositories/anton-abyzov/specwithcode/native/live-control/**, repositories/anton-abyzov/specwithcode/apps/web/tests/** | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/liveAgent/liveAgent.test.ts
+
+### T-03 Preserve reply resizing and dismissal focus after review
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/ipc.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/**, repositories/anton-abyzov/specwithcode/apps/web/src/components/**, repositories/anton-abyzov/specwithcode/native/live-control/**, repositories/anton-abyzov/specwithcode/apps/web/tests/** | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/liveAgent/liveAgent.test.ts
