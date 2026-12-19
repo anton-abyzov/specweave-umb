@@ -8,5 +8,6 @@
   "updated": "2026-12-19T08:18:20.531Z",
   "lastActivity": "2026-12-19T08:18:20.531Z",
   "title": "Reveal the remote Mac’s auto-hidden Dock on Shared Desktop bottom-edge hover",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
