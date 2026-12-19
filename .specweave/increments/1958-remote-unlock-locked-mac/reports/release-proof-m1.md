@@ -53,3 +53,11 @@ The [compatibility and negotiation tests](./negotiation-e844372241.log) passed 7
 **Paired acceptance remains open.** Both installed apps need to be running a supporting release. The owner must confirm the viewing device's permission on the host, authenticate privately and observe the live desktop and control resume. No update or restart was forced.
 
 The live pair has yet to demonstrate the local Can unlock approval, capture by the installed Electron app, sign-in, the control banner within two seconds and automatic re-lock after a successful unlock. Test results and the direct helper check cannot establish those observations. The [original verification record](./verify-original.json) ties AC-83 to T-13, the direct helper check with this explicit proof limit.
+
+## Update, December 19, 2026, 1:22 PM EST (after the owner updated the Macs)
+
+On m1, read only (the existing m1 verifier thread): desktop app, open `app.asar`, installed bundle, helper and service all run **Persi 1.3.13**, a supporting build. The installed helper's SHA-256 is `65f2e048137a88aeded241b19d687d49399a56a13270f2d3de97fbcf212246ab` (gate 3; differs from the standalone 1.3.11 binary tested earlier). A 1.3.13 helper has run under the app since 1:13:47 PM EST, and m1's console session reads unlocked. 1.3.14 is staged, not active.
+
+On M5: Persi 1.3.13 runs as the viewer. The viewer receipt log (`logs/screen-share-sessions.ndjson`) has no session newer than 3:37 AM EST, before m1 was updated; a receipt is written when a session ends.
+
+Neither fact proves a remote unlock: m1 may have been unlocked at the machine. The owner's paired unlock from M5 followed by resumed control stays the one open proof limit under AC-83.
