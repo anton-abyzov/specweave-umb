@@ -1,0 +1,12 @@
+{
+  "id": "1961-mcp-server-sign-in",
+  "uuid": "6392393c-2c9d-4b34-9eef-21a74f3c1626",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T05:14:26.181Z",
+  "updated": "2026-12-19T05:14:26.181Z",
+  "lastActivity": "2026-12-19T05:14:26.181Z",
+  "title": "Show MCP sign-in on the server list",
+  "project": "specweave-umb"
+}
