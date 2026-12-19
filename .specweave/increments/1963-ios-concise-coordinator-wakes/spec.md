@@ -1,37 +1,22 @@
-# Remove internal report-backs from native iPhone Concise chat
+# 1963 Remove internal report-backs from native iPhone Concise chat
 
 ## Problem
-
-Remove internal report-backs from native iPhone Concise chat
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+iOS renders local and remote worker notifications as gray text, including raw thread links. The previous fix addressed activity folding and missed notice rows.
 
 ## Scope
-
-In: [what this increment ships]. Out: [what it does not include].
+Native project coordinator transcript, visible items and queued messages. Audit the server and desktop contract. Keep source history and notification delivery intact.
 
 ## Acceptance Criteria
-
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Both screenshot reports, local and legacy wakes, internal prompts, repeated notices and empty summaries disappear in Results only, including replay and older pages.
+- [ ] AC-02: User words, answers, real failures, approvals, questions and device requests survive. Legitimate thread links open by title and Everything retains detail.
+- [ ] AC-03: Record native iPhone before and after evidence, compare distribution and main, verify CI and independent review.
 
 ## Approach
-
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Classify at mapping while wire provenance is present. Filter only the concise projection and reuse native link handling. Test synthetic local and remote histories at the same entry point as the live session.
 
 ## Decisions
-
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Preserve ambiguous human text and non-routine notices. No changes to stored records, account settings or release routing.
 
 ## Tasks
-
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
-
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-01 Filter coordinator receipts and render notice links
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/TranscriptMapper.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/CoordinatorReceipts.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/AppModel.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/TimelineDetail.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ChatView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/TranscriptRowView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/CoordinatorReceiptsTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter CoordinatorReceiptsTests

@@ -8,5 +8,6 @@
   "updated": "2026-12-19T07:36:17.784Z",
   "lastActivity": "2026-12-19T07:36:17.784Z",
   "title": "Remove internal report-backs from native iPhone Concise chat",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
