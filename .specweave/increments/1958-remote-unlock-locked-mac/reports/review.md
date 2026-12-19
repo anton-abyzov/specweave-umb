@@ -1,13 +1,13 @@
 # Review and CI for remote unlock
 
-December 19, 2026. Review remains open. The verdict in each row applies only to the named commit.
+December 19, 2026. All four reviewed commits have a ship verdict. Each merge also requires a green PR Gate. The verdict in each row applies only to the named commit.
 
 | Pull request | Commit | Verdict |
 |---|---|---|
 | [#1873](https://github.com/anton-abyzov/persi/pull/1873) | `3b6daa5abbf59dd9146370bfc4f101940029e951` | Ship. Gemini 4 Neon on Antigravity found no remaining issues on the reviewed change. |
 | [#1874](https://github.com/anton-abyzov/persi/pull/1874) | `7389dfbf4a46440d356e4728271386c2d76e465d` | Ship. Gemini 4 Neon on Antigravity identified two low-severity findings. Both corrections belong to the integrated branch. |
 | [#1875](https://github.com/anton-abyzov/persi/pull/1875) | `4a1e67bfa050549bb448bd0ce2144bd4804476b1` | Ship. Gemini 4 Neon on Antigravity reported two low findings. Corrections are on the integrated branch. |
-| [#1876](https://github.com/anton-abyzov/persi/pull/1876) | `e84437224143679506dffbef6f48d2d7acb29ea8` | Re-review pending after corrections to `ca09a7c24c`. |
+| [#1876](https://github.com/anton-abyzov/persi/pull/1876) | `e84437224143679506dffbef6f48d2d7acb29ea8` | Ship. Gemini 4 Neon on Antigravity confirmed the corrections to `ca09a7c24c` and found no remaining issues in the nine changed files. |
 
 ## Native helper
 
@@ -103,3 +103,12 @@ Gemini 4 Neon on Antigravity returned **fix first** on `ca09a7c24c79f7f16176ba95
 The [first combined run](./fix-3bc813af06.log) passed the tests but found two desktop test calls with a missing fixture property. At `e84437224`, the fixture asks for just the two fields it uses. The [37 affected tests](./task-T-34.txt) passed.
 
 The [verification copy](./fix-e844372241.log) at `e84437224143679506dffbef6f48d2d7acb29ea8` passed 786 tests across 58 files. Both desktop and web typechecks exited 0 with zero diagnostics in the gate. Formatting and lint passed on the changed files. The host session module has 1,449 lines. The tests used simulated lock state and helper replies. Packaged macOS validation remains a release step.
+
+
+### Follow-up verdict
+
+On December 19, 2026, Gemini 4 Neon on Antigravity returned **ship** for `e84437224143679506dffbef6f48d2d7acb29ea8`. The reviewer checked the nine changed files since `ca09a7c24c`. All three findings and both smaller observations were resolved. The four reviews now have no open blocker or major.
+
+I matched the review to the pushed commit and checked the frame decisions, acknowledgement timing, interrupted results, reconnect deadline, probe lifecycle, viewer transitions and fixture type against the source and [checks report](./fix-e844372241.log). One detail in the review needs clarification. A plain `locked` update preserves an existing pending submission. An `unlocking` response replaces the local progress indicator with host progress. The prior rejection also preserves progress if repeated during a retry.
+
+The [previous green gate](https://github.com/anton-abyzov/persi/actions/runs/50453571579/job/155681799584) applies only to `ca09a7c24c`. The [current CI run](https://github.com/anton-abyzov/persi/actions/runs/50455493587) must pass on the reviewed follow-up before merge. This static review establishes no live macOS, packaged helper or release result.
