@@ -3,3 +3,6 @@
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-19T08:39:00.493Z","line":"Measure Persi visits and actions"}
 {"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-19T08:39:02.130Z","line":"Verify site delivery and reporting"}
 {"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-19T08:42:35.007Z","evidence":"b8701af, 3 targeted tests passed, Next production build passed, 5 HTTP 204 responses and zero events with DNT or GPC in local headless HTTPS run\nHEAD 0778df59e9"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-19T08:49:26.390Z","note":"review by gemini-4-neon (google) at b8701af6835a: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-19T08:49:26.542Z","note":"review by gemini-4-neon (google) at ff571629081a: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-19T08:49:26.697Z","note":"review by gemini-4-neon (google) at 88af9d30dce2: ship · reports/reviews/review-gemini-4-neon-3.md"}
