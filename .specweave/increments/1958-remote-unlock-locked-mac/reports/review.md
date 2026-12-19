@@ -6,8 +6,8 @@ December 19, 2026. Review remains open. The verdict in each row applies only to 
 |---|---|---|
 | [#1873](https://github.com/anton-abyzov/persi/pull/1873) | `3b6daa5abbf59dd9146370bfc4f101940029e951` | Ship. Gemini 4 Neon on Antigravity found no remaining issues on the reviewed change. |
 | [#1874](https://github.com/anton-abyzov/persi/pull/1874) | `7389dfbf4a46440d356e4728271386c2d76e465d` | Ship. Gemini 4 Neon on Antigravity identified two low-severity findings. Both corrections belong to the integrated branch. |
-| [#1875](https://github.com/anton-abyzov/persi/pull/1875) | `4a1e67bfa050549bb448bd0ce2144bd4804476b1` | Pending |
-| [#1876](https://github.com/anton-abyzov/persi/pull/1876) | `6e92382bfb02950b5c851762c5dff69730254fc1` | Pending |
+| [#1875](https://github.com/anton-abyzov/persi/pull/1875) | `4a1e67bfa050549bb448bd0ce2144bd4804476b1` | Ship. Gemini 4 Neon on Antigravity reported two low findings. Corrections are on the integrated branch. |
+| [#1876](https://github.com/anton-abyzov/persi/pull/1876) | `ca09a7c24c79f7f16176ba95f80020279fa6f7b3` | Pending |
 
 ## Native helper
 
@@ -53,3 +53,16 @@ On December 19, 2026, [#1873](https://github.com/anton-abyzov/persi/pull/1873) m
 GitHub reported 20 passed and 8 skipped checks, including a successful [PR Gate](https://github.com/anton-abyzov/persi/actions/runs/50450639494/job/155672780643). The [macOS job](https://github.com/anton-abyzov/persi/actions/runs/50450639429/job/155667740669) built the helper for the runner architecture and reported `gate tests: 760 of 760 passed`. The Intel link and packaged helper still need release evidence.
 
 I retargeted [#1874](https://github.com/anton-abyzov/persi/pull/1874) to `main`. Its reviewed commit stayed at `7389dfbf4a46440d356e4728271386c2d76e465d` and its diff still covers the same ten files.
+
+## Bridge review
+
+Copilot High exhausted its monthly quota. The Antigravity follow-up reviewed the 16-file change at `4a1e67bfa0`. I checked both low findings and both additional notes against the source. The bridge alone does not request lock-screen frames. The following changes are in [#1876](https://github.com/anton-abyzov/persi/pull/1876), where the host first enables the feature.
+
+- At `84b0aafa0`, a per-display reference now includes the source method, dimensions and a digest of the unscaled bitmap. The capture requests the previous desktop dimensions during lock. An unchanged image or a source that cannot be compared yields no picture. The host resizes a distinct frame to the viewer's current window after that check. No image is stored in the reference. The [initial failures](./capture-review-before.log) used simulated Electron thumbnails. [26 checks passed](./task-T-29.txt) after the fix, including source timeout and a session starting locked.
+- At `ca09a7c24c`, a failed initial configuration does not report an unexpected exit for a link that never started. A missing or malformed control list drops the associated unlock entries. The shutdown promise waits for orphan verification even when called independently. The [initial failures](./lifecycle-before.log) reproduced all three issues. [109 checks passed](./task-T-30.txt) after the fix.
+
+The [integrated verification](./bridge-ca09a7c24c.log) at `ca09a7c24c79f7f16176ba95f80020279fa6f7b3` passed 765 tests in 58 files. The desktop typecheck found no new diagnostics. No real desktop captures, password entries or permission changes were involved in these regressions.
+
+### CI on the bridge
+
+The [first server attempt](https://github.com/anton-abyzov/persi/actions/runs/50451140910/job/155670706168) timed out inside an unrelated headless Chrome test. The HTML renderer and test runner have no changes in the diff. GitHub declined the [initial retry](./server-1875-attempt-1.log) while the workflow was running. A green rerun is required before merge.
