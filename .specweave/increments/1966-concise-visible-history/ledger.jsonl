@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"coord1966","at":"2026-12-19T08:10:30.313Z","note":"session 01a28d44-09bf-7a92-a649-60450ed56d02"}
 {"t":"T-01","e":"claim","by":"coord1966","at":"2026-12-19T08:10:30.313Z","line":"Paginate visible coordinator conversation"}
 {"t":"T-02","e":"claim","by":"worker1966","at":"2026-12-19T08:10:35.400Z","line":"Count visible worker history and filter routine activity"}
+{"t":"T-03","e":"claim","by":"native1966","at":"2026-12-19T08:10:40.155Z","line":"Filter native transcripts and load useful history"}
