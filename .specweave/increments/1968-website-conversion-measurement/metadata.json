@@ -1,0 +1,12 @@
+{
+  "id": "1968-website-conversion-measurement",
+  "uuid": "4a400e65-5894-43e4-8c30-312c234f4d58",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T08:37:31.132Z",
+  "updated": "2026-12-19T08:37:31.132Z",
+  "lastActivity": "2026-12-19T08:37:31.132Z",
+  "title": "Measure anonymous website conversions for Persi, SpecWeave and Verified Skill",
+  "project": "specweave-umb"
+}
