@@ -1,16 +1,19 @@
 {
   "id": "1963-ios-concise-coordinator-wakes",
   "uuid": "b88b7654-83c4-4c0a-ae6d-bdb04686bb93",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T07:36:17.784Z",
-  "updated": "2026-12-19T08:24:38.308Z",
-  "lastActivity": "2026-12-19T08:24:38.308Z",
+  "updated": "2026-12-19T10:24:06.210Z",
+  "lastActivity": "2026-12-19T10:24:06.210Z",
   "title": "Remove internal report-backs from native iPhone Concise chat",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T10:24:06.208Z",
+  "approvedAt": "2026-12-19T10:24:06.210Z"
 }
