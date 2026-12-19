@@ -1,12 +1,15 @@
 {
   "id": "1973-app-grants-bundle-id",
   "uuid": "a45ba5b7-9da3-47e5-9307-fc937e8ac489",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T17:56:12.667Z",
-  "updated": "2026-12-19T18:44:22.195Z",
-  "lastActivity": "2026-12-19T18:44:22.195Z",
+  "updated": "2026-12-19T20:10:40.676Z",
+  "lastActivity": "2026-12-19T20:10:40.676Z",
   "title": "App access grants keyed by bundle id",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
