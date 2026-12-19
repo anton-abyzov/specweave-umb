@@ -24,14 +24,30 @@ The [review and merge record](./review.md) names the reviewed application commit
 
 ## Packaged helper on M1
 
-Live validation remains pending. The earlier [Tier 1 spike](./lock-spike-m1.md) used a separate test program. Its results do not establish the behavior of the released binary.
+On December 19, 2026, the M1 worker independently downloaded the release and ran its signed helper directly in the logged-in session. The ZIP and helper SHA-256 values matched those on M5. The helper's signature passed verification and its team identifier was `NMCB2JZ7QG`. This was a separate run from the [Tier 1 spike](./lock-spike-m1.md).
+
+I checked the worker's command results for the digests, process versions, protocol replies, exit status and final lock state. The visual observations below come from the worker. The images stayed on M1.
+
+| Check | Evidence |
+|---|---|
+| Capability | The released helper reported `gate=3` and `trusted=true`. The screen capture probe succeeded in the test session. |
+| State transitions | The helper reported unlocked at the start. Its explicit re-lock command succeeded and macOS reported locked. A fresh helper blocked earlier clients and reported `lock_screen` for the approved test configuration. |
+| Refusals | The helper rejected malformed records and requests outside the eligible lock screen. It denied both tested actions and reported zero posted events for a numbered text command. |
+| Field input | The worker observed no click effect while clicks were disabled and an empty field while lock-screen input was disabled. With input enabled, one harmless key produced a single bullet. The worker cleared it and dismissed the field without submitting it. |
+| End state | Both locked-phase processes exited with code 0. The Mac remained locked and the failed-login count stayed at zero. |
 
 ## Proof limit
 
-Only the owner can demonstrate a full password unlock from M5 to M1. No real login password is needed for the automated checks.
+No password was entered or submitted. Only the owner can demonstrate sign-in from M5 and the return of live desktop control. The explicit lock command does not test automatic re-lock after an authenticated unlock. Live Electron capture could not be tested headlessly with the earlier app instance running and no permission to start another interactive session or drive screen sharing. The session capture probe does not prove the installed app's permissions.
+
+The [native gate tests](./task-T-24.txt) passed 760 of 760 checks. These include simulated session or focus changes between characters, immediate erasure and refusal to submit after a change. They also cover switching users. Those cases were not induced on the live Mac. See the [reviewed assertions](https://github.com/anton-abyzov/persi/blob/e84437224143679506dffbef6f48d2d7acb29ea8/native/screen-control/GateTests.swift#L733-L756).
 
 ## Paired session remains unverified
 
 After publication, the owner reported a disabled Request control button. The viewer was still running `1.3.2`, with the `1.3.11` download in the updater cache. Its running client lacks the lock-screen opt-in and Unlock panel. The matching-time session receipt indicates a successful machine-link announcement and no control. It does not identify the host or confirm any host grant.
 
-The [compatibility and negotiation tests](./negotiation-e844372241.log) passed 74 checks across five files. In particular, an older viewer stays on its locked notice even with an upgraded host and all permissions. Existing control approvals carry no automatic Can unlock permission. A successful interactive sign-in and resumed desktop on the owner's paired machines remain unverified.
+The running M1 desktop and service were both `1.3.9`. That version [advertises gate 2](https://github.com/anton-abyzov/persi/blob/v1.3.9/native/screen-control/main.swift#L935). The update service reported a failed installation of `1.3.10` followed by a downloaded `1.3.11` held for a manual retry. The [updater](https://github.com/anton-abyzov/persi/blob/v1.3.9/scripts/studio-fleet/update_agent.py#L1322-L1329) can hold a newer download after an earlier failure. This evidence does not show that installation of `1.3.11` was attempted. Neither running endpoint could negotiate the feature.
+
+The [compatibility and negotiation tests](./negotiation-e844372241.log) passed 74 checks across five files. An older viewer stays on its locked notice even with an upgraded host and all permissions. Existing control approvals carry no automatic Can unlock permission. No live device grant was read or changed.
+
+Paired acceptance remains open. Both installed apps need to be running a supporting release. The owner must confirm the viewing device's permission on the host, authenticate privately and observe the live desktop and control resume. No update or restart was forced.
