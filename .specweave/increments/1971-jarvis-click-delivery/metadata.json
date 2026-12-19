@@ -5,10 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T17:28:05.627Z",
-  "updated": "2026-12-19T17:29:18.846Z",
-  "lastActivity": "2026-12-19T17:29:18.846Z",
+  "updated": "2026-12-19T17:34:18.617Z",
+  "lastActivity": "2026-12-19T17:34:18.617Z",
   "title": "Jarvis click delivery",
   "project": "specweave-umb",
   "kind": "fix",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
