@@ -5,13 +5,16 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T07:29:24.300Z",
-  "updated": "2026-12-19T07:43:27.119Z",
-  "lastActivity": "2026-12-19T07:43:27.119Z",
+  "updated": "2026-12-19T08:03:02.554Z",
+  "lastActivity": "2026-12-19T08:03:02.554Z",
   "title": "Persi performance, repository GitHub accounts and worktrees from T3 Code 0.1.17",
   "project": "specweave-umb",
   "kind": "feature",
   "externalLinks": {},
   "previousIds": [
     "1963-persi-repository-identity-performance"
+  ],
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
   ]
 }

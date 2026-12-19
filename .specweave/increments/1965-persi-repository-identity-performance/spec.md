@@ -30,7 +30,7 @@ Use synthetic credentials only. No global account switch, real auth changes, bil
 - AC: AC-01 | Files: reports/coverage.tsv, reports/audit.md | Test: python3 reports/check.py
 
 ### T-02 Route repository identity
-- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/sourceControl/, repositories/anton-abyzov/specwithcode/apps/server/src/vcs/, repositories/anton-abyzov/specwithcode/apps/server/src/git/ | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/sourceControl
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/sourceControl/, repositories/anton-abyzov/specwithcode/apps/server/src/vcs/, repositories/anton-abyzov/specwithcode/apps/server/src/git/, repositories/anton-abyzov/specwithcode/apps/server/src/pullRequest/, repositories/anton-abyzov/specwithcode/apps/server/src/server.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/, repositories/anton-abyzov/specwithcode/packages/contracts/src/settings.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/sourceControl
 
 ### T-03 Measure and improve worktree and latency paths
 - AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/git/, repositories/anton-abyzov/specwithcode/apps/server/src/vcs/, reports/measurements.md | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/git
