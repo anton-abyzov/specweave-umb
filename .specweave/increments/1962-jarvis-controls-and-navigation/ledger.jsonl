@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"codex@mac","at":"2026-12-19T05:30:09.074Z","note":"session 01a28cc5-e8bc-7071-b3db-d5615ab87370"}
 {"t":"T-01","e":"claim","by":"codex@mac","at":"2026-12-19T05:30:09.075Z","line":"Fixing Jarvis controls and navigation"}
 {"t":"T-01","e":"done","by":"codex@mac","at":"2026-12-19T05:37:47.426Z","evidence":"7c017d424. 642 desktop and sidebar tests, desktop typecheck, web build and 6092 native checks passed. Headless delayed startup kept Search focused and single clicks reached Settings and Threads through an open menu. Native window delivery and live account changes untested.\nHEAD 653f3c3d6","line":"Verified scroll recovery, local settings commands and sidebar navigation","link":"https://github.com/anton-abyzov/persi/pull/1877"}
+{"t":"T-02","e":"claim","by":"codex@mac","at":"2026-12-19T05:42:45.249Z","line":"Checking command scope, approval visibility and brief replies"}
