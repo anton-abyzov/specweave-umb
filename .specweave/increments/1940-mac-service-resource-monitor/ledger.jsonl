@@ -9,3 +9,4 @@
 {"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-19T18:05:57.029Z","model":"claude-sonnet-5-5"}
 {"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-19T18:05:58.121Z","evidence":"PR anton-abyzov/persi#1813 merged c63ace1013; test-quiescence.py 69 tests OK (reports/task-T-02.txt)\nHEAD 19a993741","line":"Mac update agent sets the verified resource monitor apart","model":"claude-sonnet-5-5"}
 {"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-19T18:05:59.162Z","model":"claude-sonnet-5-5"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-19T18:06:00.283Z","evidence":"Gemini 4 Neon reviews reports/reviews/review-pr1813-gemini-4-neon-1.md and -2.md; PR #1813 merged December 18, 2026; no required checks configured on the branch\nHEAD 19a993741","line":"Phase 1 reviewed and merged","model":"claude-sonnet-5-5"}
