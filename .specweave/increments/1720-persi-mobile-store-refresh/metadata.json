@@ -1,12 +1,15 @@
 {
   "id": "1720-persi-mobile-store-refresh",
   "uuid": "da5c496b-ba2f-48fb-a892-972a7f3b8f5f",
-  "status": "planned",
+  "status": "abandoned",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T21:23:24.447Z",
-  "updated": "2026-12-08T21:23:24.447Z",
-  "lastActivity": "2026-12-08T21:23:24.447Z",
+  "updated": "2026-12-18T14:45:57.125Z",
+  "lastActivity": "2026-12-18T14:45:57.125Z",
   "title": "Release the Persi mobile apps with a refreshed App Store listing and new screenshots",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "abandonedReason": "Superseded by completed increment 1802-persi-mobile-app-rebrand (D-06); PR anton-abyzov/persi#1426 closed without merge.",
+  "abandonedAt": "2026-12-18T14:45:57.125Z"
 }

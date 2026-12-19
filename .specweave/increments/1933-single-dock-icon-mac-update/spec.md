@@ -19,10 +19,10 @@ Out: editing the Dock's preferences (pinned or recent tiles), changing the updat
 
 ## Acceptance Criteria
 
-- [ ] AC-01: An installed packaged Mac app requests the single-instance lock after its profile folder is set; a second launch with the same profile quits before startup and the first Persi comes forward through its `second-instance` handler.
-- [ ] AC-02: A disk-image or translocated copy shows its install dialogs first and takes the lock afterwards; if another Persi with this profile holds it, the copy quits.
-- [ ] AC-03: Windows, Linux and development builds keep today's behaviour; a second profile still runs side by side.
-- [ ] AC-04: `docs/studio/mac-self-install.md` explains the lock and gives steps for existing duplicate icons that never risk the user's pinned apps.
+- [x] AC-01: An installed packaged Mac app requests the single-instance lock after its profile folder is set; a second launch with the same profile quits before startup and the first Persi comes forward through its `second-instance` handler.
+- [x] AC-02: A disk-image or translocated copy shows its install dialogs first and takes the lock afterwards; if another Persi with this profile holds it, the copy quits.
+- [x] AC-03: Windows, Linux and development builds keep today's behaviour; a second profile still runs side by side.
+- [x] AC-04: `docs/studio/mac-self-install.md` explains the lock and gives steps for existing duplicate icons that never risk the user's pinned apps.
 
 ## Approach
 

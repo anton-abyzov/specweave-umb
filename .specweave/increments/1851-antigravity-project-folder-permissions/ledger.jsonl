@@ -1,0 +1,16 @@
+{"t":"*","e":"status","by":"codex","at":"2026-12-18T15:20:30.754Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"codex","at":"2026-12-18T15:20:30.760Z"}
+{"t":"T-02","e":"claim","by":"codex","at":"2026-12-18T15:20:31.621Z"}
+{"t":"T-03","e":"claim","by":"codex","at":"2026-12-18T15:20:32.267Z"}
+{"t":"T-01","e":"done","by":"codex","at":"2026-12-18T15:26:48.220Z","evidence":"88d2372e37 under e3d731a8e5. Verified full access, missing mode and restrictive policy errors in checks copy. Contract, server and adapter tests 231 passed.\nHEAD 38a358b7f"}
+{"t":"T-02","e":"done","by":"codex","at":"2026-12-18T15:28:08.697Z","evidence":"cf6777cc62, 716047be2d. All 36 coordinator tests passed after providing the test layer once. Picker and recovery passed 97 tests. Both headless captures saved under reports.\nHEAD 38a358b7f"}
+{"t":"T-03","e":"done","by":"codex","at":"2026-12-18T15:28:09.813Z","evidence":"e3d731a8e5. Mock session/new, activation after changing and removing grants, fresh and resumed sessions, approved file access, unrelated session and outside-path denials all passed. Web and bundled server builds exited 0.\nHEAD 38a358b7f"}
+{"t":"*","e":"note","by":"antigravity","at":"2026-12-18T15:53:46.732Z","note":"review by gemini-4-neon (google) at 716047be2d6e: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-04","e":"claim","by":"codex","at":"2026-12-18T15:55:52.305Z"}
+{"t":"T-04","e":"done","by":"codex","at":"2026-12-18T16:00:26.261Z","evidence":"c43cc08d5c. Reproduced distinct native ID, missing attempt binding and premature access. Verified clean identity on prompt, snapshot and fork, cross-session and rejected activation, revocation and downgrade. 301 server and contract tests, 97 web tests, three-package gate and bundled build passed.\nHEAD 38a358b7f"}
+{"t":"*","e":"note","by":"antigravity","at":"2026-12-18T16:22:33.183Z","note":"review by gemini-4-neon (google) at c43cc08d5cfe: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-05","e":"claim","by":"codex","at":"2026-12-18T16:25:07.943Z"}
+{"t":"T-05","e":"done","by":"codex","at":"2026-12-18T16:32:30.650Z","evidence":"df61d9098d and a560398098. Regression tests showed early reactivation, replacement after successful history replay and retry on a folder refusal. All 78 focused tests passed, 128 tests passed in the verification copy, the server build exited 0 and the gate passed all 3 packages with 0 new diagnostics. The previous wider run passed 305 server and contract tests and 97 web tests. See reports/persi-neon.md for the before runs and limits of mock ACP verification.\nHEAD 38a358b7f"}
+{"t":"*","e":"note","by":"antigravity","at":"2026-12-18T16:53:23.226Z","note":"review by gemini-4-neon (google) at a56039809813: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"codex","at":"2026-12-18T16:54:08.670Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex","at":"2026-12-18T16:54:08.675Z","status":"completed"}

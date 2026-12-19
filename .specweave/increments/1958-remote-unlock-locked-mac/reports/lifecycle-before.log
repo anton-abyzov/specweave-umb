@@ -1,0 +1,96 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <app worktree>
+
+ ❯ apps/desktop/src/screenShare/screenShareRelock.logic.test.ts (15 tests | 1 failed) 10ms
+   ❯ Re-lock after remote control (15)
+     × settled waits for independent verification after the helper exits 2ms
+ ❯ apps/desktop/src/screenShare/ScreenShareStore.test.ts (39 tests | 1 failed) 71ms
+   ❯ ScreenShareStore and Can unlock (1958, AC-75) (14)
+     × drops stored unlock entries when the control list is missing or the wrong shape 3ms
+ ❯ apps/desktop/src/screenShare/ScreenControlHelper.test.ts (40 tests | 1 failed) 302ms
+   ❯ gate-3 screen control (13)
+     × a failed initial configuration never reports the exit of a live link 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/desktop/src/screenShare/ScreenControlHelper.test.ts > gate-3 screen control > a failed initial configuration never reports the exit of a live link
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "exitedArmed": false,
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ apps/desktop/src/screenShare/ScreenControlHelper.test.ts:135:24
+    133|     await result.exited;
+    134|     expect(onFinished).toHaveBeenCalledOnce();
+    135|     expect(onExit).not.toHaveBeenCalled();
+       |                        ^
+    136|   });
+    137|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  apps/desktop/src/screenShare/ScreenShareStore.test.ts > ScreenShareStore and Can unlock (1958, AC-75) > drops stored unlock entries when the control list is missing or the wrong shape
+AssertionError: expected [ { thumbprint: 't1', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "grantedAt": "2026-11-25T12:00:00.000Z",
++     "lastUsedAt": "2026-11-25T12:00:00.000Z",
++     "thumbprint": "t1",
++   },
++ ]
+
+ ❯ apps/desktop/src/screenShare/ScreenShareStore.test.ts:705:53
+    703|       expect(store.hasUnlockGrant("t1")).toBe(false);
+    704|       store.setEnabled(true);
+    705|       expect(JSON.parse(textOf(file)).unlockGrants).toEqual([]);
+       |                                                     ^
+    706|     }
+    707|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  apps/desktop/src/screenShare/screenShareRelock.logic.test.ts > Re-lock after remote control > settled waits for independent verification after the helper exits
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      undefined,
+    ]
+
+
+Number of calls: 1
+
+ ❯ apps/desktop/src/screenShare/screenShareRelock.logic.test.ts:139:25
+    137|     const waiting = relock.settled().then(settled);
+    138|     await Promise.resolve();
+    139|     expect(settled).not.toHaveBeenCalled();
+       |                         ^
+    140|     finish(false);
+    141|     await waiting;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  3 failed | 105 passed (108)
+   Start at  01:17:50
+   Duration  865ms (import 49%, transform 31%, tests 20%, setup 1%)

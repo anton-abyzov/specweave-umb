@@ -1,0 +1,12 @@
+{
+  "id": "1957-thread-board-status-alignment",
+  "uuid": "fd79c1d1-b52b-449e-9a1a-c5a93b8c03bb",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T04:35:16.303Z",
+  "updated": "2026-12-19T04:35:16.303Z",
+  "lastActivity": "2026-12-19T04:35:16.303Z",
+  "title": "Unified thread and board status alignment",
+  "project": "specweave-umb"
+}

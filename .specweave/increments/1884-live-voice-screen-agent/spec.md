@@ -78,7 +78,7 @@ Out (follow-up): camera input, mutating actions on partial speech, drag and held
 
 - [ ] AC-36: A person can hold a spoken conversation while work goes on: give a long job to a background agent, add to it or correct it, ask how it is going, start a second job, mute the microphone or the voice on its own, and have a result brought to the front. The voice never says a thing is done before it is.
 
-- [ ] AC-37: Persi Jarvis has its own icon built from the Persi mark. persi.dev has a page for it, a lead place on the home page, and titles, structured data, sitemap, llms.txt and README wording that let people find it by "Persi Jarvis" and "Jarvis for Mac" searches. Every claim matches the released app, and nothing goes public before Anton approves it.
+- [x] AC-37: Persi Jarvis has its own icon built from the Persi mark. persi.dev has a page for it, a lead place on the home page, and titles, structured data, sitemap, llms.txt and README wording that let people find it by "Persi Jarvis" and "Jarvis for Mac" searches. Every claim matches the released app, and nothing goes public before Anton approves it.
 
 ## Approach
 
@@ -414,7 +414,7 @@ Rejected: porting Freefall code (clean-room only, nothing copied), a Python brai
 
 ### T-64 Share the whole screen or only one app
 
-- AC: AC-08, AC-22 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/DesktopSnapShot.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/channels.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md
+- AC: AC-08, AC-22 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/DesktopSnapShot.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/channels.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md, repositories/anton-abyzov/specwithcode/packages/contracts/src/ipc.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/LiveControl.ts
 
 ### T-65 Put Star on GitHub at the top of setup and settings
 
@@ -472,3 +472,19 @@ Rejected: porting Freefall code (clean-room only, nothing copied), a Python brai
 
 - AC: AC-03, AC-04, AC-08, AC-09, AC-18, AC-31 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent
 - Check typed and final spoken app opens, grant refusal, takeover, Stop, startup and observation errors. Compare the same requests before and after with offline fixtures. Keep permission checks and prove the foreground app by identity.
+
+### T-109 Keep setup navigation, the model and the safety check understandable when resuming
+
+- AC: AC-25, AC-26, AC-27, AC-29 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/apps/web/src/components/sidebar, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMachine.ts, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md
+- Walk back through the screens visited, restore keyboard focus, and let Close end setup. A resumed setup skips Welcome where possible. Preserve explicit plan speed, consent, provider and check choices. Name what runs and who pays. Test short and narrow layouts, keyboard access and the missing-key choice with a stand-in bridge. Keep the distinction between a selected model and an action risk check.
+
+### T-110 Propose the most likely window and keep the input and reply visible
+
+- AC: AC-03, AC-04, AC-07, AC-08, AC-09, AC-18, AC-35 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/packages/contracts/src/ipc.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/web/src/components/sidebar, repositories/anton-abyzov/specwithcode/apps/web/tests/first-call-coach, repositories/anton-abyzov/specwithcode/docs/operations/checks.md, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md
+- Prefer confirmed recent targets and ordinary front windows. Act on a single clear target and name it. If several fit, offer the best match with alternatives, including the app’s text reply where appropriate. Resolve typed or spoken answers in the existing question flow and recheck the window before acting. Never act behind a protected app. Keep proposals local, name no protected windows and keep stale or unrelated answers from triggering input.
+- Keep the command bar on the tutorial display without covering the card where space permits. Test multiple displays, no target, competing windows, explicit and ambiguous answers, changed focus, timeouts and the distinction between a reply and the bar. Record native and simulated outcomes separately.
+
+### T-111 Make the first microphone turn explicit and recoverable after consent
+
+- AC: AC-03, AC-08, AC-18 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings, repositories/anton-abyzov/specwithcode/apps/web/src/components/sidebar, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/ipc.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/HandsWelcome.test.tsx apps/desktop/src/liveAgent/liveAgent.test.ts
+- Trace 1.3.6 from the actual consent button through the first listening state before speech, after a final, and after recovery. Distinguish an idle mic from a disabled control. Show the one-request boundary and how to speak again. Preserve typed-only sessions and require explicit action to keep listening. Cover missing grants, no input, failures, Stop and the first-call overlay. Separate real and simulated evidence.

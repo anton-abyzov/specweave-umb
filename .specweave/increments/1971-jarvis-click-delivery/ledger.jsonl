@@ -1,0 +1,7 @@
+{"t":"*","e":"status","by":"codex@mac","at":"2026-12-19T17:29:18.846Z","status":"active"}
+{"t":"*","e":"session","by":"codex@mac","at":"2026-12-19T17:34:18.059Z","note":"session 01a28f58-0449-77a2-8f6b-4874455b698f"}
+{"t":"T-01","e":"claim","by":"codex@mac","at":"2026-12-19T17:34:18.060Z"}
+{"t":"T-01","e":"done","by":"codex@mac","at":"2026-12-19T17:34:18.061Z","evidence":"50fc6a446, PR #1908. Native helper built and 6252 checks passed. A seven-level offscreen button received one action. Changed, protected, expired and takeover fixtures dispatched none.\nHEAD 74b464595"}
+{"t":"T-02","e":"claim","by":"codex@mac","at":"2026-12-19T17:34:18.616Z"}
+{"t":"T-02","e":"done","by":"codex@mac","at":"2026-12-19T17:34:18.617Z","evidence":"50fc6a446, PR #1908. Panel checks passed. The offscreen renderer produced 196 images and asserted local retry guidance fit after a countdown tick. Deadline tests refused late approval.\nHEAD 74b464595"}
+{"t":"*","e":"note","by":"antigravity@mac","at":"2026-12-19T17:42:22.667Z","note":"review by gemini-4-neon (google) at 50fc6a446b76: ship · reports/reviews/review-gemini-4-neon-1.md"}

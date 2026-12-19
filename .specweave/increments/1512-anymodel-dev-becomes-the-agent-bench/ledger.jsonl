@@ -4,3 +4,15 @@
 {"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-11-28T02:16:23.936Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-11-28T02:16:23.938Z","evidence":"release v2.0.1 published by OIDC workflow; npm view anymodel@2.0.1 readme contains 'Hosted endpoint retired'\nHEAD fb8fbc9042","model":"claude-opus-5-5[1m]"}
 {"t":"*","e":"status","by":"claude@minisforum","at":"2026-12-04T17:12:24.009Z","status":"paused","note":"Waits on the December 5, 2026 anymodel funnel read (decision_anymodel_future); T-03 to T-05 not started","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-19T17:18:53.814Z","status":"active"}
+{"t":"T-03","e":"skip","by":"codex@antonm5axproled","at":"2026-12-19T17:19:57.383Z","note":"The owner chose retirement on December 19, 2026 and cancelled the agent bench."}
+{"t":"T-04","e":"skip","by":"codex@antonm5axproled","at":"2026-12-19T17:19:57.947Z","note":"The owner chose retirement on December 19, 2026 and cancelled the agent bench."}
+{"t":"T-05","e":"skip","by":"codex@antonm5axproled","at":"2026-12-19T17:19:58.507Z","note":"The owner chose retirement on December 19, 2026 and cancelled the agent bench."}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-19T17:20:21.918Z","note":"session 01a26b69-973e-7852-bb7c-027f6ceca3a1"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:20:21.920Z"}
+{"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:20:23.429Z"}
+{"t":"T-07","e":"block","by":"codex@antonm5axproled","at":"2026-12-19T17:23:33.078Z","note":"The npm maintainer needs to sign in on M5 before deprecation can be verified."}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-19T17:25:07.269Z","note":"review by gemini-4-neon (google) at 140088becdc9: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-08","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:26:16.225Z"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-19T17:26:31.491Z","evidence":"PR 12 merged as 366f194. Node 22 CI passed and all five Worker tests passed. Production dpl_EiGeKATcBa6YsYdUzDz2DRuxnmCa passed 13 HTTP checks plus three end-to-end checks including www, bench, query removal, non-forwarded POST and API 410. The hosted endpoint README anchor and source are public.\nHEAD 281ab6723","link":"https://github.com/anton-abyzov/anymodel/pull/12"}
+{"t":"T-08","e":"done","by":"codex@antonm5axproled","at":"2026-12-19T17:26:45.229Z","evidence":"Verified PUBLIC and archived on main 366f194, homepage https://persi.dev/, no open issues or PRs, README and API notice anchor still public after archival. Node 22 main check passed at https://github.com/anton-abyzov/anymodel/actions/runs/50517149788/job/155874109752.\nHEAD 281ab6723","link":"https://github.com/anton-abyzov/anymodel"}

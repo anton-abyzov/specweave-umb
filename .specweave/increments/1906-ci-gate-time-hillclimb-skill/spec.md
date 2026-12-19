@@ -25,7 +25,7 @@ Out: retries inside a required gate, cached typecheck state, moving the release 
 - [ ] AC-03: A pull request that changes only `scripts/release/minor-request.json` runs a validation of that file and none of the packages, typecheck or release jobs.
 - [x] AC-04: The typecheck job deletes toolchains only when free disk is below a stated threshold, and the 4 Playwright cache steps in `checks.yml` use the key and paths that `main` saves.
 - [x] AC-05: The release self-test runs its independent groups in parallel, reports the same 149 checks, and takes under 400 s on the macOS runner.
-- [ ] AC-06: No stage-1 unit test fails on a wall-clock limit tighter than 10 times its measured time on a slow runner, and the lint baseline for wall-clock tests does not grow.
+- [x] AC-06: No stage-1 unit test fails on a wall-clock limit tighter than 10 times its measured time on a slow runner, and the lint baseline for wall-clock tests does not grow.
 - [x] AC-07: `npx vskill info anton-abyzov/vskill/hillclimb` shows the published skill, its page on verified-skill.com returns HTTP 200, and the skill names no host-specific tool and needs no API key.
 - [x] AC-08: Checks on the pull request are green, an adversarial review by another model family has no open high finding, and the pull requests are merged.
 
@@ -51,7 +51,6 @@ Rejected: a retry inside the gate (turns an intermittent regression green), `tsB
 - D-02 The general skill lives in `anton-abyzov/vskill` under `skills/hillclimb`, next to `html-report` and `rea`.
 ### Open
 - AC-03 is implemented and simulated on 5 file lists, but no pull request that changes only `minor-request.json` has run since the merge. Tick it when the next minor request shows packages, typecheck and release skipped.
-- AC-06 is not met: 14 clock assertions are fixed, but `apps/desktop/src/screenShare/screenCaptureKeys.logic.test.ts` lines 211 and 311 still assert on elapsed time (133 ms measured against a 200 ms limit). The time is the property under test, so they need a rewrite around fake timers. T-04 stays open for that.
 
 ## Tasks
 
@@ -65,7 +64,7 @@ Rejected: a retry inside the gate (turns an intermittent regression green), `tsB
 - AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/scripts/release/release-self-test.sh, repositories/anton-abyzov/specwithcode/scripts/release/release-self-test-lib.sh | Test: bash repositories/anton-abyzov/specwithcode/scripts/release/release.sh --self-test
 
 ### T-04 Remove tight wall-clock limits from unit tests
-- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/htmlRender.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/voice/vocabulary.test.ts, repositories/anton-abyzov/specwithcode/oxlint-plugin-studio/test-signal-baseline.json | Test: git -C repositories/anton-abyzov/specwithcode grep -nE "(performance|Date)\.now\(\).*toBeLessThan" -- packages apps/desktop
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/htmlRender.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/voice/vocabulary.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenCaptureKeys.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenCaptureKeys.logic.test.ts, repositories/anton-abyzov/specwithcode/oxlint-plugin-studio/test-signal-baseline.json | Test: git -C repositories/anton-abyzov/specwithcode grep -nE "(performance|Date)\.now\(\).*toBeLessThan" -- packages apps/desktop
 
 ### T-05 Publish the general hillclimb skill
 - AC: AC-07 | Files: repositories/anton-abyzov/vskill/skills/hillclimb/SKILL.md, repositories/anton-abyzov/specwithcode/.agents/skills/ci-hillclimb/SKILL.md | Test: npx vskill info anton-abyzov/vskill/hillclimb

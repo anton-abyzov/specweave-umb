@@ -1,0 +1,88 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <app worktree>
+
+ ❯ apps/desktop/src/screenShare/ScreenCapture.test.ts (3 tests | 2 failed) 13ms
+   ❯ source image at the desktop-to-lock transition (3)
+     × rejects an unchanged desktop before a viewport resize and sizes a new picture for the viewer 7ms
+     × withholds a picture whose actual source size differs from the desktop baseline 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/desktop/src/screenShare/ScreenCapture.test.ts > source image at the desktop-to-lock transition > rejects an unchanged desktop before a viewport resize and sizes a new picture for the viewer
+AssertionError: expected { kind: 'lock_frame', …(9) } to deeply equal { kind: 'locked', picture: false }
+
+- Expected
++ Received
+
+  {
+-   "kind": "locked",
+-   "picture": false,
++   "digest": "640x320:mp9r1YeHKjdB86QTg4GSLtrc7Ok=",
++   "encodeMs": 0,
++   "grabMs": 0,
++   "height": 320,
++   "jpeg": Uint8Array [
++     55,
++   ],
++   "kind": "lock_frame",
++   "pointer": {
++     "x": 0,
++     "y": 1,
++   },
++   "prepMs": 0,
++   "quality": 50,
++   "width": 640,
+  }
+
+ ❯ apps/desktop/src/screenShare/ScreenCapture.test.ts:66:47
+     64|       expect(await capture.grab("1", desktop)).toMatchObject({kind: "f…
+     65|       screen.state = "locked";
+     66|       expect(await capture.grab("1", locked)).toEqual(refused);
+       |                                               ^
+     67|       expect(screen.requested[1]).toEqual(screen.requested[0]);
+     68|       expect(screen.encoded).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  apps/desktop/src/screenShare/ScreenCapture.test.ts > source image at the desktop-to-lock transition > withholds a picture whose actual source size differs from the desktop baseline
+AssertionError: expected { kind: 'lock_frame', …(9) } to deeply equal { kind: 'locked', picture: false }
+
+- Expected
++ Received
+
+  {
+-   "kind": "locked",
+-   "picture": false,
++   "digest": "640x320:cX86xc1U3sDYDLpb0SJlpCTyc1k=",
++   "encodeMs": 0,
++   "grabMs": 0,
++   "height": 320,
++   "jpeg": Uint8Array [
++     100,
++   ],
++   "kind": "lock_frame",
++   "pointer": {
++     "x": 0,
++     "y": 1,
++   },
++   "prepMs": 0,
++   "quality": 50,
++   "width": 640,
+  }
+
+ ❯ apps/desktop/src/screenShare/ScreenCapture.test.ts:88:47
+     86|       screen.override = {width: 800, height: 400};
+     87|       screen.pixels = 100;
+     88|       expect(await capture.grab("1", locked)).toEqual(refused);
+       |                                               ^
+     89|       expect(screen.encoded).toBe(1);
+     90|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 23 passed (25)
+   Start at  01:16:51
+   Duration  657ms (import 59%, transform 38%, tests 1%, setup 1%)

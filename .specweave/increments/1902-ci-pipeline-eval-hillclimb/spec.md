@@ -25,7 +25,7 @@ Out: calling a paid model API (the loop scores telemetry, not model output), cha
 - [x] AC-04: A push to a pull request creates no `Load benchmark`, `Chaos rigs` or `Platform tests` run; each starts only when its label is added, nightly, or by hand.
 - [x] AC-05: Every file in `.github/workflows/` has a recorded purpose and verdict (keep, optimize, consolidate, remove), and a test fails when a workflow is added without one.
 - [x] AC-06: The other failing workflows found in the audit are fixed or have a recorded cause in the report.
-- [ ] AC-07: After the change merges, the scorecard on a window of at least 30 green pushes shows empty runs per push below 0.5 and a startup failure rate of 0, with no metric worse and no always-on check dropped.
+- [x] AC-07: After the change merges, the scorecard on a window of at least 30 green pushes shows empty runs per push below 0.5 and a startup failure rate of 0, with no metric worse and no always-on check dropped.
 - [x] AC-08: The report answers, with data: what is free and what costs money or tokens, why a push starts seven runs, and why runs show as skipped or cancelled.
 
 ## Approach

@@ -1,0 +1,19 @@
+{
+  "id": "1966-shared-desktop-dock-hover",
+  "uuid": "195cddf0-23b7-45ed-bf09-a2e77c010e4c",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T08:18:20.531Z",
+  "updated": "2026-12-19T09:47:07.728Z",
+  "lastActivity": "2026-12-19T09:47:07.728Z",
+  "title": "Reveal the remote Mac’s auto-hidden Dock on Shared Desktop bottom-edge hover",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T09:47:07.726Z",
+  "approvedAt": "2026-12-19T09:47:07.728Z"
+}
