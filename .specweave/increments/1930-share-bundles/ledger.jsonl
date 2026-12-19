@@ -82,6 +82,7 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-19T02:19:49.753Z","note":"review by gemini-4-neon (google) at f511f0527ed0: ship · reports/reviews/review-gemini-4-neon-40.md"}
 {"t":"T-17","e":"claim","by":"claude@antonm5axproled","at":"2026-12-19T02:23:08.566Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-17","e":"done","by":"claude@antonm5axproled","at":"2026-12-19T02:23:08.568Z","evidence":"docs/user/sharing.md merged in PR 1855 (head 6702ee922e); owner fact-check 55 claims, Gemini 4 Neon rounds 1-2 (ship, 2 low fixed); CI 7 pass\nHEAD 7fc16c46e","link":"https://github.com/anton-abyzov/persi/pull/1855","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-19T04:04:28.588Z","note":"review by gemini-4-neon (google) at 425318ff6: ship · reports/reviews/review-gemini-4-neon-41.md"}
 {"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-19T04:06:24.800Z","note":"review by gemini-4-neon (google) at 425318ff6: ship · reports/reviews/review-gemini-4-neon-42.md","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-19T04:06:33.184Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-19T04:06:33.190Z","status":"completed","model":"claude-fable-5-2[1m]"}
