@@ -47,3 +47,7 @@ Verify the installed CLIs and SDK against the adapters. Carry the Antigravity de
 ### T-02 Show and manage effective declarations
 
 - AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/connections/, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectConnectionService.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/nativeConnections.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/, .specweave/increments/1980-native-thread-mcp-servers/reports/ | Test: node node_modules/vite-plus/bin/vp test run NativeConnectionDiscovery.test NativeConnectionApply.test NativeConnectionEdit.test NativeConnectionsPanel.test AddServerFlow.test McpSignIn.test
+
+### T-03 Document native session and trust behavior
+
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/AGENTS.md, repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/docs/connections-library.md | Test: git diff --check
