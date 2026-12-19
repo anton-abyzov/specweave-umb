@@ -48,3 +48,4 @@
 {"t":"T-11","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T05:31:20.953Z","line":"Align owner guidance, viewer notes and native comments"}
 {"t":"T-11","e":"done","by":"codex@antonm5axproled","at":"2026-12-19T05:32:02.372Z","evidence":"grep -q \"Can unlock\" repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md → exit 0\nlog: .specweave/increments/1958-remote-unlock-locked-mac/reports/task-T-11.txt\nHEAD 134ec1015","line":"Documented desktop setup, lock controls, limits and re-lock"}
 {"t":"T-12","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T05:32:03.213Z","line":"Check each layer with Gemini 4 Neon and required CI"}
+{"t":"T-24","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T05:45:14.801Z","line":"Fix the verified pointer routing issue and handle late OS observations"}
