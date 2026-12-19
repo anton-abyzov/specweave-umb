@@ -18,3 +18,6 @@
 {"t":"T-08","e":"done","by":"codex@mac","at":"2026-12-19T05:58:01.064Z","evidence":"d1cac9a1a. Three red tests reproduced missing focus. 532/532 tests across nine suites passed. A delayed link appeared on screen after sign-in in the 37-server list and comparison view in a headless preview. No live credentials used.\nHEAD d4e5b997b"}
 {"t":"T-09","e":"claim","by":"codex@mac","at":"2026-12-19T06:09:38.702Z","line":"Highlight the pending approval and return to it from the matching tool in the list."}
 {"t":"T-09","e":"done","by":"codex@mac","at":"2026-12-19T06:12:24.416Z","evidence":"17fd82cd3. Two regression tests failed before the fix. All 534 focused tests passed. Headless mobile and desktop previews showed a delayed link, the matching tool shortcut, and the same search after returning from comparison. Formatted and linted, test signal clean.\nHEAD d4e5b997b"}
+{"t":"*","e":"note","by":"codex@mac","at":"2026-12-19T07:45:55.284Z","note":"review by gemini-4-neon (google) at 17fd82cd3163: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"codex@mac","at":"2026-12-19T07:46:01.599Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@mac","at":"2026-12-19T07:46:01.601Z","status":"completed"}
