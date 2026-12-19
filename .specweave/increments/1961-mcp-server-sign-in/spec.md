@@ -49,3 +49,6 @@ Share the sign-in hook and results across the list and matrix. Limit a row check
 
 ### T-06 Label mixed local and web connections by tool
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/ServerList.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/NativeConnectionsPanel.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/connections/NativeConnectionsPanel.test.tsx
+
+### T-07 Keep cached connections out of sign-in while discovery is disabled
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/NativeConnectionsPanel.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/NativeConnectionsPanel.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/connections/NativeConnectionsPanel.test.tsx apps/web/src/components/studio/ProjectWorkspaceSettings.test.tsx
