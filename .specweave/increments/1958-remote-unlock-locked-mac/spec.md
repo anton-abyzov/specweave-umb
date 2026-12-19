@@ -6,6 +6,8 @@
 - Depth: high
 - Required: yes
 
+Use Gemini 4 Neon on Copilot at High first, then Gemini 4 Neon on Antigravity. Keep one reviewer thread per pull request.
+
 ## Problem
 
 A Mac that locks during a remote desktop session cannot be used from the viewing device. Today D-02 (1490) shows a "This Mac is locked" placard, sends no picture and drops every key and click, so the owner has to walk to the Mac to type its password. The owner (December 18, 2026): "Why block? ... be more flexible. We need to make sure that we could unlock it even if it's locked. Go ahead and implement this properly. You could test with an M1 machine." Then: "Create, implement, and go ahead and complete everything. Make sure to merge and release it. Don't ask me. Work autonomously and implement it properly."
@@ -181,3 +183,11 @@ Rejected: a root daemon or LoginWindow agent (separate privileged product, out o
 ### T-13 Release proof on m1
 - AC: AC-83 | Files: .specweave/increments/1958-remote-unlock-locked-mac/reports/release-proof-m1.md | Test: grep -qi "proof limit" .specweave/increments/1958-remote-unlock-locked-mac/reports/release-proof-m1.md
 **Dependencies**: T-12
+
+### T-15 Keep password entry local when control or display changes
+- AC: AC-73, AC-74 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/useScreenControlInput.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/useScreenControlInput.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/useScreenControlInput.test.tsx
+**Dependencies**: T-03
+
+### T-16 Check desktop link, prompt and Settings across components
+- AC: AC-66, AC-75, AC-76 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/ScreenShareHttp.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareHost.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareWindows.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/DeviceName.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/screenShare/ScreenShareHttp.test.ts apps/desktop/src/screenShare/ScreenShareHost.test.ts apps/desktop/src/screenShare/ScreenShareWindows.test.ts apps/web/src/components/devices/DeviceName.test.tsx
+**Dependencies**: T-03
