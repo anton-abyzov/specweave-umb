@@ -1,12 +1,15 @@
 {
   "id": "1611-obs-glow-captions",
   "uuid": "6f48c5ca-f300-43e7-b2c7-2837c1fd7a72",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-03T16:18:29.794Z",
-  "updated": "2026-12-19T20:13:03.262Z",
-  "lastActivity": "2026-12-19T20:13:03.262Z",
+  "updated": "2026-12-19T20:22:05.827Z",
+  "lastActivity": "2026-12-19T20:22:05.827Z",
   "title": "OBS face glow and live captions on M5",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T20:22:05.820Z",
+  "approvedAt": "2026-12-19T20:22:05.827Z"
 }
