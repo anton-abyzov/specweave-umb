@@ -24,7 +24,11 @@ Re-run each criterion's original check from 1559 on current main, fix what fails
 ### Asked
 - none
 ### Defaulted (change any before sw-do)
-- D-01 Planned, not active: nobody is working it yet.
+- D-01 The December 19, 2026 assignment supersedes the older scheduling and reviewer notes. Let the scheduled release run. Use Gemini 4 Neon on Copilot (High), then Gemini 4 Neon on Antigravity.
+- D-02 Keep 1559’s explicit **Check connectors** action because it contacts the machine’s servers. Share the result with the list and review for that machine only. A guided add offers a check per destination during review. Missing permission or an older machine cannot trigger a check.
+- D-03 Match the normalized origin and path with an opaque identifier local to the server process. Ignore the trailing slash, credentials, query and fragment. This distinguishes different endpoints on one host while keeping paths out of connector responses and configuration snapshots.
+- D-04 Preserve 1569’s Copilot retry controls and 1961’s in-app actions. The new details show the first-use prompt and the same instructions as a guided add.
+- D-05 The application removed the 1472 fixture in 1744. Run the last version from Git history against the current components in scratch. Use a private home and sanitized replay of M5’s live list for the installed version check.
 ### Open
 - none
 
