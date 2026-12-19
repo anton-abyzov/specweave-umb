@@ -1,13 +1,16 @@
 {
   "id": "1977-concise-human-conversation",
   "uuid": "95969348-6d13-4136-8348-ce37f54bc190",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T19:14:19.739Z",
-  "updated": "2026-12-19T19:14:19.739Z",
-  "lastActivity": "2026-12-19T19:14:19.739Z",
+  "updated": "2026-12-19T19:15:02.807Z",
+  "lastActivity": "2026-12-19T19:15:02.807Z",
   "title": "Keep coordinator chatter out of Concise on desktop and mobile",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
