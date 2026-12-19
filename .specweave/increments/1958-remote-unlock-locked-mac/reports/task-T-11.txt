@@ -1,0 +1,3 @@
+$ grep -q "Can unlock" repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md
+# exit 0 — 2026-12-19T05:32:02.352Z
+

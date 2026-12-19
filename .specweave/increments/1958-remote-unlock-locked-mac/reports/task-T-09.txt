@@ -1,0 +1,13 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/
+# exit 0 — 2026-12-19T05:19:41.007Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/remote-unlock-locked-mac/repositories/anton-abyzov/specwithcode
+
+
+ Test Files  13 passed (13)
+      Tests  188 passed (188)
+   Start at  00:19:39
+   Duration  1.73s (import 55%, transform 34%, environment 7%, tests 3%, setup 1%)
+

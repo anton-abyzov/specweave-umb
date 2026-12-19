@@ -1,0 +1,6 @@
+Checked 848684bd276e5cac299d3a1a3af928e06dde5e2e in the verification copy using Persi checks run.
+bash scripts/studio-verify/typecheck-gate.sh --out /Users/anton/.specwithcode/m4/scratch/2026-12-18-remote-unlock/type-gate-2 --jobs 1 --package apps/server --package apps/web --package apps/desktop --package packages/contracts --package packages/shared && set -e; node apps/server/scripts/cli.ts build; cd apps/web && node ../../node_modules/vite-plus/bin/vp build
+Typecheck gate: 5 packages, 0 new diagnostics, passed
+✓ 11146 modules transformed.
+✓ built in 1m 27s
+Combined exit 0. Full log at /Users/anton/.specwithcode/m4/scratch/2026-12-18-remote-unlock/gate-build-2.log
