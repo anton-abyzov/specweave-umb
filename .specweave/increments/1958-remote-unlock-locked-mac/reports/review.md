@@ -5,9 +5,9 @@ December 19, 2026. Review remains open. The verdict in each row applies only to 
 | Pull request | Commit | Verdict |
 |---|---|---|
 | [#1873](https://github.com/anton-abyzov/persi/pull/1873) | `3b6daa5abbf59dd9146370bfc4f101940029e951` | Ship. Gemini 4 Neon on Antigravity found no remaining issues on the reviewed change. |
-| [#1874](https://github.com/anton-abyzov/persi/pull/1874) | `7389dfbf4a46440d356e4728271386c2d76e465d` | Pending |
+| [#1874](https://github.com/anton-abyzov/persi/pull/1874) | `7389dfbf4a46440d356e4728271386c2d76e465d` | Ship. Gemini 4 Neon on Antigravity identified two low-severity findings. Both corrections belong to the integrated branch. |
 | [#1875](https://github.com/anton-abyzov/persi/pull/1875) | `4a1e67bfa050549bb448bd0ce2144bd4804476b1` | Pending |
-| [#1876](https://github.com/anton-abyzov/persi/pull/1876) | `89ca29a7af716cf4574ca40ff78a219eb5a64fb6` | Pending |
+| [#1876](https://github.com/anton-abyzov/persi/pull/1876) | `6e92382bfb02950b5c851762c5dff69730254fc1` | Pending |
 
 ## Native helper
 
@@ -31,3 +31,15 @@ The typecheck gate at `89ca29a7af` found zero new diagnostics in five packages. 
 The checks overlap. Each includes the original icon guard. The [scoped lint warning](./scope-lint.log) for the control-character expression predates this change. These local results leave the GitHub checks to run.
 
 In a headless preview at `89ca29a7af`, the synthetic viewer first offered [Request control](./desktop-viewer-request.png) without a password field. The [approved viewer](./desktop-viewer-locked.png) showed a text heading and an empty password field. No connection to a Mac or password entry was involved.
+
+## Viewer review
+
+The Copilot High run reached its monthly quota. The Antigravity follow-up reviewed all ten files at `7389dfbf4a`. It reported two low-severity issues and three small UI corrections. I checked each against the reviewed code and the combined work. Neither review replaces live macOS testing.
+
+- A local Stop or a host withdrawal could leave the viewer saying “Unlocking” for up to ten seconds when control returned. At `6e92382bfb`, both paths clear the pending status. The previous send time still limits retries. A host that reports an operation in progress still takes precedence.
+- The reviewer found a gap in measurement while the ordinary locked notice appeared. The integrated branch at `89ca29a7af` already checked both the last rendered state and the current state. The measurement test covers the transition in both directions.
+- The form discards old validation messages when it disappears. A disconnected socket now ends the view with a connection error. A view without a submission handler shows the ordinary locked notice.
+
+The [regression run before the correction](./viewer-before.log) reproduced the incorrect progress, validation alert and connection error. The [focused repeat](./task-T-28.txt) passed all 45 checks. The integrated PR includes these changes in its review scope.
+
+The [verification copy at `6e92382bfb`](./viewer-6e92382bfb.log) passed 757 tests across 57 files. The web typecheck exited 0 with no new diagnostics.
