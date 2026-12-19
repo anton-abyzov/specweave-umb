@@ -68,6 +68,10 @@ Rejected:
 - sessionStorage: the privacy page promises no storage.
 - Cloudflare Web Analytics alone: it is sampled in tens and has no query string.
 
+## Measurement limit and decision
+
+On December 11, 2026 at about 1:49 a.m. ET, AnyModel switched its main link to an untagged Persi URL (commit `6bee88b`). The collector saw 1 tagged landing and 0 tagged download clicks during the December 5 to 12 window, but the final 35 hours lacked attribution from that link. The counts meet the numerical threshold with incomplete coverage. On December 19, 2026 the owner approved D. Persi keeps its open-model support.
+
 ## Decisions
 
 ### Asked
