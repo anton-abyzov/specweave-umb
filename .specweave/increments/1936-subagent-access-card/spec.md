@@ -90,7 +90,7 @@ Rejected: patching the 1.3.2 build. Releases go from main only, and 1.3.4 alread
 - D-06 Two pending requests from one thread each keep their own toast; only a newer toast for the same request replaces the older one. Reversible.
 - D-03 The toast source prefix reads "Another thread:" and "Subagent of <parent>:". Native notifications keep their current label. Reversible.
 ### Open
-- D-04 Keying app grants by bundle id, so a grant made while VS Code was closed matches "Code" once it runs. This changes an access path, so it waits for the owner.
+- D-04 Keying app grants by bundle id → approved by the owner on December 19, 2026; built in increment 1973.
 
 ## Tasks
 
