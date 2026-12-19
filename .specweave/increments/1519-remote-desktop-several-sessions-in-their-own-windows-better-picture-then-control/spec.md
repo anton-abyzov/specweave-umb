@@ -208,6 +208,9 @@ Risks: the measurement depends on m1 installing the release; until then M5 can o
 - Run the capture watchdog's kill check on a `setImmediate` when a tick is late (#1101 round 3, low). Also move `ScreenCaptureKeyMessage` below the `ScreenShareBridge` doc comment (nit).
 - Physical key-state sampling, a bound on the viewer inbound queue, crash rescue, display-switch timing, secure-input wording, the Fn key, screen saver versus lock, the size of `DesktopWindow.ts` (1,720 lines, pre-existing), and the shared left/right Shift flag.
 
+- PR #1186 round 2: mixed side-less and sided modifier reports can leave Shift up while Left Shift is held (reconcile both keys of the family on each sided report); after an inbound overflow, payloads and an unsent "Type text…" callback stay queued behind a stalled draw (drain them synchronously).
+- PR #1186 round 1: Fn advertised with a stale development helper is dropped silently (packaged builds are unaffected).
+
 ## Tasks
 
 ### T-01 Research and spec
