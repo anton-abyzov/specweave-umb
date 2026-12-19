@@ -12,3 +12,7 @@
 {"t":"T-05","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-19T18:33:15.299Z","evidence":"docs/studio/screen-sharing.md describes Next window and window_keys\nHEAD a520c07327","link":"https://github.com/anton-abyzov/persi/pull/1915","model":"claude-fable-5-2[1m]"}
 {"t":"T-06","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-19T18:33:16.715Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-06","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-19T18:33:16.716Z","evidence":"verify.mjs all checks passed, 14 screenshots in reports/screens\nHEAD a520c07327","link":"https://github.com/anton-abyzov/persi/pull/1915","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-19T18:42:46.613Z","note":"review by gemini-4-neon (google) at 63a5dc6d57b1: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-19T18:51:21.153Z","note":"review by gemini-4-neon (google) at 7a41918ccae7: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-19T19:00:09.626Z","note":"review by gemini-4-neon (google) at f775c1df75bf: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-19T19:04:42.839Z","note":"review by gemini-4-neon (google) at c1b8b77a7e7b: ship · reports/reviews/review-gemini-4-neon-4.md"}
