@@ -113,6 +113,7 @@ These replace AC-02, the six knots of AC-03, AC-04, AC-06, the knot count of AC-
   - Every step has "Skip this step". A skipped knot is drawn hollow with a dash, not as done.
 - [ ] AC-24: Motion is AC-13's with three knots. The scene "First feature" in 1387's `reports/onboarding-prototype.html` is updated to the three steps and stays the reference for layout, wording and motion.
 - [ ] AC-25: The gate is code, not a timed proof. Unit tests cover the step logic, the fixture shows every state in light and dark, and an end-to-end run with the fake agent goes from the offer to a sample project, through the three steps, to a card in Done whose recorded review step 3 lists. Muse Wonder Full 1.0 at Extra High reviews each PR at its head. After the release one real run on M4 is recorded in `reports/e2e-run-released.md` with its times and reviews, for Anton's own review. It has no kill rule.
+- [ ] AC-26: One recorded review shows as one review, on the Board card and in step 3. The record `specweave review --record` writes (`reports/reviews/review-<model>-N.md`), its copy at `reports/review-<model>.md` and the raw report it was stamped from (`reports/review.md` or another unstamped `review-*.md` with the same text) count once. Two recorded rounds stay two. Found in the released run (`reports/e2e-run-released.md`, finding 1), where one review showed as three.
 
 ## Approach
 
@@ -142,7 +143,7 @@ The order differs from Anton's list in one detail. The request asks for a plan a
 
 ### Risks
 
-- AC-07 changes when reviews start, for everyone who has the switch on. It is opt-in per machine or project, once per increment, and asked as D-01.
+- The automatic review of AC-07 changes when reviews start, for everyone who has the switch on. It is opt-in per machine or project, once per increment, and asked as D-01.
 - The run depends on agents following a request ("plan it as planned, then stop"). AC-15 measures that before anything is built, and AC-06 covers the agent that does not.
 - 1396 and 1393 must land first, and PR 532 for the reviewer default. The guide's server PR does not depend on them and can go earlier.
 - The film is a reference. If it and the built guide disagree, the prototype wins.
@@ -159,6 +160,7 @@ The order differs from Anton's list in one detail. The request asks for a plan a
   - **Decided November 18, 2026 by Anton, in his own words, not as A, B or C:** "Maybe you could deliver it as it is, and I'm going to do a review in a day or two or something like this. Just check that everything is correct from the code perspective, and explain in short what the circumstance is." The three-step guide is built as AC-19 describes it, with the same request sentence. The kill rule of AC-15 and the go rule of AC-19 are lifted by him, and no third timing round runs. The gate is code checks (AC-25). Section F holds the criteria. The fixes above and AC-07 to AC-10 move to increment 1418 and do not gate the guide. `specweave complete` waits for Anton's own review of the delivered guide.
 - D-12, for Anton, asked November 19, 2026: who does AC-25's one real run on M4. A finished guide removes the "Build a first feature" card from that machine's Overview for good (`serverConfig.firstFeatureFinished` counts every project row, deleted ones too), and Muse and Codex were out, so an agent run that night would have spent his offer and reviewed without them. **Decided November 19, 2026: "My own review is the run".** No agent runs the guide on M4. When Anton tries it there, the lead writes `reports/e2e-run-released.md` from that run's threads: the app version, times per step and the reviews recorded. T-10 and `specweave complete` wait for that run and his review, as D-11 already says.
 - D-13 (November 19, 2026, about 12:45 AM Eastern, replaces D-12): Anton answered "you do it myself" in the lead's thread and confirmed on a card, "Yes, you run it", after being told the Overview card goes away on this Mac for good. An agent runs the guide once on M4's installed app (1.0.374; PR 659's end-action wrap is in 1.0.375, not installed) with Muse and Codex out, and records it in `reports/e2e-run-released.md`. The sample project is left in place for his review. T-10 and `specweave complete` still wait for his review (D-11).
+- D-14 (December 19, 2026): Anton's own review, which D-11 and D-13 waited for, answered on a decision card. Question: "First feature guide (1398): ship it as released, or change something? The real run on m4 reached Done 15:54 after Send. It flagged three things: step 3 listed 3 reviews when 1 was recorded (a fix is in progress), the only review came from the same model family because Muse and Codex were out, and one card was answered mid-run." He chose "Ship it": "Close once the review-count fix is released. The m4 run stands in for the M5 run, and the criteria replaced by the three-step version or moved to 1418 are recorded as moved." Findings 2 to 4 of the real run stay as released.
 
 ### Defaulted (change any before sw-do)
 - D-03: Real agents on the person's own plans. No simulated run.
@@ -174,7 +176,8 @@ The order differs from Anton's list in one detail. The request asks for a plan a
 
 ## Review
 
-- Reviewer: meta (muse-wonder-full-1.0)
+- Reviewer: google (gemini-4-neon)
+- Order: Gemini 4 Neon on Copilot at high effort first, then Gemini 4 Neon on Antigravity. No GPT or Grok reviewer (project order, December 19, 2026; Muse Wonder Full 1.0 was at its limit and blocked the reviewer pick).
 - Depth: deep
 - Required: yes
 
@@ -212,3 +215,6 @@ The order differs from Anton's list in one detail. The request asks for a plan a
 
 ### T-10 Review each PR, ship, record one real run on the release, verify; close after Anton's review
 - AC: AC-17, AC-25 | Files: none | Test: specweave verify 1398-first-feature-walkthrough-turn-specweave-on-ask-for-a-feature-watch-the-board-review-done
+
+### T-12 Count one recorded review once on the Board card and in step 3
+- AC: AC-26 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/review/incrementReview.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/incrementReview.test.ts, repositories/anton-abyzov/specwithcode/CHANGELOG.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/review/incrementReview.test.ts

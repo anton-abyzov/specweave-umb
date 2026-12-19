@@ -1,34 +1,34 @@
-# Persi video batch 1: three Shorts and a tutorial script
+# Persi video batch 1: two Shorts and a tutorial script (Short 1 removed)
 
 ## Problem
 
-The owner approved the YouTube plan (3-4 product-topic Shorts a week, no security news, plus a long video and two tutorials over four weeks) and ordered the Persi repositioning. He wants the first batch of Persi marketing videos made at high quality (Blender scenes rendered on Higgsfield, 4K where it pays off) for his personal review before anything is posted.
+The owner approved the YouTube plan (3-4 product-topic Shorts a week, no security news, plus a long video and two tutorials over four weeks) and ordered the Persi repositioning. On December 19, 2026, after reviewing the December 6 drafts, the owner instructed: remove the first video (Short 1) completely and proceed with the remaining drafts under current Persi brand, icon, and release-proof rules.
 
 ## Scope
 
-In: 3 Short drafts (9:16 masters + preview encodes), 1 tutorial script with storyboard, one self-contained review page with media inlined, credits log. Brand: logo direction B ("one per"), taglines from the wordplay report, value-first positioning, "hint, don't claim" on super intelligence, correct provider logos, real app capture for product proof, owner narrates (drafts carry captions + music + narration script).
-Out: posting, scheduling, account changes, TTS narration, avatar, the long video, app code changes.
+In: 2 revised Short drafts (S2 and S3, 9:16 1080x1920 masters + 540p preview encodes), 1 revised tutorial script with complete storyboard (including captured F1), one self-contained review page with media inlined, and historical credits log. Brand: Persi clean break (zero user-visible SpecWithCode text), official Persi E-rise icon and dark lockup, official Claude and OpenAI marks from `ProviderLogoMarks.tsx`, genuine app capture for product proof, clearly drawn conditional diagram for fallback behavior (no simulated-limit test-rig proof, no optional demo/simulation tags).
+Out: Short 1 (deleted completely per owner direction), unapproved publishing or scheduling, TTS narration without approval, avatar, the long video, app code changes.
 
 ## Acceptance criteria
 
-- [x] AC-01 Three Short drafts exist as 9:16 masters with music and captions, each on a product topic, each with a narration script for the owner; no security news; no trademark-rule violations (no P icon, no "Persi is super intelligent", no web-page showcase, UI shots captioned "Recorded in SpecWithCode").
-- [x] AC-02 The Blender hero shot is a fully modelled scene (materials, lights) rendered on Higgsfield GPU, native 4K vertical, after a short test segment was checked.
-- [x] AC-03 One tutorial script (3-6 min, problem-titled) with a storyboard exists, claims checked against the app's real behaviour.
-- [x] AC-04 A self-contained review page under 25 MiB inlines every draft at preview quality, passes a headless playback check, and states that nothing is posted; credits.md holds the running Higgsfield total with before/after balance reads.
+- [x] AC-01 Short 1 removed completely across masters, preview, stills, script, scratch renders/music, build script, and review gallery; S2 and S3 rebuilt as 9:16 1080x1920 masters with normalized audio (-14 LUFS, true peak <= -1.0 dBTP), zero user-visible SpecWithCode text, official Persi E-rise end cards, clean review completion proof in S2, and no simulated-limit clips as proof in S3.
+- [x] AC-02 Historical Higgsfield credit spend (489.46 observed on December 6; 0 additional credits on December 19) preserved accurately in `reports/credits.md`.
+- [x] AC-03 One tutorial script (4-5 min, problem-titled) with complete storyboard (including privacy-safe Persi F1 Providers capture, Persi Models tracks/dropdown captures, and conditional fallback diagram) exists, claims checked against `packages/contracts/src/settings.ts`.
+- [x] AC-04 A self-contained review page under 25 MiB inlines S2, S3, alternate music takes, T1 storyboard frames, full tutorial script, proposed copy, and required native AI disclosures, passes verification, and states that nothing is posted.
 
 ## Approach
 
-Scripts first; adversarial self-check against the brand and trademark rules. Short 1: Blender "one per" logo signature closing a concrete assistant task (B-roll + type). Short 2: the SI wink line paid off by a real completed task. Short 3: assistant + factory, real privacy-safe app capture. Music via Higgsfield audio models (quote first). Gallery per the 1618/1650 pattern.
+Remove S1 completely. Rebuild S2 locally from mark-free Higgsfield B-roll, real coordinator/board captures, clean review completion capture (`seg07a`), and an animated official Persi E-rise end card. Rebuild S3 locally from real `Settings > Models` tracks and automatic-switching captures plus a clearly drawn animated conditional diagram using official Claude and OpenAI marks and an animated official Persi E-rise end card. Normalize audio with 2-pass `loudnorm` (-14 LUFS, true peak <= -1.0 dBTP). Update T1 script and storyboard frames (including redacted real Persi F1) and rebuild `reports/gallery/publish.html` for final publish approval.
 
 ## Tasks
 
-### T-01 [done] Scripts and storyboard
-- AC: AC-01, AC-03 | Files: .specweave/increments/1689-persi-video-batch-1/reports/scripts/ | Test: scripts exist, rules checklist in each
-### T-02 [done] Blender hero shot on Higgsfield GPU
-- AC: AC-02 | Files: reports/out/s1/ | Test: 4K master exists, credits logged
-### T-03 [done] B-roll, music, app capture
-- AC: AC-01 | Files: reports/out/ | Test: assets logged with cost and license
-### T-04 [done] Edit three masters
-- AC: AC-01 | Files: reports/out/ | Test: 3 masters probe as 9:16 with audio
-### T-05 [done] Review page and credits
-- AC: AC-04 | Files: reports/gallery/publish.html, reports/credits.md | Test: headless playback check passes, page < 25 MiB
+### T-01 [done] Scripts and storyboard (updated Dec 19, S1 removed)
+- AC: AC-01, AC-03 | Files: .specweave/increments/1689-persi-video-batch-1/reports/scripts/ | Test: s1-one-per.md removed; s2, s3, t1 updated to clean-break Persi rules
+### T-02 [done] S1 removed completely; historical credits retained
+- AC: AC-01, AC-02 | Files: .specweave/increments/1689-persi-video-batch-1/reports/credits.md | Test: no S1 media or script remains; credits.md preserves 489.46 observed spend
+### T-03 [done] Official Persi E-rise and provider raster assets + T1 F1 capture
+- AC: AC-01, AC-03 | Files: .specweave/increments/1689-persi-video-batch-1/reports/out/t1frames/ | Test: official marks verified against ProviderLogoMarks.tsx; F1 privacy-checked
+### T-04 [done] Rebuild S2 and S3 masters with -14 LUFS true-peak limiting
+- AC: AC-01 | Files: .specweave/increments/1689-persi-video-batch-1/reports/out/ | Test: 2 masters probe 1080x1920 30fps, ebur128 ~-14 LUFS, TP <= -1.0 dBTP
+### T-05 [done] Revised review gallery and publish approval package
+- AC: AC-04 | Files: .specweave/increments/1689-persi-video-batch-1/reports/gallery/publish.html | Test: page < 25 MiB, zero S1 entries, playback verified

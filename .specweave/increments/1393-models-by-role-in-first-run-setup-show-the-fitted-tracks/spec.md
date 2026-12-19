@@ -59,7 +59,7 @@ Risk: PR 532 is open. AC-02 and the release wait for it; AC-01, AC-03, AC-04 and
 
 ## Review
 
-- Reviewer: meta (muse-wonder-full-1.0)
+- Reviewer: google (gemini-4-neon)
 - Depth: deep
 - Required: yes
 

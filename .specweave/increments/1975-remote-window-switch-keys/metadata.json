@@ -1,12 +1,19 @@
 {
   "id": "1975-remote-window-switch-keys",
   "uuid": "0eced5e0-a764-4589-b107-3b29c34444c0",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T18:18:46.093Z",
-  "updated": "2026-12-19T18:18:46.093Z",
-  "lastActivity": "2026-12-19T18:18:46.093Z",
+  "updated": "2026-12-19T19:36:29.059Z",
+  "lastActivity": "2026-12-19T19:36:29.059Z",
   "title": "Remote screen control: switch windows with Cmd+` and reach window shortcuts from the Keys bar",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T19:36:29.057Z",
+  "approvedAt": "2026-12-19T19:36:29.059Z"
 }

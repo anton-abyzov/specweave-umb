@@ -37,6 +37,7 @@ def frame(o,scene,src):
     if any(abs(a-b)>2 for a,b in zip(v,vis)): r=0
     w,h=c[2]-c[0],c[3]-c[1]; x,y,sx,sy=t['positionX'],t['positionY'],t['scaleX'],t['scaleY']
     if t['boundsType']=='OBS_BOUNDS_SCALE_INNER':
+        assert t['boundsAlignment']==0,(scene,'only centered bounds alignment is supported')
         sx=sy=min(t['boundsWidth']/w,t['boundsHeight']/h); x+=(t['boundsWidth']-w*sx)/2; y+=(t['boundsHeight']-h*sy)/2
     else: assert t['boundsType']=='OBS_BOUNDS_NONE',(scene,t['boundsType'])
     q=[x+(v[0]-c[0])*sx,y+(v[1]-c[1])*sy,x+(v[2]-c[0])*sx,y+(v[3]-c[1])*sy]
@@ -55,14 +56,19 @@ def plan(o):
         else: cx,cy,a=x-W-40,y+h-H+20,'right'                # small frame: beside it, bottoms level
         yield sc,f'Voice Words {a}'+(' '+sc if only else ''),dict(part='caption',align=a,**only),W,H,cx,cy,None
 def main():
-    o=O(); arg=(sys.argv[1:] or [''])[0]
+    arg=(sys.argv[1:] or [''])[0]
+    if arg not in('','--idle','--plan','--check','--remove'): sys.exit(f'unknown option {arg}; use --plan, --check or --remove')
+    o=O()
     if o('GetStreamStatus')['outputActive'] or o('GetRecordStatus')['outputActive']: sys.exit('OBS is streaming or recording; nothing changed')
     if arg=='--idle': return
     if arg=='--plan':
         for p in plan(o):
             if p[-1]: print(p[0],p[-1])
         return
-    P=list(plan(o)); inputs={i['inputName'] for i in o('GetInputList',inputKind='browser_source')['inputs']}
+    P=list(plan(o)); seen={}
+    for p in P:  # one OBS input per name, so a shared name must mean identical settings
+        assert seen.setdefault(p[1],(p[2],p[3],p[4]))==(p[2],p[3],p[4]),(p[1],'name shared by different geometry')
+    inputs={i['inputName'] for i in o('GetInputList',inputKind='browser_source')['inputs']}
     names={(p[0],p[1]) for p in P}; keep={n for _,n in names}
     if arg!='--check':
         # RemoveInput clears only the scene on screen, so take items out scene by scene.
@@ -77,9 +83,10 @@ def main():
         url=BASE+urlencode(u)
         if arg=='--check':
             its=[i for i in o('GetSceneItemList',sceneName=sc)['sceneItems'] if i['sourceName']==n]
-            ok=len(its)==1 and its[0]['sceneItemEnabled'] and (its[0]['sceneItemTransform']['positionX'],its[0]['sceneItemTransform']['positionY'])==(x,y) and o('GetInputSettings',inputName=n)['inputSettings']['url']==url
+            ok=len(its)==1 and its[0]['sceneItemEnabled'] and (its[0]['sceneItemTransform']['positionX'],its[0]['sceneItemTransform']['positionY'])==(x,y) and all(o('GetInputSettings',inputName=n)['inputSettings'].get(k)==v for k,v in dict(url=url,width=w,height=h,webpage_control_level=2).items())
             bad+=not ok; print('ok  ' if ok else 'FAIL',sc,'|',n); continue
-        st=dict(url=url,width=w,height=h,fps_custom=True,fps=30,shutdown=True,restart_when_active=False,css='',reroute_audio=False)
+        st=dict(url=url,width=w,height=h,fps_custom=True,fps=30,shutdown=True,restart_when_active=False,css='',reroute_audio=False,
+                webpage_control_level=2)  # read user info: lets nested overlays see which scene is live
         its=[i for i in o('GetSceneItemList',sceneName=sc)['sceneItems'] if i['sourceName']==n]
         if n in inputs: o('SetInputSettings',inputName=n,inputSettings=st)
         if its: i=its[0]['sceneItemId']

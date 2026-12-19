@@ -1,0 +1,21 @@
+{
+  "id": "1976-unify-persi-jarvis-entry-rename",
+  "uuid": "8fbef23c-882a-4622-aedd-044109ae8cf5",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T17:20:41.070Z",
+  "updated": "2026-12-19T18:55:00.147Z",
+  "lastActivity": "2026-12-19T18:55:00.147Z",
+  "title": "Unify Persi Jarvis entry and rename Action risk check",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T18:55:00.145Z",
+  "approvedAt": "2026-12-19T18:55:00.147Z",
+  "previousIds": [
+    "1972-unify-persi-jarvis-entry-rename"
+  ]
+}

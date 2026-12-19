@@ -53,6 +53,7 @@ Risks: iPhone Mirroring is Apple's, and its window may resist synthetic input. T
 
 ### Asked
 - D-01, for Anton: posting. Recommended **A. The examples tell the agent to stop before the last button, and the row does not claim the app enforces it.** B. Add a product rule that every agent stops and asks before publishing, sending, buying or deleting through the browser or the computer. B changes every agent's behaviour for every user, so it deserves its own increment. **Decided November 18, 2026: A.**
+- D-05, answered by Anton on December 19, 2026: which examples to prove. Asked on a decision card: "iPhone row in setup (1395): which examples should I prove on your phone? 0 of 3 are proven, and the row stays hidden until one passes." He chose **"App walk-through only"**, whose text on the card was: "I run example 3 on the App Store app (tabs and scrolling, nothing personal), cut the two Instagram examples, and ship the row with that one." So examples 1 (Instagram profile) and 2 (a Reel) are cut by his choice, not by a failed run, and example 3 runs on the App Store app. The row ships with that one example if its run passes; if it fails, AC-03 leaves none and AC-02 applies.
 
 ### Defaulted (change any before sw-do)
 - D-02: No row without at least one proven example.
