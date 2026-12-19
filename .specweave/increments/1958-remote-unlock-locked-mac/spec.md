@@ -191,3 +191,11 @@ Rejected: a root daemon or LoginWindow agent (separate privileged product, out o
 ### T-16 Check desktop link, prompt and Settings across components
 - AC: AC-66, AC-75, AC-76 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/ScreenShareHttp.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareHost.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareWindows.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/DeviceName.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/screenShare/ScreenShareHttp.test.ts apps/desktop/src/screenShare/ScreenShareHost.test.ts apps/desktop/src/screenShare/ScreenShareWindows.test.ts apps/web/src/components/devices/DeviceName.test.tsx
 **Dependencies**: T-03
+
+### T-17 Verify the helper version before offering lock controls
+- AC: AC-63, AC-66 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlDeps.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/ScreenControlDeps.test.ts
+**Dependencies**: T-03
+
+### T-18 Separate session state and consent from frame and control delivery
+- AC: AC-70, AC-75, AC-76 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSessionState.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.deps.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.testkit.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareConsent.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareConsent.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareHost.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/screenShareSession.logic.test.ts apps/desktop/src/screenShare/screenShareConsent.logic.test.ts
+**Dependencies**: T-08
