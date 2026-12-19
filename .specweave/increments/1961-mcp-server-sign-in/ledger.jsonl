@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"codex@mac","at":"2026-12-19T05:15:36.846Z","note":"session 01a28cac-f0b6-7440-a2eb-e9ebaf41ce87"}
 {"t":"T-01","e":"claim","by":"codex@mac","at":"2026-12-19T05:15:36.846Z","line":"Showing sign-in beside each tool in the server list"}
 {"t":"T-02","e":"claim","by":"codex@mac","at":"2026-12-19T05:19:09.749Z","line":"Updating the guide to match the server list"}
+{"t":"T-01","e":"done","by":"codex@mac","at":"2026-12-19T05:20:35.521Z","evidence":"495c0e5c0. 73/73 focused tests passed across five suites. Verified desktop and 390px server checks, sign-in controls and change preview with a headless fixture.\nHEAD 20bd7f20c","line":"Added a sign-in check and status for each server","link":"https://github.com/anton-abyzov/persi/pull/1870"}
