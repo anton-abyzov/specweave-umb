@@ -10,7 +10,7 @@ Each problem is one story with its own task, its own acceptance criterion and it
 
 In: the ten stories M3-01 to M3-10 below, each verified against the released build and current `main`, fixed in its own branch and pull request, with a regression test.
 
-Out: the GPT-Live voice layer itself (increment 1953), Persi Jarvis on Windows (increment 1954), any change to consent rules, spending defaults or permissions resets.
+Out: the GPT-Live voice layer itself (increment 1953), Persi Jarvis on Windows (increment 1954), any change to consent rules other than D-05, spending defaults or permissions resets.
 
 ## Acceptance Criteria
 
@@ -20,7 +20,7 @@ Out: the GPT-Live voice layer itself (increment 1953), Persi Jarvis on Windows (
 - [ ] AC-04 (M3-04): Settings and setup state which model does each job (plans and acts, hears, speaks). One job never shows two competing "Recommended" marks. Every recommendation is backed by a recorded measurement or capability check, and the reason is one click away.
 - [ ] AC-05 (M3-05): The app states plainly what a ChatGPT plan covers and what needs an OpenAI API key, per job, and never asks for a key for something the plan already covers.
 - [ ] AC-06 (M3-06): After "Agree and Continue" with a saved key, the key is used. The app does not ask for it again and does not fall back to Mac speech silently.
-- [ ] AC-07 (M3-07): The microphone works for the second and later requests in a session without a manual restart.
+- [ ] AC-07 (M3-07): Once enabled, the microphone stays on for the second and later requests and for answers to Persi Jarvis's questions, until the owner stops it (D-05).
 - [ ] AC-08 (M3-08): "GitHub" and "Persi" are recognized in spoken requests such as "Open GitHub releases page for Persi", without changing ordinary words.
 - [ ] AC-09 (M3-09): A request that names its target clearly (for example the Persi releases page) runs without an unnecessary question about which repository.
 - [ ] AC-10 (M3-10): Stage timings for a spoken request on the released build are measured against the reference product's documented behaviour, and each gap is either closed or recorded with its cause.
@@ -45,6 +45,7 @@ Known overlaps with 1953 (unmerged):
 
 ### Asked
 - D-01 One ticket and one thread per problem → yes (owner, through the coordinator, December 19, 2026 UTC).
+- D-05 The microphone stays on once the owner enables it, until he stops it → yes (owner, decision card, December 19, 2026 UTC: "It should not be turned off after each question... you just enable it and talk or whatever, unless you stop it."). This supersedes the one-press-per-request rule of increment 1915 (AC-03, D-02, D-04) and is the one consent rule change this increment makes. The pill shows the listening state the whole time. Stops that remain: his own stop, a missing permission, the cloud speech cap and gate, and 2 minutes of quiet, which ends only the mic and says why (the idle stop is the thread owner's default, not asked).
 ### Defaulted (change any before sw-do)
 - D-02 Stories are tasks of this one increment, not ten increments, so the board shows them together.
 - D-03 Merge order: story pull requests merge first as they pass review and CI; 1953 is rebased over them.
