@@ -14,3 +14,4 @@
 {"t":"T-06","e":"claim","by":"bridge1958","at":"2026-12-19T05:10:23.274Z","line":"Checking lock-screen pictures against the last unlocked frame"}
 {"t":"T-08","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T05:10:46.044Z","line":"Verifying consent, grant storage and trusted desktop identity"}
 {"t":"T-16","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T05:11:22.821Z"}
+{"t":"T-15","e":"claim","by":"viewer1958","at":"2026-12-19T05:11:45.558Z","line":"Keeping keyboard focus in the local login field until the picture is selected"}
