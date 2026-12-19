@@ -1,0 +1,303 @@
+=== STEP 0: READ-ONLY SYSTEM FACTS (2026-12-18 23:26 EST) ===
+
+$ sw_vers
+ProductName:		macOS
+ProductVersion:		27.3
+BuildVersion:		26C62
+
+$ ioreg -n Root -d1 | grep -o '"CGSSessionScreenIsLocked"=[A-Za-z]*'
+"CGSSessionScreenIsLocked"=Yes
+
+$ fdesetup status
+FileVault is On.
+
+$ sysadminctl -screenLock status
+2026-12-18 23:26:04.324 sysadminctl[6354:20941783] screenLock delay is immediate
+
+$ pmset -g
+System-wide power settings:
+Currently in use:
+ standby              1
+ Sleep On Power Button 1
+ hibernatefile        /var/vm/sleepimage
+ powernap             1
+ networkoversleep     0
+ disksleep            10
+ sleep                0 (sleep prevented by Claude, powerd, caffeinate, Persi)
+ hibernatemode        3
+ ttyskeepawake        1
+ displaysleep         0
+ tcpkeepalive         1
+ powermode            0
+ womp                 1
+
+$ system_profiler SPDisplaysDataType | grep -iE "resolution|online|display type|connection"
+          Display Type: Built-in Liquid Retina XDR Display
+          Resolution: 3456 x 2234 Retina
+          Online: Yes
+          Connection Type: Internal
+
+$ ioreg -r -k AppleClamshellState -d 4 | grep -i clamshell
+  |   "AppleClamshellCausesSleep" = Yes
+  |   "AppleClamshellState" = No
+
+$ launchctl print-disabled system | grep -i screensharing
+		"com.apple.screensharing" => enabled
+
+$ swiftc --version
+swift-driver version: 1.168.6 Apple Swift version 6.4.4 (swiftlang-6.4.4.3.6 clang-2100.5.3.3)
+Target: arm64-apple-macosx27.3.0
+
+=== STEP 0: DB QUERIES (specweave-studio db query) ===
+
+$ specweave-studio db query "SELECT r.run_id, r.thread_id, t.title, r.provider, r.status, r.requested_at FROM orchestration_v2_projection_runs r LEFT JOIN orchestration_v2_projection_threads t ON r.thread_id = t.thread_id WHERE r.completed_at IS NULL ORDER BY r.requested_at DESC LIMIT 20"
+{"run_id":"run:thread:mcp%3A2fdd062b-f6b3-4272-a2f7-7188b346aab2:ordinal:1","thread_id":"mcp:2fdd062b-f6b3-4272-a2f7-7188b346aab2","title":"m1 SpecWeave thread reconciliation","provider":"claudeAgent","status":"running","requested_at":"2026-12-19T04:25:53.808Z"}
+{"run_id":"run:thread:mcp%3A4c7b4ad0-bd34-4ca7-8a69-caa0790765a2:ordinal:1","thread_id":"mcp:4c7b4ad0-bd34-4ca7-8a69-caa0790765a2","title":"Lock-screen input spike on m1","provider":"antigravity","status":"running","requested_at":"2026-12-19T04:25:45.531Z"}
+{"run_id":"run:thread:mcp%3A479fd17c-361b-47fa-94ab-af13fda743da:ordinal:1","thread_id":"mcp:479fd17c-361b-47fa-94ab-af13fda743da","title":"Jarvis short replies and approval card","provider":"claudeAgent","status":"running","requested_at":"2026-12-19T04:19:43.387Z"}
+
+$ specweave-studio db query "SELECT thread_id, type, status, updated_at FROM orchestration_v2_projection_turn_items WHERE thread_id IN ('mcp:2fdd062b-f6b3-4272-a2f7-7188b346aab2', 'mcp:479fd17c-361b-47fa-94ab-af13fda743da') AND (payload_json LIKE '%computer_click%' OR payload_json LIKE '%computer_screenshot%' OR payload_json LIKE '%computer_type%' OR payload_json LIKE '%computer_key%' OR payload_json LIKE '%computer_open%')"
+(0 rows)
+
+$ ps aux | grep -iE "screensharingd|ARDAgent|RFB|vnc|remotedesktop" | grep -v grep
+(no output)
+
+=== STEP 0: PROBE PREFLIGHT, STATE, LAYOUT ===
+
+$ ./probe preflight
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+
+$ ./probe state
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+CGSSessionScreenIsLocked: Optional(1)
+kCGSSessionOnConsoleKey: Optional(1)
+kCGSessionLoginDoneKey: Optional(1)
+all_session_keys: CGSSessionScreenIsLocked, CGSSessionScreenLockedTime, CGSSessionUniqueSessionUUID, kCGSSessionAuditIDKey, kCGSSessionGroupIDKey, kCGSSessionLoginwindowSafeLogin, kCGSSessionOnConsoleKey, kCGSSessionSecureInputPID, kCGSSessionSystemSafeBoot, kCGSSessionUserIDKey, kCGSSessionUserNameKey, kCGSessionLoginDoneKey, kCGSessionLongUserNameKey, kSCSecuritySessionID
+frontmost_bundle_id: com.apple.loginwindow (name=loginwindow, pid=451)
+screensaver_engine_running: false (count=0)
+
+$ ./probe layout
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+layout_id: com.apple.keylayout.ABC
+map[a]: keyCode=0
+map[x]: keyCode=7
+map[1]: keyCode=18
+
+=== STEP 1 & STEP 2 ===
+Skipped: m1 was already locked before the spike started (CGSSessionScreenIsLocked=1, frontmost_bundle_id=com.apple.loginwindow). Unlocked baseline could not be taken without unlocking m1.
+
+=== STEP 3: CAPTURE WHILE LOCKED (BEFORE WAKE) ===
+
+$ ./probe grab locked
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/locked-cg.png size=3456x2160 non_black_share=0.999981 mean_lum_255=116.7951 mean_lum_01=0.458020
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/locked-sck.png size=1728x1080 non_black_share=0.999983 mean_lum_255=116.8608 mean_lum_01=0.458278
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/locked-sc.png size=3456x2160 non_black_share=0.999982 mean_lum_255=116.8574 mean_lum_01=0.458264
+
+=== STEP 4: ONE HARMLESS KEY PER POSTING MODE (hid, session, unicode) ===
+
+--- hid ---
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+wake: IOPMAssertionDeclareUserActivity ret=0 assertionID=36472
+wake: IOPMAssertionRelease ret=0
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+CGSSessionScreenIsLocked: Optional(1)
+kCGSSessionOnConsoleKey: Optional(1)
+kCGSessionLoginDoneKey: Optional(1)
+all_session_keys: CGSSessionScreenIsLocked, CGSSessionScreenLockedTime, CGSSessionUniqueSessionUUID, kCGSSessionAuditIDKey, kCGSSessionGroupIDKey, kCGSSessionLoginwindowSafeLogin, kCGSSessionOnConsoleKey, kCGSSessionSecureInputPID, kCGSSessionSystemSafeBoot, kCGSSessionUserIDKey, kCGSSessionUserNameKey, kCGSessionLoginDoneKey, kCGSessionLongUserNameKey, kSCSecuritySessionID
+frontmost_bundle_id: com.apple.loginwindow (name=loginwindow, pid=451)
+screensaver_engine_running: false (count=0)
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=0 mode=hid char=a down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/dot-hid-cg.png size=3456x2160 non_black_share=0.999999 mean_lum_255=118.7002 mean_lum_01=0.465491
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/dot-hid-sck.png size=1728x1080 non_black_share=1.000000 mean_lum_255=118.9792 mean_lum_01=0.466585
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/dot-hid-sc.png size=3456x2160 non_black_share=0.999999 mean_lum_255=119.0124 mean_lum_01=0.466715
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=51 mode=hid char=nil down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/clear-hid-cg.png size=3456x2160 non_black_share=0.999999 mean_lum_255=119.0279 mean_lum_01=0.466776
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/clear-hid-sck.png size=1728x1080 non_black_share=1.000000 mean_lum_255=118.9593 mean_lum_01=0.466507
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/clear-hid-sc.png size=3456x2160 non_black_share=0.999999 mean_lum_255=118.9191 mean_lum_01=0.466349
+
+--- session ---
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+wake: IOPMAssertionDeclareUserActivity ret=0 assertionID=36509
+wake: IOPMAssertionRelease ret=0
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+CGSSessionScreenIsLocked: Optional(1)
+kCGSSessionOnConsoleKey: Optional(1)
+kCGSessionLoginDoneKey: Optional(1)
+all_session_keys: CGSSessionScreenIsLocked, CGSSessionScreenLockedTime, CGSSessionUniqueSessionUUID, kCGSSessionAuditIDKey, kCGSSessionGroupIDKey, kCGSSessionLoginwindowSafeLogin, kCGSSessionOnConsoleKey, kCGSSessionSecureInputPID, kCGSSessionSystemSafeBoot, kCGSSessionUserIDKey, kCGSSessionUserNameKey, kCGSessionLoginDoneKey, kCGSessionLongUserNameKey, kSCSecuritySessionID
+frontmost_bundle_id: com.apple.loginwindow (name=loginwindow, pid=451)
+screensaver_engine_running: false (count=0)
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=0 mode=session char=a down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/dot-session-cg.png size=3456x2160 non_black_share=1.000000 mean_lum_255=113.3165 mean_lum_01=0.444378
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/dot-session-sck.png size=1728x1080 non_black_share=0.999994 mean_lum_255=113.3835 mean_lum_01=0.444641
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/dot-session-sc.png size=3456x2160 non_black_share=1.000000 mean_lum_255=113.3953 mean_lum_01=0.444687
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=51 mode=session char=nil down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/clear-session-cg.png size=3456x2160 non_black_share=0.999999 mean_lum_255=113.2120 mean_lum_01=0.443969
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/clear-session-sck.png size=1728x1080 non_black_share=0.999998 mean_lum_255=113.0902 mean_lum_01=0.443491
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/clear-session-sc.png size=3456x2160 non_black_share=0.999998 mean_lum_255=113.0512 mean_lum_01=0.443338
+
+--- unicode ---
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+wake: IOPMAssertionDeclareUserActivity ret=0 assertionID=36543
+wake: IOPMAssertionRelease ret=0
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+CGSSessionScreenIsLocked: Optional(1)
+kCGSSessionOnConsoleKey: Optional(1)
+kCGSessionLoginDoneKey: Optional(1)
+all_session_keys: CGSSessionScreenIsLocked, CGSSessionScreenLockedTime, CGSSessionUniqueSessionUUID, kCGSSessionAuditIDKey, kCGSSessionGroupIDKey, kCGSSessionLoginwindowSafeLogin, kCGSSessionOnConsoleKey, kCGSSessionSecureInputPID, kCGSSessionSystemSafeBoot, kCGSSessionUserIDKey, kCGSSessionUserNameKey, kCGSessionLoginDoneKey, kCGSessionLongUserNameKey, kSCSecuritySessionID
+frontmost_bundle_id: com.apple.loginwindow (name=loginwindow, pid=451)
+screensaver_engine_running: false (count=0)
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=0 mode=unicode char=a down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/dot-unicode-cg.png size=3456x2160 non_black_share=0.999999 mean_lum_255=112.4357 mean_lum_01=0.440924
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/dot-unicode-sck.png size=1728x1080 non_black_share=0.999999 mean_lum_255=112.4587 mean_lum_01=0.441014
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/dot-unicode-sc.png size=3456x2160 non_black_share=1.000000 mean_lum_255=112.3870 mean_lum_01=0.440733
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=51 mode=unicode char=nil down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/clear-unicode-cg.png size=3456x2160 non_black_share=1.000000 mean_lum_255=111.9091 mean_lum_01=0.438859
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/clear-unicode-sck.png size=1728x1080 non_black_share=0.999999 mean_lum_255=111.8565 mean_lum_01=0.438653
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/clear-unicode-sc.png size=3456x2160 non_black_share=0.999999 mean_lum_255=111.8384 mean_lum_01=0.438582
+
+=== STEP 5a: FOCUS CASE (ESCAPE + hid) ===
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+wake: IOPMAssertionDeclareUserActivity ret=0 assertionID=36582
+wake: IOPMAssertionRelease ret=0
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=53 mode=hid char=nil down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-esc-before-cg.png size=3456x2160 non_black_share=0.999989 mean_lum_255=106.4374 mean_lum_01=0.417402
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-esc-before-sck.png size=1728x1080 non_black_share=0.999992 mean_lum_255=106.3038 mean_lum_01=0.416878
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-esc-before-sc.png size=3456x2160 non_black_share=0.999989 mean_lum_255=106.2982 mean_lum_01=0.416856
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=0 mode=hid char=a down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-esc-dot-hid-cg.png size=3456x2160 non_black_share=0.999989 mean_lum_255=106.7775 mean_lum_01=0.418735
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-esc-dot-hid-sck.png size=1728x1080 non_black_share=0.999993 mean_lum_255=106.7590 mean_lum_01=0.418663
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-esc-dot-hid-sc.png size=3456x2160 non_black_share=0.999990 mean_lum_255=106.7251 mean_lum_01=0.418530
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=51 mode=hid char=nil down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-esc-clear-hid-cg.png size=3456x2160 non_black_share=0.999993 mean_lum_255=107.1392 mean_lum_01=0.420154
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-esc-clear-hid-sck.png size=1728x1080 non_black_share=0.999998 mean_lum_255=107.1750 mean_lum_01=0.420294
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-esc-clear-hid-sc.png size=3456x2160 non_black_share=0.999997 mean_lum_255=107.1315 mean_lum_01=0.420123
+
+=== STEP 5b: FOCUS CASE (CLICK (864, 981) + hid, session, unicode WHILE FIELD OPEN) ===
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+wake: IOPMAssertionDeclareUserActivity ret=0 assertionID=36650
+wake: IOPMAssertionRelease ret=0
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+click: posted move+leftDown+leftUp at (864.0, 981.0)
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-click-before-cg.png size=3456x2160 non_black_share=0.999989 mean_lum_255=107.4252 mean_lum_01=0.421275
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-click-before-sck.png size=1728x1080 non_black_share=0.999994 mean_lum_255=107.3404 mean_lum_01=0.420943
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-click-before-sc.png size=3456x2160 non_black_share=0.999991 mean_lum_255=107.3145 mean_lum_01=0.420841
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=0 mode=hid char=a down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-click-dot-hid-cg.png size=3456x2160 non_black_share=0.999993 mean_lum_255=107.4175 mean_lum_01=0.421245
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-click-dot-hid-sck.png size=1728x1080 non_black_share=0.999994 mean_lum_255=107.5587 mean_lum_01=0.421799
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-click-dot-hid-sc.png size=3456x2160 non_black_share=0.999990 mean_lum_255=107.5556 mean_lum_01=0.421787
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=51 mode=hid char=nil down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-click-clear-hid-cg.png size=3456x2160 non_black_share=0.999986 mean_lum_255=107.7532 mean_lum_01=0.422562
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-click-clear-hid-sck.png size=1728x1080 non_black_share=0.999992 mean_lum_255=107.7749 mean_lum_01=0.422647
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-click-clear-hid-sc.png size=3456x2160 non_black_share=0.999990 mean_lum_255=107.7532 mean_lum_01=0.422562
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=0 mode=session char=a down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-dot-session-cg.png size=3456x2160 non_black_share=0.999994 mean_lum_255=107.7543 mean_lum_01=0.422566
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-dot-session-sck.png size=1728x1080 non_black_share=0.999997 mean_lum_255=107.6347 mean_lum_01=0.422097
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-dot-session-sc.png size=3456x2160 non_black_share=0.999992 mean_lum_255=107.6210 mean_lum_01=0.422043
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=51 mode=session char=nil down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-clear-session-cg.png size=3456x2160 non_black_share=0.999988 mean_lum_255=107.4748 mean_lum_01=0.421470
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-clear-session-sck.png size=1728x1080 non_black_share=0.999996 mean_lum_255=107.5165 mean_lum_01=0.421633
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-clear-session-sc.png size=3456x2160 non_black_share=0.999991 mean_lum_255=107.5285 mean_lum_01=0.421680
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=0 mode=unicode char=a down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-dot-unicode-cg.png size=3456x2160 non_black_share=0.999988 mean_lum_255=108.1392 mean_lum_01=0.424075
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-dot-unicode-sck.png size=1728x1080 non_black_share=0.999990 mean_lum_255=108.5359 mean_lum_01=0.425631
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-dot-unicode-sc.png size=3456x2160 non_black_share=0.999990 mean_lum_255=108.6347 mean_lum_01=0.426018
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=51 mode=unicode char=nil down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-clear-unicode-cg.png size=3456x2160 non_black_share=0.999993 mean_lum_255=108.9037 mean_lum_01=0.427073
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-clear-unicode-sck.png size=1728x1080 non_black_share=0.999994 mean_lum_255=108.8151 mean_lum_01=0.426726
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/focus-open-clear-unicode-sc.png size=3456x2160 non_black_share=0.999984 mean_lum_255=108.8012 mean_lum_01=0.426671
+
+=== STEP 6 ===
+Not needed: lock-screen capture works and password dots + Backspace clears were visually verified for all three posting modes (hid, session, unicode). No wrong login attempt was made (dscl failedLoginCount remained 0).
+
+=== STEP 7: ESCAPE, FINAL STATE, ASSERTIONS, LOGS ===
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+key: posted code=53 mode=hid char=nil down+up
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+cg: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/final-after-esc-cg.png size=3456x2160 non_black_share=0.999997 mean_lum_255=117.7720 mean_lum_01=0.461851
+sck: display_count=1
+sck: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/final-after-esc-sck.png size=1728x1080 non_black_share=0.999998 mean_lum_255=117.8101 mean_lum_01=0.462000
+screencapture: exit_code=0
+screencapture_img: file=/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/final-after-esc-sc.png size=3456x2160 non_black_share=0.999993 mean_lum_255=117.8282 mean_lum_01=0.462071
+preflight: CGPreflightPostEventAccess=true CGPreflightScreenCaptureAccess=true
+CGSSessionScreenIsLocked: Optional(1)
+kCGSSessionOnConsoleKey: Optional(1)
+kCGSessionLoginDoneKey: Optional(1)
+frontmost_bundle_id: com.apple.loginwindow (name=loginwindow, pid=451)
+screensaver_engine_running: false (count=0)
+
+$ log show --last 10m | grep -i "prohibited from synthesizing"
+(none)
+
+$ dscl . -readpl /Users/$USER accountPolicyData failedLoginCount
+failedLoginCount: 0
+
+$ pmset -g assertions (after 45s)
+   pid 388(powerd): [0x000000220009800b] 27:20:50 UserIsActive named: "com.apple.powerd.ws.initialize"
+   pid 447(WindowServer): [0x0000002500098017] 00:00:45 UserIsActive named: "com.apple.iohideventsystem.queue.tickle.nxevent service:IOHIDSystem pid:32461 process:probe"
+   pid 69878(Persi): [0x00017d2900018e09] 00:15:07 NoIdleSleepAssertion named: "Electron"
+(Zero "persi lock spike" IOPMAssertion left.)
