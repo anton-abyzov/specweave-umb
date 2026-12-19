@@ -1,0 +1,12 @@
+{
+  "id": "1977-concise-human-conversation",
+  "uuid": "95969348-6d13-4136-8348-ce37f54bc190",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T19:14:19.739Z",
+  "updated": "2026-12-19T19:14:19.739Z",
+  "lastActivity": "2026-12-19T19:14:19.739Z",
+  "title": "Keep coordinator chatter out of Concise on desktop and mobile",
+  "project": "specweave-umb"
+}
