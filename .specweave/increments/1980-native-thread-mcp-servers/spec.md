@@ -34,7 +34,8 @@ Verify the installed CLIs and SDK against the adapters. Carry the Antigravity de
 
 ## Review
 
-- Reviewer: Gemini 4 Neon on Copilot (High), then Gemini 4 Neon on Antigravity if unavailable
+- Reviewer: google (gemini-4-neon)
+- Route: Copilot (High), then Antigravity if unavailable
 - Depth: deep
 - Required: yes
 
@@ -51,3 +52,7 @@ Verify the installed CLIs and SDK against the adapters. Carry the Antigravity de
 ### T-03 Document native session and trust behavior
 
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/AGENTS.md, repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/docs/connections-library.md | Test: git diff --check
+
+### T-04 Verify Gemini trust boundaries
+
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/GeminiWorkspaceTrust.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/AcpRegistryAdapterV2.test.ts | Test: node node_modules/vite-plus/bin/vp test run AcpRegistryAdapterV2.test
