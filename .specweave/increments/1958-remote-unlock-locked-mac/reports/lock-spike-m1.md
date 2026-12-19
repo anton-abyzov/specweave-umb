@@ -27,12 +27,10 @@ Queries run against local state via `specweave-studio db query` (never touching 
 
 1. Active v2 runs:
    `SELECT r.run_id, r.thread_id, t.title, r.provider, r.status, r.requested_at FROM orchestration_v2_projection_runs r LEFT JOIN orchestration_v2_projection_threads t ON r.thread_id = t.thread_id WHERE r.completed_at IS NULL ORDER BY r.requested_at DESC LIMIT 20`
-   Result: 3 running threads, none driving m1's screen:
-   - `mcp:4c7b4ad0-bd34-4ca7-8a69-caa0790765a2` ("Lock-screen input spike on m1", this thread)
-   - `mcp:2fdd062b-f6b3-4272-a2f7-7188b346aab2` ("m1 SpecWeave thread reconciliation")
-   - `mcp:479fd17c-361b-47fa-94ab-af13fda743da` ("Jarvis short replies and approval card")
+   Result: three active threads. None was driving the screen.
+
 2. Computer-use tool check on the other two active threads:
-   `SELECT thread_id, type, status, updated_at FROM orchestration_v2_projection_turn_items WHERE thread_id IN ('mcp:2fdd062b-f6b3-4272-a2f7-7188b346aab2', 'mcp:479fd17c-361b-47fa-94ab-af13fda743da') AND (payload_json LIKE '%computer_click%' OR payload_json LIKE '%computer_screenshot%' OR payload_json LIKE '%computer_type%' OR payload_json LIKE '%computer_key%' OR payload_json LIKE '%computer_open%')`
+   `SELECT thread_id, type, status, updated_at FROM orchestration_v2_projection_turn_items WHERE thread_id IN (:other_thread_1, :other_thread_2) AND (payload_json LIKE '%computer_click%' OR payload_json LIKE '%computer_screenshot%' OR payload_json LIKE '%computer_type%' OR payload_json LIKE '%computer_key%' OR payload_json LIKE '%computer_open%')`
    Result: 0 rows.
 3. Active `projection_turns` (legacy) and `provider_session_runtime` non-idle rows: 0 rows.
 4. Process check (`ps aux | grep -iE "screensharingd|ARDAgent|RFB|vnc|remotedesktop"`): no active remote screen-share session.
@@ -52,7 +50,7 @@ Because m1 was already locked when the spike started (`CGSSessionScreenIsLocked 
 
 All three capture methods succeeded with non-black full-resolution images on every grab (`screencapture` exit code `0`, `SCShareableContent` `display_count=1`).
 
-**Key wake behavior:** Before calling `IOPMAssertionDeclareUserActivity("persi lock spike", kIOPMUserActiveRemote, &id)` (`wake`, `ret=0`), all three APIs captured the animated Golden Gate Bridge wallpaper (`locked-*.png`) without the lock-screen UI overlay. After `wake`, all three APIs captured the complete lock-screen UI: date/clock, status bar (`ABC`, battery, Wi-Fi), user avatar (`Anton Abyzov`), password pill (`Enter Password`), cursor, typed dots (`•`), and submit button (`→`).
+**Key wake behavior:** Before calling `IOPMAssertionDeclareUserActivity("persi lock spike", kIOPMUserActiveRemote, &id)` (`wake`, `ret=0`), all three APIs captured the animated Golden Gate Bridge wallpaper (`locked-*.png`) without the lock-screen UI overlay. After `wake`, all three APIs captured the complete lock-screen UI: date/clock, status bar (`ABC`, battery, Wi-Fi), user avatar (`the signed-in user`), password pill (`Enter Password`), cursor, typed dots (`•`), and submit button (`→`).
 
 | Capture | `CGDisplayCreateImage` (`*-cg.png`, `3456x2160`) | `SCScreenshotManager` (`*-sck.png`, `1728x1080`) | `screencapture -x` (`*-sc.png`, `3456x2160`) | Visual state |
 |---|---|---|---|---|
@@ -73,7 +71,7 @@ All three capture methods succeeded with non-black full-resolution images on eve
 | `focus-open-clear-session` (Step 5b) | share `0.999988`, lum `107.4748` | share `0.999996`, lum `107.5165` | exit `0`, share `0.999991`, lum `107.5285` | **Dot cleared (`\|Enter Password`)** by Backspace |
 | `focus-open-dot-unicode` (Step 5b) | share `0.999988`, lum `108.1392` | share `0.999990`, lum `108.5359` | exit `0`, share `0.999990`, lum `108.6347` | **Dot visible (`•\|`)** + submit arrow `→` |
 | `focus-open-clear-unicode` (Step 5b) | share `0.999993`, lum `108.9037` | share `0.999994`, lum `108.8151` | exit `0`, share `0.999984`, lum `108.8012` | **Dot cleared (`\|Enter Password`)** by Backspace |
-| `final-after-esc` (Step 7) | share `0.999997`, lum `117.7720` | share `0.999998`, lum `117.8101` | exit `0`, share `0.999993`, lum `117.8282` | Empty field dismissed to multi-user picker (`Anton Abyzov` checked, `Administrator`, `Demo User`) |
+| `final-after-esc` (Step 7) | share `0.999997`, lum `117.7720` | share `0.999998`, lum `117.8101` | exit `0`, share `0.999993`, lum `117.8282` | Empty field dismissed to multi-user picker (`the signed-in user` checked, `an administrator`, `another user`) |
 
 ## 4. Key-Posting Results by Mode and Focus Finding
 
@@ -88,7 +86,7 @@ All three capture methods succeeded with non-black full-resolution images on eve
 1. **Collapsed password pill on wake:** After `wake`, macOS 27.3 shows `Touch ID or Enter Password` plus `Apple Watch must be unlocked to unlock this Mac.` without opening the text field. Posting `key 0` immediately while collapsed did not land a dot (and `Escape` does not open the pill).
 2. **Opening the password pill:** Clicking the password-field position (`(864, 981)` in logical `1728x1080` coordinates, directly below the user avatar) opened and focused the password pill immediately (`focus-click-before-sck.png`), even while the Apple Watch text was still shown. Posting Backspace (`key 51`) also revealed the pill (`clear-hid`, `clear-session`, `focus-esc-clear-hid`).
 3. **Auto-collapse timeout:** Leaving the empty password pill idle for ~20s collapses it back to `Touch ID or Enter Password`.
-4. **Escape on an empty field on a multi-user Mac:** Posting Escape (`key 53`) when the password field is empty backs out to the multi-user picker (`final-after-esc-sck.png`: `Demo User`, `Administrator`, `Anton Abyzov`). Do not use Escape as a focus-reset heuristic on multi-user Macs.
+4. **Escape on an empty field on a multi-user Mac:** Posting Escape (`key 53`) when the password field is empty backs out to the multi-user picker (`final-after-esc-sck.png`: `another user`, `an administrator`, `the signed-in user`). Do not use Escape as a focus-reset heuristic on multi-user Macs.
 5. **Logs / failed logins:** `log show --last 10m | grep -i "prohibited from synthesizing"` returned no matches. Step 6 (deliberate wrong password attempt) was not needed because capture and visual dot confirmation succeeded for every mode; `dscl . -readpl /Users/$USER accountPolicyData failedLoginCount` remains `0`.
 
 ## 5. Restore Checklist
@@ -96,15 +94,15 @@ All three capture methods succeeded with non-black full-resolution images on eve
 - [x] Every key-down was paired with a key-up (`probe.swift` always posted down + 50ms sleep + up); final Escape (`key 53`, `hid`) was posted in Step 7.
 - [x] `pmset -g assertions` shows no `"persi lock spike"` `IOPMAssertion` left (`IOPMAssertionRelease` returned `0` on every `wake` call; only WindowServer's standard OS-managed `com.apple.iohideventsystem.queue.tickle.nxevent` from the last HID event appeared transiently).
 - [x] `sysadminctl` and `pmset` were only read; no macOS permissions, power settings, or System Settings were changed, and nothing was written under `~/Library/LaunchAgents`.
-- [x] `probe.swift` and the compiled `probe` binary were deleted after saving `probe-output.txt` and this report; all PNGs and reports remain in `/Users/antonabyzov/.specwithcode/m1/scratch/2026-12-18-lock-spike/`.
+- [x] `probe.swift` and the compiled `probe` binary were deleted after saving `probe-output.txt` and this report; all PNGs and reports remain in `~/.specwithcode/m1/scratch/2026-12-18-lock-spike/`.
 
 ## 6. Post-Spike Machine State
 
-`m1` is left **locked** (`CGSSessionScreenIsLocked = 1`, `com.apple.loginwindow` frontmost) and must be unlocked at the machine (or with the new feature once m1 runs the release). The password field was verified empty before Step 7 Escape (`focus-open-clear-unicode-sck.png` showed empty `Enter Password`, and Step 7 Escape dismissed the empty field to the user picker with `Anton Abyzov` selected in `final-after-esc-sck.png`). Still, if the user unlocks at the machine, they should select `Anton Abyzov` if the user list is still open and confirm the password field is empty before typing.
+`m1` is left **locked** (`CGSSessionScreenIsLocked = 1`, `com.apple.loginwindow` frontmost) and must be unlocked at the machine (or with the new feature once m1 runs the release). The password field was verified empty before Step 7 Escape (`focus-open-clear-unicode-sck.png` showed empty `Enter Password`, and Step 7 Escape dismissed the empty field to the user picker with `the signed-in user` selected in `final-after-esc-sck.png`). Still, if the user unlocks at the machine, they should select `the signed-in user` if the user list is still open and confirm the password field is empty before typing.
 
 ## 7. Checked on M5 (coordinator thread, December 18, 2026)
 
-The M5 thread fetched all 56 files with `studio_file_transfer` and checked the dot diff itself. `lock-spike-m1/password-field-crops.png` crops the password field from five SCK captures, top to bottom: `focus-click-dot-hid` (dot), `focus-click-clear-hid` (empty after Backspace), `focus-open-dot-session` (dot), `focus-open-dot-unicode` (dot), `dot-unicode` (dot). The dot is plainly there in each, so keys reach the field in all three modes. Full-resolution PNGs are kept in `~/.specwithcode/m4/evidence/1958-lock-spike-m1/`; `lock-spike-m1/` holds 1,200 px JPEG copies of the key captures and the raw `probe-output.txt`.
+The M5 thread fetched all 56 files with `studio_file_transfer` and checked the dot diff itself. `lock-spike-m1/password-field-crops.png` crops the password field from five SCK captures, top to bottom: `focus-click-dot-hid` (dot), `focus-click-clear-hid` (empty after Backspace), `focus-open-dot-session` (dot), `focus-open-dot-unicode` (dot), `dot-unicode` (dot). The dot is plainly there in each, so keys reach the field in all three modes. The images and raw output are local evidence. The 54 full-resolution PNGs were verified byte for byte on M5 in `lock-spike-m1/original/`. The transferred set is kept in `~/.specwithcode/m4/evidence/1958-lock-spike-m1/`; `lock-spike-m1/` holds 1,200 px JPEG copies of the key captures and the raw `probe-output.txt`.
 
 Proof limits of the spike:
 

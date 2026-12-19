@@ -1,6 +1,6 @@
 **Helper bridge and capture map for increment 1958 (app at `08f0d1bb18`)**
 
-All paths below are relative to `/Users/anton/.specwithcode/worktrees/specweave-umb/remote-unlock-locked-mac/repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/`. Line numbers are at this checkout. Nothing was edited.
+All paths below are relative to `~/.specwithcode/worktrees/specweave-umb/remote-unlock-locked-mac/repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/`. Line numbers are at this checkout. Nothing was edited.
 
 ## 1. Helper lifetime today
 

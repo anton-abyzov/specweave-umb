@@ -1,6 +1,6 @@
 **Grants, consent and Settings map for 1958 (T-08, plus the agent-path tests in T-10)**
 
-All files are under `/Users/anton/.specwithcode/worktrees/specweave-umb/remote-unlock-locked-mac/repositories/anton-abyzov/specwithcode/` at `08f0d1bb18`. Paths below are relative to that folder.
+All files are under `~/.specwithcode/worktrees/specweave-umb/remote-unlock-locked-mac/repositories/anton-abyzov/specwithcode/` at `08f0d1bb18`. Paths below are relative to that folder.
 
 ## Spec errors to fix first
 
