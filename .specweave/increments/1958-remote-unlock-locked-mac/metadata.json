@@ -1,0 +1,12 @@
+{
+  "id": "1958-remote-unlock-locked-mac",
+  "uuid": "11fba855-d1bc-4528-8335-353efe04093c",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T04:24:33.696Z",
+  "updated": "2026-12-19T04:24:33.696Z",
+  "lastActivity": "2026-12-19T04:24:33.696Z",
+  "title": "Remote unlock for a locked Mac in Persi remote desktop",
+  "project": "specweave-umb"
+}
