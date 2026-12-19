@@ -35,3 +35,6 @@ Re-run each criterion's original check from 1559 on current main, fix what fails
 
 ### T-02 Finish the criteria 1559 never delivered
 - AC: AC-01, AC-02 | Files: .specweave/increments/1637-connectors-1559-followups/reports/ | Test: the check named in each criterion, run on current main
+
+### T-03 Implement per-tool sign-in details and private connector matching
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/nativeConnections.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/mcpSignIn.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/connections/, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ | Test: run the connection and catalog tests, including renamed and mixed-tool rows, safe command copying, machine isolation and address overlap in the list and add review. Build web and server.
