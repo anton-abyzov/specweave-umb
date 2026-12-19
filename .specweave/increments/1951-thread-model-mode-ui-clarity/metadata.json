@@ -1,15 +1,18 @@
 {
   "id": "1951-thread-model-mode-ui-clarity",
   "uuid": "a9e1f8c7-655f-4ede-b9f3-9f318b9ba371",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T16:05:47.164Z",
-  "updated": "2026-12-18T17:08:04.979Z",
-  "lastActivity": "2026-12-18T17:08:04.979Z",
+  "updated": "2026-12-19T18:30:32.831Z",
+  "lastActivity": "2026-12-19T18:30:32.831Z",
   "title": "Clarify New threads use scope and multi-machine breakdown",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T18:30:32.828Z",
+  "approvedAt": "2026-12-19T18:30:32.831Z"
 }
