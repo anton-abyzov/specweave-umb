@@ -15,3 +15,4 @@
 {"t":"T-05","e":"claim","by":"coord1966","at":"2026-12-19T08:32:55.953Z"}
 {"t":"T-06","e":"claim","by":"worker1966","at":"2026-12-19T08:32:57.303Z"}
 {"t":"T-07","e":"claim","by":"native1966fix","at":"2026-12-19T08:33:05.312Z","line":"Anchoring native history across pages and reconnects"}
+{"t":"T-06","e":"done","by":"worker1966","at":"2026-12-19T08:34:31.979Z","evidence":"940ce878d. Reproduced 2 concise CI failures. 168 web tests and 81 runtime tests passed. Focused lint and typecheck passed. /Users/antonabyzov/.specwithcode/m4/scratch/2026-12-19-visible-history/worker06-web.log and /Users/antonabyzov/.specwithcode/m4/scratch/2026-12-19-visible-history/worker06-runtime-all.log\nHEAD 3c21dc68d7","line":"Count visible work and reject late history pages from replaced snapshots."}
