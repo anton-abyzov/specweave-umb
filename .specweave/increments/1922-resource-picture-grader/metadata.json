@@ -1,16 +1,19 @@
 {
   "id": "1922-resource-picture-grader",
   "uuid": "44362886-92cd-49ea-9e71-eae4d4798490",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T01:16:10.871Z",
-  "updated": "2026-12-19T19:23:40.488Z",
-  "lastActivity": "2026-12-19T19:23:40.488Z",
+  "updated": "2026-12-19T19:24:32.119Z",
+  "lastActivity": "2026-12-19T19:24:32.119Z",
   "title": "Resource picture: production grader and work-first ranking",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T19:24:32.115Z",
+  "approvedAt": "2026-12-19T19:24:32.119Z"
 }
