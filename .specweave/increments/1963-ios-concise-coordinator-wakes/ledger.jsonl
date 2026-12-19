@@ -3,3 +3,4 @@
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-19T07:37:09.301Z"}
 {"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-19T07:43:16.476Z"}
 {"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-19T07:45:49.700Z","evidence":"b10d01b03: exact examples failed before, 112 focused tests passed after, simulator screenshots and accessibility evidence in reports/iphone.md. Link activation not verified.\nHEAD b5d73fa90d","link":"https://github.com/anton-abyzov/persi/pull/1884"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-19T08:08:53.379Z","note":"review by gemini-4-neon (google) at ee48f3e7fb26: ship · reports/reviews/review-gemini-4-neon-1.md"}
