@@ -1,13 +1,16 @@
 {
   "id": "1980-native-thread-mcp-servers",
   "uuid": "93a533cd-0cbe-42e5-a6ad-3059ea6f0edf",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T20:23:31.565Z",
-  "updated": "2026-12-19T20:23:31.565Z",
-  "lastActivity": "2026-12-19T20:23:31.565Z",
+  "updated": "2026-12-19T20:26:16.767Z",
+  "lastActivity": "2026-12-19T20:26:16.767Z",
   "title": "Persi threads load the user's MCP servers on Antigravity, Cursor and Gemini",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
