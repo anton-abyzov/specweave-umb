@@ -1,0 +1,17 @@
+{
+  "id": "1965-persi-repository-identity-performance",
+  "uuid": "07b521c2-9e2f-499d-819d-63d6aa75ff27",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T07:29:24.300Z",
+  "updated": "2026-12-19T07:43:27.119Z",
+  "lastActivity": "2026-12-19T07:43:27.119Z",
+  "title": "Persi performance, repository GitHub accounts and worktrees from T3 Code 0.1.17",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "previousIds": [
+    "1963-persi-repository-identity-performance"
+  ]
+}
