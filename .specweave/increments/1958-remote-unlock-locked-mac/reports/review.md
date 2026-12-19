@@ -112,3 +112,20 @@ On December 19, 2026, Gemini 4 Neon on Antigravity returned **ship** for `e84437
 I matched the review to the pushed commit and checked the frame decisions, acknowledgement timing, interrupted results, reconnect deadline, probe lifecycle, viewer transitions and fixture type against the source and [checks report](./fix-e844372241.log). One detail in the review needs clarification. A plain `locked` update preserves an existing pending submission. An `unlocking` response replaces the local progress indicator with host progress. The prior rejection also preserves progress if repeated during a retry.
 
 The [previous green gate](https://github.com/anton-abyzov/persi/actions/runs/50453571579/job/155681799584) applies only to `ca09a7c24c`. The [current CI run](https://github.com/anton-abyzov/persi/actions/runs/50455493587) must pass on the reviewed follow-up before merge. This static review establishes no live macOS, packaged helper or release result.
+
+## Final application merges
+
+On December 19, 2026, I checked each reviewed commit against GitHub's pull request head and the required PR Gate. Both pull requests were clean and mergeable. Each merge has the reviewed commit as its second parent.
+
+| Change | Merge on main | First parent | Reviewed parent | Checks |
+|---|---|---|---|---|
+| [#1875](https://github.com/anton-abyzov/persi/pull/1875) | [`c4e29f07ee372a7946c3f27222eb5994773516a9`](https://github.com/anton-abyzov/persi/commit/c4e29f07ee372a7946c3f27222eb5994773516a9) | `dac0c94e84c4829eb5a15eba0f69db76e215a29a` | `4a1e67bfa050549bb448bd0ce2144bd4804476b1` | [Server 2](https://github.com/anton-abyzov/persi/actions/runs/50451140910/job/155683232487) and [PR Gate](https://github.com/anton-abyzov/persi/actions/runs/50451140910/job/155686939992) passed on the third attempt. |
+| [#1876](https://github.com/anton-abyzov/persi/pull/1876) | [`6efd33b851a785b804b25a457e757309d5d7f967`](https://github.com/anton-abyzov/persi/commit/6efd33b851a785b804b25a457e757309d5d7f967) | `c4e29f07ee372a7946c3f27222eb5994773516a9` | `e84437224143679506dffbef6f48d2d7acb29ea8` | [PR Gate](https://github.com/anton-abyzov/persi/actions/runs/50455493587/job/155686697015), [typecheck](https://github.com/anton-abyzov/persi/actions/runs/50455493587/job/155683045964) and [macOS launch](https://github.com/anton-abyzov/persi/actions/runs/50455493589/job/155683004939) passed. |
+
+The third attempt on the bridge regenerated the shard results. GitHub reported 21 successes. The duplicate size job cancelled earlier had a successful replacement on the same commit. After the bridge merged, the diff for the final pull request against `main` matched the reviewed 49-file diff byte for byte. Retargeting preserved the head. GitHub reported 22 successes and 8 skips on that commit.
+
+I fetched `origin/main` after merging and checked the ancestry of all four merge commits. I removed both remaining pull request watches. The scheduled release and packaged helper are separate checks. The initial read-only release query at 1:55 a.m. EST returned exit 2.
+
+```text
+6efd33b851a785b804b25a457e757309d5d7f967 is not in a release yet (newest: v1.3.9)
+```
