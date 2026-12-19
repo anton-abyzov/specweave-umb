@@ -2,9 +2,9 @@
 
 ## Review
 
-- Reviewer order: Gemini 4 Neon on Copilot (High), then Gemini 4 Neon on Antigravity. Never GPT unless the owner names one, never Grok, never Claude.
-- Depth: high-risk (a new remote path into the login session)
-- Required: yes, one reviewer thread per pull request
+- Reviewer: google (gemini-4-neon)
+- Depth: high
+- Required: yes
 
 ## Problem
 
@@ -44,6 +44,7 @@ Out: FileVault pre-boot, the login window before anyone logs in, another user's 
 - [ ] AC-60: At gate 3, an unreadable session, `onConsole == false` and `loginDone == false` stay `"locked"` and refuse every press, text, move, button, gesture step and Unlock. Every named action except `release_keys` is refused at `"lock_screen"`, and `apps` sends no app list there.
 - [ ] AC-61: The `unlock` handler runs only under the inverse gate (session readable, on console, logged in, `CGSSessionScreenIsLocked == true`, `com.apple.loginwindow` in front). It wakes the display first, waits at most 2 s for that state, maps characters through the ASCII-capable keyboard layout (`TISCopyCurrentASCIICapableKeyboardLayoutInputSource`) with a one-character Unicode fallback, presses Return, zeroes its buffer and replies `{"t":"unlock","ok":bool}` within 10 s, where `ok` means the lock key read false within 5 s of Return. A malformed `unlock` line is dropped and nothing it carried reaches stdout or stderr.
 - [ ] AC-62: Before every character and before Return, the handler re-reads the session and requires `screenLocked == true` with loginwindow in front. Any change (a saver dismissed by the wake, someone unlocking at the Mac, another app in front) aborts the typing at once, zeroes the buffer and replies `ok: false` with `reason: "changed"`. A GateTests case drives the change mid-password and shows no further character and no Return is posted.
+- [ ] AC-62a: The unlock handler's focus step follows the spike's focus case (`reports/lock-spike-m1.md`): it gives the password field focus without a picture and without a click (for example Escape, which also clears a leftover character), before the first character.
 - [ ] AC-63: A new helper with an old host (`config` gate 2 or no `lockScreen`) blocks at every lock as today. A new host with an old helper (no `gate: 3` in `ready`) announces no lock-screen feature. Tests cover both.
 
 ### Picture
@@ -56,7 +57,7 @@ Out: FileVault pre-boot, the login window before anyone logs in, another user's 
 - [ ] AC-66: The machine announces `lock_screen` in `live.features` only with a `gate: 3` helper, Can unlock for this device, a live control grant and a proven machine link from the installed app (a link that succeeded, not the claimed name). It announces `lock_screen_available` when it runs this release and has a `gate: 3` helper but one of the other conditions is missing, so the viewer can say "Turn on Can unlock at {machine} in Settings > Machines > Screen sharing". Each missing condition has a test showing `lock_screen` absent.
 - [ ] AC-67: A frozen old-viewer skew test shows an old viewer never receives a frame or `lockScreen` while the Mac is locked. A new viewer against a frozen old machine keeps the placard.
 - [ ] AC-68: Unlock records are limited to one per 10 s per device. Three consecutive failures pause Unlock and lock-screen input for that device for 15 minutes and show `paused` with `pausedUntil`. A failure is an Unlock record that leaves the Mac locked, or Return pressed at the lock screen with the Mac still locked 5 s later. A success resets the count.
-- [ ] AC-69: When a session that unlocked the Mac ends (End, a dropped link, the silence timeout, a removed device or grant), the host waits a 45 s reconnect grace; if the same device has not come back, the Mac locks within 3 s of the grace ending. End with "Leave unlocked" does not re-lock. The helper re-locks by itself on stdin EOF or SIGTERM after an unlock unless told `leave_unlocked`. The host reads the lock 2 s after each re-lock and records `relock_failed` (and tells a connected viewer) when the Mac still reads unlocked.
+- [ ] AC-69: When a session that unlocked the Mac ends (End, a dropped link, the silence timeout, a removed device or grant), the host waits a 45 s reconnect grace; if the same device has not come back, the Mac locks within 3 s of the grace ending. End with "Leave unlocked" does not re-lock. The helper re-locks by itself on stdin EOF, SIGTERM or its 120 s silence exit after an unlock unless told `leave_unlocked`. Through the grace the host keeps the helper alive with `keep` lines and never closes its stdin, so the helper's own re-lock never cuts the grace short; a test covers it. "A session that unlocked the Mac" is defined in D-19.10. The host reads the lock 2 s after each re-lock and records `relock_failed` (and tells a connected viewer) when the Mac still reads unlocked.
 - [ ] AC-70: `screenShareSession.logic.ts` ends under 1,500 lines, and the lock logic lives in `screenShareLock.logic.ts`.
 - [ ] AC-71: A session that starts while the Mac is already locked honours an opt-in sent while `showingLocked`: the next tick sends `lockScreen` state, and input follows the lock-screen rules.
 - [ ] AC-72: Clicks at the lock screen are refused at the host and at the helper unless `lockScreen.picture` is true. Keys still pass.
@@ -82,7 +83,7 @@ Out: FileVault pre-boot, the login window before anyone logs in, another user's 
 
 - [ ] AC-81: `docs/studio/screen-sharing.md`, the comments in `main.swift` and `Gate.swift`, and the viewer notes match D-19, and list the System Settings paths the owner allows once per Mac.
 - [ ] AC-82: Before merge, a cross-family adversarial security review in the order under Review finds no open blocker or major on each pull request.
-- [ ] AC-83: After the release, on m1, the packaged helper binary run directly (not through screen sharing, D-16) shows lock-screen keys reaching the field and the gate rules holding (hard blocks, clicks without picture, per-character re-check). The owner's own unlock from M5 to m1 is recorded as the one remaining owner proof; until then it is a proof limit. The fast-user-switched case stays in unit tests (a second account on m1 is an account change).
+- [ ] AC-83: After the release, on m1, the packaged helper binary run directly (not through screen sharing, D-16) shows lock-screen keys reaching the field and the gate rules holding (hard blocks, clicks without picture, per-character re-check). The owner's own unlock from M5 to m1 is recorded as the one remaining owner proof; until then it is a proof limit. A lock-screen capture through the real Electron `desktopCapturer` is checked in the packaged app if it can be run headless on m1 without driving screen sharing; otherwise it is recorded as a proof limit with that reason (the spike measures ScreenCaptureKit only). The fast-user-switched case stays in unit tests (a second account on m1 is an account change).
 
 ## Approach
 
@@ -94,6 +95,8 @@ Base: `design.md` as corrected by every item of `critique.md`. Code at app `orig
 4. **Host (T-05 to T-08).** `ScreenControlHelper.ts` and `screenControl.logic.ts` read `gate: 3`, send `config` with `lockScreen` and `lockClicks`, write the unlock line from a `Uint8Array` and zero it. `screenCapture.logic.ts` gains `lockScreenView`. New `screenShareLock.logic.ts` owns opt-in, the lock state machine, rate limit and pause, re-lock with grace, and audit; today's lock branches move out of `tick()` and `controlBlocked()`. `ScreenShareStore.ts` gains `unlockGrants`. The consent dialog and Settings gain Can unlock.
 5. **Viewer (T-09).** New `screenViewerLock.logic.ts`; `ScreenViewer.tsx`, `ScreenViewerRun.tsx`, `screenShareClient.ts` draw the picture or the panel, send the padded record, add "Leave unlocked" to End.
 6. **Safeguards and docs (T-10, T-11).** Marker-password test, audit test, no-agent-path assertions, banner, docs.
+
+Public repository: code, tests, docs and PR bodies name no machine (no m1 or M5), no personal path and no spike report text.
 
 Risks: macOS may filter synthetic lock-screen input in a later build; capture may stay black (then the panel is the path); the Ctrl+Cmd+Q re-lock chord can be remapped (the 2 s check records `relock_failed`); a same-user process can read the password in the app's memory (1490 D-15); malware on an approved viewing device can capture the password as it is typed.
 
@@ -112,6 +115,8 @@ Rejected: a root daemon or LoginWindow agent (separate privileged product, out o
 - D-19.5 Re-lock: a session that unlocked the Mac and then ends re-locks it after a 45 s reconnect grace, unless the viewer chose "Leave unlocked". Silence and helper exit re-lock too: the helper re-locks by itself on EOF or SIGTERM after an unlock. The host verifies the lock 2 s later and records `relock_failed` if the Mac still reads unlocked.
 - D-19.6 Out of scope: FileVault pre-boot, the login window before login, another user's session, system sleep. No root daemon or LoginWindow agent without a new owner request. Tier 2 and the virtual-HID fallbacks are owner decisions; if tier 1 fails on m1, the work stops at the spike report.
 - D-19.7 Failure pause: one Unlock record per 10 s; three consecutive failures (Unlock records or Return at the lock screen) pause Unlock and lock-screen input for that device for 15 minutes; macOS's own throttle applies on top.
+- D-19.9 Review: Gemini 4 Neon on Copilot (High) first, then Gemini 4 Neon on Antigravity, one reviewer thread per pull request. Never GPT unless the owner names one, never Grok, never Claude.
+- D-19.10 "A session that unlocked the Mac": an Unlock record that returned `ok`, or the lock key turning false while this session's lock-screen input was allowed (the plain-keys path). Either marks the session for re-lock and writes `unlock_ok`.
 - D-19.8 The password is carried as bytes and zeroed after use; it is never stored, logged or shown; the record is padded to 256 bytes with a 200-byte maximum.
 
 ### Open
@@ -123,7 +128,7 @@ Rejected: a root daemon or LoginWindow agent (separate privileged product, out o
 - AC: AC-55 | Files: .specweave/increments/1958-remote-unlock-locked-mac/spec.md, .specweave/increments/1958-remote-unlock-locked-mac/reports/design.md, .specweave/increments/1958-remote-unlock-locked-mac/reports/critique.md, .specweave/increments/1958-remote-unlock-locked-mac/reports/research-summary.md | Test: grep -q "D-19.5" .specweave/increments/1958-remote-unlock-locked-mac/spec.md
 
 ### T-02 Spike on m1
-- AC: AC-56, AC-57, AC-58 | Files: .specweave/increments/1958-remote-unlock-locked-mac/reports/lock-spike-m1.md, .specweave/increments/1958-remote-unlock-locked-mac/reports/lock-spike-m1/ | Test: grep -qi "tier" .specweave/increments/1958-remote-unlock-locked-mac/reports/lock-spike-m1.md
+- AC: AC-56, AC-57, AC-58 | Files: .specweave/increments/1958-remote-unlock-locked-mac/reports/lock-spike-m1.md, .specweave/increments/1958-remote-unlock-locked-mac/spec.md, .specweave/increments/1958-remote-unlock-locked-mac/reports/lock-spike-m1/ | Test: grep -qi "tier" .specweave/increments/1958-remote-unlock-locked-mac/reports/lock-spike-m1.md
 **Dependencies**: T-01
 
 ### T-03 Contracts
@@ -131,7 +136,7 @@ Rejected: a root daemon or LoginWindow agent (separate privileged product, out o
 **Dependencies**: T-02
 
 ### T-04 Helper gate 3, unlock handler, re-lock
-- AC: AC-59, AC-60, AC-61, AC-62, AC-63, AC-69, AC-72 | Files: repositories/anton-abyzov/specwithcode/native/screen-control/Gate.swift, repositories/anton-abyzov/specwithcode/native/screen-control/GateTests.swift, repositories/anton-abyzov/specwithcode/native/screen-control/Actions.swift, repositories/anton-abyzov/specwithcode/native/screen-control/main.swift, repositories/anton-abyzov/specwithcode/native/screen-control/Unlock.swift | Test: cd repositories/anton-abyzov/specwithcode && bash native/screen-control/test.sh
+- AC: AC-59, AC-60, AC-61, AC-62, AC-62a, AC-63, AC-69, AC-72 | Files: repositories/anton-abyzov/specwithcode/native/screen-control/Gate.swift, repositories/anton-abyzov/specwithcode/native/screen-control/GateTests.swift, repositories/anton-abyzov/specwithcode/native/screen-control/Actions.swift, repositories/anton-abyzov/specwithcode/native/screen-control/main.swift, repositories/anton-abyzov/specwithcode/native/screen-control/Unlock.swift | Test: cd repositories/anton-abyzov/specwithcode && bash native/screen-control/test.sh
 **Dependencies**: T-03
 
 ### T-05 Host helper bridge
@@ -165,6 +170,10 @@ Rejected: a root daemon or LoginWindow agent (separate privileged product, out o
 ### T-12 Cross-family security review
 - AC: AC-82 | Files: .specweave/increments/1958-remote-unlock-locked-mac/reports/review.md | Test: grep -qi "verdict" .specweave/increments/1958-remote-unlock-locked-mac/reports/review.md
 **Dependencies**: T-10, T-11
+
+### T-14 Record the final mechanism in project memory
+- AC: AC-55 | Files: .specweave/increments/1958-remote-unlock-locked-mac/reports/memory-update.md | Test: grep -qi "tier" .specweave/increments/1958-remote-unlock-locked-mac/reports/memory-update.md
+**Dependencies**: T-02
 
 ### T-13 Release proof on m1
 - AC: AC-83 | Files: .specweave/increments/1958-remote-unlock-locked-mac/reports/release-proof-m1.md | Test: grep -qi "proof limit" .specweave/increments/1958-remote-unlock-locked-mac/reports/release-proof-m1.md
