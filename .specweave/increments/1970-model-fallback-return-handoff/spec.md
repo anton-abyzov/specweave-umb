@@ -42,7 +42,8 @@ Apply the existing handoff budget to both header and history. Derive the header 
 
 ## Review
 
-- Reviewer: Gemini 4 Neon on the project Review track
+- Reviewer: google
+- Route: Gemini 4 Neon on the project Review track
 - Depth: deep
 - Required: yes
 
