@@ -26,3 +26,4 @@
 {"t":"T-04","e":"done","by":"native1958","at":"2026-12-19T05:17:03.845Z","evidence":"cd repositories/anton-abyzov/specwithcode && bash native/screen-control/test.sh → exit 0\nlog: .specweave/increments/1958-remote-unlock-locked-mac/reports/task-T-04.txt\ngate tests: 741 of 741 passed\nHEAD aace75ab0","line":"Built the gate-3 helper and passed 741 synthetic checks","link":"https://github.com/anton-abyzov/persi/commit/7a84fb03c3a2190c0865b416e16fea77c724a57e"}
 {"t":"T-17","e":"claim","by":"bridge1958","at":"2026-12-19T05:17:07.588Z","line":"Testing gate detection and helper exit reservations"}
 {"t":"T-05","e":"claim","by":"bridge1958","at":"2026-12-19T05:17:13.739Z","line":"Verifying helper readiness and clearing cancelled requests"}
+{"t":"*","e":"note","by":"native1958","at":"2026-12-19T05:17:15.019Z","note":"native1958: done T-04 at 7a84fb03c, 741 of 741 synthetic gate checks passed"}
