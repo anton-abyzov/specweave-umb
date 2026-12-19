@@ -8,5 +8,6 @@
   "updated": "2026-12-19T17:17:22.058Z",
   "lastActivity": "2026-12-19T17:17:22.058Z",
   "title": "Migrate the npm package from specwithcode to unscoped persi",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
