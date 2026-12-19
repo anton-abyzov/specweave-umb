@@ -1,12 +1,12 @@
 {
   "id": "1979-iphone-model-picker-remembered-labels-and-search-punctuation",
   "uuid": "d4f3162b-8c23-4c8e-b557-6c473614fab8",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-11-29T01:24:39.326Z",
-  "updated": "2026-12-19T19:42:24.700Z",
-  "lastActivity": "2026-12-19T19:42:24.700Z",
+  "updated": "2026-12-19T19:46:38.406Z",
+  "lastActivity": "2026-12-19T19:46:38.406Z",
   "title": "iPhone model picker: remembered labels and search punctuation",
   "project": "specweave-umb",
   "previousIds": [
@@ -14,5 +14,8 @@
   ],
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T19:46:38.403Z",
+  "approvedAt": "2026-12-19T19:46:38.406Z"
 }
