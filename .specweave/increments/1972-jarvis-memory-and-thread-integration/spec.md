@@ -24,7 +24,7 @@ Parse explicit requests before planning. Resolve against visible project and thr
 - None.
 
 ### Defaulted
-- Use only notes exposed by existing knowledge access. Never scan a vault. Use saved home only as a labeled estimate for casual questions.
+- Use indexed notes and bounded root-level location notes in approved Obsidian folders through the file service. Never scan a vault. Use saved home only as a labeled estimate for casual questions.
 
 ### Open
 - None.
@@ -35,7 +35,7 @@ Parse explicit requests before planning. Resolve against visible project and thr
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/jarvisProject.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/jarvisProject.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/package.json | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/shared/src/liveAgent/jarvisProject.test.ts
 
 ### T-02 Connect scoped context and conversation commands
-- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectAgent.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectAgent.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSurface.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/ProjectAgent.test.tsx
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectAgent.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectAgent.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSurface.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/jarvisScope.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/ProjectAgent.test.tsx
 
 ### T-03 Route final desktop requests and verify cancellation
-- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/ | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/liveAgent/liveAgent.test.ts
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/ipc.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/channels.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/liveAgent/liveAgent.test.ts
