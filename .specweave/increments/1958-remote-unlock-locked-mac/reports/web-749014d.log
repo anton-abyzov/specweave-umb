@@ -1,0 +1,59 @@
+ FAIL   unit  src/retiredIcons.guard.test.ts > retired brain and padlock icons > are not drawn by any app
+AssertionError: expected [ …(35) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "apps/web/src/components/screenShare/ScreenShareSettings.tsx:69 brain or padlock symbol name: \"unlock-grant-\"",
++   "apps/web/src/components/screenShare/ScreenViewerLockPanel.tsx:2 brain or padlock component: LockKeyholeIcon",
++   "apps/web/src/components/screenShare/ScreenViewerLockPanel.tsx:86 brain or padlock component: LockKeyholeIcon",
++   "apps/web/src/components/screenShare/ScreenViewerLockPanel.tsx:2 lucide-react brain or padlock: LockKeyholeIcon",
++   "apps/web/src/components/screenShare/screenShareClient.ts:247 brain or padlock symbol name: \"unlock\"",
++   "apps/web/src/components/screenShare/screenShareClient.ts:412 brain or padlock symbol name: \"unlock\"",
++   "apps/web/src/components/screenShare/screenViewer.logic.ts:288 brain or padlock symbol name: \"unlock\"",
++   "apps/web/src/components/screenShare/screenViewer.logic.ts:876 brain or padlock symbol name: \"unlock\"",
++   "apps/desktop/src/screen-share-preload.ts:22 brain or padlock symbol name: \"unlock\"",
++   "apps/desktop/src/screenShare/ScreenControlHelper.ts:56 brain or padlock symbol name: \"unlock\"",
++   "apps/desktop/src/screenShare/ScreenControlHelper.ts:60 brain or padlock symbol name: \"unlock\"",
++   "apps/desktop/src/screenShare/ScreenControlHelper.ts:461 brain or padlock symbol name: \"unlock\"",
++   "apps/desktop/src/screenShare/ScreenControlHelper.ts:396 Material psychology or padlock: \"lock_state\"",
++   "apps/desktop/src/screenShare/ScreenControlHelper.ts:441 Material psychology or padlock: \"lock_screen\"",
++   "apps/desktop/src/screenShare/ScreenControlHelper.ts:473 Material psychology or padlock: \"lock_state\"",
++   "apps/desktop/src/screenShare/screenCapture.logic.ts:163 Material psychology or padlock: \"lock_same\"",
++   "apps/desktop/src/screenShare/screenCapture.logic.ts:177 Material psychology or padlock: \"lock_frame\"",
++   "apps/desktop/src/screenShare/screenControl.logic.ts:628 brain or padlock symbol name: \"unlock\"",
++   "apps/desktop/src/screenShare/screenControl.logic.ts:687 brain or padlock symbol name: \"unlock\"",
++   "apps/desktop/src/screenShare/screenControl.logic.ts:692 brain or padlock symbol name: \"unlock\"",
++   "apps/desktop/src/screenShare/screenControl.logic.ts:481 Material psychology or padlock: \"lock_screen\"",
++   "apps/desktop/src/screenShare/screenControl.logic.ts:632 Material psychology or padlock: \"lock_state\"",
++   "apps/desktop/src/screenShare/screenControl.logic.ts:702 Material psychology or padlock: \"lock_state\"",
++   "apps/desktop/src/screenShare/screenControl.logic.ts:706 Material psychology or padlock: \"lock_state\"",
++   "apps/desktop/src/screenShare/screenShareFrames.logic.ts:58 Material psychology or padlock: \"lock_same\"",
++   "apps/desktop/src/screenShare/screenShareFrames.logic.ts:62 Material psychology or padlock: \"lock_frame\"",
++   "apps/desktop/src/screenShare/screenShareLock.logic.ts:104 Material psychology or padlock: \"lock_screen\"",
++   "apps/desktop/src/screenShare/screenShareLock.logic.ts:188 Material psychology or padlock: \"lock_screen\"",
++   "apps/desktop/src/screenShare/screenShareSession.deps.ts:50 Material psychology or padlock: \"lock_frame\"",
++   "apps/desktop/src/screenShare/screenShareSession.deps.ts:62 Material psychology or padlock: \"lock_same\"",
++   "apps/desktop/src/screenShare/screenShareSession.testkit.ts:307 Material psychology or padlock: \"lock_screen\"",
++   "apps/desktop/src/screenShare/screenShareSessionState.ts:94 Material psychology or padlock: \"lock_screen\"",
++   "apps/desktop/src/screenShare/screenShareWindows.logic.ts:179 brain or padlock symbol name: \"unlock\"",
++   "apps/desktop/src/screenShare/screenShareWindows.logic.ts:179 brain or padlock symbol name: \"unlock-note\"",
++   "apps/desktop/src/screenShare/screenShareWindows.logic.ts:180 brain or padlock symbol name: \"unlock-note\"",
++ ]
+
+ ❯ src/retiredIcons.guard.test.ts:174:22
+    172|         findRetiredIcons(file, NodeFS.readFileSync(NodePath.join(repoR…
+    173|       );
+    174|     expect(findings).toEqual([]);
+       |                      ^
+    175|   });
+    176|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 815 passed | 1 skipped (817)
+      Tests  1 failed | 9022 passed | 1 skipped (9024)
+   Start at  05:34:49

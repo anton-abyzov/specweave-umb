@@ -1,0 +1,2 @@
+$ grep -qi "proof limit" .specweave/increments/1958-remote-unlock-locked-mac/reports/release-proof-m1.md && grep -q "gate=3" .specweave/increments/1958-remote-unlock-locked-mac/reports/release-proof-m1.md && grep -q "Paired acceptance remains open" .specweave/increments/1958-remote-unlock-locked-mac/reports/release-proof-m1.md
+# exit 0 — 2026-12-19T08:48:19.779Z
