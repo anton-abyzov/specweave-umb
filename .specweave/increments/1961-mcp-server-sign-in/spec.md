@@ -1,37 +1,36 @@
-# Show MCP sign-in on the server list
+# 1961 Show MCP sign-in on the server list
 
 ## Problem
 
-Show MCP sign-in on the server list
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+A configured web server such as Higgsfield looks ready in the default MCP connections list. The list offers Turn off and Remove. Only the comparison view shows whether each tool can use the server or needs sign-in.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Expose the existing on-demand sign-in checks, per-tool states and approval flow in the main server list. Link existing catalog entries to their controls. Preserve credentials, the server protocol, permissions, manual setup and the comparison view.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Without changing views, a user can check a web server, see the results beside the correct tools and complete the existing sign-in flow for a tool that needs it.
+- [ ] AC-02: The list distinguishes unchecked entries from confirmed connections. Checks are opt-in, limited to the chosen server and respect the machine and permissions. Disabled, invalid and local command entries offer no sign-in.
+- [ ] AC-03: An existing catalog entry leads to the corresponding server even under another filter. Turn off and Remove still use the normal change preview. A missing server still offers Add.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Share the sign-in hook and results across the list and matrix. Limit a row check to its configured remote tools. Keep the in-progress card visible through filtering and invalidate stale status when configuration changes. Exercise the default list with mixed tool results and check it headlessly at desktop and narrow widths.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- None.
+
+### Defaulted
+- Check on demand because Claude Code may contact a remote service. Leave authentication and storage to each tool.
+- Keep the existing multi-tool management actions and the comparison view.
+
 ### Open
-- none
+- None.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
-
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-01 Make server sign-in visible and actionable in the list
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/NativeConnectionsPanel.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/ServerList.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/McpSignIn.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/mcpSignIn.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/AddServerFlow.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/McpSignIn.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/NativeConnectionsPanel.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/AddServerFlow.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/connections/McpSignIn.test.tsx apps/web/src/components/connections/NativeConnectionsPanel.test.tsx apps/web/src/components/connections/AddServerFlow.test.tsx apps/web/src/components/connections/serverRows.test.ts apps/web/src/components/connections/ConnectionMatrix.test.tsx
