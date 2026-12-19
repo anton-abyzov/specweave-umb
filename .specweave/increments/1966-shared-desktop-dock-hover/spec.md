@@ -23,6 +23,8 @@ Measure the centered object-contain picture in CSS pixels. Mark qualified hover 
 
 ### Defaulted
 
+- Run Gemini 4 Neon through Copilot High first, with Antigravity as the fallback.
+
 - Use the existing above-one move encoding with the actions capability. No new wire format.
 - A live probe must stop on interactive use or lock, restore its pointer when safe, and never click or change preferences. Record any missing live proof explicitly.
 
@@ -32,7 +34,7 @@ Measure the centered object-contain picture in CSS pixels. Mark qualified hover 
 
 ## Review
 
-- Reviewer: Gemini 4 Neon (Copilot High, Antigravity fallback)
+- Reviewer: google (gemini-4-neon)
 - Depth: deep
 - Required: yes
 
