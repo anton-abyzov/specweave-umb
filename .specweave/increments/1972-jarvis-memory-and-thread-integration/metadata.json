@@ -1,16 +1,19 @@
 {
   "id": "1972-jarvis-memory-and-thread-integration",
   "uuid": "673c24a4-a6c5-4dd8-b895-2d272c0987b8",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T17:28:50.041Z",
-  "updated": "2026-12-19T18:44:42.089Z",
-  "lastActivity": "2026-12-19T18:44:42.089Z",
+  "updated": "2026-12-19T19:35:32.017Z",
+  "lastActivity": "2026-12-19T19:35:32.017Z",
   "title": "Jarvis memory and thread integration",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T19:35:32.014Z",
+  "approvedAt": "2026-12-19T19:35:32.017Z"
 }
