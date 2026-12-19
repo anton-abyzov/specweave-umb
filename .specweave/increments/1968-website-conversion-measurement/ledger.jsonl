@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-19T08:39:00.492Z","note":"session 01a286d3-c680-7de2-aa42-493ecdc05aab"}
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-19T08:39:00.493Z","line":"Measure Persi visits and actions"}
 {"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-19T08:39:02.130Z","line":"Verify site delivery and reporting"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-19T08:42:35.007Z","evidence":"b8701af, 3 targeted tests passed, Next production build passed, 5 HTTP 204 responses and zero events with DNT or GPC in local headless HTTPS run\nHEAD 0778df59e9"}

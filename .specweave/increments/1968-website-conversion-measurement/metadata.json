@@ -5,11 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T08:37:31.132Z",
-  "updated": "2026-12-19T08:39:02.130Z",
-  "lastActivity": "2026-12-19T08:39:02.130Z",
+  "updated": "2026-12-19T08:42:35.007Z",
+  "lastActivity": "2026-12-19T08:42:35.007Z",
   "title": "Measure anonymous website conversions for Persi, SpecWeave and Verified Skill",
   "project": "specweave-umb",
   "repositories": [
-    "repositories/anton-abyzov/persi-site"
+    "repositories/anton-abyzov/persi-site",
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/vskill-platform"
   ]
 }
