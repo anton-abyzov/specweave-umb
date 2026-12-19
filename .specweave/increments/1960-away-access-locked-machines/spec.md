@@ -1,4 +1,6 @@
-# 1957 Shared Desktop away access to locked machines through the OS's own sign-in
+# 1960 Shared Desktop away access to locked machines through the OS's own sign-in
+
+SpecWeave moved this increment from `1957-away-access-locked-machines` on December 19, 2026. The owner card and four plan reviews use the original number. The unrelated board work on `main` keeps 1957.
 
 ## Problem
 
@@ -317,4 +319,4 @@ Tests on m1 and linux-mini are scheduled with the owner. Before any lock, sleep,
 ### T-15 Validate on linux-mini (Ubuntu 26.04.1)
 - AC: AC-01, AC-03, AC-04, AC-08 | Files: .specweave/increments/1960-away-access-locked-machines/reports/validation-linux-mini.md | Test: test -s .specweave/increments/1960-away-access-locked-machines/reports/validation-linux-mini.md
 
-Verify and close 1957.
+Verify and close 1960.
