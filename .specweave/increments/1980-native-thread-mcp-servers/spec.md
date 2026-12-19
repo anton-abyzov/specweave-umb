@@ -56,3 +56,11 @@ Verify the installed CLIs and SDK against the adapters. Carry the Antigravity de
 ### T-04 Verify Gemini trust boundaries
 
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/GeminiWorkspaceTrust.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/AcpRegistryAdapterV2.test.ts | Test: node node_modules/vite-plus/bin/vp test run AcpRegistryAdapterV2.test
+
+### T-05 Use the server JSON codecs for MCP declarations and Copilot previews
+
+- AC: AC-01, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/AntigravityMcpServers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/connections/NativeConnectionDiscovery.ts | Test: node node_modules/vite-plus/bin/vp test run AntigravityAdapterV2.test NativeConnectionApply.test NativeConnectionDiscovery.test
+
+### T-06 Restrict implicit workspace trust and protect disabled declarations
+
+- AC: AC-01, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/RuntimePolicy.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/RuntimePolicy.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/connections/NativeConnectionManage.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/connections/NativeConnectionApply.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/connections/NativeConnectionDiscovery.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/AntigravityMcpServers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/AntigravityAdapterV2.test.ts | Test: node node_modules/vite-plus/bin/vp test run RuntimePolicy.test NativeConnectionApply.test AntigravityAdapterV2.test AcpRegistryAdapterV2.test
