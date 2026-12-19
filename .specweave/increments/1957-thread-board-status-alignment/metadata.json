@@ -5,8 +5,12 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T04:35:16.303Z",
-  "updated": "2026-12-19T04:35:16.303Z",
-  "lastActivity": "2026-12-19T04:35:16.303Z",
+  "updated": "2026-12-19T07:25:48.428Z",
+  "lastActivity": "2026-12-19T07:25:48.428Z",
   "title": "Unified thread and board status alignment",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {}
 }
