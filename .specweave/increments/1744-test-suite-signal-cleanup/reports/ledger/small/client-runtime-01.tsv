@@ -1,0 +1,6 @@
+packages/client-runtime/src/codexArtifactTemplates.test.ts	artifact template presentation	shares labels and copy text across clients	1	delete	trivial	Asserts one constant label string; no branch	
+packages/client-runtime/src/codexMarkdownDirectives.test.ts	remarkCodexDirectives	does not change unrelated colon syntax: %s	1/row3	delete	each-row	Plain-text colon row takes same branch as the first row	1/row1
+packages/client-runtime/src/codexMarkdownDirectives.test.ts	remarkCodexDirectives	does not change unrelated colon syntax: %s	1/row5	delete	each-row	Block-colon row takes same branch as ::note row	1/row4
+packages/client-runtime/src/codexMarkdownDirectives.test.ts	remarkCodexDirectives	does not change unrelated colon syntax: %s	1/row7	delete	each-row	Same near-miss name branch as the extra-citation row	1/row6
+packages/client-runtime/src/connection/presentation.test.ts	connection presentation	combines reconnect progress with the latest failure	1	delete	copy-style	Asserts status wording strings only	
+packages/client-runtime/src/connection/presentation.test.ts	connection presentation	presents a connected supervisor snapshot as connected	1	delete	trivial	Phase passthrough; connected phase also covered by the reach-facts case	has no loss or cause while connected or when nobody asked to connect

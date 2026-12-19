@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/scheduledTasks/webhookVerification.test.ts	verifyWebhookSignature	accepts a GitHub-style hex signature with prefix	1	delete	duplicate	Valid hex sha256= signature accept path is already proven end to end by the service signature test	ScheduledTaskService.webhook.test.ts > checks the configured signature and keeps the secret write-only

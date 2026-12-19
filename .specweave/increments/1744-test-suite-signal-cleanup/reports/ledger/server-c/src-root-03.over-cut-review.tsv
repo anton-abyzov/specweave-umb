@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/scratchPrune.test.ts	parseAge	rejects %j	1/row1	delete	each-row	Row "" takes the same regex-miss branch as row 2 ("14"); scratch prune parse, held for review	1/row2
+apps/server/src/scratchPrune.test.ts	parseAge	rejects %j	1/row3	delete	each-row	Row "d" takes the same regex-miss branch as row 2 ("14"); scratch prune parse, held for review	1/row2
+apps/server/src/scratchPrune.test.ts	parseAge	rejects %j	1/row6	delete	each-row	Row "7 days" takes the same regex-miss branch as row 2 ("14"); scratch prune parse, held for review	1/row2
+apps/server/src/serverRuntimeState.test.ts	serverRuntimeState	marks a service-supervised server so CLIs can tell it from a manual one	1	delete	trivial	Conditional spread of a boolean flag; schema decode already accepts either shape	

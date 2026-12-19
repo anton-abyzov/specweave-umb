@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/provider/EventNdjsonLogger.test.ts	EventNdjsonLogger	attributes batches that were written before a later chunk fails	1	delete	heuristic	partial-batch resource attribution count is a diagnostic; 3169 keeps the attribution wiring	
+apps/server/src/provider/GrokProvider.test.ts	grokModelDisplayName (1639)	shows the model named like the provider as Default, from every source	1	delete	copy-style	display label Default for the grok-build model; nothing compares the name	
+apps/server/src/provider/GrokProvider.test.ts	buildInitialGrokProviderSnapshot	returns a disabled snapshot by default — Grok is opt-in	1	delete	type-redundant	asserts the GrokSettings schema default enabled=false; 3188 covers the disabled snapshot branch	returns a disabled snapshot when settings.enabled is false
+apps/server/src/provider/GrokProvider.test.ts	buildInitialGrokProviderSnapshot	names the provider Grok Build and its built-in model apart from it (1639)	1	trim	copy-style	drop line 430 (displayName Grok Build copy); keep the grok-build slug assertion threads store	

@@ -1,0 +1,22 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T16:43:27.734Z","note":"review by gemini-4-neon (google) at 546ebf475c3c: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T16:47:44.741Z","note":"review by gemini-4-neon (google) at 37b3bd7b25db: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T18:08:14.104Z","note":"review by gemini-4-neon (google) at 25ec36d784b7: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-17T18:49:36.190Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-17T18:49:36.198Z","note":"session 042e1895-60e0-464f-aba3-3930bc6ca732","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-17T18:49:36.200Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-17T18:49:36.204Z","evidence":"persi#1750 merged 7326dad20b; run 50119922828: packages 1/3, 2/3, 3/3 passed (434, 237, 204 s); verdict proves each of 15 suites ran once\nHEAD 52b30527f","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-17T18:49:40.683Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-17T18:49:40.686Z","evidence":"persi#1750: typecheck 263 s with cleanup skipped at 88G free; path rule simulated on 5 file lists; symlink keeps every gate\nHEAD 52b30527f","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-17T18:49:44.837Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-17T18:49:44.840Z","evidence":"persi#1750 run 50119922828: release self-test 189 s, 149 passed, 0 failed (was 617 s)\nHEAD 52b30527f","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-17T18:49:49.527Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-17T18:49:49.531Z","evidence":"vskill#280 merged c1f1d72e9f; npx vskill info anton-abyzov/vskill/hillclimb: 1.0.0 CERTIFIED 100/100; registry page HTTP 200\nHEAD 52b30527f","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-17T18:49:53.410Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-17T18:49:53.416Z","evidence":"Reviews by Gemini 4 Neon on Antigravity: ship on vskill#280, persi#1746, persi#1750; report in reports/run-50080111825-report.md\nHEAD 52b30527f","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:21:02.204Z","note":"review by gpt-6.3-astra (openai) at 1fe1692ba290: fix first · reports/reviews/review-gpt-6.3-astra-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:28:35.011Z","note":"review by gpt-6.3-astra (openai) at 1c836e02a42f: fix first · reports/reviews/review-gpt-6.3-astra-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:38:54.148Z","note":"review by gpt-6.3-astra (openai) at e89386e32be2: ship · reports/reviews/review-gpt-6.3-astra-3.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:39:23.626Z","note":"review by gpt-6.3-astra (openai) at 4f10c305662e: fix first · reports/reviews/review-gpt-6.3-astra-4.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:48:12.536Z","note":"review by gpt-6.3-astra (openai) at 0b44927e58df: ship · reports/reviews/review-gpt-6.3-astra-5.md"}
+{"t":"T-04","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T19:58:08.180Z"}
+{"t":"T-04","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T19:58:08.963Z","evidence":"persi#1758 merged 509916fa8a (head e89386e32b); deterministic watchdog clock seam in ScreenCaptureKeys.ts + screenCaptureKeys.logic.test.ts (22/22 passed x5, independent PR 1101 + PR 1186 mutation coverage verified by GPT-6.3-Astra review-gpt-6.3-astra-3.md ship); oxlint-plugin-studio/test-signal-baseline.json screenCaptureKeys entry removed (30 -> 0); all 14 GitHub PR checks green\nHEAD e9e0e0b10"}

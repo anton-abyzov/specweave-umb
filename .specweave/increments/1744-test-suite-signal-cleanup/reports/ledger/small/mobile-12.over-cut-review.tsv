@@ -1,0 +1,2 @@
+apps/mobile/src/lib/connection.test.ts	mobile remote connection records	includes the mobile app version when the client provides it	1	delete	trivial	Spread of an optional string into metadata; no branch	
+apps/mobile/src/lib/connection.test.ts	mobile remote connection records	identifies native tablets separately from phones	1	delete	trivial	Device type mapping only; display metadata	

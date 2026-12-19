@@ -96,3 +96,18 @@ Risk: the live M5 app hosts this thread, so no restart of it is used as a test. 
 
 ### T-13 Distinguish deleted, moved, and transient Design restore results
 - AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/routes/design.$designKey.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/lib/lastSessionLocation.test.ts | Test: `pnpm --dir apps/web exec vp test run src/lib/lastSessionLocation.test.ts`
+
+### T-14 Always settle fallback maximize before placement persistence
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.test.ts | Test: `pnpm --dir apps/desktop exec vp test run src/window/windowPlacement.test.ts src/window/DesktopWindow.test.ts`
+
+### T-15 Restore Design and Design System routes only after hosts answer
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/routes/design.$designKey.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/routes/design.systems.$systemKey.tsx | Test: `pnpm --dir apps/web exec vp test run src/lib/lastSessionLocation.test.ts src/components/design/designKey.test.ts`
+
+### T-16 Reconcile full-screen transition mode before quit and conceal saves
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.test.ts | Test: `pnpm --dir apps/desktop exec vp test run src/window/windowPlacement.test.ts src/window/DesktopWindow.test.ts`
+
+### T-17 Stop maximize and transition timers on window destruction
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.test.ts | Test: `pnpm --dir apps/desktop exec vp test run src/window/windowPlacement.test.ts src/window/DesktopWindow.test.ts`
+
+### T-18 Render loading states while restored design hosts load
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/routes/design.$designKey.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/routes/design.systems.$systemKey.tsx | Test: `pnpm --dir apps/web exec vp test run src/lib/lastSessionLocation.test.ts src/components/design/designKey.test.ts`

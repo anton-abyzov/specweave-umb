@@ -1,0 +1,19 @@
+{
+  "id": "1875-persi-search-visibility",
+  "uuid": "9576c3bd-9dbc-4552-9b06-d71ba197304a",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-15T00:19:42.240Z",
+  "updated": "2026-12-15T00:55:00.063Z",
+  "lastActivity": "2026-12-15T00:55:00.063Z",
+  "title": "Win first position for Persi in search",
+  "project": "specweave-umb",
+  "kind": "marketing",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-15T00:55:00.061Z",
+  "approvedAt": "2026-12-15T00:55:00.063Z"
+}

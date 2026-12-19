@@ -1,0 +1,17 @@
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:38:28.989Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:38:28.991Z","note":"session 01a28aa8-1285-7280-8dfb-16c4fc21f655"}
+{"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:38:28.991Z"}
+{"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:38:30.459Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:44:09.630Z","evidence":"0a8f6d692 60 web tests passed, React remount and append, Chrome 320/760 fixture, reports/after-320.png\nHEAD 5a5372960b","link":"https://github.com/anton-abyzov/persi/pull/1849"}
+{"t":"T-02","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:44:11.211Z","evidence":"0a8f6d692 18 Swift tests, 13 Android JVM tests, iPhone simulator SwiftUI render reports/iphone.png. Android emulator unavailable.\nHEAD 5a5372960b","link":"https://github.com/anton-abyzov/persi/pull/1849"}
+{"t":"T-03","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:48:58.840Z"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-18T19:50:54.183Z","note":"review by gemini-4-neon (google) at 0a8f6d692d43: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-03","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:50:55.392Z","evidence":"439253f61 shared cases and focused tests passed on Android (14), Swift (20), web (309). See reports/activity.md.\nHEAD 3d833ebcbb","link":"https://github.com/anton-abyzov/persi/pull/1849"}
+{"t":"T-04","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:52:15.798Z"}
+{"t":"T-04","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-18T19:53:27.983Z","evidence":"d4f008ce4 web 311 passed, Android 15 passed, Swift 20 passed. See reports/activity.md.\nHEAD b0c2b4d2f5","link":"https://github.com/anton-abyzov/persi/pull/1849"}
+{"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:02:32.569Z","note":"session 01a28ab9-e52d-7462-b192-d939767765d9"}
+{"t":"T-05","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:02:32.570Z"}
+{"t":"T-05","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:03:22.160Z","evidence":"bc0079b88: 206 focused web tests passed. Reproduced TS4104 twice before and zero after. Scoped compiler still reports unrelated TS7006. CI pending. See reports/activity.md.\nHEAD 92b8eddf14","link":"https://github.com/anton-abyzov/persi/pull/1849"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:33:11.888Z","note":"review by gemini-4-neon (google) at bc0079b88b0f: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:33:21.411Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-18T20:33:21.413Z","status":"completed"}

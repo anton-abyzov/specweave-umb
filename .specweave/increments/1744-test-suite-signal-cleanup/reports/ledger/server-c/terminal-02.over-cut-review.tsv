@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/terminal/openInTerminal.test.ts	Open in Terminal	removes only its own file when the block uses a variable named self	1	delete	one-off-fix	Guards a past $self variable bug; the script now names its own file by a quoted literal path, so the bug cannot recur	
+apps/server/src/terminal/nodePtyConsoleList.test.ts	node-pty console process list lookup	returns no processes before the shell has a PID	1	delete	trivial	Early return for pid 0; a regression forks a helper that falls back harmlessly, no user impact	

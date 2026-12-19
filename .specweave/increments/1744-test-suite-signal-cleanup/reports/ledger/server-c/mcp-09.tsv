@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/mcp/workGrantAccess.test.ts	grant refusals point at Settings > Machines	names the Machines panel for projects and sign-ins	1	trim	copy-style	Drop lines 571-572 (Settings path wording); keep the four Exit.isFailure refusals in messageOf, the only unit guard of assertProjectInGrant/AccountInGrant	
+apps/server/src/mcp/toolkits/specweave/realCli.test.ts		claim, re-claim, block and release with the real CLI touch no Git state (1497)	1	keep-unsure		Only guard that ledger writes make no commit or push; skipped where no specweave CLI is installed and no CI job sets SPECWEAVE_REAL_CLI	

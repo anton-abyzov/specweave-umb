@@ -1,0 +1,7 @@
+scripts/resolve-nightly-release.test.ts		preserves the GITHUB_OUTPUT configuration cause	1	delete	tooling	Release helper error-cause plumbing; a failure shows at once in the nightly workflow	
+scripts/resolve-nightly-release.test.ts	readDesktopBaseVersion	preserves desktop package read context and its platform cause	1	delete	tooling	Release helper error-cause plumbing; missing package.json fails the nightly run at once	
+scripts/resolve-nightly-release.test.ts	readDesktopBaseVersion	preserves desktop package decode context and its schema cause	1	delete	tooling	Release helper error-cause plumbing; bad package.json fails the nightly run at once	
+scripts/resolve-previous-release-tag.test.ts		preserves git tag spawn context and the exact platform cause	1	delete	tooling	Release helper error-cause plumbing; git spawn failure shows at once in the workflow	
+scripts/resolve-previous-release-tag.test.ts		distinguishes stdout and stderr read failures	1	delete	tooling	Release helper error-cause plumbing for a rare stream read failure	
+scripts/resolve-previous-release-tag.test.ts		reports git tag non-zero exits without manufacturing a cause	1	delete	tooling	Release helper error-field shape; non-zero git exit fails the workflow at once	
+scripts/resolve-previous-release-tag.test.ts		preserves the GITHUB_OUTPUT append path and exact cause	1	delete	tooling	Release helper error-cause plumbing; failed output write fails the workflow at once	

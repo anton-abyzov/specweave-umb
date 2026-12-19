@@ -1,0 +1,11 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/access/privacyAccess.test.ts	resolveAgentHost	finds the outermost bundle only	1	delete	duplicate	Nested Helper.app to outer bundle and the no-bundle case are asserted via resolveAgentHost	names the app when the service runs inside SpecWithCode.app
+apps/server/src/access/privacyAccess.test.ts	checkPrivacyAccess	tries the next folder when one probe fails	1	delete	duplicate	failed and missing take the same continue branch	falls back to the next protected folder when one is missing
+apps/server/src/assets/AttachmentUpload.test.ts	AttachmentUpload	accepts unexpired image upload tokens issued before file support	1	delete	stale	Legacy upload tokens live 10 minutes; any issued before file support expired long ago	
+apps/server/src/access/accessGate.test.ts	accessTitle	names apps with Use and devices with Control	1	delete	copy-style	Card title wording; nothing compares it	
+apps/server/src/access/accessGate.test.ts	appSubject cache	looks an app up once per ten minutes, by name ignoring case	1	delete	heuristic	Ten-minute lookup cache only saves a desktop round trip; a miss costs one extra lookup	
+apps/server/src/access/accessGate.test.ts	appSubject cache	does not remember a failed lookup	1	delete	heuristic	Cache detail of a display lookup; a wrong cache entry only changes the card label for ten minutes	
+apps/server/src/access/accessGate.test.ts	accessRefusal	tells the agent not to retry after a denial	1	delete	copy-style	Asserts wording of the agent-facing refusal text	
+apps/server/src/assets/AssetAccess.test.ts	AssetAccess	serves document attachments inline when a viewer requests it	1	delete	duplicate	Same inlinePreviewMimeTypeForExtension branch as the audio inline case	serves audio previews with their stored format and keeps saving explicit
+apps/server/src/background/BackgroundPolicy.test.ts	BackgroundPolicy	host suspension disables scoped and opportunistic work	1	delete	duplicate	Same isHostConstrained branch and same assertions as the low power case	host low power mode disables opportunistic work without dropping scoped demand
+apps/server/src/assets/NativeAppIconResolver.test.ts		*	1	delete	exotic-edge	Only case: Spotlight wildcard escaping and miss cache for app icons; a miss shows a generic glyph	

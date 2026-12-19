@@ -1,0 +1,1 @@
+apps/web/src/environments/primary/bootstrap.test.ts	environmentBootstrap	uses https descriptor urls when the primary environment uses wss	1	delete	duplicate	Both env vars set is covered by the single-var derive cases and descriptor resolution	derives the websocket url when only VITE_HTTP_URL is configured

@@ -1,0 +1,1 @@
+apps/web/src/components/files/useFileSaveCoordinator.test.tsx	file-save React lifecycle	persists rendered Markdown task changes after StrictMode setup replay	1	delete	duplicate	same write path as the editor model case; task toggle text is covered by filePreviewMode tests	persists editor model changes after StrictMode setup replay

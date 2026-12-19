@@ -1,0 +1,1 @@
+33-components-office	apps/web/src/components/office/sheetKeyboard.test.ts	edits, types and clears	Only test of typing-to-edit, Backspace clear, Shift+Tab and the Cmd+C passthrough (null) branches in sheetKeyAction; a regression swallows copy or breaks cell typing

@@ -1,0 +1,2 @@
+apps/web/src/studio/threadResolveAccess.test.ts	threadResolveBlockedReason	never shows a machine's raw ID	1	delete	copy-style	wording fallback for the machine label; same branches as the named-reason cases above	threadResolveAccess.test.ts::threadResolveBlockedReason::names what stops the resolve
+apps/web/src/studio/threadTitles.test.ts	threadRenameBlockedReason	never shows a machine's raw ID	1	delete	copy-style	wording fallback for the machine label; same branches as the names-what-stops case	threadTitles.test.ts::threadRenameBlockedReason::names what stops the rename

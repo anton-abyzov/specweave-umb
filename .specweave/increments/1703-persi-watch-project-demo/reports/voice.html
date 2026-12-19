@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persi · Speaking study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;color:#f5ece6;background:radial-gradient(ellipse at 25% 0%,#4c3744,transparent 60%),#201e2d;font:16px system-ui,sans-serif}
+main{width:min(90vw,720px);padding:28px 0}header,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:16px;border-bottom:1px solid #ffffff35}header strong{font:italic 36px Georgia,serif}small{color:#d7c8d3}svg{display:block;width:100%;height:auto}h1{font:normal clamp(32px,6vw,54px) Georgia,serif;margin:0}footer{border-top:1px solid #ffffff35;padding:18px 0}.controls{justify-content:flex-start}button,label{border:1px solid #ffffff50;border-radius:30px;padding:9px 15px;background:transparent;color:inherit;font:inherit;cursor:pointer}input{max-width:100%}label:focus-within,button:focus-visible{outline:2px solid #d6e8ff}.file{position:absolute;width:1px;height:1px;opacity:0}audio{display:block;width:100%;margin-top:15px}audio[hidden]{display:none}.clean header,.clean footer,.clean audio,.clean .controls{display:none}.clean main{width:min(100vw,120svh);padding:0}.clean{background:transparent}
+</style><main>
+<header><strong>Persi</strong><small>Speaking motion study</small></header>
+<svg viewBox="0 0 640 370" aria-label="Two folded ribbons open and settle to the voice" role="img">
+<defs><linearGradient id="warm"><stop stop-color="#9c608b"/><stop offset=".45" stop-color="#ffad91"/><stop offset="1" stop-color="#ffe4ba"/></linearGradient><linearGradient id="cool"><stop stop-color="#797bbf"/><stop offset=".48" stop-color="#c3acff"/><stop offset="1" stop-color="#f0d5f9"/></linearGradient></defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" id="folds"></g></svg>
+<footer><h1 id="state">Speaking</h1><small id="source">Silent rhythm preview</small></footer>
+<div class="controls"><button id="toggle">Pause preview</button><label>Choose reply audio<input id="file" class="file" type="file" accept="audio/*"></label><button id="clean">Graphic only</button></div>
+<audio controls hidden></audio></main>
+<script>
+const select = id => document.querySelector(id);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const player = select('audio');
+let analyser, context, samples, objectUrl, envelope = 0, running = true, elapsed = 0, previous = 0;
+const strands = [];
+for(let i=0;i<22;i++){
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('stroke', i<11?'url(#cool)':'url(#warm)');
+  path.setAttribute('stroke-width',3.2);
+  select('#folds').append(path);
+  strands.push(path);
+}
+function paint(level){
+  strands.forEach((path,i)=>{
+    const f=(i%11)/10;
+    const mirror=i<11?-1:1;
+    const bend=22+level*55;
+    const x=276+f*14, y=180+mirror*(13+f*12);
+    const endX=437-f*12, endY=180+mirror*(26+level*30+f*8);
+    path.setAttribute('d', 'M '+(190+f*4)+' '+(183+mirror*f*9)+' C 222 '+(181+mirror*(12+bend))+' 250 '+(y-mirror*7)+' '+x+' '+y+' S 322 '+(180-mirror*(bend+f*18))+' 361 '+(180-mirror*(10+f*12))+' Q 398 '+(180+mirror*(bend+f*15))+' '+endX+' '+endY);
+  });
+}
+function frame(now){
+  const dt=Math.min(0.05,(now-previous)/1000); previous=now;
+  let target=0;
+  if(objectUrl && analyser && !player.paused){
+    analyser.getFloatTimeDomainData(samples);
+    const rms=Math.sqrt(samples.reduce((sum,v)=>sum+v*v,0)/samples.length);
+    target=Math.min(1,Math.max(0,(rms-.008)*7));
+  }else if(!objectUrl && running){
+    elapsed+=dt;
+    const t=elapsed%3.4;
+    target=t<2.55?Math.abs(Math.sin(t*8.5))*(.38+.58*Math.sin(t*2)**2):0;
+  }
+  envelope+=(target-envelope)*(1-Math.exp(-dt/(target>envelope?.035:.16)));
+  paint(reduced.matches?.25:envelope);
+  requestAnimationFrame(frame);
+}
+select('#toggle').onclick=()=>{
+  running=!running;
+  select('#toggle').textContent=running?'Pause preview':'Play preview';
+  select('#state').textContent=running?'Speaking':'Paused';
+};
+select('#file').onchange=async event=>{
+  const file=event.target.files[0]; if(!file)return;
+  try{
+    if(!context){
+      context=new AudioContext();
+      analyser=context.createAnalyser(); analyser.fftSize=1024;
+      samples=new Float32Array(analyser.fftSize);
+      context.createMediaElementSource(player).connect(analyser); analyser.connect(context.destination);
+    }
+    await context.resume(); player.pause();
+    if(objectUrl)URL.revokeObjectURL(objectUrl);
+    objectUrl=URL.createObjectURL(file); player.src=objectUrl;player.hidden=false;
+    select('#toggle').hidden=true;
+    select('#source').textContent=file.name;
+    select('#state').textContent='Ready';
+    await player.play();
+  }catch{select('#state').textContent='Check audio playback';}
+};
+player.onplaying=()=>select('#state').textContent='Speaking';
+player.onpause=()=>select('#state').textContent='Paused';
+player.onended=()=>select('#state').textContent='Ready';
+select('#clean').onclick=()=>{document.body.classList.add('clean');document.title='Persi · Graphic only (Escape to return)';};
+addEventListener('keydown',event=>{if(event.key==='Escape'){document.body.classList.remove('clean');document.title='Persi · Speaking study';}});
+requestAnimationFrame(frame);
+</script></html>

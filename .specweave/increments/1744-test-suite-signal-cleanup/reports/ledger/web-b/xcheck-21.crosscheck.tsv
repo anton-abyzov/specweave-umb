@@ -1,0 +1,2 @@
+104-studio	apps/web/src/studio/projectUsageInsights.test.ts	names the ACP instance %s as %s (1/row4, acpRegistry_devin)	Not same branch as gemini: devin is absent from ACP_AGENTS in projectUsageModel.ts, so it alone exercises the prefix-strip fallback in cliOfDriver; usage grouping.
+105-studio	apps/web/src/studio/threadLocation.test.ts	names both machines once execution moved	Twin (fenced) is a different branch; only this test covers running+moved description and moved flag used by threadMachineFilter; handoff area, would need over-cut review.

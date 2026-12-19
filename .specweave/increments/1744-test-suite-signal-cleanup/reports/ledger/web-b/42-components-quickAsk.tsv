@@ -1,0 +1,1 @@
+apps/web/src/components/quickAsk/quickAsk.logic.test.ts	resolveQuickAskStart	starts a plain chat when asked, with no word about the assistant	1	delete	duplicate	same wantsAssistant=false chat branch as the assistant-turned-off case	falls back to a plain chat when the assistant is turned off

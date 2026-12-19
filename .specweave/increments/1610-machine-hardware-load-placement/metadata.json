@@ -1,0 +1,15 @@
+{
+  "id": "1610-machine-hardware-load-placement",
+  "status": "completed",
+  "type": "feature",
+  "created": "2026-12-03T12:00:00Z",
+  "lastActivity": "2026-12-04T01:30:05.864Z",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "updated": "2026-12-04T01:30:05.864Z",
+  "externalLinks": {},
+  "priority": "medium",
+  "readyForReviewAt": "2026-12-04T01:30:05.863Z",
+  "approvedAt": "2026-12-04T01:30:05.864Z"
+}

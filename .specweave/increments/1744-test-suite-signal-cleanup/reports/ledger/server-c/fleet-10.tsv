@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/fleet/repositorySync.test.ts		reports a malformed Git pointer and broken metadata kept under a worktrees folder	1	keep-unsure	exotic-edge	Rare broken-metadata layouts, but the only guard that a separate git dir under a worktrees folder is not skipped as a linked worktree	
+apps/server/src/fleet/remoteWorkerMatching.test.ts	grantMachineStatus	maps grant states and problems	1	keep-unsure	trivial	Status switch for agents; kept because a wrong ready/needs_grant mapping misroutes remote launches	

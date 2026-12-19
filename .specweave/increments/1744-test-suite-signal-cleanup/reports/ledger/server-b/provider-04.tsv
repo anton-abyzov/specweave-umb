@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/provider/Drivers/CodexHomeLayout.test.ts	CodexHomeLayout > materializeCodexShadowHome	rejects shadow homes that point at the shared home	1	trim	copy-style	Drop the exact error.message assertion at lines 404-406; keep the error class and field checks.	
+apps/server/src/provider/Drivers/CodexHomeLayout.test.ts	CodexHomeLayout > materializeCodexShadowHome	rejects shared entries that already exist in the shadow home as real files	1	trim	copy-style	Drop the exact error.message assertion at lines 437-439; keep the error class and field checks.	

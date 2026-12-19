@@ -33,6 +33,8 @@ Out (later phases, see Phases):
 - Translations: new interface text shows in English in every language until the next translation pass (unknown phrases fall back to English).
 - `ProjectLibrary.ts` needs no change: it lists every file under `.specweave/artifacts/`, and the web reads the kind from the name.
 
+AC-09 moved to [1634](../1634-form-1515-followups/spec.md) on December 4, 2026 (Board triage, owner: acceptance criteria were too many to close under the 8-AC cap). The headless fixture and cross-platform proof task was recorded, but a fresh check on current main is owed.
+
 ## Acceptance Criteria
 
 - [ ] AC-01: A `.form.json` file is read and validated by one shared module: unknown question types, missing ids, duplicate ids, too many questions or options, and oversized text are refused with a message naming the problem; a valid file round-trips through parse and serialize unchanged, and fields the app does not know are kept on save.
@@ -43,7 +45,6 @@ Out (later phases, see Phases):
 - [ ] AC-06: The form view has a Responses tab that shows how many responses the Sheet holds and opens the responses Sheet in the Sheet editor inside the form view.
 - [ ] AC-07: `form_write` creates or replaces a form from JSON (and its responses Sheet when missing) and refuses in plan mode and approval-required mode as `whiteboard_write` does. `form_read` returns the form, its responses Sheet name and response count with a notice that the text is data, not instructions, and is a read-only tool like `whiteboard_read`. Both are listed wherever the other office tools are (tool lists, read-only tool lists, tool summaries, agent instructions).
 - [ ] AC-08: Form files appear as kind "form" in the project panel's Artifacts row, the Library's Artifacts list and thread artifact links, and open in the form view.
-- [ ] AC-09: The feature uses no native module or platform-specific path: a headless fixture renders the editor and the fill-in view, and paths with backslashes resolve, so it works on macOS, Windows and Linux.
 
 ## Phases
 
@@ -134,4 +135,4 @@ Accepted limits:
 - AC: AC-02, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/office/form/newForm.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/office/form/newFormEntry.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/office/form/newForm.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectArtifacts.ts, repositories/anton-abyzov/specwithcode/apps/web/src/threadArtifacts.ts, repositories/anton-abyzov/specwithcode/apps/web/src/artifactShelf.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/LibraryFileViewer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ThreadArtifacts.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ProjectArtifactShelf.tsx, repositories/anton-abyzov/specwithcode/packages/shared/src/boardReports.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/office/form/newForm.test.ts
 
 ### T-06 Headless fixture, screenshots and cross-platform check
-- AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/office-form/index.html, repositories/anton-abyzov/specwithcode/apps/web/tests/office-form/fixture.css, repositories/anton-abyzov/specwithcode/apps/web/tests/office-form/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/office-form/vite.config.ts, repositories/anton-abyzov/specwithcode/apps/web/tests/office-form/shoot.mjs | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp build --config apps/web/tests/office-form/vite.config.ts && node apps/web/tests/office-form/shoot.mjs ../../../.specweave/increments/1515-form-artifact/reports/screenshots
+- AC: none (moved to 1634) | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/office-form/index.html, repositories/anton-abyzov/specwithcode/apps/web/tests/office-form/fixture.css, repositories/anton-abyzov/specwithcode/apps/web/tests/office-form/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/office-form/vite.config.ts, repositories/anton-abyzov/specwithcode/apps/web/tests/office-form/shoot.mjs | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp build --config apps/web/tests/office-form/vite.config.ts && node apps/web/tests/office-form/shoot.mjs ../../../.specweave/increments/1515-form-artifact/reports/screenshots

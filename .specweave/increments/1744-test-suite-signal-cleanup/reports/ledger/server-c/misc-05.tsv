@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/integrations/google/GmailSendApproval.test.ts		joins adjacent folded and mixed RFC2047 words without inventing spaces	1	keep-unsure	exotic-edge	long non-ASCII subjects split into several encoded words routinely; approval preview subject must read right	

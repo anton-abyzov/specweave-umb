@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/ProjectCommands.names.test.ts	unique project names	refuses a name another project has, whatever its case	1	trim	copy-style	Drop line 70 (asserts error message wording); keep tag and encode/decode round-trip	
+apps/server/src/orchestration-v2/ProjectCommands.names.test.ts	unique project names	refuses a new name over 120 characters but keeps a long current one	1	trim	copy-style	Drop line 80 (asserts error message wording); keep tag and payload checks	

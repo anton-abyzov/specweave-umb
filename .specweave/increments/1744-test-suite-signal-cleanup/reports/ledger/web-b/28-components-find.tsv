@@ -1,0 +1,2 @@
+apps/web/src/components/find/conversationFind.logic.test.ts	findCountLabel	reads like a browser find bar	1	delete	copy-style	Asserts find-bar wording; no data or state feeds a command	
+apps/web/src/components/find/conversationFind.logic.test.ts	collectFindRanges	returns nothing for a blank query	1	delete	duplicate	Blank-query branch is also covered by findTextOffsets empty-query and textMatchesQuery blank cases	apps/web/src/components/find/conversationFind.logic.test.ts::findTextOffsets::returns nothing for an empty query or one longer than the text

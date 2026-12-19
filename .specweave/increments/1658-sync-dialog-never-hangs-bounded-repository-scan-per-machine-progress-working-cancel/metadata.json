@@ -1,0 +1,18 @@
+{
+  "id": "1658-sync-dialog-never-hangs-bounded-repository-scan-per-machine-progress-working-cancel",
+  "uuid": "cc188528-860c-4691-903c-04237e104146",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-11-24T18:22:48.511Z",
+  "updated": "2026-12-05T23:02:15.518Z",
+  "lastActivity": "2026-12-05T23:02:15.518Z",
+  "title": "Sync dialog never hangs: bounded repository scan, per-machine progress, working Cancel",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T23:02:15.515Z",
+  "approvedAt": "2026-12-05T23:02:15.518Z"
+}

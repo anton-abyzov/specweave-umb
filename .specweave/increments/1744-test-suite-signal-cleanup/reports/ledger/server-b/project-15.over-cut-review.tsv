@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/personalLinkSnapshot.test.ts	makePersonalLinkSnapshotter	waits a minute after a failure, doubling, at most an hour	1	delete	duplicate	Same doubling and one-hour cap is driven through the snapshotter in 2289, which waits 1 then 2 minutes and caps at SNAPSHOT_RETRY_MAX_MS	fails at once with the last reason until the wait is over, then tries again
+apps/server/src/project/personalShareDecision.test.ts	waitDetailText	names the starter command, and notes an ignored start flag	1	delete	copy-style	Asserts wording of wait hints (command name, no dash or Studio); no decision depends on the text	

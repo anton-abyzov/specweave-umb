@@ -1,0 +1,8 @@
+{ canEdit: true, embedded: false, populated: false, shown: true }
+{ canEdit: true, embedded: false, populated: true, shown: true }
+{ canEdit: true, embedded: true, populated: false, shown: false }
+{ canEdit: true, embedded: true, populated: true, shown: false }
+{ canEdit: false, embedded: false, populated: false, shown: false }
+{ canEdit: false, embedded: false, populated: true, shown: false }
+{ canEdit: false, embedded: true, populated: false, shown: false }
+{ canEdit: false, embedded: true, populated: true, shown: false }

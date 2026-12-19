@@ -1,0 +1,2 @@
+apps/web/src/components/studio/shell/HostLimitsCompact.test.tsx	HostLimitsCompactView	marks this machine and the project, and opens the coordinator's account in full	1	delete	copy-style	Marks and labels of the machine row; the status and window cases cover the logic.	
+apps/web/src/components/studio/shell/BoardThreads.test.tsx	useBoardThreads	stays on one machine's quiet look and passes on that the read has not answered	1	delete	mock-mirror	Mirrors the read-not-answered flag the hook passes on; the stuck and paging cases cover the logic.	

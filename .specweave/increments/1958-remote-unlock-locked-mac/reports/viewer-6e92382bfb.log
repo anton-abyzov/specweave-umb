@@ -1,0 +1,18 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <verification copy>
+
+(node:97532) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:97527) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  57 passed (57)
+      Tests  757 passed (757)
+   Start at  01:04:02
+   Duration  15.04s (import 42%, tests 33%, transform 21%, environment 3%, setup 1%)
+
+Type checking 1 packages, 1 at a time; logs in <checks output>/type-viewer-6e92382bfb
+PACKAGE                            EXIT  DIAGS   NEW  RESULT
+apps/web                              0      0     0  pass
+Typecheck gate: 1 packages, 0 new diagnostics, passed

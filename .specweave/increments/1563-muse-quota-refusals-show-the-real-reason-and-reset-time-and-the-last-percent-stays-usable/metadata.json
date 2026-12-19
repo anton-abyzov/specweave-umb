@@ -1,15 +1,18 @@
 {
   "id": "1563-muse-quota-refusals-show-the-real-reason-and-reset-time-and-the-last-percent-stays-usable",
   "uuid": "4d8d3cac-dfad-4553-a4a3-f7eac3cc13f1",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-28T23:52:42.205Z",
-  "updated": "2026-11-29T00:00:42.989Z",
-  "lastActivity": "2026-11-29T00:00:42.989Z",
+  "updated": "2026-12-01T17:32:08.171Z",
+  "lastActivity": "2026-12-01T17:32:08.171Z",
   "title": "Muse quota refusals show the real reason and reset time, and the last percent stays usable",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "closeReason": "App PR 1056 merged with green CI and the closing Sol review ships the Muse quota handling.",
+  "readyForReviewAt": "2026-12-01T17:32:08.170Z",
+  "approvedAt": "2026-12-01T17:32:08.171Z"
 }

@@ -1,0 +1,18 @@
+{
+  "id": "1702-voice-thread-project-search",
+  "uuid": "4dbd9fa0-b729-43f3-a4e8-594447b23ad0",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-07T18:36:50.797Z",
+  "updated": "2026-12-07T22:52:05.142Z",
+  "lastActivity": "2026-12-07T22:52:05.142Z",
+  "title": "Voice search for threads and projects",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-07T22:52:05.138Z",
+  "approvedAt": "2026-12-07T22:52:05.142Z"
+}

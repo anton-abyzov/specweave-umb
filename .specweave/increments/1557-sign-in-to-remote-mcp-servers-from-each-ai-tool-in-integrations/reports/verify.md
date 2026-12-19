@@ -1,11 +1,11 @@
 # Verify — 1557-sign-in-to-remote-mcp-servers-from-each-ai-tool-in-integrations
 
-PASS · 2026-11-29T03:23:44.798Z · commands from config testing.commands
+PASS · 2026-12-01T19:50:50.118Z · commands from config testing.commands
 
 ## Commands
 
 - Working directory: . (config testing.commands)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (13s)
+### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (11s)
 
 ```
 test_absent_and_idempotent (__main__.SafetyTests.test_absent_and_idempotent) ... ok
@@ -23,18 +23,18 @@ test_unpushed_commit_preserved (__main__.SafetyTests.test_unpushed_commit_preser
 test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests.test_unsafe_paths_urls_and_symlinks) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 13.142s
+Ran 13 tests in 10.611s
 
 OK
 ```
 
 - Working directory: . (config testing.commands)
-### `python3 -m unittest discover -s tests -p test_handoff_evidence.py` → exit 0 (1s)
+### `python3 -m unittest discover -s tests -p test_handoff_evidence.py` → exit 0 (0s)
 
 ```
 ..............................................
 ----------------------------------------------------------------------
-Ran 46 tests in 0.585s
+Ran 46 tests in 0.304s
 
 OK
 ```
@@ -45,62 +45,62 @@ OK
 ```
 .................
 ----------------------------------------------------------------------
-Ran 17 tests in 0.142s
+Ran 17 tests in 0.095s
 
 OK
 recorded
 ```
 
 - Working directory: repositories/anton-abyzov/specwithcode (config testing.ownerCommands)
-### `npm run verify:pr -- --jobs 1 --no-server` → exit 0 (1094s)
+### `npm run verify:pr -- --jobs 1 --no-server` → exit 0 (806s)
 
 ```
 
 > verify:pr
 > bash scripts/studio-verify/pr-gate.sh --jobs 1 --no-server
 
-PR gate: HEAD 38b48cc3e against origin/main (merge base 38b48cc3e); logs in /var/folders/js/x0hbrvjj2rl7hsgjy5955_r40000gn/T//studio-pr-gate.5I9REN
+PR gate: HEAD 38b48cc3e against origin/main (merge base 38b48cc3e); logs in /var/folders/js/x0hbrvjj2rl7hsgjy5955_r40000gn/T//studio-pr-gate.E4xHQ2
 Stage 1: 18 jobs, 1 at a time
 STAGE 1                                      RESULT     SECS
-contrast                                     pass          6
-typecheck                                    pass         41
-fleet                                        pass        446
-apps/chrome-extension                        pass          2
-apps/desktop                                 pass         28
-apps/marketing                               pass          1
-apps/mobile                                  pass         52
-apps/web                                     pass        407
-infra/relay                                  pass         21
+contrast                                     pass          4
+typecheck                                    pass         48
+fleet                                        pass        236
+apps/chrome-extension                        pass          1
+apps/desktop                                 pass         20
+apps/marketing                               pass          0
+apps/mobile                                  pass         17
+apps/web                                     pass        374
+infra/relay                                  pass         19
 oxlint-plugin-studio                         pass         11
 packages/client-runtime                      pass         16
 packages/contracts                           pass          5
-packages/effect-acp                          pass          3
+packages/effect-acp                          pass          4
 packages/effect-codex-app-server             pass          1
-packages/shared                              pass         13
+packages/shared                              pass         14
 packages/ssh                                 pass          8
-packages/tailscale                           pass          1
-scripts                                      pass         31
+packages/tailscale                           pass          0
+scripts                                      pass         25
 Stage 2: not run here (--no-server); the server suite runs in jobs of its own
-PR gate: stage 1 passed, server passed, 1094s
+PR gate: stage 1 passed, server passed, 805s
 ```
 
 - Working directory: repositories/anton-abyzov/specwithcode (config testing.ownerCommands)
-### `npm run test:server:sharded -- --shards 6 --out "$(mktemp -d)"` → exit 0 (1120s)
+### `npm run test:server:sharded -- --shards 6 --out "$(mktemp -d)"` → exit 0 (1116s)
 
 ```
 
 > test:server:sharded
-> node scripts/release/test-sharded.mjs --shards 6 --out /var/folders/js/x0hbrvjj2rl7hsgjy5955_r40000gn/T/tmp.lH0hdvAKFU
+> node scripts/release/test-sharded.mjs --shards 6 --out /var/folders/js/x0hbrvjj2rl7hsgjy5955_r40000gn/T/tmp.lAC26i4Xjf
 
-Running the server suite as 6 shards; logs in /var/folders/js/x0hbrvjj2rl7hsgjy5955_r40000gn/T/tmp.lH0hdvAKFU
+Running the server suite as 6 shards; logs in /var/folders/js/x0hbrvjj2rl7hsgjy5955_r40000gn/T/tmp.lAC26i4Xjf
 SHARD  EXIT  SECONDS  FILES  TESTS  FAILED
-1      0       705.2    243    3203        0
-2      0       848.9    257    3906        0
-3      0         976    259    3351        0
-4      0       696.9    258    3288        0
-5      0      1119.5    259    4089        0
-6      0       765.2    260    3351        0
-Server shards: passed in 1119.5s
+1      0       595.7    243    3203        0
+2      0       810.2    257    3906        0
+3      0       827.9    259    3351        0
+4      0       603.1    258    3288        0
+5      0      1115.9    259    4089        0
+6      0       673.7    260    3351        0
+Server shards: passed in 1115.9s
 ```
 
 ## Acceptance criteria

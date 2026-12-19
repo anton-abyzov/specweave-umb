@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/htmlRender/HtmlRender.test.ts	HtmlRender	stops waiting for a stage page as soon as it shows its error	1	fix		Wall-clock delta assertion at line 646 (elapsed < 30 s); drop it, the console-message assertion at 647 already proves the error branch	

@@ -1,0 +1,13 @@
+{
+  "id": "1921-update-readiness-delay",
+  "uuid": "7599f14a-c863-4a2f-bd9b-636e0ec13414",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T00:34:54.873Z",
+  "updated": "2026-12-18T00:57:13.165Z",
+  "lastActivity": "2026-12-18T00:57:13.165Z",
+  "title": "Prevent prolonged update readiness checks after a service restart",
+  "project": "specweave-umb",
+  "kind": "fix"
+}

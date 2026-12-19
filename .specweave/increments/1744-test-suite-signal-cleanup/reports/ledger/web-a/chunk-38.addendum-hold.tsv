@@ -1,0 +1,2 @@
+apps/web/src/components/studio/ProjectFolderChange.test.ts	folder check summaries	recommends a workspace for the new folder without choosing it	1	delete	duplicate	Recommendation is computed in lib/folderLayoutGuidance, which has its own test; this checks wording only.	apps/web/src/lib/folderLayoutGuidance.test.ts
+apps/web/src/components/studio/ProjectFolderCopies.test.tsx		shows Folder missing with Relink for a connected machine, and stays silent offline	1	delete	copy-style	Label and button text for a missing folder.	

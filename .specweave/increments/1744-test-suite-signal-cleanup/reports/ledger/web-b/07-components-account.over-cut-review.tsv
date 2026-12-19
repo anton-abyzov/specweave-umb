@@ -1,0 +1,5 @@
+apps/web/src/components/account/accountMenuModel.test.ts	accountMenuPresentation	shows only the machine when the build has no Connect	1	delete	trivial	Static return for the unavailable case, no branch	
+apps/web/src/components/account/accountMenuModel.test.ts	accountMenuPresentation	says it is checking while Clerk starts	1	delete	copy-style	Header wording while Clerk loads	
+apps/web/src/components/account/accountMenuModel.test.ts	accountMenuPresentation	says so and offers a reload when Clerk did not start	1	delete	copy-style	Label and hint wording; the linked hint branch is text only	
+apps/web/src/components/account/accountMenuModel.test.ts	accountMenuPresentation	offers an optional sign-in on a machine with no account	1	delete	copy-style	Sign-in label and hint wording only	
+apps/web/src/components/account/accountMenuModel.test.ts	accountMenuPresentation	says a linked machine is already on Connect	1	delete	copy-style	Sign-in label and hint wording only; cutsOff and sessionEndsIn tests keep the real branches	

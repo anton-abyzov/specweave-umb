@@ -1,0 +1,11 @@
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-17T19:03:49.342Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T19:03:49.345Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T19:17:04.074Z","evidence":"Commit 2bc1f31 pushed to PR #49 (anton-abyzov/persi-site); persi checks run passed: next typegen, eslint, tsc --noEmit, vitest 17/17 files 371/371 tests, next build 194/194 pages.\nHEAD 529a04e97"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T19:17:14.528Z"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:18:52.649Z","note":"review by gpt-6.3-astra (openai) at 2bc1f3127a54: ship · reports/reviews/review-gpt-6.3-astra-1.md"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T19:22:13.592Z","evidence":"Cross-family review verdict ship (GPT-6.3 Astra, review-gpt-6.3-astra-1.md); PR #49 CI/build green and squash-merged to main (ff98f82); deployed to Vercel prod https://persi.dev (CFwa4iD5wEXDHECooD89vzYwtbCk); live curl checks PASS on /, /about/, /de/, /ja/about/, /sitemap.xml (123 URLs, 65 dated 2026-12-17); IndexNow HTTP 200 for 123 URLs (evidence: live-verify-after.txt, indexnow.txt).\nHEAD 3a104cd82"}
+{"t":"T-03","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T19:22:25.248Z"}
+{"t":"T-03","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T19:23:26.419Z","evidence":"Saved full Persi report via studio_report_save at /Users/anton/Projects/github/specweave-umb/.specweave/increments/1911-persi-slash-search/reports/2026-12-17-persi-per-si-search-diagnosis-e8834f-c06671.md covering December 17, 2026 live SERPs, punctuation diagnosis, crawl/index audit, off-site entity gaps, M5 owner steps, shipped PR #49 receipts, and separate paid-search options held pending owner approval.\nHEAD 3fdb0d491"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:26:21.816Z","note":"review by gpt-6.3-astra (openai) at ff98f8214a7d: ship · reports/reviews/review-gpt-6.3-astra-2.md"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-17T19:26:43.752Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-17T19:26:43.759Z","status":"completed"}

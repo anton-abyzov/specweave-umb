@@ -1,0 +1,18 @@
+{
+  "id": "1669-google-access-permission-clarity",
+  "uuid": "e21a71c2-bc95-4d79-b46c-09715e0eba26",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T21:55:07.913Z",
+  "updated": "2026-12-06T04:12:49.620Z",
+  "lastActivity": "2026-12-06T04:12:49.620Z",
+  "title": "Redesign Google account settings and permission clarity",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-06T04:12:49.618Z",
+  "approvedAt": "2026-12-06T04:12:49.620Z"
+}

@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/pullRequest/PullRequestService.test.ts		hands the host's own candidate list back, and asks for it with the change request	1	delete	mock-mirror	Only allow-path of reviewerCandidates behind viewerPermissionsOf; body just echoes the provider list and number passed in	

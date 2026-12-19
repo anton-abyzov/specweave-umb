@@ -1,0 +1,20 @@
+{
+  "id": "1857-first-project-editor-discovery",
+  "uuid": "58868e92-56e2-4744-be0c-adc24e789dfc",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-14T10:43:06.433Z",
+  "updated": "2026-12-14T11:30:04.304Z",
+  "lastActivity": "2026-12-14T11:30:04.304Z",
+  "title": "Open the first project without waiting for installed editors",
+  "project": "specweave-umb",
+  "parent": "1855-responsive-local-navigation",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-14T11:30:04.303Z",
+  "approvedAt": "2026-12-14T11:30:04.304Z"
+}

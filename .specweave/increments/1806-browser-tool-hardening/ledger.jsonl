@@ -1,0 +1,17 @@
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T21:48:38.176Z","note":"review by claude-opus-5-5 (claude) at db28b42ce4a9: fix first · reports/reviews/review-claude-opus-5-5-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T22:16:40.391Z","note":"review by claude-opus-5-5 (claude) at 295cb8675617: ship · reports/reviews/review-claude-opus-5-5-3.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:27.166Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:27.167Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:27.168Z","evidence":"db28b42ce,295cb8675; previewEgressProxy + PreviewDestinationGuard + real Chromium tests (7/7) + desktop BrowserSession tests (3450/3450)\nHEAD 53cc67f83"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:28.905Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:28.906Z","evidence":"db28b42ce,295cb8675; chrome_upload protected-path guard with symlink resolution and O_NOFOLLOW|O_NONBLOCK open check\nHEAD 53cc67f83"}
+{"t":"T-03","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:30.933Z"}
+{"t":"T-03","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:30.934Z","evidence":"db28b42ce,295cb8675; reports/thread-mode-audit.md + Orchestrator/continueHere/update_scheduled_task fixes and tests\nHEAD 53cc67f83"}
+{"t":"T-04","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:33.259Z"}
+{"t":"T-04","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-11T22:18:33.260Z","evidence":"db28b42ce,295cb8675; cloud-delete card hold for chrome_press, chrome_type(submit), chrome_evaluate locally and over chrome_peer + real Chromium tests (5/5)\nHEAD 53cc67f83"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T22:58:42.400Z","note":"session 8fdc195e-452a-401f-8f5a-c5ac81e49b0a","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T22:58:42.402Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T22:58:42.403Z","evidence":"GH_TOKEN=\"$(gh auth token --user anton-abyzov)\" gh pr view 1574 --repo anton-abyzov/specwithcode --json state,mergeCommit → exit 0\nlog: .specweave/increments/1806-browser-tool-hardening/reports/task-T-05.txt\n{\"mergeCommit\":{\"oid\":\"210cbd2d0284e87c8d8eaab25e294b7c4c533724\"},\"state\":\"MERGED\"}\nHEAD 0f33a6e97","link":"https://github.com/anton-abyzov/specwithcode/pull/1574","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T23:21:55.432Z","note":"review by claude-opus-5-5 (claude) at f11f664cc7b4: ship · reports/reviews/review-claude-opus-5-5-4.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T23:21:56.324Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T23:21:56.326Z","status":"completed","model":"claude-fable-5-2[1m]"}

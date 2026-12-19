@@ -1,0 +1,24 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+packages/shared/src/model.test.ts		keeps the Codex catalog display formatting	1	delete	copy-style	Display formatting of Codex model names	
+packages/shared/src/model.test.ts		formats a known model ID without losing its qualifiers: %s	1	delete	copy-style	Display name formatting of model slugs	
+packages/shared/src/model.test.ts	model slug normalization	preserves exact custom slugs instead of expanding provider aliases	1	delete	trivial	Pass-through of an unknown slug and a trim	
+packages/shared/src/model.test.ts	descriptor helpers	stores option selection arrays in model selections	1	delete	trivial	Constructor stores what it is given	
+packages/shared/src/model.test.ts	descriptor helpers	reads typed option selection values	1	delete	trivial	Typed getters over a selection array	
+packages/shared/src/model.test.ts	provider-reported option display	ignores reports after changing the model, instance, or option: %j	1	delete	copy-style	Display-only label for stale provider reports	
+packages/shared/src/meaningfulSearch.test.ts	meaningfulSearchTerms	stems common endings	1	delete	duplicate	Stemming is asserted end to end by the matching case	matches every form of a stemmed word
+packages/shared/src/meaningfulSearch.test.ts	matchesSearchTerms	needs most terms of a sentence	1	delete	trivial	Constant threshold table	
+packages/shared/src/modelLanes.test.ts	preference helpers	suggests topic words from a title	1	delete	copy-style	Suggested keyword chips for a title	
+packages/shared/src/modelLanes.test.ts	preference helpers	describes a rule in words	1	delete	copy-style	Wording of a rule description	
+packages/shared/src/modelOptionCarry.test.ts	carryModelOptions	does not name Claude's Thinking toggle on a model that reasons at an effort level	1	delete	copy-style	Notice wording; effort mapping is covered by the Codex Fast case	
+packages/shared/src/modelOptionCarry.test.ts	carryModelOptions	does not name a toggle left at its default on a model without it	1	delete	duplicate	Same not-reported-when-default branch	does not report switched-off toggles or default choices as lost
+packages/shared/src/modelOptionCarry.test.ts	carryModelOptions	names Effort only when the next model truly has none	1	delete	copy-style	Notice sentence wording	
+packages/shared/src/modelOptionCarry.test.ts	carryModelOptions	names other options the new model lacks by their label	1	delete	duplicate	Dropped-option naming is covered by the Copilot case	names Ultracode and Fast when moving to Copilot and maps effort to the nearest level
+packages/shared/src/modelOptionCarry.test.ts	carryModelOptions without a full catalog	names a lost option by a readable label when its descriptor is gone	1	delete	copy-style	Fallback label for a dropped option	
+packages/shared/src/modelOptionCarry.test.ts	missingCommonOptions	names what each provider lacks	1	delete	copy-style	Settings hint listing what a provider lacks	
+packages/shared/src/modelSearchIntents.test.ts	parseModelSearch	folds synonyms into one filter	1	delete	trivial	Synonym lookup table	
+packages/shared/src/modelSearchIntents.test.ts	parseModelSearch	removes one capability word from the query	1	delete	trivial	String removal of one query word	
+packages/shared/src/modelSearchIntents.test.ts	modelSizeClass	reads small and large families from the name	1	delete	duplicate	Small-model detection is exercised by the cheap capability case	cheap: small subscription models and local ones, never per token
+packages/shared/src/modelSearchIntents.test.ts	vendor aliases	names the vendor of a model family	1	delete	trivial	Vendor alias lookup table	
+packages/shared/src/modelSearchIntents.test.ts	vendor aliases	names the vendor of a provider	1	delete	trivial	Vendor alias lookup table	
+packages/shared/src/modelSearchIntents.test.ts	providerKnownToOffer	says a signed-out Cursor would list Carbon	1	delete	copy-style	Picker hint note about a signed-out provider	
+packages/shared/src/modelSearchIntents.test.ts	providerKnownToOffer	stays quiet for families it does not offer and for empty queries	1	delete	copy-style	Picker hint note stays hidden	

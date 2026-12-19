@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	AcpAdapterV2	direct Stop skips uninterruptible ACP cancel and recovers after native teardown	1	fix		Effect.sleep(250 millis) then processExists on reaped PIDs: wall-clock race under load; use waitForProcessesToExit like the poison test	
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	AcpAdapterV2	restart_active terminates native work and reloads a clean runtime	1	fix		Effect.sleep(250 millis) then processExists on reaped PIDs: wall-clock race under load; use waitForProcessesToExit	
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.toolPersistence.test.ts	AcpAdapterV2 tool update persistence	stores streamed progress a few times a second while a tool runs	1	fix		it.live with real 25 ms sleeps and 300 ms flush interval; flush count bounds (>=3, <=10) drift under load; drive with TestClock	

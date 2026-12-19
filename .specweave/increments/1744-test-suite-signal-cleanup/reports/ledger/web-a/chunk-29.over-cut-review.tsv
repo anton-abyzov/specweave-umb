@@ -1,0 +1,1 @@
+apps/web/src/components/settings/settingsPageScope.test.ts	settingsPageScope	sets Updates and Storage one machine at a time, so they never show machines that disagree	1	delete	duplicate	Same single-machine set branch as Integrations; wording half is copy.	settingsPageScope.test.ts: sets up Integrations machine by machine, except the app-window tab

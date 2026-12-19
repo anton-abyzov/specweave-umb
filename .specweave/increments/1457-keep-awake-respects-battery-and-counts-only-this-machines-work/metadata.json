@@ -1,15 +1,18 @@
 {
   "id": "1457-keep-awake-respects-battery-and-counts-only-this-machines-work",
   "uuid": "a9814499-38bb-4b2c-bf79-f0639991d4ab",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-24T06:36:20.467Z",
-  "updated": "2026-11-30T22:09:03.035Z",
-  "lastActivity": "2026-11-30T22:09:03.035Z",
+  "updated": "2026-12-13T12:20:16.639Z",
+  "lastActivity": "2026-12-13T12:20:16.639Z",
   "title": "Keep awake respects battery and counts only this machine's work",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-13T12:20:16.637Z",
+  "approvedAt": "2026-12-13T12:20:16.639Z"
 }

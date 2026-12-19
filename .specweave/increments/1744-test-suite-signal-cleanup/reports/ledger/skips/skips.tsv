@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/htmlRender/HtmlRender.test.ts	HtmlRender	screenshots the page in headless Chrome with the requested theme and every console level	1	fix	stale	Never ran in CI (no headless shell set); expected stack line 1 went stale. Regex fixed; CI now sets STUDIO_TEST_HEADLESS_SHELL	
+apps/server/src/cloudEnvironments/keychainToken.test.ts	Hetzner token in the OS keychain (1648)	stores, reads back and deletes the token in the login Keychain	1	keep-unsure		Secrets path; writes the real login Keychain, so it stays a hand-run opt-in on a Mac (STUDIO_KEYCHAIN_TEST=1)	
+apps/server/src/provider/acp/GrokAcpCliProbe.test.ts	Grok ACP CLI probe	finishes a real Grok turn and streams its answer	1	keep-unsure		Live provider turn needs a paid Grok login CI lacks; whole probe file is a T-06/T-07 lane call	
+apps/server/src/provider/muse/MuseNative.test.ts	official Muse native runtime	*	1	keep-unsure		Needs the official Muse binary CI lacks; provider runtime area, so left for lane server-b	

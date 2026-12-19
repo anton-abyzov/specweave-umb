@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/knowledge/knowledgeText.test.ts		finds headings in linear time on lines built to make a pattern backtrack	1	fix		Wall-clock bound: asserts performance.now under 1,500 ms per hostile line; ReDoS guard worth keeping, needs a step or op-count bound	
+apps/server/src/project/launchIncrement.test.ts	resolveLaunchIncrement	briefs "new" and "none" without binding anything	1	trim	copy-style	Drop lines 159-162: substring checks on brief wording; keep the resolve results for new and none	
+apps/server/src/project/memorySecretScan.test.ts	containsMemorySecret: large input	scans a long run of key characters quickly	1	fix		Wall-clock bound: asserts performance.now under 2,000 ms; ReDoS guard on secret scan worth keeping, needs a deterministic bound	

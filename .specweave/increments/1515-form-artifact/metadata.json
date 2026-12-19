@@ -1,15 +1,18 @@
 {
   "id": "1515-form-artifact",
   "uuid": "7b49efbd-fa36-41a3-a4c5-c0609d1353c2",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-28T07:13:25.199Z",
-  "updated": "2026-11-28T07:43:57.790Z",
-  "lastActivity": "2026-11-28T07:43:57.790Z",
+  "updated": "2026-12-04T17:54:29.428Z",
+  "lastActivity": "2026-12-04T17:54:29.428Z",
   "title": "Forms artifact: build and fill forms in the app, answers land in a Sheet, Google Forms import and export later",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-04T17:54:29.424Z",
+  "approvedAt": "2026-12-04T17:54:29.428Z"
 }

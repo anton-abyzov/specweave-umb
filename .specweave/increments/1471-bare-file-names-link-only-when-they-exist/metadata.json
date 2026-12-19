@@ -1,15 +1,16 @@
 {
   "id": "1471-bare-file-names-link-only-when-they-exist",
   "uuid": "04f3759f-1e5e-4e21-afe7-8c27d03e9644",
-  "status": "active",
+  "status": "paused",
   "type": "bug",
   "priority": "P1",
   "created": "2026-11-24T18:53:42.451Z",
-  "updated": "2026-11-25T02:53:49.795Z",
-  "lastActivity": "2026-11-25T02:53:49.795Z",
+  "updated": "2026-12-05T18:24:14.000Z",
+  "lastActivity": "2026-12-05T18:24:14.000Z",
   "title": "Bare file names in chat link only when the file exists",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "pauseReason": "Closing review FIX FIRST (GPT-6.2-Sol at 9e4a14f87) \u2014 needs follow-up fix PR."
 }

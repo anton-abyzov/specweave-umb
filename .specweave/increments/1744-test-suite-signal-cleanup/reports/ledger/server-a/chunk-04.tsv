@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	AcpAdapterV2	soft mid-prompt interrupt cancels in place, reuses the runtime, and tracks cancel-backgrounded work	1	fix		Polls hasPendingBackgroundWork in real time (25ms x80) racing the mock's 1200ms task_completed; slow CI misses the true window. Gate completion on a trigger.	

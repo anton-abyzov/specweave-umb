@@ -1,0 +1,5 @@
+apps/web/src/components/documents/DocumentHeader.test.tsx	the shared document header	carries the kind, the title, presence, Comments, Versions and Share, in that order	1	delete	copy-style	Static markup order and label presence, no branch.	
+apps/web/src/components/documents/DocumentHeader.test.tsx	the shared document header	draws everyone on the document in their colour, agents as agents	1	delete	copy-style	Static markup of presence dots, colour and aria label.	
+apps/web/src/components/documents/DocumentHeader.test.tsx	the shared document header	counts the participants it has no room for	1	delete	copy-style	Overflow count threshold of avatar dots is display polish.	
+apps/web/src/components/documents/DocumentHeader.test.tsx	the shared document header	keeps Comments off where the kind has none yet	1	delete	trivial	Checks a hard-coded disabled attribute on a placeholder button.	
+apps/web/src/components/documents/DocumentHeader.test.tsx	version history	says so when nothing has changed	1	delete	copy-style	Empty-state wording only.	

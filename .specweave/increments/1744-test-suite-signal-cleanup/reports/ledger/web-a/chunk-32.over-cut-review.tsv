@@ -1,0 +1,3 @@
+apps/web/src/components/studio/CapacityFleet.test.tsx		explains reset priority, the local next reset and retained account/cache affinity	1	delete	copy-style	Asserts explanatory sentences; the next-reset value is kept in the earliest-reset test.	CapacityFleet.test.tsx: shows the earliest applicable reset
+apps/web/src/components/studio/CapacityFleet.test.tsx		displays unknown credits and allowance without implying extra capacity or resetting usage	1	delete	copy-style	Asserts unknown-state label strings only.	
+apps/web/src/components/studio/CoordinatorAccessPicker.test.tsx		shows the access dial for every mode, as the thread composer does	1	delete	copy-style	Counts svg paths and data attributes of a mode icon.	

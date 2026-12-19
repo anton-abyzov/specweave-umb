@@ -1,12 +1,15 @@
 {
   "id": "1562-trend-driven-talking-head-scripts-for-specwithcode-from-trendsee-research-with-blender-3d-inserts",
   "uuid": "1cc1f4d8-5773-410c-97e3-c8169c0f8f97",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-28T23:31:24.547Z",
-  "updated": "2026-11-28T23:54:55.791Z",
-  "lastActivity": "2026-11-28T23:54:55.791Z",
+  "updated": "2026-12-05T18:25:27.800Z",
+  "lastActivity": "2026-12-05T18:25:27.800Z",
   "title": "Trend-driven talking-head scripts for SpecWithCode from Trendsee research, with Blender 3D inserts",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T18:25:27.792Z",
+  "approvedAt": "2026-12-05T18:25:27.800Z"
 }

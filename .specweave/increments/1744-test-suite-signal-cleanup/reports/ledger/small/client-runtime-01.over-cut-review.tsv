@@ -1,0 +1,1 @@
+packages/client-runtime/src/connection/errors.test.ts	mapRemoteDpopEnvironmentError	does not present a generic environment auth error as confirmed clock skew	1	delete	duplicate	Same assertion as the descriptor-vs-DPoP case: DPoP mapper adds the unknown hint	keeps relay descriptor auth failures distinct from DPoP proof failures

@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/auth/websocketSession.test.ts	sessions that end	keep token sockets open past expiry, close cookie ones, and close both on revoke	1	fix		Waits for a real 1500 ms session TTL on the live clock (line 611); races wall time under load. Drive expiry without real time.	
+apps/server/src/auth/websocketSession.test.ts	sessions that end	stop serving a client that never answers the close, then drop it	1	fix		Wall-clock delta assert isBelow(now - sentAt, 5_000) at line 708 flakes on a loaded runner; assert the drop, not elapsed time.	
+apps/server/src/auth/websocketSession.test.ts	production socket and stream routes	keep an expired token session's other sockets when one disconnects	1	fix		Real Effect.sleep 1500 ms and 500 ms (lines 899 and 905) around a 1000 ms live TTL; order depends on wall time.	

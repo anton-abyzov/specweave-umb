@@ -1,0 +1,2 @@
+packages/client-runtime/src/rpc/session.test.ts	RpcSessionFactory	closes this machine's websocket when the session scope is released	1	delete	duplicate	Same scope-release close as the remote test; thisMachine only changes heartbeat	closes the websocket when the session scope is released
+packages/client-runtime/src/relay/managedRelay.test.ts	ManagedRelayClient	preserves typed relay trace IDs on client errors	1	delete	duplicate	Trace id on a relay auth error is also asserted in the generic DPoP error test	accepts generic DPoP errors from relays without the optional reason

@@ -1,0 +1,507 @@
+file	describe_path	title	occurrence
+apps/server/src/access/accessGate.test.ts	accessRefusal	tells the agent not to retry after a denial	1
+apps/server/src/access/accessGate.test.ts	accessTitle	names apps with Use and devices with Control	1
+apps/server/src/access/accessGate.test.ts	appSubject cache	does not remember a failed lookup	1
+apps/server/src/access/accessGate.test.ts	appSubject cache	looks an app up once per ten minutes, by name ignoring case	1
+apps/server/src/access/privacyAccess.test.ts	checkPrivacyAccess	tries the next folder when one probe fails	1
+apps/server/src/access/privacyAccess.test.ts	resolveAgentHost	finds the outermost bundle only	1
+apps/server/src/assets/AssetAccess.test.ts	AssetAccess	serves document attachments inline when a viewer requests it	1
+apps/server/src/assets/AttachmentUpload.test.ts	AttachmentUpload	accepts unexpired image upload tokens issued before file support	1
+apps/server/src/assets/NativeAppIconResolver.test.ts		*	1
+apps/server/src/auth/CredentialFailureLimiter.test.ts		switching between proof and no proof shares the address ceiling	1
+apps/server/src/auth/EnvironmentAuth.test.ts	EnvironmentAuth.layer	keeps the pairing issue error as the immediate recovery failure	1
+apps/server/src/auth/EnvironmentAuthAdmin.test.ts	EnvironmentAuth administrative operations	surfaces lastConnectedAt through the listed session view	1
+apps/server/src/auth/EnvironmentAuthPolicy.test.ts	EnvironmentAuthPolicy.layer	isolates wildcard-bound web development sessions	1
+apps/server/src/auth/EnvironmentAuthPolicy.test.ts	EnvironmentAuthPolicy.layer	keeps desktop cookies port-scoped on the port a second instance lands on	1
+apps/server/src/auth/EnvironmentAuthPolicy.test.ts	EnvironmentAuthPolicy.layer	uses remote-reachable policy for non-loopback web hosts	1
+apps/server/src/auth/RpcAuthorization.away.test.ts	Away owner-only methods over the socket	lets the owner's device or session through for %s	1
+apps/server/src/auth/RpcAuthorization.personalData.test.ts	personal data stays with the machine's owner	lets the owner's own app and paired devices through to the scope check	1
+apps/server/src/auth/answerProvenance.test.ts	classifyAnswerSession, the AC-02 table	a coordinator on one-time-token, a fleet-paired tailnet window, is code	1
+apps/server/src/auth/answerProvenance.test.ts	classifyAnswerSession, the AC-02 table	a machine this one has no name for is given by its id alone	1
+apps/server/src/auth/answerProvenance.test.ts	classifyAnswerSession, the AC-02 table	the default {kind:device} principal is not a coordinator	1
+apps/server/src/auth/answerProvenance.test.ts	provenance helpers	drops blank machine names and shortens runaway ones	1
+apps/server/src/auth/answerProvenance.test.ts	provenance helpers	the contract needs presence and decodes every route	1
+apps/server/src/auth/dpop.test.ts	mapDpopReplayStoreError	reports replay conflicts as invalid credentials	1
+apps/server/src/auth/personDevice.test.ts	ownAppStanding	gives nothing for a proof that does not hold	1
+apps/server/src/auth/personDevice.test.ts	personDeviceOf	asks the list only about the session's own key	1
+apps/server/src/auth/principalIssuance.test.ts		R-E-02 delegated device approval must not create an unscoped OAuth client	1
+apps/server/src/auth/principalIssuance.test.ts		R-E-03 invitation management survives coordinator revocation	1
+apps/server/src/auth/voiceScope.test.ts	a voice:converse session	is allowed exactly the seven voice calls	1
+apps/server/src/away/AwayAccessRequest.test.ts	addRequest	reports each state to the sender	1
+apps/server/src/away/AwayPlanner.test.ts	handoffActivity: every thread a hand off can list (1390)	lists an idle thread, which the leave plan never did	1
+apps/server/src/away/AwayRunner.test.ts	AwayRunner leaving	remembers the machine a person left for, but not one a lid close chose	1
+apps/server/src/away/awayIntentRoute.test.ts	away intent route	an unreadable intent file is an error, never a cancelled intent	1
+apps/server/src/away/awaySleepBridge.test.ts		*	1
+apps/server/src/away/awaySleepRoute.session.test.ts	the Away session of a lid close an earlier release left	a lid close with no session open records none and sends nothing	1
+apps/server/src/away/awaySleepRoute.test.ts	waking after an earlier release left (D-02)	after the grace, the target still waiting: the cancel wins and nothing moved	1
+apps/server/src/away/awaySleepSession.test.ts	a lid close records a normal Away session (#4)	a thread that continued there lists its queued messages as held here (#13)	1
+apps/server/src/away/awayWakeTwoMachines.test.ts	the boot is a wake (N2)	a send-failed lid close is settled as nothing moved on start	1
+apps/server/src/bin.test.ts	ignoreOutputStreamErrors	keeps a failed log write on stdout or stderr from throwing	1
+apps/server/src/browserExtension/chromeTools.test.ts	ChromeTools > upload	refuses a file that grows after the checks, without sending past its checked size	1
+apps/server/src/browserExtension/chromeTools.test.ts	pairing	compares tokens in constant time and refuses empty ones	1
+apps/server/src/browserExtension/chromeTools.test.ts	relayRequestAllowed	accepts the extension from loopback	1
+apps/server/src/browserExtension/chromeTools.test.ts	relayRequestAllowed	refuses other machines, web pages and proxied requests	1
+apps/server/src/checkpointing/CheckpointStore.test.ts	CheckpointStore.layer > isGitRepository	returns true when a Git repository is detected	1
+apps/server/src/claudeModelOptions.test.ts	compileClaudeModelSelection	says whether the model offers Ultracode	1
+apps/server/src/cli/config.test.ts	cli config resolution	falls back to persisted observability settings when env vars are absent	1
+apps/server/src/cli/connect.test.ts		keeps a successful connection when a remote service update is pending	1
+apps/server/src/cli/fleet.test.ts	specweave-studio fleet	says how to add a machine when none is configured	1
+apps/server/src/cli/pair.test.ts	auth pairing create --base-url	prints a pair URL for %s	1/row1
+apps/server/src/cli/pair.test.ts	auth pairing create --base-url	rejects %s before issuing a token	1/row2
+apps/server/src/cli/pair.test.ts	pair base URL selection	pairs through the dev web origin when the server fronts a dev server	1
+apps/server/src/cli/pair.test.ts	specweave-studio pair	directs to specweave-studio serve or specweave-studio connect when no server is running	1
+apps/server/src/cli/percy.test.ts	percy --with	asks for the id when a name matches no machine	1
+apps/server/src/cli/percy.test.ts	percy status text	prints the service's answer as one JSON line	1
+apps/server/src/cli/percy.test.ts	percy status text	says what is missing on a machine that is off and cannot be turned on	1
+apps/server/src/cli/project.test.ts		maps declared server failures into structural project command errors	1
+apps/server/src/cli/project.test.ts		prints a folder check without changing anything	1
+apps/server/src/cli/project.test.ts	project deletion with native V2 threads	rejects unforced removal of a project with $label	1/row4
+apps/server/src/cli/project.test.ts	project lookup with unavailable workspaces	renames by ID and stored path after the directory is gone	1
+apps/server/src/cli/rules.test.ts	specweave-studio rules	companion prints both files and show names what each source cannot do	1
+apps/server/src/cli/rules.test.ts	specweave-studio rules	show prints the rules and what they cannot do	1
+apps/server/src/cli/scratch.test.ts	specweave-studio scratch prune	prints a JSON summary when there is no scratch folder	1
+apps/server/src/cli/service.test.ts		explains where the service is supported	1
+apps/server/src/cli/service.test.ts		gives a direct repair command for a stale service	1
+apps/server/src/cli/service.test.ts		keeps the manual-server fallback when background prerequisites fail	1
+apps/server/src/cli/service.test.ts		points an older service at a repair, never at npx	1
+apps/server/src/cli/service.test.ts		reports the installed service version and host paths	1
+apps/server/src/cli/service.test.ts	service commands	restart restarts the installed service	1
+apps/server/src/cli/servicePrepareUpdate.test.ts	service prepare-update input	connects to the service's /ws with the ticket and the orchestration protocol	1
+apps/server/src/cli/servicePrepareUpdate.test.ts	service prepare-update input	prints the service's answer as one JSON line	1
+apps/server/src/cli/shellLauncher.test.ts	shell launchers	leaves a quoted path that only contains this home's tree after '='	1
+apps/server/src/cli/shellLauncher.test.ts	shell launchers	passes over a FIFO named like a launcher without waiting	1
+apps/server/src/cli/theme.test.ts	specweave-studio theme	publishes an extensionless file	1
+apps/server/src/cli/theme.test.ts	specweave-studio theme	refuses a settings file that is not a JSON object	1
+apps/server/src/cli/theme.test.ts	specweave-studio theme	rejects the mobile default theme id	1
+apps/server/src/cli/theme.test.ts	specweave-studio theme	restores a non-theme destination entry when the set fails	1
+apps/server/src/cli/triagePrompt.test.ts		context file carries every path the playbook depends on	1
+apps/server/src/cli/verificationCopy.test.ts	verification copy	never lets a path that spells a port match a real port	1
+apps/server/src/cli/verificationCopy.test.ts	verification copy	preserveLegacyCustomInstallConfig rejects symlinked lockfiles and FIFOs without blocking	1
+apps/server/src/cli/workspace.test.ts	what a review found	refuses another machine's file with nothing but the file and this machine's id	1
+apps/server/src/cliAuthFormat.test.ts		formats pairing listings without exposing the secret token	1
+apps/server/src/cloud/CloudLink.lifecycle.test.ts		preserves messages surfaced by cloud 500 responses	1
+apps/server/src/cloud/CloudLinkBroker.test.ts	cloud VM broker link (1648)	posts each step to the broker path with the code in the body and no bearer	1
+apps/server/src/cloud/CloudLinkBroker.test.ts	cloud VM broker link (1648)	stores, reads and clears the broker in the secret store	1
+apps/server/src/cloud/CloudLinkBroker.test.ts	cloud-init user data (1648)	polls for the link and gives up when the enrolment code expires	1
+apps/server/src/cloud/pinnedRuntime.test.ts	ensurePinnedRuntimeInstalled	reports bytes before completion, then verifies and extracts (known size: %s)	1/row2
+apps/server/src/cloud/publicConfig.test.ts		rejects an injected relay URL with a non-origin path	1
+apps/server/src/cloud/publicConfig.test.ts		reports malformed Clerk publishable keys as typed configuration failures	1
+apps/server/src/cloud/publicConfig.test.ts		requires Clerk OAuth config when the server bundle has no injected values	1
+apps/server/src/cloud/publicConfig.test.ts		requires a relay URL when the server bundle has no injected value	1
+apps/server/src/cloud/relayResponse.test.ts		keeps the relay failure reason and trace when tunnel cleanup fails	1
+apps/server/src/cloud/relayResponse.test.ts		makes revoked authorization actionable and non-retryable	1
+apps/server/src/cloud/relayResponse.test.ts		tells a full service apart from a full account	1
+apps/server/src/cloud/servicePreflight.test.ts		blocks legacy launcher protocol %i	1/row2
+apps/server/src/codexModelOptions.test.ts		returns the selected Codex service tier id	1
+apps/server/src/design/import/OfficePreview.test.ts	xlsx workbook preview	keeps Excel's saved XNPV and XIRR where its dates and the app's would not agree	1
+apps/server/src/design/import/docxEdit.edges.test.ts	round 4 neighbours	adds a new relationship inside the root even when a comment quotes its closing tag	1
+apps/server/src/design/import/docxEdit.edges.test.ts	round 4 neighbours	names a list whose replacement level starts past 1	1
+apps/server/src/design/import/docxEdit.edges.test.ts	round 4 neighbours	opens a document of exactly the limit without saying anything was cut	1
+apps/server/src/design/import/docxEdit.edges.test.ts	what a save would drop: template styles	names a body style that sets %s	1/row2
+apps/server/src/design/import/docxExport.test.ts	docx writer	names a plain body style that carries its own look as a loss	1
+apps/server/src/design/import/xlsxExport.test.ts	workbook save and import	reads column widths back at the width it wrote, and at Excel's rounding of them	1
+apps/server/src/design/import/xlsxThreadedComments.test.ts	threaded comments in the xlsx loss list	finds a threaded part outside xl/threadedComments/ by its content type	1
+apps/server/src/design/import/xlsxThreadedComments.test.ts	threaded comments in the xlsx loss list	the editor's preview of a threaded-only workbook carries the warning	1
+apps/server/src/design/systems/SystemFilesStore.safety.test.ts	SystemFilesStore paths	refuses %s on every operation and writes nothing	1/row11
+apps/server/src/design/systems/SystemFilesStore.safety.test.ts	SystemFilesStore paths	refuses %s on every operation and writes nothing	1/row15
+apps/server/src/design/systems/SystemFilesStore.safety.test.ts	SystemFilesStore paths	refuses %s on every operation and writes nothing	1/row4
+apps/server/src/design/systems/SystemFilesStore.safety.test.ts	SystemFilesStore paths	refuses %s on every operation and writes nothing	1/row5
+apps/server/src/design/systems/SystemFilesStore.safety.test.ts	SystemFilesStore paths	refuses %s on every operation and writes nothing	1/row7
+apps/server/src/design/systems/SystemFilesStore.safety.test.ts	SystemFilesStore paths	refuses %s on every operation and writes nothing	1/row9
+apps/server/src/design/systems/extractors.test.ts	collectDtcg	names modes and collections from Figma export file names	1
+apps/server/src/device/DeviceService.test.ts		host retry exposes actionable failure without internal IDs or diagnostics	1
+apps/server/src/device/deviceSetupTargets.test.ts	device setup targets	opens each named target on a Mac with a fixed command	1
+apps/server/src/device/hubToken.test.ts		hub sockets carry the token on the upgrade	1
+apps/server/src/device/localSshDeviceHost.test.ts		removes only self targets from a fanned-out host list	1
+apps/server/src/diagnostics/SessionDoctor.test.ts		says load is not reported where the OS has none	1
+apps/server/src/diagnostics/SessionDoctor.test.ts		warns that timings are inflated when the machine is overloaded	1
+apps/server/src/environment/ServerEnvironment.test.ts	ServerEnvironmentLive	concurrent initializers recover a $name environment id file	1/row2
+apps/server/src/environment/ServerEnvironmentLabel.test.ts	resolveServerEnvironmentLabel	$name	1/row2
+apps/server/src/environmentTheme.test.ts	environment theme	ignores a symlinked theme file	1
+apps/server/src/failClosedAge.test.ts	olderThan	treats a zero epoch as a known, old time	1
+apps/server/src/fleet/MachineHandoff.test.ts	MachineHandoff accepted-start recovery with real Git, store and event sink	does not redispatch the 1.0.13 approval prompt for %s without accepted proof	1
+apps/server/src/fleet/MachineHandoff.test.ts	MachineHandoff accepted-start recovery with real Git, store and event sink	refuses a changed %s binding after 1.0.13 approval-prompt acceptance	1
+apps/server/src/fleet/MachineHandoff.test.ts	MachineHandoff accepted-start recovery with real Git, store and event sink	rejects a mismatched %s acceptance of the 1.0.13 approval prompt	1
+apps/server/src/fleet/MachineNicknameSync.test.ts	machine nickname sync	a rename on one server reaches a paired server	1
+apps/server/src/fleet/ProjectSync.admission.test.ts	which read failed stays said (R5-12)	an unread checkout of a valid fetch is said unread on run, not 'no fetch'	1
+apps/server/src/fleet/ProjectSync.approved.test.ts	project sync: Git settings cannot turn the move into something else (P2-46)	moves forward and nothing else with %s in the branch's merge options	1/row2
+apps/server/src/fleet/ProjectSync.approved.test.ts	project sync: Git settings cannot turn the move into something else (P2-46)	moves forward and nothing else with %s in the branch's merge options	1/row3
+apps/server/src/fleet/ProjectSync.approved.test.ts	project sync: Git settings cannot turn the move into something else (P2-46)	moves forward and nothing else with %s in the branch's merge options	1/row4
+apps/server/src/fleet/ProjectSync.approved.test.ts	project sync: Git settings cannot turn the move into something else (P2-46)	moves forward and nothing else with %s in the branch's merge options	1/row5
+apps/server/src/fleet/ProjectSync.guarded.test.ts	no merge, whatever merge settings say (P3-03)	moves forward with pull.twohead=ours and merge.ff=false, and makes no merge commit	1
+apps/server/src/fleet/ProjectSync.guarded.test.ts	one admission point, under the lock (D4-04)	declines when the branch's upstream changes after prepare	1
+apps/server/src/fleet/ProjectSync.guarded.test.ts	one admission point, under the lock (D4-04)	declines when the named fetch is evicted by newer ones after prepare	1
+apps/server/src/fleet/ProjectSync.results.test.ts	project sync: a branch gone from origin with nothing behind (P2-27)	is not up to date: it has no upstream on origin any more	1
+apps/server/src/fleet/ProjectSync.results.test.ts	project sync: a branch gone from origin with nothing behind (P2-27)	leaves a branch origin still has as up to date	1
+apps/server/src/fleet/ProjectSync.results.test.ts	project sync: a level checkout whose state could not be read (P2-37)	reaches the plan from a real checkout Git could not read	1
+apps/server/src/fleet/ProjectSync.test.ts	project sync: clone (1390 AC-11)	stops a cancelled clone and removes the folder it made (P2-09)	1
+apps/server/src/fleet/ProjectSyncExtras.round5.test.ts	a send removes only the refs it wrote (R5-06)	leaves a snapshot ref of the same name another process holds	1
+apps/server/src/fleet/ProjectSyncExtras.round5.test.ts	a send removes only the refs it wrote (R5-06)	removes its own ref once the branch is sent	1
+apps/server/src/fleet/ProjectSyncExtras.round6.test.ts	a ref already gone is not said to be left (follow-up 2)	another program removed the hidden ref: nothing is reported as left	1
+apps/server/src/fleet/ProjectSyncExtras.round6.test.ts	a repository replaced at the same path keeps its ref (R7-02)	a branch send	1
+apps/server/src/fleet/ProjectSyncExtras.round6.test.ts	a repository replaced at the same path keeps its ref (R7-02)	a snapshot send	1
+apps/server/src/fleet/ProjectSyncExtras.round6.test.ts	a send removes only its own direct ref, in its own repository (R6-03)	a snapshot: the branch the hidden name was pointed at stays	1
+apps/server/src/fleet/RemoteWorkerFollower.test.ts	RemoteWorkerFollower	names the worker's machine the way the owner named it	1
+apps/server/src/fleet/RemoteWorkerStore.test.ts	RemoteWorkerStore	leaves the file alone when a change returns nothing	1
+apps/server/src/fleet/RemoteWorkers.load.test.ts	RemoteWorkers hardware and load piggybacking	does not let a delayed middle probe overwrite newer hardware when a newer probe had a regressed load sample	1
+apps/server/src/fleet/RemoteWorkers.load.test.ts	RemoteWorkers hardware and load piggybacking	does not let a slower older probe overwrite a newer persisted hardware profile	1
+apps/server/src/fleet/RemoteWorkers.load.test.ts	RemoteWorkers hardware and load piggybacking	does not restore a peer profile to disk when an in-flight probe completes after external removal	1
+apps/server/src/fleet/RemoteWorkers.load.test.ts	RemoteWorkers hardware and load piggybacking	does not resurrect forgotten machine profile or probe cache from an in-flight probe	1
+apps/server/src/fleet/RemoteWorkers.load.test.ts	RemoteWorkers hardware and load piggybacking	keeps burst launch count when a probe started before launch completes finishes afterwards	1
+apps/server/src/fleet/RemoteWorkers.load.test.ts	RemoteWorkers hardware and load piggybacking	skips redundant disk writes when peer hardware specs are unchanged	1
+apps/server/src/fleet/addToMachine.verify.test.ts	add a project to another machine, server side	the two stacks are isolated and the source reports the project's origin	1
+apps/server/src/fleet/connectDeviceNames.test.ts	connect device names (1327)	keeps the device's own name, trimmed and capped	1
+apps/server/src/fleet/connectDeviceNames.test.ts	connect device names (1327)	names a nameless desktop from its session: system, app and version	1
+apps/server/src/fleet/fleetDiskRoom.test.ts	a machine reporting its disk room to its fleet primary	names a check it could not start or that printed too much, never as a timeout	1
+apps/server/src/fleet/fleetDiskRoom.test.ts	the primary asking a fleet machine for its disk room	is unreachable when no address answers	1
+apps/server/src/fleet/fleetSkills.test.ts	the live fleet skill worker	finds the platform vskill launcher on PATH, preserves argv and reads the project lock	1
+apps/server/src/fleet/fleetSkillsGithubSource.test.ts	a GitHub-source skill install on a fleet machine	installs exactly the reviewed commit with a fixed argv	1
+apps/server/src/fleet/fleetUpdatePause.test.ts	a forced fleet update and the machine's own setting	drains, holds and writes the forced request as before while the setting is on	1
+apps/server/src/fleet/folderCopyScope.test.ts	copy scope discovery	offers configured workspace %s without changing child identity	1/row1
+apps/server/src/fleet/folderTransfer/agentCopy.test.ts	agent folder copy	names rebuildable folders as the scan collapses them, skipping repositories	1
+apps/server/src/fleet/folderTransfer/apply.partialName.test.ts	partialPath	keeps a short name and its folder	1
+apps/server/src/fleet/folderTransfer/apply.partialName.test.ts	pre-clipping partial cleanup	propagates %s without caching a failed listing	1/row2
+apps/server/src/fleet/folderTransfer/confinement.test.ts	Windows owner and DACL	an unknown or unlisted right code %s counts as full access	1/row2
+apps/server/src/fleet/folderTransfer/confinement.test.ts	Windows owner and DACL	an unknown or unlisted right code %s counts as full access	1/row3
+apps/server/src/fleet/folderTransfer/destinationScan.volume.test.ts	caseInsensitiveAt	leaves a file alone that already has the name its probe used to take	1
+apps/server/src/fleet/folderTransfer/destinationService.previewRevision.test.ts		names no revision once the copy left the preview	1
+apps/server/src/fleet/folderTransfer/destinationService.previewRevision.test.ts		never puts a shortage measured for an older preview on a newer one	1
+apps/server/src/fleet/folderTransfer/folderWork.test.ts	folder work in flight	warns once when the heartbeat cannot be written, and again after it recovers	1
+apps/server/src/fleet/folderTransfer/manifest.missingWorktree.test.ts		labels a registered worktree missing when a file replaced its parent folder	1
+apps/server/src/fleet/folderTransfer/manifest.test.ts	cross-machine Finder metadata	retains deliberately tracked Finder metadata as source work	1
+apps/server/src/fleet/folderTransfer/manifestPaths.test.ts	Windows device names written with superscript digits	refuses %j on Windows	1/row2
+apps/server/src/fleet/folderTransfer/manifestPaths.test.ts	Windows device names written with superscript digits	refuses %j on Windows	1/row3
+apps/server/src/fleet/folderTransfer/manifestPaths.test.ts	isSafeDestinationPath	refuses %j everywhere	1/row3
+apps/server/src/fleet/folderTransfer/manifestPaths.test.ts	isSafeDestinationPath	refuses %j on Windows only	1/row5
+apps/server/src/fleet/folderTransfer/manifestPaths.test.ts	isSafeDestinationPath	refuses %j on Windows only	1/row7
+apps/server/src/fleet/folderTransfer/manifestPaths.test.ts	validateManifestEntries	refuses the path %j	1/row2
+apps/server/src/fleet/folderTransfer/manifestPaths.test.ts	validateManifestEntries	refuses the path %j	1/row3
+apps/server/src/fleet/folderTransfer/manifestPaths.test.ts	validateManifestRepositories	refuses a main repository named %j	1/row2
+apps/server/src/fleet/folderTransfer/manifestPaths.test.ts	validateManifestRepositories	refuses a main repository named %j	1/row3
+apps/server/src/fleet/folderTransfer/manifestPaths.test.ts	validateManifestRepositories	refuses a repository at %j	1/row2
+apps/server/src/fleet/folderTransfer/manifestPaths.test.ts	validateManifestRepositories	refuses a repository at %j	1/row3
+apps/server/src/fleet/folderTransfer/portableGit.race.test.ts	Git snapshot while Git keeps changing	reports Git bytes copied	1
+apps/server/src/fleet/folderTransfer/reconcile.test.ts	repository matrix	names every unreadable repository once, with how to sign in	1
+apps/server/src/fleet/folderTransfer/safeGitConfig.test.ts	safeRemoteUrl	drops %s	1/row2
+apps/server/src/fleet/folderTransfer/safeGitConfig.test.ts	safeRemoteUrl	drops %s	1/row5
+apps/server/src/fleet/folderTransfer/safeGitConfig.test.ts	safeRemoteUrl	keeps %s as %s	1/row2
+apps/server/src/fleet/folderTransfer/secretContent.test.ts	isVendoredPath	covers vendored folders and submodules, not the project itself	1
+apps/server/src/fleet/folderTransfer/secretContent.test.ts	readEnvrc	names where secrets are loaded from	1
+apps/server/src/fleet/folderTransfer/secretLocations.test.ts	stack secret files	keeps tracked stack files as ordinary work	1
+apps/server/src/fleet/folderTransfer/sourceCaptureFilesystem.test.ts		refuses Linux %s	1/row10
+apps/server/src/fleet/folderTransfer/sourceCaptureFilesystem.test.ts		refuses Linux %s	1/row2
+apps/server/src/fleet/folderTransfer/sourceCaptureFilesystem.test.ts		refuses Linux %s	1/row3
+apps/server/src/fleet/folderTransfer/sourceCaptureFilesystem.test.ts		refuses Linux %s	1/row5
+apps/server/src/fleet/folderTransfer/sourceCaptureFilesystem.test.ts		refuses Linux %s	1/row7
+apps/server/src/fleet/folderTransfer/twoServer.lan.test.ts	`both directions against ${Previous.PREVIOUS_RELEASE} (EC2-04, EC2-09)`	is pinned to the release it copies	1
+apps/server/src/fleet/folderTransfer/twoServer.secrets.test.ts	secrets of a copy run from another machine's window	lists every secret file, at any depth and in the home folder	1
+apps/server/src/fleet/folderTransfer/twoServer.verify.test.ts		refuses an edited resolved conflict even when row actions stay the same	1
+apps/server/src/fleet/handoffFollower.test.ts	the follower of a handed-off thread	reports the failed run when the target's own continuation of it was only stopped	1
+apps/server/src/fleet/handoffFollower.test.ts	the follower of a handed-off thread	reports the failure, not a message someone sent there after it	1
+apps/server/src/fleet/personalSyncPolicy.test.ts	AC-08 guard table regression	`retains isPersonalAssistantProject guard in ${rel}`	1
+apps/server/src/fleet/personalSyncPolicy.test.ts	isOwnPersonalSyncAllowed	keeps workGrantPolicy.projectInGrant closed for linked personal assistants	1
+apps/server/src/fleet/phoneLinks.test.ts	the roster a phone gets from its hub	answers with no machines when there is no fleet	1
+apps/server/src/fleet/workGrantPolicy.test.ts	two coordinators on one linked project, granting each other	covers only the linked project, never an unlinked checkout of the same repository	1
+apps/server/src/fleet/workGrantPolicy.test.ts	work grant policy	keeps different projects coordinating on each other's machines allowed	1
+apps/server/src/fleet/workerGrantMint.test.ts	worker grants over SpecWithCode Connect	revokes sessions over Connect with the bound management token	1
+apps/server/src/git/GitManager.test.ts	GitManager	create_pr falls back to main when source control provider detection fails	1
+apps/server/src/git/GitManager.test.ts	GitManager	preserves both branch materialization failures when the fallback also fails	1
+apps/server/src/git/GitManager.test.ts	GitManager	preserves custom style when instructions are empty	1
+apps/server/src/git/GitManager.test.ts	GitManager	status is resilient to gh lookup failures and returns pr null	1
+apps/server/src/git/GitManager.test.ts	GitManager	status trims PR metadata returned by gh before publishing it	1
+apps/server/src/git/GitWorkflowService.test.ts	GitWorkflowService	returns an empty local status when no VCS repository is detected	1
+apps/server/src/git/gitHubPushAccount.test.ts	hasGitHubCredentialHelper	needs one non-empty value	1
+apps/server/src/git/gitHubPushAccount.test.ts	pushAuthFixHint	says to set up git when no credential helper is configured	1
+apps/server/src/git/gitHubPushAccount.test.ts	pushAuthFixHint	says to sign in when no login matches the owner	1
+apps/server/src/git/linkCreatedPullRequest.test.ts	linkCreatedPullRequest	dispatches nothing when the action produced no pull request	1
+apps/server/src/git/worktreeSetPullRequests.test.ts	worktree set pull requests	names the branch, the increment and every repository	1
+apps/server/src/handoff/HandoffBatch.test.ts	a batch changes only which machine runs a thread (AC-46)	has no field for a coordinator, a routine or project memory	1
+apps/server/src/handoff/HandoffBatch.test.ts	the batch's own capability, with machines on other builds (EC2-04, EC2-09)	as the destination, the current build takes a batch from the current build	1
+apps/server/src/handoff/HandoffMoves.queueCarry.test.ts	queuedCarryText	says nothing without a queue	1
+apps/server/src/handoff/HandoffSetMoves.test.ts	the members of a set, each measured on its own > built on the other machine	keeps a cut attempt whose copied file is now a link to nothing	1
+apps/server/src/handoff/HandoffSetMoves.test.ts	the worktree set capability with a machine that does not name it	is named beside the transfer record, never instead of it	1
+apps/server/src/handoff/handoffLine.test.ts	the destination of an automatic hand off (AC-28)	records nothing for a hand off someone asked for	1
+apps/server/src/handoff/handoffLine.test.ts	the line an automatic hand off leaves (AC-28)	names the machine, the time there and why	1
+apps/server/src/handoff/handoffMove.drain.test.ts	handoff: lost takeovers, sleep and silence	lifts a network pause once the peer answers again	1
+apps/server/src/handoff/handoffMove.test.ts	handoff between two machines	honors the destination project's custom storage override	1
+apps/server/src/handoff/handoffNote.test.ts	capHandoffNote	leaves a short note alone	1
+apps/server/src/handoff/handoffNote.test.ts	fallbackHandoffNote	asks to read the thread when there is no request	1
+apps/server/src/handoff/handoffNote.test.ts	fallbackHandoffNote	builds Done and Next from the latest reply and request	1
+apps/server/src/handoff/handoffNote.test.ts	handoffTranscript	keeps the latest twelve messages, oldest first, and clips long ones	1
+apps/server/src/handoff/handoffPlan.test.ts	limits measured on what will travel (AC-34)	says so when an item grew past a limit between the check and the run	1
+apps/server/src/handoff/handoffPlan.test.ts	the receiver confirms its own track, account and usage (AC-38)	needs no copy of the thread: nothing here asks for a checkpoint	1
+apps/server/src/handoff/handoffReviewLock.test.ts	`against the previous release (${Previous.PREVIOUS_RELEASE})`	this version sends, that release receives: a lock would be dropped there, so a review is never sent	1
+apps/server/src/handoff/snapshotSecrets.test.ts	the snapshot's content check (1390 AC-14)	does not find a token past the first 64 KB, and says nothing about it	1
+apps/server/src/homeUsage/homeUsage.test.ts	home usage warning	applies a new warning size to the last measurement	1
+apps/server/src/http.test.ts	video asset byte ranges	keeps attachment media out of the cache once its signed URL expires	1
+apps/server/src/http.test.ts	video asset byte ranges	rejects ranges outside the file, including empty files	1
+apps/server/src/integrations/google/GoogleAccountService.test.ts		caches Gmail search metadata briefly and clears cache on disconnect	1
+apps/server/src/integrations/google/GoogleAccountService.test.ts		disabling gmail drops gmailDrafts from project access	1
+apps/server/src/integrations/google/googleAccountHealth.test.ts	project Google diagnostics privacy	does not treat configured credentials as live connectivity	1
+apps/server/src/integrations/google/googleAccountHealth.test.ts	project Google diagnostics privacy	names Persi instead of a project when the caller is the personal assistant	1
+apps/server/src/integrations/google/googleAccountHealth.test.ts	project Google diagnostics privacy	recognizes disabled API code %s without repeating upstream text	1/row2
+apps/server/src/integrations/google/googleAccountHealth.test.ts	project Google diagnostics privacy	recognizes disabled API code %s without repeating upstream text	1/row3
+apps/server/src/integrations/google/googleAccountHealth.test.ts	project Google diagnostics privacy	recognizes disabled API code %s without repeating upstream text	1/row4
+apps/server/src/integrations/google/googleAccountLogic.test.ts	shared client scopes	asks for the shared scopes and skips mail reading	1
+apps/server/src/integrations/google/googleAccountLogic.test.ts	shared client scopes	reads services from either scope set	1
+apps/server/src/integrations/google/googleAccountLogic.test.ts	sign-in	points every endpoint at one test server when overridden	1
+apps/server/src/keybindings.test.ts	keybindings	keeps a late default pending while the config is full	1
+apps/server/src/keybindings.test.ts	keybindings	replacing with a rule that already exists elsewhere does not duplicate it	1
+apps/server/src/loginShellPathPrefetch.test.ts	startLoginShellPathPrefetch	does not start on Windows or without HOME	1
+apps/server/src/mcp/McpHttpServer.test.ts		terminates HTTP MCP sessions with DELETE	1
+apps/server/src/mcp/OrchestratorMcpService.activity.test.ts		readThread prefers waiting activity status over a newer cancelled queued run	1
+apps/server/src/mcp/OrchestratorMcpService.routineWorkspace.test.ts	routines scheduled over MCP	start in the project folder when Use worktrees is off	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	WorktreeMcpHandoffInput schema	rejects a blank continuationPrompt	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	WorktreeMcpHandoffInput schema	rejects a missing or blank branch	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_add_repository	names the fix when the thread works in the project folder	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_handoff	accepts a Windows drive path under win32 path semantics	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_handoff	maps a project read error to operation_failed	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_handoff	maps a remote-tracking resolve failure to operation_failed	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_handoff	rejects a Windows drive path under posix path semantics	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_handoff	rejects a non-repository workspace even when baseRef is explicit	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_handoff	rejects an existing branch that is not checked out anywhere	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_handoff	removes the created worktree when the thread update dies with a defect	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_handoff	reports a continuation failure without failing the handoff	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_handoff	reports setup script failure without failing the handoff	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_status	fails when the project does not exist	1
+apps/server/src/mcp/WorktreeMcpService.test.ts	studio_worktree_status	fails when the thread does not exist	1
+apps/server/src/mcp/studioReadOnlyTools.test.ts	STUDIO_READ_ONLY_TOOLS	takes both SpecWeave tools, which only read	1
+apps/server/src/mcp/toolkits/chrome/handlers.test.ts	Chrome on another machine	leads to pairing when no profile answers, here or on a named machine	1
+apps/server/src/mcp/toolkits/chrome/handlers.test.ts	chrome_peer	tells the agent to ask for Allow when the only machine with Chrome waits for it	1
+apps/server/src/mcp/toolkits/computer/handlers.test.ts		gates a scroll on the app under the point	1
+apps/server/src/mcp/toolkits/fileTransfer/handlers.test.ts		names an older machine and how to fix it	1
+apps/server/src/mcp/toolkits/google/sendApproval.test.ts	sendRefusal	says a message drafted in SpecWithCode has no Gmail draft	1
+apps/server/src/mcp/toolkits/orchestrator/continueHere.test.ts		returns the handoff service's refusal verbatim, such as a live lease	1
+apps/server/src/mcp/toolkits/orchestrator/federatedProjectThreads.test.ts	canonical project thread inventory	keeps the pages read before a machine's own call limit ended a later page	1
+apps/server/src/mcp/toolkits/orchestrator/migrate.test.ts		summarizes each outcome and an empty run	1
+apps/server/src/mcp/toolkits/orchestrator/personalBoundary.test.ts	assertPersonalThreadReadable	allows cross-project and remote reads of a non-personal project	1
+apps/server/src/mcp/toolkits/orchestrator/personalBoundary.test.ts	assertPersonalThreadReadable	lets a local caller read its own personal project	1
+apps/server/src/mcp/toolkits/orchestrator/personalBoundary.test.ts	assertPersonalThreadReadable	lets a local caller without a calling project read the personal project	1
+apps/server/src/mcp/toolkits/orchestrator/remote.test.ts		names the thread an agent meant when it drops the thread: prefix or decodes the ID	1
+apps/server/src/mcp/toolkits/orchestrator/requestAccess.test.ts	fullDiskAccessSubject	names the app, the executable, or SpecWithCode when the host is unknown	1
+apps/server/src/mcp/toolkits/projectConnections/handlers.test.ts		keeps native configuration discovery out of every agent toolkit	1
+apps/server/src/mcp/toolkits/projectMemory/handlers.test.ts		keeps the app's repository list out of every tool caller's hands	1
+apps/server/src/mcp/toolkits/resetAnnouncements/handlers.test.ts		refuses a link off the provider's sites and records nothing	1
+apps/server/src/mcp/toolkits/thread/handlers.runNowGrant.test.ts	run_scheduled_task_now under a grant	runs a routine within the caller's modes	1
+apps/server/src/mcp/workGrantAccess.test.ts	workGrantOf names the coordinator for messages	names the machine the grant is checked on	1
+apps/server/src/mcp/workGrantAccess.test.ts	workGrantOf names the coordinator for messages	uses the nickname, then the fleet name, never the environment id	1
+apps/server/src/mergedCloneSweep.test.ts	merged clone sweep	keeps a clone with a modified file	1
+apps/server/src/mods/ModSummaries.test.ts	buildModGitSummary	fills the list past folders that are not repositories	1
+apps/server/src/observability/Metrics.test.ts	withMetrics	records timer durations from nanosecond clock readings	1
+apps/server/src/persistence/Errors.test.ts		keeps SQL operation context without a tautological detail	1
+apps/server/src/persistence/Errors.test.ts		reads the condition through a wrapping driver error	1
+apps/server/src/persistence/Migrations/019_ProjectionSnapshotLookupIndexes.test.ts	019_ProjectionSnapshotLookupIndexes	creates indexes for targeted projection lookup filters	1
+apps/server/src/persistence/Migrations/029_ProjectionThreadDetailOrderingIndexes.test.ts	029_ProjectionThreadDetailOrderingIndexes	creates indexes matching thread detail ordering queries	1
+apps/server/src/persistence/Migrations/035_ProjectionThreadTitleRegeneration.test.ts	035_ProjectionThreadTitleRegeneration	adds pending title regeneration columns	1
+apps/server/src/persistence/Migrations/040_ProjectionProjectFaviconPath.test.ts	040_ProjectionProjectFaviconPath	adds the nullable favicon path to project projections	1
+apps/server/src/persistence/Migrations/041_AuthSessionClientConnection.test.ts	041_AuthSessionClientConnection	adds nullable client surface and app version columns to auth sessions	1
+apps/server/src/persistence/Migrations/042_ProjectionThreadLinkedPullRequest.test.ts	042_ProjectionThreadLinkedPullRequest	adds the linked pull request column	1
+apps/server/src/persistence/Migrations/047_ProjectionProjectIcon.test.ts	047_ProjectionProjectIcon	adds the nullable project icon JSON to project projections	1
+apps/server/src/persistence/Migrations/055_OrchestrationV2.effect-cancellation.test.ts	055_OrchestrationV2 effect cancellation	creates the effect outbox with the cancelled terminal status	1
+apps/server/src/persistence/Migrations/057_ScheduledTaskWebhooks.test.ts	057_ScheduledTaskWebhooks	keeps existing scheduled tasks and adds webhook storage	1
+apps/server/src/persistence/Sqlite.test.ts		applies busy_timeout in the shared persistence setup	1
+apps/server/src/persistence/initializeV2Database.test.ts		uses statev2.sqlite for default and explicit development paths	1
+apps/server/src/persistence/liveDatabaseLocks.test.ts	a reader of a database another process holds	is harmless while the holder keeps its locks	1
+apps/server/src/persistence/liveDatabaseSnapshot.test.ts	snapshotLiveDatabase destination sidecars	refuses to publish when a %s sidecar appears while copying	1/row2
+apps/server/src/persistence/liveDatabaseSnapshot.test.ts	snapshotLiveDatabase destination sidecars	refuses to publish when a %s sidecar appears while copying	1/row3
+apps/server/src/persistence/projectRowsSnapshot.test.ts	snapshotProjectRows	refuses a database that is not UTF-8 instead of corrupting its text	1
+apps/server/src/preview/Manager.test.ts	PreviewManager	rejects empty URL with PreviewInvalidUrlError	1
+apps/server/src/preview/PortScanner.test.ts		falls back to the default Linux ephemeral range when the sysctl is garbage	1
+apps/server/src/preview/PortScanner.test.ts		probes an unowned Windows wildcard listener on an ephemeral port	1
+apps/server/src/preview/PortScanner.test.ts		skips Windows ephemeral-port listeners that no project terminal owns	1
+apps/server/src/preview/PreviewBrowser.test.ts		pins Chrome for Testing 158.0.8127.88 for every platform	1
+apps/server/src/preview/PreviewBrowser.test.ts	PreviewBrowser	rejects an archive with $name	1/row3
+apps/server/src/preview/ServerBrowser.test.ts		an Incognito agent profile keeps agent tabs isolated	1
+apps/server/src/preview/ServerBrowserPage.test.ts	server browser element refs	does not allow native refs to bypass generation validation (%s)	1/row2
+apps/server/src/preview/ServerBrowserPage.test.ts	server browser element refs	preserves CSS selectors containing an aria-ref attribute	1
+apps/server/src/preview/ServerBrowserPage.test.ts	server browser element refs	preserves quoted attribute values containing ref engine text	1
+apps/server/src/process/ProviderProcessSupervisor.test.ts		is a no-op unless the server provides the live layer	1
+apps/server/src/process/externalLauncher.test.ts		falls back to opening the containing directory for WSL paths Explorer cannot select	1
+apps/server/src/projectCredentials/homeFiles.test.ts	home credential files	names at least one for every credential in the list	1
+apps/server/src/projectCredentials/machine.test.ts	probeMachine	has no copy of the project when the caller named none this machine has	1
+apps/server/src/projectCredentials/manifest.test.ts	catalog	is the only source of a sign-in command, whatever a manifest says	1
+apps/server/src/projectCredentials/manifest.test.ts	readManifest	reads a saved manifest	1
+apps/server/src/projectCredentials/manifest.test.ts	readManifest	refuses a manifest that carries a value, naming the field only	1
+apps/server/src/projectCredentials/manifest.test.ts	writeManifest	replaces an earlier manifest	1
+apps/server/src/projectCredentials/probe.test.ts	probeCredential	answers tool_missing without running anything	1
+apps/server/src/projectCredentials/scan.test.ts	tools a project brings itself	leaves the field out for a project that lists no such tool	1
+apps/server/src/pullRequest/BitbucketPullRequestApi.test.ts	BitbucketPullRequestApi.layer	leaves out the half of the pull request it was not asked about	1
+apps/server/src/pullRequest/BitbucketPullRequestProvider.test.ts	bitbucketViewerPermissions	treats an author with read access as any other reader, which is all Bitbucket says	1
+apps/server/src/pullRequest/GitHubPullRequestCli.test.ts	GitHubPullRequestCli.layer	pins a %s to the head it read, even with GitHub's own message	1
+apps/server/src/pullRequest/GitHubPullRequestCli.test.ts	GitHubPullRequestCli.layer	preserves transient stack failures instead of reporting no stack	1
+apps/server/src/pullRequest/GitHubPullRequestCli.test.ts	GitHubPullRequestCli.layer	replies to and resolves a review thread of the named pull request	1
+apps/server/src/pullRequest/GitHubPullRequestCli.test.ts	GitHubPullRequestCli.layer	takes auto-merge back off without naming a strategy	1
+apps/server/src/pullRequest/GitLabPullRequestProvider.test.ts	gitLabViewerPermissions	names no way of updating a branch it will not let this viewer update	1
+apps/server/src/pullRequest/GitLabPullRequestProvider.test.ts	gitLabViewerPermissions	treats an author with read access as any other reader, which is all GitLab says	1
+apps/server/src/pullRequest/azureDevOpsDiff.test.ts	a file Azure names something a patch header cannot carry plainly	quotes the names a rename states, which carry no side letter	1
+apps/server/src/pullRequest/azureDevOpsDiff.test.ts	a file Azure names something a patch header cannot carry plainly	quotes the sides of the one line a binary file gets	1
+apps/server/src/pullRequest/azureDevOpsPullRequestJson.test.ts	decodePullRequestListJson	reads the %s merge status as %s	1/row5
+apps/server/src/pullRequest/bitbucketDiffRevisions.test.ts	parseDiffFileRevisions	splits a header whose paths contain the separator, by the sides agreeing	1
+apps/server/src/pullRequest/bitbucketPullRequestJson.test.ts	decodePullRequestPageJson	reads the %s state as %s	1/row3
+apps/server/src/pullRequest/bitbucketPullRequestJson.test.ts	decodePullRequestPageJson	reads the %s state as %s	1/row5
+apps/server/src/pullRequest/gitHubCheckFailureLog.test.ts	parseGitHubActionsJobUrl	matches an Enterprise host	1
+apps/server/src/pullRequest/githubStackActions.test.ts		checks every layer's write access before any git runs	1
+apps/server/src/pullRequest/githubStackActions.test.ts		rejects stale reviewed heads below a selected middle layer	1
+apps/server/src/pullRequest/githubStackActions.test.ts		retains stack identity and a rejection response without a message	1
+apps/server/src/resourceTelemetry/ResourceTelemetryHistory.test.ts	buildResourceTelemetryHistory	normalizes query bounds before requesting native history	1
+apps/server/src/scheduledTasks/ScheduledTaskRunner.test.ts		the list a screen subscribes to carries each routine's revision and runner	1
+apps/server/src/scheduledTasks/ScheduledTaskService.once.test.ts		leaves a one-time task whose run succeeded reporting that success	1
+apps/server/src/scheduledTasks/ScheduledTaskService.providerGate.test.ts		waits while the thread's latest run failed as provider_unavailable until a later check finds it ready	1
+apps/server/src/scheduledTasks/ScheduledTaskService.turnFailure.test.ts		cuts a failed turn's message at any line break: %j	1/row2
+apps/server/src/scheduledTasks/ScheduledTaskService.turnFailure.test.ts		cuts a failed turn's message at any line break: %j	1/row3
+apps/server/src/scheduledTasks/ScheduledTaskService.turnFailure.test.ts		cuts a failed turn's message at any line break: %j	1/row4
+apps/server/src/scheduledTasks/ScheduledTaskService.webhook.test.ts		counts the prompt as the provider does, without surrounding whitespace	1
+apps/server/src/scheduledTasks/ScheduledTaskService.webhook.test.ts		logs a body's first 64 KiB by bytes, not characters	1
+apps/server/src/scheduledTasks/webhookVerification.test.ts	verifyWebhookSignature	accepts a GitHub-style hex signature with prefix	1
+apps/server/src/scratchPrune.test.ts	parseAge	rejects %j	1/row1
+apps/server/src/scratchPrune.test.ts	parseAge	rejects %j	1/row3
+apps/server/src/scratchPrune.test.ts	parseAge	rejects %j	1/row6
+apps/server/src/screenShare/ScreenShareHttp.test.ts	the host socket	attaches this machine's app once its hello carries the host proof	1
+apps/server/src/screenShare/noAgentPath.test.ts	screen sharing has no agent path	the server's HTTP routes reach it only through the two guarded sockets	1
+apps/server/src/secrets/SecretRequests.test.ts		a refused save names this machine as its owner knows it	1
+apps/server/src/serverRuntimeState.test.ts	serverRuntimeState	marks a service-supervised server so CLIs can tell it from a manual one	1
+apps/server/src/serverSettings.test.ts	server settings	defaults blank binary paths to provider executables	1
+apps/server/src/serverSettings.test.ts	server settings	saves a sidebar project order whose pinned or unpinned list is empty	1
+apps/server/src/serviceUpdate/ServiceUpdateBlockers.test.ts	personWaitThreads	needs a request: a run alone is work	1
+apps/server/src/serviceUpdate/ServiceUpdateClosedQuestions.test.ts	the reopen note and question	quotes the closed question and says how it comes back	1
+apps/server/src/serviceUpdate/ServiceUpdateHold.test.ts		defaults to a fifteen minute hold	1
+apps/server/src/serviceUpdate/ServiceUpdatePreparation.interactive.test.ts	INTERACTIVE_TIMINGS	bounds a drain a person waits on to 15 s, the default to 70 s	1
+apps/server/src/serviceUpdate/ServiceUpdatePreparation.interactive.test.ts	leftoverDescendants	finds nothing beneath a service with only what the helper accepts	1
+apps/server/src/serviceUpdate/ServiceUpdatePreparation.staleWaits.test.ts		keeps a fresh question waiting: the person may still answer it	1
+apps/server/src/serviceUpdate/ServiceUpdatePreparation.staleWaits.test.ts		releases a question left 2 minutes, so it never holds the install back for good	1
+apps/server/src/serviceUpdate/ServiceUpdatePreparation.test.ts		reports Persi for running work on a personal project with a former default	1
+apps/server/src/serviceUpdate/UpdateInstallGate.test.ts	the hold across an install's restart	ignores a gate the helper left behind long ago	1
+apps/server/src/serviceUpdate/UpdateInstallGate.test.ts	the hold across an install's restart	opens when the helper exits without clearing its gate	1
+apps/server/src/sourceControl/AzureDevOpsCli.test.ts	AzureDevOpsCli.layer	forwards explicit output limits to the process boundary	1
+apps/server/src/sourceControl/AzureDevOpsCli.test.ts	AzureDevOpsCli.layer	reads repository clone URLs	1
+apps/server/src/sourceControl/AzureDevOpsSourceControlProvider.test.ts		adds change-request context while retaining Azure CLI causes	1
+apps/server/src/sourceControl/BitbucketApi.test.ts		preserves Git checkout failures without deriving the domain message from them	1
+apps/server/src/sourceControl/BitbucketApi.test.ts		preserves the HTTP client failure without deriving the domain message from it	1
+apps/server/src/sourceControl/BitbucketSourceControlProvider.test.ts		adds repository context while retaining Bitbucket API causes	1
+apps/server/src/sourceControl/BitbucketSourceControlProvider.test.ts		maps Bitbucket PR summaries into provider-neutral change requests	1
+apps/server/src/sourceControl/GitHubSignIn.test.ts	makeGitHubSignIn	reports a login that comes from a token variable without starting gh	1
+apps/server/src/sourceControl/GitHubSourceControlProvider.test.ts		maps GitHub PR summaries into provider-neutral change requests	1
+apps/server/src/sourceControl/GitLabCli.test.ts	GitLabCli.layer	reads repository clone URLs	1
+apps/server/src/sourceControl/GitLabSourceControlProvider.test.ts		adds repository context while retaining GitLab CLI causes	1
+apps/server/src/sourceControl/GitLabSourceControlProvider.test.ts		maps GitLab MR summaries into provider-neutral change requests	1
+apps/server/src/sourceControl/SourceControlProviderRegistry.test.ts		routes Bitbucket remotes to the Bitbucket provider	1
+apps/server/src/sourceControl/SourceControlRepositoryService.test.ts		keeps arbitrary Bitbucket request failures out of the repository message	1
+apps/server/src/sourceControl/gitHubSpawnEnvironment.test.ts	gitHubSpawnEnvironment	adds nothing without a chosen saved token	1
+apps/server/src/statusPage/statusPage.test.ts	status history	starts a saved streak without a start time at its open incident	1
+apps/server/src/storageCleanupRpc.test.ts		needs the settings write scope for the plan and for Clean up now	1
+apps/server/src/storageCleanupRpc.test.ts		returns the service's plan and the result of one cleanup run	1
+apps/server/src/studio/Capacity.integration.test.ts	capacity service with a real local companion transport	allows a verified native default when the optional HTTP listener is absent but marks capacity unavailable	1
+apps/server/src/studio/Capacity.integration.test.ts	capacity service with a real local companion transport	retains an explicit native spend denial even when the companion is absent	1
+apps/server/src/studio/Capacity.test.ts	native session admission	accepts a new full credit observation after a historical companion failure	1
+apps/server/src/studio/Capacity.test.ts	native session admission	admits fresh native existing credits with no optional companion	1
+apps/server/src/studio/Capacity.test.ts	native session admission	denies %s route verification with retry guidance	1
+apps/server/src/studio/Capacity.test.ts	native session admission	does not admit an exhausted refreshed quota or a malformed refresh response	1
+apps/server/src/studio/Capacity.test.ts	native session admission	permits supported consumer auth with explicitly unknown quotas, without inventing ready capacity	1
+apps/server/src/studio/Capacity.test.ts	native session admission	recovers an idle host by refreshing stale native status and stale local quota exactly once	1
+apps/server/src/studio/Capacity.test.ts	native session admission	refuses malformed JSON from a responding companion	1
+apps/server/src/studio/Capacity.test.ts	native session admission	rejects a refreshed native account different from the explicit credit request	1
+apps/server/src/studio/Capacity.test.ts	native session admission	rejects cached permission returned by a failed explicit refresh even within the 60-second age limit	1
+apps/server/src/studio/Capacity.test.ts	native session admission	rejects effective custom routes even when native account and quota are fresh	1
+apps/server/src/studio/Capacity.test.ts	native session admission	waits out a busy stale quota refresh, then reads its result instead of refreshing again	1
+apps/server/src/studio/ClaudeQuotaFailure.test.ts	Claude failure observation expiry	admits a CLI billed to API credits; the subscription's exhaustion does not apply	1
+apps/server/src/studio/ClaudeQuotaFailure.test.ts	Claude failure observation expiry	preserves %s admission state	1
+apps/server/src/studio/capacitySnapshot.test.ts	Claude subscription authorization	verifies a claude.ai login on the %s plan	1/row2
+apps/server/src/studio/capacitySnapshot.test.ts	Claude subscription authorization	verifies a claude.ai login on the %s plan	1/row4
+apps/server/src/studio/capacitySnapshot.test.ts	Claude subscription authorization	verifies a claude.ai login on the %s plan	1/row5
+apps/server/src/studio/capacitySnapshot.test.ts	Claude subscription authorization	verifies a claude.ai login on the %s plan	1/row6
+apps/server/src/studio/capacitySnapshot.test.ts	Claude subscription authorization	verifies a claude.ai login on the %s plan	1/row7
+apps/server/src/studio/capacitySnapshot.test.ts	capacity snapshot	binds supported consumer plan %s only with a ready authenticated native snapshot	1/row2
+apps/server/src/studio/capacitySnapshot.test.ts	capacity snapshot	binds supported consumer plan %s only with a ready authenticated native snapshot	1/row3
+apps/server/src/studio/capacitySnapshot.test.ts	capacity snapshot	binds supported consumer plan %s only with a ready authenticated native snapshot	1/row4
+apps/server/src/studio/capacitySnapshot.test.ts	capacity snapshot	binds supported consumer plan %s only with a ready authenticated native snapshot	1/row5
+apps/server/src/studio/capacitySnapshot.test.ts	capacity snapshot	binds supported consumer plan %s only with a ready authenticated native snapshot	1/row6
+apps/server/src/studioFleetHttp.test.ts	a fleet primary asking this machine to install a skill	answers the machine's named refusal, such as an unknown project	1
+apps/server/src/studioFleetHttp.test.ts	a fleet primary asking this machine to update	answers the machine's named refusal, such as a downgrade	1
+apps/server/src/studioFleetInvite.test.ts	fleet invitation over SpecWithCode Connect	names the Tailscale problem too when neither address works	1
+apps/server/src/studioFleetJoin.test.ts	adding machines to the fleet file	adds a machine whose server does not report its token's scopes	1
+apps/server/src/teamRules/TeamRulesReach.test.ts	sessions under reach rules	names the machine it refuses	1
+apps/server/src/teamRules/TeamRulesReach.test.ts	sessions under reach rules	reads the fingerprint a calling machine sent	1
+apps/server/src/teamRules/TeamRulesRecords.test.ts	teamRulesRecordLines	closes the record reader when the output already exists	1
+apps/server/src/teamRules/TeamRulesScope.test.ts	repository rules come from the remote-tracking ref	reads the default branch, whatever its name	1
+apps/server/src/telemetry/Identify.test.ts	telemetry identity	falls back quietly when Codex authenticates with $login	1
+apps/server/src/terminal/Manager.test.ts	TerminalManager	caps persisted history to configured line limit	1
+apps/server/src/terminal/Manager.test.ts	TerminalManager	deletes history file when close(deleteHistory=true)	1
+apps/server/src/terminal/Manager.test.ts	TerminalManager	keeps output after a cancelled $name sequence in history	1/row2
+apps/server/src/terminal/Manager.test.ts	TerminalManager	keeps output after a cancelled $name sequence in history	1/row3
+apps/server/src/terminal/Manager.test.ts	TerminalManager	keeps output after a cancelled $name sequence in history	1/row4
+apps/server/src/terminal/Manager.test.ts	TerminalManager	keeps output after a cancelled $name sequence in history	1/row7
+apps/server/src/terminal/Manager.test.ts	TerminalManager	keeps output after a cancelled $name sequence in history	1/row8
+apps/server/src/terminal/Manager.test.ts	TerminalManager	keeps output after a cancelled $name sequence in history	1/row9
+apps/server/src/terminal/nodePtyConsoleList.test.ts	node-pty console process list lookup	returns no processes before the shell has a PID	1
+apps/server/src/terminal/openInTerminal.test.ts	Open in Terminal	removes only its own file when the block uses a variable named self	1
+apps/server/src/textGeneration/ClaudeTextGeneration.test.ts	ClaudeTextGeneration	generates branch names from skill prompts without executable capabilities	1
+apps/server/src/textGeneration/CodexTextGeneration.test.ts	CodexTextGeneration	generates thread titles and trims them for sidebar use	1
+apps/server/src/textGeneration/CodexTextGeneration.test.ts	CodexTextGeneration	resolves persisted attachment ids to files for codex image inputs	1
+apps/server/src/textGeneration/TextGeneration.quotaDenial.test.ts		cannot construct the central service without its required admission dependency	1
+apps/server/src/textGeneration/TextGenerationPrompts.test.ts	buildBranchNamePrompt	tells the model to name the branch, never to do or answer the task	1
+apps/server/src/threadPool.test.ts	ensureServerThreadPoolSize	runs from a working directory that has been deleted	1
+apps/server/src/threadPool.test.ts	serverThreadPoolSize	leaves an explicit UV_THREADPOOL_SIZE alone	1
+apps/server/src/usage/UsageService.test.ts	UsageService	counts appended usage on a rescan of a grown transcript	1
+apps/server/src/usage/cliproxyApi.test.ts	CLIProxyAPI built-in management API	rejects unknown accounts without forwarding a redemption	1
+apps/server/src/usage/cliproxyApi.test.ts	CLIProxyAPI built-in management API	reports %s accurately	1
+apps/server/src/usage/cliproxyApi.test.ts	CLIProxyAPI built-in management API	reports redemption success even if cooldown clearing fails	1
+apps/server/src/usage/cliproxyApi.test.ts	CLIProxyAPI built-in management API	skips Claude accounts without sending their sign-in anywhere	1
+apps/server/src/usage/cliproxyApi.test.ts	CLIProxyAPI built-in management API	skips disabled accounts and rejects redemption on them	1
+apps/server/src/usage/projectFolderSessions.test.ts	aggregateFolderUsage	reports nothing for an empty folder	1
+apps/server/src/usage/providerUsageSummary.test.ts	accountPoolKey	keys on the signed-in email, case and space folded	1
+apps/server/src/usage/usageAccountSpans.test.ts	spans file	round-trips	1
+apps/server/src/usage/usageAggregation.test.ts	UsageAggregator	requires exact bounds for hourly aggregation	1
+apps/server/src/usage/usageResetLedgerStore.test.ts	backfillLedger	adds nothing for a reset one read saw early and another just before its time	1
+apps/server/src/usage/usageResetLedgerStore.test.ts	backfillLedger	adds nothing for a reset the history saw with a differently rounded time	1
+apps/server/src/usage/usageResetLedgerStore.test.ts	backfillLedger	adds nothing when the ledger and the history both read a reset before its rounded time	1
+apps/server/src/usage/usageResetLedgerStore.test.ts	backfillLedger	backfills a reset four minutes after another when no read announced a time	1
+apps/server/src/usage/usageResetLedgerStore.test.ts	backfillLedger	backfills an early reset four minutes after a scheduled one the ledger holds	1
+apps/server/src/usage/usageResetLedgerStore.test.ts	backfillLedger	backfills an early reset minutes after a reset the ledger closed at a late read	1
+apps/server/src/usage/usageTranscriptStreaming.test.ts	large usage records	keeps JSON number semantics for non-finite values without serializing them into null	1
+apps/server/src/usage/usageTranscriptStreaming.test.ts	large usage records	preserves Grok model allocation, precise timestamp and prompt identity	1
+apps/server/src/usage/usageTranscripts.test.ts	parseClaudeLine	marks fast-mode requests	1
+apps/server/src/usage/usageTranscripts.test.ts	parseCodexLine > forked rollouts	recognizes subagent spawns without forked_from_id	1
+apps/server/src/usage/usageTranscripts.test.ts	parseGrokLine	emits one record per model when modelUsage has several entries	1
+apps/server/src/usage/usageTranscripts.test.ts	parseGrokLine	inherits top-level cost ticks for a single model without its own ticks	1
+apps/server/src/vcs/GitVcsDriver.test.ts		GitVcsDriver forwards execute env to the VCS process	1
+apps/server/src/vcs/GitVcsDriver.test.ts		sparse checkpoint preserves two captures (nested=$nested, index=$indexState)	2
+apps/server/src/vcs/GitVcsDriverCore.test.ts	GitVcsDriver core integration > repository status	reports refName and dirty state for a repository	1
+apps/server/src/vcs/GitVcsDriverCore.test.ts	GitVcsDriver core integration > repository status	reuses the no-upstream fallback ahead count for default-branch delta	1
+apps/server/src/vcs/GitVcsDriverCore.test.ts	GitVcsDriver core integration > review diff previews	attributes working-tree filesystem failures to the failing operation	1
+apps/server/src/vcs/GitVcsDriverCore.test.ts	GitVcsDriver core integration > structured errors	names $label rather than an unreachable remote	1/row2
+apps/server/src/vcs/GitVcsDriverCore.test.ts	GitVcsDriver core integration > structured errors	names a push the host refused with HTTP $status and keeps git's fatal line	1/row2
+apps/server/src/vcs/GitVcsDriverCore.test.ts	GitVcsDriver core integration > worktree operations	parses checkout progress lines from git's stderr	1
+apps/server/src/vcs/VcsDriverRegistry.test.ts	VcsDriverRegistry	routes directly by VCS driver kind for non-repository workflows	1
+apps/server/src/vcs/VcsProcess.test.ts	VcsProcess.run	classifies Git exit retryability without retaining stderr: $stderr	1/row7
+apps/server/src/vcs/VcsProcess.test.ts	VcsProcess.run	collects stdout	1
+apps/server/src/vcs/VcsProcess.test.ts	VcsProcess.run	writes stdin before waiting for exit	1
+apps/server/src/vcs/VcsProjectConfig.test.ts	VcsProjectConfig > continues to parent configs after a candidate inspect failure	logs the failed candidate and returns the parent config	1
+apps/server/src/vcs/VcsProjectConfig.test.ts	VcsProjectConfig > falls back to auto when config kind is invalid	returns auto	1
+apps/server/src/vcs/VcsProjectConfig.test.ts	VcsProjectConfig > falls back to auto when the config path cannot be read	retains the read failure context	1
+apps/server/src/vcs/VcsProjectConfig.test.ts	VcsProjectConfig > uses an explicit requested VCS kind before config	returns the requested kind	1
+apps/server/src/vcs/VcsProvisioningService.test.ts		routes repository initialization through an explicit VCS driver kind	1
+apps/server/src/vcs/gitPushFailure.test.ts	push command text	shows the plain remote name the app used	1
+apps/server/src/verifyDependencyPrune.test.ts	verifyDependencyPrune	fails closed without moving specwithcode-verify.json when a lockfile is a symlinked FIFO	1
+apps/server/src/voice/live/VoiceBridge.voices.test.ts	ElevenLabs speaks the answers	a refusal after ElevenLabs spoke ends that answer; the next is GPT-Live's voice	1
+apps/server/src/voice/live/VoiceBridge.voices.test.ts	ElevenLabs speaks the answers	a slow earlier answer's audio never uses up the next answer's fallback	1
+apps/server/src/voice/live/VoiceBridge.voices.test.ts	live voices	an ElevenLabs voice the account does not list starts in the default voice	1
+apps/server/src/voice/live/VoiceKeyStore.test.ts	the voice OpenAI key store (1690)	never hands a key with spaces or quotes to `security -i`	1
+apps/server/src/workspace/OpenFileWatch.test.ts	a watch on an open file	matches the changed name the way a Mac's disk does	1
+apps/server/src/workspace/WorkspaceEntries.test.ts	readDirectoryMissing	types a missing folder so clients need not read the message	1
+apps/server/src/workspace/WorkspaceFileSystem.test.ts	WorkspaceFileSystemLive > readFile	preserves the real cause and path for I/O failures	1
+apps/server/src/workspace/WorkspaceFileSystem.test.ts	WorkspaceFileSystemLive > readFile	rejects files with $name without leaking their contents into the error	1/row3
+apps/server/src/workspace/WorkspaceFileSystem.test.ts	WorkspaceFileSystemLive > writeFile	creates a form in a new folder and refuses a stale form save	1
+apps/server/src/workspace/WorkspaceFileSystem.test.ts	WorkspaceFileSystemLive > writeFile	keeps a U+FEFF typed at the start of a file with a byte order mark	1
+apps/server/src/workspace/WorkspaceFileSystem.test.ts	WorkspaceFileSystemLive > writeFile	refuses a form that a symlinked folder would put outside the project	1
+apps/server/src/workspace/WorkspaceFileSystem.test.ts	WorkspaceFileSystemLive > writeFile	saves a file that starts with two byte order marks unchanged	1
+apps/server/src/workspace/WorkspacePaths.test.ts	WorkspacePathsLive > normalizeWorkspaceRoot	preserves non-NotFound stat failures while validating the root	1
+apps/server/src/workspace/WorkspacePaths.test.ts	WorkspacePathsLive > resolveRelativePathWithinRoot	resolves relative paths inside the workspace root	1
+apps/server/src/workspace/WorkspaceSearchIndex.test.ts		keeps returned search diagnostics out of the cause chain	1
+apps/server/src/workspace/WorkspaceSearchRoots.test.ts	unsafeSearchRootReason	checks the home folder without a state folder	1
+apps/server/src/worktreeCleanupWalks.test.ts	verifyPrunableDependencyDir	readVerifiedRegularFile rejects same-size in-place rewrite after EOF and verifyTreeSnapshotUnchanged rechecks fixture digests	1
+apps/server/src/worktreeRemovalFailures.test.ts	worktree removal failures	does not ask which process holds a folder on Windows	1
+apps/server/src/worktreeRemovalFailures.test.ts	worktree removal failures	lists what is left without reading into it	1
+apps/server/src/worktreeRemovalFailures.test.ts	worktree removal failures	reads each process once from lsof field output	1
+apps/server/src/worktreeRemovalFailures.test.ts	worktree removal failures	says what Git did from what is left	1
+apps/server/src/worktreeRemovalFailures.test.ts	worktree removal failures	writes the sentence Settings shows, naming the holders and that nothing was forced	1
+apps/server/src/worktreesDirectory.test.ts		resolves modes without moving or reinterpreting saved legacy roots	1

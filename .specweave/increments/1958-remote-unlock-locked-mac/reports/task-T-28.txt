@@ -1,0 +1,12 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/screenViewerLock.logic.test.ts apps/web/src/components/screenShare/screenShareClient.test.ts apps/web/src/components/screenShare/screenViewerMeasure.logic.test.ts apps/web/src/components/screenShare/screenViewerLock.frozenMachine.test.ts apps/web/src/retiredIcons.guard.test.ts
+# exit 0 — 2026-12-19T06:04:03.216Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <app worktree>
+
+
+ Test Files  5 passed (5)
+      Tests  45 passed (45)
+   Start at  01:04:01
+   Duration  1.93s (import 41%, tests 26%, transform 22%, environment 10%, setup 1%)

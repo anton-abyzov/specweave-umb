@@ -2,3 +2,4 @@
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-11-03T14:40:40.191Z"}
 {"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-11-03T14:45:02.822Z","evidence":"Focused web: 69 passed; source scope: 8 passed; real Git transfer regression: 45 passed\nHEAD 0f512e71d"}
 {"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-11-03T14:47:25.082Z"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-04T17:28:09.677Z","note":"Abandon reason corrected (Board triage m4, December 4, 2026): stale since November 3 with no thread; supersession by 1390 is not proven. The November 3 work is in no current repository; reopen as a new increment if umbrella handoff still needs it.","model":"claude-opus-5-5[1m]"}

@@ -1,0 +1,14 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T10:43:48.259Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-14T10:43:48.262Z","note":"session 01a27355-332f-7270-a0dd-0d131ec78755"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T10:43:48.262Z","line":"Bound streamed discovery and verify late capabilities and one-shot callers"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T10:45:33.139Z","evidence":"55f0d58813d1b87c05fe6d4d6bf8dbf678ecb735 /Users/anton/.specwithcode/m4/scratch/2026-12-14-local-ui-a963f98e/green5701.log /Users/anton/.specwithcode/m4/scratch/2026-12-14-local-ui-a963f98e/build5701.log\nHEAD 4046de39c","line":"Bound each editor probe on the stream while preserving late and one-shot results"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T10:45:34.600Z","line":"Compare initial configuration, later actions and the first project list"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T10:48:43.242Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1857-first-project-editor-discovery/reports/connection.md\nHEAD 4046de39c","line":"Ten cold starts and ten reconnects matched. Slow-probe config improved 5.10 times."}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-14T11:06:16.952Z","note":"review by gemini-4-neon (google) at 46e3df8afb1a: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T11:07:21.509Z","line":"Reproduce the two blockers and protect late snapshots, reconnects and one-shot timeouts."}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T11:11:47.832Z","evidence":"/Users/anton/.specwithcode/m4/scratch/2026-12-14-local-ui-a963f98e/green5703b.log\nHEAD 0a7d511c1","line":"88 passed, 1 skipped. Shared reveal probes and preserved live rule updates. Server build passed."}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-14T11:11:49.364Z","line":"Rerun the real and held probes with the corrected production server and compare all sockets."}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-14T11:15:10.254Z","evidence":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1857-first-project-editor-discovery/reports/recheck.md\nHEAD 0a7d511c1","line":"20 sockets matched. Config 5.10x faster with a held local scan. Real list 1618 to 1009 ms."}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-14T11:29:48.980Z","note":"review by gemini-4-neon (google) at 6224d3cbaf7a: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T11:30:04.303Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T11:30:04.304Z","status":"completed"}

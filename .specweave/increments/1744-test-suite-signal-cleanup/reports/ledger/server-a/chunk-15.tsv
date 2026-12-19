@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/Adapters/OpenCode2AdapterV2.test.ts	OpenCode2 adapter	returns the server it reconnected to once the session closes	1	fix		Previously flaky (1.0.76); still it.live with a fixed 200 ms wall-clock sleep before the borrower assert; wait on the event instead	

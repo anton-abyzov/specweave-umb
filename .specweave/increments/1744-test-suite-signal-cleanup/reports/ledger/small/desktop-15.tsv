@@ -1,0 +1,5 @@
+apps/desktop/src/snapShot/LinuxSnapShot.test.ts		does not try the extension or picker after portal rejection %s	1/row2	delete	each-row	denied status takes the same no-fallback branch as cancelled row	1/row1
+apps/desktop/src/snapShot/NiriSnapShot.test.ts		rejects unsupported Niri version %s	1/row2	delete	each-row	older numeric version hits same threshold branch as 24.11	1/row1
+apps/desktop/src/snapShot/NiriSnapShot.test.ts		accepts Niri version %s	1/row3	delete	each-row	same accept branch as the plain version rows	1/row2
+apps/desktop/src/snapShot/PortalCaptureShortcut.test.ts		encodes %s as an XDG shortcut	1/row5	delete	each-row	named arrow key uses same name-map branch as pageup	1/row3
+apps/desktop/src/snapShot/RegionSnapShot.test.ts		bounds $width x $height physical pixels before encoding	1/row2	delete	each-row	portrait case is the same scale branch as landscape row	1/row1

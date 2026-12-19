@@ -1,0 +1,16 @@
+{
+  "id": "1912-jarvis-shortcut-safe-test",
+  "uuid": "e5b8a98b-ef5b-472d-90d1-a51e2615e4a8",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-17T18:42:26.079Z",
+  "updated": "2026-12-17T20:45:32.717Z",
+  "lastActivity": "2026-12-17T20:45:32.717Z",
+  "title": "Talk shortcut on the Persi Jarvis setup page is a safe test",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-17T20:45:32.715Z",
+  "approvedAt": "2026-12-17T20:45:32.717Z"
+}

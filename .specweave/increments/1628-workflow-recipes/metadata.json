@@ -1,0 +1,13 @@
+{
+  "id": "1628-workflow-recipes",
+  "uuid": "31e25151-cb35-4836-ac51-d5081822424e",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T14:25:59.141Z",
+  "updated": "2026-12-04T14:25:59.141Z",
+  "lastActivity": "2026-12-04T14:25:59.150Z",
+  "title": "Shareable Workflow Recipes for the plan, build and cross-family review chain",
+  "project": "specweave-umb",
+  "parent": "1626-mods-chat-to-panel"
+}

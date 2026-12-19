@@ -1,0 +1,16 @@
+{
+  "id": "1880-thread-opening-content",
+  "uuid": "8bcd39b2-f5e4-4403-bca8-fda716299b24",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-15T04:51:01.101Z",
+  "updated": "2026-12-15T05:24:45.299Z",
+  "lastActivity": "2026-12-15T05:24:45.299Z",
+  "title": "Fix blank thread openings in main and split panes",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-15T05:24:45.297Z",
+  "approvedAt": "2026-12-15T05:24:45.299Z"
+}

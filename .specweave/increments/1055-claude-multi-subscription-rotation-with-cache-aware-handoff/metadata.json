@@ -1,15 +1,17 @@
 {
   "id": "1055-claude-multi-subscription-rotation-with-cache-aware-handoff",
   "uuid": "3264c16e-d56d-46bf-8529-dea109c75fd6",
-  "status": "planned",
+  "status": "abandoned",
   "type": "feature",
   "priority": "P1",
   "created": "2026-10-24T18:32:20.922Z",
-  "updated": "2026-10-24T18:32:20.922Z",
-  "lastActivity": "2026-10-24T18:32:20.922Z",
+  "updated": "2026-12-04T17:25:49.604Z",
+  "lastActivity": "2026-12-04T17:25:49.604Z",
   "title": "Claude multi-subscription rotation with cache-aware handoff",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "abandonedReason": "Oct 24 spec targeting retired specwithcode-dev; superseded by 1397 and 1400 (decision_provider_accounts.md)",
+  "abandonedAt": "2026-12-04T17:25:49.604Z"
 }

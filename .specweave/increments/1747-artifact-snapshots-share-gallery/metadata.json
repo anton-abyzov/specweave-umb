@@ -1,0 +1,15 @@
+{
+  "id": "1747-artifact-snapshots-share-gallery",
+  "uuid": "43a39426-daa6-4ec9-8d01-6b1ad9e1989d",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T19:43:37.669Z",
+  "updated": "2026-12-12T16:45:04.508Z",
+  "lastActivity": "2026-12-12T16:45:04.508Z",
+  "title": "Artifact snapshots: hardened viewer, share links, Make your own and a gallery",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/sharedRepositories.test.ts	sharedRepositoryContext	says nothing when nothing is shared	1	fold	trivial	Empty input returns empty string; one assertion in the context-text case	writes one line per repository, caps the names and points code facts at the repository

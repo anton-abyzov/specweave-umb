@@ -1,0 +1,37 @@
+# Per-tool sign-in, connector overlap, phrases and release moved out of 1559
+
+## Problem
+
+Increment 1559 declared more acceptance criteria than the 8-AC closure cap allows, so on December 4, 2026 (Board triage, owner's direction that over-strict criteria should be resolved, not left open) the criteria it could not prove at close moved here. AC-06 and AC-08 were never delivered (their tasks T-03 and T-05 were skipped as good enough on December 4, 2026); the latest review on file (GPT-6.x Sol, PR 1077) said fix first.
+
+## Scope
+
+In: the 4 criteria below, moved from [1559](../1559-integrations-lists-claudeai-account-connectors-and-per-tool-sign-in-steps/spec.md). Out: 1559's own kept criteria (closed there).
+
+## Acceptance Criteria
+
+- [ ] AC-01: Every web-address server in the list has a "Sign in once" step in its details, one line per tool it is ticked for on that machine: Claude Code `claude mcp login <name> --no-browser`, Codex `codex mcp login <name>`, Gemini "In Gemini CLI on <machine>, type `/mcp auth <name>`", Copilot "Copilot asks you to sign in the first time a thread uses it." Tools with no known step show none. Commands have Copy. The step after a guided add shows the same lines. (was 1559 AC-06)
+- [ ] AC-02: A server in the list whose address is also a claude.ai connector on that machine says so in one line: "Claude Code on <machine> also has this from your claude.ai account." The guided add says the same before Save when the address being added matches a connector there, with "Add anyway". (was 1559 AC-08)
+- [ ] AC-03: All new copy has phrases in every shipped locale, and the headless layout check of 1472 T-03 passes with the new group present. (was 1559 AC-10)
+- [ ] AC-04: Released through `scripts/release/request-release.sh`; the released build on M5 shows the group with the connectors `claude mcp list` prints there. (was 1559 AC-11)
+
+## Approach
+
+Re-run each criterion's original check from 1559 on current main, fix what fails, then one cross-family review (Gemini 4 Neon, GPT-6.2 Sol fallback) before closing.
+
+## Decisions
+
+### Asked
+- none
+### Defaulted (change any before sw-do)
+- D-01 Planned, not active: nobody is working it yet.
+### Open
+- none
+
+## Tasks
+
+### T-01 Re-prove the delivered criteria on current main
+- AC: AC-03, AC-04 | Files: .specweave/increments/1637-connectors-1559-followups/reports/ | Test: each criterion's check from 1559 passes on current main (code through `specweave-studio checks run`, reports by reading them against their public links)
+
+### T-02 Finish the criteria 1559 never delivered
+- AC: AC-01, AC-02 | Files: .specweave/increments/1637-connectors-1559-followups/reports/ | Test: the check named in each criterion, run on current main

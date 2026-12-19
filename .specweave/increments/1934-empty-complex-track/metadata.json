@@ -1,0 +1,18 @@
+{
+  "id": "1934-empty-complex-track",
+  "uuid": "c0da07aa-9786-4964-a7e7-f5923de2c991",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T04:59:27.071Z",
+  "updated": "2026-12-18T09:03:37.147Z",
+  "lastActivity": "2026-12-18T09:03:37.147Z",
+  "title": "Empty Complex track with a Daily fallback switch",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T09:03:37.140Z",
+  "approvedAt": "2026-12-18T09:03:37.147Z"
+}

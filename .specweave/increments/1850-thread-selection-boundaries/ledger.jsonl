@@ -1,0 +1,13 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T16:39:18.590Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-13T16:39:18.592Z","note":"session 01a27044-a835-7392-b7a9-80889b08e6f1"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T16:39:18.593Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T16:42:34.093Z","evidence":"3e38b66da, 73 tests passed, headless split selection and Markdown copy before/after in reports/selection.md\nHEAD b9888cc70"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-13T16:51:20.839Z","note":"review by gemini-4-neon (google) at 3e38b66da484: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-13T17:01:43.502Z","note":"review by gemini-4-neon (google) at f2174d13eb9b: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-13T17:08:24.811Z","note":"review by gemini-4-neon (google) at 63209ddb0d0d: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T17:17:42.396Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T17:20:11.810Z","evidence":"9d00da135, 80 focused tests passed. 12 isolated macOS native Select All and Copy assertions passed, including Tiptap. Evidence in reports/native-menu.\nHEAD d19dfb0c2"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-13T17:26:26.235Z","note":"review by gemini-4-neon (google) at 9d00da135eb1: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-14T03:04:01.266Z","note":"review by gemini-4-neon (google) at a300a68a3891: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T03:04:41.615Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T03:04:41.623Z","status":"completed"}

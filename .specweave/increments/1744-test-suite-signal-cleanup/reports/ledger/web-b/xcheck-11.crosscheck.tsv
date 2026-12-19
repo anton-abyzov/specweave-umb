@@ -1,0 +1,1 @@
+52-components-root	apps/web/src/components/threadActionMenu.logic.test.ts	disables both lifecycle directions without permission (reversed: %s)	Permission gate (canOperate false); reversed row is the only assertion of unpin/unsettle/unsnooze disabled and the twin for 52 row "flips lifecycle labels" duplicate delete, so cutting it leaves those ids unchecked.

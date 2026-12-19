@@ -1,0 +1,12 @@
+{
+  "id": "1709-models-settings-area",
+  "uuid": "3d8787af-2a0a-41b6-88f9-4cc505cf737c",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-08T14:48:39.138Z",
+  "updated": "2026-12-08T14:48:39.138Z",
+  "lastActivity": "2026-12-08T14:48:39.138Z",
+  "title": "Models gets its own Settings area with an overview",
+  "project": "specweave-umb"
+}

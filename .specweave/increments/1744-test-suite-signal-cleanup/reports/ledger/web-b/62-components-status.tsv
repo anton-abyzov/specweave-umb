@@ -1,0 +1,1 @@
+apps/web/src/components/status/statusModel.test.ts	status model	names the host as a machine, never a Mac, so Linux and Windows read right	1	delete	copy-style	Asserts wording of group descriptions does not contain "Mac"; pure copy check, no logic	

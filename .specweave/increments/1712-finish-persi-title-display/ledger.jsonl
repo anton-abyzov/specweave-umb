@@ -1,0 +1,14 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-08T15:12:09.350Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-08T15:12:09.351Z","note":"session 01a24e26-8534-7380-b20b-57c99f7ff9b0"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-08T15:12:09.352Z"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-08T15:22:53.110Z"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-08T15:22:53.482Z","note":"review by gemini-4-neon (google) at cbf736a35ec0: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-08T15:32:28.530Z"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-08T15:32:28.892Z","note":"review by gemini-4-neon (google) at 2f563c9726c9: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-08T15:36:44.492Z","note":"review by gemini-4-neon (google) at e86b87fd785f: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-08T15:46:53.679Z","evidence":"Merged PR #1408 at 576f5b287. All 22 check results clean on e86b87fd7. Focused web and server suites passed.\nHEAD 6d19a3e065","link":"https://github.com/anton-abyzov/specwithcode/pull/1408"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-08T15:46:54.746Z","evidence":"2f563c972 tests saved Percy in Telegram pairing, status and approvals. All 3 tests passed and final CI was green.\nHEAD 6d19a3e065","link":"https://github.com/anton-abyzov/specwithcode/pull/1408"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-08T15:46:55.604Z","evidence":"e86b87fd7; 73 focused tests passed. Gemini 4 Neon verified the breadcrumb, tooltip and accessible label on this exact head.\nHEAD 6d19a3e065","link":"https://github.com/anton-abyzov/specwithcode/pull/1408"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-08T15:51:37.451Z","note":"review by gemini-4-neon (google) at e86b87fd785f: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-08T15:51:47.334Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-08T15:51:47.336Z","status":"completed"}

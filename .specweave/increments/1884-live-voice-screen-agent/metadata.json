@@ -1,0 +1,17 @@
+{
+  "id": "1884-live-voice-screen-agent",
+  "uuid": "16fa4d66-2fdc-43b1-944d-17066f39d36e",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-15T16:01:10.973Z",
+  "updated": "2026-12-18T14:06:19.488Z",
+  "lastActivity": "2026-12-18T14:06:19.488Z",
+  "title": "Talk to Persi on Mac and it sees the screen and acts while you speak",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site",
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

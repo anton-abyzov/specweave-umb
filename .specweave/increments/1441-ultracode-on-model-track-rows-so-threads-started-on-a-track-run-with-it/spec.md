@@ -21,7 +21,7 @@ Out: the project-wide default of 1295 (on for every thread that never chose, usa
 
 ## Acceptance Criteria
 
-- [ ] AC-01: In Settings > Models and in Project settings on Tracks, a Daily or Complex row whose own source lists the model with an Ultracode option shows an Ultracode switch beside the effort level. Rows without it (GPT, a Claude model through Copilot, Haiku 4.5) and every Review row show none.
+- [ ] AC-01: In Settings > Models and in Project settings on Tracks, a Daily or Complex row whose own source lists the model with an Ultracode option shows an Ultracode switch beside the effort level. Rows without it (GPT, a Claude model through Copilot, Haiku 4.5) and every Review row show none. A headless capture (`headless: true`) shows the rows with the switch on and off.
 - [ ] AC-02: Turning the switch on saves `ultracode: true` in that entry's options and keeps its effort; turning it off removes the option. On a built-in track the whole built-in list is saved as the person's own, like an effort change, with only that row different.
 - [ ] AC-03: A new draft in a Tracks project whose first Daily entry has Ultracode on shows it in the composer ("Medium · Ultracode"), and the thread it starts has `ultracode: true` in its model selection.
 - [ ] AC-04: A thread started without a named model on an entry with Ultracode on (`delegate_task`, `studio_thread_launch`, `create_threads`, a draft sent unpicked) starts with `ultracode: true`, both when the track moves it to another model and when the entry is the model it already had.
@@ -29,7 +29,22 @@ Out: the project-wide default of 1295 (on for every thread that never chose, usa
 - [ ] AC-06: An entry's Ultracode is never applied to a model that does not offer it (the same model on a source of another harness, or a release without it), and such a launch does not fail.
 - [ ] AC-07: A routine's own thread started from a track does not take the row's Ultracode.
 - [ ] AC-08: On a Tracks project the Models popover's "New threads" row names the first Daily model with its effort, and Ultracode when on, and links to Project settings. It has no model picker, no "Use default", no effort row and no Ultracode button. On One model it is unchanged.
-- [ ] AC-09: A headless capture (`headless: true`) shows the rows with the switch on and off.
+
+## Original acceptance criteria
+
+The grouped outcomes retain every original requirement. References within the original text and earlier reports use the original numbering. Each group requires the union of its original tasks.
+
+| Current | Original |
+| --- | --- |
+| AC-01 | AC-01, AC-09 |
+| AC-02 | AC-02 |
+| AC-03 | AC-03 |
+| AC-04 | AC-04 |
+| AC-05 | AC-05 |
+| AC-06 | AC-06 |
+| AC-07 | AC-07 |
+| AC-08 | AC-08 |
+
 
 ## Approach
 
@@ -79,7 +94,7 @@ Risks: a worker delegated by a thread that runs Ultracode inherits its parent's 
 - AC: AC-04, AC-05, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/TracksLaunch.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/TracksLaunch.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunchModel.ts, repositories/anton-abyzov/specwithcode/apps/server/src/ws.ts, repositories/anton-abyzov/specwithcode/apps/server/src/scheduledTasks/ScheduledTaskService.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && ../../node_modules/.bin/vp test run src/project/TracksLaunch.test.ts src/project/TaskRouting.test.ts src/project/TaskRouting.startEffort.test.ts
 
 ### T-03 Web: the switch on track rows
-- AC: AC-01, AC-02, AC-03, AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelTracksSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelTracksSettings.effort.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/model-tracks/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/model-tracks/verify.mjs | Test: cd repositories/anton-abyzov/specwithcode/apps/web && ../../node_modules/.bin/vp test run src/components/settings/ModelTracksSettings.effort.test.tsx
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelTracksSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelTracksSettings.effort.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/model-tracks/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/model-tracks/verify.mjs | Test: cd repositories/anton-abyzov/specwithcode/apps/web && ../../node_modules/.bin/vp test run src/components/settings/ModelTracksSettings.effort.test.tsx
 
 ### T-04 Web: the Models popover on a Tracks project
 - AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ProjectModelsPopover.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ProjectModelsPopover.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSurface.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && ../../node_modules/.bin/vp test run src/components/studio/shell/ProjectModelsPopover.test.tsx
@@ -88,4 +103,13 @@ Risks: a worker delegated by a thread that runs Ultracode inherits its parent's 
 - AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/docs/studio/claude-workflows.md | Test: cd repositories/anton-abyzov/specwithcode && grep -q "track row" docs/studio/claude-workflows.md
 
 ### T-06 Review, merge, release and close 1441
-- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08, AC-09 | Files: none | Test: specweave verify 1441-ultracode-on-model-track-rows-so-threads-started-on-a-track-run-with-it
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-08 | Files: none | Test: specweave verify 1441-ultracode-on-model-track-rows-so-threads-started-on-a-track-run-with-it
+
+### T-07 Keep automatic baseline choices separate from caller choices and fit remote switches
+- AC: AC-04, AC-05, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunchModel.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunch.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/handlers.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/TracksLaunch.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/modelTracks.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/modelTracks.test.ts | Test: focused launch, track and remote routing tests
+
+### T-08 Preserve narrow local defaults and legacy switches, and exclude dormant remote defaults
+- AC: AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunchModel.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunch.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/project/remoteLaunchModel.test.ts | Test: focused launch, remote routing, narrow mode and task routing tests
+
+### T-09 Retain a legacy top-level Ultracode effort on a coordinator launch
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpTaskRouting.test.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/effortLevel.ts | Test: focused task routing and effort tests

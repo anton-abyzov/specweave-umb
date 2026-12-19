@@ -1,0 +1,571 @@
+{
+ "designs": [
+  {
+   "part": "A: Mac switch \"Talk while your iPhone is locked\" (desktop/web voice settings), read-only design. All citations are origin/main f639e777f (local main was 19 behind, so everything was read via git show).",
+   "findings": [
+    "Nothing in any client calls voice.updatePreferences today. On origin/main its only caller is the 1719 sync (apps/server/src/voice/live/VoiceLiveSync.ts:386-395). The web registers just status, setLiveKey and clearLiveKey (apps/web/src/studio/liveVoiceKeyCommands.ts:6-19), and iOS, mobile and desktop never call it. So the owner has no UI to turn locked-phone voice on, and it stays at the default false (apps/server/src/voice/live/liveBudget.ts:26-30).",
+    "RPC contract: the payload is VoiceUpdatePreferencesInput, where all three keys are optional (packages/contracts/src/voice.ts:250-254). The success type is the full VoiceStatus (voice.ts:304-308), whose `lockedPhoneVoice: Schema.Boolean` field sits at voice.ts:238. The handler calls bridge.updatePreferences(patch) directly (apps/server/src/voice/live/rpc.ts:78).",
+    "The brief says the cap and the session limit must be sent unchanged. They do not need to be sent. The server merges a partial patch: `patch.x ?? preferences.x` for each field (apps/server/src/voice/live/VoiceSpend.ts:293-297), and an existing test already sends `{ lockedPhoneVoice: true }` alone (VoiceSpend.test.ts:438). Sending them would actually be harmful. The 1719 sync stamps all three preferences as one unit (voiceLiveSyncCore.ts:38-47, preferencesPrint :92-93). A cap or limit echoed from a stale status read would get a new stamp and overwrite a newer value that another Mac synced in. Send `{ lockedPhoneVoice }` only.",
+    "Auth: voice.updatePreferences needs settings:write (packages/contracts/src/voiceMethods.ts:39). It is owner-only, so a coordinator principal is refused (apps/server/src/auth/RpcAuthorization.ts:476-484, 512, 536-537). It is not in the voice:converse allow-list (voiceMethods.ts:47-55), so a locked phone can never flip the switch. The web already gates on machineOwner plus settings:write plus orchestration:read (apps/web/src/components/settings/LiveVoiceKeySetting.tsx:36-42) and on a local, connected Electron window (:46-50, :64). The switch can reuse that gate as is.",
+    "What the server does on a change: it saves under the admission lock. Turning the switch off cancels locked-phone starts that are not live yet (VoiceBridge.ts:582-590, 595-599) and ends running locked-phone sessions with endedBy 'locked-phone-off' (:569-575, :600). It then returns the fresh status (:601). The save is refused with 'live-unavailable' when the spend file is broken (VoiceSpend.ts:531) and with 'invalid' for out-of-bounds values (:541).",
+    "Sync to the other Macs works already, with one test covering it (VoiceLiveSync.test.ts:190-203). A local edit is detected and stamped within 15 s (VoiceLiveSync.ts:74, 409-414). Sync is pull-only: the answering route is read-only (:421-425) and a round only asks peers (:329-348). Each Mac asks its peers every 4th look, about every 60 s (:75, :410-412), and applies a newer value through its own bridge.updatePreferences (:386-395). Turning the switch off therefore also ends locked sessions on the Mac that hosts Persi. The worst-case lag from flipping it on one Mac to the Persi host seeing it is about 60 s plus 15 s. Peers need a management token (:95-110).",
+    "The mint gate reads the same file the bridge writes: lockedPhoneVoiceAt reads voice-live.json on every mint (apps/server/src/cloud/voiceMint.ts:32-33 via VoiceSpend.ts:405-410). CloudLink refuses a voice:converse mint proof while the switch is off (CloudLink.ts:1889-1897, voiceMint.ts:17-25, 36-42). With the switch on, the removed-phone catch-up also runs on the fast interval (ConnectPhoneRevocation.ts:568-582).",
+    "iPhone chain: the field is VoiceStatus.lockedPhoneVoice (SWCWire/Voice.swift:234), read as lockedPhoneReady (:256). The Talk-while-locked toggle is bound to .constant(false) and disabled until lockedPhoneReady is true (GlobalSettingsSheet.swift:401-408). apply() turns the iPhone setting off whenever the Mac reports false (SWCVoice/VoiceSettings.swift:75-78). Status is read only in the card's .task (GlobalSettingsSheet.swift:410), from the voice machine's route (line 44, VoiceTalk.swift:313-316). So the toggle becomes usable the next time the iPhone settings sheet opens after the Persi host reports true. It does not update live. Turning the toggle on runs prepareLocked, which mints the voice login on the voice machine (VoiceTalk.swift:220-229). The Watch locked start then passes the lockedEnabled check (WatchLiveRelay.swift:117). No Swift change is needed for Part A.",
+    "What the locked voice-only login allows when the switch is on:\n- It is minted only for an exact voice:converse proof, as pairing scopes [voice:converse] labelled 'SpecWithCode Connect voice' (voiceMint.ts:48-51).\n- It lasts 7 days instead of 1 hour, because a locked phone cannot renew (EnvironmentAuthPolicy.ts:18-23, 29-30).\n- It may call only voice.ask, reply, liveStart, liveStream, liveSend, liveEnd and status (voiceMethods.ts:47-55; contracts clientRpcPermissions.ts:359-360). Every other call is refused because the session lacks orchestration:read (RpcAuthorization.ts:625-632, 716). It can never reach setLiveKey, clearLiveKey or updatePreferences, so it can neither read the key nor change the limits.\n- Every call also needs the phone to be approved right now (RpcAuthorization.ts:642-656, 706-714) and the switch to be on right now (rpc.ts:38-47, applied to all seven handlers :49-75).\n- voice.ask queues the owner's words into Persi's chat as a normal message, never steering. Cards are never answered by voice (percyLink.ts:1-6). Approvals still need a tap, which matches the iPhone warning copy (VoiceSettings.swift:45).\n- The relay already allows the mobile client to hold voice:converse (infra/relay/src/auth/RelayTokens.ts:71-77).",
+    "Server checks that need changing: none. The gate, the per-call switch check, the device check, session teardown and the sync all key off the same preferences.lockedPhoneVoice. One small pre-existing doc mismatch: the comment at rpc.ts:10-11 says ending a session and reading status still work when the switch is off, but liveEnd and status run lockedPhoneAllowed too (rpc.ts:73-75). That is harmless because the bridge ends the sessions itself (VoiceBridge.ts:600). Fix the comment in passing, or leave it.",
+    "The tests next to the component do not use testing-library. LiveVoiceKeySetting.test.tsx uses react-test-renderer plus vite-plus/test, with vi.mock for env, state/environments, state/session, client-runtime and use-atom-command (LiveVoiceKeySetting.test.tsx:1-64). Switch rows mock ../ui/switch as a role=switch button (AideSetting.test.tsx:30-45). New tests should follow that pattern.",
+    "Every searchableSetting id must exist in settingsSearchItems, because the lookup uses a non-null assertion (settingsSearch.ts:387-392). A new row therefore needs a new search item. Translations are optional, since unknown phrases fall back to English (i18n.test.ts:177). The existing live-voice title has entries in each settingsAreas/<lang>.ts at line 14, so adding the new title there keeps the pattern."
+   ],
+   "design": "Add one SettingsRow inside the existing Voice section, directly after <LiveVoiceKeySetting /> (apps/web/src/components/settings/PercySettingsPanel.tsx:53-57). Nothing else in the layout or styling changes.\n\n1. Command. In apps/web/src/studio/liveVoiceKeyCommands.ts, add `updateLiveVoicePreferences = createEnvironmentRpcCommand(connectionAtomRuntime, { label: \"live-voice:update-preferences\", tag: VOICE_RPC_METHODS.updatePreferences })`.\n\n2. Shared gate. In LiveVoiceKeySetting.tsx, export the existing canManage (rename it canManageLiveVoice) and pull lines 46-50 into an exported useLocalVoiceMachine() helper. The new row then reuses the same owner and local-machine gate without duplicating it.\n\n3. New component apps/web/src/components/settings/LockedPhoneVoiceSetting.tsx (about 130 lines). It renders `<SettingsRow {...searchableSetting(\"locked-phone-voice\")} description=... control={<Switch .../>}>`, using the Switch pattern at PercySharedSetting.tsx:612-617.\n   - Description: \"Lets your iPhone and paired Watch talk to Persi without unlocking. Anyone who can use Persi from your Lock Screen or Watch can ask about your work and request actions. Your usual approvals still need a tap. Applies to all your Macs.\" This mirrors VoiceSettings.lockedSubtitle.\n   - State: read voice.status with the `quiet` options (LiveVoiceKeySetting.tsx:34). Store `status` and `busy`, and use a `writing` ref against double submits, as KeyControls does.\n   - Switch props: checked={status.lockedPhoneVoice}; disabled when !status, busy, status.unavailable === \"live-unavailable\", or the session is no longer the owner; aria-label is the title.\n   - onCheckedChange(next): check stillOwner() again, then call update({ environmentId, input: { lockedPhoneVoice: next } }). Send only this key: no cap and no limit.\n   - Result: accept it only when result._tag === \"Success\" && result.value.lockedPhoneVoice === next, then setStatus(result.value). Otherwise show a fixed role=alert \"Could not confirm the change.\" with a \"Check again\" button that re-reads status. Never show RPC text.\n   - Inline status lines:\n     - when on: \"Next, turn on Talk while locked in Voice settings on your iPhone.\"\n     - when off: \"Off. A locked iPhone or Watch cannot talk to Persi. Turning it off ends any locked session now.\"\n   - When the window is not local or the session is not the owner: show \"Change this in the desktop app on one of your Macs.\" The 1719 sync spreads the value, so any Mac works.\n   - Show the row whether or not a key is saved: the mint gate does not need a key, and locked built-in voice.ask/reply works without one.\n   - No confirm dialog. The iPhone has its own opt-in toggle, so two deliberate switches are already needed.\n\n4. Search item. In apps/web/src/components/settings/settingsSearchItems.ts, add `{ id: \"locked-phone-voice\", title: \"Talk while your iPhone is locked\", to: \"/settings/percy\", searchTerms: [\"Persi lock screen locked iPhone Apple Watch voice talk without unlocking GPT-Live\"], desktopOnly: true }` after the live-voice-key item (lines 396-402).\n\n5. Optional: add the new title to the 8 settingsAreas phrase files.\n\nNo server, contract or Swift change is needed for Part A.",
+   "files": [
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/studio/liveVoiceKeyCommands.ts",
+     "change": "Add the updateLiveVoicePreferences command (VOICE_RPC_METHODS.updatePreferences). Currently 19 lines, about 24 after.",
+     "lines": 19
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/LockedPhoneVoiceSetting.tsx",
+     "change": "New file, about 130 lines. One SettingsRow with a Switch that reads voice.status.lockedPhoneVoice and writes { lockedPhoneVoice } through updatePreferences. Owner-gated, local Electron only.",
+     "lines": 0
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/LiveVoiceKeySetting.tsx",
+     "change": "Export canManage (as canManageLiveVoice) and a useLocalVoiceMachine() helper taken from lines 46-50, so the new row shares the gate. About +8 lines.",
+     "lines": 277
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/PercySettingsPanel.tsx",
+     "change": "Import LockedPhoneVoiceSetting and render <LockedPhoneVoiceSetting /> after <LiveVoiceKeySetting /> in the percy-voice section. +2 lines.",
+     "lines": 61
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/settingsSearchItems.ts",
+     "change": "Add the 'locked-phone-voice' search item, desktopOnly, after live-voice-key. +7 lines, to about 1334 (under 1,500).",
+     "lines": 1327
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/settingsAreas/de.ts",
+     "change": "Optional: translation of 'Talk while your iPhone is locked'. +1 line.",
+     "lines": 69
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/settingsAreas/es.ts",
+     "change": "Optional: translation of the new title. +1 line.",
+     "lines": 69
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/settingsAreas/fr.ts",
+     "change": "Optional: translation of the new title. +1 line.",
+     "lines": 69
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/settingsAreas/ja.ts",
+     "change": "Optional: translation of the new title. +1 line.",
+     "lines": 69
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/settingsAreas/ko.ts",
+     "change": "Optional: translation of the new title. +1 line.",
+     "lines": 69
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/settingsAreas/pt.ts",
+     "change": "Optional: translation of the new title. +1 line.",
+     "lines": 69
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/settingsAreas/ru.ts",
+     "change": "Optional: translation of the new title. +1 line.",
+     "lines": 69
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/settingsAreas/zh.ts",
+     "change": "Optional: translation of the new title. +1 line.",
+     "lines": 69
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/LockedPhoneVoiceSetting.test.tsx",
+     "change": "New test file, about 200 lines, using the react-test-renderer and vite-plus/test pattern from LiveVoiceKeySetting.test.tsx plus the ../ui/switch mock from AideSetting.test.tsx:30-45.",
+     "lines": 0
+    },
+    {
+     "path": "/Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/settingsSearch.test.ts",
+     "change": "Add a case: 'lock screen' finds locked-phone-voice on desktop and is hidden in browser search. About +8 lines.",
+     "lines": 418
+    }
+   ],
+   "tests": [
+    "LockedPhoneVoiceSetting.test.tsx, case 1: reads status with { environmentId: 'local', input: {} } and renders the role=switch with aria-checked=false. A click calls voice.updatePreferences with exactly { environmentId: 'local', input: { lockedPhoneVoice: true } }, asserted with toEqual so that no cap or limit keys are sent. The switch then shows on, with the 'turn on Talk while locked on your iPhone' line.",
+    "LockedPhoneVoiceSetting.test.tsx, case 2: turning off sends { lockedPhoneVoice: false } and shows the 'ends any locked session now' line.",
+    "LockedPhoneVoiceSetting.test.tsx, case 3: a Failure result, or a Success whose value.lockedPhoneVoice differs from the request, shows 'Could not confirm the change.' with role=alert and no RPC error text. 'Check again' re-reads status.",
+    "LockedPhoneVoiceSetting.test.tsx, case 4: two clicks while the first update is pending send one call. The switch is disabled while busy and when status.unavailable === 'live-unavailable'.",
+    "LockedPhoneVoiceSetting.test.tsx, case 5: it.each over browser, remote primary, disconnected, non-owner, signed out, read only and voice only (mirroring LiveVoiceKeySetting.test.tsx:193-223). For each, status is never read, no switch renders, and the 'desktop app on one of your Macs' text shows.",
+    "LockedPhoneVoiceSetting.test.tsx, case 6: ownership revoked in the registry before onCheckedChange means no update call (mirrors LiveVoiceKeySetting.test.tsx:225-236).",
+    "LockedPhoneVoiceSetting.test.tsx, case 7: with liveKeySaved false and liveAvailable false, the switch still renders and works, because locked built-in voice needs no key.",
+    "settingsSearch.test.ts: 'lock screen' and 'locked iPhone' return locked-phone-voice on desktop. Browser search hides it (follow the pattern at :76-80).",
+    "Already covered on the server, so no new test is needed: a partial patch keeps the cap (VoiceSpend.test.ts:432-441); switching off ends locked sessions (VoiceBridge.test.ts:897-910); the switch syncs between Macs (VoiceLiveSync.test.ts:190-203); the mint gate follows the switch (auth/voiceScope.test.ts:375-395). Optional: in VoiceSpend.test.ts:438, also assert that monthlyCapUsd and sessionLimitMinutes are unchanged after { lockedPhoneVoice: true }.",
+    "Run: `specweave-studio checks run -- npm --prefix apps/web test -- LockedPhoneVoiceSetting settingsSearch LiveVoiceKeySetting` inside the checks copy."
+   ],
+   "acceptance": [
+    "On a local desktop window signed in as the machine owner, Settings > Persi > Voice shows a 'Talk while your iPhone is locked' row below 'Live voice with OpenAI'. No other row moves or changes style.",
+    "The switch reflects voice.status.lockedPhoneVoice. Toggling it sends voice.updatePreferences with { lockedPhoneVoice } only, and the switch shows the returned status.",
+    "The switch is not offered in a browser window, a remote window, a disconnected window, a non-owner session, a read-only session or a voice-only session.",
+    "Within about 75 s, every paired Mac with a management token reports the same lockedPhoneVoice in voice.status (1719 sync).",
+    "After the Persi host reports true, reopening iPhone Settings > Voice enables the 'Talk while locked' toggle (GlobalSettingsSheet.swift:401-410).",
+    "Turning the Mac switch off ends any running locked-phone live session with endedBy 'locked-phone-off'. The next iPhone status read turns the iPhone toggle off (VoiceSettings.swift:77).",
+    "The settings search for 'lock screen' finds the row in the desktop app."
+   ],
+   "risks": [
+    "Sync stamps all three preferences as one unit (voiceLiveSyncCore.ts:38-47, 92-93). If one Mac flips the switch while another Mac changes the cap or limit inside the same sync window (about 60 s), the later stamp wins all three fields. The risk is low because no UI edits the cap or limit today. Sending only { lockedPhoneVoice } keeps a stale web read from causing the same loss.",
+    "The iPhone reads status only when the settings card appears (GlobalSettingsSheet.swift:410), and only from the Persi host. If the switch is flipped on a Mac that does not host Persi, the iPhone toggle stays greyed out until the host pulls the change (up to about 60 s) and the owner reopens Settings. Copy that says 'Applies to all your Macs' should not promise instant effect.",
+    "Turning the switch on relaxes security: it allows a 7-day voice-only login (EnvironmentAuthPolicy.ts:19-23) that can queue requests into Persi. It is mitigated by the iPhone's own second opt-in, the per-call switch and device checks (rpc.ts:38-47, RpcAuthorization.ts:642-656), and taps still being required for approvals. No confirm dialog is proposed. Add one only if the owner wants it.",
+    "A Mac whose spend file is unreadable refuses the change with 'live-unavailable' (VoiceSpend.ts:531). The row must stay disabled with a reason in that case, not fail silently.",
+    "Pre-existing comment mismatch at rpc.ts:10-11. Harmless, but a reviewer may flag it."
+   ],
+   "needsDevice": false
+  },
+  {
+   "part": "B: keep the iPhone app alive during a Watch live session (locked or backgrounded), carry an unlocked session through a lock, start while locked",
+   "findings": [
+    "Repo state: the local checkout is 19 commits behind origin/main, so every citation comes from `git show origin/main:<path>` at f639e777f (December 11, 2026).",
+    "Cold, locked wake path. The Watch's sendMessageData launches the iPhone app in the background. SwiftUI `SpecWithCodeApp.init` runs at apps/ios/App/SpecWithCodeApp.swift:20-30 and calls `AppLaunch.start` (apps/ios/App/AppLaunch.swift:15-31). That parks the engine when locked (:26) and starts `WatchLink` (:28). `WatchLink.start` sets itself as the WCSessionDelegate and activates (apps/ios/App/WatchLink.swift:61-62). The packet arrives in `session(_:didReceiveMessageData:replyHandler:)` (WatchLink.swift:160-166), then `answer` (:74-93), which decodes a WatchLivePacket (:82). The UIApplicationDelegate (apps/ios/App/PushRegistration.swift:30) plays no part, and there is no didFinishLaunching.",
+    "Why the phone stops serving the Watch: the only background time is one `beginBackgroundTask` (WatchLink.swift:100-105), which is never extended. Each packet re-arms a 25 s wind-down (:26, :112-117), but that cannot outlast iOS's roughly 30 s budget. When the budget runs out, the expiry handler calls `live.suspend()` and `endBackgroundWindow()` (:103-104). `suspend()` ends the session as `.phonePaused`, and the Watch hears `.phoneSuspended` (apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift:216-225, :178). Ending the window also releases the engine hold 'watch' (WatchLink.swift:125). That closes the full session's sockets in the background (apps/ios/App/EngineActivity.swift:63-66), so an unlocked background session dies too.",
+    "Nothing keeps the phone's audio alive today. `UIBackgroundModes: [audio]` is declared at apps/ios/project.yml:96, and project-watch.yml includes project.yml (apps/ios/project-watch.yml:4-5). Only voice turns use the audio session: playAndRecord/voiceChat with duckOthers while a turn runs (apps/ios/SWCKit/Sources/SWCVoice/VoiceAudioPolicy.swift:40-48, :75-76), deactivated at idle (:62-63; VoiceTalk.swift:205). A git grep found no silent player or keep-alive. The `.waiting` comment (VoiceAudioPolicy.swift:9-12) records the known constraint that iOS may refuse to activate a session from the background. The only reusable pieces are the audio background mode and the plain-values VoiceAudioSetup pattern. The 1690/1702 locked and CarPlay turns hold audio only while the microphone is live.",
+    "Locked route and Keychain are already readable while locked, after first unlock. The voice login uses kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly (apps/ios/SWCKit/Sources/SWCTransport/VoiceCredential.swift:104, :122; asserted by Tests/SWCTransportTests/VoiceCredentialTests.swift:32). So do the DPoP key (SWCTransport/Dpop.swift:253) and the phone identity (SWCTransport/PhoneIdentity.swift:78; PhoneIdentityTests.swift:120). The machine list and fleet cache are written `.completeFileProtectionUntilFirstUserAuthentication` (SWCTransport/MachineRegistry.swift:241, SWCSync/FleetCache.swift:147). Only the full session's tokens are WhenUnlockedThisDeviceOnly (SWCTransport/CredentialStore.swift:153). No Keychain change is needed. Before the first unlock after a reboot, `lockedReady` returns nil and the Watch gets `.needsUnlock`, which is correct.",
+    "Locked start works once the process stays alive. The locked branch is WatchLiveRelay.swift:113-127. It calls `lockedRouteWhenReady`, which waits at most 3 s (apps/ios/SWCKit/Sources/SWCFeatures/Support/VoiceTalk.swift:395, :401-412), then `machineLockedRoute` (:318-321), then `LiveEngine.lockedVoiceRpc` (apps/ios/SWCKit/Sources/SWCSync/LiveEngine+LockedVoice.swift:55-69). That is a Connect-only connection kept apart from the parked engine: `voiceConnections` is not touched by `setActive` (SWCSync/LiveEngine.swift:225-243). WatchLiveBridge skips the machine pick while locked (apps/ios/App/WatchLiveBridge.swift:32).",
+    "The lock-end rule (WatchLiveRelay.swift:182-184) has a real reason: the full session bypasses the Mac's locked-phone switch. The Mac marks and cuts only sessions a voice-only caller reached (apps/server/src/voice/live/VoiceBridge.ts:503-514, :569-575). The full session also cannot reconnect while locked (CredentialStore.swift:153). So never keep using the full-session channel after the lock.",
+    "The Mac already supports a seamless handover to the voice-only login. A `liveStart` with the same turnId on the same device returns the open session and marks it locked (VoiceBridge.ts:307-311). The voice login keeps the Connect subject, so it is the same device (apps/server/src/cloud/voiceMint.ts:44-51; device key from apps/server/src/auth/RpcAuthorization.ts:676-680). A newer `liveStream` subscription replaces the old one (apps/server/src/voice/live/liveSession.ts:362-379). The Mac keeps a detached session for 20 s (liveSession.ts:80, :386-397). The switch is enforced on every voice-only call (apps/server/src/voice/live/rpc.ts:37-47). A `.close` uplink would end the Mac session (liveSession.ts:355-356), so the phone must drop the old channel with `cancel()` (RpcLiveRelayChannel.swift:64-66, :206-215), not `.close`.",
+    "Conflict to handle: `VoiceAudioPolicy.apply(.idle)` deactivates the shared session (VoiceAudioPolicy.swift:62-63). Its callers are `VoiceTalk.liveEnded` (VoiceTalk.swift:205) and every built-in turn through PercyVoiceController's audio closure (VoiceTalk.swift:456). A phone, Siri or CarPlay turn ending during a Watch session would therefore stop the keep-alive.",
+    "Watch copy for the current lock end: WatchLiveView.swift:152-153 ('Your iPhone locked, so the conversation ended...'). With a handover it shows only when the handover is refused."
+   ],
+   "design": "1) PhoneAudioKeepAlive (new, SWCVoice, iOS only behind #if os(iOS), core testable on macOS through a `KeepAliveAudio` protocol seam). It holds a set of reasons, the same pattern as EngineHolds (EngineActivity.swift:29-72). The first `hold(\"watch-live\")` does three things. It applies a new `VoiceAudioPolicy.relaying` setup: category `.playback`, mode `.default`, options `[.mixWithOthers]` only. There is no record or duckOthers, so no microphone indicator, no Now Playing and the owner's music never pauses. A mixable session is also the kind iOS lets an app activate from the background with the audio mode. It then starts one AVAudioEngine with an AVAudioPlayerNode looping a 1 s buffer of zeros at normal volume, and sets `isRunning`. The last `release` stops the engine and calls `setActive(false, .notifyOthersOnDeactivation)`. It watches three notifications. On `AVAudioSession.interruptionNotification` with `.ended` it restarts while held. On `AVAudioEngineConfigurationChange` it restarts. On `mediaServicesWereReset` it rebuilds. A failed start leaves `isRunning == false`, so the caller falls back to today's background-task path. It logs start and stop with the reason in the 'watch-relay' category.\n\n2) VoiceAudioPolicy: add `Option.mixWithOthers`, `static let relaying`, and `setup(for:relaying:)`. When `.idle` arrives while relaying, `apply(.idle)` re-applies the relay setup instead of deactivating, reading `PhoneAudioKeepAlive.shared.isHeld`. A phone, Siri or CarPlay turn during a Watch session therefore hands back to the keep-alive, not to silence-off.\n\n3) WatchLiveRelay reports activity. Add an `onActivity: (Bool) -> Void` and a private `reported` flag. Call `report()` at the end of handle(), end(), suspend() and the expiry task. The relay is active from the moment `starting = id` is reserved (WatchLiveRelay.swift:108), so a locked cold-wake start is covered, until both `active` and `starting` are nil. The keep-alive therefore cannot outlive 8 s of Watch silence (:89, :252-263), the 13 s start limit (:89), a Watch End (:204-207) or a Mac end (:197-201). That is the bound that keeps it honest.\n\n4) Carry through the lock, replacing WatchLiveRelay.swift:182-184. On the first exchange where `!activeIsLocked && routes.isLocked()`:\n- If Talk while locked is off (`!routes.lockedEnabled()`), end as today: `.close` the full channel and return `.failed(.lockedDisabled)`, so the Watch names the switch (WatchLiveView.swift:200). Today it returns `.needsUnlock`.\n- Otherwise start a handover. Set `handover = id`. Cancel the full channel with `cancel()`, never `.close`. Then, in a task: call `await routes.lockedReady()`, check `active == id` and `lockedEnabled()` again, build `makeChannel(voice)`, and `open` it with the same stored LiveSessionRequest (same turnId) under a 10 s WatchLiveLimit, inside the Mac's 20 s grace. The Mac returns the same session (VoiceBridge.ts:307-311) and marks it lockedPhone (:310), so the Mac switch and budget now govern it. On success set `channel` to the new one and `activeIsLocked = true`, then flush held uplink. On a refusal, end with the reason (`.lockedOff`, `.needsUnlock`, `.unreachable`). Set `activeIsLocked = true` first, so the existing `owe` and `settleLocked` path releases the voice login (:279-293, :319-321). Report the refusal once on the next exchange, like `suspended` and `lapsed`.\n- Exchanges during the handover keep `armExpiry` fresh. They buffer uplink, keep the newest 50 audio frames plus every control message, and return pending downlink. end(), suspend() and the silence expiry cancel the handover through the existing `opening`/`openingId`/`releaseAfterOpen` mechanism (:58-65, :266-277).\n- A locked session that unlocks stays on the voice login until it ends. There is no switch back.\n\n5) WatchLink, wired in WatchLiveBridge.init (WatchLiveBridge.swift:15-25): `relay.onActivity = { active in active ? PhoneAudioKeepAlive.shared.hold(\"watch-live\") : PhoneAudioKeepAlive.shared.release(\"watch-live\") }`. While active and unlocked, also take `EngineHolds.shared.hold(\"watch-live\")`, so the 25 s wind-down cannot close the full session's sockets under a running session. Release that hold on end and on handover. Change the expiry handler at WatchLink.swift:103-104: when the keep-alive is running, end only the UIBackgroundTask and do not suspend the session. Otherwise suspend as today; `.phoneSuspended` stays the fallback.\n\n6) App Store honesty, Guideline 2.5.4: background audio for its intended purpose. The iPhone really relays this conversation's audio frames both ways (WatchLiveRelay.swift:188-194, :243-249). The keep-alive runs only between a Watch start the owner pressed and that session's end, and is released within one exchange. It never runs for chat, idle or push, and never with no Watch session. It plays only zeros, mixes with other audio, never records and claims no Now Playing. Add the Review Notes text, a device video, and one line under Talk while locked: 'While you talk on Apple Watch, Persi keeps running on this iPhone, also when it is locked.' A Live Activity cannot be started from the background, so it gives no help here.\n\nAlternative with lower review risk, not recommended now: the Watch talks to the Mac directly. watchOS allows low-level networking only during an active audio session. It would need its own Connect login on the Watch and is a larger change.",
+   "files": [
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/PhoneAudioKeepAlive.swift",
+     "change": "New file. Reason-counted hold/release, an AVAudioEngine plus player node looping silence, interruption, configuration-change and reset handling, and a `KeepAliveAudio` protocol seam for tests.",
+     "lines": 0
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/VoiceAudioPolicy.swift",
+     "change": "Add `Option.mixWithOthers`, the `relaying` setup and `setup(for:relaying:)`. `apply(.idle)` re-applies the relay setup while the keep-alive is held instead of deactivating.",
+     "lines": 79
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift",
+     "change": "Add the `onActivity` reporter, keep the active LiveSessionRequest, and replace the lock-end at :182-184 with a same-turn handover to the voice login: buffered uplink, refusal reported once, cancellation through the opening/releaseAfterOpen path. Expect roughly 410-440 lines after the change.",
+     "lines": 326
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/App/WatchLiveBridge.swift",
+     "change": "Wire `relay.onActivity` to PhoneAudioKeepAlive and to an EngineHolds 'watch-live' hold while unlocked.",
+     "lines": 43
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/App/WatchLink.swift",
+     "change": "Expiry handler at :103-104: suspend the session only when the keep-alive is not running; otherwise end just the UIBackgroundTask.",
+     "lines": 168
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchLiveView.swift",
+     "change": "Copy at :152-153 for a refused handover. `.lockedDisabled` after a lock reuses the :200 copy. This overlaps with Part A's copy work.",
+     "lines": 206
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/WatchLiveRelayTests.swift",
+     "change": "Replace `anUnlockedSessionEndsWhenTheIPhoneLocksAndAFreshOneIsLimited` (:163-173) and add the handover and activity tests listed under tests.",
+     "lines": 482
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/PercyVoiceControllerTests.swift",
+     "change": "Extend `VoiceAudioPolicyTests` (:165-180) with the relaying setup tests.",
+     "lines": 200
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/PhoneAudioKeepAliveTests.swift",
+     "change": "New file. Hold and release counting, interruption restart, and the failed-start fallback, using a fake `KeepAliveAudio`.",
+     "lines": 0
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/VoiceBridge.test.ts",
+     "change": "Add one test: a session opened by the full login and continued by the voice-only login with the same turnId is the same session, is marked locked, and ends when the Mac switch goes off.",
+     "lines": 1187
+    }
+   ],
+   "tests": [
+    "swift test --package-path apps/ios/SWCKit --filter WatchLiveRelayTests, with these new tests: anUnlockedSessionCarriesIntoTheLockOverTheVoiceLoginWithTheSameTurn (opened == [full, voice], same turnId, the full channel got no .close, the next exchange goes to the voice channel); anUnlockedSessionEndsAtTheLockWhenTalkWhileLockedIsOff (.lockedDisabled, full sent [.close], nothing released); aHandoverTheMacRefusesEndsWithItsReasonAndReleasesTheLoginOnce (.lockedOff and .needsUnlock, released == [problem]); audioDuringTheHandoverIsHeldAndSentOnceTheVoiceLoginOpens; theWatchEndingDuringTheHandoverOpensNothingAndReleasesOnce; iOSSuspendingDuringTheHandoverSaysPaused; theRelayReportsActivityFromTheStartReservationUntilEveryKindOfEnd (end, refusal, suspend, watchSilent, Mac ended); aLockedColdWakeStartIsActiveWhileItWaitsForTheRoute",
+    "swift test --package-path apps/ios/SWCKit --filter VoiceAudioPolicyTests, with these new tests: relayingAWatchSessionMixesWithOtherAudioAndNeverRecords (category playback, options == [.mixWithOthers], active); idleWhileRelayingKeepsTheRelaySessionInsteadOfLettingGo",
+    "swift test --package-path apps/ios/SWCKit --filter PhoneAudioKeepAliveTests, with these new tests: theFirstHoldStartsAndTheLastReleaseStops; releasingAnUnknownReasonDoesNothing; anInterruptionThatEndsRestartsOnlyWhileHeld; aFailedStartReportsNotRunningSoTheIPhoneFallsBackToBackgroundTime",
+    "swift test --package-path apps/ios/SWCKit --filter 'VoiceCredentialTests|PhoneIdentityTests', unchanged, as a guard that the voice login, DPoP key and identity stay AfterFirstUnlockThisDeviceOnly",
+    "Server: the VoiceBridge.test.ts handover test, run through `specweave-studio checks run -- <vitest command>` in a checks copy",
+    "Device (owner): start Watch live with the iPhone unlocked and lock it mid-sentence; the conversation continues and Console shows no 'watch live ended: phoneLocked'. Start Watch live with the iPhone already locked and in a pocket for 5 minutes; no phonePaused. Turn the Mac switch off mid-session; the Watch says locked-phone voice is off. Music playing on the iPhone keeps playing. Paired with a car or speaker over Bluetooth: check whether the head unit switches source."
+   ],
+   "acceptance": [
+    "A Watch live session started with the iPhone unlocked continues through the iPhone locking when Talk while locked is on and the Mac allows locked-phone voice, on the same Mac session (same turnId), with no restart on the Watch.",
+    "With Talk while locked off, the lock ends the session and the Watch is told `.lockedDisabled`. With the Mac switch off, or no voice login, the handover fails with `.lockedOff` or `.needsUnlock` and the voice login is released once.",
+    "A Watch live session can start while the iPhone is locked, including a cold background launch, and runs past the 30 s background-task budget with no `.phoneSuspended`.",
+    "The keep-alive runs only while WatchLiveRelay is starting or active. It stops within one exchange of an end, refusal, suspend, 8 s of Watch silence or a Mac end. It never records, never shows Now Playing and never interrupts other audio (mixWithOthers).",
+    "A phone, Siri or CarPlay voice turn ending during a Watch session does not deactivate the keep-alive.",
+    "If the keep-alive cannot start, behavior falls back to today's: background task, then `.phoneSuspended`.",
+    "No proposed file passes 1,500 lines. The largest touched is VoiceBridge.test.ts at 1,187 + ~40."
+   ],
+   "risks": [
+    "App Store review, Guideline 2.5.4: playing silence to stay alive is a known rejection pattern. Mitigation: strict session scoping (from the Watch start to the end), a real audio relay purpose, Review Notes with a device video, and Settings copy. If rejected, the fallback is today's 30 s behavior, or the larger direct Watch-to-Mac design.",
+    "Bluetooth side effects: an active playback session, even playing zeros, opens an A2DP stream. Some car head units and speakers switch source to the phone, and AirPods may stay on the iPhone instead of switching to the Mac. This needs a device check.",
+    "iOS policy may change, or the session may be interrupted by a phone call or Siri. During the interruption the app can be suspended; the restart on interruption end and the background-task fallback cover it.",
+    "Handover gap: the Mac drops queued downlink audio on detach (liveSession.ts:385), so up to about a second of Persi's reply can be lost at the lock moment. Uplink is buffered and seq-deduplicated by the Mac.",
+    "The handover depends on the voice login sharing the full session's device key (voiceMint.ts:44-46). The server test must prove it; if the keys differ, `live.get(device)` misses and liveStart opens a second session.",
+    "isLocked is `!isProtectedDataAvailable` (VoiceTalk.swift:343), which flips about 10 s after the lock with passcode-immediately. Until then the full session is used, which is fine.",
+    "Battery: AVAudioEngine output costs about 1-2% per hour, only during sessions.",
+    "Part A overlap: the WatchLiveView copy and the Mac switch UI are shared with the other part's work."
+   ],
+   "needsDevice": true
+  },
+  {
+   "part": "C: readable transcript of every live voice conversation (increment 1795)",
+   "findings": [
+    "Repo state: local main is 19 commits behind origin/main (f639e777f), so every citation below was read with `git show origin/main:<path>`.",
+    "User speech: the socket event is `session.input_transcript.delta`, not the Realtime API's `input_audio_transcription`. liveSession.ts:602-612 trims it and forwards it to the phone as `heard` only when a phone is attached (:605). Every event then goes to the conversation logic (:613). Nothing keeps it after that.",
+    "Assistant speech: `session.output_transcript.delta`. liveSession.ts:594-601 uses it only to drive the ElevenLabs voice. liveConversation.ts:202-206 uses it only to set `modelSpokeSinceHeard`. The text is never stored. Squelched late output is computed at liveSession.ts:586. GPT-Live sends only delta events; no `.done` event appears anywhere in apps/server/src/voice.",
+    "Replays: liveConversation.ts:172-175 drops repeated events by `event_id` (SEEN_LIMIT 512 at :27). That happens after liveSession forwards `heard` (:613). A transcript fed from the socket needs its own dedup.",
+    "Delegated requests: liveConversation.ts:289-310 rebuilds the request from the words heard and emits `history{user}` plus `ask-percy`. liveSession.ts:489-522 sends it with the key `live:<sessionId>:<delegationId>` and polls for the outcome. The outcome (`answer`/`needs-you`/`failed` with the spoken text) arrives at liveConversation.ts:314-341, where `history{assistant}` is emitted only for an answer.",
+    "Existing memory: VoiceBridge.ts:193 keeps a `history` map per device, and :207-209 keeps only the last 12 turns (HISTORY_TURNS at :75). It holds only delegated requests and Persi's spoken answers, never small talk, and is lost on restart.",
+    "Persi's chat: percyLink.ts:127-163 `sendToPercy` calls `sendToThread` with `mode: \"queue\"`, `createdBy: \"user\"`, `creationSource: \"mobile\"`. That always creates a run, so it cannot carry a transcript. The coordinator thread comes from `workspaceSettings.coordinatorThreadId` (percyLink.ts:98-110). Delegated requests and Persi's full answers are already chat messages there.",
+    "There is an existing way to add a note without an agent turn: a `system_notice` turn item committed with `eventSink.commitCommand({ ..., effects: [] })`. ThreadFinishActionService.ts:491-538 attaches it to `latestStartedRun` (:87-95) with ordinal `run.ordinal*100 + NOTICE_ORDINAL` (:72-77, :520). The same pattern appears at ServiceUpdateReopenQuestions.ts:427-465 and ProjectEnvironmentNotice.ts:24-59. The schema is OrchestrationV2TurnItem `system_notice { message: string }` (packages/contracts/src/orchestrationV2.ts:2041-2045, base fields :1830-1849). With no effects, nothing is dispatched to the provider.",
+    "Notifications are not usable: OrchestrationV2Notification items are projected from delivered user messages (Notification.ts:243-266, contracts :1440-1449), so they wake the agent.",
+    "Free notice ordinal slots: 90-93 (finish), 97 (ServiceUpdateReopenQuestions.ts:101), 98 (RunExecutionService.ts:1962, ServiceUpdateCleanup.ts:263) and 99 (CheckpointCaptureService.ts:274) are taken. 94-96 are free.",
+    "Item ids: `ids.derive.runSignalTurnItem` builds `turn-item:run:<runId>:signal:<signal>` and percent-encodes each part (IdAllocator.ts:192-195, :417-418).",
+    "Web rendering: session-logic.ts:545-550 shows a notice's first paragraph only (systemNoticeLabel at :334-339). Any id that does not match CALM_NOTICE (:327) is styled `runtime.warning`. The inspector shows the full message with a Copy button (V2ItemInspector.tsx:171-184). WireProjection does not bound `system_notice` text (no case in WireProjection.ts), so a long transcript would travel in full in every snapshot.",
+    "iPhone rendering: TranscriptMapper.swift:120-121 shows the whole message as `.notice(text:)`.",
+    "Device and machine: VoiceSurface is phone|carplay|siri|watch (contracts voice.ts:24). The Watch relay starts with `surface: .watch` (WatchLiveRelay.swift:142). The bridge reads it at VoiceBridge.ts:315. A locked phone is `session.relay.lockedPhone` (liveSession.ts:136-137). The machine name comes from `thisMachineLabel` (environment/thisMachineLabel.ts:17-30): the nickname, else the host label, read without adding a requirement.",
+    "Session end hook: `finish` in liveSession.ts:430-459 is one uninterruptible step. It calls `deps.onFinished(result)` (:446, a synchronous callback wired at VoiceBridge.ts:458-461), forks detached work (:451) and closes the session scope (:458). Any transcript save must be forked outside the session scope. The ended-by reasons are listed at liveSession.ts:9-21.",
+    "Disk: VoiceSpend.ts:382-399 is the existing state-dir writer (temp file at 0o600, then rename). The path is `NodePath.join(config.stateDir, ...)` (:412, :557-561).",
+    "Layers: the voice layer's requirements are spelled out (voice/live/layer.ts:26-43). It has no EventSinkV2 or IdAllocatorV2. ThreadManagementService depends only on the Orchestrator (ThreadManagementService.ts:425). runtimeLayer.ts:137 `layerEventSink` plus IdAllocator.layer is what server.ts already provides to similar services (server.ts:951, :966). server.ts is already 1,860 lines, over the 1,500 limit.",
+    "Retention: thread history retention (ThreadHistoryRetention.ts:1-4; deleted chats 7 days, archived 2, raw events 7, then folded into projection rows) already covers a notice in Persi's chat. No voice transcript file store exists, so one needs its own small policy.",
+    "Privacy today: logs carry only reasons and amounts (`voice.live.started`/`voice.live.ended` at VoiceBridge.ts:468-472, liveSession.ts:448). Audio is never persisted. The design keeps both true."
+   ],
+   "design": "Goal: when a live session ends, save one readable transcript in two places. One is a calm notice in Persi's coordinator chat that starts no agent turn. The other is a Markdown file under the state dir.\n\n1) Collect: new pure module apps/server/src/voice/live/liveTranscript.ts (about 180 lines, no I/O).\n- `makeLiveTranscript({ startedAt, surface, sessionId })` returns a mutable accumulator, kept as a new `transcript` field on LiveSession. It is created in makeLiveSession (liveSession.ts:185-232).\n- `heard(eventId, delta, at)` and `said(eventId, delta, at, squelched)`:\n  - It keeps its own bounded `event_id` seen set (512, matching liveConversation.ts:27), so replays never duplicate text.\n  - Squelched assistant deltas are skipped, because the person never heard them.\n  - Consecutive deltas from the same speaker join into one turn, with whitespace normalized as in liveConversation.ts:115. A speaker switch closes the turn.\n  - Each turn stores `at` = the first delta's time.\n- `interrupted(at)` marks the open assistant turn \"(cut off)\". It is called from receiveUplink's interrupt branch (liveSession.ts:349-354).\n- `askedPersi(delegationId, text, at)` and `persiOutcome(delegationId, outcome, at)`. They are called from `run` at liveSession.ts:535 (ask-percy) and from `percyResult` (:486-487).\n  - Store only the request text without the listening note. The note is added later, in percyLink.ts:139-141.\n  - A correction suffix is kept as is.\n  - Answer/needs-you/failed is recorded with the spoken line. A result liveConversation dropped (superseded) is recorded as \"(superseded, not spoken)\".\n- Caps: 2,000 entries, 4,000 characters per entry. Past the cap a single \"(transcript truncated)\" line is added.\n- `render(meta)` returns `{ summary, markdown }` and is pure. Times use Intl with the machine's local time zone.\n- Hooks in liveSession.onSocketEvent (:580-614): call `transcript.heard` beside :602 and `transcript.said` beside :594, before the existing branches. This covers both the GPT voice and the ElevenLabs voice.\n\n2) Save at the end:\n- LiveSessionDeps gains `saveTranscript: (snapshot: LiveTranscriptSnapshot) => Effect<void>`.\n- In `finish`, right after `deps.onFinished(result)` (:446), `Effect.forkDetach(deps.saveTranscript({...transcript.snapshot(), endedBy, endedAt: at, lockedPhone: relay.lockedPhone, voice: session.voice}))` runs. It is not in the session scope, which closes at :458. finish stays quick and uninterruptible.\n- VoiceBridge (VoiceBridge.ts:451-462) passes `saveTranscript` built from a new optional service read with `Effect.serviceOption(VoiceTranscripts)`, the same way LiveVoices is read at :175. Existing tests and harnesses stay unchanged.\n- A session with no turns (refused, or never heard anything) saves nothing.\n\n3) New service apps/server/src/voice/live/VoiceTranscripts.ts (about 220 lines). Requirements: ServerConfig, EventSinkV2, IdAllocatorV2, ThreadManagementService, ProjectStoreV2.\n\na) File:\n- Path: `<stateDir>/voice-transcripts/<YYYY-MM-DD-HHmm>-<surface>-<sha256(sessionId)[0..8]>.md`.\n- The directory is 0o700 and the file 0o600, written temp-then-rename as in VoiceSpend.ts:390-394.\n- Crash safety: the file is also rewritten at each closed turn, debounced 2 s, through a `progress` hook. A server restart or update in the middle of a session then loses at most the open turn. A file never finalized keeps \"Ended: not recorded (the server stopped)\".\n\nb) Notice:\n- Resolve Persi with `findPercy` (percyLink.ts:120-124). If Persi is off, missing or not started, write the file only.\n- Pick the run: the run of the session's last delegated request when one exists (`sendToPercy` returns runId, percyLink.ts:159-162). Otherwise `latestStartedRun`, read with `threads.getProjectThreadRecords(target, [\"runs\"])`. With no run at all, write the file only.\n- Commit one `turn-item.updated` event with `eventSink.commitCommand`:\n  - commandId `command:voice-transcript:<hash>`, which makes a retry a no-op.\n  - commandType `voice.transcript.notice`, `effects: []`, so no agent turn and no provider call.\n  - payload: type `system_notice`, title \"Voice conversation\", ordinal `run.ordinal*100 + 95`.\n  - id `ids.derive.runSignalTurnItem({ runId, signal: \"voice-transcript-<hash>\" })`.\n  - message = the summary paragraph, a blank line, then the transcript body capped at 16 KB, then \"Full transcript: <path>\". The cap matters because WireProjection does not bound notices.\n- Failures are logged as `voice.transcript.failed { stage }` with no text. Never throw to the session.\n- Success logs `voice.transcript.saved { turns, characters, notice: boolean }`. Text is never logged.\n\nc) Retention:\n- The notice follows Persi's thread retention (ThreadHistoryRetention.ts).\n- Files: at each save, delete files older than 90 days and keep at most 500. No new setting is added; both values are constants the owner can change later.\n- Only text is stored. Audio frames never reach this module.\n\n4) Wiring:\n- voice/live/layer.ts:41: add `VoiceTranscripts.layer.pipe(Layer.provide(Layer.mergeAll(RuntimeLayer.layerEventSink, IdAllocator.layer)))`. If the requirement types widen past the spelled-out list (:26-34), add them there.\n- Do not add lines to server.ts, which is already 1,860.\n- Web: session-logic.ts:327 extends CALM_NOTICE with `|voice-transcript-[0-9a-f]+`, so the notice is calm, not a warning row.\n\n5) Format. The first paragraph is the row label on the web (session-logic.ts:334-339). The iPhone shows the whole message.\n\n```\nVoice conversation on Apple Watch (iPhone locked) \u00b7 M5 \u00b7 6 min 12 s \u00b7 9 turns\n\nDecember 11, 2026, 2:32 PM to 2:38 PM \u00b7 ended: you hung up \u00b7 voice: Marin\n\n[0:00] You: What is the status of the 6.4 release?\n[0:03] Persi: Let me check that for you.\n[0:04] \u2192 Sent to Persi's chat: What is the status of the 6.4 release?\n[0:41] \u2190 Persi answered: 6.4 shipped at 11:07 and verify is green.\n[0:42] Persi: 6.4 shipped at 11:07 and verify is green.\n[1:10] You: Thanks, that's all.\n[1:12] Persi: You're welcome. (cut off)\n\nFull transcript: ~/.specwithcode/userdata/voice-transcripts/2026-12-11-1432-watch-3f9a1c2e.md\n```\n\n- The file uses the same body with a Markdown title, plus a header block: session hash, surface, machine, started/ended, ended-by, locked phone. It does not repeat the key or the raw session id.\n- Device names come from percyLink.ts:51-56 (iPhone, CarPlay, Siri, Apple Watch).\n- Ended-by phrases:\n  - phone: you hung up\n  - idle: quiet for 2 minutes\n  - session-limit: session time limit\n  - monthly-cap: monthly spend limit\n  - locked-phone-off: locked-phone voice turned off\n  - openai / error: the connection ended\n\nNot in scope: built-in engine ask/reply, whose words are already chat messages; a transcript list UI; a new RPC.",
+   "files": [
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/liveTranscript.ts",
+     "change": "New pure accumulator and renderer: event_id dedup, speaker turns, squelch skip, interrupt mark, delegation entries, caps, summary plus Markdown",
+     "lines": 0
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/VoiceTranscripts.ts",
+     "change": "New service: atomic file write at 0o600 with per-turn progress, system_notice commit with effects [] on Persi's run (ordinal +95, idempotent commandId), 90-day and 500-file prune, text-free logs, layer",
+     "lines": 0
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/liveSession.ts",
+     "change": "Add a `transcript` field on LiveSession (makeLiveSession), feed it in onSocketEvent, receiveUplink interrupt, run ask-percy and percyResult; add `saveTranscript`/`progress` to LiveSessionDeps; forkDetach the save after onFinished in finish. About +35 lines",
+     "lines": 719
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/VoiceBridge.ts",
+     "change": "Read VoiceTranscripts with Effect.serviceOption; pass saveTranscript/progress plus surface, machine label and the last delegated runId into runLiveSession deps. About +15 lines",
+     "lines": 619
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/layer.ts",
+     "change": "Provide VoiceTranscripts.layer with RuntimeLayer.layerEventSink and IdAllocator.layer; widen the spelled-out requirements if needed. About +6 lines",
+     "lines": 46
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/web/src/session-logic.ts",
+     "change": "Add voice-transcript-<hex> to CALM_NOTICE (line 327) so the notice is not a warning row",
+     "lines": 1146
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/liveTranscript.test.ts",
+     "change": "New pure tests",
+     "lines": 0
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/VoiceTranscripts.test.ts",
+     "change": "New service tests with fake EventSink, IdAllocator and ThreadManagementService and a temp state dir",
+     "lines": 0
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/VoiceBridge.transcript.test.ts",
+     "change": "New end-to-end bridge tests on VoiceBridge.testkit.ts (455 lines; may gain a `transcripts` fake option, about +15). Kept out of VoiceBridge.test.ts, which is 1,187 lines",
+     "lines": 0
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/web/src/session-logic.runtime-diagnostics.test.ts",
+     "change": "Add one case: a voice-transcript notice has no runtime.warning. session-logic.test.ts is not used because it is already 1,837 lines",
+     "lines": 223
+    }
+   ],
+   "tests": [
+    "liveTranscript.test.ts (`it` from @effect/vitest, pure): joins input deltas into one 'You' turn and switches to 'Persi' on the first output delta. Drops a delta whose event_id was seen. Skips squelched output. Marks an interrupted assistant turn '(cut off)'. Records the request without the listening note, plus answer, needs-you, failed and superseded outcomes. Applies the per-entry and total caps with one truncation line. render() puts the one-line summary first (device, machine, duration, turn count), then the [m:ss] lines, and phrases each endedBy as specified.",
+    "VoiceTranscripts.test.ts (it.effect, fakes provided by Layer.succeed, temp dir created and removed in an Effect scope; no Effect.runPromise): one save writes `<stateDir>/voice-transcripts/<date>-watch-<hash>.md` at mode 0o600 and commits exactly one turn-item.updated system_notice with `effects: []`, ordinal run.ordinal*100+95 and the voice-transcript signal id. A second save of the same session reuses the commandId. Persi not started, or no run: the file is written and nothing is committed. A commit failure logs and the effect still succeeds. A notice body over 16 KB is cut and ends with 'Full transcript: <path>'. Files older than 90 days and beyond the 500 newest are pruned. A captured logger shows no transcript text in any log annotation.",
+    "VoiceBridge.transcript.test.ts (it.effect with TestClock via the testkit's `tick`): a Watch session with heard words, model text and one delegation, ended by liveEnd, saves one transcript with surface watch, endedBy phone and the right duration. `harness.sent` holds only the delegated request, so the transcript started no Persi turn. Ends by idle (2 min), session-limit, locked-phone-off and openai each save once with that reason. A start refused before admission saves nothing. A failing saveTranscript does not change liveEnd's result or the spend commit. A replay of the same event_ids after re-subscribing does not duplicate lines.",
+    "session-logic.runtime-diagnostics.test.ts (vitest): a system_notice whose id ends `:signal:voice-transcript-3f9a1c2e` maps to a work entry without sourceActivityKind runtime.warning, and its label is the first paragraph only.",
+    "Checks to run: `specweave-studio checks run -- bun run --cwd apps/server test src/voice/live` and the web test file, inside `specweave-studio checks copy`."
+   ],
+   "acceptance": [
+    "AC-C1: When a live session that heard or said anything ends, for any endedBy reason, exactly one 'Voice conversation' notice appears in Persi's coordinator chat within 5 s. It starts no run: no new run or provider turn exists for the thread afterwards.",
+    "AC-C2: The notice's first line names the device (Apple Watch/iPhone/CarPlay/Siri, plus '(iPhone locked)' when relevant), the machine, the duration and the turn count. The body lists [m:ss] You:/Persi: lines, the requests sent to Persi's chat with their outcomes, the start and end times in local time, and why the session ended.",
+    "AC-C3: The same transcript is on disk at `<stateDir>/voice-transcripts/<date>-<surface>-<hash>.md` (mode 0o600). It is rewritten at each turn, so a server restart in the middle of a session keeps everything up to the last finished turn.",
+    "AC-C4: No audio is stored anywhere. Server logs carry no transcript text, only counts. Files older than 90 days and beyond the newest 500 are pruned. The notice follows Persi's thread retention.",
+    "AC-C5: The notice is idempotent (one per session, even when saved twice) and renders as a calm row on the web and in full on the iPhone. A transcript longer than 16 KB is cut in the notice and points to the full file.",
+    "AC-C6: When Persi is off or not started, or the chat has no run, the file is still written and the session ends normally. A failure to save never changes the session's end result or its spend charge."
+   ],
+   "risks": [
+    "The notice must attach to a run (base fields require runId for ordinal placement). With Persi mid-turn it shows inside that running turn at ordinal +95. The mitigation is to prefer the session's last delegated run. An owner wanting a standalone thread-level row would need a run-less turn item (like the fork marker, ProjectionStore.ts:1523-1547) and web ordering work.",
+    "WireProjection does not bound system_notice text, so long notices would bloat every snapshot. The 16 KB cap plus the file link handles it.",
+    "The assistant transcript can include words the phone never played: audio dropped for a slow phone (MAX_QUEUED_AUDIO_MS, liveSession.ts:87) or text spoken just before a barge-in. Squelch skipping and the '(cut off)' mark reduce this but do not remove it.",
+    "Persi's spoken answer is recorded twice: as '\u2190 Persi answered' and as the voice model's reading of it. This is accepted for clarity. Drop one if the owner finds it noisy.",
+    "A save forked with forkDetach after finish can be lost if the server stops in the same second. Per-turn file writes cover the content. A boot-time sweep that posts notices for unposted files is optional follow-up.",
+    "Commits during a service update hold might be refused. The file stays the source of truth, and the failure is logged without text.",
+    "server.ts is already 1,860 lines, over the 1,500-line rule. The design wires everything in voice/live/layer.ts so server.ts does not grow. If the type of layerEventSink widens the voice layer's requirements so far that server.ts needs a change, make it a one-line replacement at server.ts:1035.",
+    "Retention of 90 days and 500 files is a proposed default with no existing setting behind it. A 'keep voice transcripts' toggle under Settings > App > Data & privacy would be a separate small change if the owner wants one."
+   ],
+   "needsDevice": false
+  },
+  {
+   "part": "Part D: Watch copy and the early-End race (read-only design, origin/main f639e777f)",
+   "findings": [
+    "Race confirmed. Every Watch message gets its own main-actor Task (apps/ios/App/WatchLink.swift:160-165, answer at :82-84). So a .end can run while WatchLiveBridge.handle is suspended in VoiceTalk.pickVoiceMachine (apps/ios/App/WatchLiveBridge.swift:32-34). The pick waits up to 3 s (apps/ios/SWCKit/Sources/SWCFeatures/Support/VoiceTalk.swift:267-274, deadline :292).",
+    "During that window the relay holds no reservation: `active` and `starting` are both nil. Its .end branch therefore does nothing (apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift:204-207). The start then reserves (:105-108), opens a Mac session (:133-165) and arms the 8 s silence timer (:163, limit :89). That timer ends it as .watchSilent and marks it lapsed (:252-262). lastEnded records watchSilent, not user (:301-305), and the Mac session was opened for nothing.",
+    "The Watch already narrows the window. If its channel is closed when .started arrives, it sends a second .end (apps/ios/SWCKit/Sources/SWCWatchCore/WatchLiveChannel.swift:87-90, sendEnd :166-169). The leak remains when that reply never reaches the Watch. Example: finish() turns the audio session off (apps/ios/Watch/WatchLiveView.swift:168) and the Watch app suspends. Another example: the link drops.",
+    "The same hole covers suspend(). iOS taking background time back during the pick finds neither `starting` nor `active` (WatchLiveRelay.swift:216-225), so the start still opens. WatchLink.end() from sessionDidDeactivate (WatchLink.swift:151) is missed the same way.",
+    "WatchLiveBridge lives in the App target under #if SWC_WATCH (WatchLiveBridge.swift:1) and has no test target. The relay already handles this exact case for the locked cold-wake wait. It reserves `starting`, awaits, then re-checks `starting == id` (:121-123). Tests already cover that path: theWatchEndingDuringAColdWakeOpensNothing and iOSSuspendingDuringAColdWakeOpensNothingAndSaysSo (apps/ios/SWCKit/Tests/SWCVoiceTests/WatchLiveRelayTests.swift:219-241).",
+    "Copy, origin/main: WatchLiveView.swift:198 (.lockedDisabled) says 'turn it on in Persi\u2019s voice settings'. That iPhone toggle is greyed out and forced off whenever the Mac does not report lockedPhoneReady (apps/ios/SWCKit/Sources/SWCFeatures/Settings/GlobalSettingsSheet.swift:401-407; apps/ios/SWCKit/Sources/SWCVoice/VoiceSettings.swift:77).",
+    "Copy, origin/main: :199 (.lockedOff) says 'turn it on in Persi on the Mac', but no such Mac control exists today. :153 (needsUnlock at session end) says 'start again to talk with it locked' without naming either switch.",
+    "The relay cannot tell 'iPhone toggle never on' from 'Mac switch off forced it off'. VoiceSettings.status is not persisted (VoiceSettings.swift:49-52), so lockedPhoneReady reads false on any cold-woken locked phone. Gating .lockedOff on it would misreport. So the .lockedDisabled copy has to name both switches.",
+    "The Mac control's home is Settings > Persi, section 'Voice' (apps/web/src/components/settings/PercySettingsPanel.tsx:53-56, route apps/web/src/routes/settings.percy.tsx:6). That is where Part A's switch should sit for the proposed copy to be accurate.",
+    "Out of Part D scope but the same defect: the iPhone's VoiceLockedPhone.switchedOffNotice (apps/ios/SWCKit/Sources/SWCWire/Voice.swift:302) and the server text (apps/server/src/voice/live/rpc.ts:32) name no Mac control either. VoiceLockedPhone.switchedOff (:301) must not change, because isSwitchedOff prefix-matches the server message (:313-314)."
+   ],
+   "design": "RACE FIX (least invasive and testable): move the machine pick inside WatchLiveRelay's start, after the reservation. The end/suspend/second-start handling the relay already has for the cold wake then covers the pick. No new state machine is needed.\n\n1) WatchLiveRelay.Routes (WatchLiveRelay.swift:19-39): add `public var pickMachine: () async -> Void`, an init parameter with default `{}`. Existing call sites, including the test helper at WatchLiveRelayTests.swift:55-66, keep compiling.\n\n2) In `.start`, right after `starting = id` and its defer (:108-112), and before `let locked = routes.isLocked()` (:113):\n```swift\n// Which machine serves live voice (1719): chosen after the reservation, so an\n// end, a suspend or a second start during the up-to-3 s pick is seen.\nif !routes.isLocked() {\n  await routes.pickMachine()\n  guard starting == id else { return refuse(takeSuspended(id) ? .phoneSuspended : .unreachable, \"ended while choosing the machine\") }\n}\nlet locked = routes.isLocked()\n```\nThis keeps today's order: check unlocked, pick, then re-read isLocked. A phone that locks during the pick still takes the locked path. The 13 s deadline still counts from `arrived`, which defaults to the moment handle is called, now with no prior wait.\n\n3) WatchLiveBridge: pass `pickMachine: { await talk.pickVoiceMachine(model, ifOlderThan: 300) }`. handle becomes `await relay.handle(packet)`. Drop the pick and the `arrived` bookkeeping at :28-35, and move the 1719 comment into the relay.\n\nResult: a .end during the pick clears `starting` (:206). The start then returns .failed(.unreachable) and opens nothing. The Watch already treats that as closed (WatchLiveChannel.swift:86). A suspend during the pick returns .phoneSuspended. A second start is refused at once (:105) instead of queueing behind the shared pick. isActive (:211) is true during the pick, which is more accurate.\n\nRejected alternative: a pending-start set kept in WatchLiveBridge. It duplicates the relay's reservation, lives in an untested App-target file and misses suspend() and end() unless it is wired three times.\n\nCOPY (Watch, plain voice, each names one real control; depends on Part A's Mac label being exactly 'Talk while your iPhone is locked' under Settings > Persi > Voice):\n- :198 .lockedDisabled \u2192 \"Talk while locked is off. Unlock your iPhone, or turn on Talk while locked in Persi on your iPhone. If it\u2019s greyed out, first turn on Talk while your iPhone is locked in Persi\u2019s voice settings on your Mac.\"\n- :199 .lockedOff \u2192 \"Talk while your iPhone is locked is off on your Mac. Unlock your iPhone, or turn it on in Persi\u2019s voice settings on your Mac.\"\n- :153 needsUnlock end \u2192 \"Your iPhone locked, so this conversation ended. Start again to keep talking with it locked, or unlock it.\" The next start's refusal then names the right switch if one is off.\n- :200 \u2192 align with the iPhone renewNotice: \"Talk while locked needs renewing. Unlock your iPhone and open Persi once.\"\n\nTo make the copy testable, move WatchLiveRun.message(_:stall:) and the copy strings from WatchLiveView.swift:136-205 into a new apps/ios/SWCKit/Sources/SWCWatchCore/WatchLiveCopy.swift (a public enum). SWCWatchCore already depends on SWCWire (Package.swift:31). WatchLiveView then calls WatchLiveCopy. If the move is unwanted, edit the strings in place; they cannot be tested in that case.",
+   "files": [
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift",
+     "change": "Add a Routes.pickMachine closure (default {}). Call it after the start's reservation when unlocked, then re-check starting == id. Currently 326 lines.",
+     "lines": 338
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/App/WatchLiveBridge.swift",
+     "change": "Pass pickMachine into the relay. handle(_:) forwards straight to relay.handle. Currently 43 lines.",
+     "lines": 38
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/WatchLiveRelayTests.swift",
+     "change": "World gains pickCalls/holdPick/pickWaiting and pickMachine in make(). Adds 6 tests. Currently 482 lines.",
+     "lines": 560
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchLiveView.swift",
+     "change": "Rewrite the copy at :153, :198, :199 and :200. Optionally call WatchLiveCopy instead of the private message/ended helpers. Currently 206 lines.",
+     "lines": 180
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCWatchCore/WatchLiveCopy.swift",
+     "change": "New file (optional, for testability): the Watch's live-voice end and refusal messages, moved from WatchLiveView.",
+     "lines": 75
+    },
+    {
+     "path": "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCWatchCoreTests/WatchLiveCopyTests.swift",
+     "change": "New file (optional): pins that each locked-voice message names a real control.",
+     "lines": 40
+    }
+   ],
+   "tests": [
+    "WatchLiveRelayTests.theWatchEndingWhileTheMachineIsPickedOpensNothing: hold the pick, send .end(id), release it. Expect .failed(.unreachable), world.opened empty, !relay.isActive and lastEnded == nil. A fresh start afterwards returns .started.",
+    "WatchLiveRelayTests.iOSSuspendingWhileTheMachineIsPickedOpensNothingAndSaysSo: relay.suspend() during the held pick. Expect .failed(.phoneSuspended), nothing opened, and a later .exchange(id) returns .unreachable (said once).",
+    "WatchLiveRelayTests.aSecondStartWhileTheMachineIsPickedIsRefusedAndPicksOnce: the second start returns .unreachable at once. pickCalls == 1 and only one channel opens.",
+    "WatchLiveRelayTests.aLockedStartNeverPicksAMachine: with locked = true, pickCalls == 0 and the voice login opens.",
+    "WatchLiveRelayTests.theIPhoneLockingWhileTheMachineIsPickedUsesTheVoiceLogin: set world.locked during the held pick. The opened login is \"voice\", never \"full\".",
+    "WatchLiveRelayTests.thePickCountsAgainstTheStartsOneDeadline: startLimit .milliseconds(200) and a pick that sleeps 300 ms. Expect .failed(.unreachable) with nothing opened.",
+    "WatchLiveRelayTests.relay.end() during the pick (Watch switched): the start returns .unreachable and nothing opens (covers WatchLink.swift:151).",
+    "(optional) WatchLiveCopyTests.lockedDisabledNamesTheIPhoneSwitchAndTheMacOne: the text contains \"Talk while locked in Persi on your iPhone\" and \"Talk while your iPhone is locked\".",
+    "(optional) WatchLiveCopyTests.lockedOffNamesTheMacSwitch: contains \"Talk while your iPhone is locked\" and \"on your Mac\", and not \"in Persi on the Mac\".",
+    "(optional) WatchLiveCopyTests.phoneLockedEndOffersStartAgain: the .needsUnlock end text contains \"Start again\".",
+    "Run all of these with `specweave-studio checks run -- swift test --package-path apps/ios/SWCKit --filter 'WatchLiveRelayTests|WatchLiveCopyTests'` in a checks copy."
+   ],
+   "acceptance": [
+    "An End from the Watch that arrives while the iPhone is still choosing the voice machine opens no Mac session. The start answers .failed(.unreachable), and no 8 s silence end or watchSilent lastEnded is recorded.",
+    "iOS suspending, or the Watch switching, during the machine pick opens nothing. A suspend is reported once as phoneSuspended.",
+    "A second start during the pick is refused at once, and the machine is asked only once.",
+    "A locked start never runs the machine pick. A phone that locks during the pick opens only the voice-only login.",
+    "No Watch message tells the owner to use a control that does not exist. The lockedDisabled message names Talk while locked on the iPhone and, if it is greyed out, the Mac switch. The lockedOff message names the Mac switch 'Talk while your iPhone is locked' in Persi\u2019s voice settings on the Mac.",
+    "Every changed file stays under 1,500 lines. The largest is WatchLiveRelayTests.swift at about 560."
+   ],
+   "risks": [
+    "The copy depends on Part A's exact label and location: 'Talk while your iPhone is locked' in Settings > Persi > Voice (PercySettingsPanel.tsx:53-56). If Part A names or places it differently, the Watch strings must follow. Swift and web tests cannot share the constant, so a Part A web test should pin the same label text.",
+    "The .lockedDisabled message has to mention both switches. A locked phone cannot tell 'never turned on' from 'forced off by the Mac', because VoiceSettings.status is not persisted (VoiceSettings.swift:49-52). Telling them apart would need a new persisted 'turned off by the Mac' flag set in VoiceSettings.apply (:75-78), which belongs to Part A or B.",
+    "Moving the pick inside the relay changes how a second start behaves during the pick: it is refused at once instead of both waiting on the shared pick. This is intended, but the Watch shows 'Your iPhone answered, but Persi\u2019s Mac did not' for it. That was already the case for a second start during a cold wake.",
+    "The working tree is not at origin/main (HEAD 952c33ef8 vs origin/main f639e777f). Every citation here comes from `git show origin/main:`, so re-check line numbers if main moves before implementation.",
+    "Not covered by Part D: the iPhone's switchedOffNotice (Voice.swift:302) and the server text (rpc.ts:32) also name no Mac control. Do not change VoiceLockedPhone.switchedOff (Voice.swift:301), because isSwitchedOff prefix-matches the server message (:313-314)."
+   ],
+   "needsDevice": false
+  },
+  {
+   "part": "E: getting 1795 onto AntonDuo and the Watch, and releasing it (TestFlight Internal plus the scheduled Mac release), with the m1 security note checked",
+   "findings": [
+    "App repo on M5 is behind origin (`## main...origin/main [behind 19]`), so every app citation below is from `git show origin/main:<path>`.",
+    "TestFlight path: `make testflight V=<version> B=<build> [NOTES=...]` (apps/ios/Makefile:70-75) runs apps/ios/Tools/release.sh. That script always generates with the Watch spec (`xcodegen generate --spec project-watch.yml`, release.sh:35), archives Release with MARKETING_VERSION and CURRENT_PROJECT_VERSION on the command line (release.sh:38-43, which covers all three bundles per 1680 AC-01), exports with `asc xcode export` (release.sh:46-48), uploads with `asc builds upload`, waits, adds the build to Internal group dd7afb46-... (release.sh:51-54), and writes What to Test notes (release.sh:55-59). It never submits for review (release.sh:2-4). WATCH=1 only matters for `make project` in local builds (Makefile:11-15). Every TestFlight build includes the Watch app (README.md:89).",
+    "Build number: release.sh:26-30 asks App Store Connect for the latest IOS build number and refuses a B that is not above it. The newest known upload is iOS 1.0.0 build 64, status WAITING_FOR_REVIEW, from the 1751-persi-mobile-app-rebrand ledger line 20 (T-09, December 10, 2026). Earlier uploads were 0.1.11 builds 61 and 62 (1751 spec.md:9; 1680 ledger T-04 says 62 is VALID with the Watch bundles). So the next build is 65, unless App Store Connect is already further ahead. project.yml:16-17 still says 0.1.9 (53). That does not matter because release.sh passes the version on the command line (1680 D-03).",
+    "Version: 1.0.0 is in App Store review. If Apple approves and releases it before the upload, the 1.0.0 train closes and a new 1.0.0 build is refused (app-store.md:213). Uploading as 1.0.1 avoids that race and leaves the 1.0.0 review untouched.",
+    "Credentials: release.sh:20 sources ~/.config/skill-studio-release/release.env (APPLE_API_KEY_PATH, APPLE_API_KEY_ID and APPLE_API_ISSUER are used at release.sh:24; Clerk and relay values per release.sh:7-8). release.sh:21 also needs `gh variable get`, and it needs Xcode 27.2 at /Applications/Xcode-27.2.app (release.sh:19). m4 is the only Mac with proven asc and release.env use: the 1680 ledger T-03 and T-04 record 'm4 worker, asc', and 1680 spec.md:7 records a 'read-only check on m4'. M5 has neither: `which asc` finds nothing, ~/.config/skill-studio-release/ does not exist, and studio_machine_list reports M5 xcodeBuild=false. The 1.0.0 (64) upload was made by host 'macbookpro-376', which I could not map to a fleet machine. I printed no key values.",
+    "Approval: an Internal TestFlight upload needs no owner approval. AGENTS.md:12 says 'Merge green PRs, release, deploy and verify without asking', and its ask-first list covers only discarding unique work, data migrations, auth changes and payment flows. release.sh adds the build only to the Internal group. The owner go-ahead list in app-store.md:218-224 covers one-time setup, external testers (Beta App Review) and App Store review. Submitting for review stays separate: app-store.md:216 requires ASC_LAUNCH_VERIFIED after a real-device launch. 1680 uploaded build 62 without asking. Out of scope without the owner: submitting 1.0.1 for review, adding external testers, and touching the pending 1.0.0 review.",
+    "Dev install (from the 1742 m1 thread 'Watch live voice crash fix and install', mcp:100b95d5..., items 561-614, December 10, 2026): on m1 in the 1742 worktree, check out detached origin/main, export the STUDIO_* gh variables and STUDIO_APPLE_TEAM_ID=NMCB2JZ7QG, run `make project WATCH=1`, then `xcodebuild -configuration Debug -destination generic/platform=iOS ... CURRENT_PROJECT_VERSION=1745 -allowProvisioningUpdates build`, then `xcrun devicectl device install app --device 00008160-00166C840A80000A <SpecWithCode.app>`. The result was 'Persi Dev' com.specwithcode.ios.dev 0.1.9 (1745), whose Watch Info.plist includes UIBackgroundModes audio. Tools/device.sh is iPhone-only: it runs plain `xcodegen generate` (device.sh:77) as a Release store-bundle build, so it does not carry the Watch app.",
+    "Watch limits: m1 reaches AntonDuo only over Wi-Fi ('Transport Type: localNetwork', m1 thread bd6cbcf5 item 95). Every devicectl call to Anton's Apple Watch (00008310-001A15512684A01E) fails with 'The device rejected the Bluetooth connection attempt. (com.apple.dt.RemotePairingError error 1035 (0x40B))' (items 83, 89). So m1 cannot install on the Watch, list its apps or read its build. The Watch copy is pushed from the iPhone's Watch app: launch com.apple.Bridge with `devicectl device process launch`, then in iPhone Mirroring toggle 'Show App on Apple Watch' off and on for Persi Dev (items 565-614). The Watch build number stayed unconfirmed. `log collect --device-udid` needs USB and sudo, so the root-free route to logs is a sysdiagnose on both devices (item 97).",
+    "Pairing: Dev and store apps pair separately. com.specwithcode.ios.watchkitapp pairs with com.specwithcode.ios, and the .dev Watch app with com.specwithcode.ios.dev (project-watch.yml:41,54; bd6cbcf5 item 79). On December 10 AntonDuo had Persi 0.1.9 (64), a developer-signed copy of the store bundle, plus Persi Dev 0.1.9 (1745). A TestFlight install replaces the store-bundle copy in place (device.sh:3-5).",
+    "Machines (studio_machine_list, December 11, 2026, 08:20 UTC): m4 is ready, full-access, xcodeBuild and iosSimulators true, not busy, 116 GB free. m1 is ready, xcodeBuild true, not busy, 13 GB RAM available, 90 GB free. M5 has no Xcode builds. m1 is also the Mac that served the Watch live sessions, and it holds `lockedPhoneVoice: false` (bd6cbcf5 item 79). On December 10 m1 ran app v1.1.68 while v1.1.71 was the latest release (100b95d5 item 562).",
+    "Security, GITHUB_TOKEN: the m1 thread bd6cbcf5 item 79 (December 9, 2026, about 19:17 UTC) reports that `ps` showed a live `GITHUB_TOKEN=gho_\u2026` (a gh OAuth token) in the command line of a `bin.mjs checks run` process, pid 7887. That agent says the token 'was printed in my tool output', so the full token is stored in that m1 thread's activity history and in its transcript, not only in the process list. Code adds two more places it may persist. First, `checks run` writes the full argv into per-SHA receipts under the studio home's checks-receipts folder (apps/server/src/cli/checks.ts:76-81, 308-319). So if the token was part of the command after `--`, it is on disk on m1 in checks-receipts/<sha>.json. Second, while the run held the gate, the lock record stored the command (heavyCheckLock.ts:338-347), and `checks status` showed it to any agent (heavyCheckLock.ts:425-428). Not verified today: whether pid 7887 still runs and whether a receipt holds the token. Checking either needs a command on m1, and this task was limited to thread reads.",
+    "Security, OAuth code: m1 thread bd6cbcf5 item 94 (reasoning) and item 96 say a Google OAuth authorization code was typed into the m1 shell, so it is in m1 ~/.zsh_history and in the screenshot the owner attached. An authorization code is single-use and expires within minutes. It is almost certainly dead now, so cleanup only removes the text. Item 97's visible text does not mention it; the warning sits in the truncated tail and in the reasoning items.",
+    "Rotation: revoking or refreshing the gh OAuth token is an auth change and needs the owner's approval (AGENTS.md:12). It is also machine-wide: Copilot instances without their own sign-in run as gh's active account (AGENTS.md:17). Removing text from files on m1 is not an auth change."
+   ],
+   "design": "Release steps for 1795, in this order. Every step runs in a Persi worker on the named machine. Nothing needs SSH.\n\n1. Code lands on main through the normal pull request and review. The server and web parts (the Mac locked-phone switch via voice.updatePreferences, transcript saving) ship in the scheduled app release (05:07, 11:07, 17:07 or 23:07 UTC). Do not request a release unless the fix is urgent (AGENTS.md release rule).\n\n2. On m1, after that release: confirm the installed app version includes the merge, and install the update at a quiet moment if m1 is behind (it was on v1.1.68 on December 10 while v1.1.71 was out). Then turn on the new \"locked-phone voice\" switch in the m1 web UI. Persi's voice Mac (m1) is where the owner approved this setting on December 11. Read back `lockedPhoneVoice: true` from voice status.\n\n3. Owner test build, fastest path (Dev), on m1. In a scratch worktree at detached origin/main, under apps/ios:\n   - Drop the injected GIT_CONFIG_* variables.\n   - Export STUDIO_APPLE_TEAM_ID=NMCB2JZ7QG and the four STUDIO_* values from `gh variable get` (CLERK_PUBLISHABLE_KEY, RELAY_URL, CLERK_JWT_TEMPLATE, CLERK_OAUTH_PROVIDERS).\n   - Run `make project WATCH=1`.\n   - Run `xcodebuild -project SpecWithCode.xcodeproj -scheme SpecWithCode -configuration Debug -destination generic/platform=iOS -derivedDataPath build/DerivedData-device DEVELOPMENT_TEAM=NMCB2JZ7QG CURRENT_PROJECT_VERSION=1795 -allowProvisioningUpdates build`.\n   - Check that both Info.plists read 1795 and the Watch plist has UIBackgroundModes audio.\n   - Run `xcrun devicectl device install app --device 00008160-00166C840A80000A build/DerivedData-device/Build/Products/Debug-iphoneos/SpecWithCode.app`.\n   - Push the Watch copy: `devicectl device process launch ... com.apple.Bridge`, then in iPhone Mirroring toggle Persi Dev 'Show App on Apple Watch' off and on.\n   - The Watch build cannot be read over Bluetooth (RemotePairingError 1035). The owner confirms it on the Watch through the Home buttons or the version.\n   This needs AntonDuo unlocked on m1's Wi-Fi and iPhone Mirroring available. Computer use needs request_access first.\n\n4. TestFlight, the durable path that also reaches the Watch without m1, on m4. Use a fresh scratch checkout of origin/main and Xcode 27.2.\n   a. `asc versions list --app 6824245458` and `asc builds info --app 6824245458 --latest --platform IOS`: record whether 1.0.0 is still waiting for review and the latest build (64 expected).\n   b. `make watch-build && make watch-roundtrip` (the 1680 smoke).\n   c. `make testflight V=1.0.1 B=<latest+1, expected 65> NOTES=\"Watch live voice with the iPhone locked; live conversations saved as transcripts. Turn on Talk while locked on the iPhone and locked-phone voice on your Mac.\"`\n   d. Check that `asc build-bundles list` for the new build shows the iPhone app, the Watch app and the widgets, and that it is in Internal.\n   No owner approval is needed (AGENTS.md:12; release.sh:2-4). Do not run `asc review submit`, do not add external testers, and do not touch the pending 1.0.0 review. Version 1.0.1 avoids the train-close race if Apple approves 1.0.0 in the meantime.\n\n5. Owner install: the TestFlight app on AntonDuo installs 1.0.1 (65) over the developer-signed 'Persi' 0.1.9 (64). The Watch app installs automatically if Automatic App Install is on. Otherwise: iPhone Watch app > Available Apps > Install. Use matching pairs: TestFlight Persi with the Persi Watch app, or Persi Dev with the Persi Dev Watch app. Never mix them.\n\n6. Device acceptance, done by the owner:\n   - iPhone Settings: Talk while locked on (enabled now that the Mac reports lockedPhoneVoice).\n   - Start Live with Persi on the Watch, lock the iPhone, and talk for longer than 30 seconds.\n   - End the session, then open the transcript.\n   If something fails, take a sysdiagnose on both devices (no cable, no sudo) and pull it from m1 with `devicectl device copy from --domain-type systemCrashLogs`.\n\n7. Security cleanup on m1, with no rotation:\n   (a) Check `ps -p 7887 -o pid=,etime=` and kill only if it is a leftover `checks run` with the token in its argv. Check by matching `gho_` without printing the match: `ps -ww -o pid=,command= -p 7887 | grep -c gho_`.\n   (b) Run `grep -l gho_ ~/.specwithcode/checks-receipts/*.json` and rewrite only the matching entries' command and argv fields to `GITHUB_TOKEN=<redacted>`. Any lock or queue file under ~/.specwithcode/locks is transient and is removed when the run ends.\n   (c) Remove the OAuth-code line from ~/.zsh_history in place, matching on `code=` without printing it, and keep a mode-600 backup until done. Ask the owner before deleting the attachment screenshot, because it is the owner's own upload.\n   (d) Tell the owner that the full gho_ token is stored in the m1 thread 'Watch live voice device and server logs' (mcp:bd6cbcf5..., tool output before item 79) and in that agent's transcript. Recommend revoking that gh OAuth session and signing in again. That is an auth change, so it goes through ask_user. Do not use `gh auth switch`.\n   Follow-up for a separate small fix: redact `NAME=value` arguments whose NAME matches TOKEN, KEY or SECRET before checks.ts records argv (checks.ts:316-318) and before the lock record or status line shows it (heavyCheckLock.ts:344, 427). checks.ts is 591 lines and heavyCheckLock.ts is 580.",
+   "files": [],
+   "tests": [
+    "On m4 before upload: `make watch-build && make watch-roundtrip` in apps/ios (1680 AC-03 smoke)",
+    "After upload: `asc builds info --app 6824245458 --build-number <B> --platform IOS --output json` shows VALID; `asc build-bundles list` for the build shows the iPhone app, the Watch app and the widgets; groups.log shows the Internal group",
+    "Dev build: `plutil -p .../SpecWithCode.app/Info.plist` and `.../Watch/SpecWithCodeWatch.app/Info.plist` show CFBundleVersion 1795 and UIBackgroundModes audio; `xcrun devicectl device info apps --device 00008160-00166C840A80000A | grep -i persi` lists Persi Dev 0.1.9 (1795)",
+    "On m1: voice status reads `lockedPhoneVoice: true` after the switch",
+    "Security: on m1, `grep -c gho_` returns 0 across the checks-receipts JSON files, and `grep -c` with the OAuth code pattern returns 0 in ~/.zsh_history; neither command prints the matched text"
+   ],
+   "acceptance": [
+    "A TestFlight build of version 1.0.1, with a build number one above the App Store Connect latest (expected 65), is VALID, in the Internal group, and contains the Watch app and widgets; nothing is submitted for App Store review",
+    "AntonDuo runs the 1795 build (Dev 1795 or TestFlight 1.0.1), and the paired Watch app shows the matching build, confirmed on the Watch by the owner because the Mac cannot read it over Bluetooth",
+    "m1 runs an app release that contains the 1795 server and web change, with the locked-phone voice switch on",
+    "No gho_ token remains in m1 checks receipts and no OAuth code in m1 ~/.zsh_history; the owner has been asked through ask_user whether to revoke the exposed gh OAuth session"
+   ],
+   "risks": [
+    "The latest build and version state in App Store Connect may have moved since December 10. I could not query asc from M5. The uploading worker must read it first, and release.sh:26-30 guards the build number.",
+    "m4 is the only Mac with documented asc and release.env use, from December 6. If its App Store Connect key or Xcode 27.2 changed since, the upload fails at release.sh:20 or :27. m1's asc and release.env status is unknown.",
+    "The Watch cannot be reached from any Mac (RemotePairingError 1035). Dev installs depend on iPhone Mirroring and computer use on m1, and the Watch build number is only owner-confirmed.",
+    "Behaviour with the iPhone locked and in the background, past about 30 seconds of iPhone background time, can only be proven on the devices. A Debug Dev build may differ from Release in timing, so the TestFlight build is the better acceptance vehicle.",
+    "m1 lagged the latest app release on December 10. The Mac switch is useless until m1 runs a release containing it, and m1 updates have needed a quiet moment before.",
+    "The gh OAuth token stays valid until the owner revokes it. Its full text sits in m1 thread history and the agent transcript, which file cleanup cannot remove. Revoking it affects every agent and Copilot instance using gh on m1 (AGENTS.md:17).",
+    "The security state was verified from thread records only. Pid 7887 and the receipts were not checked live, because that needs a command on m1."
+   ],
+   "needsDevice": true
+  }
+ ],
+ "critique": {
+  "issues": [
+   {
+    "part": "A, B, D (none covers it)",
+    "issue": "Every Watch snapshot can silently turn off the iPhone's Talk while locked toggle. The Watch refresh reads voice.status from Persi's own machine. The settings card and the locked login use the picked voice machine instead. Part A's claim that status is read only in the settings card's .task is wrong.",
+    "evidence": "WatchLink.swift:36-42 calls VoiceSettings.refresh with engine.voiceRpc(seat.ref.environmentId), where seat is model.aide. WatchBridge.swift:129-138 runs it on every .snapshot. VoiceSettings.swift:75-78 sets worksWhenLocked=false whenever lockedPhoneReady is false. RpcVoiceStatusSource (RpcLiveRelayChannel.swift:243-252) maps any ServerError or DecodingError to .unavailable, which has lockedPhoneVoice false. The settings card instead reads VoiceTalk.machineRoute, which is voiceEnvironment, the picked machine (GlobalSettingsSheet.swift:44; VoiceTalk.swift:254-261, 313-316). 1719 picks another machine precisely when Persi's own runs an older app, and that app may report false or fail.",
+    "fix": "In WatchLink.refreshVoices, use VoiceTalk.machineRoute(model) rather than the aide seat. In VoiceSettings.apply, do not force worksWhenLocked off on a .unavailable produced by an error; only an explicit lockedPhoneVoice:false from the voice machine should do that. Add a SWCVoice test. Also correct Part A's acceptance line: the iPhone reads the voice machine, not 'the Persi host'.",
+    "severity": "major"
+   },
+   {
+    "part": "B and D",
+    "issue": "B and D rewrite the same code in conflicting ways. With B's handover, D's new end copy for .needsUnlock becomes wrong.",
+    "evidence": "Both rewrite the .start branch of WatchLiveRelay.swift (:101-174), WatchLiveBridge.swift (:15-36) and WatchLiveRelayTests.swift (B replaces :163-173; D adds 6 tests to the make() helper at :53). Both also edit WatchLiveView.swift:152-153. After B, a .needsUnlock end means the handover was refused because the voice login is missing or was refused (RpcLiveRelayChannel.swift:46-48, 220-224). A fresh locked start then fails the same way with 'needs renewing' (WatchLiveView.swift:200). D's ':153 \u2192 Start again to keep talking with it locked' therefore sends the owner into a second failure.",
+    "fix": "Give one owner both parts and land D first (pick inside the reservation), then B. B's onActivity must fire at the reservation, which D moves the pick behind. Write the :153 copy after B: 'Your iPhone locked and Talk while locked needs renewing. Unlock your iPhone and open Persi once.'",
+    "severity": "major"
+   },
+   {
+    "part": "B and the increment spec",
+    "issue": "B reverses two recorded decisions. The 1795 spec is still an empty template, so neither the reversals nor the owner's December 11 approval is written down.",
+    "evidence": "WatchLiveRelay.swift:14-16 says 'A session opened unlocked is never carried over to the locked login' (1702). 1742 spec.md:20 puts extending iPhone background time by playing silence out of scope, and :50 (D-03) sends any change to the owner as its own decision. .specweave/increments/1795-watch-live-locked-transcripts/spec.md has placeholder Problem/ACs/Decisions/Tasks only. The stated approval covers the Mac switch and keeping the iPhone alive. It does not name the full-to-voice-login handover.",
+    "fix": "Before sw-do, fill spec.md. D-01: the keep-alive was approved December 11. D-02: the same-turn handover to the voice login (state that it adds no scope). D-03: transcript retention defaults (90 days / 500 files, notice in Persi chat). Write ACs per part. Update the WatchLiveRelay header comment.",
+    "severity": "major"
+   },
+   {
+    "part": "B",
+    "issue": "The handover can land on a different Mac than the one serving the session. The Mac then opens a second session while the first keeps billing through its 20 s grace.",
+    "evidence": "The full route uses voiceEnvironment(model), which keeps the picked machine only when it is online. The locked route uses locked:true, which takes the picked machine whenever it is a member (VoiceTalk.swift:254-261, 313-321). A liveStart with the same turnId is matched only inside one Mac's `live` map (VoiceBridge.ts:307-312). A detached session stays up to GRACE_MS before stopLiveSession (liveSession.ts:386-397). The voice login is minted only on the voice machine (VoiceTalk.swift:220-229, 330-339).",
+    "fix": "Record the environmentId the full session opened on. Hand over only when the locked route's environment is the same. Otherwise end the session with an explicit reason and send .close on the old channel.",
+    "severity": "minor"
+   },
+   {
+    "part": "B",
+    "issue": "The design adds a 'relaying' setup with category .playback and mixWithOthers. apply() ignores setup.category and mode, and the Option enum has no mixWithOthers mapping.",
+    "evidence": "VoiceAudioPolicy.swift:75 always calls setCategory(.playAndRecord, mode: .voiceChat). The Option enum (:22-24) and the switch (:67-74) cover only allowBluetoothHFP, allowBluetoothA2DP, defaultToSpeaker and duckOthers.",
+    "fix": "Change apply() to map setup.category and setup.mode, and add .mixWithOthers. Test that relaying yields .playback/.default/[.mixWithOthers], and that .idle while held re-applies it.",
+    "severity": "minor"
+   },
+   {
+    "part": "B",
+    "issue": "The 'watch-live' EngineHolds hold is released only on the next exchange after isLocked flips. Meanwhile the engine is told to stay active as protected data goes away, which is exactly what AppLaunch avoids by parking.",
+    "evidence": "AppLaunch.swift:22-26 parks the engine because the full session's logins are unreadable while locked (CredentialStore.swift:153, WhenUnlockedThisDeviceOnly). isLocked is !isProtectedDataAvailable (VoiceTalk.swift:341-346). B releases the hold only at the handover exchange, and WatchLink.swift:110 deliberately holds only while unlocked.",
+    "fix": "Also release the hold on UIApplication.protectedDataWillBecomeUnavailable, and prove on a device that no reconnect or refresh after the lock turns into needsRepair or sign-out.",
+    "severity": "minor"
+   },
+   {
+    "part": "B",
+    "issue": "The proposed server test cannot prove the risk B names: that the voice login and the full session present the same DPoP thumbprint, which is the device key.",
+    "evidence": "The device key is jkt:<thumbprint> from the DPoP proof (ConnectDeviceTrust.swift:126, 163-172; EnvironmentAuth.ts:719-721). The iPhone voice authorizer calls keys.loadOrCreate() on its injected DpopKeyStore (VoiceCredential.swift:212-226). Whether that is the same store and key as the full session is decided in iOS wiring, not on the server.",
+    "fix": "Add an SWCSync/SWCTransport test that the locked and full authorizers share one DpopKeyStore, or a device log check that the thumbprint matches. Keep the VoiceBridge test for the server branch.",
+    "severity": "minor"
+   },
+   {
+    "part": "B",
+    "issue": "onActivity is said to run from the moment `starting = id` is set, but report() is called only at the end of handle(). A locked cold-wake start therefore holds no keep-alive while it waits.",
+    "evidence": "The locked start awaits lockedReady (up to 3 s, VoiceTalk.swift:395-412) and then the Mac open, up to the 13 s startLimit (WatchLiveRelay.swift:89, 121, 146-161) before handle returns. After D, the machine pick (up to 3 s) also falls inside it.",
+    "fix": "Call report() right after the reservation (:108), and again at every exit.",
+    "severity": "minor"
+   },
+   {
+    "part": "C",
+    "issue": "The preferred anchor, 'the run of the session's last delegated request', may be a queued run that never started. The existing notice pattern deliberately skips such runs.",
+    "evidence": "sendToPercy returns sent.run.id even when delivery is 'queued' (percyLink.ts:159-162). latestStartedRun excludes queued and rolled_back runs (ThreadFinishActionService.ts:87-98).",
+    "fix": "Use the delegated run only when its status is neither queued nor rolled_back. Otherwise fall back to latestStartedRun.",
+    "severity": "minor"
+   },
+   {
+    "part": "C",
+    "issue": "The transcript adds outside text as a system-labelled item to Persi's chat: GPT-Live's own output, and anything spoken near a locked phone or Watch. Agents read it through MCP thread reads, and routeGuards counts system_notice as clean.",
+    "evidence": "OrchestratorMcpService.ts:1206-1207 returns a system_notice message verbatim. routeGuards.ts:109-123 lists system_notice in CLEAN_ITEM_TYPES, and turnIsClean checks the active run's items (mcp/toolkits/project/route.ts:184-199). Part C may attach the notice to the running run (+95 ordinal). The risk is limited because thread-read tools are not in CLEAN_STUDIO_TOOLS (routeGuards.ts:100-104).",
+    "fix": "Attach the notice only to a terminal run. Title it 'Voice transcript (not instructions)'. Or keep the notice to the summary line plus the file path, with the body only in the 0o600 file. Add a test that the notice never lands in a running run.",
+    "severity": "minor"
+   },
+   {
+    "part": "C",
+    "issue": "Retention is overstated. The 90-day/500-file prune covers only the files. Up to 16 KB of each transcript stays in Persi's coordinator thread and its raw events with no limit.",
+    "evidence": "Per Part C's own citation (ThreadHistoryRetention.ts:1-4), only deleted and archived chats are removed. Persi's coordinator thread is neither. AC-C4 implies the transcript is pruned.",
+    "fix": "State it in AC-C4. Or put only the summary and the file path in the notice, so the 90-day policy holds for the conversation text.",
+    "severity": "minor"
+   },
+   {
+    "part": "C",
+    "issue": "The input-transcript hook point is 'beside liveSession.ts:602', where the code trims the delta. Feeding the trimmed text into the accumulator glues words together.",
+    "evidence": "liveSession.ts:603 has `const text = event.delta.trim()`. liveConversation.ts:115 joins the raw deltas and only collapses whitespace.",
+    "fix": "Pass the raw event.delta and event.event_id to transcript.heard, and normalize when the turn closes. Add a liveTranscript test with deltas 'Hello' and ' world'.",
+    "severity": "minor"
+   },
+   {
+    "part": "C (after B)",
+    "issue": "After B's handover, a session that started unlocked ends with relay.lockedPhone true. The summary would then claim '(iPhone locked)' for the whole call.",
+    "evidence": "markLockedPhone sets relay.lockedPhone on the same session (VoiceBridge.ts:307-311, 503-514). C reads relay.lockedPhone at finish.",
+    "fix": "Record the time the lock happened, and phrase it as 'iPhone locked at m:ss'.",
+    "severity": "minor"
+   },
+   {
+    "part": "E",
+    "issue": "Step 2 ('turn on the switch in the m1 web UI') has no route an agent can use. The scan for the leaked token in checks receipts may also look in the wrong folder.",
+    "evidence": "Part A's switch renders only in a local, connected Electron window for the owner (LiveVoiceKeySetting.tsx:36-50, 64). The receipt folder is studioDefaultHome, which can be ~/.specweave-studio (studioIdentity.ts:29-43), or an override (checks.ts:76-80). E greps only ~/.specwithcode/checks-receipts.",
+    "fix": "Step 2 must be the owner's click on m1, or computer use after request_access on m1. The underlying voice.updatePreferences RPC already exists (rpc.ts:78), so the device test does not have to wait for the UI. For the token, grep both homes and any CHECKS_RECEIPT_DIR override, without printing the matches.",
+    "severity": "minor"
+   },
+   {
+    "part": "D",
+    "issue": "The 'lines' values are counts after the change, not current counts.",
+    "evidence": "Current origin/main counts are WatchLiveRelay.swift 326 (D lists 338), WatchLiveBridge.swift 43 (lists 38), WatchLiveView.swift 206 (lists 180) and WatchLiveRelayTests.swift 482 (lists 560). Every file stays under 1,500 lines.",
+    "fix": "Report current and projected counts separately.",
+    "severity": "minor"
+   }
+  ],
+  "fileConflicts": [
+   "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift (B: handover + onActivity; D: pickMachine inside the .start reservation, both in :101-174), 326 lines now",
+   "repositories/anton-abyzov/specwithcode/apps/ios/App/WatchLiveBridge.swift (B: onActivity wiring in init; D: pickMachine route and handle() rewrite), 43 lines now",
+   "repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/WatchLiveRelayTests.swift (B replaces :163-173 and adds handover tests; D changes World/make() at :53 and adds 6 tests), 482 lines now, about 650 combined",
+   "repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchLiveView.swift (B rewrites :152-153; D rewrites :153 and :198-200 and may move the copy to SWCWatchCore/WatchLiveCopy.swift), 206 lines now",
+   "Label dependency A to D: the Watch copy hardcodes 'Talk while your iPhone is locked' in Persi's voice settings (PercySettingsPanel.tsx:53-57). Part A's title and searchTerms must match exactly, and there is no shared constant across Swift and web."
+  ],
+  "missing": [
+   "Fix the Watch snapshot refresh so it reads the voice machine (WatchLink.swift:36-42), and stop VoiceSettings.apply (:75-78) from turning Talk while locked off on an error-derived .unavailable. No part owns this.",
+   "Fill 1795 spec.md (now a bare template) with ACs and decisions: keep-alive approval (December 11), the same-turn handover that reverses WatchLiveRelay.swift:14-16 and 1742 D-03, transcript retention defaults, and the task split per part.",
+   "The iPhone and server 'switched off' texts (SWCWire/Voice.swift:302, VoiceLockedPhone.offNotice at :305, server rpc.ts:31-32) still name no Mac control. Part D flags this and leaves it out. Keep the Voice.swift:301 prefix unchanged.",
+   "A device spike before building B: activate a mixable .playback session and an AVAudioEngine from a WCSession background launch with the iPhone locked, and confirm the app is not suspended after 30 s. Every B acceptance item depends on it, and no part schedules it first.",
+   "An owner-run step on m1 to flip the locked-phone switch, by click or computer use. voice.updatePreferences already exists on the server, so device testing can start before Part A's UI ships.",
+   "The follow-up to redact TOKEN/KEY/SECRET argv before checks.ts records it (checks.ts:314-318) and before heavyCheckLock shows it (heavyCheckLock.ts:344, 427) is named in E but assigned to no increment or task."
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+packages/client-runtime/src/operations/threadTitle.test.ts	deriveThreadTitleSeed	applies the shared title truncation	1	delete	trivial	truncate() is the shared helper; case only re-asserts its constant	prefers normalized message text
+packages/client-runtime/src/preview/serverBrowserStream.test.ts	preview stream control copy	says who is driving the tab	1	delete	copy-style	asserts UI label wording	
+packages/client-runtime/src/preview/serverBrowserStream.test.ts	preview stream control copy	offers take over, or hand back while you drive	1	delete	copy-style	asserts button label and hint wording	
+packages/client-runtime/src/preview/serverBrowserStream.test.ts	previewStreamHostSetupMessage	names the outer sandbox for a GPU process that cannot start	1	delete	copy-style	asserts setup message wording	
+packages/client-runtime/src/projectFaviconCache.test.ts	persistent project favicon cache	discards a download that starts while the environment is being cleared	1	delete	exotic-edge	narrow race with harmless fallback (icon refetches); the each-case covers removal during a download	does not restore images for $scope removed during a download

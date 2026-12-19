@@ -1,1 +1,16 @@
 {"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-11-24T19:35:24.093Z","note":"Triage November 24, 2026: closing review by gpt-6.2-sol at main f3ce25682 is fix first. High: ProviderTurnStartService.ts:877 a refused session/new ends as provider_open_failed. Medium: providerAccountRefusal.ts:27 UNSUPPORTED_CLIENT in data.reason missed; AcpRegistryDriver.ts:665 refresh drops the refusal; ProviderAuthenticationSection.tsx:181 Sign in shown again; :289 guidance untranslated. Not closed. Full findings: ~/.specwithcode/m4/scratch/2026-11-24-triage-batch-g/reviews/1449-gpt-6.2-sol.md (m4)","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T07:46:41.396Z","status":"active"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-13T07:46:53.229Z","note":"session 01a26e50-0e0d-7731-8270-fb10812dfa64"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:46:53.231Z","line":"Preserve the probed account refusal through refresh"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:47:57.724Z","evidence":"61 provider, probe and refusal tests passed on the increment branch, including refresh and Gemini-only structured refusal.\nHEAD cb7445dd1"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:48:11.362Z","line":"Preserve the refusal when session open fails"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:48:23.415Z","line":"Localize guidance and suppress the refused login"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:51:26.758Z","evidence":"6b27394bc, 141 server tests passed including retryable session/new harness, fixed refusal code and plain message.\nHEAD 477ee451c"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:51:33.852Z","evidence":"3b3bdbf3d, 475 UI and i18n tests passed. English source plus all 8 translated catalogs in current main.\nHEAD 477ee451c"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T08:01:57.262Z","line":"Match structured refusals consistently during probe, sign-in and session startup"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T08:03:39.396Z","evidence":"4f4b074c5, 223 server tests and bundle passed for Gemini and non-Gemini structured errors.\nHEAD 2c2231d01","link":"https://github.com/anton-abyzov/specwithcode/pull/1645"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T08:08:43.247Z","line":"Keep masked project details and use agent identity for text-only errors"}
+{"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T08:09:46.176Z","evidence":"b5b5b0080, 224 focused server tests passed and server bundle built. Preserves masked project ID and handles text-only Gemini refusal.\nHEAD df6b2c2b3","link":"https://github.com/anton-abyzov/specwithcode/pull/1645"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T15:53:26.736Z","note":"review by gemini-4-neon (google) at b5b5b00803fb: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T15:53:28.355Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T15:53:28.357Z","status":"completed"}

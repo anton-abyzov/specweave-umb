@@ -1,0 +1,19 @@
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-18T09:48:42.312Z","status":"active","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-18T09:48:43.994Z","note":"session 2f8acccd-dce7-4c62-b121-afdcfd8080f4","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T09:48:43.995Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T09:48:45.624Z","evidence":"shared liveAgent tests 451 passed; fe26641650 on branch 1939-jarvis-vscode-run-tests, PR https://github.com/anton-abyzov/persi/pull/1818\nHEAD cdf575ad0","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T09:48:47.066Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T09:48:48.548Z","evidence":"shared liveAgent tests 451 passed, parity rows read by Swift check; fe26641650 on branch 1939-jarvis-vscode-run-tests, PR https://github.com/anton-abyzov/persi/pull/1818\nHEAD cdf575ad0","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T09:48:50.024Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T09:48:51.492Z","evidence":"testRuns.test.ts in shared liveAgent tests, 451 passed; fe26641650 on branch 1939-jarvis-vscode-run-tests, PR https://github.com/anton-abyzov/persi/pull/1818\nHEAD cdf575ad0","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T09:48:52.958Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T09:48:54.392Z","evidence":"check.sh agent 5597 checks passed; fixture only, never run on a real window; fe26641650 on branch 1939-jarvis-vscode-run-tests, PR https://github.com/anton-abyzov/persi/pull/1818\nHEAD cdf575ad0","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T09:48:55.935Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T09:48:57.313Z","evidence":"desktop liveAgent tests 543 passed; fixture only; fe26641650 on branch 1939-jarvis-vscode-run-tests, PR https://github.com/anton-abyzov/persi/pull/1818\nHEAD cdf575ad0","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T09:48:58.671Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T09:49:00.921Z","evidence":"brand audit exit 0; fe26641650 on branch 1939-jarvis-vscode-run-tests, PR https://github.com/anton-abyzov/persi/pull/1818\nHEAD cdf575ad0","model":"claude-fable-5-2[1m]"}
+{"t":"T-08","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T09:49:02.565Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-08","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T09:49:04.082Z","evidence":"reports/models-on-m5.md; fe26641650 on branch 1939-jarvis-vscode-run-tests, PR https://github.com/anton-abyzov/persi/pull/1818\nHEAD cdf575ad0","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"block","by":"claude@antonm5axproled","at":"2026-12-18T09:49:12.343Z","note":"The M5 screen was locked all night, so the live block has not run; see reports/live.md.","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T11:37:19.508Z","note":"review by gemini-4-neon (google) at e904dcafa99f: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T11:51:28.600Z","note":"review by gemini-4-neon (google) at 926ab60f89dd: ship · reports/reviews/review-gemini-4-neon-2.md"}

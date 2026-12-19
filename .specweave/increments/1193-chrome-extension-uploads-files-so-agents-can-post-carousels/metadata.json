@@ -1,15 +1,18 @@
 {
   "id": "1193-chrome-extension-uploads-files-so-agents-can-post-carousels",
   "uuid": "f21d54a2-caef-4bfd-b93d-2e50c6393748",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-03T06:38:33.793Z",
-  "updated": "2026-11-30T23:29:07.916Z",
-  "lastActivity": "2026-11-30T23:29:07.916Z",
+  "updated": "2026-12-01T17:32:07.846Z",
+  "lastActivity": "2026-12-01T17:32:07.846Z",
   "title": "Chrome extension uploads files so agents can post carousels",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "closeReason": "Legacy PR 1271 and app PR 1123 merged with green CI, and the Sol closing review ships the repaired upload path.",
+  "readyForReviewAt": "2026-12-01T17:32:07.840Z",
+  "approvedAt": "2026-12-01T17:32:07.846Z"
 }

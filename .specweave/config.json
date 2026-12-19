@@ -36,14 +36,52 @@
       "python3 scripts/release/timing.py --self-test"
     ],
     "ownerCommands": {
-      "repositories/anton-abyzov/specweave": ["npm run test:unit:fast"],
-      "repositories/anton-abyzov/vskill": ["npm test"],
-      "repositories/anton-abyzov/vskill-platform": ["npm test"],
-      "repositories/anton-abyzov/specweave-status": ["npm test", "npm run build"],
+      "repositories/anton-abyzov/specweave": [
+        "npm run test:unit:fast"
+      ],
+      "repositories/anton-abyzov/vskill": [
+        "npm test"
+      ],
+      "repositories/anton-abyzov/vskill-platform": [
+        "npm test"
+      ],
+      "repositories/anton-abyzov/specweave-status": [
+        "npm test",
+        "npm run build"
+      ],
+      "repositories/anton-abyzov/anymodel": [
+        "npm test"
+      ],
+      "repositories/anton-abyzov/persi-site": [
+        "npm test",
+        "npm run lint",
+        "npm run build"
+      ],
       "repositories/anton-abyzov/specwithcode": [
         "npm run verify:pr -- --jobs 1 --no-server",
         "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\""
       ]
+    },
+    "ciProofChecks": {
+      "repositories/anton-abyzov/specwithcode": {
+        "npm run verify:pr -- --jobs 1 --no-server": [
+          "PR Gate (typecheck)",
+          "PR Gate (packages 1/3)",
+          "PR Gate (packages 2/3)",
+          "PR Gate (packages 3/3)",
+          "PR Gate (web 1/2)",
+          "PR Gate (web 2/2)"
+        ],
+        "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\"": [
+          "PR Gate",
+          "PR Gate (server 1)"
+        ]
+      },
+      "repositories/anton-abyzov/specweave": {
+        "npm run test:unit:fast": [
+          "unit"
+        ]
+      }
     }
   },
   "limits": {
@@ -224,5 +262,21 @@
     "guards": {
       "bash": true
     }
+  },
+  "git": {
+    "autoCommitIncrement": true
+  },
+  "increment": {
+    "numbering": {
+      "remoteClaim": "auto",
+      "remote": "origin"
+    }
+  },
+  "skills": {
+    "enabled": [
+      "jev",
+      "project",
+      "sync"
+    ]
   }
 }

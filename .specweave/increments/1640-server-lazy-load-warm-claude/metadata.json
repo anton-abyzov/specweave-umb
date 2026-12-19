@@ -1,0 +1,12 @@
+{
+  "id": "1640-server-lazy-load-warm-claude",
+  "uuid": "e6663e3b-9a33-48bd-83b5-64107228a49c",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P2",
+  "created": "2026-12-04T23:46:39.712Z",
+  "updated": "2026-12-04T23:46:39.712Z",
+  "lastActivity": "2026-12-04T23:46:39.712Z",
+  "title": "Finish the speed gaps: load server parts on first use, keep a Claude process warm, report a turn done before its checkpoint",
+  "project": "specweave-umb"
+}

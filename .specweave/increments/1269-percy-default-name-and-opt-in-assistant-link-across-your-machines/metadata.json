@@ -1,15 +1,17 @@
 {
   "id": "1269-percy-default-name-and-opt-in-assistant-link-across-your-machines",
   "uuid": "fa3af03e-dfd9-4f8e-b354-186bd90fb749",
-  "status": "active",
+  "status": "abandoned",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-09T14:09:54.661Z",
-  "updated": "2026-11-09T14:09:54.661Z",
-  "lastActivity": "2026-11-09T14:09:54.661Z",
+  "updated": "2026-12-04T17:17:16.947Z",
+  "lastActivity": "2026-12-04T17:17:16.947Z",
   "title": "Percy default name and opt-in assistant link across your machines",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "abandonedReason": "Superseded by 1448: owner approved replacing PR B and PR C on November 23; PR A (default name Percy) already shipped; 0 tasks recorded",
+  "abandonedAt": "2026-12-04T17:17:16.947Z"
 }

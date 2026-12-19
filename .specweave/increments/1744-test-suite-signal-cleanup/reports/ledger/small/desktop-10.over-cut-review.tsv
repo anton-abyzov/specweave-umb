@@ -1,0 +1,3 @@
+apps/desktop/src/preview/BrowserImport/Sources.test.ts	Linux Chromium secret applications	pins the libsecret application attribute for each supported fork	1	delete	trivial	Mirrors the constant table in Sources.ts with no branch	-
+apps/desktop/src/preview/BrowserImport/SafariCookies.test.ts	isPermissionDenied	does not treat an unrelated failure as permission denied	1	delete	duplicate	Same code===EPERM false branch as the EACCES case	does not send an ordinary EACCES failure to the Full Disk Access grant
+apps/desktop/src/preview/BrowserImport/SafariCookies.test.ts	safariAccessGranted	does not mistake TCC denial for a grant	1	delete	duplicate	Same orElseSucceed(false) branch as the missing-jar step of the granted case	only reports a successful read-only open as granted

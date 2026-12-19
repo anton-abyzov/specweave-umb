@@ -1,0 +1,4 @@
+apps/web/src/components/account/AccountMenu.test.tsx	the account menu's way to add a device or a machine	has one entry, named for both, and no code dialog of its own	1	delete	copy-style	Menu label text and a click handler call; the in-place open test covers the real wiring	
+apps/web/src/components/account/AccountMenu.test.tsx	the account menu's way to add a device or a machine	shows the Machines shortcut beside Machines and connections	1	delete	mock-mirror	Asserts shortcut text passed in and a navigate path passed straight through	
+apps/web/src/components/account/AccountMenu.test.tsx	the account menu's way to add a device or a machine	closes the phone sidebar before it opens the dialog	1	delete	copy-style	Sidebar close polish on phones; no data or access effect	
+apps/web/src/components/account/signInAddress.test.ts	accountInitial	takes the first letter or digit	1	delete	trivial	Avatar initial letter, display only	

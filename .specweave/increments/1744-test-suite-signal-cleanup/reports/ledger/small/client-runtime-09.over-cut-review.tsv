@@ -1,0 +1,2 @@
+packages/client-runtime/src/state/runtime.test.ts	atom command result helpers	maps successful command values	1	delete	trivial	Three-line wrapper map; failure case kept	preserves failures while mapping
+packages/client-runtime/src/state/runtime.test.ts	atom command result helpers	settles raw promise boundaries as successes or defects	1	delete	duplicate	Same success/defect branches as settleAsyncResult cases	encodes thrown and rejected promises as defects
