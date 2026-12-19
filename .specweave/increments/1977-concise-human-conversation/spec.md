@@ -20,7 +20,7 @@ Use message provenance and structured fields before text. Keep one projection fo
 
 ## Decisions
 
-Hide routine exchanges completely. Retain the underlying event and explicit detail views. Preserve ambiguous human content.
+Hide routine exchanges completely. Retain the underlying event and explicit detail views. Preserve ambiguous human content. Show the receiver’s explicit user step or a problem subject without record IDs. Hide routine findings, replies and digests. Keep unrelated failures visible even within the same run.
 
 ## Tasks
 
