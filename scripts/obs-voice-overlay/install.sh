@@ -33,6 +33,12 @@ if [ "${1:-}" = --self-test ]; then
   [ "$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: evil.test:47812' $u/control)" = 403 ]
   [ "$(curl -s -o /dev/null -w '%{http_code}' -H 'Sec-Fetch-Site: cross-site' $u/events)" = 403 ]
   [ "$(curl -s -o /dev/null -w '%{http_code}' -X POST "$u/mode?always")" = 403 ]
+  # A header hidden in a plain-text body, as any web page can send, must not count.
+  [ "$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: text/plain' --data-binary $'X-Overlay: 1\r\n' "$u/mode?always")" = 403 ]
+  [ "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'X-Overlay: 1' -H 'Sec-Fetch-Site: cross-site' "$u/mode?always")" = 403 ]
+  [ "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'X-Overlay: 1' -H 'Origin: https://evil.test' "$u/mode?always")" = 403 ]
+  [ "$(curl -s -o /dev/null -w '%{http_code}' -H 'Origin: https://evil.test' "$u/events")" = 403 ]
+  [ "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'X-Overlay: 1' -H 'Sec-Fetch-Site: same-origin' -H 'Origin: http://127.0.0.1:47812' "$u/mode?glow")" = 200 ]
   curl -sN -m 12 "$u/events?overlay" > "$t/off" & o=$!; sleep 1; kill $o; wait $o 2>/dev/null || true
   grep -q '"mode":"glow"' "$t/off"; ! grep -q '"mic":true' "$t/off"
   curl -sN -m 12 "$u/events?overlay" | while IFS= read -r l; do echo "$(date +%s) $l"; done > "$t/on" & o=$!
