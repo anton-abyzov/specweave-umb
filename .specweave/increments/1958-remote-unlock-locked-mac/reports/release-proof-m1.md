@@ -50,4 +50,6 @@ The running M1 desktop and service were both `1.3.9`. That version [advertises g
 
 The [compatibility and negotiation tests](./negotiation-e844372241.log) passed 74 checks across five files. An older viewer stays on its locked notice even with an upgraded host and all permissions. Existing control approvals carry no automatic Can unlock permission. No live device grant was read or changed.
 
-Paired acceptance remains open. Both installed apps need to be running a supporting release. The owner must confirm the viewing device's permission on the host, authenticate privately and observe the live desktop and control resume. No update or restart was forced.
+**Paired acceptance remains open.** Both installed apps need to be running a supporting release. The owner must confirm the viewing device's permission on the host, authenticate privately and observe the live desktop and control resume. No update or restart was forced.
+
+The live pair has yet to demonstrate the local Can unlock approval, capture by the installed Electron app, sign-in, the control banner within two seconds and automatic re-lock after a successful unlock. Test results and the direct helper check cannot establish those observations. The [original verification record](./verify-original.json) ties AC-83 to T-13, the direct helper check with this explicit proof limit.

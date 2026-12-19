@@ -1,0 +1,435 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-19T08:53:04.620Z",
+  "increment": "1958-remote-unlock-locked-mac",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "e84437224143679506dffbef6f48d2d7acb29ea8",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/50455493587/job/155686697015",
+        "checksPassed": 22,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@e84437224143 (22 passing checks): https://github.com/anton-abyzov/persi/actions/runs/50455493587/job/155686697015"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\"",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "e84437224143679506dffbef6f48d2d7acb29ea8",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/50455493587/job/155686697015",
+        "checksPassed": 22,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@e84437224143 (22 passing checks): https://github.com/anton-abyzov/persi/actions/runs/50455493587/job/155686697015"
+      }
+    },
+    {
+      "cmd": "python3 .specweave/increments/1958-remote-unlock-locked-mac/reports/check-acceptance.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "explicit"
+    }
+  ],
+  "acs": {
+    "total": 8,
+    "done": 8,
+    "skippedAccepted": 0,
+    "mixed": 0,
+    "items": [
+      {
+        "id": "AC-84",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          },
+          {
+            "id": "T-02",
+            "status": "done"
+          },
+          {
+            "id": "T-13",
+            "status": "done"
+          },
+          {
+            "id": "T-14",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-85",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-24",
+            "status": "done"
+          },
+          {
+            "id": "T-26",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-86",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          },
+          {
+            "id": "T-07",
+            "status": "done"
+          },
+          {
+            "id": "T-16",
+            "status": "done"
+          },
+          {
+            "id": "T-17",
+            "status": "done"
+          },
+          {
+            "id": "T-29",
+            "status": "done"
+          },
+          {
+            "id": "T-30",
+            "status": "done"
+          },
+          {
+            "id": "T-31",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-87",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          },
+          {
+            "id": "T-07",
+            "status": "done"
+          },
+          {
+            "id": "T-09",
+            "status": "done"
+          },
+          {
+            "id": "T-15",
+            "status": "done"
+          },
+          {
+            "id": "T-20",
+            "status": "done"
+          },
+          {
+            "id": "T-24",
+            "status": "done"
+          },
+          {
+            "id": "T-25",
+            "status": "done"
+          },
+          {
+            "id": "T-26",
+            "status": "done"
+          },
+          {
+            "id": "T-27",
+            "status": "done"
+          },
+          {
+            "id": "T-28",
+            "status": "done"
+          },
+          {
+            "id": "T-29",
+            "status": "done"
+          },
+          {
+            "id": "T-31",
+            "status": "done"
+          },
+          {
+            "id": "T-33",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-88",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-07",
+            "status": "done"
+          },
+          {
+            "id": "T-09",
+            "status": "done"
+          },
+          {
+            "id": "T-10",
+            "status": "done"
+          },
+          {
+            "id": "T-15",
+            "status": "done"
+          },
+          {
+            "id": "T-22",
+            "status": "done"
+          },
+          {
+            "id": "T-23",
+            "status": "done"
+          },
+          {
+            "id": "T-25",
+            "status": "done"
+          },
+          {
+            "id": "T-28",
+            "status": "done"
+          },
+          {
+            "id": "T-32",
+            "status": "done"
+          },
+          {
+            "id": "T-33",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-89",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-08",
+            "status": "done"
+          },
+          {
+            "id": "T-11",
+            "status": "done"
+          },
+          {
+            "id": "T-16",
+            "status": "done"
+          },
+          {
+            "id": "T-18",
+            "status": "done"
+          },
+          {
+            "id": "T-21",
+            "status": "done"
+          },
+          {
+            "id": "T-27",
+            "status": "done"
+          },
+          {
+            "id": "T-30",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-90",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-07",
+            "status": "done"
+          },
+          {
+            "id": "T-10",
+            "status": "done"
+          },
+          {
+            "id": "T-18",
+            "status": "done"
+          },
+          {
+            "id": "T-19",
+            "status": "done"
+          },
+          {
+            "id": "T-20",
+            "status": "done"
+          },
+          {
+            "id": "T-21",
+            "status": "done"
+          },
+          {
+            "id": "T-26",
+            "status": "done"
+          },
+          {
+            "id": "T-30",
+            "status": "done"
+          },
+          {
+            "id": "T-31",
+            "status": "done"
+          },
+          {
+            "id": "T-32",
+            "status": "done"
+          },
+          {
+            "id": "T-34",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-91",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-10",
+            "status": "done"
+          },
+          {
+            "id": "T-12",
+            "status": "done"
+          },
+          {
+            "id": "T-21",
+            "status": "done"
+          },
+          {
+            "id": "T-23",
+            "status": "done"
+          },
+          {
+            "id": "T-27",
+            "status": "done"
+          },
+          {
+            "id": "T-32",
+            "status": "done"
+          },
+          {
+            "id": "T-34",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      }
+    ]
+  },
+  "tasks": {
+    "total": 34,
+    "done": 34,
+    "skipped": 0,
+    "open": 0
+  },
+  "skipped": [],
+  "acceptedSkips": [],
+  "ledgerMalformed": 0
+}
