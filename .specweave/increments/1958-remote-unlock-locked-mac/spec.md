@@ -215,3 +215,7 @@ Rejected: a root daemon or LoginWindow agent (separate privileged product, out o
 ### T-22 Check the sealed marker through both real server sockets and capture route logs
 - AC: AC-77 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/ScreenShareHttp.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/screenShare/ScreenShareHttp.test.ts
 **Dependencies**: T-07
+
+### T-23 Protect receipt and telemetry callbacks during lock transitions
+- AC: AC-77, AC-78 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewerRun.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewerMeasure.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewerMeasure.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareClient.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/screenViewerMeasure.logic.test.ts apps/web/src/components/screenShare/screenShareClient.test.ts
+**Dependencies**: T-09
