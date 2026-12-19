@@ -151,7 +151,7 @@ Two PRs: PR 1 is T-02 to T-09 and T-11 (core plus macOS), PR 2 is T-10 plus the 
 
 ### Asked
 
-- none yet. D-18 to D-22 were asked on a decision card in this thread on December 19, 2026.
+- none yet. D-18, D-19, D-21 and D-22 were asked on a decision card in this thread on December 19, 2026.
 
 ### Defaulted (change any before sw-do)
 
@@ -162,13 +162,13 @@ Two PRs: PR 1 is T-02 to T-09 and T-11 (core plus macOS), PR 2 is T-10 plus the 
 - D-27: m1 stays on its adapter with the lid open, and "Prevent automatic sleeping on power adapter when the display is off" is on (`pmset` already reads `sleep 0` on AC). Lock settings are not changed, and no days-long display assertion is held. Reversible.
 - D-28: linux-mini's pending reboot happens before travel, at a time the owner picks, with no live thread bound there. `Automatic-Reboot` stays false. Reversible.
 - D-29: Persi auto-update is paused, or pinned to one version, on M5, m1 and linux-mini for the trip, so the pipe protocol matches on both ends. Reversible.
+- D-20: m1 updates for the trip: install every pending update at m1 before travel, then turn off "Install macOS updates" until return, keeping Security Responses on. The owner does this at m1. Reversible.
 - D-30: The design is reviewed by Gemini 4 Neon on Copilot (High) first, then on Antigravity. Reversible.
 
 ### Open (owner, on the card)
 
 - D-18: Amend D-02? A session that Persi carries as a sealed byte pipe to the OS's own Screen Sharing or Remote Login may show the OS's own lock screen or login window. The owner types his password into that OS UI. Persi's own viewer still never sends the lock screen, and Persi never draws, parses, logs or stores the password. Recommended: yes.
 - D-19: linux-mini route? Recommended: GNOME Remote Login (system RDP, new credential and TLS certificate, set up at linux-mini), with the local session logged out and the machine left at GDM. It survives reboots. The alternative is Desktop Sharing inside today's logged-in session: it is lost at the first reboot, and the session must stay unlocked.
-- D-20: m1 updates for the trip? Recommended: install every pending update at m1 now, then turn off "Install macOS updates" until return, keeping Security Responses on.
 - D-21: Keep the ungoverned paths for the trip? m1's Apple Screen Sharing (5900) and SSH (22) are already on and reachable from M5 over Tailscale, outside Persi. This is an exception to "no indefinite session", not a way to meet it: there is no expiry, and m1 stays unlocked after a disconnect until its idle lock fires. While 5900 stays open, Persi's expiry and revoke contain nothing; for this trip 1957 adds audit and a second governed route, not containment. Recommended: keep both as the trip fallback, because it is the only route that survives a Persi, relay or tunnel failure. Lock m1 with Ctrl-Cmd-Q before disconnecting, and confirm "require password immediately". Review after return. Alternatives: block 5900 and 22 on the tailnet once the Persi path is verified, or turn Screen Sharing off (then there is no locked access).
 - D-22: Departure and return dates. These set the release and validation deadline (D-25).
 
