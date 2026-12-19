@@ -93,9 +93,9 @@ PR 5 and on (keyboard and apps; owner, November 30, 2026, after a session from M
 
 - [ ] AC-32: D-17 is recorded in this spec before any gate change ships.
 - [ ] AC-33: With a browser in front, a password field focused, macOS secure input on, or a system prompt up, keys and clicks reach the machine. A test in CI on macOS proves it on the helper's own decision.
-- [ ] AC-34: A lock is never missed: an unreadable login session, another user switched in, or the login window in front with no system prompt on screen counts as locked.
+- [ ] AC-34 (the lock rule is superseded by D-19 (new remote-unlock increment); until that increment ships, the code does what follows): A lock is never missed: an unreadable login session, another user switched in, or the login window in front with no system prompt on screen counts as locked.
 - [ ] AC-35: Superseded by D-17 (it was the keep-D-04 option).
-- [ ] AC-36: While the machine is locked, every key-down, click and named action except `release` is blocked.
+- [ ] AC-36 (the lock rule is superseded by D-19 (new remote-unlock increment); until that increment ships, the code does what follows): While the machine is locked, every key-down, click and named action except `release` is blocked.
 - [ ] AC-37: With Accessibility on the viewing Mac and capture on, Cmd+Tab, Cmd+Shift+Tab, Cmd+`, Cmd+Space, Ctrl+Up/Down/Left/Right, Cmd+Opt+Esc, Cmd+Q, Cmd+W, Cmd+H and Cmd+M act on the machine and not on the viewing Mac.
 - [ ] AC-38: The capture tap disarms within 200 ms of blur, the window losing key status, Stop, End, Control+Option+Escape or a missed 1 s heartbeat, and the viewing Mac's own shortcuts then work.
 - [ ] AC-39: Without Accessibility on the viewing Mac, the chip says shortcuts stay on it, Cmd+Q in the viewer never quits the app there, and Option+Tab switches apps on the machine.
@@ -145,7 +145,7 @@ Risks: the measurement depends on m1 installing the release; until then M5 can o
 ## Decisions
 
 ### Asked
-- D-01 to D-03: 1490, unchanged. D-04 is replaced by D-17.
+- D-01 and D-03: 1490, unchanged. D-04 is replaced by D-17. D-02 (a locked Mac is never shown or unlocked remotely) and every lock clause here (D-17's "only a locked Mac stops input", D-15's lock-screen cut, AC-34, AC-36) are superseded by D-19 (new remote-unlock increment): on December 18, 2026 the owner decided that an approved controlling device may see and unlock a locked Mac. That increment builds it; nothing here does.
 - D-05 Control grant → separate grant; first time "Always allow control" with Touch ID at the machine, then unattended until 30 days after last use; a view grant never implies control (owner, November 28, 2026).
 - D-17 D-04 removed (owner, card answer, November 30, 2026): "We must be able to do everything, even typing in the password field, so remove that rule. Go ahead and complete the job. The keyboard must be fully functional." Under control every key and click reaches the controlled Mac: browsers, web and native password fields, macOS secure input and system prompts included (clicks at a system prompt confirmed the same day). Only a locked Mac stops input (D-02). The machine's "Always allow control" dialog now says "It can type anywhere, password fields included."; grants given under the old wording keep working, with no new ask. Replaces the November 25 answers "nothing typed into any secure field" and "No typing into browsers".
 - D-18 Keyboard capture on the viewing Mac (coordinator for the owner, November 30, 2026): the owner turned on Accessibility (Device Control and Data Access) for SpecWithCode on M5 and wants Parallels-level keys, so the design's first gate on T-09 is closed. This release does not wait for the capture tap: it ships the Keys menu and the Option+Tab chords, and in it Cmd+Tab and Cmd+Space typed on the viewing Mac still act there. The tap ships in the next release, after a spike under the signed app proves it stops Cmd+Tab and Cmd+Space only while the picture has key focus, disarms within 200 ms (blur, Stop, End, Control+Option+Escape, a missed heartbeat), and that a crashed or hung helper never keeps the viewing Mac's keyboard. If the tap cannot stop Cmd+Tab on macOS 27, the chords stay the path.
@@ -164,21 +164,22 @@ Risks: the measurement depends on m1 installing the release; until then M5 can o
 - D-15 PR 4 stays on the JPEG path: faster looks, numbers and the keyboard cause. A video stream (WebRTC, hardware H.264) on a direct LAN path is its own increment and review: signalling and DTLS fingerprints inside the sealed channel, the track cut before a lock-screen frame can leave (D-02), no TURN in that slice, fallback to sealed frames.
 - D-16 Before and after numbers need the owner to run sessions: agents have no path to screen sharing. The receipt (AC-29) records them on the viewing machine.
 
+- D-20 The host reads macOS permissions through `currentPermissions` in `computerUse/MacComputerUse.ts` (`ScreenControlDeps.ts`, `ipc/methods/screenShare.ts`). That lifts 1490 AC-10's "the host code imports nothing from `computerUse`" for this one reader: it reports Screen Recording and Accessibility states and sends no input (closing, December 18, 2026, from the v1.1.12 audit).
+
 ### Open
 - Whether m1 installs the PR 1 release soon enough to measure after; the report says which runs were old against new.
 
 ## Review
 
-- Reviewer: gemini (gemini-4-neon) on Copilot Enterprise, effort high; fallback GPT-6.2 Sol. Never Grok (memory `decision_adversarial_reviewer_model`).
-- Ran instead (November 28, 2026): meta (muse-wonder-full-1.0), effort high, in narrow slices. Both Copilot accounts were at their monthly limit (Neon), GPT-6.2 Sol answered "Selected model is at capacity" three times, and GPT-6.1 Sol and GPT-6.2 Astra failed on whole-PR and sliced runs ("Bad Request", "max_output_tokens"). Muse is cross-family for Claude-written code.
-- Depth: deep for PR 2 (security); standard for PR 1.
-- Required: yes.
-- Keyboard and apps PRs (November 30, 2026): Neon was unavailable (Copilot usage full; Gemini CLI and Antigravity are billed per token), so the reviewer fell back to GPT-6.2 Sol.
-  - #1107 (with #1103) took rounds 1 to 7 on Sol. Its last ship verdict is at `96f2fea64`.
-  - Sol was flagged twice by OpenAI's cyber filter on #1103 alone, then answered "Bad Request", so #1103 was reviewed inside #1107.
-  - #1101 (GPT-6.2 Astra code) was reviewed by Claude Opus 5.5 in rounds 2 and 3. Ship at `b092572e0`.
-  - #1099 got ship in round 6 at `8bd1aa9c`.
-  - The bounded loop applies: a round that finds only the documented limits below, or nothing new at must-fix or high, counts as ship.
+- Reviewer: google (gemini-4-neon)
+- Order: Gemini 4 Neon on Copilot Enterprise at high effort first, then Gemini 4 Neon on Antigravity. No GPT reviewer unless the owner names one. Never Grok. Never Claude for Claude-written code (project rule, December 18, 2026).
+- Depth: deep
+- Required: yes
+- History, as the rule then was:
+  - November 28, 2026: Meta Muse (`muse-wonder-full-1.0`), effort high, in narrow slices. Both Copilot accounts were at their monthly limit (Neon), GPT-6.2 Sol answered "Selected model is at capacity" three times, and GPT-6.1 Sol and GPT-6.2 Astra failed on whole-PR and sliced runs ("Bad Request", "max_output_tokens").
+  - Keyboard and apps PRs (November 30, 2026): Neon was unavailable, so the reviewer fell back to GPT-6.2 Sol. #1107 (with #1103) took rounds 1 to 7 on Sol; its last ship verdict is at `96f2fea64`. Sol was flagged twice by OpenAI's cyber filter on #1103 alone, then answered "Bad Request", so #1103 was reviewed inside #1107. #1101 (GPT-6.2 Astra code) was reviewed by Claude Opus 5.5 in rounds 2 and 3, ship at `b092572e0`. #1099 got ship in round 6 at `8bd1aa9c`. The bounded loop applied: a round that found only the documented limits below, or nothing new at must-fix or high, counted as ship.
+  - December 1, 2026: GPT-6.2 Sol security review of v1.1.12 (`reports/reviews/review-security-v1112-1.md`): fix first, 4 majors, 3 minors. #1189 (`b54d4ffff`) fixed the four majors (helper acks, out-of-band stop, ready banner, receive budget) and checked the capture-IPC minor.
+  - December 12, 2026: Gemini 4 Neon on Antigravity, ship at `9b7f483f4` (`reports/reviews/review-gemini-4-neon-1.md`), with two updater races outside 1519's files.
 
 ### Shipped PRs (keyboard and apps)
 
@@ -210,6 +211,22 @@ Risks: the measurement depends on m1 installing the release; until then M5 can o
 
 - PR #1186 round 2: mixed side-less and sided modifier reports can leave Shift up while Left Shift is held (reconcile both keys of the family on each sided report); after an inbound overflow, payloads and an unsent "Type text…" callback stay queued behind a stalled draw (drain them synchronously).
 - PR #1186 round 1: Fn advertised with a stale development helper is dropped silently (packaged builds are unaffected).
+
+## Closing (December 18, 2026)
+
+Re-checked against app `origin/main` `08f0d1bb1`. What the December 1 follow-up PRs merged: #1185 (`04d9bcd5e`, v1.1.12 audit gaps in the TypeScript), #1186 (`58ebf3171`, robustness follow-ups), #1188 (`3d88ccaed`, physical key state) and #1189 (`b54d4ffff`, the four security majors).
+
+| Item | Outcome |
+|---|---|
+| AC-16, AC-54 "before merge" | Met after merge, not before: #1028, #1100 and #1101 merged on Muse, Sol or Claude reviews (Review, History); the post-merge Sol review's majors were fixed in #1189 and Gemini 4 Neon returned ship at `9b7f483f4`. Recorded as a limit; a later review cannot change what ran before a merge. |
+| AC-01 two windows, AC-07 before and after numbers (T-05) | Skipped (accepted): need an owner-run M5 to m1 session, D-16. `reports/picture-measurements.md` does not exist. |
+| AC-17, AC-19 per-machine readiness report (T-10) | Skipped (accepted): only an approved viewer can read the route, and agents are refused by design (AC-18). |
+| AC-37 real Cmd+Tab to m1, AC-47 auto-hidden Dock, signed shortcut capture (T-14) | Proof limits: code shipped in #1098 to #1188 with tests on fakes and the null-tap fixture; a real Mac session is the owner's. |
+| AC-09 control spike on the signed bundle | Proof limit: the spike ran an ad hoc signed probe (`reports/control-spike.md`). |
+| 1490 AC-10 `computerUse` import | Lifted by D-20. |
+| D-02 and the lock clauses | Superseded by D-19 (new remote-unlock increment). |
+
+Owner-only proofs still open, none relabeled as verified: real Touch ID for "Always allow control", the packaged Stop on a signed build, the before and after speed numbers (AC-07), and real Cmd+Tab to m1 (AC-37).
 
 ## Tasks
 
