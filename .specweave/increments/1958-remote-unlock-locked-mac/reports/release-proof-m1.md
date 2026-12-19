@@ -29,3 +29,9 @@ Live validation remains pending. The earlier [Tier 1 spike](./lock-spike-m1.md) 
 ## Proof limit
 
 Only the owner can demonstrate a full password unlock from M5 to M1. No real login password is needed for the automated checks.
+
+## Paired session remains unverified
+
+After publication, the owner reported a disabled Request control button. The viewer was still running `1.3.2`, with the `1.3.11` download in the updater cache. Its running client lacks the lock-screen opt-in and Unlock panel. The matching-time session receipt indicates a successful machine-link announcement and no control. It does not identify the host or confirm any host grant.
+
+The [compatibility and negotiation tests](./negotiation-e844372241.log) passed 74 checks across five files. In particular, an older viewer stays on its locked notice even with an upgraded host and all permissions. Existing control approvals carry no automatic Can unlock permission. A successful interactive sign-in and resumed desktop on the owner's paired machines remain unverified.

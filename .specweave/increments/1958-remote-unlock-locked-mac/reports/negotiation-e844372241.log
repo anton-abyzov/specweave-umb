@@ -1,0 +1,83 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <app worktree>
+
+ ✓ apps/web/src/components/screenShare/screenViewerLock.frozenMachine.test.ts > leaves an installed viewer on the old machine's locked placard without sending new records 3ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > ScreenViewerSession > first use: the code from the machine's screen, then live, the key saved, frames drawn before they are confirmed 72ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > ScreenViewerSession > says when it drops input it was given while not controlling (1519) 18ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > ScreenViewerSession > with another key saved for this machine: refuses before any proof is sent, and shows nothing 9ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.frozenViewer.test.ts > keeps a pre-lock-screen viewer on its placard even with a new helper and every grant 80ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > refuses without gate 76ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > refuses without control 18ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > ScreenViewerSession > with the machine's key saved: says so in the hello, needs no code and saves nothing again 17ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > ScreenViewerSession > ends with wrong_machine when the server names another machine than the one asked for, and sends nothing 3ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > ScreenViewerSession > signs the server's nonce with the device's key first, once, and only for the machine asked for 7ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > ScreenViewerSession > ends on a sealed record that was changed on the way, and draws nothing from it 10ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > ScreenViewerSession > says why when this device has no key, and when the socket never opened 7ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > ScreenViewerSession > after the surface is gone: ends the session and reports nothing more 12ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > telling the machine which of the owner's machines this window is on > happens once, before the socket opens, and the view opens whatever came of it 1ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > telling the machine which of the owner's machines this window is on > is not tried by a device with no key, and opens nothing once the view was closed meanwhile 2ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > Type text through the view's session (1519 text) > counts a record only once the machine says it was typed, and stops a run it refused 9ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > Type text through the view's session (1519 text) > falls behind by frames only: a frame a newer one replaced is confirmed undrawn, every other record is read in order 10ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > Type text through the view's session (1519 text) > ends the view, instead of growing or dropping a record, when too much waits to be read 10ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > Type text through the view's session (1519 text) > Stop cancels a record still waiting behind a picture being drawn 10ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > Type text through the view's session (1519 text) > Stop while a record is being sealed takes it back: a ping goes in its place, in order 10ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > refuses without grant 12ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > refuses without proof 17ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > refuses without desktop 9ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > uses the gate of the actual running helper even when the cached probe was newer 8ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > starts locked with a grant, waits for a drawn picture for clicks, then revokes them on loss 10ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > discards a frame overtaken by unlock and can send the next frame 9ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > discards a frame overtaken by lock and can send the next frame 11ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > discards a frame overtaken by control exit and can send the next frame 10ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > drops lock input and frames while the host cannot read its own session 8ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > Type text through the view's session (1519 text) > counts what the machine posted of a record it refused 8ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > Type text through the view's session (1519 text) > stops the run as the Mac locks, before a record queued behind it, and after the unlock too 9ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > Type text through the view's session (1519 text) > says unsent when the socket did not take the record, or control ended before an answer 7ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > Type text through the view's session (1519 text) > sends no text while the machine's helper predates it 7ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > lock-screen requests over the sealed viewer channel > requires an actual linked answer before opting in, even if a host advertises the feature 32ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > lock-screen requests over the sealed viewer channel > seals a single padded record, clears the caller's bytes and keeps the model free of field data 9ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > lock-screen requests over the sealed viewer channel > reports connection loss if an established socket refuses the request 8ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > lock-screen requests over the sealed viewer channel > keeps the first lock frame hidden until painted and clears a pending request immediately on close 8ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > lock-screen requests over the sealed viewer channel > drops queued login keys and the request if the Mac unlocks while the previous frame is being painted 8ms
+ ✓ apps/web/src/components/screenShare/screenShareClient.test.ts > lock-screen requests over the sealed viewer channel > latches a numbered Type text run off for good on lock even with no blocked flag 9ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > counts a failed Return alongside two failed submissions and pauses the same device across reconnect 22ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > arms on a plain-key unlock and restores the banner before the first desktop frame 9ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > retains the original grace deadline after control ends during Return 7ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > retains the original grace deadline after control ends during stopped submission 110ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > retains the original grace deadline after control ends during late reply 108ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > transfers late Return responsibility to a proven view reconnect 13ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > transfers late Return responsibility to a proven control reconnect 14ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > checks a pending Return after revoke without losing the end decision 6ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > checks a pending Return after revoke after disconnect without losing the end decision 6ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > checks a pending Return after other device without losing the end decision 13ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > checks a pending Return after local without losing the end decision 7ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > checks a pending Return after leave without losing the end decision 7ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > checks a pending Return after unknown without losing the end decision 6ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > keeps the helper's lock reading when a display changes during the first probe 110ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > waits for the late OS observation on quit and keeps the update fence quiet 7ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > does not wait out a Return timer if the grant is revoked after the OS changed 6ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > counts interrupted submissions only once when the OS still reports locked 8ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > retries an unavailable lock reading on the next sync 6ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > holds desktop input until the banner is ready, and locks at the two-second deadline 7ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > disarms only on explicit end leave choice 7ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > disarms only on explicit local leave choice 6ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > immediately locks after device loss 6ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > immediately locks after permission loss 7ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > immediately locks after banner loss 6ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > immediately locks after shutdown loss 6ms
+ ✓ apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > remembers the duty when the same approved device comes back during grace 14ms
+ ✓ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > lock-screen negotiation and input > requires both an earlier opt-in and the current feature, and retries on the first placard 2ms
+ ✓ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > lock-screen negotiation and input > clears each old picture and allows clicks only after the lock frame 1ms
+ ✓ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > lock-screen negotiation and input > disables apps, Actions and numbered Type text but preserves ordinary layout characters 0ms
+ ✓ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > lock-screen negotiation and input > blocks further presses during authentication and pauses, with releases still allowed 0ms
+ ✓ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > lock-screen negotiation and input > retains progress when the last rejection is repeated during a retry 0ms
+ ✓ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > lock-screen negotiation and input > clears cancelled progress on either control exit without shortening the retry delay 0ms
+ ✓ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > lock-screen negotiation and input > offers Leave unlocked only while armed, with a plain End by default 0ms
+ ✓ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > lock-screen negotiation and input > explains the missing grant to a linked viewer and the installed app requirement to a tab 0ms
+ ✓ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > keeps login input outside the remote keyboard area and clears the field on submit and loss of control 54ms
+
+ Test Files  5 passed (5)
+      Tests  74 passed (74)
+   Start at  03:41:01
+   Duration  1.82s (import 40%, transform 33%, tests 19%, environment 8%)
