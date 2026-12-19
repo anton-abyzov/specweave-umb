@@ -1,1 +1,4 @@
 {"t":"*","e":"note","by":"cli@AntonM5AXPROLED.lan","at":"2026-12-19T17:16:57.750Z","note":"renumbered from 1969-model-fallback-return-handoff to 1970-model-fallback-return-handoff"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-19T17:18:08.048Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-19T17:18:08.050Z","note":"session 01a28f4c-9d7e-79b3-a484-800b491c5e94"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:18:08.050Z","line":"Reproducing priority and idle recovery failures"}
