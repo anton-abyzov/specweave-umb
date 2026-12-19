@@ -1,12 +1,15 @@
 {
   "id": "1940-mac-service-resource-monitor",
   "uuid": "ee761ab9-f42a-413d-9e59-6c053e2576bf",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T06:50:11.948Z",
-  "updated": "2026-12-18T06:50:11.948Z",
-  "lastActivity": "2026-12-18T06:50:11.948Z",
+  "updated": "2026-12-19T18:01:05.516Z",
+  "lastActivity": "2026-12-19T18:01:05.516Z",
   "title": "Resource monitor for the Mac service",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
