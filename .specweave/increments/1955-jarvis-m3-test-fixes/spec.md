@@ -8,7 +8,7 @@ Each problem is one story with its own task, its own acceptance criterion and it
 
 ## Scope
 
-In: the ten stories M3-01 to M3-10 below, each verified against the released build and current `main`, fixed in its own branch and pull request, with a regression test.
+In: the ten stories M3-01 to M3-10 below and the reply and approval story M3-12 (M3-11 is the release check, tracked outside this increment), each verified against the released build and current `main`, fixed in its own branch and pull request, with a regression test.
 
 Out: the GPT-Live voice layer itself (increment 1953), Persi Jarvis on Windows (increment 1954), any change to consent rules other than D-05, spending defaults or permissions resets.
 
@@ -24,6 +24,7 @@ Out: the GPT-Live voice layer itself (increment 1953), Persi Jarvis on Windows (
 - [ ] AC-08 (M3-08): "GitHub" and "Persi" are recognized in spoken requests such as "Open GitHub releases page for Persi", without changing ordinary words.
 - [ ] AC-09 (M3-09): A request that names its target clearly (for example the Persi releases page) runs without an unnecessary question about which repository.
 - [ ] AC-10 (M3-10): Stage timings for a spoken request on the released build are measured against the reference product's documented behaviour, and each gap is either closed or recorded with its cause.
+- [ ] AC-12 (M3-12): A simple question gets one short reply in a bubble that fits its text, said once. "Can you hear me?" is answered at once with no screenshot. Persi Jarvis never asks in prose whether to send, pay or delete. The approval card states the step and, when it is known, its effect or why it asked. Approval stays a click on Approve on this Mac: a spoken "yes" never approves. No safety verdict, timer or OS prompt changes.
 
 ## Approach
 
@@ -47,6 +48,7 @@ Known overlaps with 1953 (unmerged):
 - D-01 One ticket and one thread per problem → yes (owner, through the coordinator, December 19, 2026 UTC).
 - D-05 The microphone stays on once the owner enables it, until he stops it → yes (owner, decision card, December 19, 2026 UTC: "It should not be turned off after each question... you just enable it and talk or whatever, unless you stop it."). This supersedes the one-press-per-request rule of increment 1915 (AC-03, D-02, D-04) and is the one consent rule change this increment makes. The pill shows the listening state the whole time. Stops that remain: his own stop, a missing permission, the cloud speech cap and gate, and 2 minutes of quiet, which ends only the mic and says why (the idle stop is the thread owner's default, not asked).
 ### Defaulted (change any before sw-do)
+- D-06 Reply and approval design (M3-12) follows the owner's reference screenshot of December 19, 2026 UTC for the reply only: a short, separate, high-contrast reply under the bar. The bar's own layout and copy stay with M3-07. Approval rules are not loosened: the screenshot shows no approval, so the card only gains wording. The planner is not told to act on its likeliest guess for a person, conversation or account. The hearing reply reuses the setup wording "Yes, I can hear you.".
 - D-02 Stories are tasks of this one increment, not ten increments, so the board shows them together.
 - D-03 Merge order: story pull requests merge first as they pass review and CI; 1953 is rebased over them.
 - D-04 Validation on M3 itself needs the owner at M3 or a worker there; until then each story's proof limit says "not re-tested on M3".
@@ -90,3 +92,6 @@ Known overlaps with 1953 (unmerged):
 
 ### T-10 M3-10 Measure latency and parity on the released build
 - AC: AC-10 | Files: .specweave/increments/1955-jarvis-m3-test-fixes/reports/latency-parity.md | Test: test -s .specweave/increments/1955-jarvis-m3-test-fixes/reports/latency-parity.md
+
+### T-12 M3-12 Short replies and a clear approval card
+- AC: AC-12 | Files: repositories/anton-abyzov/specwithcode/native/live-control, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md | Test: test -n "$(git -C repositories/anton-abyzov/specwithcode log origin/main --oneline --grep='M3-12' -1)"
