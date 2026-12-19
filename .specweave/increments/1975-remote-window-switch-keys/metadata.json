@@ -8,5 +8,6 @@
   "updated": "2026-12-19T18:18:46.093Z",
   "lastActivity": "2026-12-19T18:18:46.093Z",
   "title": "Remote screen control: switch windows with Cmd+` and reach window shortcuts from the Keys bar",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
