@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T17:56:12.667Z",
-  "updated": "2026-12-19T21:03:12.751Z",
-  "lastActivity": "2026-12-19T21:03:12.751Z",
+  "updated": "2026-12-19T21:03:17.430Z",
+  "lastActivity": "2026-12-19T21:03:17.430Z",
   "title": "App access grants keyed by bundle id",
   "project": "specweave-umb",
   "repositories": [
