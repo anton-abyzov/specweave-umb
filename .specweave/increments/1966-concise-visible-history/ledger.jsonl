@@ -22,3 +22,6 @@
 {"t":"T-08","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-19T08:37:58.231Z","line":"Check cold open as readiness changes at first appearance"}
 {"t":"T-08","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-19T08:38:41.091Z","evidence":"80fa9393e. Cold-open XCUITest showed 0 of 24 before. Both captured and coldopen runs passed both cases after. Production simulator build passed.\nHEAD cbe498c75e","link":"/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-19-visible-history/native/coldopen.log"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-19T08:45:42.903Z","note":"review by gemini-4-neon (google) at 80fa9393e9ad: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-19T09:04:24.389Z","note":"review by gemini-4-neon (google) at 80fa9393e9ad: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-19T09:04:59.270Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-19T09:04:59.272Z","status":"completed"}

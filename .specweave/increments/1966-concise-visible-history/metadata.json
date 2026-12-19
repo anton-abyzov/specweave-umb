@@ -1,16 +1,19 @@
 {
   "id": "1966-concise-visible-history",
   "uuid": "dcb0d48e-e52c-460d-8cfa-8501df83718c",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T08:09:39.297Z",
-  "updated": "2026-12-19T08:45:42.903Z",
-  "lastActivity": "2026-12-19T08:45:42.903Z",
+  "updated": "2026-12-19T09:04:59.272Z",
+  "lastActivity": "2026-12-19T09:04:59.272Z",
   "title": "Load a useful page of visible conversation in Concise mode across desktop, web and mobile",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T09:04:59.270Z",
+  "approvedAt": "2026-12-19T09:04:59.272Z"
 }
