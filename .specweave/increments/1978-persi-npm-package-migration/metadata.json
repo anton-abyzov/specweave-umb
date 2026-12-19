@@ -1,5 +1,5 @@
 {
-  "id": "1971-persi-npm-package-migration",
+  "id": "1978-persi-npm-package-migration",
   "uuid": "9a830c9e-8490-4804-a353-1d796844620a",
   "status": "active",
   "type": "feature",
@@ -12,5 +12,8 @@
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
+  ],
+  "previousIds": [
+    "1971-persi-npm-package-migration"
   ]
 }

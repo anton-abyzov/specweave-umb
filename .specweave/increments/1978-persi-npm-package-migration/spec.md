@@ -1,4 +1,4 @@
-# 1971 Migrate the npm package from specwithcode to unscoped persi
+# 1978 Migrate the npm package from specwithcode to unscoped persi
 
 ## Problem
 
@@ -44,13 +44,13 @@ Package the verified release archive with distinct command sets. Check both inst
 ## Tasks
 
 ### T-01 Build and check both packages and drive the release train
-- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-package.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-package.test.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-release.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-release.test.mjs, repositories/anton-abyzov/specwithcode/.github/workflows/release-npm.yml, repositories/anton-abyzov/specwithcode/scripts/release/release_train.py, repositories/anton-abyzov/specwithcode/scripts/release/test-release-train.py, .specweave/increments/1971-persi-npm-package-migration/reports/checks.md | Test: cd repositories/anton-abyzov/specwithcode && node --test scripts/studio-fleet/npm-package.test.mjs scripts/studio-fleet/npm-release.test.mjs && python3 -B scripts/release/test-release-train.py && bash scripts/release/release-self-test.sh
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-package.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-package.test.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-release.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/npm-release.test.mjs, repositories/anton-abyzov/specwithcode/.github/workflows/release-npm.yml, repositories/anton-abyzov/specwithcode/scripts/release/release_train.py, repositories/anton-abyzov/specwithcode/scripts/release/test-release-train.py, .specweave/increments/1978-persi-npm-package-migration/reports/checks.md | Test: cd repositories/anton-abyzov/specwithcode && node --test scripts/studio-fleet/npm-package.test.mjs scripts/studio-fleet/npm-release.test.mjs && python3 -B scripts/release/test-release-train.py && bash scripts/release/release-self-test.sh
 
 ### T-02 Update installation and operator guidance
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/docs/user/add-a-machine.md, repositories/anton-abyzov/specwithcode/docs/user/background-service.md, repositories/anton-abyzov/specwithcode/docs/user/install.md, repositories/anton-abyzov/specwithcode/docs/user/updating.md, repositories/anton-abyzov/specwithcode/docs/studio/release-train.md, repositories/anton-abyzov/specwithcode/docs/studio/releasing.md, repositories/anton-abyzov/specwithcode/docs/operations/release.md | Test: cd repositories/anton-abyzov/specwithcode && git grep -q 'npm i -g persi' docs/user/install.md && ! git grep -iE 'npm (install|i) .*specwithcode' -- 'README*' docs
 
 ### T-03 Verify trusted publication and a clean public install
-- AC: AC-05 | Files: .specweave/increments/1971-persi-npm-package-migration/reports/publication.md | Test: npm view persi version dist-tags.latest bin
+- AC: AC-05 | Files: .specweave/increments/1978-persi-npm-package-migration/reports/publication.md | Test: npm view persi version dist-tags.latest bin
 
 ### T-04 Retire the old install guidance and update reserved names
-- AC: AC-06 | Files: .specweave/increments/1971-persi-npm-package-migration/reports/registry.md | Test: npm view specwithcode deprecated && npm view persi-dev version description && npm view persi-ai version description && npm view getpersi version description
+- AC: AC-06 | Files: .specweave/increments/1978-persi-npm-package-migration/reports/registry.md | Test: npm view specwithcode deprecated && npm view persi-dev version description && npm view persi-ai version description && npm view getpersi version description
