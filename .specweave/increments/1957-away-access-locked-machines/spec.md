@@ -248,6 +248,8 @@ T-04, T-05, T-13 and T-14 all edit `screenShare/native/index.ts`, so they run in
 - Depth: deep
 - Required: yes
 
+Design review history: 4 rounds on Gemini 4 Neon on Antigravity, December 19, 2026, at `f94a3f071`, `ef4a4cf9a`, `31d30c6c6` and `b13503000`. Findings went 11, then 9, then 5, then 2. Every finding is folded in. Round 4 left two task-file blockers and nothing else, and both are fixed at `fa5389378`. The app stopped automatic rounds after round 4. No high or critical design finding is open. Code review rounds run on each PR.
+
 ## Validation plan
 
 Tests on m1 and linux-mini are scheduled with the owner. Before any lock, sleep, network, logout, update or reboot test on a machine, run `specweave-studio db query` and confirm that no thread is bound there and no agent turn is running. Never open the sqlite file. Viewer tests run from M5 on a phone hotspot, so the path goes through Connect and the tunnel, not the LAN. Timers are shortened only in unit tests, with the fake clock. Release builds have no test overrides.
