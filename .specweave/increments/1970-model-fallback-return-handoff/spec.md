@@ -56,3 +56,6 @@ Apply the existing handoff budget to both header and history. Derive the header 
 
 ### T-03 Identify capacity skips in the lane resolver and check return freshness
 - AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/modelLanes.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProviderFallbackWorker.preswitchReturn.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run modelLanes.test TracksLaunch.test ProviderFallbackWorker.preswitchReturn.test
+
+### T-04 Exercise failed fallback recovery with live allowance windows
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProviderFallbackWorker.unopenable.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run ProviderFallbackWorker.unopenable.test
