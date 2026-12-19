@@ -1,0 +1,15 @@
+{
+  "id": "1970-model-fallback-return-handoff",
+  "uuid": "bb10f00e-777e-449a-b947-a5a9994680a4",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T17:16:34.583Z",
+  "updated": "2026-12-19T17:16:34.583Z",
+  "lastActivity": "2026-12-19T17:16:34.583Z",
+  "title": "Return to the preferred model between tasks with a bounded handoff",
+  "project": "specweave-umb",
+  "previousIds": [
+    "1969-model-fallback-return-handoff"
+  ]
+}
