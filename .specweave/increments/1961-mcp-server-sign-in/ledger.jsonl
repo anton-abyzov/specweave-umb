@@ -8,3 +8,4 @@
 {"t":"T-03","e":"done","by":"codex@mac","at":"2026-12-19T05:25:14.951Z","evidence":"55eaba648. Permission-loss test failed before the change. 74/74 focused tests now pass. The card closes and drops the unsent address. Lint, formatting, test signal and whitespace passed.\nHEAD 20bd7f20c"}
 {"t":"T-04","e":"claim","by":"codex@mac","at":"2026-12-19T05:34:09.486Z","line":"Updating all eight translations of the sign-in help"}
 {"t":"T-04","e":"done","by":"codex@mac","at":"2026-12-19T05:35:22.362Z","evidence":"Updated the sign-in help in all eight languages. Reproduced the stale phrase failure first. All 477 tests in eight suites, formatting and scoped lint passed.\nHEAD 653f3c3d6"}
+{"t":"T-05","e":"claim","by":"codex@mac","at":"2026-12-19T05:35:23.153Z","line":"Using the displayed server configuration for sign-in"}
