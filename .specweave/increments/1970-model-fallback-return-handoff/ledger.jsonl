@@ -13,3 +13,5 @@
 {"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-19T17:34:37.101Z","evidence":"3b46bde604a5ff657030570e61f74b88bce45a43 · 856 tests in 52 files passed. Web and server builds passed. /Users/anton/.specwithcode/m4/scratch/2026-12-19-fallback-return/final-tests.log\nHEAD 8d5604cb5","line":"Read open plan steps from both history stores","link":"https://github.com/anton-abyzov/persi/pull/1909"}
 {"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:48:29.830Z","line":"Reproduce both server CI failures and preserve handoff chronology"}
 {"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:50:44.078Z","line":"Keep equivalent variants and preserve the model on an explicit credit send"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-19T17:51:16.556Z","note":"review by gemini-4-neon (google) at 3b46bde604a5: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-08","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T17:51:45.831Z","line":"Cover review findings on stale reads, choices and handoffs"}
