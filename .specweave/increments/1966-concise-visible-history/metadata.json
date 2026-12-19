@@ -8,5 +8,6 @@
   "updated": "2026-12-19T08:09:39.297Z",
   "lastActivity": "2026-12-19T08:09:39.297Z",
   "title": "Load a useful page of visible conversation in Concise mode across desktop, web and mobile",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }

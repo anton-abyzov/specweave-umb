@@ -1,37 +1,30 @@
-# Load a useful page of visible conversation in Concise mode across desktop, web and mobile
+# 1966 Load a useful page of visible conversation in Concise mode across desktop, web and mobile
 
 ## Problem
-
-Load a useful page of visible conversation in Concise mode across desktop, web and mobile
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+A page of internal activity can contain no conversation. Changing the oldest raw event ends the coordinator reveal early. Worker history asks for another click after an empty page. Routine cancellations, retries, command output and service notices compete with answers.
 
 ## Scope
-
-In: [what this increment ships]. Out: [what it does not include].
+Desktop and web coordinator and worker chat, iOS and Android, plus compatibility checks for legacy mobile clients. Preserve the history protocol, stored records, Full mode, approvals and #1884.
 
 ## Acceptance Criteria
-
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Opening and one earlier action reach a useful page of visible messages or the start across long hidden runs without a second click, duplicates, gaps or an indefinite spinner.
+- [ ] AC-02: Bounded batches stop on exhaustion, stalled cursor, error or context change. Prepending preserves the reader's place. Old records, mode switches and reconnects retain chronology.
+- [ ] AC-03: Routine client cancellations, coordinator, release and stale CI notices, retry counters, raw commands, advisor and review activity and false unread dividers stay out of Concise. Full detail remains available.
+- [ ] AC-04: User words, answers, meaningful progress, actionable failures, decisions, approvals and device requests survive in live and restored coordinator and worker views across supported clients.
 
 ## Approach
-
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Count visible conversation after filtering instead of raw events. Keep the transport merge and deduplication contract. Use serialized page requests, finite work per batch and progress checks. Native clients with a complete snapshot filter before windowing. Reproduce with synthetic histories, verify native and desktop before and after, then check review and CI.
 
 ## Decisions
-
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Keep ambiguous human text. A cursor that cannot advance must stop safely and offer recovery. No forced release or account changes.
 
 ## Tasks
+### T-01 Desktop and web coordinator visibility and paging
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorConversation.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/coordinatorActivity.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/coordinatorActivity.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMessageDisplay.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMessageDisplay.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ConversationCoordinatorMessages.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/conciseCoordinatorHistory.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/conciseCoordinatorHistory.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && bun run test coordinatorActivity projectCoordinatorMessageDisplay conciseCoordinatorHistory ConversationCoordinatorMessages
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-02 Desktop and web worker transcript and legacy mobile compatibility
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/MessagesTimeline.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/conciseHistory.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/conciseHistory.test.ts, repositories/anton-abyzov/specwithcode/apps/mobile/src/features/threads/ThreadRouteScreen.tsx, repositories/anton-abyzov/specwithcode/apps/mobile/src/features/threads/ThreadFeed.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && bun run test MessagesTimeline.logic conciseHistory
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-03 Native iPhone and Android transcript visibility and paging
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/CoordinatorReceipts.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/TimelineDetail.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/TranscriptMapper.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/LiveEngine+Sessions.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ChatView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/TranscriptWindow.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/CoordinatorReceiptsTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/TranscriptFoldingTests.swift, repositories/anton-abyzov/specwithcode/apps/android/sync/src/main/kotlin/com/specwithcode/sync/LiveSessions.kt, repositories/anton-abyzov/specwithcode/apps/android/sync/src/main/kotlin/com/specwithcode/sync/ThreadHistory.kt, repositories/anton-abyzov/specwithcode/apps/android/sync/src/main/kotlin/com/specwithcode/sync/TimelineDetail.kt, repositories/anton-abyzov/specwithcode/apps/android/sync/src/main/kotlin/com/specwithcode/sync/TranscriptMapper.kt, repositories/anton-abyzov/specwithcode/apps/android/sync/src/test/kotlin/com/specwithcode/sync/ThreadHistoryTest.kt, repositories/anton-abyzov/specwithcode/apps/android/sync/src/test/kotlin/com/specwithcode/sync/TranscriptFoldingTest.kt, repositories/anton-abyzov/specwithcode/apps/android/app/src/main/kotlin/com/specwithcode/android/ui/chat/ChatScreen.kt, repositories/anton-abyzov/specwithcode/apps/android/app/src/main/kotlin/com/specwithcode/android/ui/chat/TranscriptWindow.kt | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter "CoordinatorReceiptsTests|TranscriptFoldingTests"
+
