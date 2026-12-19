@@ -38,3 +38,6 @@ Re-run each criterion's original check from 1559 on current main, fix what fails
 
 ### T-03 Implement per-tool sign-in details and private connector matching
 - AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/nativeConnections.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/mcpSignIn.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/connections/, repositories/anton-abyzov/specwithcode/apps/web/src/components/connections/, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ | Test: run the connection and catalog tests, including renamed and mixed-tool rows, safe command copying, machine isolation and address overlap in the list and add review. Build web and server.
+
+### T-04 Document the two checks and the per-tool instructions
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/docs/connections-library.md, repositories/anton-abyzov/specwithcode/docs/user/using-the-app.md, repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md | Test: run the documented MCP server check and compare the labels and machine scope with the rendered UI.

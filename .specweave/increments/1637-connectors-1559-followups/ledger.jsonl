@@ -3,3 +3,4 @@
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T20:05:31.964Z","line":"Checking released connectors on M5 and the layout and locale checks"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T20:06:22.031Z","line":"Verifying per-tool instructions and the guided duplicate warning"}
 {"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T20:07:08.877Z","line":"Sharing sign-in instructions and matching connector addresses on each machine"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T20:19:22.640Z","line":"Documenting the two checks and the per-tool sign-in instructions"}
