@@ -6,3 +6,4 @@
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-19T18:04:22.216Z","note":"review by gemini-4-neon (google) at 04df373f6f30: ship · reports/reviews/review-gemini-4-neon-4.md"}
 {"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-19T18:05:53.249Z","model":"claude-sonnet-5-5"}
 {"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-19T18:05:55.534Z","evidence":"reports/t01-update-path.md; test-update-agent-refresh.py 30 tests OK (reports/task-T-01.txt)\nHEAD 19a993741","line":"No plan floor needed: target release helpers check the process tree","model":"claude-sonnet-5-5"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-19T18:05:57.029Z","model":"claude-sonnet-5-5"}
