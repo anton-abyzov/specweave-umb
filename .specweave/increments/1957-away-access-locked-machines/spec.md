@@ -95,8 +95,8 @@ flowchart LR
 **Where the pieces live:**
 
 - **The target host runs in the Persi server, not the Electron app.** The server is launchd KeepAlive on m1 and a lingering systemd user unit on linux-mini, so it survives an app crash or quit (critique 5). On macOS the app keeps the grant UI, the lock-on-end step and the computer-use pause. It reaches the server over the existing local desktop channel.
-- **macOS grants are signed by the desktop app** with a Keychain key whose access is bound to Persi's code signature. The server only verifies them, and no agent can forge or extend one.
-- **Linux grants live in a root-owned file** written by the local-seat CLI (AC-01). linux-mini appears to have passwordless sudo, so `sudo` alone is not proof that a person is there (`reports/machine-facts.md`).
+- **macOS grants are signed with a Secure Enclave key that needs user presence for every signature** (Touch ID or the account password). A key that is only bound to Persi's code signature is not enough: the build flips no Electron fuses, so `RunAsNode` is on, and any process can run its own script under Persi's signature with `ELECTRON_RUN_AS_NODE=1` (`git grep FuseV1Options` on `origin/main` finds nothing). The server only verifies signatures, so no agent can forge or extend a grant without the owner's finger.
+- **A Linux grant needs two things:** a root-owned file written by the local-seat CLI (AC-01), and a co-signature by M5's presence-gated Secure Enclave key over the same grant. linux-mini appears to have passwordless sudo (`reports/machine-facts.md`), so an agent there could write the file directly. Without M5's Touch ID co-signature the server ignores the file.
 - **A native session is a new session kind,** with its own admission check. Today's `admit()` refuses with `busy` and `no_permission` (`screenShareSession.logic.ts:445-451`), so native sessions cannot be a record inside today's session. `screenShareSession.logic.ts` is 1,729 lines, over the 1,500-line limit, so it gets at most a one-line dispatch.
 - **The person-device gate and knock are written inline** in `apps/server/src/screenShare/ScreenShareHttp.ts:315-410`. They are first extracted into `personDeviceGate.ts`, unchanged in behavior, and then reused.
 
@@ -142,6 +142,8 @@ Two PRs: PR 1 is T-02 to T-09 and T-11 (core plus macOS), PR 2 is T-10 plus the 
 | Renewing the Connect sign-in on M5 may create a new DPoP key that m1 treats as a new device (unverified). | Tested before travel. If true, the plan fails at the day-6 renewal. |
 | A view over Connect may be cut when its 1-hour DPoP session renews (unverified). | Checked in the 2-hour validation run. |
 | A relay or tunnel outage blocks new opens. | No second route unless the owner adds one. |
+| A Persi view beside the native session holds `prevent-display-sleep`, which may defeat the re-lock. | Measure the re-lock with a view open (AC-05). |
+| Tailscale node keys may expire mid-trip, and the Tailscale app on m1 starts only after login. Both affect the D-21 fallback. | Read node-key expiry on M5, m1 and linux-mini, and the tailnet ACL for 5900, 3389 and 22, before travel. |
 
 **Effort:** 8 to 10 working days for PR 1, 4 to 6 for PR 2, plus about 2 days of validation. These are estimates, not measured. If departure is sooner than that, see D-25.
 
@@ -149,7 +151,7 @@ Two PRs: PR 1 is T-02 to T-09 and T-11 (core plus macOS), PR 2 is T-10 plus the 
 
 ### Asked
 
-- none yet. D-18 to D-22 are open, on a card in this thread, December 19, 2026.
+- none yet. D-18 to D-22 were asked on a decision card in this thread on December 19, 2026.
 
 ### Defaulted (change any before sw-do)
 
@@ -167,7 +169,7 @@ Two PRs: PR 1 is T-02 to T-09 and T-11 (core plus macOS), PR 2 is T-10 plus the 
 - D-18: Amend D-02? A session that Persi carries as a sealed byte pipe to the OS's own Screen Sharing or Remote Login may show the OS's own lock screen or login window. The owner types his password into that OS UI. Persi's own viewer still never sends the lock screen, and Persi never draws, parses, logs or stores the password. Recommended: yes.
 - D-19: linux-mini route? Recommended: GNOME Remote Login (system RDP, new credential and TLS certificate, set up at linux-mini), with the local session logged out and the machine left at GDM. It survives reboots. The alternative is Desktop Sharing inside today's logged-in session: it is lost at the first reboot, and the session must stay unlocked.
 - D-20: m1 updates for the trip? Recommended: install every pending update at m1 now, then turn off "Install macOS updates" until return, keeping Security Responses on.
-- D-21: m1's Apple Screen Sharing is already on and reachable from M5 over Tailscale, outside Persi, with no expiry. Recommended: keep it as the trip fallback, labeled ungoverned in readiness, and review it after return. The alternatives are to block 5900 on the tailnet once the Persi path is verified, or to turn Screen Sharing off (then there is no locked access).
+- D-21: Keep the ungoverned paths for the trip? m1's Apple Screen Sharing (5900) and SSH (22) are already on and reachable from M5 over Tailscale, outside Persi. This is an exception to "no indefinite session", not a way to meet it: there is no expiry, and m1 stays unlocked after a disconnect until its idle lock fires. While 5900 stays open, Persi's expiry and revoke contain nothing; for this trip 1957 adds audit and a second governed route, not containment. Recommended: keep both as the trip fallback, because it is the only route that survives a Persi, relay or tunnel failure. Lock m1 with Ctrl-Cmd-Q before disconnecting, and confirm "require password immediately". Review after return. Alternatives: block 5900 and 22 on the tailnet once the Persi path is verified, or turn Screen Sharing off (then there is no locked access).
 - D-22: Departure and return dates. These set the release and validation deadline (D-25).
 
 ## Review
