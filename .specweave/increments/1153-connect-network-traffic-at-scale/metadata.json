@@ -1,15 +1,17 @@
 {
   "id": "1153-connect-network-traffic-at-scale",
   "uuid": "e57764eb-6274-4b8a-9604-32ebf7bb0cd7",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-10-31T06:59:52.955Z",
-  "updated": "2026-12-19T20:35:23.421Z",
-  "lastActivity": "2026-12-19T20:35:23.421Z",
+  "updated": "2026-12-19T20:43:01.052Z",
+  "lastActivity": "2026-12-19T20:43:01.052Z",
   "title": "Connect network traffic at scale",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "readyForReviewAt": "2026-12-19T20:43:01.046Z",
+  "approvedAt": "2026-12-19T20:43:01.052Z"
 }
