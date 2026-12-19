@@ -1,0 +1,12 @@
+{
+  "id": "1971-jarvis-click-delivery",
+  "uuid": "474e9eeb-a5cd-411d-9d91-54ae94e964d1",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T17:28:05.627Z",
+  "updated": "2026-12-19T17:28:05.627Z",
+  "lastActivity": "2026-12-19T17:28:05.627Z",
+  "title": "Jarvis click delivery",
+  "project": "specweave-umb"
+}
