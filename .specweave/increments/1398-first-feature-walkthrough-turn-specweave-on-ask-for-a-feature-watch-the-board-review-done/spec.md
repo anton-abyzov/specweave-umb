@@ -176,7 +176,8 @@ The order differs from Anton's list in one detail. The request asks for a plan a
 
 ## Review
 
-- Reviewer: meta (muse-wonder-full-1.0)
+- Reviewer: google (gemini-4-neon)
+- Order: Gemini 4 Neon on Copilot at high effort first, then Gemini 4 Neon on Antigravity. No GPT or Grok reviewer (project order, December 19, 2026; Muse Wonder Full 1.0 was at its limit and blocked the reviewer pick).
 - Depth: deep
 - Required: yes
 
