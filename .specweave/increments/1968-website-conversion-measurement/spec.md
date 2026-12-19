@@ -2,36 +2,34 @@
 
 ## Problem
 
-Measure anonymous website conversions for Persi, SpecWeave and Verified Skill
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Persi has no visible conversion instrumentation. Check existing counts on the related sites before adding any tracker.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Measure public page and action counts. Exclude user profiles, replay, message contents, purchases and outreach changes.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Persi reports page categories, approved campaign referrals and key download or demo actions once per interaction. Opt-out prevents transmission and no raw query or identifier leaves the page.
+- [ ] AC-02: Verify existing site coverage and reporting access, record delivery evidence and add aggregate checks to the existing daily routine.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Use bounded event labels and existing infrastructure. Test with headless navigation and isolated transport checks. Separate clicks from installs and unknown totals from zero.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- Anton authorized website measurement.
+### Defaulted
+- Avoid unrelated analytics accounts.
 ### Open
 - none
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Measure Persi visits and actions
+- AC: AC-01 | Files: repositories/anton-abyzov/persi-site/src/, repositories/anton-abyzov/persi-site/tests/ | Test: npm test -- tests/measurement.test.ts
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Verify site delivery and reporting
+- AC: AC-02 | Files: .specweave/increments/1968-website-conversion-measurement/reports/ | Test: Headless site probes and read-only reporting checks
