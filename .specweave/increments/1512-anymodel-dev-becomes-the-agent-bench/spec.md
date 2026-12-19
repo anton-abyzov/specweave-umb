@@ -57,7 +57,7 @@ Keep the domain registered, the GitHub source readable, and existing npm release
 - AC: AC-06 | Files: repositories/anton-abyzov/anymodel/vercel.json, repositories/anton-abyzov/anymodel/retired/index.html, repositories/anton-abyzov/anymodel/README.md, repositories/anton-abyzov/anymodel/CHANGELOG.md | Test: curl -sSL -o /dev/null -w '%{url_effective} %{http_code}' https://anymodel.dev/bench and node --test worker/test/retired.test.mjs
 
 ### T-07 Deprecate published versions in place
-- AC: AC-07 | Files: .specweave/increments/1512-anymodel-dev-becomes-the-agent-bench/reports/npm-after.json | Test: npm view anymodel@'*' version deprecated dist.integrity --json
+- AC: AC-07 | Files: .specweave/increments/1512-anymodel-dev-becomes-the-agent-bench/reports/npm-after.json | Test: npm view anymodel@'>=0.0.0' version deprecated dist.integrity --json
 
 ### T-08 Archive the public source after the site ships
 - AC: AC-08 | Files: .specweave/increments/1512-anymodel-dev-becomes-the-agent-bench/reports/archive.json | Test: gh repo view anton-abyzov/anymodel --json isArchived,visibility,homepageUrl
