@@ -41,3 +41,4 @@
 {"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-19T20:41:12.585Z","note":"session 960407e9-d176-4ab9-8fa9-a83ac9994585","model":"claude-opus-5-5[1m]"}
 {"t":"T-12","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-19T20:41:12.595Z","model":"claude-opus-5-5[1m]"}
 {"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-19T20:41:49.979Z","note":"Review line changed from meta (muse-wonder-full-1.0) to google (gemini-4-neon), the project's current order: Muse was at its usage limit and the app refused the reviewer pick for T-12's review (model_unavailable).","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"cursor@antons-macbook-m4max","at":"2026-12-19T20:49:10.966Z","note":"review by gemini-4-neon (google) at 1e3e2d1702ab: fix first · reports/reviews/review-gemini-4-neon-1.md"}
