@@ -1,13 +1,19 @@
 {
   "id": "1985-mobile-desktop-status-parity",
   "uuid": "32bf33aa-719c-4f26-b542-a340bb027559",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-20T08:44:32.369Z",
-  "updated": "2026-12-20T08:44:32.369Z",
-  "lastActivity": "2026-12-20T08:44:32.369Z",
+  "updated": "2026-12-20T12:50:44.707Z",
+  "lastActivity": "2026-12-20T12:50:44.707Z",
   "title": "Consolidate mobile and desktop thread status buckets",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-20T12:50:44.705Z",
+  "approvedAt": "2026-12-20T12:50:44.707Z"
 }
