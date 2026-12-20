@@ -33,8 +33,7 @@ Unchanged on purpose: `Failed` stays its own group and failures never enter `Nee
 - [ ] AC-05: When every failure is older than 7 days the group still shows: its heading with the total, and the "N older" line, with no rows until it is opened. Folding the `Failed` group itself hides the "N older" line too.
 - [ ] AC-06: A search, and the unplanned-only list (`openEverything`), show every failed thread as a row with no "N older" line, as today.
 - [ ] AC-07: The failure time is the failed run's completion time. For a thread that is in `Failed` because a subagent stalled or its background work was lost, it is the latest activity among the stalled child and the live subagents below it (forks and threads already resolved, archived or deleted date nothing). When a stalled child is not loaded the thread has no usable time. It is never earlier than the activity time the pane sorts by, and a thread with no usable time, or a pane with no `nowMs`, is never folded. The clock is passed in, so tests fix it.
-- [ ] AC-08: `docs/studio/thread-status.md` states the new order in its group table and its Threads pane row, and describes the 7-day fold.
-- [ ] AC-09: A headless screenshot of the Threads pane shows `Failed` directly under `Needs you` with an "N older" line.
+- [ ] AC-08: `docs/studio/thread-status.md` states the new order in its group table and its Threads pane row and describes the 7-day fold, and a headless screenshot of the Threads pane shows `Failed` directly under `Needs you` with an "N older" line.
 
 ## Approach
 
@@ -97,4 +96,4 @@ One adversarial review round by another model family on the pull request before 
 - AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/docs/studio/thread-status.md | Test: cd repositories/anton-abyzov/specwithcode && grep -n "N older" docs/studio/thread-status.md
 
 ### T-05 Headless screenshot, pull request, review and merge
-- AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/mockData.ts, .specweave/increments/1984-failed-below-needs-you/reports/threads-pane-failed-below-needs-you.png | Test: test -s .specweave/increments/1984-failed-below-needs-you/reports/threads-pane-failed-below-needs-you.png
+- AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/mockData.ts, .specweave/increments/1984-failed-below-needs-you/reports/threads-pane-failed-below-needs-you.png | Test: test -s .specweave/increments/1984-failed-below-needs-you/reports/threads-pane-failed-below-needs-you.png
