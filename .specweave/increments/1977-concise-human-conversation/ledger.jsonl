@@ -12,3 +12,6 @@
 {"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-19T19:44:21.496Z","note":"PR #1917 at 3bd94769e fixes the four review findings and three nits. Passed 155 web, 16 Swift and 37 Android JVM tests and web typecheck. Android rendering and installed rollout remain unverified. Fresh CI and review required."}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-19T19:48:23.219Z","note":"review by gemini-4-neon (google) at 3bd94769e54b: ship · reports/reviews/review-gemini-4-neon-2.md"}
 {"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-19T20:04:44.855Z","note":"Merged persi#1917 at 1fab040aec after review approval and 17 successful checks, 12 skipped. API 35 retry succeeded on unchanged 3bd94769e. See reports/verification.md. Release v1.3.14 excludes this change."}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-20T09:23:48.727Z","note":"review by gemini-4-neon (google) at 3bd94769e54b: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-20T09:24:19.613Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-20T09:24:19.615Z","status":"completed"}
