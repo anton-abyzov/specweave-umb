@@ -1,1 +1,6 @@
 {"t":"*","e":"note","by":"claude@minisforum","at":"2026-12-20T09:06:28.964Z","note":"review by gemini-4-neon (google) at 78d85e36f1ba: fix first · reports/reviews/review-gemini-4-neon-1.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@minisforum","at":"2026-12-20T09:10:31.604Z","note":"review by gemini-4-neon (google) at e4736b2661da: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@minisforum","at":"2026-12-20T09:18:05.598Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@minisforum","at":"2026-12-20T09:18:05.600Z","note":"session 0ce4508c-58db-413d-af14-d33d301fb81e","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@minisforum","at":"2026-12-20T09:18:05.601Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@minisforum","at":"2026-12-20T09:18:05.601Z","evidence":"Merged in anton-abyzov/persi#1933 (921ee18e2). Order tests pass: threadStatusEngine, shellModel, projectWorkspaceModel (part of 113 files, 1,448 tests passed on e4736b266).\nHEAD c2845514c","link":"https://github.com/anton-abyzov/persi/pull/1933","model":"claude-fable-5-2[1m]"}
