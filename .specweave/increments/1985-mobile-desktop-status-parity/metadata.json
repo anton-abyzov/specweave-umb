@@ -8,5 +8,6 @@
   "updated": "2026-12-20T08:44:32.369Z",
   "lastActivity": "2026-12-20T08:44:32.369Z",
   "title": "Consolidate mobile and desktop thread status buckets",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
