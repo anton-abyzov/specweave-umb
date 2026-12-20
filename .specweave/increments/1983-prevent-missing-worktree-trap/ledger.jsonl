@@ -1,0 +1,7 @@
+{"t":"*","e":"note","by":"antigravity@macbookpro-178","at":"2026-12-20T09:59:17.636Z","note":"review by gemini-4-neon (google) at a197312b88b9: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@macbookpro-178","at":"2026-12-20T10:38:04.643Z","note":"review by gemini-4-neon (google) at 4df49f3c366b: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@macbookpro-178","at":"2026-12-20T10:45:03.763Z","note":"review by gemini-4-neon (google) at 833f4bf7e8f4: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"claude@macbookpro-178","at":"2026-12-20T10:45:38.479Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@macbookpro-178","at":"2026-12-20T10:45:38.481Z","note":"session 087ca81c-9993-4fba-a5e7-d3f89c870213","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@macbookpro-178","at":"2026-12-20T10:45:38.481Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@macbookpro-178","at":"2026-12-20T10:45:38.483Z","evidence":"worktreeOrigin.test.ts passes; commit a197312b8, 833f4bf7e\nHEAD 90f8c1c4e","line":"Owner record module with tests","link":"https://github.com/anton-abyzov/persi/pull/1934","model":"claude-fable-5-2[1m]"}
