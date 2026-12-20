@@ -6,7 +6,7 @@ TestFlight build 74 predates #1917. Current iOS and Android also keep edit tools
 
 ## Scope
 
-Coordinator conversation on mobile. Preserve normal threads, full detail, human messages, decisions, explicit requests and meaningful failures. No status category or release changes.
+Project and personal coordinator conversations on mobile, including direct coordinator thread links. Preserve normal threads, full detail, human messages, decisions, explicit requests and meaningful failures. No status category or release changes.
 
 ## Acceptance Criteria
 
@@ -20,7 +20,7 @@ Use the chat destination to apply coordinator-only filtering at the existing nat
 
 ## Decisions
 
-Preserve actionable proposed plans, requests and errors. Filter emitted todo lists, edit receipts and non-failed agent status rows. Keep raw history intact.
+Preserve actionable proposed plans, requests and errors. Filter emitted todo lists, tool attempts including retries, and non-failed agent status rows. Keep explicit error rows and failed agents. Keep raw history intact.
 
 ## Tasks
 
