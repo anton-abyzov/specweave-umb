@@ -30,10 +30,11 @@ Out: fallback logic (PR 532, 1339). Any change to the tracks, their defaults or 
   - Added as built: a list can also be empty while an agent is ready (Daily with only Gemini CLI, Complex with only Muse Code or only Copilot). That line reads "None of the ready agents runs a model on this list."
 - [ ] AC-05: "Change" opens the existing editor (`apps/web/src/components/settings/ModelTracksSettings.tsx:569`) in a dialog, inside `SettingsScopeProvider` with `singleEnvironment` and a search fixed to that machine, never a project (`apps/web/src/components/settings/SettingsScopeContext.tsx:111`), and with `sources={false}`. Saving writes what Settings > Models writes for that machine. Without Change nothing is stored.
 - [ ] AC-06: The block adds no step and no gate. Passing Agents on its neutral control saves no model list (1387 AC-03), and 1387's walker passes unchanged.
-- [ ] AC-07: No code before Anton accepts. The gate is the line "Accepted by Anton on <date>" in 1387's spec.
 - [ ] AC-08: Strings go through `t` or `tx` with entries in de, es, fr, ja, ko, pt, ru and zh. `docs/user/welcome-wizard.md` and CHANGELOG Unreleased say what the block shows. Muse Wonder Full 1.0 at Extra High reviews the PR at its head. The PR is green, merged and released.
   - As built: the strings are `tx` phrases under `apps/web/src/i18n/phrases/` (PR 642 for the block, PR 1927 for the sentence), not `messages/`. New copy says Persi. The reviewer is Gemini 4 Neon, the project's reviewer order since December 2026: Muse Wonder Full 1.0 was at its usage limit and the app refused to start a review on it.
 - [ ] AC-09: Every model in the three lists, and every provider named in the empty and one-family sentences, carries its provider's mark through `ProviderLogo` (1387 AC-44): the Claude mark for Claude models, the OpenAI mark for Codex and GPT models, the Meta mark for Muse models. The logic test returns a brand for every row, and the fixture asserts `[data-provider-logo]` with that brand in light and dark.
+
+Gate, AC-07 until December 20, 2026: no code before Anton accepts. The gate is the line "Accepted by Anton on <date>" in 1387's spec. Met on November 18, 2026 and proven by T-01. It moved out of the list because the close gate counts at most 8 acceptance criteria, product outcomes only, and this one is a process step.
 
 ## Approach
 
