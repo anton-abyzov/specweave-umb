@@ -36,7 +36,8 @@ Out: any promise that every iPhone app works. A product-wide rule that agents st
 
 ### Gate, review, shipping
 
-- [ ] AC-08: No code before Anton accepts. The gate is the line "Accepted by Anton on <date>" in 1387's spec, with D-01 answered here.
+Gate, AC-08 until December 20, 2026: no code before Anton accepts. The gate is the line "Accepted by Anton on <date>" in 1387's spec, with D-01 answered here. Met on November 18, 2026 and proven by T-01. It moved out of the list because the close gate counts at most 8 acceptance criteria, product outcomes only, and this one is a process step.
+
 - [ ] AC-09: The row's strings go through `t` or `tx` with entries in de, es, fr, ja, ko, pt, ru and zh. `docs/user/computer-use.md` gains an iPhone section. CHANGELOG Unreleased has the entry. Muse Wonder Full 1.0 at Extra High reviews each PR at its head. Each PR is green, merged and released. Amended December 20, 2026 (D-08): the reviewer is the project's current one, Gemini 4 Neon.
 
 ## Approach
