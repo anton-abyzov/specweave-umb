@@ -1,3 +1,15 @@
 {"t":"*","e":"status","by":"codex@anton-m5max-proled","at":"2026-12-19T23:55:45.406Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@anton-m5max-proled","at":"2026-12-19T23:55:45.426Z","note":"session 01a290b9-6287-7c33-a6f2-adf562dc53fe"}
 {"t":"T-01","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-19T23:55:45.434Z","line":"Check per-machine Connect status"}
+{"t":"T-01","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-19T23:56:39.544Z","evidence":"Read-only fleet checks and aggregate session records checked against deployed relay 5ad780e2af and desktop v1.3.16. See reports/verification.md.\nHEAD ffa51f699"}
+{"t":"T-02","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-19T23:56:42.123Z"}
+{"t":"T-04","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-19T23:58:30.447Z"}
+{"t":"T-05","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-20T00:03:41.008Z"}
+{"t":"T-06","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-20T00:06:50.485Z"}
+{"t":"T-07","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-20T00:11:14.873Z"}
+{"t":"T-03","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-20T00:16:18.065Z","line":"Hold activation for tested signers and a working trusted path"}
+{"t":"T-02","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-20T00:16:35.365Z","evidence":"persi e65af28bee. Signed key grants, worker expiry and direct local recovery passed. The native helper compiled without enrollment. 452 tests passed across 25 focused files. Live verification remains in T-03.\nHEAD 1fa8d6354","link":"https://github.com/anton-abyzov/persi/pull/1929"}
+{"t":"T-04","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-20T00:16:36.844Z","evidence":"persi e65af28bee. Saved status, linking and managed tunnel recovery checks passed using fixtures. 452 tests passed across 25 focused files. Live verification remains in T-03.\nHEAD 1fa8d6354","link":"https://github.com/anton-abyzov/persi/pull/1929"}
+{"t":"T-05","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-20T00:16:38.335Z","evidence":"persi e65af28bee. The fleet probe distinguishes a reported gate from missing support. Older peers stay unknown. 452 tests passed across 25 focused files. Live verification remains in T-03.\nHEAD 1fa8d6354","link":"https://github.com/anton-abyzov/persi/pull/1929"}
+{"t":"T-06","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-20T00:16:40.327Z","evidence":"persi e65af28bee. Prior HTTP tokens, inactive approvals, open sessions and unbound file transfers were exercised with isolated fixtures. 452 tests passed across 25 focused files. Live verification remains in T-03.\nHEAD 1fa8d6354","link":"https://github.com/anton-abyzov/persi/pull/1929"}
+{"t":"T-07","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-20T00:16:41.824Z","evidence":"persi e65af28bee. The protected relay reports active or blocked and the client uses its own public fingerprint. Partial deployment config is refused. 452 tests passed across 25 focused files. Live verification remains in T-03.\nHEAD 1fa8d6354","link":"https://github.com/anton-abyzov/persi/pull/1929"}

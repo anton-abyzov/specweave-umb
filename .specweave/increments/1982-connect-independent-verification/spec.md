@@ -37,7 +37,7 @@ Record supported status observations first. Use the existing signed Connect iden
 
 ## Review
 
-- Reviewer: Gemini 4 Neon on the project Review track
+- Reviewer: google (gemini-4-neon)
 - Depth: deep
 - Required: yes
 
@@ -51,3 +51,15 @@ Record supported status observations first. Use the existing signed Connect iden
 
 ### T-03 Verify activation per destination
 - AC: AC-01, AC-05 | Files: .specweave/increments/1982-connect-independent-verification/reports/rollout.md | Test: /Applications/Persi.app/Contents/Resources/cli/persi fleet list
+
+### T-04 Report the destination gate and verify tunnel recovery
+- AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/cli/connect.ts, repositories/anton-abyzov/specwithcode/apps/server/src/cli/connect.test.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/EnvironmentTunnelRecovery.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/environments/EnvironmentLinker.test.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/admin/ConnectAdmin.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/ConnectDeviceTrust.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/cli/connect.test.ts infra/relay/src/environments/EnvironmentLinker.test.ts infra/relay/src/admin/ConnectAdmin.test.ts apps/server/src/fleet/ConnectDeviceTrust.test.ts
+
+### T-05 Surface current verification state through supported fleet tools
+- AC: AC-01, AC-05 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/orchestratorMcp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/machineProbeFacts.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/RemoteWorkers.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/orchestrator/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/machines/handlers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/cloud/environmentKeys.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/fleet/RemoteWorkers.test.ts apps/server/src/cloud/environmentKeys.test.ts
+
+### T-06 Cover the HTTP boundary and earlier file credentials
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/infra/relay/src/http/PhoneRemovalApi.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/deviceBoundTransfers.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/ConnectVerification.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/ConnectDeviceTrust.ts, repositories/anton-abyzov/specwithcode/apps/server/src/cloud/environmentKeys.test.ts | Test: node node_modules/vite-plus/bin/vp test run infra/relay/src/http/PhoneRemovalApi.test.ts apps/server/src/auth/ConnectVerification.test.ts apps/server/src/auth/deviceApproval.test.ts apps/server/src/assets/AssetAccess.test.ts apps/server/src/assets/AttachmentUpload.test.ts apps/server/src/fleet/MachineHandoffFolderCopy.test.ts apps/server/src/cloud/environmentKeys.test.ts
+
+### T-07 Distinguish an independent verification challenge and expose the relay state
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/infra/relay/src/Config.test.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/http/Api.ts, repositories/anton-abyzov/specwithcode/infra/relay/src/http/PhoneRemovalApi.test.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/relay.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/relay/managedRelay.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/relay/managedRelay.test.ts | Test: node node_modules/vite-plus/bin/vp test run infra/relay/src/Config.test.ts infra/relay/src/http/Api.test.ts infra/relay/src/http/PhoneRemovalApi.test.ts packages/client-runtime/src/relay/managedRelay.test.ts
