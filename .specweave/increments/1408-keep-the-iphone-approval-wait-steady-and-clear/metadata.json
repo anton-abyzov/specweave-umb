@@ -1,0 +1,18 @@
+{
+  "id": "1408-keep-the-iphone-approval-wait-steady-and-clear",
+  "uuid": "bb18c302-ae38-48c1-9579-6471c5d30447",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-18T08:50:22.520Z",
+  "updated": "2026-12-20T08:40:46.990Z",
+  "lastActivity": "2026-12-20T08:40:46.990Z",
+  "title": "Keep the iPhone approval wait steady and clear",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-20T08:40:46.988Z",
+  "approvedAt": "2026-12-20T08:40:46.990Z"
+}
