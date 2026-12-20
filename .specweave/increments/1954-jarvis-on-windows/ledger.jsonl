@@ -1,0 +1,19 @@
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-20T15:44:46.493Z","note":"review by gemini-4-neon (google) at 81dc5571c8a4: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-20T15:56:34.487Z","note":"review by gemini-4-neon (google) at cc8458308d91: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:02:27.588Z","note":"review by gemini-4-neon (google) at a0af853f747c: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:02.824Z","status":"active"}
+{"t":"T-01","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:04.204Z"}
+{"t":"T-01","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:04.205Z","evidence":"PR #1856 merged to main at 9035a8ee9d; windowsPipe.test.ts and jarvis-windows.yml passed on windows-2025 CI\nHEAD ecaca6643","link":"https://github.com/anton-abyzov/persi/pull/1856"}
+{"t":"T-02","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:05.577Z"}
+{"t":"T-02","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:05.579Z","evidence":"PR #1856 merged to main at 9035a8ee9d; packages/shared/src/liveAgent (559 tests) and Swift check.sh agent (6252 tests) passed behind LIVE_AGENT_WINDOWS=false\nHEAD ecaca6643","link":"https://github.com/anton-abyzov/persi/pull/1856"}
+{"t":"T-03","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:06.982Z"}
+{"t":"T-03","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:06.984Z","evidence":"PR #1856 merged to main at 9035a8ee9d; fixtures.rs (9/9) and unit tests (37/37) passed on macOS, windows-2025 x64 and windows-11-arm arm64\nHEAD ecaca6643","link":"https://github.com/anton-abyzov/persi/pull/1856"}
+{"t":"T-04","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:08.535Z"}
+{"t":"T-04","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:08.537Z","evidence":"PR #1856 merged to main at 9035a8ee9d; desktop_capture (5/5, WGC + WIC SHCreateMemStream JPEG + moving-window mask 60/60 0 leaked) passed on windows-2025 CI\nHEAD ecaca6643","link":"https://github.com/anton-abyzov/persi/pull/1856"}
+{"t":"T-05","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:09.877Z"}
+{"t":"T-05","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:09.880Z","evidence":"PR #1856 merged to main at 9035a8ee9d; desktop_input passed on windows-2025 CI (strict hook ack 1.6 ms median, release_all 15.6 ms, scaled FrameMap)\nHEAD ecaca6643","link":"https://github.com/anton-abyzov/persi/pull/1856"}
+{"t":"T-06","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:11.223Z"}
+{"t":"T-06","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:11.226Z","evidence":"PR #1856 merged to main at 9035a8ee9d; desktop_uia passed on windows-2025 CI\nHEAD ecaca6643","link":"https://github.com/anton-abyzov/persi/pull/1856"}
+{"t":"T-07","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:12.560Z"}
+{"t":"T-07","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:12.561Z","evidence":"PR #1856 merged to main at 9035a8ee9d; desktop_overlay (4/4, WDA_EXCLUDEFROMCAPTURE mark, ink, pill) passed on windows-2025 CI\nHEAD ecaca6643","link":"https://github.com/anton-abyzov/persi/pull/1856"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-20T16:17:13.870Z","note":"PR #1856 (T-01..T-07 behind LIVE_AGENT_WINDOWS=false) merged to main at 9035a8ee9d after 3-round deep Gemini 4 Neon review (Verdict: ship) and 25/25 CI checks. Per December 20, 2026 decision, T-08..T-21 remain open/paused until macOS unknown_effect and first-look capture rebuild are verified first."}
