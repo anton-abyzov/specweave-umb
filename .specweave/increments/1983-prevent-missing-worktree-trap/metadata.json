@@ -1,16 +1,19 @@
 {
   "id": "1983-prevent-missing-worktree-trap",
   "uuid": "034811ef-fa03-43ba-a15f-1b46bded278d",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-20T08:30:01.469Z",
-  "updated": "2026-12-20T10:56:45.077Z",
-  "lastActivity": "2026-12-20T10:56:45.077Z",
+  "updated": "2026-12-20T17:37:14.176Z",
+  "lastActivity": "2026-12-20T17:37:14.176Z",
   "title": "Prevent missing-worktree thread trap",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-20T17:37:14.172Z",
+  "approvedAt": "2026-12-20T17:37:14.176Z"
 }
