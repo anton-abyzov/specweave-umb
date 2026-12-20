@@ -32,7 +32,7 @@ Unchanged on purpose: `Failed` stays its own group and failures never enter `Nee
 - [ ] AC-04: The `Failed` heading counts every failed thread, recent and older together, so it matches what the group held before the fold. The "N older" line names how many of them are behind it.
 - [ ] AC-05: When every failure is older than 7 days the group still shows: its heading with the total, and the "N older" line, with no rows until it is opened. Folding the `Failed` group itself hides the "N older" line too.
 - [ ] AC-06: A search, and the unplanned-only list (`openEverything`), show every failed thread as a row with no "N older" line, as today.
-- [ ] AC-07: The failure time is the failed run's completion time. For a thread that is in `Failed` because a subagent stalled or its background work was lost, it is the stalled child's last activity when that child is loaded, else the thread's own run completion. It is never earlier than the activity time the pane sorts by, and a thread with no usable time, or a pane with no `nowMs`, is never folded. The clock is passed in, so tests fix it.
+- [ ] AC-07: The failure time is the failed run's completion time. For a thread that is in `Failed` because a subagent stalled or its background work was lost, it is the latest activity among the stalled child and the live subagents below it (forks and threads already resolved, archived or deleted date nothing). When a stalled child is not loaded the thread has no usable time. It is never earlier than the activity time the pane sorts by, and a thread with no usable time, or a pane with no `nowMs`, is never folded. The clock is passed in, so tests fix it.
 - [ ] AC-08: `docs/studio/thread-status.md` states the new order in its group table and its Threads pane row, and describes the 7-day fold.
 - [ ] AC-09: A headless screenshot of the Threads pane shows `Failed` directly under `Needs you` with an "N older" line.
 
@@ -59,7 +59,8 @@ Rejected: aging failures out on the server (never wanted); counting only recent 
 
 Risks:
 
-- A stalled parent whose child is not loaded in this window is dated by its own last run and activity, so a fresh stall under an old parent can start behind the fold. The dependency chips and the child's own row still show it.
+- A stalled parent whose child is not loaded in this window cannot be dated, so it stays a row however old the stall is. Showing too much is the safer error.
+- The pane's Timeline view keeps its own ranking (`Failed` after `Working` and `Waiting`): it shows at most 40 roots with no fold, so moving failures up there would push live chains out.
 - `ThreadsPane.tsx` stays above 1,500 lines; this change does not add to it.
 
 Proof limits: the screenshot comes from a fixture with fixed clocks, not a live project.
