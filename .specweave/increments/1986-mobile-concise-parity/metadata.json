@@ -8,5 +8,9 @@
   "updated": "2026-12-20T08:45:15.555Z",
   "lastActivity": "2026-12-20T08:45:15.555Z",
   "title": "Hide routine mobile coordinator activity in Results only",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

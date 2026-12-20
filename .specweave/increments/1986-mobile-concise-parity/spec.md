@@ -2,36 +2,30 @@
 
 ## Problem
 
-Hide routine mobile coordinator activity in Results only
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+TestFlight build 74 predates #1917. Current iOS and Android also keep edit tools, plan updates and internal agent waits that the web coordinator omits.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Coordinator conversation on mobile. Preserve normal threads, full detail, human messages, decisions, explicit requests and meaningful failures. No status category or release changes.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01 Native coordinator Results only removes routine tool, task list and agent activity before paging on replay and live updates.
+- [ ] AC-02 Human text, answers, explicit actions and failures stay accessible. Full detail and ordinary thread behavior stay unchanged.
+- [ ] AC-03 Compare desktop and mobile web, verify simulator rendering and report installed build separately.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Use the chat destination to apply coordinator-only filtering at the existing native projection boundary. Check the shared web renderer at phone and desktop widths.
 
 ## Decisions
 
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Preserve actionable proposed plans, requests and errors. Filter emitted todo lists, edit receipts and non-failed agent status rows. Keep raw history intact.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 iOS projection and regression coverage
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/TimelineDetail.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ChatView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/TranscriptFoldingTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter 'TranscriptFoldingTests|CoordinatorReceiptsTests'
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Android projection and regression coverage
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/android/sync/src/main/kotlin/com/specwithcode/sync/TimelineDetail.kt, repositories/anton-abyzov/specwithcode/apps/android/app/src/main/kotlin/com/specwithcode/android/ui/chat/ChatViewModel.kt, repositories/anton-abyzov/specwithcode/apps/android/sync/src/test/kotlin/com/specwithcode/sync/TranscriptFoldingTest.kt | Test: cd repositories/anton-abyzov/specwithcode/apps/android && ./gradlew :sync:test --tests "*TranscriptFoldingTest" --tests "*TranscriptMapperTest" :app:compileDebugKotlin
