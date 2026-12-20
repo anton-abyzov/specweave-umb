@@ -31,13 +31,13 @@ Out: any promise that every iPhone app works. A product-wide rule that agents st
 
 - [ ] AC-04: "Your iPhone" is one more row in 1387's Access list, after Mac apps. `accessRows` returns it when Mac apps is shown and the machine's `iphoneMirroring` input is `present` (1387 AC-08). This increment supplies that input: the desktop main process checks that `/System/Applications/iPhone Mirroring.app` exists and hands the answer over the desktop bridge. A failed check is `unknown`, which hides the row. It is optional and has no grant of its own.
 - [ ] AC-05: The row says: "Agents can work in apps on your iPhone through iPhone Mirroring." It reads "Needs Mac apps first" or "Ready to try". Opened, it shows "Open iPhone Mirroring", three steps (open iPhone Mirroring and enter the phone's passcode once; allow Mac apps above; ask an agent, and approve the access card for iPhone Mirroring the first time), the proven examples under "Tried with", and the limits. The limits are taken from Apple's iPhone Mirroring support page on the day of the build, with a link to it, plus the two this product adds: Latin text only, and it pauses when you pick the phone up.
-- [ ] AC-06: The row never says the app asks before posting. It says: "Tell the agent where to stop. These examples do." (D-01).
+- [ ] AC-06: The row never says the app asks before posting. It says: "Tell the agent where to stop. These examples do." (D-01). Amended December 20, 2026 (D-07): with the one example that ships, the sentence is "Tell the agent where to stop, for example \"stop before Share and ask me\"."
 - [ ] AC-07: "Open iPhone Mirroring" is a new desktop call. It opens that one app and nothing else, and has an entry in `apps/desktop/src/ipc/channels.ts`. Tests cover the row's states and that the call takes no argument.
 
 ### Gate, review, shipping
 
 - [ ] AC-08: No code before Anton accepts. The gate is the line "Accepted by Anton on <date>" in 1387's spec, with D-01 answered here.
-- [ ] AC-09: The row's strings go through `t` or `tx` with entries in de, es, fr, ja, ko, pt, ru and zh. `docs/user/computer-use.md` gains an iPhone section. CHANGELOG Unreleased has the entry. Muse Wonder Full 1.0 at Extra High reviews each PR at its head. Each PR is green, merged and released.
+- [ ] AC-09: The row's strings go through `t` or `tx` with entries in de, es, fr, ja, ko, pt, ru and zh. `docs/user/computer-use.md` gains an iPhone section. CHANGELOG Unreleased has the entry. Muse Wonder Full 1.0 at Extra High reviews each PR at its head. Each PR is green, merged and released. Amended December 20, 2026 (D-08): the reviewer is the project's current one, Gemini 4 Neon.
 
 ## Approach
 
@@ -73,13 +73,15 @@ Risks: iPhone Mirroring is Apple's, and its window may resist synthetic input. T
   - Run conditions added for that run, all found in the rehearsals: the iPhone Mirroring window is about 341 by 519 points (View > Zoom In twice from the default 249 by 385; at the default size text recognition and the Clock tab check fail), the phone starts on its home screen, and Clock was last left on a tab other than Alarms scrolled.
   - Before the counted run on the fix release (written before the run, so a later call cannot read as a second run): no `computer_click`, `computer_type`, `computer_key` or `computer_scroll` reaches iPhone Mirroring on that release before the script starts. Allowed: reading the installed version, the window list and iPhone Mirroring's notice text; setting the window size and Home through iPhone Mirroring's own View menu with System Events; reading the iOS version without the product's input tools. The counted run is the first start of the script on that release that ends PASS or FAIL; an INVALID run is repeated as D-04 says.
   - Known and outside AC-01: multi-word typed text is rewritten by the Mac before it reaches the phone ("teh cat" arrived as "The cat", "i am hbdt now" as "Iamm hbdt now"); single words arrive as typed. Logged as an open product gap. Example 3 types nothing but an app name.
+- D-07 (December 20, 2026): the row's stop sentence. Only the walk-through example ships (D-05), and it has no stop in it, so "These examples do." would be untrue. The row says: "Tell the agent where to stop, for example \"stop before Share and ask me\"." It still never says the app asks before posting (D-01), and the docs keep their paragraph that this is an instruction to the agent, not a stop the app enforces.
+- D-08 (December 20, 2026): the reviewer. The spec named Muse Wonder Full 1.0 in November. The project's reviewer order has since changed to Gemini 4 Neon (on Copilot, then on Antigravity), and all six rounds on PR 1935 were by Gemini 4 Neon. The Review section and AC-09 now name it.
 
 ### Open
 - none
 
 ## Review
 
-- Reviewer: meta (muse-wonder-full-1.0)
+- Reviewer: google (gemini-4-neon)
 - Depth: deep
 - Required: yes
 
