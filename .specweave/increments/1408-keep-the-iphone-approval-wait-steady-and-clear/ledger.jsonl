@@ -12,3 +12,6 @@
 {"t":"*","e":"note","by":"muse@antons-macbook-m4max","at":"2026-11-18T13:55:06.205Z","note":"review by muse-wonder-full-1.0 (meta) at 9c57b02a4b51: ship · reports/reviews/review-muse-wonder-full-1.0-8.md"}
 {"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-18T14:26:35.250Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-18T14:26:35.299Z","evidence":"Anton confirmed on iPhone build 0.1.8 (51): the screen no longer reloads, BJ96 shows, Percy works; his two-codes report was fixed in PR #595 (36de2f652). Muse SHIP: review-muse-wonder-full-1.0-6 and -8. make test-core: 855 passed. Before and after shots are in reports/shots.\nHEAD d07168aa75","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-20T08:40:46.081Z","note":"review by gemini-4-neon (google) at 54799f987d02: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-20T08:40:46.988Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-20T08:40:46.990Z","status":"completed","model":"claude-opus-5-5[1m]"}
