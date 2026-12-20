@@ -5,3 +5,5 @@
 {"t":"*","e":"session","by":"claude@macbookpro-178","at":"2026-12-20T10:45:38.481Z","note":"session 087ca81c-9993-4fba-a5e7-d3f89c870213","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@macbookpro-178","at":"2026-12-20T10:45:38.481Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"done","by":"claude@macbookpro-178","at":"2026-12-20T10:45:38.483Z","evidence":"worktreeOrigin.test.ts passes; commit a197312b8, 833f4bf7e\nHEAD 90f8c1c4e","line":"Owner record module with tests","link":"https://github.com/anton-abyzov/persi/pull/1934","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@macbookpro-178","at":"2026-12-20T10:45:40.289Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@macbookpro-178","at":"2026-12-20T10:45:40.291Z","evidence":"ThreadWorkspaceRestore.test.ts and ProjectFormerRoots.test.ts pass; commit 833f4bf7e\nHEAD 90f8c1c4e","line":"Restore reads owner record and former folders","link":"https://github.com/anton-abyzov/persi/pull/1934","model":"claude-fable-5-2[1m]"}
