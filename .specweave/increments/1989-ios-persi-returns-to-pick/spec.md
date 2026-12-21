@@ -32,9 +32,9 @@ Out: Android, web, desktop, the Watch app, server contracts, project coordinator
 
 ## Approach
 
-1. `SWCSync/LiveEngine.swift`: add `awaitingVerdict` to `MachineEntry`. `setActive` sets it both ways. It is cleared only while the engine is active, when the machine connects or an attempt fails. Publish it as `ShellSummaries.Machine.awaiting`, carried to `ProjectSummary.machineAwaiting` and `ProjectMember.machineAwaiting`. The 3-second grace and every badge stay as they are.
+1. `SWCSync/LiveEngine.swift`: add `awaitingVerdict` to `MachineEntry`. `setActive` sets it both ways. It is cleared only while the engine is active, when the machine connects or an attempt fails. Publish it as `ShellSummaries.Machine.awaiting`, carried to `ProjectSummary.machineAwaiting` and `ProjectMember.machineAwaiting`. The 3-second grace and every badge stay as they are. A failure ends the wait only for an attempt seen to start since the app came to the front (`verdictArmed`), so a failure from before the background that arrives late is ignored. `verdictLimit` (90 seconds, above the 4 x 15 second steps of one attempt) bounds an attempt that never reports.
 2. `SWCSync/AideLink.swift`: `talkSeat` keeps the pick while its machine awaits a verdict. `aideSeat(showing:)` keeps the shown seat while its machine awaits one. New pure helpers: `aideReturnSeat(showing:pick:)` (the pick, when it is connected and not the seat shown) and `aideStandInLine(showing:pick:)`.
-3. `SWCFeatures/Navigation/Router.swift` (new file `Router+AideSeat.swift` for the seat code, since `Router.swift` is near the 1,500 line cap): `settleAideSeat` returns early while the app is not active, moves `root` and the beside-thread seat to the pick when `aideReturnSeat` says so and nothing holds the fallback (draft, attachments, running or queued reply).
+3. `SWCFeatures/Navigation/Router.swift`: `settleAideSeat` returns early while the app is not active, moves `root` and the beside-thread seat to the pick when `aideReturnSeat` says so and nothing holds the fallback (draft, attachments, pictures being read, a send on its way out, running or queued reply). A toast says "Persi is back on <machine>".
 4. `SWCFeatures/RootView.swift`: pass the scene phase to the router and settle again when the hold on the fallback clears.
 5. `SWCFeatures/Chat/CoordinatorSheet.swift`, `OrchestratorSwitcher.swift`: a row tap on a linked Persi goes through `chooseCoordinator`. Offline rows are tappable. Footer and labels say a tap chooses.
 6. `SWCFeatures/Chat/ChatView.swift`: show the stand-in line through the existing connection notice.
@@ -54,11 +54,16 @@ Risk: each machine's Persi is its own transcript, so a move switches the convers
 - D-02 The stand-in is derived from the saved pick, not stored separately.
 - D-03 The resume hold covers the seat the chat shows as well as the pick, so Automatic does not jump after a slow reconnect either.
 - D-04 "Reachable again" for the move back means connected, not still connecting, so the chat does not flap.
-- D-05 An offline machine row of a linked Persi can be tapped and saved as the pick.
+- D-05 An offline machine row of a linked Persi can be tapped and saved as the pick. A tap on the row already shown saves it too, when it is a stand-in or automatic's seat.
+- D-06 A send holds the chat on its seat until it is through and for 3 more seconds, so the reply can start before the hold is read again.
+- D-07 A stand-in whose machine fails while the seat to move to is still being tried keeps the chat, so it moves once.
+- D-08 The seat automatic used last is kept while its machine is still being tried, as the pick is.
 
 ### Open
 
-- None.
+- Cold launch: while the machines are still loading, a draft typed on the default landing is not consulted when the pick connects, so the pick's chat can replace it on screen (review round 1, low). The draft itself is kept under its own chat.
+- Between second 3 and the end of the attempt, a chat held on the pick shows that machine's offline notice.
+- No test drives a two-machine `LiveEngine`; the engine tests check the flag on one machine, the router tests check published rows. No test for a disabled machine or for the republish at the limit.
 
 ## Review
 
@@ -70,16 +75,16 @@ Risk: each machine's Persi is its own transcript, so a move switches the convers
 
 ### T-01 Engine: a machine's first attempt after resume holds its seat
 
-- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/LiveEngine.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/ShellSummaries.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/AppModel.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/AideLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/ConnectingGraceTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/AideSeatReturnTests.swift | Test: swift test --package-path "${SWC_APP:-repositories/anton-abyzov/specwithcode}/apps/ios/SWCKit" --filter 'ConnectingGraceTests|AideSeatReturnTests|ShellSummariesTests|AideSeatChoiceTests'
+- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/LiveEngine.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/LiveEngine+Settings.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/ShellSummaries.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/AppModel.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/AideLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/ConnectingGraceTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/AideSeatReturnTests.swift | Test: swift test --package-path "${SWC_APP:-repositories/anton-abyzov/specwithcode}/apps/ios/SWCKit" --filter 'ConnectingGraceTests|AideSeatReturnTests|AwaitingVerdictTests|ShellSummariesTests|AideSeatChoiceTests'
 
 ### T-02 Router: return to the pick, hold on a draft or a reply, never settle in the background
 
-- AC: AC-02, AC-03, AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/AideLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Navigation/Router.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Navigation/Router+AideSeat.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/RootView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ChatView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCFeaturesTests/PersiSeatReturnTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCFeaturesTests/OnePercyTests.swift | Test: swift test --package-path "${SWC_APP:-repositories/anton-abyzov/specwithcode}/apps/ios/SWCKit" --filter 'PersiSeatReturnTests|PersiSwitcherTests|OnePercy|CoordinatorPickTests'
+- AC: AC-02, AC-03, AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/AideLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Navigation/Router.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/RootView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ChatView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCFeaturesTests/PersiSeatReturnTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCFeaturesTests/OnePercyTests.swift | Test: swift test --package-path "${SWC_APP:-repositories/anton-abyzov/specwithcode}/apps/ios/SWCKit" --filter 'PersiSeatReturnTests|PersiSwitcherTests|OnePercy|CoordinatorPickTests'
 
 ### T-03 Sheet: a row tap picks the machine
 
 - AC: AC-01, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/CoordinatorSheet.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/OrchestratorSwitcher.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCFeaturesTests/PersiSwitcherTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/PersiSwitcherUITests.swift | Test: swift test --package-path "${SWC_APP:-repositories/anton-abyzov/specwithcode}/apps/ios/SWCKit" --filter 'PersiSwitcherTests|CoordinatorPickTests|OrchestratorSwitcherChoiceTests'
 
-### T-04 Docs, full package tests, review and merge
+### T-04 Docs, package tests, review and merge
 
-- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/ios/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md | Test: swift test --package-path "${SWC_APP:-repositories/anton-abyzov/specwithcode}/apps/ios/SWCKit"
+- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/ios/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md | Test: swift test --package-path "${SWC_APP:-repositories/anton-abyzov/specwithcode}/apps/ios/SWCKit" --filter 'PersiSeatReturnTests|PersiSwitcherTests|OnePercy|CoordinatorPickTests|AideSeatReturnTests|AwaitingVerdictTests|ConnectingGraceTests|AideSeatChoiceTests|ShellSummariesTests|OrchestratorSwitcher'
