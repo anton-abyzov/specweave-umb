@@ -20,3 +20,4 @@
 {"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-21T05:49:56.367Z","note":"December 21, 2026: proof slice left dispatch unrouted (hello capabilities [], start=internal). T-09 now also owns src/runtime.rs plus one serial edit of dispatch.rs/main.rs/lib.rs and tests/desktop_session.rs; lands with T-11 so base capabilities are never advertised without safety checks. Cargo.toml/Cargo.lock stay frozen. PR slices: A=T-08/T-10/T-17/T-18/T-12 desktop TS, B=runtime+T-09+T-11, C=T-12..T-15 helper, D=T-16/T-19.","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-21T05:49:58.636Z","note":"session f53f619c-f5ca-4a74-ad43-9a884c70b249","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-21T05:49:58.651Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-09","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-21T05:50:02.154Z","model":"claude-fable-5-2[1m]"}
