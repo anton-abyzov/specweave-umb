@@ -92,4 +92,4 @@ Risk: Ultrafast on the Jarvis default model (GPT-6.1 Terra) can only run at Fast
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/codexSpeed.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/codexSpeed.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/TrackCodexSpeed.tsx, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/thread/configureSpeed.test.ts | Test: cd repositories/anton-abyzov/specwithcode/ && node node_modules/vite-plus/bin/vp test run packages/shared/src/codexSpeed.test.ts
 
 ### T-07 Protocol report and live checks
-- AC: AC-08 | Files: .specweave/increments/1907-ultrafast-pro-500-everywhere/reports | Test: test -s .specweave/increments/1907-ultrafast-pro-500-everywhere/reports/protocol.md
+- AC: AC-08 | Files: .specweave/increments/1991-ultrafast-pro-500-everywhere/reports | Test: test -s .specweave/increments/1991-ultrafast-pro-500-everywhere/reports/protocol.md

@@ -1,5 +1,5 @@
 {
-  "id": "1907-ultrafast-pro-500-everywhere",
+  "id": "1991-ultrafast-pro-500-everywhere",
   "uuid": "4f6fc93d-87b1-46c2-ae74-44966631b2b4",
   "status": "completed",
   "type": "feature",
@@ -15,5 +15,8 @@
   ],
   "externalLinks": {},
   "readyForReviewAt": "2026-12-17T22:27:24.264Z",
-  "approvedAt": "2026-12-17T22:27:24.266Z"
+  "approvedAt": "2026-12-17T22:27:24.266Z",
+  "previousIds": [
+    "1907-ultrafast-pro-500-everywhere"
+  ]
 }
