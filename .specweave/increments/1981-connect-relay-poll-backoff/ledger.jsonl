@@ -12,3 +12,6 @@
 {"t":"T-05","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-20T20:31:43.401Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-20T20:31:43.404Z","evidence":"test -s /Users/antonabyzov/Projects/github/specweave-umb/.specweave/increments/1981-connect-relay-poll-backoff/reports/relay-traffic-after.md → exit 0\nlog: .specweave/increments/1981-connect-relay-poll-backoff/reports/task-T-05.txt\nHEAD 434b2c1a58","link":"https://github.com/anton-abyzov/persi/pull/1931","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-20T21:38:17.550Z","note":"review by claude-opus-5-5 (claude) at ab72ca7d5f34: fix first · reports/reviews/review-claude-opus-5-5-1.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-21T05:44:09.589Z","note":"review by gemini-4-neon (google) at ab72ca7d5f34: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-21T05:44:45.215Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-21T05:44:45.217Z","status":"completed","model":"claude-fable-5-2[1m]"}
