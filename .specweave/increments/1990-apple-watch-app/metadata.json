@@ -1,0 +1,15 @@
+{
+  "id": "1990-apple-watch-app",
+  "uuid": "a9b490d2-8bce-40fc-9935-a93ddd946e85",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-03T20:59:29.523Z",
+  "updated": "2026-12-04T05:05:06.555Z",
+  "lastActivity": "2026-12-04T05:05:06.555Z",
+  "title": "Apple Watch app for SpecWithCode: talk to your coordinator and answer approvals from the wrist",
+  "project": "specweave-umb",
+  "previousIds": [
+    "1630-apple-watch-app"
+  ]
+}
