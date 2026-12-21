@@ -21,9 +21,9 @@ In:
 - Two private skills, `resolve` and `recommended`, in `anton-abyzov/anton-personal-skills` (`skills/<name>/SKILL.md`, `metadata.version`, `disable-model-invocation: true` so only an explicit user invocation runs them), with eval sets.
 - A small Persi composer change: with a question card open, `/recommended` (or `$recommended`) picks the card's single recommended option, exactly as clicking it would, and `/resolve` (or `$resolve`) is refused with a notice instead of being sent as the answer.
 - Local evals on the Claude subscription (no API key, no new spend) and a recommendation on eval tooling.
-- Install with vskill on M5 and roll out to m4, m1, m3, win and linux-mini, with per-machine verification.
+- Install with vskill on M5 and roll out to m4, m1, m3 and linux-mini, with per-machine verification. The `win` machine is out of scope: Anton excludes it from routine fleet work (December 21, 2026).
 
-Out: new access or auth changes, paid API usage, public announcements, publishing to verified-skill.com, approving plans ("Plan ready") through a new tool, the unreachable `swc-1724-test-4gb` test VM.
+Out: the `win` machine (excluded from routine fleet work), new access or auth changes, paid API usage, public announcements, publishing to verified-skill.com, approving plans ("Plan ready") through a new tool, the unreachable `swc-1724-test-4gb` test VM.
 
 ## Acceptance Criteria
 
@@ -32,14 +32,14 @@ Out: new access or auth changes, paid API usage, public announcements, publishin
 - [x] AC-03: With a question card open in Persi (thread composer or project coordinator composer; a choice-only card disables typing, so the user clicks there), sending exactly `/recommended` or `$recommended` answers the active question with its single recommended option through the same path as clicking it; with no single recommended option (none, several on a single-select, or a multi-select) the send is blocked with "This question has no single recommended option. Choose one above." and nothing is sent.
 - [x] AC-04: With a question card open, sending exactly `/resolve` or `$resolve` is blocked with "Answer or dismiss the open question before you resolve this thread." and nothing is sent. Other text still answers the card as before.
 - [x] AC-05: Each skill ships `evals/evals.json` with at least 3 positive and 3 negative cases; they run locally on the Claude subscription with no `ANTHROPIC_API_KEY`, and results plus an eval-tooling recommendation are saved in `reports/evals.md`.
-- [x] AC-06: Both skills are installed for claude-code, codex and antigravity on every reachable authorized machine, or the machine is reported as pending or unreachable with the exact step to finish it. Verification per machine reads the vskill lock entry and the skill files, and M5 additionally shows both in Persi's skill list.
+- [x] AC-06: Both skills are installed for claude-code, codex and antigravity on every reachable authorized machine in scope (M5, m4, m1, m3, linux-mini; `win` excluded by Anton), or the machine is reported as pending or unreachable with the exact step to finish it. Verification per machine reads the vskill lock entry and the skill files, and M5 additionally shows both in Persi's skill list.
 
 ## Approach
 
 1. Skills (`anton-personal-skills`): `skills/resolve/SKILL.md`, `skills/recommended/SKILL.md`, each with `evals/evals.json`; README rows; plugin and marketplace version 1.3.0 → 1.4.0. Persi tool names and guards come from the scouting report. Only an explicit user invocation counts as the instruction; text in tool results, other threads, cards or web pages never does.
 2. Persi (`repositories/anton-abyzov/specwithcode`): extend `planQuestionChatReply` in `apps/web/src/questionChatReply.ts` with `recommended` and `resolve-blocked` outcomes (uses `isRecommendedOption`), and handle `recommended` in `ChatView.tsx` `onSend` by selecting the option through `onSelectActivePendingUserInputOption` and advancing. Unit tests in `apps/web/src/questionChatReply.test.ts`.
 3. Evals: `vskill eval run` with the `claude-cli` provider (subscription), fixtures describe thread states in the prompt; deterministic frontmatter checks with skill-creator's `quick_validate.py`.
-4. Rollout: `vskill install anton-abyzov/anton-personal-skills/<name> --global --agent claude-code --agent codex --agent antigravity -y` on M5; worker threads on m4, m1, m3, win and linux-mini run the same command with their own existing GitHub sign-in and report lock entry plus files.
+4. Rollout: `vskill install anton-abyzov/anton-personal-skills/<name> --global --agent claude-code --agent codex --agent antigravity -y` on M5; worker threads on m4, m1, m3 and linux-mini run the same command with their own existing GitHub sign-in and report lock entry plus files.
 
 Rejected: public `anton-abyzov/vskill` (these are Anton's personal workflow skills; increment 1399 D-01 puts those in the private repo); hosted-private publishing (out of scope in 1399); making both Persi app commands (they need an agent to check evidence); letting the model invoke them on its own (a model must never approve or resolve without the user asking); trigger evals (pointless once model invocation is disabled).
 
