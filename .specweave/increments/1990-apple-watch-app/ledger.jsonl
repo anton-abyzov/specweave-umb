@@ -3,3 +3,5 @@
 {"t":"*","e":"note","by":"codex@macbookpro-110","at":"2026-12-04T00:57:10.669Z","note":"review by gpt-6.2-sol (openai) at fdf860cf145c: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
 {"t":"*","e":"note","by":"codex@macbookpro-164","at":"2026-12-04T05:05:06.555Z","note":"review by gpt-6.2-sol (openai) at 06c9f90ad8e0: ship · reports/reviews/review-gpt-6.2-sol-4.md"}
 {"t":"*","e":"note","by":"cli@MacBookPro-6.lan","at":"2026-12-21T19:42:22.056Z","note":"renumbered from 1630-apple-watch-app to 1990-apple-watch-app"}
+{"t":"T-01","e":"claim","by":"grok@macbookpro-6","at":"2026-12-21T19:42:51.242Z"}
+{"t":"T-01","e":"done","by":"grok@macbookpro-6","at":"2026-12-21T19:42:51.243Z","evidence":"test -s .specweave/increments/1990-apple-watch-app/reports/claude-for-apple-watch-research.md → exit 0\nlog: .specweave/increments/1990-apple-watch-app/reports/task-T-01.txt\nHEAD d4f5d202e","line":"Research and clean-room spec saved","link":".specweave/increments/1990-apple-watch-app/reports/claude-for-apple-watch-research.md"}
