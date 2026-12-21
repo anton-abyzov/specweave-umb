@@ -59,7 +59,7 @@
       ],
       "repositories/anton-abyzov/specwithcode": [
         "npm run verify:pr -- --jobs 1 --no-server",
-        "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\""
+        "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards"
       ]
     },
     "ciProofChecks": {
@@ -72,7 +72,7 @@
           "PR Gate (web 1/2)",
           "PR Gate (web 2/2)"
         ],
-        "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\"": [
+        "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards": [
           "PR Gate",
           "PR Gate (server 1)"
         ]
