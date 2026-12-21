@@ -1,0 +1,6 @@
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-21T14:14:02.552Z","status":"active","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-21T14:27:17.154Z","note":"review by gemini-4-neon (google) at a5eb42eb7331: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-21T14:38:41.093Z","note":"review by gemini-4-neon (google) at 39e90f3064e6: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-21T14:42:23.383Z","note":"session 72353c21-5a37-4baa-8b56-3fad9a1ad968","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-21T14:42:23.384Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-21T14:42:23.385Z","evidence":"anton-personal-skills PR #2 merged as b6aeb8e7a39e; resolve and recommended 1.1.0 at skills/<name>/SKILL.md; review round 2 ship (reports/reviews/review-gemini-4-neon-2.md). quick_validate flags only disable-model-invocation, kept on purpose (Claude Code key parsed by Persi ClaudeSkills.ts:135-137).\nHEAD 0d3e68e2c","model":"claude-opus-5-5[1m]"}
