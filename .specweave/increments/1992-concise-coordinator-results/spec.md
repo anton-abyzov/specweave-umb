@@ -2,36 +2,33 @@
 
 ## Problem
 
-Remove routine coordinator clutter on desktop and iOS
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Worker receipts, empty turns and progress can surround the actual answer. A phone running build 74 also predates the coordinator fixes.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Project coordinator transcript presentation on desktop and iOS. Preserve history, action cards, detailed modes and reply length settings. No Board or provider changes.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01 Results only hides repeated report receipts, standalone activity, elapsed time and routine progress during live append and reload. Preserve human messages, answers, links, actions and failures.
+- [ ] AC-02 Long history stays bounded or linear. Capture desktop and native evidence and test detailed modes.
+- [ ] AC-03 Verify review, CI, merge, release and each target's installed build and behavior separately.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Filter before windowing and Swift row layout. Use message provenance and narrow whole-row matches, keep raw data intact. Exercise the showcase between two batches of receipts.
 
 ## Decisions
 
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Keep explicit conversation detail independent from reply length. Use a Release build for each paired phone and preserve application data.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Desktop transcript and replay
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMessageDisplay.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMessageDisplay.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorConversation.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vp test run src/studio/projectCoordinatorMessageDisplay.test.ts
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 iOS transcript and replay
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/CoordinatorReceipts.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/CoordinatorReceiptsTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter 'TranscriptFoldingTests|CoordinatorReceiptsTests'
+
+### T-03 Verify delivery
+- AC: AC-03 | Files: .specweave/increments/1992-concise-coordinator-results/reports/delivery.md | Test: test -s .specweave/increments/1992-concise-coordinator-results/reports/delivery.md
