@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-22T23:15:03.305Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-22T23:15:03.306Z","note":"session b87c0303-d1ba-4789-ba16-53151838b971","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-22T23:15:03.307Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-22T23:15:03.308Z","evidence":"ae00cc24c + 2bfb71da3: fixture and verify.mjs; fails with 272 problems on pre-fix source (reports/before-probe.json)\nHEAD be097c7ed9","model":"claude-fable-5-2[1m]"}
