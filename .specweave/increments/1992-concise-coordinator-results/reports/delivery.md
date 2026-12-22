@@ -1,6 +1,6 @@
 # Coordinator results on desktop and iOS
 
-[Persi #1956](https://github.com/anton-abyzov/persi/pull/1956) at `8d0c5ce969e15a1611bb7db631c873e1d2dd905b` builds on desktop release `v1.3.24`. The release contains #1917, #1941 and #1944. The M5 installed version has not been independently read in this run. Its last reported settings used Normal for the conversation and Concise for the agent's writing. Select Results only in Conversation shows for the shortest history. The two preferences remain independent.
+[Persi #1956](https://github.com/anton-abyzov/persi/pull/1956) at `8d0c5ce969e15a1611bb7db631c873e1d2dd905b` builds on desktop release `v1.3.24`. The release contains #1917, #1941 and #1944. The [identity-checked M5 server](m5-runtime.json) reported 1.3.24 on December 22, 2026 at 9:15 AM EST. The desktop window version is unverified. Its last reported settings used Normal for the conversation and Concise for the agent's writing. Select Results only in Conversation shows for the shortest history. The two preferences remain independent.
 
 ## Reproduction
 
@@ -18,12 +18,27 @@ The offline iPhone 17 Pro simulator fixture exercised production transcript mapp
 
 86 web tests and 38 Swift tests passed. The long-history case covers 10,000 replies on one wake. The desktop code now indexes runs once per preparation and appends replies without recopying the previous array. Focused lint reported four warnings in the existing React logic. The two new regression tests failed before the change. The native fixture passed after the change.
 
-## Delivery in progress
+## Before deployment
 
-The latest App Store Connect build read on December 22, 2026 was 1.0.4 (74). AntonDuo had that build. The iPhone 16 Pro was locked. Physical device acceptance, independent review, CI, merge, publication and M5 runtime confirmation remain separate.
+The latest App Store Connect build read on December 22, 2026 was 1.0.4 (74). AntonDuo had that build. The iPhone 16 Pro was locked. Both targets were eligible for the signed profile.
 
 ## Round one corrections
 
-The independent reviewer identified two regressions in the first revision. New tests reproduced both on the reviewed commit. On iOS, agent progress and wake notices could render as user messages in ordinary threads. On desktop, legacy worker notices could survive as user messages while a real assistant message disappeared. The fixes in `ceb7f65216c7c8d6a9014cef36cda77b5df6fa25` distinguish message authors from their display roles and keep the assistant progress rule specific to coordinators. 94 web tests and 39 Swift tests passed. The PR remains under review.
+The independent reviewer identified two regressions in the first revision. New tests reproduced both on the reviewed commit. On iOS, agent progress and wake notices could render as user messages in ordinary threads. On desktop, legacy worker notices could survive as user messages while a real assistant message disappeared. The fixes in `ceb7f65216c7c8d6a9014cef36cda77b5df6fa25` distinguish message authors from their display roles and keep the assistant progress rule specific to coordinators. 94 web tests and 39 Swift tests passed. The next review cleared both findings.
 
-The first signed Release build 75 passed signature validation and its provisioning profile covers both target phones. That artifact was superseded before installation. Use the rebuilt app only after the review and CI gates pass.
+The first signed Release build 75 passed signature validation and its provisioning profile covers both target phones. That artifact was superseded before installation. Only the rebuilt app was installed.
+
+
+## Merged and deployed on December 22, 2026
+
+[Round two](reviews/review-gemini-4-neon-2.md) approved `ceb7f65216c7c8d6a9014cef36cda77b5df6fa25`. GitHub reported 14 checks passed and 11 skipped, including a successful iPhone width check and a skipped mobile native gate. [Merge 78a718f22](https://github.com/anton-abyzov/persi/commit/78a718f226566cf172bb7f94db301eab53920d95) and the reviewed head have the same Git tree, `09adb53e808bf6d64a85a2c3e710465efa2c3c9e`.
+
+The corrected [iOS simulator screenshot](iphone-reviewed.png) kept the warning and pending approval. Xcode 27.2 produced an optimized development-signed Release build with the existing bundle ID. Signature verification passed. The local build number 75 follows App Store Connect build 74. No upload or TestFlight publication occurred.
+
+| Target | Verified | Remaining |
+| --- | --- | --- |
+| M5 | Server 1.3.24. Latest published desktop version 1.3.24. | The release script reports the fix is unpublished. Next scheduled window at 12:07 PM EST. Verify the release, running app and Results only view afterward. |
+| AntonDuo | In-place installation from 1.0.4 (74) to [1.0.4 (75)](duo-version.txt). No uninstall or reset. | [Launch refused while locked](duo-launch.txt). Verify launch, retained data and the conversation after unlock. |
+| iPhoneA, iPhone 16 Pro | Paired and included in the profile. | [Device locked](iphone16-install.txt). Installation, version, retained data and conversation unverified. |
+
+The iPhone Mirroring window reported iPhone in Use without naming the paired target. No phone input was sent through it. The physical-device checks remain open.
