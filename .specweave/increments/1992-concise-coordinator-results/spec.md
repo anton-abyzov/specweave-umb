@@ -32,3 +32,6 @@ Keep explicit conversation detail independent from reply length. Use a Release b
 
 ### T-03 Verify delivery
 - AC: AC-03 | Files: .specweave/increments/1992-concise-coordinator-results/reports/delivery.md | Test: test -s .specweave/increments/1992-concise-coordinator-results/reports/delivery.md
+
+### T-04 Preserve worker transport and human boundaries after review
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMessageDisplay.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMessageDisplay.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/conciseHistory.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/conciseHistory.test.ts, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/CoordinatorReceipts.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/CoordinatorReceiptsTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/web && ./node_modules/.bin/vp test run src/studio/projectCoordinatorMessageDisplay.test.ts src/components/chat/conciseHistory.test.ts && cd ../ios/SWCKit && swift test --filter CoordinatorReceiptsTests
