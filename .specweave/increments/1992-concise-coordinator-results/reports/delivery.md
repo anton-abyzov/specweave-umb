@@ -46,3 +46,16 @@ The corrected [iOS simulator screenshot](iphone-reviewed.png) kept the warning a
 On December 22, 2026, the iPhone 16 Pro reported an existing development build 1890 with Watch support. I used the Watch-inclusive Release configuration for this phone and local build number 1992 to preserve its companion support. The reviewed source and merged tree are identical. The signature, device profile and embedded Watch app were checked before installation. A separate Watch installation was not verified. The 16 Pro relocked before launch.
 
 Duo's running process 11861 matched the installed executable path for build 75. Mirroring settings identified AntonDuo, and the app showed the current phone as iPhone Duo. Existing conversations remained available. In the M5 project coordinator, the activity row and Opus worker receipt appeared with steps folded. Mirroring disconnected before the Results only view could be checked. [Local Duo screenshot](/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-22-results/duo-folded.jpg). No device requests were approved or dismissed.
+
+## Physical launch verification on December 22, 2026
+
+At 5:29 PM EST, CoreDevice listed Persi 1.0.4 on both targets, returned `Launched application with com.specwithcode.ios bundle identifier.` for each, and showed the app executable running. No reinstall, reset or change to companion apps was needed. This supersedes the earlier launch refusal.
+
+| Target | Build | Main process | Receipt on M4 |
+| --- | --- | --- | --- |
+| iPhoneA, iPhone 16 Pro | 1992 | 90434 | [Launch and process](/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-22-results/iphone16-recheck.txt) |
+| AntonDuo | 75 | 11861 | [Launch and process](/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-22-results/duo-recheck.txt) |
+
+The [scheduled macOS release](https://github.com/anton-abyzov/persi/actions/runs/51119583625) stopped at `server: src/liveAgent/liveAgent.test.ts failed again on retry`. [PR #1958](https://github.com/anton-abyzov/persi/pull/1958) corrected the expired test fixture. GitHub still listed 1.3.24 as latest at 5:29 PM EST. Desktop publication and M5 verification remain pending.
+
+The physical Results only check is still open. [Mirroring on M4](/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-22-results/duo-in-use.jpg) reported “iPhone in Use” and “Lock your iPhone to connect.” The 16 Pro launch establishes process health only.
