@@ -2,11 +2,12 @@
   "id": "1993-header-chips-no-overlap",
   "uuid": "50391dea-4b7a-47ed-9860-62be0413e5e3",
   "status": "planned",
-  "type": "feature",
+  "type": "fix",
   "priority": "P1",
   "created": "2026-12-22T18:24:43.932Z",
   "updated": "2026-12-22T18:24:43.932Z",
   "lastActivity": "2026-12-22T18:24:43.932Z",
   "title": "Header chips never overlap on any OS",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
