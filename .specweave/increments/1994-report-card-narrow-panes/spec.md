@@ -21,7 +21,7 @@ In: the report card and stage (Play) card headers in `HtmlRenderFrame` on the we
 ## Approach
 
 - `apps/web/src/index.css`: the header wraps (`flex-wrap`); icon and title form one block with a real floor (`.html-report-card-main`, `flex: 1 1 15rem`) so the buttons drop below it before it is squeezed; the action group (`.html-report-card-actions`) wraps, loses `shrink-0`, sits at the end beside the title and at the start below it; the title clamps to 2 lines. The header's `@media (max-width: 480px)` rules go. No `container-type` on the card: it would add layout containment around the card's dialogs for a padding tweak, and wrapping needs no query.
-- `HtmlRenderFrame.tsx`: both headers use `.html-report-card-main` and `.html-report-card-actions`; the title carries `title=`.
+- `HtmlRenderFrame.tsx`: both headers use `.html-report-card-main` and `.html-report-card-actions`; the title sits in the app Tooltip (the lint rule refuses a native `title=`).
 - Wrapping, not a pixel breakpoint, is the mechanism: the button count is 1, 3 or 4 and the labels are translated, so no fixed width knows when they fit.
 - `apps/web/tests/report-card-layout/`: a fixture that mounts the real `HtmlRenderFrame` in a resizable wrapper, and `verify.mjs`, which measures rectangles in headless Chromium and takes screenshots.
 - Rejected: icon-only buttons when narrow (labels are the affordance; wrapping keeps them); JS width measurement (CSS does it).
