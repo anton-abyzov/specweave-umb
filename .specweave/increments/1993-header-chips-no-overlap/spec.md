@@ -14,13 +14,14 @@ In: the project thread header (`ProjectThreadHeader`) on Windows, macOS and Linu
 
 ## Acceptance Criteria
 
-- [ ] AC-01: At every header width from 280px to 1200px, with a long title, 24+ subagents and a skills count, no two header controls overlap and none leaves the header's content box, with the Windows window-button inset, the macOS traffic-light inset and none (Linux), in light and dark.
-- [ ] AC-02: The title box is never narrower than its unshrinkable children (model chip floor, handoff badge, subagents chip): the title text gives way to an ellipsis instead.
-- [ ] AC-03: When the row is too narrow, Skills, Artifacts and Replies fold into the Thread actions menu, with readable labels; choosing one opens its popover near the action menu. Resolve folds the same way at the narrowest tier, and the subagents chip folds last.
-- [ ] AC-04: Headless before/after screenshots for Windows, macOS and Linux modes are saved in the increment's `reports/` folder.
+- [x] AC-01: At every header width from 280px to 1200px, with a long title, 24+ subagents and a skills count, no two header controls overlap and none leaves the header's content box, with the Windows window-button inset, the macOS traffic-light inset and none (Linux), in light and dark.
+- [x] AC-02: The title box is never narrower than its unshrinkable children (model chip floor, handoff badge, subagents chip): the title text gives way to an ellipsis instead.
+- [x] AC-03: When the row is too narrow, Skills, Artifacts and Replies fold into the Thread actions menu, with readable labels; choosing one opens its popover near the action menu. Resolve folds the same way at the narrowest tier, and the subagents chip folds last.
+- [x] AC-04: Headless before/after screenshots for Windows, macOS and Linux modes are saved in the increment's `reports/` folder.
 
 ## Approach
 
+- As built (after review round 1): fold levels are measured, not fixed widths. `headerFold.ts` steps `data-fold` 0 to 4 until every header control ends inside the content box (and a cut title keeps 32px); Resolve only hides since the action menu has it; the handoff badge folds at level 3. Merged in PR #1960 (`b6027949`).
 - `apps/web/src/components/studio/shell/shell.css`: title box `min-width: auto` with the title contributing 0 (`width: 0; flex: 0 1 max-content`), so it is sized by its fixed children; container-query fold tiers on `.sws-thread-head` (content box, so the Windows inset counts): at 480px or less Skills, Artifacts, Replies and Resolve fold; at 220px or less the chip row and subagents chip fold.
 - Folded popover triggers stay laid out (`position: absolute`, `visibility: hidden`) next to the action menu, so a programmatic click anchors their popover there. Resolve folds with `display: none` like Expand.
 - `ProjectThreadHeader.tsx`: wrap the folding controls in `data-fold-label` spans; `foldedHeaderControls` also reads hidden (`visibility`) slots and prefers `data-fold-label`.
@@ -38,7 +39,7 @@ In: the project thread header (`ProjectThreadHeader`) on Windows, macOS and Linu
 ## Tasks
 
 ### T-01 Title box sized by its controls, fold tiers and menu items
-- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/shell.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ProjectThreadHeader.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ProjectThreadHeader.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/shell/ProjectThreadHeader.test.tsx
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/shell.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/headerFold.ts, repositories/anton-abyzov/specwithcode/apps/web/src/contextMenuFallback.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ProjectThreadHeader.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ProjectThreadHeader.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/shell/ProjectThreadHeader.test.tsx
 
 ### T-02 Headless overlap check across OS modes and evidence
 - AC: AC-01, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/header-overlap-check.mjs, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/mocks.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/project-workspace/README.md | Test: node apps/web/tests/project-workspace/header-overlap-check.mjs
