@@ -14,13 +14,13 @@ In: the report card and stage (Play) card headers in `HtmlRenderFrame` on the we
 
 - [ ] AC-01: At card widths 240px to 960px inside a wide window, the report title is never narrower than 120px while any header button is on its row; it wraps to at most 2 lines and ends in an ellipsis, with the full title in a tooltip.
 - [ ] AC-02: At the same widths, and in 320px, 375px and 430px phone viewports, every header button lies inside the card, none overlap, and the header does not scroll sideways; buttons that do not fit beside the title move below it and wrap onto further rows.
-- [ ] AC-03: The layout follows the card's own width, not the window's: the same card width gives the same layout in a 1600px window and a phone viewport.
+- [ ] AC-03: The layout follows the card's own width, not the window's: a pane of the same width lays out identically in an 800px and a 1600px window, and no header rule reads the window's width.
 - [ ] AC-04: A headless check asserts AC-01 to AC-03 for the report card (four buttons), the stage card and an earlier-version card, in light and dark, fails on the code before the fix, and saves before and after screenshots in `reports/`.
 - [ ] AC-05: The other surfaces that show report or artifact cards (web timeline report card, thread artifacts, project artifacts, pinned page tab, mobile app feed, iOS, Android) are audited and the result recorded in `reports/audit.md`; any with the same defect is fixed here.
 
 ## Approach
 
-- `apps/web/src/index.css`: the header wraps (`flex-wrap`); the title block gets a real floor (`flex: 1 1 12rem`, `min-width: 0` only as overflow guard) so the buttons drop below it before it is squeezed; the action group (`.html-report-card-actions`) wraps, loses `shrink-0` and aligns right when beside the title, left when below; the title clamps to 2 lines. The `@media (max-width: 480px)` rule goes. A container query on the card adjusts only padding.
+- `apps/web/src/index.css`: the header wraps (`flex-wrap`); icon and title form one block with a real floor (`.html-report-card-main`, `flex: 1 1 15rem`) so the buttons drop below it before it is squeezed; the action group (`.html-report-card-actions`) wraps, loses `shrink-0`, sits at the end beside the title and at the start below it; the title clamps to 2 lines. The header's `@media (max-width: 480px)` rules go. No `container-type` on the card: it would add layout containment around the card's dialogs for a padding tweak, and wrapping needs no query.
 - `HtmlRenderFrame.tsx`: both headers use `.html-report-card-main` and `.html-report-card-actions`; the title carries `title=`.
 - Wrapping, not a pixel breakpoint, is the mechanism: the button count is 1, 3 or 4 and the labels are translated, so no fixed width knows when they fit.
 - `apps/web/tests/report-card-layout/`: a fixture that mounts the real `HtmlRenderFrame` in a resizable wrapper, and `verify.mjs`, which measures rectangles in headless Chromium and takes screenshots.
