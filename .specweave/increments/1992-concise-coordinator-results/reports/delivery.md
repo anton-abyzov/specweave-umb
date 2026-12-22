@@ -38,7 +38,11 @@ The corrected [iOS simulator screenshot](iphone-reviewed.png) kept the warning a
 | Target | Verified | Remaining |
 | --- | --- | --- |
 | M5 | Server 1.3.24. Latest published desktop version 1.3.24. | The release script reports the fix is unpublished. Next scheduled window at 12:07 PM EST. Verify the release, running app and Results only view afterward. |
-| AntonDuo | In-place installation from 1.0.4 (74) to [1.0.4 (75)](duo-version.txt). No uninstall or reset. | [Launch refused while locked](duo-launch.txt). Verify launch, retained data and the conversation after unlock. |
-| iPhoneA, iPhone 16 Pro | Paired and included in the profile. | [Device locked](iphone16-install.txt). Installation, version, retained data and conversation unverified. |
+| AntonDuo | In-place installation from 1.0.4 (74) to [1.0.4 (75)](duo-version.txt). No uninstall or reset. | Launch later confirmed with the installed process and on screen. See the follow-up below. |
+| iPhoneA, iPhone 16 Pro | Updated in place from 1.0.4 (1890) to [1.0.4 (1992)](iphone16-version.txt). | [Launch refused after relock](iphone16-launch.txt). Retained data and conversation unverified. |
 
-The iPhone Mirroring window reported iPhone in Use without naming the paired target. No phone input was sent through it. The physical-device checks remain open.
+## Follow-up after unlock
+
+On December 22, 2026, the iPhone 16 Pro reported an existing development build 1890 with Watch support. I used the Watch-inclusive Release configuration for this phone and local build number 1992 to preserve its companion support. The reviewed source and merged tree are identical. The signature, device profile and embedded Watch app were checked before installation. A separate Watch installation was not verified. The 16 Pro relocked before launch.
+
+Duo's running process 11861 matched the installed executable path for build 75. Mirroring settings identified AntonDuo, and the app showed the current phone as iPhone Duo. Existing conversations remained available. In the M5 project coordinator, the activity row and Opus worker receipt appeared with steps folded. Mirroring disconnected before the Results only view could be checked. [Local Duo screenshot](/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-22-results/duo-folded.jpg). No device requests were approved or dismissed.
