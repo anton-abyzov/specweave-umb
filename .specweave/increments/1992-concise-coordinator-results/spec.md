@@ -25,10 +25,10 @@ Keep explicit conversation detail independent from reply length. Use a Release b
 ## Tasks
 
 ### T-01 Desktop transcript and replay
-- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMessageDisplay.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMessageDisplay.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorConversation.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vp test run src/studio/projectCoordinatorMessageDisplay.test.ts
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMessageDisplay.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectCoordinatorMessageDisplay.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorConversation.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/coordinatorActivity.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/coordinatorActivity.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && pnpm exec vp test run src/studio/projectCoordinatorMessageDisplay.test.ts src/studio/coordinatorActivity.test.ts
 
 ### T-02 iOS transcript and replay
-- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/CoordinatorReceipts.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/CoordinatorReceiptsTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter 'TranscriptFoldingTests|CoordinatorReceiptsTests'
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/CoordinatorReceipts.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/TimelineDetail.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/TranscriptMapper.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/CoordinatorReceiptsTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --filter 'TranscriptFoldingTests|CoordinatorReceiptsTests'
 
 ### T-03 Verify delivery
 - AC: AC-03 | Files: .specweave/increments/1992-concise-coordinator-results/reports/delivery.md | Test: test -s .specweave/increments/1992-concise-coordinator-results/reports/delivery.md
