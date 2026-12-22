@@ -21,3 +21,9 @@ The offline iPhone 17 Pro simulator fixture exercised production transcript mapp
 ## Delivery in progress
 
 The latest App Store Connect build read on December 22, 2026 was 1.0.4 (74). AntonDuo had that build. The iPhone 16 Pro was locked. Physical device acceptance, independent review, CI, merge, publication and M5 runtime confirmation remain separate.
+
+## Round one corrections
+
+The independent reviewer identified two regressions in the first revision. New tests reproduced both on the reviewed commit. On iOS, agent progress and wake notices could render as user messages in ordinary threads. On desktop, legacy worker notices could survive as user messages while a real assistant message disappeared. The fixes in `ceb7f65216c7c8d6a9014cef36cda77b5df6fa25` distinguish message authors from their display roles and keep the assistant progress rule specific to coordinators. 94 web tests and 39 Swift tests passed. The PR remains under review.
+
+The first signed Release build 75 passed signature validation and its provisioning profile covers both target phones. That artifact was superseded before installation. Use the rebuilt app only after the review and CI gates pass.
