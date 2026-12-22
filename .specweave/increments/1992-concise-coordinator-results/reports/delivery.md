@@ -59,3 +59,9 @@ At 5:29 PM EST, CoreDevice listed Persi 1.0.4 on both targets, returned `Launche
 The [scheduled macOS release](https://github.com/anton-abyzov/persi/actions/runs/51119583625) stopped at `server: src/liveAgent/liveAgent.test.ts failed again on retry`. [PR #1958](https://github.com/anton-abyzov/persi/pull/1958) corrected the expired test fixture. GitHub still listed 1.3.24 as latest at 5:29 PM EST. Desktop publication and M5 verification remain pending.
 
 The physical Results only check is still open. [Mirroring on M4](/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-22-results/duo-in-use.jpg) reported “iPhone in Use” and “Lock your iPhone to connect.” The 16 Pro launch establishes process health only.
+
+## AntonDuo visual verification on December 22, 2026
+
+At 5:34 PM EST the phone connected through iPhone Mirroring. This resolves the earlier connection issue. On the M5 specweave coordinator, [the original history](/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-22-results/duo-receipts.jpg) showed repeated worker reports including the Opus showcase. [Folded steps](/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-22-results/duo-comparison.jpg) showed “Worked · 10 tool calls” and two worker reports below the M1 answer. [Results only](/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-22-results/duo-results.jpg) removed those rows. The user request, M1 lock explanation, Remote desktop investigation link and both device review controls remained visible. Neither request was answered or dismissed.
+
+I left Results only selected for [This thread](/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-22-results/duo-scope.jpg) on Duo. The default for other threads and agent reply style stayed unchanged. The iPhone 16 Pro has launch evidence only. The latest desktop release was still 1.3.24 at 5:33 PM EST.
