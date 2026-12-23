@@ -1,0 +1,12 @@
+{
+  "id": "2003-usage-limit-guide-ai-sources",
+  "uuid": "a3fb9bca-cfbd-42d4-a650-749bfc31f8f8",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-23T19:35:58.224Z",
+  "updated": "2026-12-23T19:35:58.224Z",
+  "lastActivity": "2026-12-23T19:35:58.224Z",
+  "title": "Usage-limit guide and AI traffic sources on persi.dev",
+  "project": "specweave-umb"
+}
