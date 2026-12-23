@@ -8,5 +8,6 @@
   "updated": "2026-12-23T15:11:18.434Z",
   "lastActivity": "2026-12-23T15:11:18.434Z",
   "title": "Block agent-run loader skills and close the gaps the skills.sh campaign exposed",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
