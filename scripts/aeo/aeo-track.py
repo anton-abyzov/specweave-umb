@@ -139,6 +139,7 @@ def score(prompt_row, engine, model, rc, text, err):
         "competitors": competitors_named(text, prompt_row["competitors"]) if status == "ok" else [],
         "urls": urls, "our_urls": our_urls(urls),
         "excerpt": text.strip()[:1200] if status == "ok" else (err.strip()[-300:]),
+        "answer": text.strip() if status == "ok" else "",
     }
 
 
@@ -158,16 +159,17 @@ def read_history(path):
     return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
 
 
-# These prompts name our product, so the answer echoes it; they are scored on
-# citation and accuracy, never counted in share of voice.
-NAMED_INTENTS = {"brand", "comparison"}
+def names_us(r):
+    """the prompt itself names this product, so the answer echoes it: scored on
+    citation and accuracy, never counted in share of voice"""
+    return r["product"] in mentions(r["prompt"])
 
 
 def summarize(rows):
     """share of voice per product and engine over unbranded prompts of that product, ok rows only"""
     out = {}
     for r in rows:
-        if r["status"] != "ok" or r["intent"] in NAMED_INTENTS:
+        if r["status"] != "ok" or names_us(r):
             continue
         k = (r["product"], r["engine"])
         s = out.setdefault(k, {"asked": 0, "named": 0, "cited": 0})
@@ -181,7 +183,7 @@ def write_report(out_dir, run_id, rows, prev_rows):
     day = run_id[:10]
     lines = [f"# AEO tracker run {day}", "", f"Run `{run_id}`. Prompts: `scripts/aeo/prompts.tsv`. "
              "Share of voice = unbranded prompts for that product whose answer names it "
-             "(brand and comparison prompts name us in the question and are listed separately). "
+             "(prompts that name us in the question are listed separately). Engines are CLI proxies (`claude -p`, `codex exec`), not the consumer apps. "
              "One sample per prompt: a change of 1 or 2 prompts between runs is noise.", ""]
     engines = sorted({r["engine"] for r in rows})
     for e in engines:
@@ -197,7 +199,7 @@ def write_report(out_dir, run_id, rows, prev_rows):
         prev = f"{p['named']}/{p['asked']}" if p else "none"
         lines.append(f"| {prod} | {eng} | {s['named']}/{s['asked']} | {s['cited']}/{s['asked']} | {prev} |")
     lines += ["", "## Gaps: a competitor is named, we are not", ""]
-    gaps = [r for r in rows if r["status"] == "ok" and r["intent"] not in NAMED_INTENTS
+    gaps = [r for r in rows if r["status"] == "ok" and not names_us(r)
             and r["product"] not in r["mentioned"] and r["competitors"]]
     gaps.sort(key=lambda r: -len(r["competitors"]))
     for r in gaps:
@@ -207,18 +209,20 @@ def write_report(out_dir, run_id, rows, prev_rows):
     lines += ["", "## Most-cited sources (pages to get listed on or out-rank)", ""]
     counts = {}
     for r in rows:
+        if names_us(r):
+            continue
         for u in r["urls"]:
             host = re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
             counts[host] = counts.get(host, 0) + 1
     for host, n in sorted(counts.items(), key=lambda kv: -kv[1])[:20]:
         lines.append(f"- {host}: {n}")
-    lines += ["", "## Brand and comparison prompts (check the description is right)", ""]
-    for r in [r for r in rows if r["status"] == "ok" and r["intent"] in NAMED_INTENTS]:
+    lines += ["", "## Prompts that name us (check the description is right)", ""]
+    for r in [r for r in rows if r["status"] == "ok" and names_us(r)]:
         cited = ", ".join(r["our_urls"]) or "no URL of ours cited"
         first = r["excerpt"].replace("\n", " ")[:220]
         lines.append(f"- `{r['prompt_id']}` ({r['engine']}) {cited}. Answer starts: \"{first}\"")
     lines += ["", "## Wins: we are named unprompted", ""]
-    wins = [r for r in rows if r["status"] == "ok" and r["intent"] not in NAMED_INTENTS
+    wins = [r for r in rows if r["status"] == "ok" and not names_us(r)
             and r["product"] in r["mentioned"]]
     for r in wins:
         lines.append(f"- `{r['prompt_id']}` ({r['engine']}) \"{r['prompt']}\"" + (f" cites {', '.join(r['our_urls'])}" if r["our_urls"] else ""))
@@ -250,10 +254,14 @@ def self_test():
         p = write_report(Path(t), "2026-12-23T00:00:00Z", [a, b, c, d, e], [b])
         txt = p.read_text()
         assert "| persi | claude | 1/2 |" in txt and "unavailable (quota)" in txt, txt
-        f = score({**row, "intent": "brand"}, "claude", "m", 0, "Persi (persi.dev) runs agents.", "")
+        f = score({**row, "intent": "brand", "prompt": "What is Persi?"}, "claude", "m", 0, "Persi (persi.dev) runs agents.", "")
+        g = score({**row, "product": "specweave", "intent": "comparison", "prompt": "Spec Kit vs Kiro?",
+                   "competitors": ["Kiro"]}, "claude", "m", 0, "Kiro is good.", "")
+        p = write_report(Path(t), "2026-12-25T00:00:00Z", [g], [])
+        assert "| specweave | claude | 0/1 |" in p.read_text(), p.read_text()
         p = write_report(Path(t), "2026-12-24T00:00:00Z", [a, f], [])
         txt = p.read_text()
-        assert "| persi | claude | 1/1 |" in txt and "no URL of ours cited" not in txt.split("Brand")[0], txt
+        assert "| persi | claude | 1/1 |" in txt and "`t` (claude) no URL of ours cited" in txt, txt
     prompts = load_prompts(HERE / "prompts.tsv")
     assert len(prompts) >= 24 and {p["product"] for p in prompts} == set(PRODUCTS), len(prompts)
     print("self-test ok")

@@ -12,7 +12,8 @@ python3 scripts/aeo/aeo-track.py --report-only          # rebuild the last repor
 - Prompts: `scripts/aeo/prompts.tsv` (id, product, intent, prompt, competitors to watch). Add a prompt when a new question shows up in Search Console, replies or support; never edit an existing prompt's wording, or its history stops being comparable. Retire one by deleting its row.
 - Output: `~/.specwithcode/m4/evidence/aeo/history.jsonl` (one line per prompt, engine and run) and `report-YYYY-MM-DD.md` (share of voice, change since the last run, gaps, most-cited sources, brand answers).
 - Engines run on subscriptions only. Claude: `claude -p --model sonnet` with WebSearch and WebFetch, from an empty folder with `--setting-sources project --strict-mcp-config`, so no user instructions reach it. ChatGPT: `codex exec` on GPT-6.3 Astra in Fast mode with live web search. Gemini is left out until it can run on a subscription without an API key. An engine out of quota is reported as unavailable, never as a miss.
-- Brand and comparison prompts name us in the question, so they are not counted in share of voice; read them for accuracy and for whether our page is cited.
+- A prompt whose own text names the product (brand prompts, "Persi vs T3 Code") is not counted in share of voice or most-cited sources; read it for accuracy and for whether our page is cited. Comparison prompts that do not name us count.
+- Engines are CLI proxies (`claude -p`, `codex exec`) with web search, not the consumer ChatGPT or Claude apps; treat results as a directional signal. History keeps each full answer (`answer`) so it can be re-scored.
 - One sample per prompt: a change of 1 or 2 prompts between runs is noise. Trust a trend over several weeks.
 
 ## Weekly routine
@@ -23,4 +24,4 @@ A Persi routine, "Weekly AEO tracker and action plan", runs every Monday at 09:0
 2. Compares with the previous report: share of voice per product and engine, new gaps, lost wins, newly cited sources.
 3. Writes a prioritised action plan into the report, at most five items, each tied to a gap: a page to write or fix (persi.dev compare and question pages, spec-weave.com docs, verified-skill.com), a list or article to get onto (the most-cited sources that name competitors and not us), or a prompt to add.
 4. Appends the week's numbers to the experiment log in the Obsidian vault (`wiki/synthesis/viral-seo-aeo-playbook.md`).
-5. Hands backlink and listing ideas to the existing daily outreach routine as drafts. It never sends, posts, replies, DMs, buys or spends; site changes go through a normal increment.
+5. Lists backlink and listing ideas in the report as drafts for Anton or the outreach owner to pick up. It never sends, posts, replies, DMs, buys or spends; site changes go through a normal increment.
