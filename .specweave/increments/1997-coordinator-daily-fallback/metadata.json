@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-23T15:42:17.243Z",
-  "updated": "2026-12-23T19:07:05.679Z",
-  "lastActivity": "2026-12-23T19:07:05.679Z",
+  "updated": "2026-12-23T19:07:07.197Z",
+  "lastActivity": "2026-12-23T19:07:07.197Z",
   "title": "Coordinators fall back along Daily, never onto Complex-only models",
   "project": "specweave-umb",
   "repositories": [
