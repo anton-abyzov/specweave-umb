@@ -1,4 +1,6 @@
-# Farstick: a Mac remote-play app based on chiaki-ng
+# NoCouch (first called Farstick): a Mac remote-play app based on chiaki-ng
+
+> December 23, 2026: Anton asked to publish the app as it is, without a PS5 test, under a catchier repository name. It is now NoCouch, `anton-abyzov/nocouch`. "Farstick" below means the same app before the rename.
 
 ## Problem
 
@@ -13,7 +15,9 @@ Anton streams a PS5 (GTA) to a Mac through chiaki-ng 1.10.1 (Qt). Setup from scr
 
 In: a private repository `anton-abyzov/farstick`, derived from chiaki-ng-swift with full history, its own identity beside chiaki-ng, a clickable Mac controller with every button, quick actions, a Mac key layout, import of an existing chiaki-ng pairing, an opt-in local control command for Persi Jarvis, signing, README.
 
-Out: public release, App Store, iOS changes, gameplay macros or loops, PSN sign-in changes, anything that changes the console or the installed chiaki-ng.
+Added on December 23, 2026: the rename to NoCouch and a public 0.1.0 release (T-09).
+
+Out: App Store, iOS changes, gameplay macros or loops, PSN sign-in changes, anything that changes the console or the installed chiaki-ng.
 
 ## Acceptance Criteria
 
@@ -27,6 +31,7 @@ Out: public release, App Store, iOS changes, gameplay macros or loops, PSN sign-
 - [ ] AC-08: With local control turned on in Settings (off by default), `farstickctl` can report status and press, hold (bounded) or release controls during an active stream, from the same macOS user only. Otherwise it is refused with a reason.
 - [ ] AC-09: The app is signed with an existing identity if one is available, and the result of `codesign --verify` and `spctl` is recorded as it is.
 - [ ] AC-10: The README covers setup, use, improvements over chiaki-ng, limitations, attribution and license, and separates hardware tests from simulated ones.
+- [ ] AC-11: The app, bundle id, data folders, URL scheme, command and repository use the name NoCouch, and the repository is public with a 0.1.0 download that Gatekeeper accepts. The README and release notes say that no real console was tested.
 
 ## Approach
 
@@ -46,8 +51,8 @@ Risks: upstream is a beta and moves daily, so changes stay in new files where po
 - none
 ### Defaulted (change any before sw-do)
 - D-01 Base → chiaki-ng-swift, not the Qt app (reversible until features land)
-- D-02 Name → Farstick, private repository
-- D-03 Bundle id → `io.github.anton-abyzov.farstick`
+- D-02 Name → NoCouch (was Farstick), public since the 0.1.0 release at Anton's request
+- D-03 Bundle id → `io.github.anton-abyzov.nocouch`
 - D-04 Swift module names stay `Chiaki*`, so upstream merges stay easy
 - D-05 Local control → off by default, no loops or recorded macros
 ### Open
@@ -78,3 +83,6 @@ Risks: upstream is a beta and moves daily, so changes stay in new files where po
 
 ### T-08 README and evidence
 - AC: AC-10 | Files: [README.md, docs/] | Test: [independent review checks each claim against code]
+
+### T-09 Rename to NoCouch and publish 0.1.0
+- AC: AC-11 | Files: [the whole repository] | Test: [make test-swift; make release from a clean clone; codesign, spctl and stapler on the download; anonymous download of the release]
