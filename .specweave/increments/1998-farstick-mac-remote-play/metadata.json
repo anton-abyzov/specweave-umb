@@ -8,5 +8,6 @@
   "updated": "2026-12-23T18:36:33.014Z",
   "lastActivity": "2026-12-23T18:36:33.014Z",
   "title": "Farstick: a Mac remote-play app based on chiaki-ng",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
