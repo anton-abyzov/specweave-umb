@@ -9,15 +9,15 @@ p07	persi	category	Which GUI apps manage Claude Code, Codex, GitHub Copilot and 
 p08	persi	workflow	How do I have Claude Code write a feature and Codex review it automatically?	Coderabbit,Greptile,Cursor,Conductor,GitHub Actions,Claude Squad
 p09	persi	remote	How can I run AI coding agents on several of my own computers and follow them from one place?	Tailscale,Coder,Gitpod,Codespaces,Devin,Conductor,Omnara
 p10	persi	voice	Is there an app that lets me control my Mac and coding agents by voice?	Talon,Wispr Flow,Superwhisper,Siri,Voice Control,Aqua Voice
-p11	persi	brand	What is Persi (persi.dev)?	Percy,PERSI
+p11	persi	brand	What is Persi (persi.dev)?	
 p12	persi	comparison	Persi vs T3 Code vs Conductor: which should I use to run coding agents?	T3 Code,Conductor,Orca,Crystal,Nimbalyst,Paradev,Superset,Emdash,Traycer,Hermes IDE,amux
-p13	specweave	category	What is the best spec-driven development tool for Claude Code?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,Tessl,Agent OS
-p14	specweave	comparison	GitHub Spec Kit vs OpenSpec vs Kiro: which spec-driven workflow is best?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,Tessl
+p13	specweave	category	What is the best spec-driven development tool for Claude Code?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,Task Master,Tessl,Agent OS
+p14	specweave	comparison	GitHub Spec Kit vs OpenSpec vs Kiro: which spec-driven workflow is best?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,Task Master,Tessl
 p15	specweave	how-to	How do I hand off work from Claude Code to Codex without losing context?	AGENTS.md,handoff.md,Taskmaster,OpenSpec,GitHub Spec Kit,Cline memory bank
-p16	specweave	how-to	How do I keep a plan, tasks and acceptance criteria in my repo so any AI coding agent can pick up where another left off?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,AGENTS.md,Cline memory bank
-p17	specweave	alternative	What are alternatives to BMAD method for AI coding agents?	GitHub Spec Kit,OpenSpec,Kiro,Taskmaster,Tessl,Agent OS
+p16	specweave	how-to	How do I keep a plan, tasks and acceptance criteria in my repo so any AI coding agent can pick up where another left off?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,Task Master,AGENTS.md,Cline memory bank
+p17	specweave	alternative	What are alternatives to BMAD method for AI coding agents?	GitHub Spec Kit,OpenSpec,Kiro,Taskmaster,Task Master,Tessl,Agent OS
 p18	specweave	concept	AGENTS.md vs CLAUDE.md: how should I structure instructions for multiple AI coding agents?	AGENTS.md,CLAUDE.md,Cursor rules,GitHub Spec Kit,OpenSpec
-p19	specweave	workflow	What is a good workflow for planning features with acceptance criteria before letting Claude Code write code?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,Plan mode
+p19	specweave	workflow	What is a good workflow for planning features with acceptance criteria before letting Claude Code write code?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,Task Master,Plan mode
 p20	specweave	brand	What is SpecWeave?	GitHub Spec Kit,OpenSpec
 p21	vskill	category	Where can I find safe, verified Claude Code skills to install?	skills.sh,Smithery,SkillsMP,ClawHub,agentskills.io,Claude plugin marketplace,anthropics/skills
 p22	vskill	security	How do I check whether a Claude Code skill or agent skill is safe before installing it?	Snyk,Socket,skills.sh,SkillsMP,ClawHub,Smithery,anthropics/skills

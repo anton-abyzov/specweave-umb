@@ -35,14 +35,24 @@ DEFAULT_OUT = Path.home() / ".specwithcode/m4/evidence/aeo"
 
 # Aliases are matched case-insensitively on word boundaries.
 PRODUCTS = {
-    "persi": {"aliases": [r"persi\.dev", r"\bpersi\b", r"getpersi"], "domains": ["persi.dev", "github.com/getpersi", "github.com/anton-abyzov/persi"]},
-    "specweave": {"aliases": [r"spec-?weave"], "domains": ["spec-weave.com", "github.com/anton-abyzov/specweave", "npmjs.com/package/specweave"]},
-    "vskill": {"aliases": [r"verified[- ]skill", r"\bvskill\b"], "domains": ["verified-skill.com", "github.com/anton-abyzov/vskill", "npmjs.com/package/vskill"]},
+    "persi": {"aliases": [r"\bpersi\.dev\b", r"\bpersi\b", r"\bgetpersi\b"], "strong": r"\bpersi\.dev\b|\bgetpersi\b|github\.com/anton-abyzov/persi\b",
+              "domains": ["persi.dev", "github.com/getpersi", "github.com/anton-abyzov/persi"]},
+    "specweave": {"aliases": [r"\bspec-?weave\b"], "domains": ["spec-weave.com", "github.com/anton-abyzov/specweave", "npmjs.com/package/specweave"]},
+    "vskill": {"aliases": [r"\bverified[- ]skill\b", r"\bvskill\b"], "domains": ["verified-skill.com", "github.com/anton-abyzov/vskill", "npmjs.com/package/vskill"]},
 }
-# Phrases that name something else called Persi; an answer only about these is not a mention.
-PERSI_FALSE = [r"\bpercy\b", r"retirement system", r"periodical source index"]
+# Sentences about namesakes (Idaho's retirement system, the genealogy index) are
+# dropped before a bare "Persi" is counted.
+PERSI_NAMESAKE = re.compile(r"retirement|pension|idaho|periodical source index|genealog", re.I)
+# Engines must never fall back to per-token keys.
+KEY_VARS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "AZURE_OPENAI_API_KEY")
 
-QUOTA_PAT = re.compile(r"usage limit|rate limit|quota|credit balance|purchase more credits|not included in your", re.I)
+
+def clean_env(**extra):
+    env = {k: v for k, v in os.environ.items() if k not in KEY_VARS}
+    env.update(extra)
+    return env
+
+QUOTA_PAT = re.compile(r"usage limit|rate limit|hit your limit|limit reached|quota|credit balance|purchase more credits|not included in your", re.I)
 URL_PAT = re.compile(r"https?://[^\s)\]>\"'`,]+")
 
 INSTRUCTION = (
@@ -67,9 +77,9 @@ def run_claude(prompt, timeout):
             [exe, "-p", INSTRUCTION + prompt, "--model", "sonnet", "--output-format", "text",
              "--tools", "WebSearch,WebFetch", "--allowedTools", "WebSearch,WebFetch",
              # keep user CLAUDE.md, hooks and MCP servers out so nothing biases the answer
-             "--setting-sources", "project", "--strict-mcp-config"],
+             "--setting-sources", "project", "--strict-mcp-config", "--no-session-persistence"],
             cwd=cwd, capture_output=True, text=True, timeout=timeout,
-            env={**os.environ, "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"},
+            env=clean_env(CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1"),
         )
     return p.returncode, p.stdout, p.stderr, "claude-sonnet"
 
@@ -77,12 +87,22 @@ def run_claude(prompt, timeout):
 def run_chatgpt(prompt, timeout):
     model = os.environ.get("AEO_CODEX_MODEL", "gpt-6.3-astra")
     with tempfile.TemporaryDirectory(prefix="aeo-") as cwd:
+        # a private CODEX_HOME holding only the sign-in, so no AGENTS.md, skills,
+        # memories or config of Anton's reach the answer
+        home = Path(cwd) / "codex-home"
+        home.mkdir()
+        auth = Path(os.environ.get("CODEX_HOME", Path.home() / ".codex")) / "auth.json"
+        if auth.exists():
+            (home / "auth.json").symlink_to(auth)
+        work = Path(cwd) / "work"
+        work.mkdir()
         out = Path(cwd) / "answer.txt"
         p = subprocess.run(
-            ["codex", "exec", "--ephemeral", "--skip-git-repo-check", "--ignore-rules", "-s", "read-only",
+            ["codex", "exec", "--ephemeral", "--skip-git-repo-check", "--ignore-rules", "--ignore-user-config",
+             "-s", "read-only",
              "-m", model, "-c", "service_tier=priority", "-c", "model_reasoning_effort=low",
              "-c", "web_search=live", "-o", str(out), INSTRUCTION + prompt],
-            cwd=cwd, capture_output=True, text=True, timeout=timeout,
+            cwd=work, capture_output=True, text=True, timeout=timeout, env=clean_env(CODEX_HOME=str(home)),
         )
         text = out.read_text(encoding="utf-8") if out.exists() else ""
     return p.returncode, text, p.stdout[-2000:] + p.stderr[-2000:], model
@@ -95,13 +115,13 @@ def mentions(text):
     found = []
     low = text.lower()
     for name, spec in PRODUCTS.items():
+        if name == "persi" and not re.search(spec["strong"], low):
+            # bare "Persi": ignore sentences about namesakes, then look again
+            kept = " ".join(x for x in re.split(r"(?<=[.!?\n])\s+", low) if not PERSI_NAMESAKE.search(x))
+            if re.search(r"\bpersi\b", kept):
+                found.append(name)
+            continue
         if any(re.search(a, low) for a in spec["aliases"]):
-            if name == "persi" and not re.search(r"persi\.dev|getpersi", low):
-                # bare "Persi": count it only if the text is not just about a namesake
-                hits = len(re.findall(r"\bpersi\b", low))
-                false = sum(len(re.findall(f, low)) for f in PERSI_FALSE)
-                if hits <= false:
-                    continue
             found.append(name)
     return found
 
@@ -120,14 +140,33 @@ def urls_in(text):
     return seen
 
 
-def our_urls(urls):
-    doms = [d for s in PRODUCTS.values() for d in s["domains"]]
-    return [u for u in urls if any(d in u for d in doms)]
+def url_products(url):
+    """products whose site or repo this URL is; host anchored, case-insensitive"""
+    m = re.match(r"https?://(?:www\.)?([^/?#]+)([^?#]*)", url, re.I)
+    if not m:
+        return []
+    hostpath = (m.group(1) + m.group(2)).lower().rstrip("/")
+    out = []
+    for name, spec in PRODUCTS.items():
+        for d in spec["domains"]:
+            if hostpath == d or hostpath.startswith(d + "/"):
+                out.append(name)
+                break
+    return out
+
+
+def our_urls(urls, product=None):
+    """URLs of any of our products, or of one product when given"""
+    if product:
+        return [u for u in urls if product in url_products(u)]
+    return [u for u in urls if url_products(u)]
 
 
 def score(prompt_row, engine, model, rc, text, err):
     status = "ok"
-    if rc != 0 or not text.strip():
+    if rc == 0 and len(text.strip()) < 400 and QUOTA_PAT.search(text):
+        status = "quota"
+    elif rc != 0 or not text.strip():
         status = "unavailable"
         if QUOTA_PAT.search(err + text):
             status = "quota"
@@ -137,7 +176,7 @@ def score(prompt_row, engine, model, rc, text, err):
         "prompt": prompt_row["prompt"], "engine": engine, "model": model, "status": status,
         "mentioned": mentions(text) if status == "ok" else [],
         "competitors": competitors_named(text, prompt_row["competitors"]) if status == "ok" else [],
-        "urls": urls, "our_urls": our_urls(urls),
+        "urls": urls, "our_urls": our_urls(urls), "product_urls": our_urls(urls, prompt_row["product"]),
         "excerpt": text.strip()[:1200] if status == "ok" else (err.strip()[-300:]),
         "answer": text.strip() if status == "ok" else "",
     }
@@ -165,6 +204,19 @@ def names_us(r):
     return r["product"] in mentions(r["prompt"])
 
 
+def latest_per_pair(history):
+    """for each product and engine, the rows of the latest run that has ok answers for it,
+    so a partial run (--only, one engine) never hides the real previous numbers"""
+    best = {}
+    for r in history:
+        if r["status"] != "ok":
+            continue
+        k = (r["product"], r["engine"])
+        if r["run"] > best.get(k, ""):
+            best[k] = r["run"]
+    return [r for r in history if best.get((r["product"], r["engine"])) == r["run"]]
+
+
 def summarize(rows):
     """share of voice per product and engine over unbranded prompts of that product, ok rows only"""
     out = {}
@@ -175,7 +227,7 @@ def summarize(rows):
         s = out.setdefault(k, {"asked": 0, "named": 0, "cited": 0})
         s["asked"] += 1
         s["named"] += r["product"] in r["mentioned"]
-        s["cited"] += bool(r["our_urls"])
+        s["cited"] += bool(our_urls(r["urls"], r["product"]))
     return out
 
 
@@ -212,7 +264,7 @@ def write_report(out_dir, run_id, rows, prev_rows):
         if names_us(r):
             continue
         for u in r["urls"]:
-            host = re.sub(r"^https?://(www\.)?", "", u).split("/")[0]
+            host = re.sub(r"^https?://(www\.)?", "", u, flags=re.I).split("/")[0].split("?")[0].split("#")[0].lower()
             counts[host] = counts.get(host, 0) + 1
     for host, n in sorted(counts.items(), key=lambda kv: -kv[1])[:20]:
         lines.append(f"- {host}: {n}")
@@ -264,6 +316,27 @@ def self_test():
         assert "| persi | claude | 1/1 |" in txt and "`t` (claude) no URL of ours cited" in txt, txt
     prompts = load_prompts(HERE / "prompts.tsv")
     assert len(prompts) >= 24 and {p["product"] for p in prompts} == set(PRODUCTS), len(prompts)
+    # review round 1 cases
+    x = lambda t, prod="persi": score({**row, "product": prod}, "claude", "m", 0, t, "")
+    assert x("PERSI is the Public Employee Retirement System of Idaho. Log in to PERSI at persi.idaho.gov.")["mentioned"] == []
+    assert x("PERSI is Idaho's state pension fund.")["mentioned"] == []
+    assert x("Percy handles visual regression testing. Percy runs in CI. For coding agents, try Persi.")["mentioned"] == ["persi"]
+    assert x("See github.com/anton-abyzov/persi for the source.")["mentioned"] == ["persi"]
+    assert url_products("https://Persi.dev/compare/") == ["persi"]
+    assert url_products("https://github.com/anton-abyzov/SpecWeave") == ["specweave"]
+    for u in ("https://notpersi.dev/x", "https://evil.com/?q=persi.dev", "https://github.com/anton-abyzov/persi-clone"):
+        assert url_products(u) == [], u
+    y = score(row, "claude", "m", 0, "Try claudex. https://spec-weave.com/", "")
+    assert y["our_urls"] == ["https://spec-weave.com/"] and y["product_urls"] == []
+    with tempfile.TemporaryDirectory() as t:
+        assert "| persi | claude | 0/1 | 0/1 |" in write_report(Path(t), "2026-12-26T00:00:00Z", [y], []).read_text()
+    assert score(row, "claude", "m", 0, "You've hit your limit · resets 3pm", "")["status"] == "quota"
+    assert "ANTHROPIC_API_KEY" not in clean_env() or not os.environ.get("ANTHROPIC_API_KEY")
+    os.environ["OPENAI_API_KEY"] = "x"
+    assert "OPENAI_API_KEY" not in clean_env()
+    del os.environ["OPENAI_API_KEY"]
+    h = [{**a, "run": "r1"}, {**c, "run": "r2"}]
+    assert [r["run"] for r in latest_per_pair(h)] == ["r1"]
     print("self-test ok")
 
 
@@ -290,7 +363,7 @@ def main():
         if not run_ids:
             sys.exit("no history")
         last = run_ids[-1]
-        prev = [r for r in history if len(run_ids) > 1 and r["run"] == run_ids[-2]]
+        prev = latest_per_pair([r for r in history if r["run"] != last])
         print(write_report(out, last, [r for r in history if r["run"] == last], prev))
         return
     prompts = load_prompts(a.prompts)
@@ -299,7 +372,12 @@ def main():
         prompts = [p for p in prompts if p["id"] in keys or p["product"] in keys]
     if a.limit:
         prompts = prompts[: a.limit]
+    if not prompts:
+        sys.exit(f"no prompts match --only {a.only!r}")
     engines = [e for e in a.engines.split(",") if e]
+    bad = [e for e in engines if e not in ENGINES]
+    if bad:
+        sys.exit(f"unknown engine(s) {bad}; choose from {sorted(ENGINES)}")
     run_id = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     jobs = [(p, e) for e in engines for p in prompts]
     rows = []
@@ -323,8 +401,7 @@ def main():
     with hist_path.open("a", encoding="utf-8") as fh:
         for r in sorted(rows, key=lambda r: (r["engine"], r["prompt_id"])):
             fh.write(json.dumps(r, ensure_ascii=False) + "\n")
-    prev = [r for r in history if run_ids and r["run"] == run_ids[-1]]
-    print(write_report(out, run_id, rows, prev))
+    print(write_report(out, run_id, rows, latest_per_pair(history)))
 
 
 if __name__ == "__main__":
