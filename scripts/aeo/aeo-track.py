@@ -10,6 +10,7 @@
 Engines run on subscriptions only, never per-token keys:
   claude  `claude -p --model sonnet`, WebSearch and WebFetch only, from an empty folder
   chatgpt `codex exec` on GPT-6.3 Astra in Fast mode with live web search
+  gemini  `agy -p` (Antigravity, Google account sign-in) on Gemini 4 Neon
 
 Each answer is scored: which of our products it names, which watched competitors
 it names, which URLs it cites and which of them are ours. A run appends one JSON
@@ -44,7 +45,9 @@ PRODUCTS = {
 # dropped before a bare "Persi" is counted.
 PERSI_NAMESAKE = re.compile(r"retirement|pension|idaho|periodical source index|genealog", re.I)
 # Engines must never fall back to per-token keys.
-KEY_VARS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "AZURE_OPENAI_API_KEY")
+KEY_VARS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "OPENAI_API_KEY", "CODEX_API_KEY", "AZURE_OPENAI_API_KEY",
+            "GEMINI_API_KEY", "GOOGLE_API_KEY", "GOOGLE_GENAI_USE_VERTEXAI", "GOOGLE_CLOUD_PROJECT",
+            "GOOGLE_APPLICATION_CREDENTIALS")
 
 
 def clean_env(**extra):
@@ -108,7 +111,33 @@ def run_chatgpt(prompt, timeout):
     return p.returncode, text, p.stdout[-2000:] + p.stderr[-2000:], model
 
 
-ENGINES = {"claude": run_claude, "chatgpt": run_chatgpt}
+def run_gemini(prompt, timeout):
+    model = os.environ.get("AEO_GEMINI_MODEL", "gemini-4-neon-low")
+    ask_text = "Use web search only. Do not run shell commands. " + INSTRUCTION + prompt
+    with tempfile.TemporaryDirectory(prefix="aeo-") as cwd:
+        # now and then the model reaches for a shell command, headless mode refuses it and the
+        # answer is lost: ask once more, never widen its permissions
+        for _ in range(2):
+            p = subprocess.run(
+                ["agy", "-p", ask_text, "--model", model, "--disable-slash-commands", "--output-format", "json"],
+                cwd=cwd, capture_output=True, text=True, timeout=timeout, env=clean_env(),
+            )
+            text = gemini_text(p.stdout)
+            if text or "auto-denied" not in p.stdout + p.stderr:
+                break
+    return p.returncode, text, p.stderr[-2000:], model
+
+
+def gemini_text(out):
+    """the answer inside agy's JSON, or "" when there is none; a warning line may come first"""
+    try:
+        data = json.loads(out[out.index("{"):])
+    except ValueError:
+        return ""
+    return data.get("response") or data.get("result") or data.get("text") or ""
+
+
+ENGINES = {"claude": run_claude, "chatgpt": run_chatgpt, "gemini": run_gemini}
 
 
 def mentions(text):
@@ -316,6 +345,9 @@ def self_test():
         assert "| persi | claude | 1/1 |" in txt and "`t` (claude) no URL of ours cited" in txt, txt
     prompts = load_prompts(HERE / "prompts.tsv")
     assert len(prompts) >= 24 and {p["product"] for p in prompts} == set(PRODUCTS), len(prompts)
+    assert gemini_text('warning\n{"response": "Try Persi"}') == "Try Persi"
+    assert gemini_text("no json") == "" and gemini_text("{}") == ""
+    assert "GEMINI_API_KEY" not in clean_env() and "GOOGLE_GENAI_USE_VERTEXAI" not in clean_env()
     # review round 1 cases
     x = lambda t, prod="persi": score({**row, "product": prod}, "claude", "m", 0, t, "")
     assert x("PERSI is the Public Employee Retirement System of Idaho. Log in to PERSI at persi.idaho.gov.")["mentioned"] == []
@@ -342,7 +374,7 @@ def self_test():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--engines", default="claude,chatgpt")
+    ap.add_argument("--engines", default="claude,chatgpt,gemini")
     ap.add_argument("--prompts", default=str(HERE / "prompts.tsv"))
     ap.add_argument("--out", default=str(DEFAULT_OUT))
     ap.add_argument("--limit", type=int, default=0)

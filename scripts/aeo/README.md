@@ -4,16 +4,16 @@ Asks AI assistants the questions our buyers ask, and records whether the answer 
 
 ```bash
 python3 scripts/aeo/aeo-track.py --self-test            # scoring checks, calls nothing
-python3 scripts/aeo/aeo-track.py                        # all prompts, Claude and ChatGPT
+python3 scripts/aeo/aeo-track.py                        # all prompts, Claude, ChatGPT and Gemini
 python3 scripts/aeo/aeo-track.py --engines claude --only persi
 python3 scripts/aeo/aeo-track.py --report-only          # rebuild the last report
 ```
 
 - Prompts: `scripts/aeo/prompts.tsv` (id, product, intent, prompt, competitors to watch). Add a prompt when a new question shows up in Search Console, replies or support; never edit an existing prompt's wording, or its history stops being comparable. Retire one by deleting its row.
 - Output: `~/.specwithcode/m4/evidence/aeo/history.jsonl` (one line per prompt, engine and run) and `report-YYYY-MM-DD.md` (share of voice, change since the last run, gaps, most-cited sources, brand answers).
-- Engines run on subscriptions only. Claude: `claude -p --model sonnet` with WebSearch and WebFetch, from an empty folder with `--setting-sources project --strict-mcp-config`, so no user instructions reach it. ChatGPT: `codex exec` on GPT-6.3 Astra in Fast mode with live web search. Gemini is left out until it can run on a subscription without an API key. An engine out of quota is reported as unavailable, never as a miss.
+- Engines run on subscriptions only. Claude: `claude -p --model sonnet` with WebSearch and WebFetch, from an empty folder with `--setting-sources project --strict-mcp-config`, so no user instructions reach it. ChatGPT: `codex exec` on GPT-6.3 Astra in Fast mode with live web search. Gemini: `agy -p` (Antigravity on the Google account sign-in) on Gemini 4 Neon; never switch Antigravity to Agent Platform or an API key, because both bill per token. Its sources are often `vertexaisearch.cloud.google.com` redirects, which do not show the cited site. An engine out of quota is reported as unavailable, never as a miss.
 - A prompt whose own text names the product (brand prompts, "Persi vs T3 Code") is not counted in share of voice or most-cited sources; read it for accuracy and for whether our page is cited. Comparison prompts that do not name us count.
-- Engines are CLI proxies (`claude -p`, `codex exec`) with web search, not the consumer ChatGPT or Claude apps; treat results as a directional signal. History keeps each full answer (`answer`) so it can be re-scored.
+- Engines are CLI proxies (`claude -p`, `codex exec`, `agy -p`) with web search, not the consumer ChatGPT or Claude apps; treat results as a directional signal. History keeps each full answer (`answer`) so it can be re-scored.
 - One sample per prompt: a change of 1 or 2 prompts between runs is noise. Trust a trend over several weeks.
 
 ## Weekly routine
