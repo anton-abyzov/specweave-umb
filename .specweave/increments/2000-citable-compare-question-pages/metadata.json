@@ -1,13 +1,16 @@
 {
   "id": "2000-citable-compare-question-pages",
   "uuid": "68d66f97-f6a5-46b1-b586-3cf12553fe9f",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-23T19:08:01.700Z",
-  "updated": "2026-12-23T19:08:01.700Z",
-  "lastActivity": "2026-12-23T19:08:01.700Z",
+  "updated": "2026-12-23T19:56:14.964Z",
+  "lastActivity": "2026-12-23T19:56:14.964Z",
   "title": "Pages AI assistants can cite: Conductor, Nimbalyst, Emdash and Claude Squad comparisons, an honest roundup and two question pages on persi.dev",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ]
 }
