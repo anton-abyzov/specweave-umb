@@ -1,0 +1,12 @@
+{
+  "id": "1998-farstick-mac-remote-play",
+  "uuid": "8cb0c4a9-99b2-49ba-a078-ec75d55dbf0b",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-23T18:36:33.014Z",
+  "updated": "2026-12-23T18:36:33.014Z",
+  "lastActivity": "2026-12-23T18:36:33.014Z",
+  "title": "Farstick: a Mac remote-play app based on chiaki-ng",
+  "project": "specweave-umb"
+}
