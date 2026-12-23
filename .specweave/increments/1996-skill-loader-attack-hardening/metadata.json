@@ -1,13 +1,14 @@
 {
   "id": "1996-skill-loader-attack-hardening",
   "uuid": "4e61f572-8b1f-434a-8436-938b021dde39",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-23T15:11:18.434Z",
-  "updated": "2026-12-23T15:11:18.434Z",
-  "lastActivity": "2026-12-23T15:11:18.434Z",
+  "updated": "2026-12-23T15:15:49.459Z",
+  "lastActivity": "2026-12-23T15:15:49.459Z",
   "title": "Block agent-run loader skills and close the gaps the skills.sh campaign exposed",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "externalLinks": {}
 }

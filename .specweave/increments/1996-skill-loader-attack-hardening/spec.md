@@ -32,6 +32,8 @@ Out: the social campaign (separate approval per post); resetting or recomputing 
 - [ ] AC-14: The SpecWeave hook worker resolves `SPECWEAVE_HOME`, the plugin's own package, the cache and the global install, and never imports from the opened project's `node_modules`. `npm root -g` runs without `shell: true`.
 - [ ] AC-15: Our own skills that tell the agent to run a script unprompted ask first, and none says to activate on every prompt. Every skill we ship passes the new rules.
 - [ ] AC-16: A repro report shows each fixture's verdict on the released `vskill` version and on the deployed platform path, with commands and logs, next to the 1.2.25 baseline.
+- [ ] AC-17: The LLM judge runs at no per-token cost: verdicts are cached by bundle hash, a quota error waits for the provider reset, evals never use the judge's quota, and free-tier providers rotate behind hard daily caps that cannot bill.
+- [ ] AC-18: On a sample of at least 600 published bundles, including every skill we publish, the new rules block or hard-fail no honest skill.
 
 ## Approach
 
@@ -96,6 +98,12 @@ Risks: false positives on honest skills that bundle scripts, covered by the f08 
 
 ### T-12 SpecWeave hook worker never loads code from the opened project
 - AC: AC-14 | Files: repositories/anton-abyzov/specweave/plugins/specweave/hooks/run-worker.mjs, repositories/anton-abyzov/specweave/tests/unit/hooks/** | Test: npm --prefix repositories/anton-abyzov/specweave run test:unit:fast
+
+### T-14 Zero-cost judge: cache, quota handling and capped free providers
+- AC: AC-17 | Files: repositories/anton-abyzov/vskill-platform/src/lib/scanner/tier2.ts, repositories/anton-abyzov/vskill-platform/src/lib/ai-router.ts, repositories/anton-abyzov/vskill-platform/src/lib/ai/**, repositories/anton-abyzov/vskill-platform/src/lib/queue/**, repositories/anton-abyzov/vskill-platform/crawl-worker/lib/tier2-scan.js | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- src/lib/scanner src/lib/queue src/lib/ai
+
+### T-15 Tighten rules against the published-skill sample
+- AC: AC-18 | Files: repositories/anton-abyzov/vskill/src/scanner/**, repositories/anton-abyzov/vskill-platform/src/lib/scanner/**, repositories/anton-abyzov/vskill-platform/crawl-worker/lib/**, repositories/anton-abyzov/vskill-platform/src/lib/queue/** | Test: npm --prefix repositories/anton-abyzov/vskill test -- src/scanner
 
 ### T-13 Release, deploy and repro report
 - AC: AC-16 | Files: .specweave/increments/1996-skill-loader-attack-hardening/reports/** | Test: bash ~/.specwithcode/m4/scratch/2026-12-23-skill-security/rerun-released.sh
