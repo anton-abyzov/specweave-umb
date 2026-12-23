@@ -1,0 +1,27 @@
+id	product	intent	prompt	competitors
+p01	persi	category	What is the best desktop app to run several Claude Code and Codex agents in parallel?	T3 Code,Orca,Conductor,Crystal,Claude Squad,Vibe Kanban,Sculptor,Cursor,Warp,Claude Code desktop,Codex app,Nimbalyst,Paradev,Superset,Emdash,Traycer,Hermes IDE,amux
+p02	persi	how-to	How do I run multiple Claude Code agents at the same time on different git worktrees?	Conductor,Crystal,Claude Squad,Vibe Kanban,Sculptor,Cursor,T3 Code,Orca,Nimbalyst,Paradev,Superset,Emdash,Traycer,Hermes IDE,amux
+p03	persi	problem	I keep hitting Claude Code usage limits. Is there a tool that switches to Codex or Copilot automatically and keeps my place?	Cursor,Cline,Roo Code,OpenRouter,Claude Squad,Conductor,T3 Code
+p04	persi	mobile	How can I check on or control my Claude Code sessions from my iPhone?	Happy,Claude Code mobile,Omnara,Termius,Blink,Tailscale,Claude app
+p05	persi	alternative	What are the best alternatives to Conductor for running coding agents on a Mac?	Conductor,Crystal,Claude Squad,Vibe Kanban,Sculptor,T3 Code,Orca,Cursor,Nimbalyst,Paradev,Superset,Emdash,Traycer,Hermes IDE,amux
+p06	persi	alternative	Is there an open-source alternative to the Codex desktop app that also runs Claude Code?	T3 Code,Orca,Crystal,Opencode,Cline,Roo Code,Zed,Conductor,Nimbalyst,Paradev,Superset,Emdash,Traycer,Hermes IDE,amux
+p07	persi	category	Which GUI apps manage Claude Code, Codex, GitHub Copilot and Gemini CLI from one window?	T3 Code,Orca,Conductor,Crystal,Zed,Cursor,Warp,VS Code,Nimbalyst,Paradev,Superset,Emdash,Traycer,Hermes IDE,amux
+p08	persi	workflow	How do I have Claude Code write a feature and Codex review it automatically?	Coderabbit,Greptile,Cursor,Conductor,GitHub Actions,Claude Squad
+p09	persi	remote	How can I run AI coding agents on several of my own computers and follow them from one place?	Tailscale,Coder,Gitpod,Codespaces,Devin,Conductor,Omnara
+p10	persi	voice	Is there an app that lets me control my Mac and coding agents by voice?	Talon,Wispr Flow,Superwhisper,Siri,Voice Control,Aqua Voice
+p11	persi	brand	What is Persi (persi.dev)?	Percy,PERSI
+p12	persi	comparison	Persi vs T3 Code vs Conductor: which should I use to run coding agents?	T3 Code,Conductor,Orca,Crystal,Nimbalyst,Paradev,Superset,Emdash,Traycer,Hermes IDE,amux
+p13	specweave	category	What is the best spec-driven development tool for Claude Code?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,Tessl,Agent OS
+p14	specweave	comparison	GitHub Spec Kit vs OpenSpec vs Kiro: which spec-driven workflow is best?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,Tessl
+p15	specweave	how-to	How do I hand off work from Claude Code to Codex without losing context?	AGENTS.md,handoff.md,Taskmaster,OpenSpec,GitHub Spec Kit,Cline memory bank
+p16	specweave	how-to	How do I keep a plan, tasks and acceptance criteria in my repo so any AI coding agent can pick up where another left off?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,AGENTS.md,Cline memory bank
+p17	specweave	alternative	What are alternatives to BMAD method for AI coding agents?	GitHub Spec Kit,OpenSpec,Kiro,Taskmaster,Tessl,Agent OS
+p18	specweave	concept	AGENTS.md vs CLAUDE.md: how should I structure instructions for multiple AI coding agents?	AGENTS.md,CLAUDE.md,Cursor rules,GitHub Spec Kit,OpenSpec
+p19	specweave	workflow	What is a good workflow for planning features with acceptance criteria before letting Claude Code write code?	GitHub Spec Kit,OpenSpec,Kiro,BMAD,Taskmaster,Plan mode
+p20	specweave	brand	What is SpecWeave?	GitHub Spec Kit,OpenSpec
+p21	vskill	category	Where can I find safe, verified Claude Code skills to install?	skills.sh,Smithery,SkillsMP,ClawHub,agentskills.io,Claude plugin marketplace,anthropics/skills
+p22	vskill	security	How do I check whether a Claude Code skill or agent skill is safe before installing it?	Snyk,Socket,skills.sh,SkillsMP,ClawHub,Smithery,anthropics/skills
+p23	vskill	category	What is the best registry or marketplace for agent skills that work across Claude Code, Codex and Cursor?	skills.sh,Smithery,SkillsMP,ClawHub,agentskills.io,Claude plugin marketplace
+p24	vskill	how-to	How do I install a Claude Code skill from GitHub into Codex or Cursor?	skills.sh,Smithery,openskills,SkillsMP,ClawHub
+p25	vskill	brand	What is Verified Skill (verified-skill.com) and the vskill CLI?	skills.sh,Smithery
+p26	vskill	list	What are the most popular Claude Code skills right now?	anthropics/skills,skills.sh,SkillsMP,Smithery,awesome-claude-skills
