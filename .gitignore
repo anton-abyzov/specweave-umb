@@ -245,3 +245,7 @@ ENTERPRISE-PRIVATE-SKILLS-TEST-REPORT.md
 .specweave/artifacts/
 .specweave/design/
 skills/system/
+
+# Machine-only files: SpecWeave credentials and verify result caches (2002)
+.specweave/project/credentials.json
+/[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*[0-9a-f].json
