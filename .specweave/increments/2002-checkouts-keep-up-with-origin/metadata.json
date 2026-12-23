@@ -1,16 +1,17 @@
 {
   "id": "2002-checkouts-keep-up-with-origin",
   "uuid": "233dda75-4cff-439d-9762-9f51da52ede5",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-23T19:33:09.096Z",
-  "updated": "2026-12-23T19:33:09.096Z",
-  "lastActivity": "2026-12-23T19:33:09.096Z",
+  "updated": "2026-12-23T19:58:41.939Z",
+  "lastActivity": "2026-12-23T19:58:41.939Z",
   "title": "Machine checkouts keep up with origin by themselves, and the machine menu says what really differs",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
+    "repositories/anton-abyzov/specweave",
     "repositories/anton-abyzov/specwithcode"
   ]
 }
