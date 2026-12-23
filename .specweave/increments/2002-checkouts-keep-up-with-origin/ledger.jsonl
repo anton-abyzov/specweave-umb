@@ -16,3 +16,6 @@
 {"t":"T-07","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:58:41.376Z","evidence":"verification copy at 9d7d48e4e8: 5 metadata test files pass\nHEAD 1f0ca444a6","link":"https://github.com/anton-abyzov/specweave/pull/2396","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:58:41.938Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:58:41.939Z","evidence":"git check-ignore -q .specweave/project/credentials.json && git check-ignore -q 7c26eff7f179c10eafa01c9702430c82366cc958.json → exit 0\nlog: .specweave/increments/2002-checkouts-keep-up-with-origin/reports/task-T-08.txt\nHEAD 1f0ca444a6","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T20:08:21.636Z","note":"review by gemini-4-neon (google) at 56982f222d0a: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T20:08:22.072Z","note":"review by gemini-4-neon (google) at dd2cf5be3c01: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T20:26:03.463Z","note":"review by gemini-4-neon (google) at 6c318e1d3db6: ship · reports/reviews/review-gemini-4-neon-3.md"}
