@@ -6,7 +6,7 @@ On a Windows machine (photo `IMG_1175.HEIC`, December 23, 2026) the coordinator'
 
 Cause, in two links:
 
-1. The coordinator really is on a fallback. The Codex account is out of room until December 26, so the usage pre-switch moved idle coordinator threads off the saved GPT-6.3-Astra to Fable 5.2. M4's own data shows the same state for two projects (`limitPreswitchFrom` on the coordinator thread names `codex` / `gpt-6.3-astra` with `resetAt` 2026-12-26T23:36:40Z, thread selection `claudeAgent` / `claude-fable-5-2`). The saved pick is never rewritten by a fallback, by design.
+1. The coordinator really is on a fallback. Codex neared its usage limit (its window resets December 26), so the usage pre-switch moved idle coordinator threads off the saved GPT-6.3-Astra to Fable 5.2. M4's own data shows the same state for two projects (`limitPreswitchFrom` on the coordinator thread names `codex` / `gpt-6.3-astra` with `resetAt` 2026-12-26T23:36:40Z, thread selection `claudeAgent` / `claude-fable-5-2`). The saved pick is never rewritten by a fallback, by design.
 2. The two surfaces read different values and the popover does not say so. The chip shows what runs now (`shown = running?.value ?? value`, `CoordinatorModelPicker.tsx:172`). The popover gets `coordinator={value ?? current}`, the saved pick (`:528`). The explanation ("Running on a fallback": now, meant for, why, the way back) exists as `stateHeader`, but since PR #152 (November 12, increment 1284) the popover is the picker's front view and `ProviderModelPicker` renders the header only in the model list, one click deeper (`ProviderModelPicker.tsx:763-781`).
 
 Related gaps found in the audit:
