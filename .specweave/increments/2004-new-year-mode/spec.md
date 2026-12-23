@@ -12,7 +12,7 @@ Out: native iOS and Android apps, which do not run mods (phones get the scene in
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `new-year` ships as a starter mod with no permissions. Approving it shows the scene in every window of that host; turning it off removes every part of it at once.
+- [ ] AC-01: `new-year` ships as a starter mod with no permissions. Approving it shows the scene in that window at once and in the host's other open windows when they next come to the front; turning it off removes every part of it the same way.
 - [ ] AC-02: `$.ui.scene` accepts only scene names the app knows. A mod supplies no artwork, style or color, and an unknown name draws nothing. A mod that calls it on an older app still runs.
 - [ ] AC-03: The Persi mark wears a Santa hat, the page has falling snow, and the input of a coordinator chat has settled snow and warm lights. Ordinary chats keep a plain input. Text stays readable in light and dark.
 - [ ] AC-04: The scene never takes a click, a focus stop, a scroll or a screen reader's attention, and never changes the layout: the input, the sidebar and the brand keep their exact sizes.
@@ -25,7 +25,7 @@ Out: native iOS and Android apps, which do not run mods (phones get the scene in
 
 **Mods API.** `ui.scene` joins `ui.status` as a drawing call that needs no permission. `protocol.ts` checks the name against a fixed list, `modsStore.ts` keeps it per mod and drops it with everything else in `detach`, and `sandbox.ts` exposes `$.ui.scene(name)`; `undefined` clears it.
 
-**Scene.** `apps/web/src/mods/scenes/` holds the season dates, the motion decision and the drawing. Snow is a few tiled layers moved by CSS transforms on the compositor. The motion decision reads reduced motion, cores and memory, then samples frame times briefly once the snow runs and steps down when they are poor.
+**Scene.** `apps/web/src/mods/scenes/` holds the season dates, the motion decision and the drawing. Snow is at most 72 small elements (28 on a phone or modest machine) moved only by CSS transforms, with no script per frame. The motion decision reads reduced motion, cores and memory, then samples frame times briefly once the snow runs and steps down when they are poor.
 
 **Season.** The dates live in the app (`season.ts`), not in the mod: an edited mod is paused until a person approves it again, so a date inside the mod could not be extended quietly.
 
