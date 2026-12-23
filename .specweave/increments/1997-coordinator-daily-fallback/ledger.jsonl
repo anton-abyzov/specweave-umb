@@ -2,3 +2,4 @@
 {"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:06:53.561Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:06:53.563Z","note":"session 978b17f7-7838-4a9b-9467-60ec0364bd87","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:06:53.564Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:06:58.026Z","evidence":"Merged in anton-abyzov/persi PR 1966 as 7d4e99500; 44 test files, 725 tests passed in the checks copy at 065dcc0315f6; CI 21 checks green at 7973ab54dca7\nHEAD 3ea99dfd1a","model":"claude-fable-5-2[1m]"}
