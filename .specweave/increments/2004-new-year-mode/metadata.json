@@ -1,13 +1,19 @@
 {
   "id": "2004-new-year-mode",
   "uuid": "33c926f8-06fb-484b-a2b5-cd5c8c08cb25",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "kind": "feature",
   "priority": "P1",
   "created": "2026-12-23T21:18:59.910Z",
-  "updated": "2026-12-23T21:18:59.910Z",
-  "lastActivity": "2026-12-23T21:18:59.910Z",
+  "updated": "2026-12-23T23:06:01.863Z",
+  "lastActivity": "2026-12-23T23:06:01.863Z",
   "title": "New Year mode as a Persi mod",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-23T23:06:01.860Z",
+  "approvedAt": "2026-12-23T23:06:01.863Z"
 }
