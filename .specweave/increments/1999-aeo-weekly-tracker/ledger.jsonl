@@ -6,3 +6,7 @@
 {"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:06:26.639Z","evidence":"test -s .specweave/increments/1999-aeo-weekly-tracker/reports/aeo-baseline-2026-12-23.md → exit 0\nlog: .specweave/increments/1999-aeo-weekly-tracker/reports/task-T-02.txt\nHEAD 45cd913e21","model":"claude-opus-5-5[1m]"}
 {"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:06:29.449Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:06:29.450Z","evidence":"grep -q 'Weekly routine' scripts/aeo/README.md → exit 0\nlog: .specweave/increments/1999-aeo-weekly-tracker/reports/task-T-03.txt\nHEAD 45cd913e21","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T19:13:08.867Z","note":"review by gemini-4-neon (google) at 723365aaebe1: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T19:30:14.562Z","note":"review by gemini-4-neon (google) at 9f570427ace1: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:30:54.832Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:30:54.834Z","status":"completed","model":"claude-opus-5-5[1m]"}
