@@ -1,16 +1,19 @@
 {
   "id": "2006-claude-fast-mode-everywhere",
   "uuid": "7bd9d738-dc02-44f7-846a-4ee44d6acde1",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-23T21:39:40.907Z",
-  "updated": "2026-12-23T23:17:08.576Z",
-  "lastActivity": "2026-12-23T23:17:08.576Z",
+  "updated": "2026-12-23T23:18:35.786Z",
+  "lastActivity": "2026-12-23T23:18:35.786Z",
   "title": "Fast mode offered wherever Claude supports it, with honest billing",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-23T23:18:35.784Z",
+  "approvedAt": "2026-12-23T23:18:35.786Z"
 }
