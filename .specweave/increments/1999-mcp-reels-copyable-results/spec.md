@@ -62,7 +62,7 @@ Risks: a run may not give a clean result, in which case the claim changes and th
 - AC: AC-02, AC-03, AC-04 | Files: [.specweave/increments/1999-mcp-reels-copyable-results/reports/films/r3/] | Test: [reports/films/qa.py r3]
 
 ### T-06 Independent review and fixes
-- AC: AC-07 | Files: [.specweave/increments/1999-mcp-reels-copyable-results/reports/review.md] | Test: [no open blocking finding]
+- AC: AC-07 | Files: [.specweave/increments/1999-mcp-reels-copyable-results/reports/findings-log.md] | Test: [no open blocking finding]
 
 ### T-07 Packages and handoff to the publisher
 - AC: AC-05, AC-06 | Files: [.specweave/increments/1999-mcp-reels-copyable-results/reports/packages/] | Test: [checksums match and the publisher thread acknowledged each package]
