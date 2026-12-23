@@ -8,5 +8,9 @@
   "updated": "2026-12-23T19:33:09.096Z",
   "lastActivity": "2026-12-23T19:33:09.096Z",
   "title": "Machine checkouts keep up with origin by themselves, and the machine menu says what really differs",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
