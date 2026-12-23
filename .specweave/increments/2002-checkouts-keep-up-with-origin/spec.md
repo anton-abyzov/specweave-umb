@@ -29,7 +29,7 @@ Out: `projectSync.relate` and the per-repository popover of 1435 (AC-04, AC-07);
 - [ ] AC-06: When either side's scan was limited, the chip reads "Only the project folder was checked" in the warning tone, with or without differences. Warning tone is used only for that; "Could not compare" stays muted as before.
 - [ ] AC-07: With the setting on, the server fetches each project's repositories on a schedule and fast-forwards a checkout only when all hold: on origin's default branch, behind with no commits of its own, no uncommitted or untracked files, no running thread in it, and every guard of Sync's fast-forward passes. Everything else is fetched only. Tests cover each refusal with real Git repositories.
 - [ ] AC-08: The job never runs two rounds at once, holds the project's Sync lock, skips personal projects and projects without a folder, survives a failing repository or project, and writes one log line per moved checkout.
-- [ ] AC-09: The setting "Keep checkouts up to date" is in Settings > Projects > Source Control, for a machine and per project. With it off nothing is fetched or moved by the job. The server refuses nothing else differently.
+- [ ] AC-09: The setting "Keep checkouts up to date" is in Settings > Projects > Source Control, for a machine and per project. It is on by default. With it off nothing is fetched or moved by the job. The server refuses nothing else differently.
 - [ ] AC-10: `MetadataManager.read` leaves a file that only lacks schema defaults (`externalLinks`, `priority`) byte-identical, also through `getAll`; every write ends the file with a newline. A legacy file is still repaired on disk once (the lifecycle e2e depends on it).
 - [ ] AC-11: The umbrella ignores `.specweave/project/credentials.json` and root-level `<40 hex>.json` verify caches.
 - [ ] AC-12: New phrases exist in all eight catalogs; `docs/user/moving-a-project.md` and `docs/user/add-a-machine.md` describe the job and the chip; the comment in `automaticPullSafety.ts` names the new rule.
@@ -55,7 +55,7 @@ Risks: Sync's dialog now lists and moves nested repositories (1435 D-02). A thre
 ## Decisions
 
 ### Asked
-- D-01 Default of "Keep checkouts up to date" (reverses 1604 D-01) → asked on a card December 23, 2026; until answered the default is off.
+- D-01 Default of "Keep checkouts up to date" (reverses 1204 and 1604 D-01) → on by default, with the per-machine and per-project switch ("Yes, go ahead and keep it on", Anton, December 23, 2026).
 
 ### Defaulted (change any before sw-do)
 - D-02 A machine's own uncommitted files do not count against other machines (1435 D-05) → yes (reversible).
