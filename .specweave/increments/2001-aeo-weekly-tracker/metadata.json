@@ -1,5 +1,5 @@
 {
-  "id": "1999-aeo-weekly-tracker",
+  "id": "2001-aeo-weekly-tracker",
   "uuid": "125f1d40-316f-4426-a926-d3ab2c46ed5d",
   "status": "completed",
   "type": "feature",
@@ -11,5 +11,8 @@
   "project": "specweave-umb",
   "externalLinks": {},
   "readyForReviewAt": "2026-12-23T19:30:54.832Z",
-  "approvedAt": "2026-12-23T19:30:54.834Z"
+  "approvedAt": "2026-12-23T19:30:54.834Z",
+  "previousIds": [
+    "1999-aeo-weekly-tracker"
+  ]
 }

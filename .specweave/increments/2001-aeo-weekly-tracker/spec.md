@@ -35,7 +35,7 @@ In: a prompt set for the three products, a script that asks each prompt to the a
 - AC: AC-01, AC-02 | Files: scripts/aeo/prompts.tsv, scripts/aeo/aeo-track.py, scripts/aeo/README.md | Test: python3 scripts/aeo/aeo-track.py --self-test
 
 ### T-02 Baseline run
-- AC: AC-03 | Files: .specweave/increments/1999-aeo-weekly-tracker/reports/aeo-baseline-2026-12-23.md | Test: test -s .specweave/increments/1999-aeo-weekly-tracker/reports/aeo-baseline-2026-12-23.md
+- AC: AC-03 | Files: .specweave/increments/2001-aeo-weekly-tracker/reports/aeo-baseline-2026-12-23.md | Test: test -s .specweave/increments/2001-aeo-weekly-tracker/reports/aeo-baseline-2026-12-23.md
 
 ### T-03 Weekly routine
 - AC: AC-04 | Files: scripts/aeo/README.md | Test: grep -q "Weekly routine" scripts/aeo/README.md
