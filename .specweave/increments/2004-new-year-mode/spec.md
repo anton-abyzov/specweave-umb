@@ -12,14 +12,14 @@ Out: native iOS and Android apps, which do not run mods (phones get the scene in
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `new-year` ships as a starter mod with no permissions. Approving it shows the scene in that window at once and in the host's other open windows when they next come to the front; turning it off removes every part of it the same way.
-- [ ] AC-02: `$.ui.scene` accepts only scene names the app knows. A mod supplies no artwork, style or color, and an unknown name draws nothing. A mod that calls it on an older app still runs.
-- [ ] AC-03: The Persi mark wears a Santa hat, the page has falling snow, and the input of a coordinator chat has settled snow and warm lights. Ordinary chats keep a plain input. Text stays readable in light and dark.
-- [ ] AC-04: The scene never takes a click, a focus stop, a scroll or a screen reader's attention, and never changes the layout: the input, the sidebar and the brand keep their exact sizes.
-- [ ] AC-05: Snow runs without per-frame JavaScript. It pauses in a hidden window, is still under reduced motion, is lighter on a modest machine, and stops falling when the window cannot keep up. The hat and the settled snow stay.
-- [ ] AC-06: During the season the sidebar suggests the mode once, with "Turn on" and a dismiss that is remembered. It never appears after the mod was turned on, turned off or dismissed, nor to a window that may not approve mods.
-- [ ] AC-07: The scene and the suggestion end after January 8, 2027 local time, also in a window left open. One line in one file extends the season, and extending it does not ask anyone to approve the mod again.
-- [ ] AC-08: Headless pictures show desktop, tablet and phone widths in light and dark, and the existing mod, brand and composer checks still pass.
+- [x] AC-01: `new-year` ships as a starter mod with no permissions. Approving it shows the scene in that window at once and in the host's other open windows when they next come to the front; turning it off removes every part of it the same way.
+- [x] AC-02: `$.ui.scene` accepts only scene names the app knows. A mod supplies no artwork, style or color, and an unknown name draws nothing. A mod that calls it on an older app still runs.
+- [x] AC-03: The Persi mark wears a Santa hat, the page has falling snow, and the input of a coordinator chat has settled snow and warm lights. Ordinary chats keep a plain input. Text stays readable in light and dark.
+- [x] AC-04: The scene never takes a click, a focus stop, a scroll or a screen reader's attention, and never changes the layout: the input, the sidebar and the brand keep their exact sizes.
+- [x] AC-05: Snow runs without per-frame JavaScript. It pauses in a hidden window, is still under reduced motion, is lighter on a modest machine, and stops falling when the window cannot keep up. The hat and the settled snow stay.
+- [x] AC-06: During the season the sidebar suggests the mode once, with "Turn on" and a dismiss that is remembered. It never appears after the mod was turned on, turned off or dismissed, nor to a window that may not approve mods.
+- [x] AC-07: The scene and the suggestion end after January 8, 2027 local time, also in a window left open. One line in one file extends the season, and extending it does not ask anyone to approve the mod again.
+- [x] AC-08: Headless pictures show desktop, tablet and phone widths in light and dark, and the existing mod, brand and composer checks still pass.
 
 ## Approach
 
