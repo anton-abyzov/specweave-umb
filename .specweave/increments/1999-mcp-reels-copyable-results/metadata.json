@@ -1,12 +1,15 @@
 {
   "id": "1999-mcp-reels-copyable-results",
   "uuid": "ec68e2f6-0798-4583-bc96-aff16bfc3342",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-23T19:00:14.320Z",
-  "updated": "2026-12-23T20:25:54.666Z",
-  "lastActivity": "2026-12-23T20:25:54.666Z",
+  "updated": "2026-12-23T21:50:05.801Z",
+  "lastActivity": "2026-12-23T21:50:05.801Z",
   "title": "MCP reels: one result you can copy",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-23T21:50:05.789Z",
+  "approvedAt": "2026-12-23T21:50:05.801Z"
 }

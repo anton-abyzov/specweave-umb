@@ -1,0 +1,13 @@
+{
+  "id": "2006-claude-fast-mode-everywhere",
+  "uuid": "7bd9d738-dc02-44f7-846a-4ee44d6acde1",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-23T21:39:40.907Z",
+  "updated": "2026-12-23T21:39:40.907Z",
+  "lastActivity": "2026-12-23T21:39:40.907Z",
+  "title": "Fast mode offered wherever Claude supports it, with honest billing",
+  "project": "specweave-umb",
+  "kind": "feature"
+}
