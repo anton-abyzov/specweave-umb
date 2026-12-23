@@ -27,7 +27,7 @@ Out: publishing or scheduling (thread `mcp:7bc3d7a5-24b6-4714-abcf-c5360e860088`
 3. Compose in HTML with deterministic frame rendering, using the 1584 narration factory for voice timing. Each film follows its reference's structure and pacing with an original script and original shots.
 4. Send each film as soon as it passes, without waiting for the series.
 
-Order: R1 a floor plan becomes a 3D room through Blender MCP; R2 a browser server finds and fixes a phone layout bug; R3 one server plugs into Claude Code, Codex and Gemini.
+Order: R1 a floor plan becomes a 3D room through Blender MCP; R2 a browser server finds and fixes a phone layout bug; R3 a measured answer to "MCP is dying": 91 tools loaded up front against tool search. R3 replaced "one server, every agent" after the overlap map scored that idea 8 of 12 against published posts.
 
 Rejected: five more "what is MCP" explainers (already published), a talking-head avatar (no new face recordings), redrawn product screens.
 
@@ -58,7 +58,7 @@ Risks: a run may not give a clean result, in which case the claim changes and th
 ### T-04 R2 phone layout bug, English and Russian
 - AC: AC-02, AC-03, AC-04 | Files: [.specweave/increments/1999-mcp-reels-copyable-results/reports/films/r2/] | Test: [reports/films/qa.py r2]
 
-### T-05 R3 one server, every agent, English and Russian
+### T-05 R3 is MCP dying, measured, English and Russian
 - AC: AC-02, AC-03, AC-04 | Files: [.specweave/increments/1999-mcp-reels-copyable-results/reports/films/r3/] | Test: [reports/films/qa.py r3]
 
 ### T-06 Independent review and fixes
