@@ -1,0 +1,12 @@
+{
+  "id": "2005-account-switcher",
+  "uuid": "bc0183a5-31c5-495f-ade8-fe807722c91b",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-23T21:34:25.104Z",
+  "updated": "2026-12-23T21:34:25.104Z",
+  "lastActivity": "2026-12-23T21:34:25.104Z",
+  "title": "Account switcher and usage by account",
+  "project": "specweave-umb"
+}
