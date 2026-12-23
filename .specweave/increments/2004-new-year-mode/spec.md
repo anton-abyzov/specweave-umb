@@ -36,6 +36,7 @@ Out: native iOS and Android apps, which do not run mods (phones get the scene in
 ## Decisions
 
 - Suggested, not switched on by itself. Mods run only after a person approves them, and that rule stays.
+- A coordinator is reached through the project page and through a chat, and each has its own input. Both are decorated.
 - Snow and lights on the input appear in coordinator chats only, as asked.
 
 ## Tasks
@@ -44,7 +45,7 @@ Out: native iOS and Android apps, which do not run mods (phones get the scene in
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/mods/protocol.ts, repositories/anton-abyzov/specwithcode/apps/web/src/mods/protocol.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/mods/sandbox.ts, repositories/anton-abyzov/specwithcode/apps/web/src/mods/modsStore.ts, repositories/anton-abyzov/specwithcode/apps/web/src/mods/ModsHost.tsx, repositories/anton-abyzov/specwithcode/docs/studio/mods.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/mods
 
 ### T-02 Winter scene
-- AC: AC-03, AC-04, AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/mods/scenes/, repositories/anton-abyzov/specwithcode/apps/web/src/components/sidebar/SidebarChrome.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/routes/__root.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/mods/scenes apps/web/src/components/sidebar/SidebarChrome.brand.test.tsx
+- AC: AC-03, AC-04, AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/mods/scenes/, repositories/anton-abyzov/specwithcode/apps/web/src/components/sidebar/SidebarChrome.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ChatComposer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorComposer.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/mods/scenes apps/web/src/components/sidebar/SidebarChrome.brand.test.tsx
 
 ### T-03 Starter mod and suggestion
 - AC: AC-01, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/examples/mods/new-year/, repositories/anton-abyzov/specwithcode/scripts/studio-mods/, repositories/anton-abyzov/specwithcode/apps/server/src/mods/starters.json, repositories/anton-abyzov/specwithcode/apps/server/src/mods/StudioMods.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StarterMods.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/mods/StudioMods.test.ts apps/web/src/i18n/i18n.test.ts
