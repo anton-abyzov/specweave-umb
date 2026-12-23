@@ -16,3 +16,6 @@
 {"t":"T-06","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:56:13.898Z","evidence":"persi-site 5102f01: llms.txt and sitemap carry 6 new URLs; check-links 299 ok; 143 external links 200 (reports/external-links.md)\nHEAD e34e85cace","link":"https://github.com/anton-abyzov/persi-site/pull/67","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:56:14.397Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:56:14.964Z","evidence":"Review verdict ship at b9b3361 (reports/reviews/review-gemini-4-neon-2.md); PR 67 and 68 merged; deployed 8b91cb1; IndexNow 200 for 162 URLs; reports/live-check.md\nHEAD e34e85cace","link":"https://github.com/anton-abyzov/persi-site/pull/67","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:58:05.545Z","note":"review by gemini-4-neon (google) at b9b3361bd2b8: ship · reports/reviews/review-gemini-4-neon-3.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:58:06.248Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-23T19:58:06.250Z","status":"completed","model":"claude-fable-5-2[1m]"}
