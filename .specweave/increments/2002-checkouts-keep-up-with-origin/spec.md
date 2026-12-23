@@ -30,7 +30,7 @@ Out: `projectSync.relate` and the per-repository popover of 1435 (AC-04, AC-07);
 - [ ] AC-07: With the setting on, the server fetches each project's repositories on a schedule and fast-forwards a checkout only when all hold: on origin's default branch, behind with no commits of its own, no uncommitted or untracked files, no running thread in it, and every guard of Sync's fast-forward passes. Everything else is fetched only. Tests cover each refusal with real Git repositories.
 - [ ] AC-08: The job never runs two rounds at once, holds the project's Sync lock, skips personal projects and projects without a folder, survives a failing repository or project, and writes one log line per moved checkout.
 - [ ] AC-09: The setting "Keep checkouts up to date" is in Settings > Projects > Source Control, for a machine and per project. With it off nothing is fetched or moved by the job. The server refuses nothing else differently.
-- [ ] AC-10: `MetadataManager.read` no longer writes the file when only schema defaults were filled in; a write that happens for a real change keeps the trailing newline. `specweave status` on a clean checkout leaves `git status` clean.
+- [ ] AC-10: `MetadataManager.read` leaves a file that only lacks schema defaults (`externalLinks`, `priority`) byte-identical, also through `getAll`; every write ends the file with a newline. A legacy file is still repaired on disk once (the lifecycle e2e depends on it).
 - [ ] AC-11: The umbrella ignores `.specweave/project/credentials.json` and root-level `<40 hex>.json` verify caches.
 - [ ] AC-12: New phrases exist in all eight catalogs; `docs/user/moving-a-project.md` and `docs/user/add-a-machine.md` describe the job and the chip; the comment in `automaticPullSafety.ts` names the new rule.
 
@@ -46,7 +46,7 @@ Out: `projectSync.relate` and the per-repository popover of 1435 (AC-04, AC-07);
 
 **Why this reverses 1204 and 1604 D-01.** 1204's reason was that Git has no merge that pins the checked-out ref; Sync's guarded move (1390) answers that with a ref transaction held while `read-tree -m -u` runs. What remains is that a clean checkout may be in use by a terminal or IDE the app cannot see. `read-tree -m -u` refuses to write over a file that changed, so no edit is lost; the residual risk is files changing under a running build. The setting is the answer to that, and its default is D-01.
 
-**SpecWeave.** `MetadataManager.read` returns the corrected object without persisting; `write` ends the file with a newline.
+**SpecWeave.** `develop` already keeps the two defaults in memory (the installed 3.2.10 does not, so the fix reaches machines with the next SpecWeave release). This increment pins that with a byte-for-byte test and makes `write` end the file with a newline.
 
 Rejected: skipping only `.claude/skills` in the handoff walk (most links are inside the clones, and the size limit fails anyway); a `git pull` or merge (can leave a half-merged tree); comparing machines by ahead and behind against origin alone (each machine's refs are as old as its last fetch); fast-forwarding any branch that has an upstream (a feature branch belongs to its thread).
 
