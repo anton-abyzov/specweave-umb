@@ -1,15 +1,18 @@
 {
   "id": "1997-coordinator-daily-fallback",
   "uuid": "a0685eb8-1de5-43ec-a919-dc068d886c8f",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-23T15:42:17.243Z",
-  "updated": "2026-12-23T19:07:13.435Z",
-  "lastActivity": "2026-12-23T19:07:13.435Z",
+  "updated": "2026-12-23T19:08:00.245Z",
+  "lastActivity": "2026-12-23T19:08:00.245Z",
   "title": "Coordinators fall back along Daily, never onto Complex-only models",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-23T19:08:00.243Z",
+  "approvedAt": "2026-12-23T19:08:00.245Z"
 }
