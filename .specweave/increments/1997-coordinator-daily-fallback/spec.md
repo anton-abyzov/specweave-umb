@@ -22,7 +22,7 @@ Out: holding a model the provider refuses (data policy) and moving on; a way bac
 ## Acceptance Criteria
 
 - [ ] AC-01: With the owner's tracks (Complex: Astra, Fable 5.2, Gemini 4 Neon, Opus 5.5; Daily: Opus 5.5, Astra, Gemini 4 Neon, Muse Wonder Full) and a coordinator on a full Codex GPT-6.3 Astra, the resolver's coordinator mode returns Claude Code Opus 5.5, not Grok Build Astra and not Fable 5.2. With Opus 5.5 out everywhere it returns Astra on another source with room, then the next Daily entry.
-- [ ] AC-02: In coordinator mode the resolver never returns a model that is on the Complex track and not on Daily, on any source, in Tracks mode or single-model mode, including when every Daily entry is out (it returns null instead).
+- [ ] AC-02: In coordinator mode the resolver never returns a model that is on the Complex track and not on Daily, on any source, on a Tracks project, including when every Daily entry is out (it returns null instead). A project in single-model mode keeps the order its person wrote (D-07).
 - [ ] AC-03: Without coordinator mode every result is unchanged: the existing resolver tests pass untouched.
 - [ ] AC-04: The pre-turn selection moves a coordinator that sits on a Complex-only model that is not its saved model to the first Daily entry with room while the saved model is still full. With no Daily entry available it stays where it is. A coordinator on a Daily fallback stays as before.
 - [ ] AC-05: A coordinator saved on a Complex-only model (the owner picked Fable 5.2) still runs on it while it has room, and falls back along Daily when it is full.
@@ -50,6 +50,8 @@ Out: holding a model the provider refuses (data policy) and moving on; a way bac
 - D-04: The ceiling exempts the coordinator's saved model, so a person's own pick of Fable 5.2 keeps working (reversible).
 - D-05: A person-written fallback list in single-model mode is left as written; the ceiling applies to chains derived from the tracks (reversible).
 - D-06: Refusal holds and the saved-model-only way back are a follow-up increment (reversible).
+- D-07: Coordinator mode applies on Tracks projects only. In single-model mode the tracks are the person's ranked fallback list, and existing tests keep a coordinator on a named fallback there (`providerFallback.test.ts`, "ranked model lanes"); the owner's projects all run Tracks (reversible).
+- D-08: The server carries the flag on the per-thread limit rule (`threadLimitRule`, `ProviderFallbackRule.coordinatorThread`) instead of a parameter on each sweep step, because the sweep re-plans on a fresh thread read under the settings lock (reversible).
 ### Open
 - none
 
