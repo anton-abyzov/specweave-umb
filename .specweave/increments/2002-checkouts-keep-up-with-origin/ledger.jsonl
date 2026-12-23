@@ -19,3 +19,6 @@
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T20:08:21.636Z","note":"review by gemini-4-neon (google) at 56982f222d0a: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T20:08:22.072Z","note":"review by gemini-4-neon (google) at dd2cf5be3c01: ship · reports/reviews/review-gemini-4-neon-2.md"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T20:26:03.463Z","note":"review by gemini-4-neon (google) at 6c318e1d3db6: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-23T20:39:59.186Z","note":"review by gemini-4-neon (google) at 6c318e1d3db6: ship · reports/reviews/review-gemini-4-neon-4.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-23T20:40:00.236Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-23T20:40:00.238Z","status":"completed","model":"claude-fable-5-2[1m]"}
