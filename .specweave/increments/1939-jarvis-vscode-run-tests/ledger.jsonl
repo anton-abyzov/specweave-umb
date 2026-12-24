@@ -17,3 +17,6 @@
 {"t":"T-07","e":"block","by":"claude@antonm5axproled","at":"2026-12-18T09:49:12.343Z","note":"The M5 screen was locked all night, so the live block has not run; see reports/live.md.","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T11:37:19.508Z","note":"review by gemini-4-neon (google) at e904dcafa99f: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T11:51:28.600Z","note":"review by gemini-4-neon (google) at 926ab60f89dd: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-24T15:05:47.522Z","note":"session 01a2a893-bd1a-7c61-bba2-f1c3f3fba336"}
+{"t":"T-09","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-24T15:05:47.523Z","line":"Reproducing the VS Code window read failure offline"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-24T15:06:23.118Z","note":"T-07, AC-11, December 18, 2026: M5 live05 passed the owner gate with helper 926ab60f but all 12 rows reported an unreadable VS Code window. No keys, file changes or model calls. See reports/live.md. M5 retains the rerun after T-09."}
