@@ -11,5 +11,8 @@
   "project": "specweave-umb",
   "externalLinks": {},
   "readyForReviewAt": "2026-12-11T16:47:12.257Z",
-  "approvedAt": "2026-12-11T16:47:12.258Z"
+  "approvedAt": "2026-12-11T16:47:12.258Z",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
