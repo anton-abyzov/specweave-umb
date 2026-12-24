@@ -8,5 +8,6 @@
   "updated": "2026-12-24T05:57:04.682Z",
   "lastActivity": "2026-12-24T05:57:04.682Z",
   "title": "Shared Desktop hosting on Linux: see, control and unlock a Linux machine from another device",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
