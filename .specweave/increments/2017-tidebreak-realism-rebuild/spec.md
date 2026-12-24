@@ -30,6 +30,8 @@ Engine: TypeScript, Vite, three.js 0.188 with WebGPU and TSL shaders (WebGL2 fal
 
 Structure: one shared context, one typed contract file, one folder per system. Every system starts as a working stub, so each lane can run the whole game from the first hour and only edits its own folder.
 
+Order: first one finished waterfront block (Coral Strip with its pier, a boat, a car, a lead and an officer) that is convincing in motion, then the other districts. People models and movement share one skeleton file and are accepted together on the rendered character. Vehicle models ship a measured manifest that physics reads.
+
 Co-op: each player's browser owns its body and the vehicle it drives. One browser (the host) runs traffic, crowd, police and the mission. A small room server relays state, keeps earned credits and picks a new host when one leaves. The same room code runs in Node and in a Cloudflare Durable Object.
 
 Rejected: Unreal pixel streaming (paid servers, no simple link to play), extending the old engine (2D rules cannot give real physics), server-side physics (cost and delay for a two-player game).
@@ -89,8 +91,8 @@ Risks: frame time with five districts (instancing, distance levels, texture comp
 ### T-10 Traffic, crowd, police, guards
 - AC: AC-07 | Files: tidebreak-run/game/src/ai/** | Test: cd tidebreak-run/game && npm run check:ai
 
-### T-11 Gadgets, aiming, damage, effects
-- AC: AC-07 | Files: tidebreak-run/game/src/combat/**, tidebreak-run/game/src/fx/** | Test: cd tidebreak-run/game && npm run check:combat
+### T-11 Gadgets, aiming, camera, damage, effects
+- AC: AC-07 | Files: tidebreak-run/game/src/combat/**, tidebreak-run/game/src/player/**, tidebreak-run/game/src/fx/** | Test: cd tidebreak-run/game && npm run check:combat
 
 ### T-12 Heist, failures, credits
 - AC: AC-06 | Files: tidebreak-run/game/src/mission/** | Test: cd tidebreak-run/game && npm run check:mission
