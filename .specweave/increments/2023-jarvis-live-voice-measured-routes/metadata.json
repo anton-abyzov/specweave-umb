@@ -1,0 +1,12 @@
+{
+  "id": "2023-jarvis-live-voice-measured-routes",
+  "uuid": "ffdab84f-1ec0-4e66-afd5-cdd754fa1275",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-24T16:52:21.564Z",
+  "updated": "2026-12-24T16:52:21.564Z",
+  "lastActivity": "2026-12-24T16:52:21.564Z",
+  "title": "Persi Jarvis: GPT-Live measurement, ChatGPT-plan voice and heard display",
+  "project": "specweave-umb"
+}
