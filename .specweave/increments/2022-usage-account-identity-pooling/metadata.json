@@ -8,5 +8,6 @@
   "updated": "2026-12-24T16:09:59.071Z",
   "lastActivity": "2026-12-24T16:09:59.071Z",
   "title": "Usage shows one card per account with its email, and distinct quota rings",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
