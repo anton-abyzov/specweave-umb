@@ -1,13 +1,15 @@
 {
   "id": "1689-persi-video-batch-1",
   "uuid": "40cd9c4a-dfe7-4fdc-bef0-5c76593af368",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-06T08:06:58.045Z",
-  "updated": "2026-12-24T22:31:27.517Z",
-  "lastActivity": "2026-12-24T22:31:27.517Z",
+  "updated": "2026-12-24T22:39:32.741Z",
+  "lastActivity": "2026-12-24T22:39:32.741Z",
   "title": "Persi video batch 1: three Shorts and a tutorial script",
   "project": "specweave-umb",
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T22:39:32.730Z",
+  "approvedAt": "2026-12-24T22:39:32.741Z"
 }
