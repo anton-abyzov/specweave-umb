@@ -1,0 +1,12 @@
+{
+  "id": "2032-stale-record-real-state",
+  "uuid": "91dbd7ab-78b8-42e3-a31c-ba33f692b47a",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-24T22:07:32.374Z",
+  "updated": "2026-12-24T22:07:32.374Z",
+  "lastActivity": "2026-12-24T22:07:32.374Z",
+  "title": "Outdated delivery record is a note, not a status",
+  "project": "specweave-umb"
+}
