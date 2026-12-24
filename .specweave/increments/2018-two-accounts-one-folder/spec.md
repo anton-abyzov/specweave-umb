@@ -107,3 +107,6 @@ Risks: each account forks its own copy, so the two continuations diverge by desi
 
 ### T-11 Release cleanup and the folder rule read every account
 - AC: AC-16 | Files: scripts/release/release.sh, scripts/release/release-self-test.sh, AGENTS.md | Test: bash scripts/release/release-self-test.sh
+
+### T-12 SpecWeave release that carries the claim scope
+- AC: AC-14 | Files: .specweave/increments/2018-two-accounts-one-folder/reports | Test: test "$(npm view specweave version)" != "3.2.12" && npx -y specweave@latest task whoami 2>/dev/null; SPECWEAVE_AGENT_SCOPE=abc npx -y specweave@latest task whoami | grep -q '#abc'

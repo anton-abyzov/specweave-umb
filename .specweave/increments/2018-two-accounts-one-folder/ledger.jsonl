@@ -22,3 +22,15 @@
 {"t":"T-02","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T07:01:48.351Z","evidence":"app 3a34e661b; ProviderTurnStartService, ClaudeAdapterV2, AgentSessionImporter.integration: 334 passed; web and desktop typecheck clean, server shows only 34 older Effect-plugin diagnostics\nHEAD a4db15cba","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"claim","by":"claude@antons-macbook-pro","at":"2026-12-24T07:01:49.088Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T07:01:49.090Z","evidence":"Same isolated run on 3a34e661b: every original byte-identical after first messages from two homes, second message and retry; Claude sent resume+forkSession+new sessionId, Codex sent thread/fork. reports/import-first-message-after.md\nHEAD a4db15cba","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-pro","at":"2026-12-24T07:14:30.482Z","note":"review by gemini-4-neon (google) at 1c193d929f0e: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-pro","at":"2026-12-24T07:14:35.943Z","note":"review by gemini-4-neon (google) at 4063340b7c5c: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-pro","at":"2026-12-24T07:14:43.431Z","note":"review by gemini-4-neon (google) at 7e792f951e57: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-pro","at":"2026-12-24T07:23:58.074Z","note":"review by gpt-6.3-astra (openai) at 2a074e9a633d: fix first · reports/reviews/review-gpt-6.3-astra-1.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-pro","at":"2026-12-24T07:40:26.405Z","note":"review by gpt-6.3-astra (openai) at a85b51d6e2fa: fix first · reports/reviews/review-gpt-6.3-astra-2.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-pro","at":"2026-12-24T08:08:13.344Z","note":"review by gpt-6.3-astra (openai) at baf5b01fd6a1: fix first · reports/reviews/review-gpt-6.3-astra-3.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-pro","at":"2026-12-24T08:39:06.974Z","note":"review by gpt-6.3-astra (openai) at 353f9ef8fd46: fix first · reports/reviews/review-gpt-6.3-astra-4.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-pro","at":"2026-12-24T09:02:07.763Z","note":"review by gpt-6.3-astra (openai) at 99d110d6ab5d: fix first · reports/reviews/review-gpt-6.3-astra-5.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-pro","at":"2026-12-24T09:28:42.238Z","note":"review by gpt-6.3-astra (openai) at 049eb71a0267: fix first · reports/reviews/review-gpt-6.3-astra-6.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-pro","at":"2026-12-24T09:56:23.035Z","note":"review by gemini-4-neon (google) at 16a437932b8b: fix first · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"session","by":"codex@antons-macbook-pro","at":"2026-12-24T10:33:35.277Z","note":"session 01a2a799-2624-74c1-955b-3df43f05c2b6"}
+{"t":"T-12","e":"claim","by":"codex@antons-macbook-pro","at":"2026-12-24T10:33:35.278Z","line":"Checking the published package for thread-specific claim names"}
