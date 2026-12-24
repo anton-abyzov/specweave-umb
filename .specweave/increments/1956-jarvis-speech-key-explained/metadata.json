@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-19T03:08:25.055Z",
-  "updated": "2026-12-19T03:13:49.797Z",
-  "lastActivity": "2026-12-19T03:13:49.797Z",
+  "updated": "2026-12-24T15:04:21.039Z",
+  "lastActivity": "2026-12-24T15:04:21.039Z",
   "title": "Persi Jarvis: say why OpenAI speech needs an API key",
   "project": "specweave-umb",
   "repositories": [

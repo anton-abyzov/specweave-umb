@@ -60,3 +60,6 @@ Out:
 
 ### T-03 Desktop Persi Jarvis grounded help, persisted font size, and verified zoom
 - AC: AC-02, AC-03, AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/jarvisPreferences.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgentLoop.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/LiveAgentSession.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgentIpc.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/liveAgent/liveAgent.test.ts
+
+### T-04 Keep questions with mixed trailing punctuation read-only in the router and modal
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/jarvisAssistant.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/jarvisAssistant.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectAgent.test.tsx | Test: node node_modules/vite-plus/bin/vp test run packages/shared/src/liveAgent/jarvisAssistant.test.ts apps/web/src/components/studio/ProjectAgent.test.tsx
