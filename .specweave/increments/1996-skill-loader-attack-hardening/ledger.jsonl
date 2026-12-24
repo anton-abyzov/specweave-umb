@@ -40,3 +40,5 @@
 {"t":"T-11","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:59.551Z","evidence":"vskill-platform PRs 247 8f31c5f8 and 248 b4315262 merged and live; 10,221 tests pass on main e90f5036\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
 {"t":"T-14","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:12:01.298Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-14","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:12:01.299Z","evidence":"vskill-platform PRs 247 8f31c5f8 and 248 b4315262 merged and live; 10,221 tests pass on main e90f5036\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-12","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:12:02.849Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-12","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:12:02.850Z","evidence":"specweave PR 2397 merged bdf0e47f, released 3.2.12\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
