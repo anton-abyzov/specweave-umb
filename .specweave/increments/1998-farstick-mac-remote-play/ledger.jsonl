@@ -27,3 +27,6 @@
 {"t":"T-09","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T00:19:10.414Z","model":"claude-opus-5-6"}
 {"t":"T-09","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T00:19:13.833Z","evidence":"v0.1.0 public, notarized, anonymous download matches a969f5d3; reports/release-0.1.0.md\nHEAD a73c1e3ff","link":"https://github.com/anton-abyzov/nocouch/releases/tag/v0.1.0","model":"claude-opus-5-6"}
 {"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-24T00:20:16.557Z","note":"AC-09, AC-10 and AC-11 moved unchanged to Release checks in spec.md, because verify fails above 8 criteria. All 3 are met.","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T00:25:26.189Z","note":"review by gemini-4-neon (google) at 9620cde1906f: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-24T00:26:11.494Z","status":"ready_for_review","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-24T00:26:11.498Z","status":"completed","model":"claude-opus-5-6"}
