@@ -1,0 +1,12 @@
+{
+  "id": "2031-approval-path-update-blocklist",
+  "uuid": "284f4d24-e40f-4c8b-a107-345d3c910cdc",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-24T22:03:51.526Z",
+  "updated": "2026-12-24T22:03:51.526Z",
+  "lastActivity": "2026-12-24T22:03:51.526Z",
+  "title": "Approval path answers for exact bundles and update checks the blocklist",
+  "project": "specweave-umb"
+}
