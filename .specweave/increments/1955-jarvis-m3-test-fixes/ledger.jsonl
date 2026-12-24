@@ -45,3 +45,5 @@
 {"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-19T06:07:48.171Z","note":"session 01a2855c-59c1-7b03-808a-52ce08220717"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-19T06:07:48.173Z","line":"Verifying M3-02 after the speech and model changes"}
 {"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-19T06:10:23.539Z","evidence":"PR #1863 aca1ba419a20ca7df203f1e93f91f251715aedba. 127 focused tests, web typecheck and production build passed. 63 headless voice cases under /Users/anton/.specwithcode/evidence/m3-02-rebased.DnJ8mi/shots. Simulated grants only. No audit findings in seven changed files. One unrelated baseline finding remains.\nHEAD d4e5b997b","link":"https://github.com/anton-abyzov/persi/pull/1863"}
+{"t":"*","e":"session","by":"codex-m4-1955-consent","at":"2026-12-24T15:05:26.341Z","note":"session 01a2a893-6865-7711-b514-3f7402950092"}
+{"t":"T-13","e":"claim","by":"codex-m4-1955-consent","at":"2026-12-24T15:05:26.343Z","line":"Clarifying continuous mic consent and keeping partial mic checks local"}
