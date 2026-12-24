@@ -1,15 +1,18 @@
 {
   "id": "2020-live-proof-acceptance-gate",
   "uuid": "a3a619f1-f047-489c-991f-5dba9b712098",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T06:05:42.270Z",
-  "updated": "2026-12-24T06:40:29.923Z",
-  "lastActivity": "2026-12-24T06:40:29.923Z",
+  "updated": "2026-12-24T06:49:23.459Z",
+  "lastActivity": "2026-12-24T06:49:23.459Z",
   "title": "Live-proof acceptance criteria cannot close unproven",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specweave"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T06:49:23.457Z",
+  "approvedAt": "2026-12-24T06:49:23.459Z"
 }
