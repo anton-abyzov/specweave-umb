@@ -8,6 +8,10 @@
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T01:12:31.764Z","note":"review by gemini-4-neon (google) at 7acb3b4a786f: fix first · reports/reviews/review-gemini-4-neon-7.md"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T01:35:46.590Z","note":"review by gemini-4-neon (google) at 4382c23acaca: ship · reports/reviews/review-gemini-4-neon-8.md"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T03:04:13.021Z","note":"review by gemini-4-neon (google) at 6cca0b2dc283: fix first · reports/reviews/review-gemini-4-neon-9.md"}
+{"t":"*","e":"status","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.653Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.659Z","note":"session 01a2a62d-964c-7343-b425-eae99018accd"}
+{"t":"T-12","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.661Z"}
+{"t":"T-12","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.664Z","evidence":"Merged bdf0e47f2 on origin/develop. M5 verified 46/46 in run-worker-cli-root.test.ts and run-mjs.test.ts. /Users/anton/.specwithcode/m4/evidence/board-88fd-20261223/1996-hook.log\nHEAD e29e6e195","link":"https://github.com/anton-abyzov/specweave/pull/2397"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T04:08:11.260Z","note":"review by gemini-4-neon (google) at 0968c3b458be: fix first · reports/reviews/review-gemini-4-neon-10.md"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T04:52:49.295Z","note":"review by gemini-4-neon (google) at 9ecd1e03b1e1: fix first · reports/reviews/review-gemini-4-neon-11.md"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T06:19:22.308Z","note":"review by gemini-4-neon (google) at 9d2a43183215: fix first · reports/reviews/review-gemini-4-neon-12.md"}
