@@ -63,3 +63,6 @@ Out:
 
 ### T-04 Keep questions with mixed trailing punctuation read-only in the router and modal
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/jarvisAssistant.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/jarvisAssistant.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectAgent.test.tsx | Test: node node_modules/vite-plus/bin/vp test run packages/shared/src/liveAgent/jarvisAssistant.test.ts apps/web/src/components/studio/ProjectAgent.test.tsx
+
+### T-05 Keep desktop identity, model and settings replies local and route settings through the shared parser
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgentLoop.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/jarvisPreferences.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/liveAgent/liveAgent.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/liveAgent/liveAgent.test.ts packages/shared/src/liveAgent/jarvisAssistant.test.ts
