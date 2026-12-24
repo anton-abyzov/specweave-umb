@@ -1,0 +1,22 @@
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T17:36:10.102Z","note":"review by gemini-4-neon (google) at 497b8c9f9a0c: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T18:02:36.916Z","note":"review by gemini-4-neon (google) at 628f58f17892: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T18:16:52.252Z","note":"review by gemini-4-neon (google) at 3157a6b393ad: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-24T18:58:50.178Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-6"}
+{"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-24T18:58:50.185Z","note":"session c26f8b09-e50c-4d63-9cfe-8b2b3a9317a2","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T18:58:50.188Z","model":"claude-opus-5-6"}
+{"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T18:58:54.060Z","evidence":"70c26dfc63 (PR 2006): shared liveAgent and adapter tests 689 passed; held-out safety replay cleared 0 risky steps (run at 628f58f178)\nHEAD eef905d2a","link":"https://github.com/anton-abyzov/persi/pull/2006","model":"claude-opus-5-6"}
+{"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T18:58:58.044Z","model":"claude-opus-5-6"}
+{"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T18:59:05.034Z","evidence":"70c26dfc63 (PR 2006): desktop liveAgent.test.ts 739 tests passed after one expectation fix; all 24 CI checks green\nHEAD eef905d2a","link":"https://github.com/anton-abyzov/persi/pull/2006","model":"claude-opus-5-6"}
+{"t":"T-03","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T18:59:08.532Z","model":"claude-opus-5-6"}
+{"t":"T-03","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T18:59:13.457Z","evidence":"70c26dfc63 (PR 2006): server liveAgent.test.ts 164 tests passed after one expectation fix; server build ok\nHEAD eef905d2a","link":"https://github.com/anton-abyzov/persi/pull/2006","model":"claude-opus-5-6"}
+{"t":"T-05","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T18:59:17.003Z","model":"claude-opus-5-6"}
+{"t":"T-05","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T18:59:20.589Z","evidence":"70c26dfc63 (PR 2006): consult tests pass; two live questions answered in 5.0 s and 2.4 s\nHEAD eef905d2a","link":"https://github.com/anton-abyzov/persi/pull/2006","model":"claude-opus-5-6"}
+{"t":"T-06","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T18:59:25.318Z","model":"claude-opus-5-6"}
+{"t":"T-06","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T18:59:29.829Z","evidence":"70c26dfc63 (PR 2006): progress and budget tests in shared and desktop liveAgent pass\nHEAD eef905d2a","link":"https://github.com/anton-abyzov/persi/pull/2006","model":"claude-opus-5-6"}
+{"t":"T-07","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T18:59:34.060Z","model":"claude-opus-5-6"}
+{"t":"T-07","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T18:59:37.045Z","evidence":"reports/results.md: 15 runs before, 33 after, through the real loop and plan adapter at 628f58f178; Skydive not measured\nHEAD eef905d2a","link":"https://github.com/anton-abyzov/persi/pull/2006","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T19:10:00.893Z","note":"review by gemini-4-neon (google) at 9a7c31bb3859: fix first · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T19:24:53.470Z","note":"review by gemini-4-neon (google) at 772d3af930da: fix first · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T19:38:19.824Z","note":"review by gemini-4-neon (google) at 069f2e4b44cf: fix first · reports/reviews/review-gemini-4-neon-6.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T20:03:37.571Z","note":"review by gemini-4-neon (google) at 78c2cb470be8: ship · reports/reviews/review-gemini-4-neon-7.md"}
+{"t":"T-04","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T20:37:31.647Z","model":"claude-opus-5-6"}
