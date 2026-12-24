@@ -1,16 +1,19 @@
 {
   "id": "1907-watch-dimmed-battery-cutoff",
   "uuid": "30d4c9d5-fcdc-4e86-a0a1-8427a36b40a5",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-17T16:46:07.567Z",
-  "updated": "2026-12-17T17:41:48.351Z",
-  "lastActivity": "2026-12-17T17:41:48.351Z",
+  "updated": "2026-12-24T16:48:24.403Z",
+  "lastActivity": "2026-12-24T16:48:24.403Z",
   "title": "Keep Watch dimmed-screen battery cutoff and permission fallback safe",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T16:48:24.400Z",
+  "approvedAt": "2026-12-24T16:48:24.403Z"
 }
