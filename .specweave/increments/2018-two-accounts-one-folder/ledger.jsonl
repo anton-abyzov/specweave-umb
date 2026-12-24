@@ -2,3 +2,5 @@
 {"t":"*","e":"session","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:30.939Z","note":"session 6a8b2130-f607-4de1-a62b-08bb64d30127","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:30.940Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:30.941Z","evidence":"Real run on main 3bebf263e with Claude Code 2.1.357 and codex-cli 0.180.0: Claude first message fails 'Session ID is already in use', next message appends to the original; Codex first message appends to the original. reports/import-first-message-before.md\nHEAD a4db15cba","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:31.757Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:31.758Z","evidence":"app d39bf7bd3; vp test apps/desktop/src/accounts + web account + i18n: pass (in the 5158-test lane run)\nHEAD a4db15cba","model":"claude-fable-5-2[1m]"}
