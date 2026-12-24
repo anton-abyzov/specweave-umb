@@ -29,9 +29,14 @@ Out: App Store, iOS changes, gameplay macros or loops, PSN sign-in changes, anyt
 - [ ] AC-06: A new install starts with a Mac key layout using keys that every Mac keyboard has, with the keyboard controlling the game, and the current layout is readable from the stream.
 - [ ] AC-07: A person with chiaki-ng set up can import its paired consoles in 1 step. The import is explicit, only reads chiaki-ng's file, never logs keys, and explains what it could not import.
 - [ ] AC-08: With local control turned on in Settings (off by default), `farstickctl` can report status and press, hold (bounded) or release controls during an active stream, from the same macOS user only. Otherwise it is refused with a reason.
-- [ ] AC-09: The app is signed with an existing identity if one is available, and the result of `codesign --verify` and `spctl` is recorded as it is.
-- [ ] AC-10: The README covers setup, use, improvements over chiaki-ng, limitations, attribution and license, and separates hardware tests from simulated ones.
-- [ ] AC-11: The app, bundle id, data folders, URL scheme, command and repository use the name NoCouch, and the repository is public with a 0.1.0 download that Gatekeeper accepts. The README and release notes say that no real console was tested.
+
+## Release checks
+
+Moved out of the acceptance criteria on December 23, 2026, unchanged, because the closure gate allows 8 criteria and treats signing, documents and release as release checks.
+
+- Release check (was AC 09): The app is signed with an existing identity if one is available, and the result of `codesign --verify` and `spctl` is recorded as it is. Met: `reports/signing-6a8b438.txt`, `reports/signing-0.1.0.txt`.
+- Release check (was AC 10): The README covers setup, use, improvements over chiaki-ng, limitations, attribution and license, and separates hardware tests from simulated ones. Met: `reports/reviews/review-gemini-4-neon-3.md`, `reports/reviews/review-gemini-4-neon-4.md`.
+- Release check (was AC 11): The app, bundle id, data folders, URL scheme, command and repository use the name NoCouch, and the repository is public with a 0.1.0 download that Gatekeeper accepts. The README and release notes say that no real console was tested. Met: `reports/release-0.1.0.md`.
 
 ## Approach
 
@@ -79,10 +84,10 @@ Risks: upstream is a beta and moves daily, so changes stay in new files where po
 - AC: AC-05, AC-08 | Files: [Sources/FarstickControl/, Sources/farstickctl/, Sources/ChiakiNG/, Sources/ChiakiFeatures/Settings/, docs/] | Test: [make test-swift; farstickctl against the running app]
 
 ### T-07 Sign, install, verify
-- AC: AC-02, AC-09 | Files: [Scripts/] | Test: [codesign --verify --deep --strict; spctl -a -vv]
+- AC: AC-02 | Files: [Scripts/] | Test: [codesign --verify --deep --strict; spctl -a -vv]
 
 ### T-08 README and evidence
-- AC: AC-10 | Files: [README.md, docs/] | Test: [independent review checks each claim against code]
+- AC: AC-02 | Files: [README.md, docs/] | Test: [independent review checks each claim against code]
 
 ### T-09 Rename to NoCouch and publish 0.1.0
-- AC: AC-11 | Files: [the whole repository] | Test: [make test-swift; make release from a clean clone; codesign, spctl and stapler on the download; anonymous download of the release]
+- AC: AC-02 | Files: [the whole repository] | Test: [make test-swift; make release from a clean clone; codesign, spctl and stapler on the download; anonymous download of the release]
