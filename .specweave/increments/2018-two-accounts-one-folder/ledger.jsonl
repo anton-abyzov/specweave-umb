@@ -18,3 +18,5 @@
 {"t":"T-10","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:36.340Z","evidence":"app 25ef65cb2; RuntimeInstructions, identity, ledgerHandlers, providerSpawnSites, ProviderInstanceEnvironment, AcpClientTerminals and 3 adapter tests pass\nHEAD a4db15cba","model":"claude-fable-5-2[1m]"}
 {"t":"T-11","e":"claim","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:37.104Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-11","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:37.105Z","evidence":"umbrella a4db15cba; bash scripts/release/release-self-test.sh: 192 passed","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-pro","at":"2026-12-24T07:01:48.349Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T07:01:48.351Z","evidence":"app 3a34e661b; ProviderTurnStartService, ClaudeAdapterV2, AgentSessionImporter.integration: 334 passed; web and desktop typecheck clean, server shows only 34 older Effect-plugin diagnostics\nHEAD a4db15cba","model":"claude-fable-5-2[1m]"}
