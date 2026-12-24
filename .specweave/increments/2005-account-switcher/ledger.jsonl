@@ -27,3 +27,4 @@
 {"t":"T-09","e":"claim","by":"claude@antons-macbook-pro","at":"2026-12-24T03:06:23.000Z","model":"claude-opus-5-6"}
 {"t":"T-09","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T03:06:23.582Z","evidence":"cargo test 30/30 on macOS and cargo check for Windows at 7246e8790 (crate unchanged since); CI green; merged as 26866cb3b\nHEAD b6661bba3","link":"https://github.com/anton-abyzov/persi/pull/1974","model":"claude-opus-5-6"}
 {"t":"*","e":"note","by":"claude@antons-macbook-pro","at":"2026-12-24T03:06:24.135Z","note":"Merged as 26866cb3b (PR 1974). T-12 waits for the release that contains it: two real accounts on m3, then the visual report.","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-pro","at":"2026-12-24T05:03:58.050Z","note":"review by gemini-4-neon (google) at 945c6655992c: ship · reports/reviews/review-gemini-4-neon-4.md"}
