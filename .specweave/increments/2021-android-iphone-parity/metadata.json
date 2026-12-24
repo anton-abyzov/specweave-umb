@@ -5,9 +5,12 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T06:33:53.875Z",
-  "updated": "2026-12-24T06:33:53.875Z",
-  "lastActivity": "2026-12-24T06:33:53.875Z",
+  "updated": "2026-12-24T07:25:59.547Z",
+  "lastActivity": "2026-12-24T07:25:59.547Z",
   "title": "Android parity with iPhone and the Google Play release",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
