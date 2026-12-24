@@ -34,6 +34,9 @@ Out: the social campaign (separate approval per post); resetting or recomputing 
 - [ ] AC-16: A repro report shows each fixture's verdict on the released `vskill` version and on the deployed platform path, with commands and logs, next to the 1.2.25 baseline.
 - [ ] AC-17: The LLM judge runs at no per-token cost: verdicts are cached by bundle hash, a quota error waits for the provider reset, evals never use the judge's quota, and free-tier providers rotate behind hard daily caps that cannot bill.
 - [ ] AC-18: On a sample of at least 600 published bundles, including every skill we publish, the new rules block or hard-fail no honest skill.
+- [ ] AC-19: Background scan starts stay within an hourly and a daily cap on every background path, and a refused start writes nothing.
+- [ ] AC-20: Waiting rows whose name is not published elsewhere are scanned first; about 10% of the budget stays for the rest, chosen at selection time with a bounded query.
+- [ ] AC-21: A background scan writes about 1 state event, with its steps kept in that event and every check still running.
 
 ## Approach
 
@@ -107,3 +110,12 @@ Risks: false positives on honest skills that bundle scripts, covered by the f08 
 
 ### T-13 Release, deploy and repro report
 - AC: AC-16 | Files: .specweave/increments/1996-skill-loader-attack-hardening/reports/** | Test: bash ~/.specwithcode/m4/scratch/2026-12-23-skill-security/rerun-released.sh
+
+### T-16 Cap background scan starts on every path
+- AC: AC-19 | Files: repositories/anton-abyzov/vskill-platform/src/lib/submission/scan-budget.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/republish-guard.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/upsert.ts, repositories/anton-abyzov/vskill-platform/src/lib/queue/process-submission.ts | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- src/lib/submission/__tests__/scan-budget.test.ts
+
+### T-17 Name-first order for waiting rows
+- AC: AC-20 | Files: repositories/anton-abyzov/vskill-platform/src/lib/queue/recovery.ts, repositories/anton-abyzov/vskill-platform/src/app/api/v1/internal/pending-submissions/route.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/** | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- src/lib/queue src/lib/submission
+
+### T-18 One final state event per background scan
+- AC: AC-21 | Files: repositories/anton-abyzov/vskill-platform/src/lib/queue/**, repositories/anton-abyzov/vskill-platform/src/lib/submission/** | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- src/lib/queue src/lib/submission
