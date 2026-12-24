@@ -67,7 +67,7 @@ Risk: between the old socket's release and the re-take the agent could act. Agen
 - AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/preview/PreviewChromeRow.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/preview/PreviewView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/preview/PreviewView.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/preview/PreviewView.test.tsx
 
 ### T-04 Picture-in-picture is named view only and closes on Dock
-- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/preview/ThreadPreviewMiniPlayer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/preview/ThreadPreviewMiniPlayer.test.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/preview/ThreadPreviewMiniPlayer.test.tsx
+- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/preview/ThreadPreviewMiniPlayer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/browser/serverPictureInPicture.ts, repositories/anton-abyzov/specwithcode/apps/web/src/browser/serverPictureInPicture.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/browser/serverPictureInPicture.test.ts
 
 ### T-05 User guide
 - AC: AC-04, AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/docs/user/html-renders.md | Test: node scripts/studio-brand-audit.mjs
