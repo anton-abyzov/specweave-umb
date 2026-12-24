@@ -17,7 +17,7 @@ Out: social posts, replacing the public hosted game or its public repository bef
 - [ ] AC-03: People walk, run, sprint, start, stop, turn, strafe, vault, swim and get hit with motion captured from real people. Planted feet slide less than 3 cm per step at steady speeds. Hits and falls use a physical ragdoll and a get-up.
 - [ ] AC-04: Cars run on suspension, tyre, engine and gearbox physics with believable measured figures (0-100 km/h, 100-0 braking distance, cornering grip). They dent, lose glass and tyres, and fail. A car in deep water floats briefly, floods and sinks. It never becomes a boat.
 - [ ] AC-05: Old boats are docked and ride the same waves the player sees (height difference under 5 cm). A person can board, walk on a rocking deck, be shifted by waves, jump off, swim, dive, run out of oxygen and drown or be rescued.
-- [ ] AC-06: The bank job can be finished solo and by two connected players, by at least three routes. At least ten different failures or traps (for example arrested, downed, locked in the vault, trapped in a sinking car, drowned, loot lost, engine dead, tyres spiked, partner held, boat capsized) can happen, are explained to the player, and have a way back or a clean restart.
+- [x] AC-06: The bank job can be finished solo and by two connected players, by at least three routes. At least ten different failures or traps (for example arrested, downed, locked in the vault, trapped in a sinking car, drowned, loot lost, engine dead, tyres spiked, partner held, boat capsized) can happen, are explained to the player, and have a way back or a clean restart.
 - [ ] AC-07: Police see, hear, lose, search for, flank, block and arrest players. Guards, drivers and bystanders react to events. Aiming works from the keyboard alone with target lock, and with mouse, gamepad and touch.
 - [ ] AC-08: Every shipped model, texture, motion and sound has a recorded license that allows this use. The public build contains nothing of the owner's likeness. The private local build shows the owner's rebuilt head on a full game character, with a measured landmark fit against the source photos that is better than the December 17 model.
 
@@ -57,6 +57,10 @@ Risks: frame time with five districts (instancing, distance levels, texture comp
 ## Evidence
 
 The [five-district drive](reports/integration/city-drive.log) covered 2,912 metres in one Corsa. The run measured vehicle physics with clear roads. The live High graphics test remains separate under AC-02.
+
+The [side door](reports/integration/side-court.log), [east lobby](reports/integration/east-court.log) and [west lobby](reports/integration/west-court.log) runs at `d306b24` used two full game simulations in one room with traffic, guards and patrols. Both clients recorded `won` and each wallet received 8,000 CR per run. The scripts used normal inputs throughout. The room simulated a 30 ms round trip without loss.
+
+The [solo side](reports/mission/solo.log), [east](reports/mission/front.log) and [west](reports/mission/west.log) runs used isolated roads. A [fourth run](reports/mission/live.log) included Rio and a police response. The [mission tests](reports/integration/accept/mission.log) and [pier test](reports/water/pier.log) exercise recovery from arrest, a held partner, incapacitation, drowning, locked shutters, a sinking car, engine failure, punctured tyres, capsizing and lost bags. A separate [co-op test](reports/integration/accept/net.log) covers retry and driver reconnection during an escape.
 
 ## Review
 
