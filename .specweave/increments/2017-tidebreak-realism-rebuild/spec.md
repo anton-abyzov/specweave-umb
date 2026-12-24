@@ -12,15 +12,14 @@ Out: social posts, replacing the public hosted game or its public repository bef
 
 ## Acceptance Criteria
 
-- [ ] AC-01: One continuous city without loading screens has five distinct districts (Coral Strip, Meridian, Paint Yard, Old Breakwater, Heron Key) joined by streets, two bridges and a causeway. A car can drive between all five.
+- [x] AC-01: One continuous city without loading screens has five distinct districts (Coral Strip, Meridian, Paint Yard, Old Breakwater, Heron Key) joined by streets, two bridges and a causeway. A car can drive between all five.
 - [ ] AC-02: Lamps, neon, vehicles and sky are visibly mirrored in wet streets, glass and water, through day, dusk, night and rain. On M5 at 2560x1440 on High the 95th percentile frame time stays under 16.7 ms on a fixed route through all districts. A lower tier exists for ordinary laptops.
 - [ ] AC-03: People walk, run, sprint, start, stop, turn, strafe, vault, swim and get hit with motion captured from real people. Planted feet slide less than 3 cm per step at steady speeds. Hits and falls use a physical ragdoll and a get-up.
 - [ ] AC-04: Cars run on suspension, tyre, engine and gearbox physics with believable measured figures (0-100 km/h, 100-0 braking distance, cornering grip). They dent, lose glass and tyres, and fail. A car in deep water floats briefly, floods and sinks. It never becomes a boat.
 - [ ] AC-05: Old boats are docked and ride the same waves the player sees (height difference under 5 cm). A person can board, walk on a rocking deck, be shifted by waves, jump off, swim, dive, run out of oxygen and drown or be rescued.
 - [ ] AC-06: The bank job can be finished solo and by two connected players, by at least three routes. At least ten different failures or traps (for example arrested, downed, locked in the vault, trapped in a sinking car, drowned, loot lost, engine dead, tyres spiked, partner held, boat capsized) can happen, are explained to the player, and have a way back or a clean restart.
 - [ ] AC-07: Police see, hear, lose, search for, flank, block and arrest players. Guards, drivers and bystanders react to events. Aiming works from the keyboard alone with target lock, and with mouse, gamepad and touch.
-- [ ] AC-08: Every shipped model, texture, motion and sound has a recorded license that allows this use. The public build contains nothing of the owner's likeness.
-- [ ] AC-09: The private local build shows the owner's rebuilt head on a full game character, with a measured landmark fit against the source photos that is better than the December 17 model.
+- [ ] AC-08: Every shipped model, texture, motion and sound has a recorded license that allows this use. The public build contains nothing of the owner's likeness. The private local build shows the owner's rebuilt head on a full game character, with a measured landmark fit against the source photos that is better than the December 17 model.
 
 ## Approach
 
@@ -50,8 +49,14 @@ Risks: frame time with five districts (instancing, distance levels, texture comp
 - D-05 Owner's head → only in `/Users/anton/.specwithcode/m4/evidence/tidebreak-private-portrait/`, loaded by a local-only route.
 - D-06 Models → Claude Opus 5.6 at extra-high effort for systems, Claude Fable 5.2 for models and art (owner, December 24, 2026). This replaces the December 16 preference for Astra on this rebuild.
 - D-07 Credits (CR) stay free, earned only by playing, with no cash value.
+- D-08 Keep the licence, public leak scan and private fit requirements together in AC-08. The fit requirement was previously AC-09. All three checks remain mandatory. T-15 lists the two project files that load and validate the local model. Only the external folder in D-05 holds the portrait and its source files.
+
 ### Open
 - none
+
+## Evidence
+
+The [five-district drive](reports/integration/city-drive.log) covered 2,912 metres in one Corsa. The run measured vehicle physics with clear roads. The live High graphics test remains separate under AC-02.
 
 ## Review
 
@@ -104,10 +109,10 @@ Risks: frame time with five districts (instancing, distance levels, texture comp
 - AC: AC-07 | Files: tidebreak-run/game/src/ui/**, tidebreak-run/game/src/audio/** | Test: cd tidebreak-run/game && npm run check:ui
 
 ### T-15 Owner's private character
-- AC: AC-09, AC-08 | Files: /Users/anton/.specwithcode/m4/evidence/tidebreak-private-portrait/** | Test: cd tidebreak-run/game && npm run check:private
+- AC: AC-08 | Files: tidebreak-run/game/tests/private.check.ts, tidebreak-run/game/src/people/looks.ts | Test: cd tidebreak-run/game && npm run check:private
 
 ### T-16 Integration, playthroughs, frame time, license audit
 - AC: AC-01, AC-02, AC-06, AC-08 | Files: tidebreak-run/game/tests/**, tidebreak-run/game/ASSETS.md | Test: cd tidebreak-run/game && npm run check:all
 
 ### T-17 Local launch, privacy and build guide
-- AC: AC-06, AC-08, AC-09 | Files: tidebreak-run/game/tools/dev.mjs, tidebreak-run/game/tools/server.mjs, tidebreak-run/game/vite.config.ts, tidebreak-run/game/README.md, tidebreak-run/game/index.html, tidebreak-run/game/docs/assets/**, tidebreak-run/game/docs/lanes/** | Test: cd tidebreak-run/game && npm run check:private
+- AC: AC-06, AC-08 | Files: tidebreak-run/game/tools/dev.mjs, tidebreak-run/game/tools/server.mjs, tidebreak-run/game/vite.config.ts, tidebreak-run/game/README.md, tidebreak-run/game/index.html, tidebreak-run/game/docs/assets/**, tidebreak-run/game/docs/lanes/** | Test: cd tidebreak-run/game && npm run check:private
