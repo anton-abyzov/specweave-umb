@@ -1,4 +1,67 @@
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-23T15:15:49.459Z","status":"active","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T20:40:53.142Z","note":"review by gemini-4-neon (google) at 7f3f8d880728: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T23:15:04.485Z","note":"review by gemini-4-neon (google) at 39aa8f31d158: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T23:25:24.639Z","note":"review by gemini-4-neon (google) at edb6b9e70e08: fix first · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T23:35:22.046Z","note":"review by gemini-4-neon (google) at 8d2c849be0db: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T23:47:12.983Z","note":"review by gemini-4-neon (google) at c53691778d1a: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T00:39:16.084Z","note":"review by gemini-4-neon (google) at bf7d11c5dc2e: fix first · reports/reviews/review-gemini-4-neon-6.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T01:12:31.764Z","note":"review by gemini-4-neon (google) at 7acb3b4a786f: fix first · reports/reviews/review-gemini-4-neon-7.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T01:35:46.590Z","note":"review by gemini-4-neon (google) at 4382c23acaca: ship · reports/reviews/review-gemini-4-neon-8.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T03:04:13.021Z","note":"review by gemini-4-neon (google) at 6cca0b2dc283: fix first · reports/reviews/review-gemini-4-neon-9.md"}
 {"t":"*","e":"status","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.653Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.659Z","note":"session 01a2a62d-964c-7343-b425-eae99018accd"}
 {"t":"T-12","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.661Z"}
 {"t":"T-12","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.664Z","evidence":"Merged bdf0e47f2 on origin/develop. M5 verified 46/46 in run-worker-cli-root.test.ts and run-mjs.test.ts. /Users/anton/.specwithcode/m4/evidence/board-88fd-20261223/1996-hook.log\nHEAD e29e6e195","link":"https://github.com/anton-abyzov/specweave/pull/2397"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T04:08:11.260Z","note":"review by gemini-4-neon (google) at 0968c3b458be: fix first · reports/reviews/review-gemini-4-neon-10.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T04:52:49.295Z","note":"review by gemini-4-neon (google) at 9ecd1e03b1e1: fix first · reports/reviews/review-gemini-4-neon-11.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T06:19:22.308Z","note":"review by gemini-4-neon (google) at 9d2a43183215: fix first · reports/reviews/review-gemini-4-neon-12.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T06:47:31.103Z","note":"review by gemini-4-neon (google) at e6fbd5b5daa5: ship · reports/reviews/review-gemini-4-neon-13.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-24T07:56:14.844Z","note":"review by gpt-6.3-astra (openai) at 98c7dec4f990: ship · reports/reviews/review-gpt-6.3-astra-1.md"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:40.279Z","note":"session 5e3e3d22-59ef-4c07-b2ab-2c39ff53f730","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:40.280Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:40.282Z","evidence":"vskill PR 285 merged 6f9ed475, released npm 1.3.0 and desktop 1.0.80; 9,529 tests pass\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:42.108Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:42.110Z","evidence":"vskill PR 285 merged 6f9ed475, released npm 1.3.0 and desktop 1.0.80; 9,529 tests pass\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:43.812Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:43.813Z","evidence":"vskill PR 285 merged 6f9ed475, released npm 1.3.0 and desktop 1.0.80; 9,529 tests pass\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:45.526Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:45.528Z","evidence":"vskill PR 285 merged 6f9ed475, released npm 1.3.0 and desktop 1.0.80; 9,529 tests pass\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-15","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:47.214Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-15","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:47.215Z","evidence":"vskill PR 285 merged 6f9ed475, released npm 1.3.0 and desktop 1.0.80; 9,529 tests pass\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:48.959Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:48.960Z","evidence":"vskill PR 285 merged 6f9ed475, released npm 1.3.0 and desktop 1.0.80; 9,529 tests pass; specweave PR 2397 merged bdf0e47f, released 3.2.12\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:50.722Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:50.723Z","evidence":"vskill-platform PRs 247 8f31c5f8 and 248 b4315262 merged and live; 10,221 tests pass on main e90f5036\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:52.422Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:52.423Z","evidence":"vskill-platform PRs 247 8f31c5f8 and 248 b4315262 merged and live; 10,221 tests pass on main e90f5036\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-08","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:54.311Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-08","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:54.313Z","evidence":"vskill-platform PRs 247 8f31c5f8 and 248 b4315262 merged and live; 10,221 tests pass on main e90f5036\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-09","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:56.046Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-09","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:56.047Z","evidence":"vskill-platform PRs 247 8f31c5f8 and 248 b4315262 merged and live; 10,221 tests pass on main e90f5036\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-10","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:57.819Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-10","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:57.820Z","evidence":"vskill-platform PRs 247 8f31c5f8 and 248 b4315262 merged and live; 10,221 tests pass on main e90f5036\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-11","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:59.549Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-11","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:59.551Z","evidence":"vskill-platform PRs 247 8f31c5f8 and 248 b4315262 merged and live; 10,221 tests pass on main e90f5036\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-14","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:12:01.298Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-14","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:12:01.299Z","evidence":"vskill-platform PRs 247 8f31c5f8 and 248 b4315262 merged and live; 10,221 tests pass on main e90f5036\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-12","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:12:02.849Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-12","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:12:02.850Z","evidence":"specweave PR 2397 merged bdf0e47f, released 3.2.12\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-13","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:26:32.281Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-13","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:26:32.283Z","evidence":"Released: specweave 3.2.12, vskill npm 1.3.0, desktop 1.0.80, platform Worker cc1927ae. Repro on released builds in reports/released-repro.md: blocking side holds, approval path not yet active in production\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}
+{"t":"T-16","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:28:55.031Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-16","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:28:55.032Z","evidence":"vskill-platform PRs 249 85d174f6, 250 1a7777cf, 251 da53e433, 252 e90f5036 live as Worker cc1927ae; 10:10 UTC reading 85 starts in 24 min\nHEAD af81ea4cca","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-24T16:36:42.677Z","note":"review by gpt-6.3-astra (openai) at 955f2dfd1eec: fix first · reports/reviews/review-gpt-6.3-astra-2.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-24T16:36:57.662Z","note":"review by gpt-6.3-astra (openai) at 5e2fa374ea19: fix first · reports/reviews/review-gpt-6.3-astra-3.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T16:47:53.064Z","note":"review by gemini-4-neon (google) at 7e41f13ba796: ship · reports/reviews/review-gemini-4-neon-14.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T17:26:19.184Z","note":"review by gemini-4-neon (google) at ee562bffda68: fix first · reports/reviews/review-gemini-4-neon-15.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T17:56:41.694Z","note":"review by gemini-4-neon (google) at dfb66b4014ff: fix first · reports/reviews/review-gemini-4-neon-16.md"}
+{"t":"T-17","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T18:11:04.883Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-17","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T18:11:04.885Z","evidence":"vskill-platform PR 253 merged 0ff8bc1c, released 16:54 UTC Dec 24 as Worker 2bd9604d; review round 2 ship (reports/reviews/review-gemini-4-neon-14.md); CI 7/7\nHEAD af81ea4cca","link":"https://github.com/anton-abyzov/vskill-platform/pull/253","model":"claude-fable-5-2[1m]"}
+{"t":"T-18","e":"skip","by":"claude@antons-macbook-m4max","at":"2026-12-24T18:13:49.873Z","note":"PR 254 closed unmerged after review round 3; the scan cap already holds the event rate","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T18:54:58.721Z","note":"review by gemini-4-neon (google) at a7654c5298f8: fix first · reports/reviews/review-gemini-4-neon-17.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T19:30:20.653Z","note":"review by gemini-4-neon (google) at bc1a5e73400e: ship · reports/reviews/review-gemini-4-neon-18.md"}
+{"t":"T-19","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T20:14:15.814Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-19","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T20:14:15.816Z","evidence":"vskill-platform PR 256 merged cd950181, released 19:35 UTC Dec 24 as Worker 1be5f6dd; review round 2 ship (reports/reviews/review-gemini-4-neon-18.md); CI 7/7; first lane hour: 46 new-name starts by 20:13 UTC\nHEAD f9975e5bff","link":"https://github.com/anton-abyzov/vskill-platform/pull/256","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-24T21:44:53.449Z","note":"review by claude-opus-5-6 (claude) at 5cb4fad2cef3: ship · reports/reviews/review-claude-opus-5-6-1.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-24T21:44:58.939Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-24T21:44:58.942Z","status":"completed","model":"claude-fable-5-2[1m]"}
