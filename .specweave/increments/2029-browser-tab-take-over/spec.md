@@ -38,7 +38,7 @@ Out, each a follow-up: a separate interactive window; a time limit on agent acti
 2. `rightPanelMaximizeStore.ts`: the maximized thread key moves from ChatView's `useState` into a small store so the browser view can toggle it. `ChatView.tsx` reads it; `canMaximizeRightPanel` also holds in sheet mode; the chat-column classes stay tied to inline mode. `RightPanelSheet.tsx` takes `maximized` and fills the width.
 3. `PreviewChromeRow.tsx` gets a `controlActions` slot before `trailingActions`. `PreviewView.tsx` renders Take over or Hand back (text button) and Full size (icon, `Maximize2`/`Minimize2`) there for streamed server tabs, and restores the size on Hand back when its own button enlarged it.
 4. `ThreadPreviewMiniPlayer.tsx`: `closeServerPictureInPicture()` in `openInPanel`; server-tab labels "Watch in a floating window (view only)" and "Close floating window".
-5. `docs/user/html-renders.md` (or the page that already describes Take over): Take over, Full size, view-only floating window.
+5. `docs/user/remote-access.md`, "Browser on a remote environment", the page that already describes taking control: Take over, Full size, view-only floating window.
 
 Rejected: sizing the frame cap from the screen so growth never reconnects (doubles the pixels sent to every passive viewer, and does not cover socket drops or Dock); `requestFullscreen()` on the panel (menus and notifications render in portals outside it, and Escape leaves it); a stable viewer id with a server grace period (right long-term answer, needs a protocol change, follow-up).
 
@@ -70,4 +70,4 @@ Risk: between the old socket's release and the re-take the agent could act. Agen
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/preview/ThreadPreviewMiniPlayer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/browser/serverPictureInPicture.ts, repositories/anton-abyzov/specwithcode/apps/web/src/browser/serverPictureInPicture.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/browser/serverPictureInPicture.test.ts
 
 ### T-05 User guide
-- AC: AC-04, AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/docs/user/html-renders.md | Test: node scripts/studio-brand-audit.mjs
+- AC: AC-04, AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/docs/user/remote-access.md | Test: node scripts/studio-brand-audit.mjs
