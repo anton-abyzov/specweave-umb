@@ -1,15 +1,22 @@
 {
   "id": "2019-locked-mac-ready-while-away",
   "uuid": "343ae49a-7731-418c-b30f-f487489e591d",
-  "status": "active",
+  "status": "shipped_awaiting_proof",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T06:03:51.359Z",
-  "updated": "2026-12-24T18:54:25.956Z",
-  "lastActivity": "2026-12-24T18:54:25.956Z",
+  "updated": "2026-12-24T18:57:31.603Z",
+  "lastActivity": "2026-12-24T18:57:31.603Z",
   "title": "Locked Mac stays reachable and unlockable while away",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "pendingProof": {
+    "since": "2026-12-24T18:57:31.607Z",
+    "acs": [
+      "AC-01"
+    ]
+  }
 }
