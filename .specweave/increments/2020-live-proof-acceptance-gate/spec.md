@@ -6,7 +6,7 @@ Increment 1958 (remote unlock of a locked Mac) completed on December 19, 2026. I
 
 1958's acceptance criteria passed for three reasons:
 
-- AC-83 was written so that it passes with a recorded "proof limit". Its T-13 test greps the report for that phrase.
+- `AC-83` was written so that it passes with a recorded "proof limit". Its T-13 test greps the report for that phrase.
 - `deriveAcStatus` marks an AC met when its checkbox is ticked or its tasks are done (`repositories/anton-abyzov/specweave/src/core/tasks/verify-runner.ts:121-135`, `:127`).
 - `specweave complete` has no status between "active" and "completed" for work that has shipped but still waits on a person to prove it on real devices.
 
@@ -41,7 +41,8 @@ Research: `.specweave/increments/2019-locked-mac-ready-while-away/reports/resear
   - Without the flag, it exits non-zero and names the ACs.
   - A later `live-proof` event followed by `complete` finishes the increment.
 - [ ] AC-05: `specweave status` and `specweave doctor` list increments in `shipped_awaiting_proof` with their age and their open proof ACs. The status counts as active, so `task next` and `pickup` still find the T-PROOF tasks.
-- [ ] AC-06: An AC whose text matches "proof limit", "until then", "remains open", "not demonstrated" or "unverified" and has no `[live]` tag is a lint error (`deferred-proof-ac`). verify reports it.
+- [ ] AC-06: An AC matching any of the five deferred-proof phrases below without a `[live]` tag is a lint error (`deferred-proof-ac`). verify reports it.
+  The phrases are "proof limit", "until then", "remains open", "not demonstrated" and "unverified".
 - [ ] AC-07: The sw-increment and sw-done skills, and their copies in `plugins/specweave/skills/`, say two things. An outcome that only a person on real devices can observe is an AC tagged `[live]`. At least one AC restates the owner's goal in their own words. The docs no longer say that the closure gate checks owner sign-off.
 
 ## Approach
