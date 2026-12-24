@@ -1,0 +1,19 @@
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-24T16:27:04.008Z","note":"review by gpt-6.3-astra (openai) at ba9ab5f2c5d0: fix first · reports/reviews/review-gpt-6.3-astra-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T16:45:05.399Z","note":"review by gemini-4-neon (google) at f384d305f564: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T17:09:11.209Z","note":"review by gemini-4-neon (google) at f78bc58f49af: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:16.586Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:16.588Z","note":"session ba06be25-d4dd-4864-8504-4e6635bcdc32","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:16.589Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:16.590Z","evidence":"PR 2002 merged 18fb6cfdb; providerUsageSummary.test.ts passes\nHEAD 2cc85de6ba","link":"https://github.com/anton-abyzov/persi/pull/2002","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:17.293Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:17.320Z","evidence":"PR 2002 merged 18fb6cfdb; MuseAccount, MuseDriver.account and loginWatch tests pass\nHEAD 2cc85de6ba","link":"https://github.com/anton-abyzov/persi/pull/2002","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:18.035Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:18.037Z","evidence":"PR 2002 merged 18fb6cfdb; usageLimits.test.ts and UsageLimitsAccounts.census.test.ts pass\nHEAD 2cc85de6ba","link":"https://github.com/anton-abyzov/persi/pull/2002","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:18.760Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:18.761Z","evidence":"PR 2002 merged 18fb6cfdb; usageRingGroups.test.ts passes\nHEAD 2cc85de6ba","link":"https://github.com/anton-abyzov/persi/pull/2002","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:19.426Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:19.428Z","evidence":"PR 2002 merged 18fb6cfdb; antigravityAccountEmail, AntigravityProvider and AntigravityDriver tests pass; real Google answer unverified until release\nHEAD 2cc85de6ba","link":"https://github.com/anton-abyzov/persi/pull/2002","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:20.103Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:20.104Z","evidence":"PR 2002 merged 18fb6cfdb; antigravityUsageLimits.test.ts passes\nHEAD 2cc85de6ba","link":"https://github.com/anton-abyzov/persi/pull/2002","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:20.796Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T17:27:20.797Z","evidence":"Headless layout check ok; screenshots in reports/after and ~/.specwithcode/m4/evidence/2022-usage-identity/final\nHEAD 2cc85de6ba","link":"https://github.com/anton-abyzov/persi/pull/2002","model":"claude-fable-5-2[1m]"}
