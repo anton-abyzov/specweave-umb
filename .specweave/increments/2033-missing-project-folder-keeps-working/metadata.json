@@ -1,0 +1,12 @@
+{
+  "id": "2033-missing-project-folder-keeps-working",
+  "uuid": "a1375da4-d51f-4618-a3ae-80601d680a8e",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-24T23:35:33.666Z",
+  "updated": "2026-12-24T23:35:33.666Z",
+  "lastActivity": "2026-12-24T23:35:33.666Z",
+  "title": "A missing project folder never stops a project",
+  "project": "specweave-umb"
+}
