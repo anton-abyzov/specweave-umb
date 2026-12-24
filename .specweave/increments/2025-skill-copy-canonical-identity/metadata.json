@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-24T17:04:35.800Z",
-  "updated": "2026-12-24T17:05:08.765Z",
-  "lastActivity": "2026-12-24T17:05:08.765Z",
+  "updated": "2026-12-24T17:07:15.952Z",
+  "lastActivity": "2026-12-24T17:07:15.952Z",
   "title": "Use the same skill version for page content and copy canonicals",
   "project": "specweave-umb",
   "repositories": [
