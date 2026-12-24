@@ -1,15 +1,18 @@
 {
   "id": "1956-jarvis-speech-key-explained",
   "uuid": "600d2d76-4e92-441e-a7a3-77942b09e5e2",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-19T03:08:25.055Z",
-  "updated": "2026-12-24T16:37:30.596Z",
-  "lastActivity": "2026-12-24T16:37:30.596Z",
+  "updated": "2026-12-24T16:41:56.082Z",
+  "lastActivity": "2026-12-24T16:41:56.082Z",
   "title": "Persi Jarvis: say why OpenAI speech needs an API key",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T16:41:56.075Z",
+  "approvedAt": "2026-12-24T16:41:56.082Z"
 }
