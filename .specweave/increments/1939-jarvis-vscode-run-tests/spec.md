@@ -100,3 +100,8 @@ Use the project Review track with Copilot High or Antigravity on subscription. R
 
 ### T-08 Which planner and which check Persi Jarvis uses on M5
 - AC: none (report only) | Files: .specweave/increments/1939-jarvis-vscode-run-tests/reports/ | Test: reports/models-on-m5.md
+
+### T-09 Repair the VS Code accessibility read after the December 18 failure
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/native/live-control/LiveElements.swift, repositories/anton-abyzov/specwithcode/native/live-control/tests/AgentTests.swift, .specweave/increments/1939-jarvis-vscode-run-tests/reports/live.md | Test: cd repositories/anton-abyzov/specwithcode && bash native/live-control/tests/check.sh agent
+
+Reproduce the failed window probe offline. Preserve a switch another client owns, keep reads bounded and review both chord strokes in `a5a9a288`. Record the failed M5 attempt separately from the owner's live rerun under T-07.

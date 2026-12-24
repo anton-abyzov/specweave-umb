@@ -1,0 +1,9 @@
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-24T14:46:03.533Z","status":"active","model":"claude-opus-5-6"}
+{"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-24T14:46:06.332Z","note":"session 36b6a04f-e878-4d7c-9792-e6ad2e7f6022","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T14:46:06.334Z","model":"claude-opus-5-6"}
+{"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T14:46:10.324Z","evidence":"grep -q \"Frame types\" .specweave/increments/2018-linux-shared-desktop-host/reports/contract.md → exit 0\nlog: .specweave/increments/2018-linux-shared-desktop-host/reports/task-T-01.txt\nHEAD 7bd5a5148","model":"claude-opus-5-6"}
+{"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T14:46:14.831Z","model":"claude-opus-5-6"}
+{"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T14:46:18.463Z","evidence":"grep -q \"Login screen\" .specweave/increments/2018-linux-shared-desktop-host/reports/spike/facts.md → exit 0\nlog: .specweave/increments/2018-linux-shared-desktop-host/reports/task-T-02.txt\nHEAD 7bd5a5148","model":"claude-opus-5-6"}
+{"t":"T-04","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T14:47:46.317Z","model":"claude-opus-5-6"}
+{"t":"T-06","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T14:47:52.542Z","model":"claude-opus-5-6"}
+{"t":"T-08","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T14:47:58.532Z","model":"claude-opus-5-6"}

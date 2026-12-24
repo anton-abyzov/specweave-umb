@@ -1,0 +1,16 @@
+{
+  "id": "1814-tidebreak-run",
+  "uuid": "0fc6d3a3-4593-4b38-aa44-84c8931c31cd",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T06:28:29.088Z",
+  "updated": "2026-12-12T07:07:18.328Z",
+  "lastActivity": "2026-12-12T07:07:18.328Z",
+  "title": "Tidebreak Run",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T07:07:18.326Z",
+  "approvedAt": "2026-12-12T07:07:18.328Z"
+}

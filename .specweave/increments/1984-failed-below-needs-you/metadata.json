@@ -1,0 +1,19 @@
+{
+  "id": "1984-failed-below-needs-you",
+  "uuid": "c281c236-c56f-4177-b1f8-58274e17d36d",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-20T08:38:16.467Z",
+  "updated": "2026-12-20T09:19:11.409Z",
+  "lastActivity": "2026-12-20T09:19:11.409Z",
+  "title": "Failed thread group sits below Needs you with a 7-day fold",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-20T09:19:11.407Z",
+  "approvedAt": "2026-12-20T09:19:11.409Z"
+}

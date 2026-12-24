@@ -1,0 +1,19 @@
+{
+  "id": "2022-usage-account-identity-pooling",
+  "uuid": "7de9451a-d292-4f77-a83e-e97d295c1f3f",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-24T16:09:59.071Z",
+  "updated": "2026-12-24T17:31:32.004Z",
+  "lastActivity": "2026-12-24T17:31:32.004Z",
+  "title": "Usage shows one card per account with its email, and distinct quota rings",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T17:31:32.002Z",
+  "approvedAt": "2026-12-24T17:31:32.004Z"
+}

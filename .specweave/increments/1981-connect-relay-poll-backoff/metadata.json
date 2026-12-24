@@ -1,0 +1,19 @@
+{
+  "id": "1981-connect-relay-poll-backoff",
+  "uuid": "c2857dca-58ff-41f8-ae62-d61745d76384",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T20:41:39.589Z",
+  "updated": "2026-12-21T05:44:45.217Z",
+  "lastActivity": "2026-12-21T05:44:45.217Z",
+  "title": "Cut the Connect relay's fixed-timer polling and the tunnel re-registration loop",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-21T05:44:45.215Z",
+  "approvedAt": "2026-12-21T05:44:45.217Z"
+}

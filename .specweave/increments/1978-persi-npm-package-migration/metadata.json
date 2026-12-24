@@ -1,0 +1,22 @@
+{
+  "id": "1978-persi-npm-package-migration",
+  "uuid": "9a830c9e-8490-4804-a353-1d796844620a",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T17:17:22.058Z",
+  "updated": "2026-12-20T07:56:05.546Z",
+  "lastActivity": "2026-12-20T07:56:05.546Z",
+  "title": "Migrate the npm package from specwithcode to unscoped persi",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "previousIds": [
+    "1971-persi-npm-package-migration"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-20T07:56:05.532Z",
+  "approvedAt": "2026-12-20T07:56:05.546Z"
+}

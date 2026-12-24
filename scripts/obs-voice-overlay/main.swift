@@ -112,7 +112,7 @@ final class App: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, @unchec
     preroll.forEach { session?.input.yield(AnalyzerInput(buffer: $0)) }
   }
   // The session may still report its last words; the overlay clears them itself.
-  func stopSession() { session?.finish(); session = nil }
+  func stopSession() { session?.finish(); session = nil; generation += 1 }
 
   func openMic() {
     if let f = testFile { opening = false; capture = AVCaptureSession(); feed(f); return }
@@ -188,11 +188,15 @@ final class App: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, @unchec
     }
     c.start(queue: q); read(c, Data())
   }
-  func drop(_ id: ObjectIdentifier) { clients[id] = nil; overlays.remove(id); refresh() }
+  func drop(_ id: ObjectIdentifier) {
+    let mic = capture != nil
+    clients[id] = nil; overlays.remove(id); refresh()
+    if mic != (capture != nil) { push() }
+  }
   func read(_ c: NWConnection, _ acc: Data) {
     c.receive(minimumIncompleteLength: 1, maximumLength: 8192) { d, _, done, err in
       var a = acc; if let d { a.append(d) }
-      if a.range(of: Data("\r\n\r\n".utf8)) != nil { return self.route(c, String(decoding: a, as: UTF8.self)) }
+      if let end = a.range(of: Data("\r\n\r\n".utf8)) { return self.route(c, String(decoding: a[..<end.lowerBound], as: UTF8.self)) }
       if done || err != nil || a.count > 16384 { c.cancel() } else { self.read(c, a) }
     }
   }
@@ -202,6 +206,7 @@ final class App: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, @unchec
   }
   func route(_ c: NWConnection, _ req: String) {
     let lines = req.components(separatedBy: "\r\n"), first = lines[0].split(separator: " ")
+    // req holds the header block only, so a request body can never pose as a header.
     func header(_ n: String) -> String? {
       lines.dropFirst().first { $0.lowercased().hasPrefix(n + ":") }.map { String($0.dropFirst(n.count + 1)).trimmingCharacters(in: .whitespaces) }
     }
@@ -216,14 +221,18 @@ final class App: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate, @unchec
     case ("GET", "/events"):
       // Other sites cannot read this: no CORS header is sent, and cross-site requests are refused.
       if let s = header("sec-fetch-site"), s != "same-origin", s != "none" { return reply(c, "403 Forbidden", "text/plain", Data()) }
+      if let o = header("origin"), o != "http://127.0.0.1:\(listenPort)" { return reply(c, "403 Forbidden", "text/plain", Data()) }
       let id = ObjectIdentifier(c)
       clients[id] = c
       if parts.count > 1, parts[1].contains("overlay") { overlays.insert(id); lastOverlay = Date() }
-      c.send(content: Data("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\n\r\ndata: \(snapshot())\n\n".utf8), completion: .idempotent)
+      c.send(content: Data("HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\nCross-Origin-Resource-Policy: same-origin\r\n\r\ndata: \(snapshot())\n\n".utf8), completion: .idempotent)
       refresh()
       watch(c)
     case ("POST", "/mode"):
-      guard header("x-overlay") == "1", parts.count > 1, let m = Mode(rawValue: String(parts[1])) else { return reply(c, "403 Forbidden", "text/plain", Data()) }
+      // Browsers always send Sec-Fetch-Site; only our own panel (same-origin) may change the mode.
+      guard header("sec-fetch-site") == "same-origin" || (header("sec-fetch-site") == nil && header("origin") == nil),
+        header("origin").map({ $0 == "http://127.0.0.1:\(listenPort)" }) ?? true,
+        header("x-overlay") == "1", parts.count > 1, let m = Mode(rawValue: String(parts[1])) else { return reply(c, "403 Forbidden", "text/plain", Data()) }
       setMode(m); reply(c, "200 OK", "application/json", Data(snapshot().utf8))
     default: reply(c, "404 Not Found", "text/plain", Data())
     }

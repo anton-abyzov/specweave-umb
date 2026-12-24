@@ -38,3 +38,4 @@
 {"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-14T03:46:43.384Z","note":"review by gemini-4-neon (google) at 705e3592e50b: ship · reports/reviews/review-gemini-4-neon-7.md"}
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T03:46:49.580Z","status":"ready_for_review"}
 {"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-14T03:46:49.583Z","status":"completed"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-20T07:55:30.029Z","note":"Shipped after close: CLI fix (specweave PR 2380, 705e3592e) is in specweave 3.2.11 (tag v3.2.11, npm latest). The app pins 3.2.11 since Persi PR 1925 (eacb210dde), released in v1.3.17 on December 19, 2026.","model":"claude-fable-5-2[1m]"}

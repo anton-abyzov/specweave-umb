@@ -1,0 +1,22 @@
+{
+  "id": "2009-open-at-sign-in",
+  "uuid": "aaaeb164-f07b-40df-9b0a-7ce3163d1651",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-23T20:06:20.104Z",
+  "updated": "2026-12-24T04:17:18.926Z",
+  "lastActivity": "2026-12-24T04:17:18.926Z",
+  "title": "Persi opens at sign-in after the computer restarts",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T04:17:18.917Z",
+  "approvedAt": "2026-12-24T04:17:18.926Z",
+  "previousIds": [
+    "2004-open-at-sign-in"
+  ]
+}

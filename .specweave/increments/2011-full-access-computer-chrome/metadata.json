@@ -1,0 +1,21 @@
+{
+  "id": "2011-full-access-computer-chrome",
+  "uuid": "169089d0-c4a2-4637-bdb3-f38ea7341bf7",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-08T17:20:29.225Z",
+  "updated": "2026-12-24T06:42:47.012Z",
+  "lastActivity": "2026-12-24T06:42:47.012Z",
+  "title": "Full access for computer use and Chrome",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "previousIds": [
+    "1715-full-access-computer-chrome"
+  ],
+  "readyForReviewAt": "2026-12-24T06:42:47.008Z",
+  "approvedAt": "2026-12-24T06:42:47.012Z"
+}

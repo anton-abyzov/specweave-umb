@@ -1,0 +1,4 @@
+Apps installed:
+Name    Bundle Identifier      Version   Bundle Version
+-----   --------------------   -------   --------------
+Persi   com.specwithcode.ios   1.0.4     1992          

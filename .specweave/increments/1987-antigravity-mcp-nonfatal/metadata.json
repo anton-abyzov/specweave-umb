@@ -1,0 +1,18 @@
+{
+  "id": "1987-antigravity-mcp-nonfatal",
+  "uuid": "7043f7e6-33ad-41eb-81e7-c6b905d795d8",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-21T05:42:27.886Z",
+  "updated": "2026-12-21T06:38:51.577Z",
+  "lastActivity": "2026-12-21T06:38:51.577Z",
+  "title": "Antigravity sessions survive a user MCP server that fails to connect",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-21T06:38:51.575Z",
+  "approvedAt": "2026-12-21T06:38:51.577Z",
+  "previousIds": [
+    "1986-antigravity-mcp-nonfatal"
+  ]
+}

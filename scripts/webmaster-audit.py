@@ -28,7 +28,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-DEFAULT_SITES = ["https://verified-skill.com", "https://anymodel.dev", "https://spec-weave.com"]
+# anymodel.dev was retired on December 19, 2026 and redirects to persi.dev.
+DEFAULT_SITES = ["https://verified-skill.com", "https://spec-weave.com"]
 UA = {"User-Agent": "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)"}
 ASSET = re.compile(r"\.(png|jpe?g|svg|webp|avif|gif|ico|css|js|mjs|woff2?|webmanifest|xml|txt|json|pdf|mp4|webm|zip|dmg)$|^/(_next|api|cdn-cgi)/")
 # Parameters that select a view or a position on the same served page (tracking, tab, video time,
