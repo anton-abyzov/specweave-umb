@@ -13,3 +13,5 @@
 {"t":"T-06","e":"done","by":"claude@minisforum","at":"2026-12-24T11:14:17.274Z","evidence":"gh pr view 1988 --repo anton-abyzov/persi --json state --jq .state → exit 0\nlog: .specweave/increments/2021-android-iphone-parity/reports/task-T-06.txt\nMERGED\nHEAD 32e452f29","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"claim","by":"claude@minisforum","at":"2026-12-24T15:10:36.891Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"done","by":"claude@minisforum","at":"2026-12-24T15:10:36.893Z","evidence":"gh pr view 1989 --repo anton-abyzov/persi --json state --jq .state → exit 0\nlog: .specweave/increments/2021-android-iphone-parity/reports/task-T-07.txt\nMERGED\nHEAD 32e452f29","model":"claude-fable-5-2[1m]"}
+{"t":"T-08","e":"claim","by":"claude@minisforum","at":"2026-12-24T15:47:38.930Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-08","e":"done","by":"claude@minisforum","at":"2026-12-24T15:47:38.934Z","evidence":"gh pr view 1999 --repo anton-abyzov/persi --json state --jq .state → exit 0\nlog: .specweave/increments/2021-android-iphone-parity/reports/task-T-08.txt\nMERGED\nHEAD 32e452f29","model":"claude-fable-5-2[1m]"}
