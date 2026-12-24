@@ -1,13 +1,17 @@
 {
   "id": "2018-linux-shared-desktop-host",
   "uuid": "df4e6c14-18b4-4f43-b757-2b2bc84fed13",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T05:57:04.682Z",
-  "updated": "2026-12-24T05:57:04.682Z",
-  "lastActivity": "2026-12-24T05:57:04.682Z",
+  "updated": "2026-12-24T14:46:06.334Z",
+  "lastActivity": "2026-12-24T14:46:06.334Z",
   "title": "Shared Desktop hosting on Linux: see, control and unlock a Linux machine from another device",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

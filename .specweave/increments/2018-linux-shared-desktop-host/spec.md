@@ -29,10 +29,10 @@ Out: hosting on Windows; the AppImage; machines with no display attached; NVIDIA
 - [ ] AC-05: Turning hosting on, and each new view, control, unlock or login-screen grant, needs a person at the machine to authenticate in the system's own dialog. An answer from the desktop app alone never grants anything.
 - [ ] AC-06: The session rules, grants, attempt limits, audit and machine key belong to a dedicated service user. A program running as the desktop user cannot read frames, inject input or change a grant through the service.
 - [ ] AC-07: The service registers with the local Persi server using its own host-only key. That key opens no other route, and the server cannot read frames, input or passwords.
-- [ ] AC-08: While the unlocked desktop is shared, a banner names the device and has a working Stop. Without a ready banner no desktop frame or input passes.
+- [ ] AC-08: While the unlocked desktop is shared, a banner names the device and has a working Stop, also when the main app is closed. Without a ready banner no desktop frame or input passes. GNOME's overview may cover it, and the docs say so.
 - [ ] AC-09: The viewer shows no Mac-only wording, action or permission step for a Linux host, and Command shortcuts reach Linux as Control shortcuts by default.
 - [ ] AC-10: The .deb installs the service turned off. An update keeps the owner's choice, ends and re-locks a live session first, and restarts the service. Removing the package stops it and deletes grants and keys.
-- [ ] AC-11: With the Can unlock grant, the owner unlocks a locked machine from the viewer. The password is checked by the system, is never typed into the user's session, stored or logged. Three failures pause the device for 15 minutes, across a service restart. The machine locks again after the session ends, as on a Mac, and also after Stop.
+- [ ] AC-11: With the Can unlock grant, the owner unlocks a locked machine from the viewer. The password is checked by the system, is never typed into the user's session, stored or logged. Three failures pause the device for 15 minutes, across a service restart. The machine locks again after the session ends, as on a Mac, and also after Stop and after a crash of the service. While locked, ordinary keys and clicks do nothing.
 - [ ] AC-12: With a separate permission that is off by default, an approved device sees and uses the login screen after a reboot, signs in, and then sees the desktop once the banner is up.
 - [ ] AC-13: A recorded run in a released version shows view, control, lock, unlock, reconnect after a lock, a network drop and a Persi restart, and the state after a reboot, with what cannot work. Mac hosting tests pass unchanged and a Mac still hosts.
 
@@ -55,13 +55,24 @@ One system service with two processes. The native broker has the few privileges 
 | GNOME Desktop Sharing | yes | no | no | rejected: ends at lock |
 | GNOME Remote Login | separate session | yes | yes | rejected: a different session from the one on the display |
 | GNOME Shell extension | yes | yes | no | rejected: no login screen, breaks with Shell updates |
-| Kernel capture and virtual input | yes | yes | yes | chosen, subject to T-02 |
+| Kernel capture and virtual input | yes | yes | yes | chosen, measured in T-02 |
 
 Research: [options](reports/options-research.md). Reviews of the design: [security](reports/security-critique.md), [delivery](reports/delivery-critique.md).
 
-Delivery is in four pull requests: broker; service, credential and package with view and control; unlock with the viewer wording; login screen. Each leaves hosting off until a person turns it on. Mac files keep their behaviour: new timings and features are optional and default to today's values.
+Measured on linux-mini (Ubuntu 26.04, GNOME 50, AMD, 4K), full record in [facts](reports/spike/facts.md):
 
-Risks: a banner on GNOME Wayland is as uncertain as capture and is tested in T-02; a keyboard layout at the login screen may differ from the user's; a program with passwordless sudo is root, and no design protects against that, so Settings says so when it is found.
+| State | Picture | Input |
+|---|---|---|
+| Unlocked | yes | yes |
+| Locked | yes | yes |
+| Blanked | none exists | wakes the display in about 100 ms |
+| Login screen | yes | yes |
+
+Scaled to 1080p on the GPU, a picture takes about 4 ms, and 60 a second use 16% of one core. Capture needs `CAP_SYS_ADMIN`, not full root.
+
+Delivery is in two pull requests: the native broker with its tests, then the service, server credential, viewer, package and docs. Hosting stays off until a person turns it on. Mac files keep their behaviour: new timings and features are optional and default to today's values.
+
+Risks: a keyboard layout at the login screen may differ from the user's; a program with passwordless sudo is root, and no design protects against that, so Settings says so when it is found; the greeter right after a boot, several displays and a real sign-in are not measured yet and belong to T-15.
 
 ## Decisions
 
@@ -79,6 +90,11 @@ Risks: a banner on GNOME Wayland is as uncertain as capture and is tested in T-0
 - D-07 The login screen is a separate permission, off by default.
 - D-08 The cursor is drawn into the picture, and no separate pointer position is sent.
 - D-09 Command maps to Control on a Linux host, with Control still available and Super reachable from the viewer's menu.
+- D-10 The banner and prompt are X11 windows drawn by a separate small run of the app, started by a session agent. A Wayland window cannot stay on top, and the main app may be closed.
+- D-11 Ordinary input is refused while the session is locked. The lock hint can be forged by a program of the same user, so a claimed lock must not open a way to type or click without a banner.
+- D-12 After the active session changes, no picture is taken until the display shows a new framebuffer. The old session's last picture was seen on the display for seconds after a switch.
+- D-13 The password check is its own short-lived process with no capabilities and no devices.
+- D-14 A file on disk and the unit's stop step lock the machine if the broker crashes after a remote unlock.
 
 ### Open
 
@@ -90,7 +106,7 @@ Risks: a banner on GNOME Wayland is as uncertain as capture and is tested in T-0
 - AC: AC-01 | Files: .specweave/increments/2018-linux-shared-desktop-host/spec.md, .specweave/increments/2018-linux-shared-desktop-host/reports/contract.md | Test: grep -q "Frame types" .specweave/increments/2018-linux-shared-desktop-host/reports/contract.md
 
 ### T-02 Feasibility spike on the target machine
-- AC: AC-01 | Files: .specweave/increments/2018-linux-shared-desktop-host/reports/spike.md | Test: grep -q "Login screen" .specweave/increments/2018-linux-shared-desktop-host/reports/spike.md
+- AC: AC-01 | Files: .specweave/increments/2018-linux-shared-desktop-host/reports/spike/facts.md | Test: grep -q "Login screen" .specweave/increments/2018-linux-shared-desktop-host/reports/spike/facts.md
 **Dependencies**: T-01
 
 ### T-03 Native broker: capture, input, session state
