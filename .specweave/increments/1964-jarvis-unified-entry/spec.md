@@ -46,7 +46,7 @@ Out:
 - none
 
 ## Review
-- Reviewer: antigravity (gemini-4-neon)
+- Reviewer: google (gemini-4-neon)
 - Depth: deep
 - Required: yes
 
