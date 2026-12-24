@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.653Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.659Z","note":"session 01a2a62d-964c-7343-b425-eae99018accd"}
+{"t":"T-12","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.661Z"}
+{"t":"T-12","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-24T03:56:07.664Z","evidence":"Merged bdf0e47f2 on origin/develop. M5 verified 46/46 in run-worker-cli-root.test.ts and run-mjs.test.ts. /Users/anton/.specwithcode/m4/evidence/board-88fd-20261223/1996-hook.log\nHEAD e29e6e195","link":"https://github.com/anton-abyzov/specweave/pull/2397"}

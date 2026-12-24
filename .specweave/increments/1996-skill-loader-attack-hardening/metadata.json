@@ -1,13 +1,18 @@
 {
   "id": "1996-skill-loader-attack-hardening",
   "uuid": "4e61f572-8b1f-434a-8436-938b021dde39",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-23T15:11:18.434Z",
-  "updated": "2026-12-23T15:11:18.434Z",
-  "lastActivity": "2026-12-23T15:11:18.434Z",
+  "updated": "2026-12-24T03:56:07.664Z",
+  "lastActivity": "2026-12-24T03:56:07.664Z",
   "title": "Block agent-run loader skills and close the gaps the skills.sh campaign exposed",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/vskill",
+    "repositories/anton-abyzov/vskill-platform"
+  ]
 }
