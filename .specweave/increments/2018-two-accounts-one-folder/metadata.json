@@ -1,0 +1,12 @@
+{
+  "id": "2018-two-accounts-one-folder",
+  "uuid": "a3f8b426-7212-4d3a-9a79-01bcee68aeb9",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-24T05:40:41.816Z",
+  "updated": "2026-12-24T05:40:41.816Z",
+  "lastActivity": "2026-12-24T05:40:41.816Z",
+  "title": "Two Persi accounts on one Mac are safe on the same project folder",
+  "project": "specweave-umb"
+}
