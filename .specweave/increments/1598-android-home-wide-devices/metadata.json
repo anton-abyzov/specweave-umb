@@ -1,0 +1,15 @@
+{
+  "id": "1598-android-home-wide-devices",
+  "uuid": "d3608ad8-b68a-4baa-9602-ba2d07383b24",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-30T20:46:43.782Z",
+  "updated": "2026-12-01T00:34:05.266Z",
+  "lastActivity": "2026-12-01T00:34:05.266Z",
+  "title": "Android home, wide screens, devices and settings parity",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-01T00:34:05.261Z",
+  "approvedAt": "2026-12-01T00:34:05.266Z"
+}

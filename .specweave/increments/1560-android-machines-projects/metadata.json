@@ -1,0 +1,15 @@
+{
+  "id": "1560-android-machines-projects",
+  "uuid": "bd9882cc-0016-461d-9f3c-b65bae4daea8",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-29T01:29:44.607Z",
+  "updated": "2026-11-29T03:38:10.007Z",
+  "lastActivity": "2026-11-29T03:38:10.007Z",
+  "title": "Android machines and projects parity with iPhone",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-29T03:38:10.006Z",
+  "approvedAt": "2026-11-29T03:38:10.007Z"
+}

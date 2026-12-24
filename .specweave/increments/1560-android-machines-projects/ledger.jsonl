@@ -1,0 +1,20 @@
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T02:02:24.090Z","note":"review by gpt-6.2-sol (openai) at 87963cdbc84f: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:57.853Z","note":"session 0f799dce-d26a-4427-a379-79f398f26116","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:57.855Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:06:57.856Z","evidence":"cd5a77ff5, 5f1b47bf1: nicknames, fleet cache, roster linking; sync tests 152 pass\nHEAD 54005874d0","link":"https://github.com/anton-abyzov/specwithcode/pull/1070","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:07:01.783Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:07:01.785Z","evidence":"cd5a77ff5: team rules, server.getSettings/updateSettings, project settings; LiveEngineTest settings tests pass\nHEAD 54005874d0","link":"https://github.com/anton-abyzov/specwithcode/pull/1070","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:07:04.394Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:07:04.396Z","evidence":"cd5a77ff5: LinkedProjectResolver port; LinkedProjectResolverTest pass\nHEAD 54005874d0","link":"https://github.com/anton-abyzov/specwithcode/pull/1070","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:07:06.239Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:07:06.240Z","evidence":"87963cdbc, 5f1b47bf1: machine detail, add device, defaults, team rules, project settings, linked UI; app tests 56 pass\nHEAD 54005874d0","link":"https://github.com/anton-abyzov/specwithcode/pull/1070","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:07:09.550Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-05","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-29T02:07:09.552Z","evidence":"./gradlew test :app:assembleDebug green (72/84/152/56); connectedDebugAndroidTest 6/6 headless Pixel 10 Pro API 36\nHEAD 54005874d0","link":"https://github.com/anton-abyzov/specwithcode/pull/1070","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T02:30:28.435Z","note":"review by gpt-6.2-sol (openai) at 5f1b47bf1b75: fix first · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T02:37:06.517Z","note":"review by gpt-6.2-sol (openai) at 213a817b1cd9: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T02:42:35.404Z","note":"review by gpt-6.2-sol (openai) at 8a0f14ec9ae2: fix first · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T02:47:40.396Z","note":"review by gpt-6.2-sol (openai) at a2c558ea128e: fix first · reports/reviews/review-gpt-6.2-sol-5.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T02:55:53.417Z","note":"review by gpt-6.2-sol (openai) at a0003528cd60: fix first · reports/reviews/review-gpt-6.2-sol-6.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T03:04:42.015Z","note":"review by gpt-6.2-sol (openai) at c194c7d0f072: fix first · reports/reviews/review-gpt-6.2-sol-7.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T03:10:01.109Z","note":"review by gpt-6.2-sol (openai) at f705fb9003f2: fix first · reports/reviews/review-gpt-6.2-sol-8.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-11-29T03:15:56.411Z","note":"review by gpt-6.2-sol (openai) at 7ac6b5fe7f39: ship · reports/reviews/review-gpt-6.2-sol-9.md"}
