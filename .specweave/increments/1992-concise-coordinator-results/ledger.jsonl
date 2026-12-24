@@ -12,3 +12,4 @@
 {"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-24T17:02:04.897Z","note":"session 01a29fde-e30a-7fe2-880b-b26f8ea7a239"}
 {"t":"T-03","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-24T17:02:04.898Z"}
 {"t":"T-03","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-24T17:02:04.899Z","evidence":"test -s .specweave/increments/1992-concise-coordinator-results/reports/delivery.md → exit 0\nlog: .specweave/increments/1992-concise-coordinator-results/reports/task-T-03.txt\nPR #1956 shipped in v1.3.25. Both phones launched. Duo Results only verified. M5 runtime and desktop view unverified. See reports/delivery.md.\nHEAD 16009d248d"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T17:07:30.111Z","note":"review by gemini-4-neon (google) at 7973ab54dca7: ship · reports/reviews/review-gemini-4-neon-3.md"}
