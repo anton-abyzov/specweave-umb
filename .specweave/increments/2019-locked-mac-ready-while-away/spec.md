@@ -53,7 +53,7 @@ Research, design and adversarial review: `~/.specwithcode/m4/scratch/2026-12-24-
   - on AC power, AC system sleep, FileVault, automatic macOS installs and screen-lock delay
 
   The probes need no administrator rights, write nothing and send nothing off the Mac.
-- [ ] AC-06: Renewal follows D-02. If D-02 is "renew on every view": an authenticated view from a `connect` device with `linked === true` and a live control grant sets `lastUsedAt` on that device's control grant and live unlock grant in one save. A browser tab, an unlinked device, a device without a live control grant, or a grant already expired renews nothing. Otherwise this AC follows the answer recorded under D-02.
+- [ ] AC-06: An authenticated view allowed by an existing view grant from a `connect` device with `linked === true` and a live control grant sets `lastUsedAt` on that device's control grant and live unlock grant in one save. A browser tab, an unlinked device, a device without a live control grant, or a grant already expired renews nothing. Renewal no longer requires a successful helper start. Defer the save until after the view starts and write at most once per minute per device.
 - [ ] AC-07: A Can unlock change is never silent. A failed unlock save during consent shows an error on the consent window. Before a person confirms a control re-consent that would drop Can unlock for a device that had it, the consent window says so.
 - [ ] AC-08: The desktop app replaces its installed-service bearer when a ticket or bearer call returns 401, and when fewer than 7 days remain. The screen-share host reattaches without an app restart.
 - [ ] AC-09: While the screen-share store is unhealthy because an existing file failed to read or unseal:
@@ -91,13 +91,13 @@ Security stays as it is:
 
 ### Asked
 - D-01 Remote access must survive weeks away, including unlock with settings made in advance (Anton, December 24, 2026, quoted under Problem).
-- D-02 Should an authenticated view renew control and Can unlock? Asked on a card, December 24, 2026. Pending; AC-06 waits on it. Recommended: renew on every view from the linked installed app.
+- D-02 Renew on every view. The owner chose this on a card on December 24, 2026.
 ### Defaulted (change any before sw-do)
 - D-03 Readiness stays on the host; nothing is sent off the Mac. Changing that would change the privacy statement in `docs/studio/screen-sharing.md:55-57`.
 - D-04 The viewer warns 7 days before a grant ends.
 - D-05 New reasons are optional fields, never new literals, because the host app, its service and the viewer update separately.
 ### Open
-- D-02
+None.
 
 ## Tasks
 
@@ -105,15 +105,15 @@ Security stays as it is:
 - AC: AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShareAway.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShare.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShareAway.test.ts | Test: node node_modules/vite-plus/bin/vp test run packages/contracts/src/screenShareAway.test.ts
 
 ### T-02 Host: cause, refusal detail and own end dates
-- AC: AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareAway.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareAway.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareLock.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareUnlock.session.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/screenShareAway.logic.test.ts apps/desktop/src/screenShare/screenShareUnlock.session.test.ts apps/desktop/src/screenShare/screenShareLock.logic.test.ts
+- AC: AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareAway.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareAway.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareLock.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareUnlock.session.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareControl.session.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSecurity.session.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlDeps.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenControl.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenControlDeps.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareLock.logic.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/screenShareAway.logic.test.ts apps/desktop/src/screenShare/screenShareUnlock.session.test.ts apps/desktop/src/screenShare/screenShareLock.logic.test.ts
 
 ### T-03 Viewer: one text per cause and the end-date line
-- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewerLock.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewerLock.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewer.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/screenViewerLock.logic.test.ts
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewerLock.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewerLock.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewer.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewerLockPanel.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewerRun.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareBrowser.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/MachineScreenReadiness.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareExpiry.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/screenViewerLock.logic.test.ts
 
 ### T-04 Host: Ready while away probes, IPC and card
 - AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareAwayProbes.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareAwayProbes.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/screenShare.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenShareAwayCard.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareAwayCard.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareAwayCard.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenShareSettings.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/screenShareAwayProbes.test.ts apps/web/src/components/screenShare/screenShareAwayCard.logic.test.ts
 
-### T-05 Host: renewal on authenticated use, per D-02
+### T-05 Host: renew live grants on each authenticated linked app view
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareStore.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareStore.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareAway.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.logic.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/ScreenShareStore.test.ts apps/desktop/src/screenShare/screenShareAway.logic.test.ts
 
 ### T-06 Host: Can unlock changes are never silent
@@ -123,7 +123,7 @@ Security stays as it is:
 - AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/backend/DesktopLocalService.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/backend/desktopServiceBearerRenewal.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/backend/desktopServiceBearerRenewal.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/screenShare.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/backend/desktopServiceBearerRenewal.test.ts
 
 ### T-08 Host: a store that failed to open is never overwritten
-- AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareStore.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareStore.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.logic.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/ScreenShareStore.test.ts
+- AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareStore.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareStore.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.testkit.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/ScreenShareStore.test.ts
 
 ### T-09 Docs and translations
 - AC: AC-10 | Files: repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/messages | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/i18n/i18n.test.ts
