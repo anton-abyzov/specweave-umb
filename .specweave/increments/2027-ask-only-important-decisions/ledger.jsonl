@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T20:00:19.211Z","note":"review by gemini-4-neon (google) at a17d1805b04b: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T20:00:27.577Z","note":"review by gemini-4-neon (google) at 3622610ec41c: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-24T20:03:48.665Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-6"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-24T20:03:48.666Z","note":"session f4c109fb-89d6-41b5-9ed9-1bf169d648ef","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T20:03:48.667Z","model":"claude-opus-5-6"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T20:03:48.668Z","evidence":"node --check .specweave/increments/2027-ask-only-important-decisions/reports/extract-questions.mjs → exit 0\nlog: .specweave/increments/2027-ask-only-important-decisions/reports/task-T-01.txt\nHEAD 600173195e","line":"Reviewed 2,963 past questions","model":"claude-opus-5-6"}
