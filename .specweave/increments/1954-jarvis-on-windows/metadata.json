@@ -1,16 +1,18 @@
 {
   "id": "1954-jarvis-on-windows",
   "uuid": "31b7b9b8-3e8d-467a-b46d-f1388f1a89e6",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T02:04:39.711Z",
-  "updated": "2026-12-24T14:55:26.297Z",
-  "lastActivity": "2026-12-24T14:55:26.297Z",
+  "updated": "2026-12-24T16:40:37.557Z",
+  "lastActivity": "2026-12-24T16:40:37.557Z",
   "title": "Persi Jarvis on Windows",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T16:40:37.553Z",
+  "approvedAt": "2026-12-24T16:40:37.557Z"
 }
