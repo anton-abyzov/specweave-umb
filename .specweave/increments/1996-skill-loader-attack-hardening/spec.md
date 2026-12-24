@@ -37,6 +37,7 @@ Out: the social campaign (separate approval per post); resetting or recomputing 
 - [ ] AC-19: Background scan starts stay within an hourly and a daily cap on every background path, and a refused start writes nothing.
 - [ ] AC-20: Waiting rows whose name is not published elsewhere are scanned first; about 10% of the budget stays for the rest, chosen at selection time with a bounded query.
 - [ ] AC-21: A background scan writes about 1 state event, with its steps kept in that event and every check still running.
+- [ ] AC-22: Each hour keeps 100 scan starts for new names, 25 for published names, 75 for changed published skills and 50 for held rows, inside the same 250 an hour and 6,000 a day; held rows are retried only when a free judge can take them, and the numbers are config.
 
 ## Approach
 
@@ -119,3 +120,6 @@ Risks: false positives on honest skills that bundle scripts, covered by the f08 
 
 ### T-18 One final state event per background scan
 - AC: AC-21 | Files: repositories/anton-abyzov/vskill-platform/src/lib/queue/**, repositories/anton-abyzov/vskill-platform/src/lib/submission/** | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- src/lib/queue src/lib/submission
+
+### T-19 Scan lanes and judge gate for held rows
+- AC: AC-22 | Files: repositories/anton-abyzov/vskill-platform/src/lib/submission/**, repositories/anton-abyzov/vskill-platform/src/lib/queue/**, repositories/anton-abyzov/vskill-platform/src/lib/ai/**, repositories/anton-abyzov/vskill-platform/src/app/api/v1/internal/**, repositories/anton-abyzov/vskill-platform/wrangler.jsonc | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- src/lib/queue src/lib/submission
