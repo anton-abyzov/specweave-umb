@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T22:07:32.374Z",
-  "updated": "2026-12-24T22:34:54.164Z",
-  "lastActivity": "2026-12-24T22:34:54.164Z",
+  "updated": "2026-12-24T22:45:43.417Z",
+  "lastActivity": "2026-12-24T22:45:43.417Z",
   "title": "Outdated delivery record is a note, not a status",
   "project": "specweave-umb",
   "repositories": [
