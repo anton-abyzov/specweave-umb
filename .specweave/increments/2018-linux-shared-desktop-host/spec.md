@@ -1,0 +1,146 @@
+# Shared Desktop hosting on Linux: see, control and unlock a Linux machine from another device
+
+## Review
+
+- Reviewer: google (gemini-4-neon)
+- Depth: high
+- Required: yes
+
+Use Gemini 4 Neon on Copilot at High first, then Gemini 4 Neon on Antigravity.
+
+## Problem
+
+Shared Desktop can show, control and unlock a Mac. A Linux machine can only be on the viewing side: its server never offers hosting and its desktop app answers "not supported" before any capture starts. An owner who is away from a Linux machine cannot see its screen, and cannot get past its lock screen or sign in after a restart. GNOME's own Desktop Sharing ends when the screen locks, so it does not solve this.
+
+The owner asked for the same flow as on a Mac (December 24, 2026): open the machine, see its screen, request control, and unlock it when it is locked.
+
+## Scope
+
+In: hosting on Linux with systemd, logind and a display driven through DRM/KMS, installed from the .deb; GNOME on Wayland is the proven target. View, control, unlock, re-lock, the login screen, and recovery after a lock, a network drop, a Persi restart and a reboot. Linux wording and key mapping in the viewer.
+
+Out: hosting on Windows; the AppImage; machines with no display attached; NVIDIA, hybrid graphics and HDR until each is proven; a disk passphrase before boot; another user's session; clipboard, audio and files.
+
+## Acceptance Criteria
+
+- [ ] AC-01: The chosen approach is backed by measurements on a real GNOME Wayland machine for the unlocked desktop, lock screen, blanked display and login screen, and the rejected options are recorded.
+- [ ] AC-02: From another machine, an approved device sees the Linux desktop. The service does no capture while nobody is viewing.
+- [ ] AC-03: With a control grant, pointer, buttons, scroll and keys land where the viewer aimed. Every held key and button is released when control ends for any reason, including a crash of either process.
+- [ ] AC-04: Capture and input work only for the enrolled user's active session and its lock screen, or for the login screen when that is allowed. Another user's session or a text console gets no frame and no input.
+- [ ] AC-05: Turning hosting on, and each new view, control, unlock or login-screen grant, needs a person at the machine to authenticate in the system's own dialog. An answer from the desktop app alone never grants anything.
+- [ ] AC-06: The session rules, grants, attempt limits, audit and machine key belong to a dedicated service user. A program running as the desktop user cannot read frames, inject input or change a grant through the service.
+- [ ] AC-07: The service registers with the local Persi server using its own host-only key. That key opens no other route, and the server cannot read frames, input or passwords.
+- [ ] AC-08: While the unlocked desktop is shared, a banner names the device and has a working Stop. Without a ready banner no desktop frame or input passes.
+- [ ] AC-09: The viewer shows no Mac-only wording, action or permission step for a Linux host, and Command shortcuts reach Linux as Control shortcuts by default.
+- [ ] AC-10: The .deb installs the service turned off. An update keeps the owner's choice, ends and re-locks a live session first, and restarts the service. Removing the package stops it and deletes grants and keys.
+- [ ] AC-11: With the Can unlock grant, the owner unlocks a locked machine from the viewer. The password is checked by the system, is never typed into the user's session, stored or logged. Three failures pause the device for 15 minutes, across a service restart. The machine locks again after the session ends, as on a Mac, and also after Stop.
+- [ ] AC-12: With a separate permission that is off by default, an approved device sees and uses the login screen after a reboot, signs in, and then sees the desktop once the banner is up.
+- [ ] AC-13: A recorded run in a released version shows view, control, lock, unlock, reconnect after a lock, a network drop and a Persi restart, and the state after a reboot, with what cannot work. Mac hosting tests pass unchanged and a Mac still hosts.
+
+## Approach
+
+```mermaid
+flowchart LR
+  V["Viewer on another machine"] <-->|"sealed channel"| S["Persi server, a relay only"]
+  S <-->|"loopback, host-only key"| R["Session rules, service user"]
+  R <-->|"inherited socket"| B["Native broker: capture, input, password check"]
+  B <-->|"local socket, checked user"| A["Desktop app: prompt, banner, settings"]
+  B --> K["Kernel display and virtual input"]
+```
+
+One system service with two processes. The native broker has the few privileges needed: it reads the picture the display is scanning out, acts as a virtual keyboard and pointer, checks a password through PAM, asks polkit, and reads session state from logind. It starts the session rules as a dedicated user with no login and no privileges. The rules are the ones Macs use today (`ScreenShareSessions`, `ScreenShareHost`, `ScreenShareStore`), which import no Electron, with Linux adapters. The desktop app only draws; it can deny and stop, never allow. Interfaces: [contract](reports/contract.md).
+
+| Option | Unlocked | Locked | Login screen | Result |
+|---|---|---|---|---|
+| Desktop portal | yes | no | no | rejected: ends at lock |
+| GNOME Desktop Sharing | yes | no | no | rejected: ends at lock |
+| GNOME Remote Login | separate session | yes | yes | rejected: a different session from the one on the display |
+| GNOME Shell extension | yes | yes | no | rejected: no login screen, breaks with Shell updates |
+| Kernel capture and virtual input | yes | yes | yes | chosen, subject to T-02 |
+
+Research: [options](reports/options-research.md). Reviews of the design: [security](reports/security-critique.md), [delivery](reports/delivery-critique.md).
+
+Delivery is in four pull requests: broker; service, credential and package with view and control; unlock with the viewer wording; login screen. Each leaves hosting off until a person turns it on. Mac files keep their behaviour: new timings and features are optional and default to today's values.
+
+Risks: a banner on GNOME Wayland is as uncertain as capture and is tested in T-02; a keyboard layout at the login screen may differ from the user's; a program with passwordless sudo is root, and no design protects against that, so Settings says so when it is found.
+
+## Decisions
+
+### Asked
+
+- D-01 Build hosting on Linux, the locked case included, and install what it needs on the test machine (owner, December 24, 2026).
+
+### Defaulted (change any before sw-do)
+
+- D-02 A system service holds the rules and grants, not the desktop app. An app-hosted first stage was rejected: it asks for a password at each start, never reaches the login screen, and lets any program of the same user drive the privileged part.
+- D-03 New grants need polkit administrator authentication, with no cached approval. If polkit approves with no person involved, the grant is refused.
+- D-04 The unlock password is checked through PAM and the session is then unlocked through logind. It is not typed into the session, because a program there can imitate a lock screen.
+- D-05 The lock state is not trusted on its own: it can hide the banner only while the service has confirmed the lock.
+- D-06 Stop at the machine after a remote unlock locks it. On a Mac, Stop leaves it unlocked; on Linux another program could press it.
+- D-07 The login screen is a separate permission, off by default.
+- D-08 The cursor is drawn into the picture, and no separate pointer position is sent.
+- D-09 Command maps to Control on a Linux host, with Control still available and Super reachable from the viewer's menu.
+
+### Open
+
+- none
+
+## Tasks
+
+### T-01 Plan, options and contract
+- AC: AC-01 | Files: .specweave/increments/2018-linux-shared-desktop-host/spec.md, .specweave/increments/2018-linux-shared-desktop-host/reports/contract.md | Test: grep -q "Frame types" .specweave/increments/2018-linux-shared-desktop-host/reports/contract.md
+
+### T-02 Feasibility spike on the target machine
+- AC: AC-01 | Files: .specweave/increments/2018-linux-shared-desktop-host/reports/spike.md | Test: grep -q "Login screen" .specweave/increments/2018-linux-shared-desktop-host/reports/spike.md
+**Dependencies**: T-01
+
+### T-03 Native broker: capture, input, session state
+- AC: AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/native/linux-screen-broker/, repositories/anton-abyzov/specwithcode/.gitignore | Test: cd repositories/anton-abyzov/specwithcode/native/linux-screen-broker && cargo test --locked
+**Dependencies**: T-01
+
+### T-04 Broker link and Linux adapters for the session rules
+- AC: AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/linux/, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareTyping.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.deps.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.logic.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare
+**Dependencies**: T-01
+
+### T-05 Service entry, root-owned grants and machine key
+- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/linux/, repositories/anton-abyzov/specwithcode/apps/desktop/vite.config.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/linux
+**Dependencies**: T-04
+
+### T-06 Host-only credential on the server
+- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShare.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/personDevice.ts, repositories/anton-abyzov/specwithcode/apps/server/src/auth/personDevice.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/, repositories/anton-abyzov/specwithcode/apps/server/src/environment/ServerEnvironment.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/screenShare apps/server/src/auth/personDevice.test.ts
+**Dependencies**: T-01
+
+### T-07 Desktop app draws the prompt, banner and settings for the service
+- AC: AC-05, AC-06, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/screenShare.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/linux/, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenShareSettings.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare apps/web/src/components/screenShare/ScreenShareSettings.test.tsx
+**Dependencies**: T-05
+
+### T-08 Viewer: Linux wording, keys and readiness
+- AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShare.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare packages/contracts/src/screenShare
+**Dependencies**: T-01
+
+### T-09 Package, unit, polkit action, maintainer scripts and CI
+- AC: AC-10 | Files: repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.ts, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/resources/linux/, repositories/anton-abyzov/specwithcode/scripts/linux-update-proof.mjs, repositories/anton-abyzov/specwithcode/.github/workflows/ | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run scripts/build-desktop-artifact.test.ts
+**Dependencies**: T-03, T-05
+
+### T-10 Unlock and re-lock
+- AC: AC-04, AC-11 | Files: repositories/anton-abyzov/specwithcode/native/linux-screen-broker/, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/linux/ | Test: cd repositories/anton-abyzov/specwithcode/native/linux-screen-broker && cargo test --locked unlock
+**Dependencies**: T-02, T-03, T-05
+
+### T-11 Login screen and reboot
+- AC: AC-12 | Files: repositories/anton-abyzov/specwithcode/native/linux-screen-broker/, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/linux/ | Test: cd repositories/anton-abyzov/specwithcode/native/linux-screen-broker && cargo test --locked greeter
+**Dependencies**: T-10
+
+### T-12 Hostile-client tests
+- AC: AC-06, AC-07, AC-11 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/linux/, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/noAgentPath.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/linux apps/server/src/screenShare/noAgentPath.test.ts
+**Dependencies**: T-07, T-10
+
+### T-13 Docs
+- AC: AC-10, AC-13 | Files: repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md, repositories/anton-abyzov/specwithcode/docs/user/install.md | Test: grep -q "Linux" repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md
+**Dependencies**: T-09
+
+### T-14 Independent reviews
+- AC: AC-06 | Files: .specweave/increments/2018-linux-shared-desktop-host/reports/review.md | Test: grep -qi "verdict" .specweave/increments/2018-linux-shared-desktop-host/reports/review.md
+**Dependencies**: T-12, T-13
+
+### T-15 Live proof in a released version
+- AC: AC-02, AC-03, AC-11, AC-12, AC-13 | Files: .specweave/increments/2018-linux-shared-desktop-host/reports/live-proof.md | Test: grep -q "Reboot" .specweave/increments/2018-linux-shared-desktop-host/reports/live-proof.md
+**Dependencies**: T-14
