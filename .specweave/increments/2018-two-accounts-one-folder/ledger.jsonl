@@ -12,3 +12,5 @@
 {"t":"T-07","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:34.058Z","evidence":"app 17da6a736; OrchestratorSwitcher.test.tsx passes\nHEAD a4db15cba","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"claim","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:34.836Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:34.838Z","evidence":"app c14ee8096; accountLivePaths, accountLivePublisher, ProjectFolderChange, SharedFolderNotice, i18n tests pass\nHEAD a4db15cba","model":"claude-fable-5-2[1m]"}
+{"t":"T-09","e":"claim","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:35.525Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-09","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:35.527Z","evidence":"specweave 1ca3964b7be; vitest tasks, pickup, task-newcomer, reopen: 251 passed; lint:skills clean\nHEAD a4db15cba","model":"claude-fable-5-2[1m]"}
