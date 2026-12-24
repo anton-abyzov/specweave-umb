@@ -77,6 +77,9 @@ Risks: AC-03 changes what Codex Full access asks; elicitations still go to the p
 ### Open
 - none
 
+### Follow-ups (December 24, 2026)
+- AC-03 and AC-04 did not ship: their PRs, #917 and #937, stayed held as drafts, and #940 (OpenCode lowered mode, found in review) too. The owner accepted the recommended follow-ups on December 24, 2026; they are built in increment 2026 (`2026-held-approval-follow-ups`).
+
 ## Tasks
 
 ### T-01 ACP permission answers: exact option id, no Devin bypass
