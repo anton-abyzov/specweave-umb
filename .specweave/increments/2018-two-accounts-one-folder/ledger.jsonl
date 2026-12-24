@@ -20,3 +20,5 @@
 {"t":"T-11","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T06:25:37.105Z","evidence":"umbrella a4db15cba; bash scripts/release/release-self-test.sh: 192 passed","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"claim","by":"claude@antons-macbook-pro","at":"2026-12-24T07:01:48.349Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T07:01:48.351Z","evidence":"app 3a34e661b; ProviderTurnStartService, ClaudeAdapterV2, AgentSessionImporter.integration: 334 passed; web and desktop typecheck clean, server shows only 34 older Effect-plugin diagnostics\nHEAD a4db15cba","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-pro","at":"2026-12-24T07:01:49.088Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-pro","at":"2026-12-24T07:01:49.090Z","evidence":"Same isolated run on 3a34e661b: every original byte-identical after first messages from two homes, second message and retry; Claude sent resume+forkSession+new sessionId, Codex sent thread/fork. reports/import-first-message-after.md\nHEAD a4db15cba","model":"claude-fable-5-2[1m]"}
