@@ -59,7 +59,7 @@ One system service with two processes. The native broker has the few privileges 
 
 Research: [options](reports/options-research.md). Reviews of the design: [security](reports/security-critique.md), [delivery](reports/delivery-critique.md).
 
-Measured on linux-mini (Ubuntu 26.04, GNOME 50, AMD, 4K), full record in [facts](reports/spike/facts.md):
+Measured on the test machine (Ubuntu 26.04, GNOME 50, AMD, 4K):
 
 | State | Picture | Input |
 |---|---|---|
