@@ -108,3 +108,6 @@ Risks: frame time with five districts (instancing, distance levels, texture comp
 
 ### T-16 Integration, playthroughs, frame time, license audit
 - AC: AC-01, AC-02, AC-06, AC-08 | Files: tidebreak-run/game/tests/**, tidebreak-run/game/ASSETS.md | Test: cd tidebreak-run/game && npm run check:all
+
+### T-17 Local launch, privacy and build guide
+- AC: AC-06, AC-08, AC-09 | Files: tidebreak-run/game/tools/dev.mjs, tidebreak-run/game/tools/server.mjs, tidebreak-run/game/vite.config.ts, tidebreak-run/game/README.md, tidebreak-run/game/index.html, tidebreak-run/game/docs/assets/**, tidebreak-run/game/docs/lanes/** | Test: cd tidebreak-run/game && npm run check:private
