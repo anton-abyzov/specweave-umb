@@ -8,5 +8,10 @@
   "updated": "2026-12-24T05:40:41.816Z",
   "lastActivity": "2026-12-24T05:40:41.816Z",
   "title": "Two Persi accounts on one Mac are safe on the same project folder",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "anton-abyzov/specwithcode",
+    "anton-abyzov/specweave"
+  ]
 }
