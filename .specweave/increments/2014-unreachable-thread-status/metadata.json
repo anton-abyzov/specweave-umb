@@ -1,5 +1,5 @@
 {
-  "id": "1826-unreachable-thread-status",
+  "id": "2014-unreachable-thread-status",
   "uuid": "15b44364-40be-4a90-83c9-cdc0912ee7ee",
   "status": "completed",
   "type": "feature",
@@ -15,5 +15,8 @@
   ],
   "externalLinks": {},
   "readyForReviewAt": "2026-12-12T10:10:12.462Z",
-  "approvedAt": "2026-12-12T10:10:12.464Z"
+  "approvedAt": "2026-12-12T10:10:12.464Z",
+  "previousIds": [
+    "1826-unreachable-thread-status"
+  ]
 }
