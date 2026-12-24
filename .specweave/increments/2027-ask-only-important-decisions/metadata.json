@@ -8,5 +8,6 @@
   "updated": "2026-12-24T19:37:57.747Z",
   "lastActivity": "2026-12-24T19:37:57.747Z",
   "title": "Agents take the recommended option and ask only for important decisions",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
