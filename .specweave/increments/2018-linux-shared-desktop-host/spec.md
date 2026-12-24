@@ -57,7 +57,7 @@ One system service with two processes. The native broker has the few privileges 
 | GNOME Shell extension | yes | yes | no | rejected: no login screen, breaks with Shell updates |
 | Kernel capture and virtual input | yes | yes | yes | chosen, measured in T-02 |
 
-Research: [options](reports/options-research.md). Reviews of the design: [security](reports/security-critique.md), [delivery](reports/delivery-critique.md).
+The research on the options and the security and delivery reviews of the design are kept with the increment outside the repository.
 
 Measured on the test machine (Ubuntu 26.04, GNOME 50, AMD, 4K):
 
