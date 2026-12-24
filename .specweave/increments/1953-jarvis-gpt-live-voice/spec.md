@@ -29,8 +29,8 @@ Out: video and screen sharing to GPT-Live; GPT-Live as planner, risk check or ap
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `reports/measurement.md` exists and gives, for `gpt-live-1.2` and `gpt-live-1.1` separately: latency from end of speech to final transcript and to first reply audio (p50 and worst), transcript accuracy on the technical-term clips (Kubernetes, Cloudflare, SpecWeave, VS Code, tsconfig, "open main dot py"), interruption behaviour, follow-up context across turns, and cost per minute from metered usage. Each figure is marked "measured" with its sample size, or "not measured". Apple and `gpt-live-transcribe` figures are shown on the same clips for comparison.
-- [ ] AC-02: The paid test stops before $50 of total spend. `reports/spend.md` keeps a running total, one row per paid run, starting at $0.00. The harness reads the running total before each session and refuses to start one that could cross the cap.
+Split on December 24, 2026 (D-13, owner): the paid measurement (old AC-01, AC-02, T-02), route B (old AC-10, T-07), the released-line rewording rule (old AC-12) and "Show what Persi Jarvis heard" (old AC-13) moved to `2023-jarvis-live-voice-measured-routes`, so each increment stays within 8 ACs. The remaining numbers are unchanged so earlier reviews still match.
+
 - [ ] AC-03: Consent is asked again whenever the audio recipient changes. Switching to GPT-Live clears consent on the server. Consent that names only "OpenAI" (transcription) does not cover "OpenAI GPT-Live". Changing the paying key while on GPT-Live clears consent. Changing only the model between 1.2 and 1.1 does not.
 - [ ] AC-04: Nothing starts or approves an action from the voice model. A turn starts only from the talk shortcut or the helper's own endpoint. `session.delegation.created` alone starts nothing. Only lines the planner released after the turn's effects are known are sent as commentary. A refused command is never spoken as success. Confirmations stay clicks.
 - [ ] AC-05: The first version is half duplex. Input frames are muted while GPT-Live audio plays, and the person interrupts with the shortcut or Stop. Full duplex stays off until echo cancellation exists in the Mac capture path.
@@ -38,10 +38,7 @@ Out: video and screen sharing to GPT-Live; GPT-Live as planner, risk check or ap
 - [ ] AC-07: The choice shows the price line ("$0.05 a minute while the session is open"), says it is billed to the OpenAI API key and not to the ChatGPT plan, and counts toward the Jarvis session cap. No speed badge or speed wording appears unless `reports/measurement.md` records a measured result that beats both Apple and `gpt-live-transcribe` with `AVSpeechSynthesizer` on the same clips, with word error no worse.
 - [ ] AC-08: Fake-socket tests cover the port model field, config, consent, the voice service, settings and the native PCM path, and need no paid call, no key and no network.
 - [ ] AC-09: No live microphone run happens without asking the owner first. All test audio is generated locally with the macOS `say` command. No screen capture is used.
-- [ ] AC-10: Route B (owner decided to build it, D-08) is WebRTC only, removes `OPENAI_API_KEY` (and `OPENAI_ACCESS_TOKEN`, `CODEX_ACCESS_TOKEN`, `OPENAI_BASE_URL`) from the Codex process environment, runs only on Codex versions tested for realtime voice, kept in its own list separate from the planner's `LIVE_AGENT_PLAN_TESTED_CODEX` (only 0.177.3 today; 0.178.0 and 0.179.0 are planner-tested, not realtime-tested), and refuses others, is off by default, is named "ChatGPT voice, on your ChatGPT plan" with no "experimental" or "beta" wording anywhere a person reads, shows a model version only when the session itself reports one, makes no speed claim, and is offered only when its end-to-end check passes on this Mac.
 - [ ] AC-11: Review by Gemini 4 Neon and green CI before merge. The change rides an automatic release train, with no release request.
-- [x] AC-12: GPT-Live may reword Persi's released lines (D-06). Model audio plays only inside the window a released line opened, so the model never speaks before Persi released a line. A line that reports a refusal, a failure, a blocked or unverified step, or "nothing changed" never goes to GPT-Live: this Mac's voice speaks Persi's exact words. The kind comes from the code path that chose the line, not from its words. The bubble always shows Persi's exact text.
-- [x] AC-13: "Show what Persi Jarvis heard" (D-12) is on by default and shows whatever the build switch is. When off, the bar, the bubble and the text window show only Persi's replies, not the person's words, for every speech choice. It is display only: consent, the config version, what the planner gets and the logs do not change. It is saved only when off, so an older build still reads the settings file.
 
 ## Approach
 
@@ -73,6 +70,7 @@ Rejected: GPT-Live as planner or risk check (it cannot act or score); OpenRouter
 - D-06 GPT-Live may reword Persi's answers; no word match is forced (owner, December 18, 2026). Changed from the default "GPT-Live speaks only Persi's released words, enforced by the content guard". The reply window stays: model audio outside a released line's window is silent, so the model never speaks before Persi released a line. Floor: a line that reports a refusal, a failure, a blocked step or "nothing changed" is never given to GPT-Live; this Mac's voice speaks Persi's exact line. The strict word matcher stays in the code, off.
 - D-12 Add "Show what Persi Jarvis heard", on by default, in Settings > Persi Jarvis (owner, December 18, 2026). Off hides the person's transcript in the bar and the bubble, for every speech choice. Display only.
 - D-09 Live microphone run of T-08 on M5 → approved (owner, December 18, 2026, on a card): generated sentences through the speakers into the microphone, about 5 minutes, about $0.25. The switch `LIVE_AGENT_LIVE_VOICE` stays off until T-08 passes.
+- D-13 Split this increment into two of 8 or fewer ACs; the moved parts live in 2023-jarvis-live-voice-measured-routes (owner, December 24, 2026).
 ### Defaulted (change any before sw-do)
 - D-03 Route A ships first as its own pull request; route B follows as a second one.
 - D-04 Half duplex in the first version.
@@ -92,9 +90,6 @@ Rejected: GPT-Live as planner or risk check (it cannot act or score); OpenRouter
 ### T-01 Fake-socket harness and generated clips
 - AC: AC-08, AC-09 | Files: .specweave/increments/1953-jarvis-gpt-live-voice/reports/fixtures, repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/gptLivePort.ts, repositories/anton-abyzov/specwithcode/apps/server/src/voice/live/gptLivePort.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/voice/live/gptLivePort.test.ts apps/server/src/voice/live/liveConversation.test.ts apps/server/src/voice/live/liveRelay.test.ts
 
-### T-02 Paid measurement of route A under the $50 cap
-- AC: AC-01, AC-02, AC-09 | Files: .specweave/increments/1953-jarvis-gpt-live-voice/reports/measurement.md, .specweave/increments/1953-jarvis-gpt-live-voice/reports/spend.md, .specweave/increments/1953-jarvis-gpt-live-voice/reports/scripts | Test: r=.specweave/increments/1953-jarvis-gpt-live-voice/reports; test -s $r/measurement.md && grep -q "gpt-live-1.2" $r/measurement.md && grep -q "gpt-live-1.1" $r/measurement.md && grep -q "not measured\|measured" $r/measurement.md && grep -q "Running total" $r/spend.md
-
 ### T-03 Shared contract and config for the GPT-Live choice
 - AC: AC-03, AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/liveAgent/protocol.ts, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent/LiveAgentConfig.ts, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent/LiveAgentConfig.test.ts | Test: node node_modules/vite-plus/bin/vp test run packages/shared/src/liveAgent apps/server/src/liveAgent/LiveAgentConfig.test.ts
 
@@ -106,9 +101,6 @@ Rejected: GPT-Live as planner or risk check (it cannot act or score); OpenRouter
 
 ### T-06 Settings option, price line, model picker and consent text
 - AC: AC-03, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SpeechBackendChoice.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/jarvisSpeech.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/LiveAgentSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SpeechBackendChoice.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/LiveAgentSettings.test.tsx, repositories/anton-abyzov/specwithcode/docs/user/computer-use.md | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/SpeechBackendChoice.test.tsx apps/web/src/components/settings/LiveAgentSettings.test.tsx apps/web/src/components/settings/HandsWelcome.test.tsx && node node_modules/typescript/bin/tsc --noEmit --project apps/web/tsconfig.json
-
-### T-07 Route B: ChatGPT-plan voice through Codex
-- AC: AC-10, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent/LiveAgentCodexVoice.ts, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent/LiveAgentCodexVoice.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/liveAgent/planStatus.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/liveAgent/LiveAgentCodexVoice.test.ts
 
 ### T-08 Live microphone check (only after the owner says yes, D-09)
 - AC: AC-05, AC-09 | Files: .specweave/increments/1953-jarvis-gpt-live-voice/reports/live-check.md | Test: test -s .specweave/increments/1953-jarvis-gpt-live-voice/reports/live-check.md

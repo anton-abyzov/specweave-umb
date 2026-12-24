@@ -28,28 +28,17 @@ Out: everything else in 1953 stays there. That covers video and screen sharing, 
 
 - [x] AC-01 (was 1953 AC-01): `reports/measurement.md` exists and gives, for `gpt-live-1.2` and `gpt-live-1.1` separately: latency from end of speech to final transcript and to first reply audio (p50 and worst), transcript accuracy on the technical-term clips (Kubernetes, Cloudflare, SpecWeave, VS Code, tsconfig, "open main dot py"), interruption behaviour, follow-up context across turns, and cost per minute from metered usage. Each figure is marked "measured" with its sample size, or "not measured". Apple and `gpt-live-transcribe` figures are shown on the same clips for comparison.
 - [x] AC-02 (was 1953 AC-02): The paid test stops before $50 of total spend. `reports/spend.md` keeps a running total, one row per paid run, starting at $0.00. The harness reads the running total before each session and refuses to start one that could cross the cap.
-- [x] AC-03 (was 1953 AC-10): Route B (D-08) is WebRTC only and removes `OPENAI_API_KEY`, `OPENAI_ACCESS_TOKEN`, `CODEX_ACCESS_TOKEN` and `OPENAI_BASE_URL` from the Codex process environment.
-  - It runs only on Codex versions tested for realtime voice and refuses others. That list is kept apart from the planner's `LIVE_AGENT_PLAN_TESTED_CODEX`.
-  - It is off by default and named "ChatGPT voice, on your ChatGPT plan". No "experimental" or "beta" wording appears anywhere a person reads.
-  - It shows a model version only when the session itself reports one, and makes no speed claim.
-  - It is offered only when its end-to-end check passes on this Mac.
-- [x] AC-04 (was 1953 AC-12): GPT-Live may reword Persi's released lines (D-06).
-  - Model audio plays only inside the window a released line opened, so the model never speaks before Persi released a line.
-  - A line that reports a refusal, a failure, a blocked or unverified step, or "nothing changed" never goes to GPT-Live. This Mac's voice speaks Persi's exact words instead.
-  - The kind comes from the code path that chose the line, not from its words.
-  - The bubble always shows Persi's exact text.
-- [x] AC-05 (was 1953 AC-13): "Show what Persi Jarvis heard" (D-12) is on by default and shows whatever the build switch is.
-  - When off, the bar, the bubble and the text window show only Persi's replies, not the person's words, for every speech choice.
-  - It is display only: consent, the config version, what the planner gets and the logs do not change.
-  - It is saved only when off, so an older build still reads the settings file.
+- [x] AC-03 (was 1953 AC-10): Route B (owner decided to build it, D-08) is WebRTC only, removes `OPENAI_API_KEY` (and `OPENAI_ACCESS_TOKEN`, `CODEX_ACCESS_TOKEN`, `OPENAI_BASE_URL`) from the Codex process environment, runs only on Codex versions tested for realtime voice, kept in its own list separate from the planner's `LIVE_AGENT_PLAN_TESTED_CODEX` (only 0.177.3 today; 0.178.0 and 0.179.0 are planner-tested, not realtime-tested), and refuses others, is off by default, is named "ChatGPT voice, on your ChatGPT plan" with no "experimental" or "beta" wording anywhere a person reads, shows a model version only when the session itself reports one, makes no speed claim, and is offered only when its end-to-end check passes on this Mac.
+- [x] AC-04 (was 1953 AC-12): GPT-Live may reword Persi's released lines (D-06). Model audio plays only inside the window a released line opened, so the model never speaks before Persi released a line. A line that reports a refusal, a failure, a blocked or unverified step, or "nothing changed" never goes to GPT-Live: this Mac's voice speaks Persi's exact words. The kind comes from the code path that chose the line, not from its words. The bubble always shows Persi's exact text.
+- [x] AC-05 (was 1953 AC-13): "Show what Persi Jarvis heard" (D-12) is on by default and shows whatever the build switch is. When off, the bar, the bubble and the text window show only Persi's replies, not the person's words, for every speech choice. It is display only: consent, the config version, what the planner gets and the logs do not change. It is saved only when off, so an older build still reads the settings file.
 
 ## Approach
 
 No new code. This increment re-homes finished work from 1953 so each increment stays within the AC cap.
 
-- AC-01 and AC-02 rest on 1953 T-02's evidence.
-- AC-03 rests on 1953 T-07 (PR #1883, merged as `b241671ab3`).
-- AC-04 and AC-05 were judged MET by the post-verify Gemini 4 Neon deep review of 1953 at app `26866cb3bc` (`review-gemini-4-neon-7.md` and `-8.md` in 1953's reports/reviews), with spot checks at:
+- The measurement and spend criteria rest on 1953 T-02's evidence.
+- The route B criterion rests on 1953 T-07 (PR #1883, merged as `b241671ab3`).
+- The rewording and display criteria were judged MET by the post-verify Gemini 4 Neon deep review of 1953 at app `26866cb3bc` (`review-gemini-4-neon-7.md` and `-8.md` in 1953's reports/reviews), with spot checks at:
   - `packages/shared/src/liveAgent/protocol.ts` (`showsHeard`)
   - `apps/server/src/liveAgent/LiveAgentConfig.ts` (`heardSaved`)
   - `apps/desktop/src/liveAgent/liveAgentLoop.ts` (`#say(kind)`)
