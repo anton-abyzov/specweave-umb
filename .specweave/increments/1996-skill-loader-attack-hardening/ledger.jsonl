@@ -53,3 +53,4 @@
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T17:56:41.694Z","note":"review by gemini-4-neon (google) at dfb66b4014ff: fix first · reports/reviews/review-gemini-4-neon-16.md"}
 {"t":"T-17","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T18:11:04.883Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-17","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T18:11:04.885Z","evidence":"vskill-platform PR 253 merged 0ff8bc1c, released 16:54 UTC Dec 24 as Worker 2bd9604d; review round 2 ship (reports/reviews/review-gemini-4-neon-14.md); CI 7/7\nHEAD af81ea4cca","link":"https://github.com/anton-abyzov/vskill-platform/pull/253","model":"claude-fable-5-2[1m]"}
+{"t":"T-18","e":"skip","by":"claude@antons-macbook-m4max","at":"2026-12-24T18:13:49.873Z","note":"PR 254 closed unmerged after review round 3; the scan cap already holds the event rate","model":"claude-fable-5-2[1m]"}
