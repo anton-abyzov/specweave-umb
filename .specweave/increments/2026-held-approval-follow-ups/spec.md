@@ -39,6 +39,7 @@ Risks: an untrusted Cursor project also loses `AGENTS.md` and `.cursor/rules` (t
 
 ### Asked
 - D-01 Take the recommended route for all four held items (owner, December 24, 2026: "Go ahead and complete the job as recommended").
+- D-10 A folder an agent registers that is a recorded agent clone or sits in a git repository with a remote starts untrusted; a folder the person adds in the app does not (owner, December 24, 2026: "go ahead with the recommended approach").
 ### Defaulted (change any before sw-do)
 - D-02 Codex Full access uses the shared yes-or-no rule for every MCP server, as other agents do (0936 AC-03), not a Codex-only browser allowlist.
 - D-03 Trust defaults: unset means trusted; only clones from a URL made after this change start untrusted (reversible per project).
