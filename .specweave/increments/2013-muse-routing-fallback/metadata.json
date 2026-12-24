@@ -1,5 +1,5 @@
 {
-  "id": "1810-muse-routing-fallback",
+  "id": "2013-muse-routing-fallback",
   "uuid": "bf35bd96-be43-4f13-b557-7abdab516f96",
   "status": "completed",
   "type": "feature",
@@ -15,5 +15,8 @@
     "repositories/anton-abyzov/specwithcode"
   ],
   "readyForReviewAt": "2026-12-12T06:14:20.041Z",
-  "approvedAt": "2026-12-12T06:14:20.044Z"
+  "approvedAt": "2026-12-12T06:14:20.044Z",
+  "previousIds": [
+    "1810-muse-routing-fallback"
+  ]
 }
