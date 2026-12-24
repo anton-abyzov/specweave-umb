@@ -16,9 +16,9 @@ Out: worker-side recovery (restarting a cloudflared that lost its edge connectio
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A remote session stays connected while frames keep arriving from the server without a Pong, including frames 12 s apart, and still closes with "stopped responding" after about 30 s with no frame at all.
-- [ ] AC-02: When a machine's endpoint accepts a relay probe but does not answer, the relay returns its own result inside the 9 s request deadline: a timed-out connect, or an offline status with "Managed endpoint health request timed out."
-- [ ] AC-03: While a chat's machine is unreachable, the banner's "last seen N ago" advances with time when nothing else changes, and no timer runs while the machine is reachable.
+- [x] AC-01: A remote session stays connected while frames keep arriving from the server without a Pong, including frames 12 s apart, and still closes with "stopped responding" after about 30 s with no frame at all.
+- [x] AC-02: When a machine's endpoint accepts a relay probe but does not answer, the relay returns its own result inside the 9 s request deadline: a timed-out connect, or an offline status with "Managed endpoint health request timed out."
+- [x] AC-03: While a chat's machine is unreachable, the banner's "last seen N ago" advances with time when nothing else changes, and no timer runs while the machine is reachable.
 
 ## Approach
 
@@ -62,4 +62,12 @@ Shipped in PR #396 (squash `6a7c99bfe`, v1.0.302). The November 14 Muse record w
 - High, AC-01: on mobile resume the supervisor's 3 s foreground health probe can end a live remote session while frames arrive 12 s apart. `packages/client-runtime/src/connection/supervisor.ts:781`, `:858`, `:1030`
 - High, AC-02: the fixed 7 s probe starts after auth, link lookup and proof signing, so setup over 2 s still yields the relay's 504. `EnvironmentConnector.ts:140`, `:440`, `:597`; `Api.ts:203`, `:248`
 - High, AC-03: the 30 s clock also runs while a reachable machine asks for device approval. `ChatView.tsx:3733`; `connection/reach.ts:120`
-Needs a fix increment.
+Fixed in T-05.
+
+## Review fixes (December 24, 2026)
+
+All three findings fixed in persi PR #880, squash `d903fd6f0` on main. The branch was first merged with main (2,192 commits newer); each finding still applied on main before the fix. Review by Gemini 4 Neon at head `8043653bf1` (tree identical to the squash): **ship**, 3 low, 0 high.
+- Low, accepted: a network change or offline report keeps the 3 s probe even with a recent frame (intended, tested); a forward wall-clock jump of 15 s or more also falls back to it. `packages/client-runtime/src/connection/supervisor.ts:902`, `:926`
+- Low, accepted: the request-path tests use a hand-written handler, so the deadline reaching the real router handlers rests on reading Effect's context merge. `infra/relay/src/http/Api.test.ts:1546`
+- Low, accepted: the zero-budget status test does not assert that no probe is sent; the connect test does. `infra/relay/src/environments/EnvironmentConnector.test.ts:606`
+- Verify (December 24, 2026): passed with the app at `8043653bf1`. `verify:pr` and the server shards are proved by GitHub's PR Gate on that commit, not by a local run: on m4, server shards 2, 3 and 4 fail in `apps/server` file tests outside this change ("The file is not on this machine any more").
