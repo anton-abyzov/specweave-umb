@@ -8,5 +8,9 @@
   "updated": "2026-12-24T03:56:25.572Z",
   "lastActivity": "2026-12-24T03:56:25.572Z",
   "title": "Persi Board loads reliably and quickly, without a fiber interruption error",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
