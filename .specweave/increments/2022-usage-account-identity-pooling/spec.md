@@ -31,7 +31,7 @@ Provider audit (which can name an account today):
 | Copilot | no | login, login and plan digest | no | yes, from the digest; login on the card |
 | OpenCode Go | no | key hash | no | yes, from the key hash |
 | Muse | in its login file, unpublished | none | no | yes, from the email |
-| Antigravity | no | none published | no | see D-01 |
+| Antigravity | no | none published | no | email looked up from Google (D-01) |
 | Gemini CLI, Devin, Pi | no | none | no | none; shown as not reported |
 
 ## Acceptance Criteria
@@ -54,12 +54,12 @@ Risk: a provider that starts reporting a fingerprint can now be judged "same acc
 ## Decisions
 
 ### Asked
-- D-01 How Persi learns the Antigravity account: asked on a card (look the email up from Google with the stored sign-in, or pool by a hash of the sign-in's project id, or that plus a typed label). Pending.
+- D-01 How Persi learns the Antigravity account. Answered by the owner on December 24, 2026: look it up from Google. Once per sign-in the server asks Google's userinfo endpoint with the stored Antigravity sign-in and keeps only the email.
 ### Defaulted (change any before sw-do)
 - D-02 Unidentified sign-ins stay one card per machine and are not counted as accounts (reversible).
 - D-03 Existing keys and fingerprints are never changed, so limit history and handoff verdicts for Claude, Codex, Cursor and Grok stay as they are.
 ### Open
-- D-01
+- none
 
 ## Tasks
 
