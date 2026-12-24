@@ -1,0 +1,19 @@
+{
+  "id": "1482-thread-pushes-and-pull-requests-use-the-repository-owners-github-login-and-say-why-a-push-failed",
+  "uuid": "f2519a50-3936-40ad-936d-b226409e3d77",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-25T04:40:51.158Z",
+  "updated": "2026-12-14T02:18:20.168Z",
+  "lastActivity": "2026-12-14T02:18:20.168Z",
+  "title": "Thread pushes and pull requests use the repository owner's GitHub login and say why a push failed",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "pauseReason": "Closing review FIX FIRST (Gemini 4 Neon at a113ffb74: 2 high findings — GitHubApi.graphql() omits owner; *.ghe.com retry binds token to github.com).",
+  "readyForReviewAt": "2026-12-14T02:18:20.166Z",
+  "approvedAt": "2026-12-14T02:18:20.168Z"
+}

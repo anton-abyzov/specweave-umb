@@ -1,0 +1,16 @@
+{
+  "id": "1837-tidebreak-vehicle-collisions",
+  "uuid": "30ef538d-896c-46a8-b92c-a3edd8a191d2",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T20:25:22.813Z",
+  "updated": "2026-12-12T21:05:22.429Z",
+  "lastActivity": "2026-12-12T21:05:22.429Z",
+  "title": "Tidebreak Run vehicle collisions and water entry",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T21:05:22.426Z",
+  "approvedAt": "2026-12-12T21:05:22.429Z"
+}
