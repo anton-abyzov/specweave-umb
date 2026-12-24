@@ -1,0 +1,12 @@
+{
+  "id": "2028-parakeet-local-speech-on-mac",
+  "uuid": "36df9de5-7a37-490e-8e2f-d800c8a6fc52",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-24T20:53:38.373Z",
+  "updated": "2026-12-24T20:53:38.373Z",
+  "lastActivity": "2026-12-24T20:53:38.373Z",
+  "title": "Parakeet local speech on Mac",
+  "project": "specweave-umb"
+}

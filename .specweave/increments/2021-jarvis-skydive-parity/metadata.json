@@ -1,0 +1,16 @@
+{
+  "id": "2021-jarvis-skydive-parity",
+  "uuid": "dc0218e0-027f-4517-8b97-a048b26aaa2f",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-24T15:46:51.672Z",
+  "updated": "2026-12-24T20:37:31.647Z",
+  "lastActivity": "2026-12-24T20:37:31.647Z",
+  "title": "Persi Jarvis reaches Skydive speed and quality",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

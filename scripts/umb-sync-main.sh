@@ -82,6 +82,50 @@ merge3() { # merge3 OURS BASE THEIRS OUT LABEL -> 0 merged, 1 conflict
   return 1
 }
 
+# kept_check BASE OLD NEW ORIG LABEL: exit 0 when every change BASE->OLD (main)
+# survives in NEW. JSON objects: each key main set keeps main's value unless
+# origin changed that key too (origin's newer value stands); keys main removed
+# stay removed unless origin changed them. Text: each line main added is still
+# there as often, and each line main removed is not back unless origin added it.
+kept_check() {
+  python3 -I - "$@" <<'PY'
+import json, sys
+from collections import Counter
+base, old, new, orig = (open(p, encoding="utf-8", errors="surrogateescape").read() for p in sys.argv[1:5])
+label = sys.argv[5]
+MISSING = object()
+def as_obj(s):
+    try:
+        v = json.loads(s) if s.strip() else {}
+        return v if isinstance(v, dict) else None
+    except ValueError:
+        return None
+if label.endswith(".json"):
+    b, o, n, g = map(as_obj, (base, old, new, orig))
+    if None not in (b, o, n, g):
+        bad = []
+        for k in set(o) | set(b):
+            ov, bv = o.get(k, MISSING), b.get(k, MISSING)
+            if ov == bv:
+                continue
+            nv, gv = n.get(k, MISSING), g.get(k, MISSING)
+            if nv == ov or (gv != bv and nv == gv):
+                continue
+            bad.append(k)
+        if bad:
+            print("keys lost: " + ", ".join(sorted(bad))); sys.exit(1)
+        sys.exit(0)
+lines = lambda s: Counter(s.splitlines())
+b, o, n, g = map(lines, (base, old, new, orig))
+lost = [l for l in (o - b) if n[l] < o[l]]
+back = [l for l, c in (b - o).items() if n[l] > o[l] + max(0, g[l] - b[l])]
+if lost or back:
+    if lost: print("lines lost: " + " | ".join(x[:120] for x in lost[:3]))
+    if back: print("removed lines back: " + " | ".join(x[:120] for x in back[:3]))
+    sys.exit(1)
+PY
+}
+
 sync_main() {
   cd "${REPO:-.}"; cd "$(git rev-parse --show-toplevel)"
   [ "$(git symbolic-ref -q HEAD)" = refs/heads/main ] || die "main is not checked out here"
@@ -122,11 +166,23 @@ sync_main() {
     NEW=$(git -C "$W/wt" rev-parse HEAD)
     git update-ref refs/umb-sync/new "$NEW"
     git worktree remove --force "$W/wt"
-    # Every file main's commits touched must keep main's content; nothing else may differ from origin.
+    # Every file main's commits touched must keep main's content. Where origin
+    # changed the file too (records pushed from another copy, later events),
+    # every change main made must still be present in the rebased file.
+    # Nothing else may differ from origin.
     git diff --name-only --no-renames "$MB" "$OLD" | sort > "$W/local.txt"
+    git diff --name-only --no-renames "$MB" "$ORIG" | sort > "$W/upstream.txt"
     while IFS= read -r f; do
-      [ "$(git rev-parse -q --verify "$OLD:$f" || true)" = "$(git rev-parse -q --verify "$NEW:$f" || true)" ] ||
+      [ "$(git rev-parse -q --verify "$OLD:$f" || true)" = "$(git rev-parse -q --verify "$NEW:$f" || true)" ] && continue
+      grep -qxF -- "$f" "$W/upstream.txt" ||
         die "rebased content differs from main for $f; nothing moved (rebased tip $NEW)"
+      local r
+      for r in base:$MB old:$OLD new:$NEW orig:$ORIG; do
+        git show "${r#*:}:$f" > "$W/kept.${r%%:*}" 2>/dev/null || : > "$W/kept.${r%%:*}"
+      done
+      kept_check "$W/kept.base" "$W/kept.old" "$W/kept.new" "$W/kept.orig" "$f" > "$W/kept.log" 2>&1 ||
+        die "rebasing would lose main's change to $f ($(head -c 300 "$W/kept.log")); nothing moved (rebased tip $NEW)"
+      log "kept main's changes to $f; origin's newer records added"
     done < "$W/local.txt"
     if git diff --name-only --no-renames "$ORIG" "$NEW" | sort | comm -23 - "$W/local.txt" | grep -q .; then
       die "rebased tip changes files main never touched; nothing moved"
@@ -351,6 +407,48 @@ self_test() {
   else
     echo "skip heal checks: $SW has no renumber command (set UMB_SPECWEAVE)"
   fi
+
+  # Records already on origin (December 24, 1954): main's ledger and metadata
+  # commits were pushed again from another copy, then origin added more.
+  # Rebase drops main's copies; the sync must accept, not refuse.
+  local C=$T/c
+  git init -q --bare -b main "$T/o2.git"
+  git clone -q "$T/o2.git" "$C" 2>/dev/null
+  (
+    cd "$C"; git symbolic-ref HEAD refs/heads/main
+    mkdir -p $I/0009-z
+    printf '{"t":"T-01","e":"done"}\n' > $I/0009-z/ledger.jsonl
+    printf '{\n  "id": "0009-z",\n  "status": "active",\n  "updated": "t0"\n}\n' > $I/0009-z/metadata.json
+    git add -A; git commit -qm seed; git push -q origin main
+  )
+  git clone -q "$T/o2.git" "$T/d"
+  (
+    cd "$C"
+    printf '{"t":"T-02","e":"skip"}\n' >> $I/0009-z/ledger.jsonl
+    printf '{\n  "id": "0009-z",\n  "status": "active",\n  "updated": "t1"\n}\n' > $I/0009-z/metadata.json
+    git commit -qam "0009: skip T-02"
+    mkdir -p $I/0010-n; printf '# 0010\n' > $I/0010-n/spec.md; git add -A; git commit -qm "0010: create"
+  )
+  (
+    cd "$T/d"
+    printf '{"t":"T-02","e":"skip"}\n' >> $I/0009-z/ledger.jsonl
+    printf '{\n  "id": "0009-z",\n  "status": "active",\n  "updated": "t1"\n}\n' > $I/0009-z/metadata.json
+    GIT_COMMITTER_DATE="2026-12-24T12:00:00" git commit -qam "0009: skip T-02"
+    printf '{"t":"*","e":"status","status":"completed"}\n' >> $I/0009-z/ledger.jsonl
+    printf '{\n  "id": "0009-z",\n  "status": "completed",\n  "updated": "t2",\n  "approvedAt": "t2"\n}\n' > $I/0009-z/metadata.json
+    git commit -qam "0009: complete"; git push -q origin main
+  )
+  bash "$SELF" --repo "$C" --push > "$T/dup.log" 2>&1 || true
+  check "records already on origin: sync accepts" '[ "$(git -C "$C" rev-list --left-right --count main...origin/main)" = "0	0" ]'
+  check "records already on origin: local-only commit pushed" 'git -C "$T/o2.git" log --format=%s main | grep -x "0010: create" >/dev/null'
+  check "records already on origin: origin events kept" 'grep -q completed "$C/$I/0009-z/ledger.jsonl" && grep -c "T-02" "$C/$I/0009-z/ledger.jsonl" | grep -qx 1'
+  # kept_check refuses a real loss.
+  printf 'a\n' > "$T/k.base"; printf 'a\nlocal\n' > "$T/k.old"; printf 'a\nup\n' > "$T/k.new"; cp "$T/k.new" "$T/k.orig"
+  check "kept_check refuses a lost line" '! kept_check "$T/k.base" "$T/k.old" "$T/k.new" "$T/k.orig" x.jsonl >/dev/null'
+  printf '{"s":"a","k":1}' > "$T/j.base"; printf '{"s":"a","k":2}' > "$T/j.old"; printf '{"s":"b","k":1}' > "$T/j.new"; cp "$T/j.new" "$T/j.orig"
+  check "kept_check refuses a lost key" '! kept_check "$T/j.base" "$T/j.old" "$T/j.new" "$T/j.orig" m/metadata.json >/dev/null'
+  printf '{"s":"b","k":2}' > "$T/j.new"
+  check "kept_check accepts upstream keys plus main's" 'kept_check "$T/j.base" "$T/j.old" "$T/j.new" "$T/j.orig" m/metadata.json >/dev/null'
 
   [ $fails = 0 ] && { echo "self-test passed"; return 0; }
   echo "self-test: $fails failed"; sed "s/^/  sync.log: /" "$T/sync.log"; [ -f "$T/heal.log" ] && sed "s/^/  heal.log: /" "$T/heal.log"; ls "$T/a/.specweave/increments" | sed "s/^/  increments: /"; return 1
