@@ -46,3 +46,9 @@ Use the existing authenticated action record and the helper's checked chord plan
 ### T-03 Exercise the viewer headlessly and document the controls
 
 - AC: AC-02, AC-03, AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/screen-viewer-keys/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/screen-viewer-keys/verify.mjs, repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md, repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp build --config apps/web/tests/screen-viewer-keys/vite.config.ts && node apps/web/tests/screen-viewer-keys/verify.mjs "$R/screens"
+
+### T-04 Keep open apps reachable in a narrow viewer
+
+The first 740 px fixture left less than one icon visible with Spaces on the bar. Allow the app strip to wrap as a unit and check the two launchers remain accessible.
+
+- AC: AC-04, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewerActions.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp build --config apps/web/tests/screen-viewer-keys/vite.config.ts && node apps/web/tests/screen-viewer-keys/verify.mjs "$R/screens"
