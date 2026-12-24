@@ -1,0 +1,6 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-08T17:21:31.970Z","status":"active"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-08T17:21:36.512Z","note":"session 01a256ab-66e4-7a13-9d24-556596670f77"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-08T17:21:36.513Z"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-08T17:21:59.653Z","note":"session 3248e352-d8b9-40ee-8ecd-651df056a90e","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-08T17:21:59.654Z","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"cli@Anton-M5MAX-PROLED.local","at":"2026-12-24T04:24:26.984Z","note":"renumbered from 1715-full-access-computer-chrome to 2011-full-access-computer-chrome"}
