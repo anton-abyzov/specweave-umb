@@ -1,16 +1,19 @@
 {
   "id": "2024-remote-mac-spaces",
   "uuid": "4e7e9482-9ad1-4fae-98ed-937e32961720",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T16:57:19.314Z",
-  "updated": "2026-12-24T17:06:00.639Z",
-  "lastActivity": "2026-12-24T17:06:00.639Z",
+  "updated": "2026-12-24T17:27:50.889Z",
+  "lastActivity": "2026-12-24T17:27:50.889Z",
   "title": "Swipe between desktops on a remote Mac",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T17:27:50.885Z",
+  "approvedAt": "2026-12-24T17:27:50.889Z"
 }
