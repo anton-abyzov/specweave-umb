@@ -1,16 +1,18 @@
 {
   "id": "1953-jarvis-gpt-live-voice",
   "uuid": "ac11e74c-666d-46fa-afde-fedac20ac40b",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T20:17:47.842Z",
-  "updated": "2026-12-24T17:06:09.902Z",
-  "lastActivity": "2026-12-24T17:06:09.902Z",
+  "updated": "2026-12-24T17:07:22.469Z",
+  "lastActivity": "2026-12-24T17:07:22.469Z",
   "title": "Persi Jarvis: measured opt-in voice layer over GPT-Live",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-24T17:07:22.466Z",
+  "approvedAt": "2026-12-24T17:07:22.469Z"
 }
