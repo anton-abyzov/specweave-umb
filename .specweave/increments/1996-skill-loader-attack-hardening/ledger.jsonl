@@ -1,1 +1,18 @@
 {"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-23T15:15:49.459Z","status":"active","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T20:40:53.142Z","note":"review by gemini-4-neon (google) at 7f3f8d880728: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T23:15:04.485Z","note":"review by gemini-4-neon (google) at 39aa8f31d158: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T23:25:24.639Z","note":"review by gemini-4-neon (google) at edb6b9e70e08: fix first · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T23:35:22.046Z","note":"review by gemini-4-neon (google) at 8d2c849be0db: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-23T23:47:12.983Z","note":"review by gemini-4-neon (google) at c53691778d1a: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T00:39:16.084Z","note":"review by gemini-4-neon (google) at bf7d11c5dc2e: fix first · reports/reviews/review-gemini-4-neon-6.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T01:12:31.764Z","note":"review by gemini-4-neon (google) at 7acb3b4a786f: fix first · reports/reviews/review-gemini-4-neon-7.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T01:35:46.590Z","note":"review by gemini-4-neon (google) at 4382c23acaca: ship · reports/reviews/review-gemini-4-neon-8.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T03:04:13.021Z","note":"review by gemini-4-neon (google) at 6cca0b2dc283: fix first · reports/reviews/review-gemini-4-neon-9.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T04:08:11.260Z","note":"review by gemini-4-neon (google) at 0968c3b458be: fix first · reports/reviews/review-gemini-4-neon-10.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T04:52:49.295Z","note":"review by gemini-4-neon (google) at 9ecd1e03b1e1: fix first · reports/reviews/review-gemini-4-neon-11.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T06:19:22.308Z","note":"review by gemini-4-neon (google) at 9d2a43183215: fix first · reports/reviews/review-gemini-4-neon-12.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T06:47:31.103Z","note":"review by gemini-4-neon (google) at e6fbd5b5daa5: ship · reports/reviews/review-gemini-4-neon-13.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-24T07:56:14.844Z","note":"review by gpt-6.3-astra (openai) at 98c7dec4f990: ship · reports/reviews/review-gpt-6.3-astra-1.md"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:40.279Z","note":"session 5e3e3d22-59ef-4c07-b2ab-2c39ff53f730","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:40.280Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T10:11:40.282Z","evidence":"vskill PR 285 merged 6f9ed475, released npm 1.3.0 and desktop 1.0.80; 9,529 tests pass\nHEAD 4fa88c1449","model":"claude-fable-5-2[1m]"}

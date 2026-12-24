@@ -5,10 +5,15 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-23T15:11:18.434Z",
-  "updated": "2026-12-23T15:15:49.459Z",
-  "lastActivity": "2026-12-23T15:15:49.459Z",
+  "updated": "2026-12-24T10:11:40.282Z",
+  "lastActivity": "2026-12-24T10:11:40.282Z",
   "title": "Block agent-run loader skills and close the gaps the skills.sh campaign exposed",
   "project": "specweave-umb",
   "kind": "feature",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/vskill",
+    "repositories/anton-abyzov/vskill-platform"
+  ]
 }
