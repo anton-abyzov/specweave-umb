@@ -43,5 +43,5 @@ Files also: apps/web/src/components/settings/DiagnosticsSettings.tsx (the AC-04 
 - PR: https://github.com/anton-abyzov/persi/pull/1774 (commits `48736f10fd`, `ad7fe1cfaa`).
 - `vp test run apps/web/src/components/machineResources`: 4 files, 52 tests passed.
 - Web typecheck: exit 0. Web build: exit 0.
-- Headless fixture `apps/web/tests/machine-resources/verify.mjs`, light and dark at 1280 and 390 px: thread rows closed before a click, a thread opens to its processes, the shared browser lists both sharing threads, no overflow. Screenshots: `/Users/anton/.specwithcode/evidence/1920-live-processes-grouping/by-work-light-1280.png` and three siblings.
+- Headless fixture `apps/web/tests/machine-resources/verify.mjs`, light and dark at 1280 and 390 px: thread rows closed before a click, a thread opens to its processes, the shared browser lists both sharing threads, no overflow. Screenshots: `/Users/anton/.specwithcode/evidence/2015-live-processes-grouping/by-work-light-1280.png` and three siblings.
 - Review round 1 (Gemini 4 Neon, ship, 2 medium): system label now comes from the server per OS; shared browser rows show the sharing threads' preview controls; nits fixed (`data-flagged`, "apps" count, caption hidden without access).

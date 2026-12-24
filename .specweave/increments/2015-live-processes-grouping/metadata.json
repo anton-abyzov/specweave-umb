@@ -1,5 +1,5 @@
 {
-  "id": "1920-live-processes-grouping",
+  "id": "2015-live-processes-grouping",
   "uuid": "e23b1346-26b3-4208-90bb-3f66153cdd58",
   "status": "completed",
   "type": "feature",
@@ -12,5 +12,8 @@
   "kind": "feature",
   "externalLinks": {},
   "readyForReviewAt": "2026-12-18T00:57:33.346Z",
-  "approvedAt": "2026-12-18T00:57:33.348Z"
+  "approvedAt": "2026-12-18T00:57:33.348Z",
+  "previousIds": [
+    "1920-live-processes-grouping"
+  ]
 }
