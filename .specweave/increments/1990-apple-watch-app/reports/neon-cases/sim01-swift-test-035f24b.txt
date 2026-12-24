@@ -1,0 +1,856 @@
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 531]
+[Planning deferred tasks]
+[128 / 268] SWCKit_SWCWireTests
+[130 / 268] SWCKit_SWCWireTests
+[131 / 268] SWCKit_Weave
+[136 / 268]
+[139 / 271] SWCWatchCore
+[148 / 320]
+[151 / 320]
+[154 / 320]
+[160 / 363]
+[161 / 363]
+[162 / 363]
+[163 / 363]
+[168 / 363]
+[170 / 363]
+[172 / 363]
+[175 / 363]
+[180 / 363]
+[183 / 363]
+[185 / 363]
+[186 / 363]
+[197 / 363] SWCWatchCore
+[205 / 363] SWCWire
+[207 / 363] SWCWire
+[209 / 363] SWCWatchCore
+[211 / 363] SWCWatchCore
+[217 / 363]
+[218 / 363]
+[219 / 363] SWCWire
+[220 / 363]
+[221 / 363] SWCWire
+[222 / 363]
+[228 / 363] SWCWire
+[230 / 363] Weave
+[236 / 363] Weave
+[237 / 363] Weave
+[238 / 363] Weave
+[239 / 363] Weave
+[240 / 363] Weave
+[242 / 363] Weave
+[245 / 363] Weave
+[248 / 363] SWCWatchCore
+[249 / 363]
+[252 / 363]
+[254 / 364] SWCWatchCore
+[254 / 364] Weave
+[254 / 364] SWCTransport
+[255 / 376]
+/Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Sources/Weave/Markdown/MarkdownText.swift:509:97: [1;33mwarning: [1;39mcall to main actor-isolated static method 'plain' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m507 |[0;0m     case let .table(header, rows): (header + rows.flatMap { $0 }).reduce(0) { $0 + $1.count }
+[0;36m508 |[0;0m     case .rule: 1
+[0;36m509 |[0;0m     case let .properties(items): items.reduce(0) { $0 + $1.label.count + MarkdownPropertiesView.plain($1.value).count }
+    [0;36m|[0;0m                                                                                                 `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'plain' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m510 |[0;0m     // A picture takes about a third of a collapsed reply.
+[0;36m511 |[0;0m     case .image: 500
+
+/Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Sources/Weave/Markdown/MarkdownProperties.swift:80:15: [1;39mnote: [1;39mcalls to static method 'plain' from outside of its actor context are implicitly asynchronous[0;0m
+ [0;36m78 |[0;0m   }
+ [0;36m79 |[0;0m 
+ [0;36m80 |[0;0m   static func plain(_ value: MarkdownProperty.Value) -> String {
+    [0;36m|[0;0m               |- [1;39mnote: [1;39mcalls to static method 'plain' from outside of its actor context are implicitly asynchronous[0;0m
+    [0;36m|[0;0m               `- [1;39mnote: [1;39mmain actor isolation inferred from conformance to protocol 'View'[0;0m
+ [0;36m81 |[0;0m     switch value {
+ [0;36m82 |[0;0m     case let .text(text): text
+
+/Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Sources/Weave/Markdown/MarkdownText.swift:525:85: [1;33mwarning: [1;39mcall to main actor-isolated static method 'plain' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m523 |[0;0m     case let .image(alt, _): alt
+[0;36m524 |[0;0m     case let .diagram(source): source
+[0;36m525 |[0;0m     case let .properties(items): items.map { "\($0.label): \(MarkdownPropertiesView.plain($0.value))" }.joined(separator: "\n")
+    [0;36m|[0;0m                                                                                     `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'plain' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m526 |[0;0m     }
+[0;36m527 |[0;0m   }
+
+/Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Sources/Weave/Markdown/MarkdownProperties.swift:80:15: [1;39mnote: [1;39mcalls to static method 'plain' from outside of its actor context are implicitly asynchronous[0;0m
+ [0;36m78 |[0;0m   }
+ [0;36m79 |[0;0m 
+ [0;36m80 |[0;0m   static func plain(_ value: MarkdownProperty.Value) -> String {
+    [0;36m|[0;0m               |- [1;39mnote: [1;39mcalls to static method 'plain' from outside of its actor context are implicitly asynchronous[0;0m
+    [0;36m|[0;0m               `- [1;39mnote: [1;39mmain actor isolation inferred from conformance to protocol 'View'[0;0m
+ [0;36m81 |[0;0m     switch value {
+ [0;36m82 |[0;0m     case let .text(text): text
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+[263 / 376] SWCTransport
+[264 / 376] SWCWatchCore
+[268 / 376] SWCWatchCore
+[269 / 376] SWCTransport
+[272 / 376] SWCWire
+[279 / 377] SWCWireTests-product
+[280 / 377]
+[286 / 378] SWCWatchCoreTests-product
+[286 / 378]
+[287 / 379]
+[287 / 379] SWCTransport
+[287 / 379] SWCWireTests-product
+[288 / 392] SWCWatchCoreTests-product
+[288 / 397] SWCSync
+[291 / 410]
+[293 / 410]
+[302 / 410] SWCSync
+[303 / 410] SWCSync
+[305 / 410] SWCWatchCoreTests-product
+[306 / 410] SWCWireTests-product
+[307 / 410] SWCWireTests-product
+[308 / 410] SWCWireTests-product
+[318 / 410] SWCWireTests-product
+[320 / 410] SWCWireTests-product
+[321 / 410] SWCWireTests-product
+[322 / 410] SWCSync
+[324 / 410] SWCSync
+[331 / 410] SWCWireTests-product
+[332 / 410] SWCWatchCoreTests-product
+[333 / 410] SWCWatchCoreTests-product
+[335 / 410] SWCWatchCoreTests-product
+[338 / 410] SWCTransport
+[338 / 410] SWCSyncTests-product
+[339 / 410] SWCSync-product
+[346 / 412]
+[348 / 423] SWCTransportTests-product
+[349 / 423] SWCTransportTests-product
+[350 / 423] SWCTransportTests-product
+[351 / 423] SWCWatchCoreTests-product
+[353 / 448] SWCWatchCoreTests-product
+[355 / 448]
+[356 / 448]
+[357 / 448]
+[359 / 448]
+[361 / 448] SWCWatchCoreTests-product
+[363 / 448]
+[365 / 448]
+[367 / 448] SWCTransportTests-product
+[367 / 448]
+[369 / 448] SWCTransportTests-product
+[374 / 448] SWCTransportTests-product
+[375 / 448]
+[377 / 448] SWCWatchCoreTests-product
+[378 / 448] SWCWatchCoreTests-product
+[380 / 448] SWCWireTests-product
+[382 / 448]
+[383 / 448]
+[386 / 448]
+[390 / 448] SWCFeatures
+[391 / 448] SWCTransportTests-product
+/Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCTransportTests/ConnectDevicesHTTPTests.swift:65:40: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'ConnectAuthorizer.route(for: ConnectEndpoint(
+      httpBaseUrl: "https://env-1.tunnels.example.com", wsBaseUrl: "wss://env-1.tunnels.example.com"))' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m63 |[0;0m     let support = MachineConnectionTests()
+ [0;36m64 |[0;0m     var record = support.record(["https://machine.tail1234.ts.net"])
+ [0;36m65 |[0;0m     record.connectRoute = try #require([4;39mConnectAuthorizer.route(for: ConnectEndpoint([0;0m
+    [0;36m|[0;0m                                        `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'ConnectAuthorizer.route(for: ConnectEndpoint(
+      httpBaseUrl: "https://env-1.tunnels.example.com", wsBaseUrl: "wss://env-1.tunnels.example.com"))' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m66 |[0;0m       httpBaseUrl: "https://env-1.tunnels.example.com", wsBaseUrl: "wss://env-1.tunnels.example.com")))
+ [0;36m67 |[0;0m     let http = FakeHTTP { request in
+[394 / 448] SWCSync
+[396 / 448] SWCFeatures
+[396 / 448] SWCSync
+/Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCTransportTests/ConnectPriorityTests.swift:20:40: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'ConnectAuthorizer.route(for: ConnectEndpoint(
+      httpBaseUrl: "https://env-1.tunnels.example.com", wsBaseUrl: "wss://env-1.tunnels.example.com"))' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m18 |[0;0m     let support = MachineConnectionTests()
+ [0;36m19 |[0;0m     var record = support.record(["https://m4.tail1234.ts.net"])
+ [0;36m20 |[0;0m     record.connectRoute = try #require([4;39mConnectAuthorizer.route(for: ConnectEndpoint([0;0m
+    [0;36m|[0;0m                                        `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'ConnectAuthorizer.route(for: ConnectEndpoint(
+      httpBaseUrl: "https://env-1.tunnels.example.com", wsBaseUrl: "wss://env-1.tunnels.example.com"))' never equals 'nil' (from macro 'require')[0;0m
+ [0;36m21 |[0;0m       httpBaseUrl: "https://env-1.tunnels.example.com", wsBaseUrl: "wss://env-1.tunnels.example.com")))
+ [0;36m22 |[0;0m     let http = FakeHTTP { request in
+[398 / 448] SWCFeatures
+/Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Sources/SWCFeatures/Support/SpeechDictation.swift:104:80: [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+[0;36m100 |[0;0m     session += 1
+[0;36m101 |[0;0m     let current = session
+[0;36m102 |[0;0m     Task {
+    [0;36m|[0;0m          |- [1;39mnote: [1;39m'self' implicitly strongly captured here[0;0m
+    [0;36m|[0;0m          `- [1;39mnote: [1;39madd 'self' as a capture list item to silence[0;0m
+[0;36m103 |[0;0m       do {
+[0;36m104 |[0;0m         try await engine.start(locale: DictationText.locale(language)) { [weak self] event in
+    [0;36m|[0;0m                                                                                |- [1;33mwarning: [1;39m'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture\ImplicitStrongCapture]8;;\]
+    [0;36m|[0;0m                                                                                `- [1;39mnote: [1;39mexplicitly assign the capture list item to silence[0;0m
+[0;36m105 |[0;0m           // A stopped session's last result must not land in the next one.
+[0;36m106 |[0;0m           // A counter, not the engine's address: a new engine often reuses it.
+
+[#ImplicitStrongCapture]: <https://docs.swift.org/compiler/documentation/diagnostics/implicit-strong-capture>
+[399 / 448] SWCFeatures
+[399 / 448]
+[403 / 448] SWCFeatures
+[406 / 449] SWCTransportTests-product
+[412 / 449] SWCFeatures
+[416 / 449] SWCTransportTests-product
+[417 / 449] SWCSyncTests-product
+[420 / 461] SWCTransportTests-product
+[426 / 461] SWCSyncTests-product
+[427 / 461] SWCSyncTests-product
+[428 / 461] SWCSyncTests-product
+[429 / 461] SWCSyncTests-product
+[430 / 461] SWCSyncTests-product
+[431 / 461] SWCSyncTests-product
+[433 / 461] SWCSyncTests-product
+[437 / 461] SWCSyncTests-product
+/Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCSyncTests/PhotoAttachmentTests.swift:131:39: [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'MachineRoute(httpBase: "https://old-route.invalid")' never equals 'nil' (from macro 'require')[0;0m
+[0;36m129 |[0;0m     // The socket and status feeds are consumed independently during reconnect.
+[0;36m130 |[0;0m     let entry = try #require(h.engine.machines[tests.env])
+[0;36m131 |[0;0m     entry.status.route = try #require([4;39mMachineRoute(httpBase: "https://old-route.invalid")[0;0m)
+    [0;36m|[0;0m                                       `- [1;33mwarning: [1;39m'#require(_:_:)' is redundant because 'MachineRoute(httpBase: "https://old-route.invalid")' never equals 'nil' (from macro 'require')[0;0m
+[0;36m132 |[0;0m     h.machine.answer("assets.createUrl", with: #"{"relativeUrl":"/api/assets/tok.sig","expiresAt":1}"#)
+[0;36m133 |[0;0m     let shown = TranscriptAttachment(id: "thr-1-abc", name: "a.jpg", mimeType: "image/jpeg", isImage: true)
+[437 / 461] SWCFeatures
+[439 / 461] SWCFeatures
+[444 / 462] SWCFeatures-product
+[444 / 462] SWCSyncTests-product
+macro expansion #expect:1:50: [1;33mwarning: [1;39mmain actor-isolated static property 'waitingElsewhereText' can not be referenced from a nonisolated context[0;0m
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCSyncTests/AccessRequestMappingTests.swift:65:102: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m52 |[0;0m   }
+ [0;36m53 |[0;0m 
+ [0;36m54 |[0;0m   @Test func inheritedAccessRequestWaitsInTheOriginalThread() throws {
+    [0;36m|[0;0m              `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'inheritedAccessRequestWaitsInTheOriginalThread()' part of global actor 'MainActor'[0;0m
+ [0;36m55 |[0;0m     let pending = TranscriptRow.Kind.access(try access(Self.item()))
+ [0;36m56 |[0;0m     guard case let .access(local) = TranscriptMapper.placed(pending, visibility: .local),
+    [0;36m:[0;0m
+ [0;36m63 |[0;0m     // The fork does not hold its turn open for a request it cannot answer.
+ [0;36m64 |[0;0m     #expect(!TranscriptRow(id: "a", kind: .access(inherited)).awaitsAnswer)
+ [0;36m65 |[0;0m     [4;39m#expect(AccessRequestCard.waitingElsewhereText == "Waiting for an answer in the original thread")[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(AccessRequestCard.waitingElsewhereText,{ $0 == $1() },"Waiting for an answer in the original thread",expression: .__fromBinaryOperation(.__fromSyntaxNode("AccessRequestCard.waitingElsewhereText"),"==",.__fromStringLiteral(#""Waiting for an answer in the original thread""#, "Waiting for an answer in the original thread")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                  `- [1;33mwarning: [1;39mmain actor-isolated static property 'waitingElsewhereText' can not be referenced from a nonisolated context[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m66 |[0;0m   }
+ [0;36m67 |[0;0m 
+
+Weave.AccessRequestCard.waitingElsewhereText:2:30: [1;39mnote: [1;39mstatic property declared here[0;0m
+[0;36m1 |[0;0m struct AccessRequestCard {
+[0;36m2 |[0;0m @MainActor public static let waitingElsewhereText: String}
+  [0;36m|[0;0m                              `- [1;39mnote: [1;39mstatic property declared here[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:50: [1;33mwarning: [1;39mcall to main actor-isolated static method 'queueText(waitingCount:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCSyncTests/AccessRequestMappingTests.swift:69:65: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m66 |[0;0m   }
+ [0;36m67 |[0;0m 
+ [0;36m68 |[0;0m   @Test func accessCardCountsTheRequestsWaiting() {
+    [0;36m|[0;0m              `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'accessCardCountsTheRequestsWaiting()' part of global actor 'MainActor'[0;0m
+ [0;36m69 |[0;0m     [4;39m#expect(AccessRequestCard.queueText(waitingCount: 1) == nil)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(AccessRequestCard.queueText(waitingCount: 1),{ $0 == $1() },nil,expression: .__fromBinaryOperation(.__fromSyntaxNode("AccessRequestCard.queueText(waitingCount: 1)"),"==",.__fromSyntaxNode("nil")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                  `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'queueText(waitingCount:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m70 |[0;0m     #expect(AccessRequestCard.queueText(waitingCount: 3) == "1 of 3")
+ [0;36m71 |[0;0m   }
+
+Weave.AccessRequestCard.queueText:2:31: [1;39mnote: [1;39mcalls to static method 'queueText(waitingCount:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct AccessRequestCard {
+[0;36m2 |[0;0m @MainActor public static func queueText(waitingCount: Int) -> String?}
+  [0;36m|[0;0m                               `- [1;39mnote: [1;39mcalls to static method 'queueText(waitingCount:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:50: [1;33mwarning: [1;39mcall to main actor-isolated static method 'queueText(waitingCount:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCSyncTests/AccessRequestMappingTests.swift:70:70: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m66 |[0;0m   }
+ [0;36m67 |[0;0m 
+ [0;36m68 |[0;0m   @Test func accessCardCountsTheRequestsWaiting() {
+    [0;36m|[0;0m              `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'accessCardCountsTheRequestsWaiting()' part of global actor 'MainActor'[0;0m
+ [0;36m69 |[0;0m     #expect(AccessRequestCard.queueText(waitingCount: 1) == nil)
+ [0;36m70 |[0;0m     [4;39m#expect(AccessRequestCard.queueText(waitingCount: 3) == "1 of 3")[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(AccessRequestCard.queueText(waitingCount: 3),{ $0 == $1() },"1 of 3",expression: .__fromBinaryOperation(.__fromSyntaxNode("AccessRequestCard.queueText(waitingCount: 3)"),"==",.__fromStringLiteral(#""1 of 3""#, "1 of 3")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                  `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'queueText(waitingCount:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m71 |[0;0m   }
+ [0;36m72 |[0;0m 
+
+Weave.AccessRequestCard.queueText:2:31: [1;39mnote: [1;39mcalls to static method 'queueText(waitingCount:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct AccessRequestCard {
+[0;36m2 |[0;0m @MainActor public static func queueText(waitingCount: Int) -> String?}
+  [0;36m|[0;0m                               `- [1;39mnote: [1;39mcalls to static method 'queueText(waitingCount:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+[444 / 462] SWCFeaturesTests-product
+[446 / 475]
+[453 / 475] SWCFeaturesTests-product
+[454 / 475] SWCFeaturesTests-product
+[455 / 475] SWCFeaturesTests-product
+[457 / 475] SWCFeaturesTests-product
+macro expansion #expect:1:51: [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:87:97: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m83 |[0;0m 
+ [0;36m84 |[0;0m   @Test("A wide diagram stays readable and scrolls; others fit as before")
+ [0;36m85 |[0;0m   func diagramScale() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'diagramScale()' part of global actor 'MainActor'[0;0m
+ [0;36m86 |[0;0m     // Narrower than the reply: its own size.
+ [0;36m87 |[0;0m     [4;39m#expect(MermaidDiagramView.scale(for: CGSize(width: 200, height: 100), available: 340) == 1)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(MermaidDiagramView.scale(for: CGSize(width: 200, height: 100), available: 340),{ $0 == $1() },1,expression: .__fromBinaryOperation(.__fromSyntaxNode("MermaidDiagramView.scale(for: CGSize(width: 200, height: 100), available: 340)"),"==",.__fromSyntaxNode("1")),comments: [.__line("// Narrower than the reply: its own size.")],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                   `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m88 |[0;0m     // Too wide by less than half: shrinks to fit.
+ [0;36m89 |[0;0m     #expect(abs(MermaidDiagramView.scale(for: CGSize(width: 400, height: 100), available: 340) - 0.85) < 0.001)
+
+Weave.MermaidDiagramView.scale:2:33: [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct MermaidDiagramView {
+[0;36m2 |[0;0m @MainActor internal static func scale(for size: CGSize, available: CGFloat) -> CGFloat}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:55: [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:89:112: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m83 |[0;0m 
+ [0;36m84 |[0;0m   @Test("A wide diagram stays readable and scrolls; others fit as before")
+ [0;36m85 |[0;0m   func diagramScale() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'diagramScale()' part of global actor 'MainActor'[0;0m
+ [0;36m86 |[0;0m     // Narrower than the reply: its own size.
+ [0;36m87 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 200, height: 100), available: 340) == 1)
+ [0;36m88 |[0;0m     // Too wide by less than half: shrinks to fit.
+ [0;36m89 |[0;0m     [4;39m#expect(abs(MermaidDiagramView.scale(for: CGSize(width: 400, height: 100), available: 340) - 0.85) < 0.001)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(abs(MermaidDiagramView.scale(for: CGSize(width: 400, height: 100), available: 340) - 0.85),{ $0 < $1() },0.001,expression: .__fromBinaryOperation(.__fromSyntaxNode("abs(MermaidDiagramView.scale(for: CGSize(width: 400, height: 100), available: 340) - 0.85)"),"<",.__fromSyntaxNode("0.001")),comments: [.__line("// Too wide by less than half: shrinks to fit.")],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                       `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m90 |[0;0m     #expect(abs(MermaidDiagramView.scale(for: CGSize(width: 550, height: 450), available: 300) - 300.0 / 550) < 0.001)
+ [0;36m91 |[0;0m     // Would shrink below half (a gantt chart): held at a readable scale and scrolled.
+
+Weave.MermaidDiagramView.scale:2:33: [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct MermaidDiagramView {
+[0;36m2 |[0;0m @MainActor internal static func scale(for size: CGSize, available: CGFloat) -> CGFloat}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:55: [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:90:119: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m83 |[0;0m 
+ [0;36m84 |[0;0m   @Test("A wide diagram stays readable and scrolls; others fit as before")
+ [0;36m85 |[0;0m   func diagramScale() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'diagramScale()' part of global actor 'MainActor'[0;0m
+ [0;36m86 |[0;0m     // Narrower than the reply: its own size.
+ [0;36m87 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 200, height: 100), available: 340) == 1)
+ [0;36m88 |[0;0m     // Too wide by less than half: shrinks to fit.
+ [0;36m89 |[0;0m     #expect(abs(MermaidDiagramView.scale(for: CGSize(width: 400, height: 100), available: 340) - 0.85) < 0.001)
+ [0;36m90 |[0;0m     [4;39m#expect(abs(MermaidDiagramView.scale(for: CGSize(width: 550, height: 450), available: 300) - 300.0 / 550) < 0.001)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(abs(MermaidDiagramView.scale(for: CGSize(width: 550, height: 450), available: 300) - 300.0 / 550),{ $0 < $1() },0.001,expression: .__fromBinaryOperation(.__fromSyntaxNode("abs(MermaidDiagramView.scale(for: CGSize(width: 550, height: 450), available: 300) - 300.0 / 550)"),"<",.__fromSyntaxNode("0.001")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                       `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m91 |[0;0m     // Would shrink below half (a gantt chart): held at a readable scale and scrolled.
+ [0;36m92 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 640, height: 200), available: 300) == 0.7)
+
+Weave.MermaidDiagramView.scale:2:33: [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct MermaidDiagramView {
+[0;36m2 |[0;0m @MainActor internal static func scale(for size: CGSize, available: CGFloat) -> CGFloat}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:51: [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:92:99: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m83 |[0;0m 
+ [0;36m84 |[0;0m   @Test("A wide diagram stays readable and scrolls; others fit as before")
+ [0;36m85 |[0;0m   func diagramScale() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'diagramScale()' part of global actor 'MainActor'[0;0m
+ [0;36m86 |[0;0m     // Narrower than the reply: its own size.
+ [0;36m87 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 200, height: 100), available: 340) == 1)
+    [0;36m:[0;0m
+ [0;36m90 |[0;0m     #expect(abs(MermaidDiagramView.scale(for: CGSize(width: 550, height: 450), available: 300) - 300.0 / 550) < 0.001)
+ [0;36m91 |[0;0m     // Would shrink below half (a gantt chart): held at a readable scale and scrolled.
+ [0;36m92 |[0;0m     [4;39m#expect(MermaidDiagramView.scale(for: CGSize(width: 640, height: 200), available: 300) == 0.7)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(MermaidDiagramView.scale(for: CGSize(width: 640, height: 200), available: 300),{ $0 == $1() },0.7,expression: .__fromBinaryOperation(.__fromSyntaxNode("MermaidDiagramView.scale(for: CGSize(width: 640, height: 200), available: 300)"),"==",.__fromSyntaxNode("0.7")),comments: [.__line("// Would shrink below half (a gantt chart): held at a readable scale and scrolled.")],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                   `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m93 |[0;0m     #expect(MermaidDiagramView.fitFloor == 0.5)
+ [0;36m94 |[0;0m     // Tall: the height limit wins either way.
+
+Weave.MermaidDiagramView.scale:2:33: [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct MermaidDiagramView {
+[0;36m2 |[0;0m @MainActor internal static func scale(for size: CGSize, available: CGFloat) -> CGFloat}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:51: [1;33mwarning: [1;39mmain actor-isolated static property 'fitFloor' can not be referenced from a nonisolated context[0;0m
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:93:48: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m83 |[0;0m 
+ [0;36m84 |[0;0m   @Test("A wide diagram stays readable and scrolls; others fit as before")
+ [0;36m85 |[0;0m   func diagramScale() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'diagramScale()' part of global actor 'MainActor'[0;0m
+ [0;36m86 |[0;0m     // Narrower than the reply: its own size.
+ [0;36m87 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 200, height: 100), available: 340) == 1)
+    [0;36m:[0;0m
+ [0;36m91 |[0;0m     // Would shrink below half (a gantt chart): held at a readable scale and scrolled.
+ [0;36m92 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 640, height: 200), available: 300) == 0.7)
+ [0;36m93 |[0;0m     [4;39m#expect(MermaidDiagramView.fitFloor == 0.5)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(MermaidDiagramView.fitFloor,{ $0 == $1() },0.5,expression: .__fromBinaryOperation(.__fromSyntaxNode("MermaidDiagramView.fitFloor"),"==",.__fromSyntaxNode("0.5")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                   `- [1;33mwarning: [1;39mmain actor-isolated static property 'fitFloor' can not be referenced from a nonisolated context[0;0m
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m94 |[0;0m     // Tall: the height limit wins either way.
+ [0;36m95 |[0;0m     #expect(abs(MermaidDiagramView.scale(for: CGSize(width: 300, height: 2080), available: 340) - 0.25) < 0.001)
+
+Weave.MermaidDiagramView.fitFloor:2:32: [1;39mnote: [1;39mstatic property declared here[0;0m
+[0;36m1 |[0;0m struct MermaidDiagramView {
+[0;36m2 |[0;0m @MainActor internal static let fitFloor: CGFloat}
+  [0;36m|[0;0m                                `- [1;39mnote: [1;39mstatic property declared here[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:55: [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:95:113: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m83 |[0;0m 
+ [0;36m84 |[0;0m   @Test("A wide diagram stays readable and scrolls; others fit as before")
+ [0;36m85 |[0;0m   func diagramScale() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'diagramScale()' part of global actor 'MainActor'[0;0m
+ [0;36m86 |[0;0m     // Narrower than the reply: its own size.
+ [0;36m87 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 200, height: 100), available: 340) == 1)
+    [0;36m:[0;0m
+ [0;36m93 |[0;0m     #expect(MermaidDiagramView.fitFloor == 0.5)
+ [0;36m94 |[0;0m     // Tall: the height limit wins either way.
+ [0;36m95 |[0;0m     [4;39m#expect(abs(MermaidDiagramView.scale(for: CGSize(width: 300, height: 2080), available: 340) - 0.25) < 0.001)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(abs(MermaidDiagramView.scale(for: CGSize(width: 300, height: 2080), available: 340) - 0.25),{ $0 < $1() },0.001,expression: .__fromBinaryOperation(.__fromSyntaxNode("abs(MermaidDiagramView.scale(for: CGSize(width: 300, height: 2080), available: 340) - 0.25)"),"<",.__fromSyntaxNode("0.001")),comments: [.__line("// Tall: the height limit wins either way.")],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                       `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m96 |[0;0m     #expect(abs(MermaidDiagramView.scale(for: CGSize(width: 3000, height: 2080), available: 340) - 0.25) < 0.001)
+ [0;36m97 |[0;0m     // Before the width is known: only the height limit.
+
+Weave.MermaidDiagramView.scale:2:33: [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct MermaidDiagramView {
+[0;36m2 |[0;0m @MainActor internal static func scale(for size: CGSize, available: CGFloat) -> CGFloat}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:55: [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:96:114: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m83 |[0;0m 
+ [0;36m84 |[0;0m   @Test("A wide diagram stays readable and scrolls; others fit as before")
+ [0;36m85 |[0;0m   func diagramScale() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'diagramScale()' part of global actor 'MainActor'[0;0m
+ [0;36m86 |[0;0m     // Narrower than the reply: its own size.
+ [0;36m87 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 200, height: 100), available: 340) == 1)
+    [0;36m:[0;0m
+ [0;36m94 |[0;0m     // Tall: the height limit wins either way.
+ [0;36m95 |[0;0m     #expect(abs(MermaidDiagramView.scale(for: CGSize(width: 300, height: 2080), available: 340) - 0.25) < 0.001)
+ [0;36m96 |[0;0m     [4;39m#expect(abs(MermaidDiagramView.scale(for: CGSize(width: 3000, height: 2080), available: 340) - 0.25) < 0.001)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(abs(MermaidDiagramView.scale(for: CGSize(width: 3000, height: 2080), available: 340) - 0.25),{ $0 < $1() },0.001,expression: .__fromBinaryOperation(.__fromSyntaxNode("abs(MermaidDiagramView.scale(for: CGSize(width: 3000, height: 2080), available: 340) - 0.25)"),"<",.__fromSyntaxNode("0.001")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                       `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m97 |[0;0m     // Before the width is known: only the height limit.
+ [0;36m98 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 900, height: 100), available: 0) == 1)
+
+Weave.MermaidDiagramView.scale:2:33: [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct MermaidDiagramView {
+[0;36m2 |[0;0m @MainActor internal static func scale(for size: CGSize, available: CGFloat) -> CGFloat}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:51: [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:98:95: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m83 |[0;0m 
+ [0;36m84 |[0;0m   @Test("A wide diagram stays readable and scrolls; others fit as before")
+ [0;36m85 |[0;0m   func diagramScale() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'diagramScale()' part of global actor 'MainActor'[0;0m
+ [0;36m86 |[0;0m     // Narrower than the reply: its own size.
+ [0;36m87 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 200, height: 100), available: 340) == 1)
+    [0;36m:[0;0m
+ [0;36m96 |[0;0m     #expect(abs(MermaidDiagramView.scale(for: CGSize(width: 3000, height: 2080), available: 340) - 0.25) < 0.001)
+ [0;36m97 |[0;0m     // Before the width is known: only the height limit.
+ [0;36m98 |[0;0m     [4;39m#expect(MermaidDiagramView.scale(for: CGSize(width: 900, height: 100), available: 0) == 1)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(MermaidDiagramView.scale(for: CGSize(width: 900, height: 100), available: 0),{ $0 == $1() },1,expression: .__fromBinaryOperation(.__fromSyntaxNode("MermaidDiagramView.scale(for: CGSize(width: 900, height: 100), available: 0)"),"==",.__fromSyntaxNode("1")),comments: [.__line("// Before the width is known: only the height limit.")],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                   `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+ [0;36m99 |[0;0m     #expect(MermaidDiagramView.scale(for: .zero, available: 340) == 1)
+[0;36m100 |[0;0m   }
+
+Weave.MermaidDiagramView.scale:2:33: [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct MermaidDiagramView {
+[0;36m2 |[0;0m @MainActor internal static func scale(for size: CGSize, available: CGFloat) -> CGFloat}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:51: [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:99:71: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m83 |[0;0m 
+ [0;36m84 |[0;0m   @Test("A wide diagram stays readable and scrolls; others fit as before")
+ [0;36m85 |[0;0m   func diagramScale() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'diagramScale()' part of global actor 'MainActor'[0;0m
+ [0;36m86 |[0;0m     // Narrower than the reply: its own size.
+ [0;36m87 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 200, height: 100), available: 340) == 1)
+    [0;36m:[0;0m
+ [0;36m97 |[0;0m     // Before the width is known: only the height limit.
+ [0;36m98 |[0;0m     #expect(MermaidDiagramView.scale(for: CGSize(width: 900, height: 100), available: 0) == 1)
+ [0;36m99 |[0;0m     [4;39m#expect(MermaidDiagramView.scale(for: .zero, available: 340) == 1)[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(MermaidDiagramView.scale(for: .zero, available: 340),{ $0 == $1() },1,expression: .__fromBinaryOperation(.__fromSyntaxNode("MermaidDiagramView.scale(for: .zero, available: 340)"),"==",.__fromSyntaxNode("1")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                   `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'scale(for:available:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m100 |[0;0m   }
+[0;36m101 |[0;0m 
+
+Weave.MermaidDiagramView.scale:2:33: [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct MermaidDiagramView {
+[0;36m2 |[0;0m @MainActor internal static func scale(for size: CGSize, available: CGFloat) -> CGFloat}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'scale(for:available:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:47: [1;33mwarning: [1;39mcall to main actor-isolated static method 'folder(of:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:104:93: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m101 |[0;0m 
+[0;36m102 |[0;0m   @Test("The viewer's second line is the folder, not the name again")
+[0;36m103 |[0;0m   func viewerFolder() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'viewerFolder()' part of global actor 'MainActor'[0;0m
+[0;36m104 |[0;0m     [4;39m#expect(HostFileViewer.folder(of: "/Users/me/reports/review.md") == "/Users/me/reports")[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(HostFileViewer.folder(of: "/Users/me/reports/review.md"),{ $0 == $1() },"/Users/me/reports",expression: .__fromBinaryOperation(.__fromSyntaxNode(#"HostFileViewer.folder(of: "/Users/me/reports/review.md")"#),"==",.__fromStringLiteral(#""/Users/me/reports""#, "/Users/me/reports")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                               `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'folder(of:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m105 |[0;0m     #expect(HostFileViewer.folder(of: "review.md") == "review.md")
+[0;36m106 |[0;0m     #expect(HostFileViewer.folder(of: "/review.md") == "/review.md")
+
+SWCFeatures.HostFileViewer.folder:2:33: [1;39mnote: [1;39mcalls to static method 'folder(of:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct HostFileViewer {
+[0;36m2 |[0;0m @MainActor internal static func folder(of path: String) -> String}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'folder(of:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:47: [1;33mwarning: [1;39mcall to main actor-isolated static method 'folder(of:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:105:67: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m101 |[0;0m 
+[0;36m102 |[0;0m   @Test("The viewer's second line is the folder, not the name again")
+[0;36m103 |[0;0m   func viewerFolder() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'viewerFolder()' part of global actor 'MainActor'[0;0m
+[0;36m104 |[0;0m     #expect(HostFileViewer.folder(of: "/Users/me/reports/review.md") == "/Users/me/reports")
+[0;36m105 |[0;0m     [4;39m#expect(HostFileViewer.folder(of: "review.md") == "review.md")[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(HostFileViewer.folder(of: "review.md"),{ $0 == $1() },"review.md",expression: .__fromBinaryOperation(.__fromSyntaxNode(#"HostFileViewer.folder(of: "review.md")"#),"==",.__fromStringLiteral(#""review.md""#, "review.md")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                               `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'folder(of:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m106 |[0;0m     #expect(HostFileViewer.folder(of: "/review.md") == "/review.md")
+[0;36m107 |[0;0m   }
+
+SWCFeatures.HostFileViewer.folder:2:33: [1;39mnote: [1;39mcalls to static method 'folder(of:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct HostFileViewer {
+[0;36m2 |[0;0m @MainActor internal static func folder(of path: String) -> String}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'folder(of:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:47: [1;33mwarning: [1;39mcall to main actor-isolated static method 'folder(of:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ArtifactParsingTests.swift:106:69: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m101 |[0;0m 
+[0;36m102 |[0;0m   @Test("The viewer's second line is the folder, not the name again")
+[0;36m103 |[0;0m   func viewerFolder() {
+    [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'viewerFolder()' part of global actor 'MainActor'[0;0m
+[0;36m104 |[0;0m     #expect(HostFileViewer.folder(of: "/Users/me/reports/review.md") == "/Users/me/reports")
+[0;36m105 |[0;0m     #expect(HostFileViewer.folder(of: "review.md") == "review.md")
+[0;36m106 |[0;0m     [4;39m#expect(HostFileViewer.folder(of: "/review.md") == "/review.md")[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(HostFileViewer.folder(of: "/review.md"),{ $0 == $1() },"/review.md",expression: .__fromBinaryOperation(.__fromSyntaxNode(#"HostFileViewer.folder(of: "/review.md")"#),"==",.__fromStringLiteral(#""/review.md""#, "/review.md")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                               `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'folder(of:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m107 |[0;0m   }
+[0;36m108 |[0;0m 
+
+SWCFeatures.HostFileViewer.folder:2:33: [1;39mnote: [1;39mcalls to static method 'folder(of:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct HostFileViewer {
+[0;36m2 |[0;0m @MainActor internal static func folder(of path: String) -> String}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'folder(of:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+[461 / 475] SWCFeaturesTests-product
+macro expansion #expect:1:52: [1;33mwarning: [1;39mcall to main actor-isolated static method 'note(_:showsMachine:now:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ThreadListCasesTests.swift:105:91: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m89 |[0;0m   }
+ [0;36m90 |[0;0m 
+ [0;36m91 |[0;0m   @Test func listsGroupsAndLabelsEachThreadAsTheDesktopDoes() throws {
+    [0;36m|[0;0m              `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'listsGroupsAndLabelsEachThreadAsTheDesktopDoes()' part of global actor 'MainActor'[0;0m
+ [0;36m92 |[0;0m     let file = Self.file
+ [0;36m93 |[0;0m     let shells = try file.threads.map(Self.shell)
+    [0;36m:[0;0m
+[0;36m103 |[0;0m       #expect(row.identity.label == thread.label, "\(thread.name)")
+[0;36m104 |[0;0m       // A quiet thread on one machine: its title and who runs it, nothing more.
+[0;36m105 |[0;0m       [4;39m#expect(ProjectOverviewView.note(row, showsMachine: false) == nil, "\(thread.name)")[0;0m
+    [0;36m|[0;0m       `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(ProjectOverviewView.note(row, showsMachine: false),{ $0 == $1() },nil,expression: .__fromBinaryOperation(.__fromSyntaxNode("ProjectOverviewView.note(row, showsMachine: false)"),"==",.__fromSyntaxNode("nil")),comments: [.__line("// A quiet thread on one machine: its title and who runs it, nothing more."),"\(thread.name)"],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    |[0;0m  [0;36m|[0;0m                                                    `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'note(_:showsMachine:now:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m106 |[0;0m     }
+[0;36m107 |[0;0m   }
+
+SWCFeatures.ProjectOverviewView.note:2:33: [1;39mnote: [1;39mcalls to static method 'note(_:showsMachine:now:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct ProjectOverviewView {
+[0;36m2 |[0;0m @MainActor internal static func note(_ thread: SWCSync.ThreadSummary, showsMachine: Bool, now: Date = .now) -> String?}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'note(_:showsMachine:now:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+[462 / 475] SWCFeaturesTests-product
+[462 / 475] SWCSyncTests-product
+macro expansion #expect:1:46: [1;33mwarning: [1;39mcall to main actor-isolated static method 'identityMonogram' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ProjectIdentityTests.swift:12:62: [1;39mnote: [1;39mexpanded code originates here[0;0m
+ [0;36m9 |[0;0m     ("1164 handoff move check", "HC"), ("1164 handoff", "HF"), ("2048", "20"),
+[0;36m10 |[0;0m   ])
+[0;36m11 |[0;0m   func initialsMatchTheDesktop(name: String, expected: String) {
+   [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'initialsMatchTheDesktop(name:expected:)' part of global actor 'MainActor'[0;0m
+[0;36m12 |[0;0m     [4;39m#expect(ProjectAvatar.identityMonogram(name) == expected)[0;0m
+   [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m   +--- [0;0mmacro expansion #expect [0;36m----------------------------------------[0;0m
+[0;36m   |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(ProjectAvatar.identityMonogram(name),{ $0 == $1() },expected,expression: .__fromBinaryOperation(.__fromSyntaxNode("ProjectAvatar.identityMonogram(name)"),"==",.__fromSyntaxNode("expected")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m   |[0;0m  [0;36m|[0;0m                                              `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'identityMonogram' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m   +----------------------------[0;0m[0;36m----------------------------------------[0;0m
+[0;36m13 |[0;0m   }
+[0;36m14 |[0;0m 
+
+Weave.ProjectAvatar.identityMonogram:2:31: [1;39mnote: [1;39mcalls to static method 'identityMonogram' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct ProjectAvatar {
+[0;36m2 |[0;0m @MainActor public static func identityMonogram(_ title: String) -> String}
+  [0;36m|[0;0m                               `- [1;39mnote: [1;39mcalls to static method 'identityMonogram' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:46: [1;33mwarning: [1;39mcall to main actor-isolated static method 'tintName(for:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ProjectIdentityTests.swift:20:59: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m17 |[0;0m     ("EasyChamp", "violet"), ("sketchmate", "amber"), ("文書", "violet"), ("", "fuchsia"),
+[0;36m18 |[0;0m   ])
+[0;36m19 |[0;0m   func colorsMatchTheDesktop(name: String, expected: String) {
+   [0;36m|[0;0m        `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'colorsMatchTheDesktop(name:expected:)' part of global actor 'MainActor'[0;0m
+[0;36m20 |[0;0m     [4;39m#expect(ProjectAvatar.tintName(for: name) == expected)[0;0m
+   [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m   +--- [0;0mmacro expansion #expect [0;36m----------------------------------------[0;0m
+[0;36m   |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(ProjectAvatar.tintName(for: name),{ $0 == $1() },expected,expression: .__fromBinaryOperation(.__fromSyntaxNode("ProjectAvatar.tintName(for: name)"),"==",.__fromSyntaxNode("expected")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m   |[0;0m  [0;36m|[0;0m                                              `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'tintName(for:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m   +----------------------------[0;0m[0;36m----------------------------------------[0;0m
+[0;36m21 |[0;0m   }
+[0;36m22 |[0;0m 
+
+Weave.ProjectAvatar.tintName:2:31: [1;39mnote: [1;39mcalls to static method 'tintName(for:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct ProjectAvatar {
+[0;36m2 |[0;0m @MainActor public static func tintName(for title: String) -> String}
+  [0;36m|[0;0m                               `- [1;39mnote: [1;39mcalls to static method 'tintName(for:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:46: [1;33mwarning: [1;39mcall to main actor-isolated static method 'tintName(for:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ProjectIdentityTests.swift:24:96: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m21 |[0;0m   }
+[0;36m22 |[0;0m 
+[0;36m23 |[0;0m   @Test func colorIgnoresCaseAndSurroundingSpace() {
+   [0;36m|[0;0m              `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'colorIgnoresCaseAndSurroundingSpace()' part of global actor 'MainActor'[0;0m
+[0;36m24 |[0;0m     [4;39m#expect(ProjectAvatar.tintName(for: "  NEBULA  ") == ProjectAvatar.tintName(for: "Nebula"))[0;0m
+   [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m   +--- [0;0mmacro expansion #expect [0;36m----------------------------------------[0;0m
+[0;36m   |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(ProjectAvatar.tintName(for: "  NEBULA  "),{ $0 == $1() },ProjectAvatar.tintName(for: "Nebula"),expression: .__fromBinaryOperation(.__fromSyntaxNode(#"ProjectAvatar.tintName(for: "  NEBULA  ")"#),"==",.__fromSyntaxNode(#"ProjectAvatar.tintName(for: "Nebula")"#)),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m   |[0;0m  [0;36m|[0;0m                                              `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'tintName(for:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m   +----------------------------[0;0m[0;36m----------------------------------------[0;0m
+[0;36m25 |[0;0m   }
+[0;36m26 |[0;0m 
+
+Weave.ProjectAvatar.tintName:2:31: [1;39mnote: [1;39mcalls to static method 'tintName(for:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct ProjectAvatar {
+[0;36m2 |[0;0m @MainActor public static func tintName(for title: String) -> String}
+  [0;36m|[0;0m                               `- [1;39mnote: [1;39mcalls to static method 'tintName(for:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:103: [1;33mwarning: [1;39mcall to main actor-isolated static method 'tintName(for:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ProjectIdentityTests.swift:24:96: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m22 |[0;0m 
+[0;36m23 |[0;0m   @Test func colorIgnoresCaseAndSurroundingSpace() {
+[0;36m24 |[0;0m     [4;39m#expect(ProjectAvatar.tintName(for: "  NEBULA  ") == ProjectAvatar.tintName(for: "Nebula"))[0;0m
+   [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m   +--- [0;0mmacro expansion #expect [0;36m----------------------------------------[0;0m
+[0;36m   |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(ProjectAvatar.tintName(for: "  NEBULA  "),{ $0 == $1() },ProjectAvatar.tintName(for: "Nebula"),expression: .__fromBinaryOperation(.__fromSyntaxNode(#"ProjectAvatar.tintName(for: "  NEBULA  ")"#),"==",.__fromSyntaxNode(#"ProjectAvatar.tintName(for: "Nebula")"#)),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m   |[0;0m  [0;36m|[0;0m                                                                                                       `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'tintName(for:)' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m   +----------------------------[0;0m[0;36m----------------------------------------[0;0m
+[0;36m25 |[0;0m   }
+[0;36m26 |[0;0m 
+
+Weave.ProjectAvatar.tintName:2:31: [1;39mnote: [1;39mcalls to static method 'tintName(for:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct ProjectAvatar {
+[0;36m2 |[0;0m @MainActor public static func tintName(for title: String) -> String}
+  [0;36m|[0;0m                               `- [1;39mnote: [1;39mcalls to static method 'tintName(for:)' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:1:46: [1;33mwarning: [1;39mcall to main actor-isolated static method 'identityMonogram' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/ProjectIdentityTests.swift:29:63: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m25 |[0;0m   }
+[0;36m26 |[0;0m 
+[0;36m27 |[0;0m   @Test func initialsNeverExceedTheServerLimit() {
+   [0;36m|[0;0m              `- [1;39mnote: [1;39madd '@MainActor' to make instance method 'initialsNeverExceedTheServerLimit()' part of global actor 'MainActor'[0;0m
+[0;36m28 |[0;0m     for name in ["sketchmate-studio", "A very long project name", "文書"] {
+[0;36m29 |[0;0m       [4;39m#expect(ProjectAvatar.identityMonogram(name).count <= 2)[0;0m
+   [0;36m|[0;0m       `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m   +--- [0;0mmacro expansion #expect [0;36m----------------------------------------[0;0m
+[0;36m   |[0;0m[0;36m1 |[0;0m Testing.__checkBinaryOperation(ProjectAvatar.identityMonogram(name).count,{ $0 <= $1() },2,expression: .__fromBinaryOperation(.__fromSyntaxNode("ProjectAvatar.identityMonogram(name).count"),"<=",.__fromSyntaxNode("2")),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m   |[0;0m  [0;36m|[0;0m                                              `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'identityMonogram' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m   +----------------------------[0;0m[0;36m----------------------------------------[0;0m
+[0;36m30 |[0;0m     }
+[0;36m31 |[0;0m   }
+
+Weave.ProjectAvatar.identityMonogram:2:31: [1;39mnote: [1;39mcalls to static method 'identityMonogram' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct ProjectAvatar {
+[0;36m2 |[0;0m @MainActor public static func identityMonogram(_ title: String) -> String}
+  [0;36m|[0;0m                               `- [1;39mnote: [1;39mcalls to static method 'identityMonogram' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+[464 / 475] SWCFeaturesTests-product
+macro expansion #expect:2:6: [1;33mwarning: [1;39mcall to main actor-isolated static method 'isIdentifier' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/MarkdownDocumentTests.swift:178:109: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m176 |[0;0m     }
+[0;36m177 |[0;0m     // A link whose title has no spaces is still a link, not an identifier in mono.
+[0;36m178 |[0;0m     [4;39m#expect(!MarkdownPropertiesView.isIdentifier("[ReviewPR877clipboardfix](studio://thread/thread%3Aabc)"))[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall(MarkdownPropertiesView.self,calling: {
+[0;36m    |[0;0m[0;36m2 |[0;0m   $0.isIdentifier($1)
+[0;36m    |[0;0m  [0;36m|[0;0m      `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'isIdentifier' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    |[0;0m[0;36m3 |[0;0m },"[ReviewPR877clipboardfix](studio://thread/thread%3Aabc)",expression: .__fromNegation(.__fromFunctionCall(.__fromSyntaxNode("MarkdownPropertiesView"),"isIdentifier",(nil,.__fromStringLiteral(#""[ReviewPR877clipboardfix](studio://thread/thread%3Aabc)""#, "[ReviewPR877clipboardfix](studio://thread/thread%3Aabc)"))), false),comments: [.__line("// A link whose title has no spaces is still a link, not an identifier in mono.")],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m179 |[0;0m     #expect(MarkdownPropertiesView.isIdentifier("afa860030f4789c75f5319252ee4aac1d4f2357a"))
+[0;36m180 |[0;0m   }
+
+Weave.MarkdownPropertiesView.isIdentifier:2:33: [1;39mnote: [1;39mcalls to static method 'isIdentifier' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct MarkdownPropertiesView {
+[0;36m2 |[0;0m @MainActor internal static func isIdentifier(_ text: String) -> Bool}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'isIdentifier' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+macro expansion #expect:2:6: [1;33mwarning: [1;39mcall to main actor-isolated static method 'isIdentifier' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+`- /Users/antonabyzov/.specwithcode/m1/worktrees/specweave-umb/specweave-studio-3bc3e3e1/sim01-035f24b/apps/ios/SWCKit/Tests/SWCFeaturesTests/MarkdownDocumentTests.swift:179:93: [1;39mnote: [1;39mexpanded code originates here[0;0m
+[0;36m177 |[0;0m     // A link whose title has no spaces is still a link, not an identifier in mono.
+[0;36m178 |[0;0m     #expect(!MarkdownPropertiesView.isIdentifier("[ReviewPR877clipboardfix](studio://thread/thread%3Aabc)"))
+[0;36m179 |[0;0m     [4;39m#expect(MarkdownPropertiesView.isIdentifier("afa860030f4789c75f5319252ee4aac1d4f2357a"))[0;0m
+    [0;36m|[0;0m     `- [1;39mnote: [1;39min expansion of macro 'expect' here[0;0m
+[0;36m    +--- [0;0mmacro expansion #expect [0;36m---------------------------------------[0;0m
+[0;36m    |[0;0m[0;36m1 |[0;0m Testing.__checkFunctionCall(MarkdownPropertiesView.self,calling: {
+[0;36m    |[0;0m[0;36m2 |[0;0m   $0.isIdentifier($1)
+[0;36m    |[0;0m  [0;36m|[0;0m      `- [1;33mwarning: [1;39mcall to main actor-isolated static method 'isIdentifier' in a synchronous nonisolated context[0;0m [#]8;;https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call\ActorIsolatedCall]8;;\]
+[0;36m    |[0;0m[0;36m3 |[0;0m },"afa860030f4789c75f5319252ee4aac1d4f2357a",expression: .__fromFunctionCall(.__fromSyntaxNode("MarkdownPropertiesView"),"isIdentifier",(nil,.__fromStringLiteral(#""afa860030f4789c75f5319252ee4aac1d4f2357a""#, "afa860030f4789c75f5319252ee4aac1d4f2357a"))),comments: [],isRequired: false,sourceLocation: Testing.SourceLocation.__here()).__expected()
+[0;36m    +----------------------------[0;0m[0;36m---------------------------------------[0;0m
+[0;36m180 |[0;0m   }
+[0;36m181 |[0;0m 
+
+Weave.MarkdownPropertiesView.isIdentifier:2:33: [1;39mnote: [1;39mcalls to static method 'isIdentifier' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m1 |[0;0m struct MarkdownPropertiesView {
+[0;36m2 |[0;0m @MainActor internal static func isIdentifier(_ text: String) -> Bool}
+  [0;36m|[0;0m                                 `- [1;39mnote: [1;39mcalls to static method 'isIdentifier' from outside of its actor context are implicitly asynchronous[0;0m
+[0;36m3 |[0;0m 
+
+[#ActorIsolatedCall]: <https://docs.swift.org/compiler/documentation/diagnostics/actor-isolated-call>
+[464 / 475] SWCSyncTests-product
+[466 / 475] SWCSyncTests-product
+[468 / 475] SWCFeaturesTests-product
+[470 / 475] SWCFeaturesTests-product
+[472 / 475] SWCFeaturesTests-product
+Build complete! (97,50 sec)
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite VoiceTextTests started.
+◇ Suite WatchWireTests started.
+◇ Suite SessionPhaseTests started.
+◇ Test russianPassesThroughWithProductWordsFixed() started.
+◇ Test productWordsAreSpelledRight() started.
+◇ Test ordinaryWordsAreLeftAlone() started.
+◇ Test codeAndLinksAreNotReadOut() started.
+◇ Test aShortReplyIsReadWhole() started.
+◇ Test namesWithRegexCharactersAreSafe() started.
+◇ Test oneEndlessSentenceIsCutAtAWord() started.
+◇ Test plainTextDropsMarkdown() started.
+◇ Test aLongReplyStopsAtASentence() started.
+◇ Test projectNamesTakeTheAppsSpelling() started.
+◇ Test garbageDecodesToNil() started.
+◇ Test firstLineSkipsBlankLines() started.
+◇ Test plainTextKeepsBracketsThatAreNotLinks() started.
+◇ Test emptyReasonSaysWhy() started.
+◇ Test commandsSurviveCoding() started.
+◇ Test heardWordsWaitUntilSent() started.
+◇ Test aRefusalShowsAndReturnsToReady() started.
+◇ Test anOldReplyIsNeverSpoken() started.
+◇ Test snapshotKeepsDatesToTheSecond() started.
+◇ Test sendThinkThenSpeakOnce() started.
+◇ Test silentWhenSpokenRepliesAreOff() started.
+◇ Test aFastReplyWithoutARunningUpdateStillLands() started.
+◇ Test speakingAgainInterruptsSpeech() started.
+◇ Test anUnloadedChatDoesNotSetTheBaseline() started.
+◇ Test capMarksTheCut() started.
+◇ Test tappingTheMarkStopsSpeech() started.
+◇ Test aReplyThatComesWithAnApprovalIsNotSpoken() started.
+◇ Test anApprovalTakesTheScreenAndStopsSpeech() started.
+◇ Test heardWordsCanBeDropped() started.
+◇ Test hearingStopsSpeechAndAnApprovalStillWins() started.
+✔ Test codeAndLinksAreNotReadOut() passed after 0.002 seconds.
+✔ Test firstLineSkipsBlankLines() passed after 0.002 seconds.
+✔ Test garbageDecodesToNil() passed after 0.002 seconds.
+✔ Test emptyReasonSaysWhy() passed after 0.002 seconds.
+✔ Test plainTextDropsMarkdown() passed after 0.002 seconds.
+✔ Test heardWordsWaitUntilSent() passed after 0.002 seconds.
+✔ Test anOldReplyIsNeverSpoken() passed after 0.002 seconds.
+✔ Test commandsSurviveCoding() passed after 0.002 seconds.
+✔ Test aRefusalShowsAndReturnsToReady() passed after 0.002 seconds.
+✔ Test sendThinkThenSpeakOnce() passed after 0.001 seconds.
+✔ Test silentWhenSpokenRepliesAreOff() passed after 0.001 seconds.
+✔ Test speakingAgainInterruptsSpeech() passed after 0.001 seconds.
+✔ Test aLongReplyStopsAtASentence() passed after 0.002 seconds.
+✔ Test plainTextKeepsBracketsThatAreNotLinks() passed after 0.002 seconds.
+✔ Test aFastReplyWithoutARunningUpdateStillLands() passed after 0.001 seconds.
+✔ Test tappingTheMarkStopsSpeech() passed after 0.001 seconds.
+✔ Test anApprovalTakesTheScreenAndStopsSpeech() passed after 0.001 seconds.
+✔ Test aReplyThatComesWithAnApprovalIsNotSpoken() passed after 0.001 seconds.
+✔ Test anUnloadedChatDoesNotSetTheBaseline() passed after 0.001 seconds.
+✔ Test capMarksTheCut() passed after 0.002 seconds.
+✔ Test oneEndlessSentenceIsCutAtAWord() passed after 0.002 seconds.
+✔ Test snapshotKeepsDatesToTheSecond() passed after 0.002 seconds.
+✔ Test heardWordsCanBeDropped() passed after 0.002 seconds.
+✔ Suite WatchWireTests passed after 0.002 seconds.
+✔ Test aShortReplyIsReadWhole() passed after 0.002 seconds.
+✔ Test hearingStopsSpeechAndAnApprovalStillWins() passed after 0.002 seconds.
+✔ Suite SessionPhaseTests passed after 0.002 seconds.
+✔ Test russianPassesThroughWithProductWordsFixed() passed after 0.011 seconds.
+✔ Test ordinaryWordsAreLeftAlone() passed after 0.018 seconds.
+✔ Test namesWithRegexCharactersAreSafe() passed after 0.020 seconds.
+✔ Test productWordsAreSpelledRight() passed after 0.029 seconds.
+✔ Test projectNamesTakeTheAppsSpelling() passed after 0.031 seconds.
+✔ Suite VoiceTextTests passed after 0.031 seconds.
+✔ Test run with 30 tests in 3 suites passed after 0.031 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite WatchBridgeTests started.
+◇ Test anApprovalIsShownAndAnswered() started.
+◇ Test emptyPhoneSaysToAddAComputer() started.
+◇ Test snapshotListsCoordinatorsAndThreads() started.
+◇ Test payloadsStaySmall() started.
+◇ Test emptyWordsAreRefused() started.
+◇ Test unknownTargetsAreRefused() started.
+◇ Test sayingSomethingBringsAReply() started.
+◇ Test closingStopsFollowingTheChat() started.
+✔ Test emptyPhoneSaysToAddAComputer() passed after 0.004 seconds.
+✔ Test payloadsStaySmall() passed after 0.013 seconds.
+✔ Test snapshotListsCoordinatorsAndThreads() passed after 0.015 seconds.
+✔ Test unknownTargetsAreRefused() passed after 0.016 seconds.
+✔ Test emptyWordsAreRefused() passed after 0.088 seconds.
+✔ Test closingStopsFollowingTheChat() passed after 0.090 seconds.
+✔ Test anApprovalIsShownAndAnswered() passed after 0.091 seconds.
+✔ Test sayingSomethingBringsAReply() passed after 0.796 seconds.
+✔ Suite WatchBridgeTests passed after 0.796 seconds.
+✔ Test run with 8 tests in 1 suite passed after 0.796 seconds.

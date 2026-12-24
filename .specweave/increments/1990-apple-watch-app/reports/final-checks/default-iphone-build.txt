@@ -1,0 +1,2 @@
+** BUILD SUCCEEDED **
+watch symbols in default app: 0; Watch folder: 0; head f25a05d9e
