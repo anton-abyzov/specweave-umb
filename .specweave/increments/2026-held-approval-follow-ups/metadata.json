@@ -1,0 +1,12 @@
+{
+  "id": "2026-held-approval-follow-ups",
+  "uuid": "36474e4f-34d8-4252-9b49-4bcc31f137fd",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-24T18:55:48.534Z",
+  "updated": "2026-12-24T18:55:48.534Z",
+  "lastActivity": "2026-12-24T18:55:48.534Z",
+  "title": "Held agent approval follow-ups: Codex elicitations, Cursor trust, OpenCode lowered mode, Codex text generation config",
+  "project": "specweave-umb"
+}
