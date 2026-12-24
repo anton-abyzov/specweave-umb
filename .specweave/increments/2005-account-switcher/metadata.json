@@ -1,12 +1,15 @@
 {
   "id": "2005-account-switcher",
   "uuid": "bc0183a5-31c5-495f-ade8-fe807722c91b",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-23T21:34:25.104Z",
-  "updated": "2026-12-23T21:55:07.518Z",
-  "lastActivity": "2026-12-23T21:55:07.518Z",
+  "updated": "2026-12-24T00:28:18.963Z",
+  "lastActivity": "2026-12-24T00:28:18.963Z",
   "title": "Account switcher and usage by account",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
