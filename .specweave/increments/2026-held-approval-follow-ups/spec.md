@@ -17,12 +17,12 @@ In: the four items above, one pull request each. Out: code-signature checks for 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A Codex Full access turn lets MCP access prompts reach Persi: a yes-or-no prompt is approved under the existing Full access rule (team rules still hold it for a person), any form becomes a card and is never submitted with server defaults, and command, file, rule, sandbox and skill prompts stay refused by Codex as with `never`. The advisor child keeps `never`.
+- [ ] AC-01: A Codex Full access turn lets MCP access prompts reach Persi: a form with fields becomes a card and is never submitted with server defaults, a form with no fields is accepted as Codex accepted it under `never`, and everything `never` refused stays refused (command, file-change and permission approvals are declined, so a command Codex flags as dangerous never runs). The advisor child keeps `never`.
 - [ ] AC-02: A Codex access prompt nobody can answer (no person, or no active turn) is answered `cancel`, never `decline`; a prompt without a turn id goes to the thread's active turn, or its parent's for a subagent thread; Persi's own tools are never refused for lack of a turn; recordings made with `never` still replay.
 - [ ] AC-03: Codex text generation on the verified native OpenAI route runs with `--ignore-user-config`, so the user's `config.toml` MCP servers and `notify` do not start, while launch-arg `-c` values still apply. With a custom provider, a project `.codex/config.toml`, a route reading older than `config.toml` or missing, managed auth, or a failed flagged run, it runs as today.
 - [ ] AC-04: Settings > Projects > Project has a "Trust this checkout's agent settings" switch, saved per project (never in a file the repository controls). An unset value means trusted, so every existing project behaves as today. A project Persi clones from a URL, from the app or by an agent, starts untrusted. Only a person can change it; agents and MCP callers are refused.
 - [ ] AC-05: In an untrusted project, Cursor loads no `project` setting source, Claude loads only user settings with strict MCP config, and Gemini is not told to trust the folder. Trusted projects run exactly as today. Changing trust restarts an idle session, as a mode change does. The switch says which agents it covers and that the others use their own trust settings.
-- [ ] AC-06: An OpenCode 1.x thread whose turn mode is lower than the permissions its native session holds starts a new native session with the lower mode's rules and the thread summary, shows one note saying so, and stops background tasks of the old session. Raising or keeping the mode keeps the session; snapshot, rewind and fork reads are unchanged.
+- [ ] AC-06: An OpenCode 1.x thread whose turn mode is lower than the permissions its native session holds starts a new native session with the lower mode's rules and the thread summary, shows one note saying so, and stops background tasks of the old session. Raising or keeping the mode keeps the session (moving to a mode whose rules ask for more, such as Auto-accept edits to Auto, counts as lowering). A fork writes the target thread's rules, as rewind does; snapshot and rewind reads are unchanged.
 
 ## Approach
 
@@ -45,6 +45,8 @@ Risks: an untrusted Cursor project also loses `AGENTS.md` and `.cursor/rules` (t
 - D-04 Trust covers Cursor, Claude and Gemini; Codex, OpenCode, Muse and other ACP agents keep their own trust settings and the switch says so.
 - D-05 An untrusted Claude project uses strict MCP config, so the user's own MCP servers do not load there either (the only way to stop a checkout's `.mcp.json`).
 - D-06 A lowered OpenCode thread stops the old session's background tasks rather than waiting for them.
+- D-08 Under the granular policy the Codex adapter itself declines what `never` refused and accepts fieldless forms `never` accepted, so team rules do not newly hold those prompts (same as before this change); found in internal review round 1.
+- D-09 An untrusted checkout that carries `.cursor/sandbox.json` is refused for Cursor, because the SDK reads that file without the project layer; found in internal review round 1.
 - D-07 Codex text generation fails toward working: any doubt about the route keeps today's arguments. Claude's unattended link answer stays `decline` (out of scope).
 ### Open
 - none
