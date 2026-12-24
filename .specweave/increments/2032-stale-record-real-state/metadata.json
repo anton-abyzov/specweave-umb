@@ -1,12 +1,18 @@
 {
   "id": "2032-stale-record-real-state",
   "uuid": "91dbd7ab-78b8-42e3-a31c-ba33f692b47a",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T22:07:32.374Z",
-  "updated": "2026-12-24T22:07:32.374Z",
-  "lastActivity": "2026-12-24T22:07:32.374Z",
+  "updated": "2026-12-24T23:01:13.700Z",
+  "lastActivity": "2026-12-24T23:01:13.700Z",
   "title": "Outdated delivery record is a note, not a status",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T23:01:13.696Z",
+  "approvedAt": "2026-12-24T23:01:13.700Z"
 }
