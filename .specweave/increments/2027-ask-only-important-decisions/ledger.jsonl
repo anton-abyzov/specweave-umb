@@ -10,3 +10,7 @@
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T20:46:54.420Z","note":"review by gemini-4-neon (google) at 6d27e28271ce: ship · reports/reviews/review-gemini-4-neon-4.md"}
 {"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-24T20:56:46.749Z","model":"claude-opus-5-6"}
 {"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-24T20:56:46.752Z","evidence":"persi PR #2010 merged as 9d9a7cd36, all required checks passed on 6d27e2827, review round 3 verdict ship\nHEAD 600173195e","link":"https://github.com/anton-abyzov/persi/pull/2010","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-24T22:07:18.357Z","note":"review by claude-sonnet-5-6 (claude) at 6d27e28271ce: ship · reports/reviews/review-claude-sonnet-5-6-1.md","model":"claude-sonnet-5-6"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T22:29:50.398Z","note":"review by gemini-4-neon (google) at aa90c7a1b6b7: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-24T22:30:23.267Z","status":"ready_for_review","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-24T22:30:23.271Z","status":"completed","model":"claude-opus-5-6"}
