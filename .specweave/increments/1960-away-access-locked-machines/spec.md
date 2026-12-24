@@ -26,6 +26,8 @@ Local evidence stays in this increment’s `reports/` folder.
 
 **Ownership.** The original owner card describes a superseded restriction. Increment 1958 owns the Mac viewer and its lock-screen policy. This increment owns fixed expiry, authenticated reconnects, readiness, the Linux proposal and validation. The optional Apple Screen Sharing bridge would run its client on the viewing Mac and connect to the target Mac. Approval of 1958 neither selects that bridge nor creates a grant.
 
+**Linux hosting moved to 2018 (December 24, 2026).** The owner asked for full Linux hosting of Shared Desktop. Increment 2018 (`.specweave/increments/2018-linux-shared-desktop-host/`) now owns Persi's own Linux host, including linux-mini, so the December 19 deferral in `reports/linux-host-assessment.md` no longer applies. T-13 to T-15 here (the Linux pipe to GNOME Remote Login) stay paused until 2018 settles the Linux host design, so the two never build overlapping Linux hosts. This increment changes nothing on linux-mini's desktop, login or remote-access settings while 2018 tests there.
+
 The PR breakdown and native criteria below describe the reviewed proposal. T-01 must reconcile the selected routes before implementation. Reuse 1958 for the ordinary Mac viewer. Keep this task's OS-only sign-in boundary. Never collect a password in this feature, relay an automatic unlock or treat a sliding control grant as a fixed travel expiry. Before claiming shared files, integrate the reviewed 1958 work or agree the file split with its owner. The overlap includes the screen-share contracts, host, store, IPC, HTTP, guard test, viewer, settings and docs.
 
 **In:**
