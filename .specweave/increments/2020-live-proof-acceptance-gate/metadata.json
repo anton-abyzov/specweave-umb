@@ -8,5 +8,8 @@
   "updated": "2026-12-24T06:05:42.270Z",
   "lastActivity": "2026-12-24T06:05:42.270Z",
   "title": "Live-proof acceptance criteria cannot close unproven",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specweave"
+  ]
 }
