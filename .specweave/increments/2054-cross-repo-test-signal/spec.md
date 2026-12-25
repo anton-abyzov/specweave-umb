@@ -10,9 +10,9 @@ Audit Persi after #2074, then SpecWeave, vskill and vskill-platform. Reuse 1744'
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The report records all four base revisions, suite counts, timing and flake evidence, and names a survivor or rationale for each removal.
-- [ ] AC-02: Each changed repository passes focused checks, independent review and required hosted CI before merge.
-- [ ] AC-03: Record comparable after measurements, limitations and a repeat recommendation in the report and section 6 of the optimization playbook.
+- [x] AC-01: The report records all four base revisions, suite counts, timing and flake evidence, and names a survivor or rationale for each removal.
+- [x] AC-02: Each changed repository passes focused checks, independent review and required hosted CI before merge.
+- [x] AC-03: Record comparable after measurements, limitations and a repeat recommendation in the report and section 6 of the optimization playbook.
 
 ## Approach
 

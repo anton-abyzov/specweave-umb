@@ -71,7 +71,7 @@ The TypeScript scan read tracked test and spec files, excluded vendor, reference
 
 | Repository and base | Hosted run | Reported suite | Vitest duration |
 | --- | --- | --- | --- |
-| Persi `a8a86ce01d` | [Full dispatch](https://github.com/anton-abyzov/persi/actions/runs/51844171400) | Results pending. The main push skipped the suites. | See results |
+| Persi `a8a86ce01d` | [Full dispatch](https://github.com/anton-abyzov/persi/actions/runs/51844171400) | 25,527 server and 18,318 web cases. The main push skipped the suites. | Longest server shard 302.7 s, web 295.67 s |
 | SpecWeave `c2773b9a7` | [Test & Validate](https://github.com/anton-abyzov/specweave/actions/runs/51831735508) | Unit 10,442 passed, 98 skipped. Separate singleton passed. E2E 80 passed, 73 skipped. | 97.89 s, 2.05 s, 14.03 s |
 | vskill `cb5e7380` | [CI](https://github.com/anton-abyzov/vskill/actions/runs/51831663729) | Unit 9,696 passed, 1 failed, 13 skipped | 95.15 s longest of 3 shards |
 | vskill-platform `68e21ed0` | [unit tests](https://github.com/anton-abyzov/vskill-platform/actions/runs/51837367977) | Unit 10,626 passed, 15 skipped | 198.19 s longest of 4 shards |

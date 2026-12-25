@@ -5,13 +5,13 @@
   "type": "refactor",
   "priority": "P1",
   "created": "2026-12-25T20:32:17.756Z",
-  "updated": "2026-12-25T20:43:15.985Z",
-  "lastActivity": "2026-12-25T20:43:15.985Z",
+  "updated": "2026-12-25T20:53:18.706Z",
+  "lastActivity": "2026-12-25T20:53:18.706Z",
   "title": "Audit low-value tests across four repositories",
   "project": "specweave-umb",
   "repositories": [
-    "repositories/anton-abyzov/specwithcode",
     "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/specwithcode",
     "repositories/anton-abyzov/vskill",
     "repositories/anton-abyzov/vskill-platform"
   ]
