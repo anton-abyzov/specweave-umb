@@ -1,0 +1,18 @@
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T22:47:28.373Z","note":"review by gemini-4-neon (google) at b5d9904f5909: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T22:48:01.335Z","note":"review by gemini-4-neon (google) at 995e7bb4b662: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T23:15:04.749Z","note":"review by gemini-4-neon (google) at c6ca5f1106bd: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T23:21:00.429Z","note":"review by gemini-4-neon (google) at 6eff72e0e662: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:15.600Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:15.602Z","note":"session 5e3e3d22-59ef-4c07-b2ab-2c39ff53f730","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:15.603Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:17.413Z","evidence":"vskill-platform PR 257 merged as 0dad850a, deployed as Worker version 4870858a; vitest 10631 passed; review round 2 ship (reports/reviews/review-gemini-4-neon-4.md)\nHEAD 2740c55868","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:19.131Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:20.643Z","evidence":"vskill-platform PR 257 merged as 0dad850a, deployed as Worker version 4870858a; vitest 10631 passed; review round 2 ship (reports/reviews/review-gemini-4-neon-4.md)\nHEAD 2740c55868","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:22.204Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:23.712Z","evidence":"vskill-platform PR 257 merged as 0dad850a, deployed as Worker version 4870858a; vitest 10631 passed; review round 2 ship (reports/reviews/review-gemini-4-neon-4.md)\nHEAD 2740c55868","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:25.188Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:26.775Z","evidence":"vskill PR 288 merged as 23272add, released as vskill 1.3.1 (5c3d4d7f); vitest 9708 passed; review round 2 ship (reports/reviews/review-gemini-4-neon-3.md)\nHEAD 2740c55868","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:28.264Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:01:29.783Z","evidence":"vskill PR 289 (3 skills) and specweave PR 2407 (9 skills, f5c54a38) merged; stripe-refund-auditor declares no version so the registry bumps it\nHEAD 2740c55868","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:10:49.394Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T00:10:51.752Z","evidence":"609 scanned at vskill 5c3d4d7f and platform 0dad850a: 0 refused, 279 prompts, 330 installs, 0 moved; reports/sample-610.md\nHEAD 2740c55868","model":"claude-fable-5-2[1m]"}
