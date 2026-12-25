@@ -138,7 +138,9 @@
     "serverPeak": 3139,
     "graphics": 1143,
     "main": 165,
-    "note": "read after 58 minutes"
+    "note": "read after 58 minutes; the server swings, see serverWorkingSetMB and serverMemoryMB",
+    "serverAfter84Minutes": 2018,
+    "windowAfter84Minutes": 702
    },
    "windowCpuSeconds": 783.71,
    "serverCpuSeconds": 2061.37,
@@ -164,6 +166,16 @@
     "graphics": 6,
     "main": 3,
     "together": 130
+   },
+   "after84Minutes": {
+    "seconds": 5020,
+    "cpuSeconds": {
+     "main": 85.04,
+     "graphics": 191.56,
+     "server": 2985.24,
+     "window": 1140.02
+    },
+    "shareOfOneCorePercent": 87.7
    }
   }
  },
@@ -316,6 +328,28 @@
    "javascriptHeapUsed": 511,
    "external": 62,
    "note": "From process.memoryUsage() in the running server. The resident set stayed between 1,076 and 1,292 MB from 4:51 to 5:42 AM ET, the window's between 518 and 572 MB."
+  },
+  "1.3.35": {
+   "at": "2026-12-25T21:29:07Z",
+   "uptimeMinutes": 87,
+   "watchedSeconds": 150,
+   "javascriptHeapUsedRightAfterEachFullCollection": [
+    430,
+    431,
+    430,
+    431,
+    407
+   ],
+   "javascriptHeapUsedHighestInTheWatch": 1724,
+   "residentSetInTheWatch": [
+    1916,
+    3034
+   ],
+   "fullCollections": 5,
+   "fullCollectionsMs": 161,
+   "smallCollections": 1007,
+   "smallCollectionsMs": 1757,
+   "note": "From gc entries and process.memoryUsage() in the running server."
   }
  },
  "windowHeapMB": {
@@ -706,6 +740,25 @@
    "macOS": 0.8,
    "persi": 0.7,
    "other": 0.2
+  }
+ },
+ "serverWorkingSetMB": {
+  "note": "ps, one reading about every 2 minutes; MB = 1,048,576 bytes",
+  "1.3.33": {
+   "04:51 to 06:06 AM ET": [
+    1077,
+    1321
+   ],
+   "12:36 to 3:02 PM ET": [
+    1400,
+    3371
+   ]
+  },
+  "1.3.35": {
+   "3:16 to 4:25 PM ET, minutes 15 to 84": [
+    1427,
+    3374
+   ]
   }
  }
 }

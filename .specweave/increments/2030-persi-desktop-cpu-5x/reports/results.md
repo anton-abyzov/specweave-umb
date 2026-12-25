@@ -129,7 +129,7 @@ Measured while it ran on M5, without a restart. This is real use, so the work di
 | The same for each running agent | 18.4% | 3.6% | 5.4% |
 | The same for each stored update | 525 ms | 119 ms | 130 ms |
 
-All of Persi uses 1.4 times less CPU on 1.3.35 than on 1.3.29, with 2.4 times as many agents and 2.9 times as many updates. For each running agent that is 3.4 times less, for each update 4.0 times less. This fits the test. The window alone uses 3.1 times less, and 7.6 times less for each agent.
+All of Persi uses 1.4 times less CPU on 1.3.35 than on 1.3.29, with 2.4 times as many agents and 2.9 times as many updates. For each running agent that is 3.4 times less, for each update 4.0 times less. This fits the test. After 84 minutes the average of 1.3.35 was 88% of a core. The window alone uses 3.1 times less, and 7.6 times less for each agent.
 
 The server uses more of a core than on 1.3.29, because it stores more: one update costs it 88 ms of CPU now and cost 199 ms.
 
@@ -239,20 +239,17 @@ Agents now get archived threads only when they ask for them.
 ## Memory
 
 ```chart
-bars | Memory of the installed app | GB
-1.3.29 window | 2.2
-1.3.29 server | 1.4
-1.3.33 window | 0.57
-1.3.33 server | 1.2
-1.3.35 window | 0.79
-1.3.35 server | 1.0
+bars | Memory of the window in the installed app | GB
+1.3.29 | 2.2
+1.3.33 | 0.57
+1.3.35 | 0.79
 ```
 
 These are the footprints after 16.5, 5.7 and 1.0 hours. In minutes 10 to 90 the window's working set was 1,748 MB on 1.3.29, 557 MB on 1.3.33 and 1,116 MB on 1.3.35, where the reading ends at minute 58. The window of 1.3.35 may use more on purpose: #2055 lets its memory double before V8 cleans up, which is why garbage collection takes less time. In its first hour it moved between 0.9 and 1.4 GB without a trend.
 
-The server of 1.3.33 does not grow: over the 50 minutes before 5:42 AM ET on December 25, 2026 it stayed between 1.1 and 1.3 GB of working set. JavaScript data takes 511 MB of that.
-
 The window of 1.3.33 still grew, by about 40 MB an hour: 539 MB of working set at 4:52 AM, 668 MB at 8:16 AM and 716 MB at 9:47 AM ET. An open running thread kept its old renders there. #2037 ends that. In the test at ten times the activity the window of 1.3.33 held 152 MB of JavaScript data after 90 seconds and 225 MB after 240 seconds. The finished one held 131 MB and 135 MB.
+
+The server's memory did not get smaller. It swings, so one reading says little. On 1.3.35 its working set moved between 1.4 and 3.4 GB in minutes 15 to 84. On 1.3.33 it stayed between 1.1 and 1.3 GB from 5 to 6 AM ET on December 25, 2026, and moved between 1.4 and 3.4 GB from 12:30 to 3 PM. Both times 17 agents were running, and why the memory differed was not looked into. The highest footprints are alike in all three versions: 3.4, 3.1 and 3.1 GB. Most of this is garbage that waits for its collection. Right after each of five full collections, 85 to 87 minutes after the start, the server of 1.3.35 kept 0.41 to 0.43 GB. Whether that grows over days was not measured.
 
 ## What fills the Mac now
 
