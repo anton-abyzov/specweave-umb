@@ -1,0 +1,13 @@
+{
+  "id": "2050-tool-call-result-sizes",
+  "uuid": "f1ea6b22-3fcb-4fd7-a5b7-b1eb1a15dfa4",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-25T18:44:08.211Z",
+  "updated": "2026-12-25T19:10:51.748Z",
+  "lastActivity": "2026-12-25T19:10:51.748Z",
+  "title": "Tool call wins from agent history: smaller default results and clearer errors",
+  "project": "specweave-umb",
+  "kind": "feature"
+}
