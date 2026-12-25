@@ -1,13 +1,16 @@
 {
   "id": "2036-machine-share-percent",
   "uuid": "260eef76-beea-4829-ae14-3568f7164f38",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-25T06:11:56.324Z",
-  "updated": "2026-12-25T06:11:56.324Z",
-  "lastActivity": "2026-12-25T06:11:56.324Z",
+  "updated": "2026-12-25T06:51:40.133Z",
+  "lastActivity": "2026-12-25T06:51:40.133Z",
   "title": "Machine resources: show each row's share of the machine in percent",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
