@@ -114,6 +114,8 @@ bars | Memory of the installed app | GB
 
 These are the footprints after 16.5 and after 2.6 hours. At the same age (minutes 10 to 90) the window's working set was 1,748 MB on 1.3.29 and 557 MB on 1.3.33.
 
+Neither process grows any more: over the 50 minutes before 5:42 AM ET on December 25, 2026 the server stayed between 1.1 and 1.3 GB of working set and the window between 0.52 and 0.57 GB. JavaScript data takes 511 MB of the server's part.
+
 ## What fills the Mac now
 
 ```chart

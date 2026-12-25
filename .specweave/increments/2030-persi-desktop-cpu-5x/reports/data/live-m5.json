@@ -129,5 +129,17 @@
    "connections": 5,
    "note": "All whole provider lists came from m1, which ran 1.3.31. The fix first shipped in 1.3.32."
   }
+ },
+ "serverMemoryMB": {
+  "1.3.33": {
+   "at": "2026-12-25T10:42:50Z",
+   "uptimeMinutes": 189,
+   "footprint": 973,
+   "residentSet": 1193,
+   "javascriptHeapSize": 653,
+   "javascriptHeapUsed": 511,
+   "external": 62,
+   "note": "From process.memoryUsage() in the running server. The resident set stayed between 1,076 and 1,292 MB from 4:51 to 5:42 AM ET, the window's between 518 and 572 MB."
+  }
  }
 }
