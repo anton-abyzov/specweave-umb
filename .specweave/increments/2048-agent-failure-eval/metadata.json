@@ -1,0 +1,19 @@
+{
+  "id": "2048-agent-failure-eval",
+  "uuid": "59c9d19e-769a-4c20-9ed2-9e2f430068b1",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-25T18:43:08.451Z",
+  "updated": "2026-12-25T20:46:06.567Z",
+  "lastActivity": "2026-12-25T20:46:06.567Z",
+  "title": "Turn agent failures into an eval",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-25T20:46:06.565Z",
+  "approvedAt": "2026-12-25T20:46:06.567Z"
+}
