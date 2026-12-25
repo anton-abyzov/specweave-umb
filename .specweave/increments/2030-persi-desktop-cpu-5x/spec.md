@@ -1,0 +1,90 @@
+# Make the Persi desktop app at least 5 times more CPU-efficient with many tasks running
+
+## Problem
+
+With several tasks running, Persi makes the Mac hard to use and switching threads is slow. On December 24, 2026 the installed 1.3.29 on M5 (18 cores, 128 GB, load average 20 to 41 from other work) had used 686 minutes of CPU in the window process and 455 minutes in the server over about 16.5 hours: 69% and 46% of a core on average, with peaks above 200%.
+
+A live JavaScript profile of that running app (40 s, no restart) names the cause for the first time. Earlier increments (1605, 1608, 1773, 1774, 1748, 1805, 1866, 1894, 1901) only had native samples, which cannot name JavaScript functions.
+
+| Measured on the live window | Result |
+|---|---|
+| Main thread busy | 21.9 of 40.2 s (54%); every other thread of the process under 2% |
+| React renders | 17.5 of the 21.9 s, all synchronous |
+| `ThreadsPane` | 6.7 s |
+| `StudioSidebar` | 2.7 s |
+| `CoordinatorConversation` | 2.2 s |
+| `ProjectWorkspaceSurface` | 1.6 s |
+| Garbage collection | 1.3 s, on a 1.4 GB heap |
+| Blocks of more than 200 ms | 22, together 18.4 s; the longest 4.6 s |
+| WebSocket traffic | 19.9 MB in 40 s, 17 MB of it whole provider-status lists; every pushed event arrives twice |
+
+Every small server event (about 1.3 a second) becomes one or more synchronous renders that recalculate everything for the project's 2,563 unarchived threads. All of it runs on one thread, so spare cores and memory do not help and a click waits for the block to end.
+
+## Scope
+
+In: the window's reaction to background updates (thread list, sidebar, coordinator page, project page, provider status), duplicate and oversized pushes, background polling, the matching server work, and heap sampling. Out: new features, visual changes, database migrations, provider processes, preview tabs that outlive a turn, iPhone and Android.
+
+## Acceptance Criteria
+
+- [ ] AC-01: On the same seeded workload (a project with about 2,500 unarchived threads, its page open, several tasks streaming), the window process uses at least 5 times less CPU per minute than 1.3.29. The measured ratio is reported whatever it is.
+- [ ] AC-02: On that workload background updates cause no main-thread block over 200 ms in the median run, and the time from clicking a thread to its content showing (median and 95th percentile) is reported for both builds and is lower.
+- [ ] AC-03: On that workload each server event reaches the window once, provider-status bytes per minute fall at least 5 times, and server CPU per minute is reported for both builds and is lower.
+- [ ] AC-04: Statuses, groups, counts, attention, mention links and pull request chains are identical to the old calculation for generated thread sets, and a changed thread still shows its change.
+- [ ] AC-05: JavaScript heap and process memory on that workload are not higher than in 1.3.29, a running thread left open does not keep its old renders in memory, and heap sampling stops by itself.
+- [ ] AC-06: After the scheduled release the installed build on M5 is measured with the same tools as the 1.3.29 capture, and the before and after report is saved.
+
+## Approach
+
+1. Make each update cost what changed, not what exists: index lookups by key, keep each thread's derived facts with the thread object, and share one calculation between the components that need it.
+2. Send each update once and only the part that changed.
+3. Keep the user's own actions first: lists show the progress of running threads together, about once a second, and rest longer after an update that was slow to render. Every other change shows at once. Stored state, open threads and alerts follow every event.
+4. Move or cache repeated server work (model identity, worktree scans, provider status comparison).
+5. Keep selectors that depend on what is inside the page off the page root: one of them made every added button or icon restyle the whole window.
+6. Let old renders go: a function React keeps between renders holds the whole scope of the render that made it, so renders chain back to the first one. A build step gives each kept function only the values it names.
+
+The benchmark runs both builds headless on the same seeded scratch data and replays the same event stream, so the ratio compares like with like. Rejected: raising process priority or adding workers without cutting the work, because the profile shows the same answer being recalculated.
+
+Risks: a cached value that misses an input shows a stale status. Every cache is keyed by the immutable object it derives from, and AC-04 compares it with the old calculation. A paced list could show an old state: only progress fields may wait, and a late update always reads the newest state.
+
+## Decisions
+
+### Asked
+- none
+### Defaulted (change any before sw-do)
+- D-01 Kind of release → the scheduled one; no urgent request (Anton's standing rule).
+- D-02 Delivery → one pull request per layer, so each can be measured and reverted alone: connections (#2018), page calculations (#2029), page background (#2031), paced lists (#2032), server sweeps (#2035), window memory. The Git settings reader ships apart from the sweeps, because it is new code of its own.
+- D-03 Lists may show a running thread's progress up to one second late (five while the window is hidden) → a person cannot read faster than that, and nothing that asks for attention waits.
+### Open
+- none
+
+## Tasks
+
+### T-01 Record the before state and build the benchmark
+- AC: AC-01, AC-02, AC-03, AC-05 | Files: .specweave/increments/2030-persi-desktop-cpu-5x/reports/before.md | Test: test -s .specweave/increments/2030-persi-desktop-cpu-5x/reports/before.md
+
+### T-02 One connection per machine and small provider-status updates
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/main.tsx, repositories/anton-abyzov/specwithcode/packages/shared/src/providerStatusPatch.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/rpc/session.ts, repositories/anton-abyzov/specwithcode/apps/server/src/ws.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/client-runtime/src/rpc packages/shared/src/providerStatusPatch.test.ts
+
+### T-03 Thread list, project page and conversation keep what an update did not change
+- AC: AC-01, AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ThreadsPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSurface.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorConversation.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/plainThreadMentions.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/threadStatusCache.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/threadPullRequests.ts, repositories/anton-abyzov/specwithcode/apps/web/vite/compiledComponents.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/studio/shell/ThreadsPane.test.tsx src/studio/plainThreadMentions.test.ts src/components/studio/ProjectWorkspace.test.tsx
+
+### T-04 One attention calculation for sidebar and project page
+- AC: AC-01, AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/projectAttentionGroups.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/projectAttention.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectAttentionScope.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/projectAttentionGroups.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/StudioSidebar.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/studio/projectAttentionGroups.test.ts
+
+### T-05 Provider checks and polls render only where their answer shows
+- AC: AC-01, AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/presentation.ts, repositories/anton-abyzov/specwithcode/apps/web/src/state/providerLabels.ts, repositories/anton-abyzov/specwithcode/apps/web/src/state/queryAnswer.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/fleet.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/state src/studio/fleet.test.ts
+
+### T-06 Lists show the progress of running threads together
+- AC: AC-01, AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/backgroundGate.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/threadShell.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/threadShell.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/state/listGate.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/client-runtime/src/state/threadShell.test.ts
+
+### T-07 Server sweeps read only what can have changed
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ShellStream.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectBoard.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/IncrementCopies.ts, repositories/anton-abyzov/specwithcode/apps/server/src/worktreeCleanupSweep.ts, repositories/anton-abyzov/specwithcode/apps/server/src/vcs/GitVcsDriverCore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/ProviderRegistry.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/ProjectBoard.test.ts apps/server/src/worktreeCleanupSweep.test.ts apps/server/src/orchestration-v2/ShellStream.test.ts apps/server/src/orchestration-v2/MachineLimitHandoff.trigger.test.ts apps/server/src/provider/ProviderRegistry.test.ts
+
+### T-08 Old renders leave memory and heap sampling stops by itself
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/vite/scopeFreeCallbacks.ts, repositories/anton-abyzov/specwithcode/apps/web/vite/scopeFreeCallbacks.test.ts, repositories/anton-abyzov/specwithcode/apps/web/vite.config.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/telemetry/RendererHeapProfile.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run vite/scopeFreeCallbacks.test.ts
+
+### T-10 An added button or icon does not restyle the whole window
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/styles/ambient.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/ui/sidebar.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/designTokens.guard.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/designTokens.guard.test.ts
+
+### T-09 Measure both builds, review and deliver
+- AC: AC-01, AC-02, AC-03, AC-05, AC-06 | Files: .specweave/increments/2030-persi-desktop-cpu-5x/reports/results.md | Test: test -s .specweave/increments/2030-persi-desktop-cpu-5x/reports/results.md

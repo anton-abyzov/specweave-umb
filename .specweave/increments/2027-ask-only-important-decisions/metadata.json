@@ -1,13 +1,20 @@
 {
   "id": "2027-ask-only-important-decisions",
   "uuid": "7e8d80d9-d832-45f5-9ac7-c6003f53e6bf",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T19:37:57.747Z",
-  "updated": "2026-12-24T19:37:57.747Z",
-  "lastActivity": "2026-12-24T19:37:57.747Z",
+  "updated": "2026-12-24T22:30:23.271Z",
+  "lastActivity": "2026-12-24T22:30:23.271Z",
   "title": "Agents take the recommended option and ask only for important decisions",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T22:30:23.267Z",
+  "approvedAt": "2026-12-24T22:30:23.271Z"
 }

@@ -75,3 +75,20 @@ Status values:
 | GitHub social preview images for `specwithcode`, `specweave` and `vskill` | Set in each repository's settings |
 | X, Facebook, LinkedIn and YouTube avatars and banners for the app | Rename to Persi per the December 10 ruling; use `app-icon-256.png` or `icon-512.png` |
 | npm package page for `specwithcode` | Renamed by the runbook (not before about December 24, 2026) |
+
+## Store and profile check (December 24, 2026)
+
+Checked live: the stores signed out, the social profiles in Anton's signed-in Chrome on M5.
+
+| Place | Name | Logo | Result |
+|---|---|---|---|
+| App Store | Persi: AI Agents & Assistant | Persi mark, Persi screenshots | Done. "SpecWithCode" appears only in past version notes, which stay as history |
+| Google Play | Persi: AI Agents & Assistant | Persi mark; 15 screenshots show Persi | Done |
+| Chrome Web Store (`okoinngelinfjfkmkcnbgndapeiofgbb`) | Persi | Persi mark, Persi promo images | Done |
+| YouTube `UCSghtqAPQL1YRmro2Bl1PXA` | Persi, `@usepersi` | Persi avatar and banner | Done. Takes `@getpersi` about January 1, 2027 (scheduled elsewhere). 8 old video titles stay until re-recorded (December 18 decision) |
+| X `@getpersi` | Persi | Persi avatar and banner | Done |
+| LinkedIn `company/146772223` | Persi | Persi logo and banner | Done. URL slug stays `specwithcode`: `getpersi` belongs to the spare December 6 page, whose tagline now has no old name |
+| Facebook `getpersi` | Persi | Persi avatar and cover | Done |
+| Instagram and Threads `@getpersi` | Persi | Persi picture | Done December 9 (no automated Instagram browsing since December 23) |
+| TikTok | Persi | Persi picture | Handle still `@specwithcode`. TikTok's website refuses the change and has no account switcher. The app route over iPhone Mirroring was interrupted on December 24, because another agent was driving the M5 desktop |
+| GitHub `anton-abyzov/persi` | Persi | persi.dev OG image | Done. `specweave` and `vskill` keep their own brands |
