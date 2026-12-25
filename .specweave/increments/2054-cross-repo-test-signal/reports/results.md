@@ -20,8 +20,27 @@
 
 ## Persi
 
-The [post-2074 dispatch](https://github.com/anton-abyzov/persi/actions/runs/51844171400) ran at `a8a86ce01d`. All 18 server shards passed with 25,527 cases in 1,896 files. The slowest took 302.7 s. All six web shards passed with 18,318 cases, longest 295.67 s. All three package groups passed, longest 149 s. Desktop took 148 s and client-runtime 106 s. The package logs report job times without individual test totals. No rerun was needed for these jobs. Separate release, fleet and mobile-native jobs were outside this comparison. No app change, duplicate dispatch or timing gain attributed to this round.
+The [post-2074 dispatch](https://github.com/anton-abyzov/persi/actions/runs/51844171400) ran at `a8a86ce01d`. All 18 server shards passed. Their JSON reports show 25,463 passed and 64 pending across 1,896 files (25,527 total). The slowest took 302.7 s. All six web shards reported 18,318 passed and one skipped, longest 295.67 s. All three package groups passed, longest 149 s. Desktop took 148 s and client-runtime 106 s. The package logs report job times without individual test totals. No rerun was needed for these jobs. The complete dispatch passed on attempt one, including the separate release, fleet and mobile-native jobs. No app change, duplicate dispatch or timing gain attributed to this round.
 
 ## Repeat decision
 
-Run a diff-based audit in two weeks. Inspect table arguments and shared setup before interpreting repeated callbacks. Preserve tests for security, data loss, migrations and past incidents. A mutation exposed one missing default check. Timer and short-mock matches alone did not justify cutting coverage. The timing samples do not support a speed claim. The exact repeat prompt and measurements are in section 6 of `reference_optimization_prompts_playbook.md`, verified at revision 11.
+Run a diff-based audit in two weeks. Inspect table arguments and shared setup before interpreting repeated callbacks. Preserve tests for security, data loss, migrations and past incidents. A mutation exposed one missing default check. Timer and short-mock matches alone did not justify cutting coverage. The timing samples do not support a speed claim. The exact repeat prompt and measurements are in section 6 of `reference_optimization_prompts_playbook.md`, verified at revision 11 and clarified at revision 12 to require at least three runs per side before claiming a speedup.
+
+## Slow checks worth keeping
+
+| Source | Observed duration | Decision |
+| --- | ---: | --- |
+| [Persi server artifacts](https://github.com/anton-abyzov/persi/actions/runs/51844171400) | 137.50 s | Orchestrator replay fixtures cover 124 incident scenarios. Split by fixture only if shared setup and ordering can be preserved. |
+| Persi server storage cleanup | 29.60 s | The slowest individual case checks sweep triggers after resolution, a merge or low disk space. Keep the data protection guard. |
+| Persi web | 14.16 s | AddToMachineDialog ran 26 cases. Keep connection and pairing behavior. |
+| [SpecWeave lock safety](https://github.com/anton-abyzov/specweave/actions/runs/51844794744) | 20.51 s | Two cases wait for acquisition timeouts. Keep mutual exclusion and preservation of a live lock. Investigate a controllable clock separately. |
+| [vskill client](https://github.com/anton-abyzov/vskill/actions/runs/51844795116) | 0.51 s | The batch reporting error case checks that failures stay isolated. This is a sample from the visible logs, not a complete slow-test ranking. |
+| [Platform timings](https://github.com/anton-abyzov/vskill-platform/actions/runs/51844796369) | 63.38 s | The chunked search-index file checks an oversized shard, ordering and update equivalence. Preserve these boundary tests. |
+
+The screen did not individually audit all short mocks or timers. Four web spot checks retained observable behavior for missing browser methods, invitation availability, hidden model options and suppressed scanning before the list loads. One server process test uses a five-second child timer but advances a test clock by 50 ms to check the error type. Cutting it by the timer literal would lose coverage.
+
+## Unverified scenarios
+
+The [ledger](audit.md) names all 18 constant checks. Treat their titles as proposed scenarios, not proof. In particular, the status-sync schema lists `last-write-wins`, `specweave-wins` and `external-wins`, but an exact-name search found no surviving SpecWeave tests for those policies. Verify the supported policies with conflicting inputs before relying on them. The empty cases never invoked sync.
+
+One independent review covered all three commits. Persi selected Gemini 4 Neon on Antigravity. The review receipt did not give a Copilot skip reason. Increment 1744 remains separate and active. This round does not satisfy its historical AC-10.

@@ -1,0 +1,132 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-25T20:58:56.564Z",
+  "increment": "2054-cross-repo-test-signal",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm run test:unit:fast",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specweave",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "8915482d2b771ee6641b85d00d4ee58cbbb2c953",
+        "repo": "anton-abyzov/specweave",
+        "url": "https://github.com/anton-abyzov/specweave/actions/runs/51844794744/job/160285349077",
+        "checksPassed": 8,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specweave@8915482d2b77 (8 passing checks): https://github.com/anton-abyzov/specweave/actions/runs/51844794744/job/160285349077"
+      }
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/vskill",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "a5fc91505623a52ba99bc546b643eff6cf375f6b",
+        "repo": "anton-abyzov/vskill",
+        "url": "https://github.com/anton-abyzov/vskill/actions/runs/51844795116/job/160285379029",
+        "checksPassed": 15,
+        "summary": "Verified by green GitHub CI on anton-abyzov/vskill@a5fc91505623 (15 passing checks): https://github.com/anton-abyzov/vskill/actions/runs/51844795116/job/160285379029"
+      }
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/vskill-platform",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "0231c7bfab9625edd8d223607179269bafe024f2",
+        "repo": "anton-abyzov/vskill-platform",
+        "url": "https://github.com/anton-abyzov/vskill-platform/actions/runs/51844796369/job/160286482473",
+        "checksPassed": 9,
+        "summary": "Verified by green GitHub CI on anton-abyzov/vskill-platform@0231c7bfab96 (9 passing checks): https://github.com/anton-abyzov/vskill-platform/actions/runs/51844796369/job/160286482473"
+      }
+    },
+    {
+      "cmd": "python3 .specweave/increments/2054-cross-repo-test-signal/reports/check-delivery.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "explicit"
+    }
+  ],
+  "acs": {
+    "total": 3,
+    "done": 3,
+    "skippedAccepted": 0,
+    "mixed": 0,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      }
+    ]
+  },
+  "tasks": {
+    "total": 3,
+    "done": 3,
+    "skipped": 0,
+    "open": 0
+  },
+  "skipped": [],
+  "acceptedSkips": [],
+  "ledgerMalformed": 0
+}
