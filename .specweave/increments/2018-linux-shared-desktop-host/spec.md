@@ -96,6 +96,8 @@ Risks: a keyboard layout at the login screen may differ from the user's; a progr
 - D-13 The password check is its own short-lived process with no capabilities and no devices.
 - D-14 A file on disk and the unit's stop step lock the machine if the broker crashes after a remote unlock.
 
+- D-15 Before the merge, the whole package is proven in a disposable GNOME virtual machine: approval, unlock, crashes and a restart need a real password and would close the owner's open session. The proof on the real machine follows in a released version, after the owner turns hosting on there (T-15).
+
 ### Open
 
 - none
