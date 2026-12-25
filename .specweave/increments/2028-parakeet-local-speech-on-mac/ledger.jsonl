@@ -1,0 +1,23 @@
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-24T20:55:54.256Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-6"}
+{"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-24T20:55:54.263Z","note":"session c26f8b09-e50c-4d63-9cfe-8b2b3a9317a2","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T20:55:54.266Z","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T20:56:12.508Z","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T23:09:35.241Z","note":"review by gemini-4-neon (google) at 5d1662b4b7c2: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T23:13:43.128Z","model":"claude-opus-5-6"}
+{"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T23:13:55.307Z","evidence":"Public release anton-abyzov/persi-models parakeet-tdt-0.6b-v3-int8; M3 Pro and M1 Max downloaded it and all SHA-256 sums matched; speechModel tests pass; PR https://github.com/anton-abyzov/persi/pull/2024\nHEAD 811030845","model":"claude-opus-5-6"}
+{"t":"T-03","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T23:14:10.389Z","model":"claude-opus-5-6"}
+{"t":"T-03","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T23:14:19.231Z","evidence":"Web settings, setup and speechModel tests pass (HandsWelcome, LiveAgentSettings, AskPersiAccess 207; server, shared and desktop 1712); choice shown only with the helper's localSpeech; PR https://github.com/anton-abyzov/persi/pull/2024\nHEAD 811030845","model":"claude-opus-5-6"}
+{"t":"T-04","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T23:14:27.487Z","model":"claude-opus-5-6"}
+{"t":"T-04","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T23:14:34.564Z","evidence":"80 of 80 commands right on both recognizers under load average 27 to 68; M3 Pro and M1 Max 10 of 10 each; reports/measurements.md; PR https://github.com/anton-abyzov/persi/pull/2024\nHEAD 811030845","model":"claude-opus-5-6"}
+{"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-25T00:02:47.197Z","model":"claude-opus-5-6"}
+{"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-25T00:02:59.736Z","evidence":"check.sh agent 6566 and cloudspeech 259 checks pass; commands stay in spoken order; reports/measurements.md; PR https://github.com/anton-abyzov/persi/pull/2024 merged as 2c5a70657f\nHEAD 811030845","model":"claude-opus-5-6"}
+{"t":"T-05","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-25T00:03:13.985Z","model":"claude-opus-5-6"}
+{"t":"T-05","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-25T00:03:31.490Z","evidence":"Switch on; universal release helper built from the packaging code answers localSpeech with the engine in the arm64 slice only; build-desktop-artifact tests and the CI macOS package launch pass; PR https://github.com/anton-abyzov/persi/pull/2024 merged as 2c5a70657f\nHEAD 811030845","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-25T01:17:26.355Z","note":"review by gemini-4-neon (google) at 2d235b1f812a: fix first · reports/reviews/review-gemini-4-neon-2.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-25T09:48:35.143Z","note":"review by gemini-4-neon (google) at 3868271b4330: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-25T10:47:08.774Z","note":"review by gemini-4-neon (google) at 3868271b4330: ship · reports/reviews/review-gemini-4-neon-4.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-25T12:47:18.336Z","note":"review by gemini-4-neon (google) at b3804c56b2ce: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-25T12:54:43.369Z","note":"review by gemini-4-neon (google) at b3804c56b2ce: ship · reports/reviews/review-gemini-4-neon-6.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-25T12:54:56.420Z","note":"review by gemini-4-neon (google) at b3804c56b2ce: ship · reports/reviews/review-gemini-4-neon-7.md","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-25T12:55:08.890Z","status":"ready_for_review","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-25T12:55:08.893Z","status":"completed","model":"claude-opus-5-6"}
