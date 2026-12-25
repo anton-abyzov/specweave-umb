@@ -1,12 +1,12 @@
 {
   "id": "2054-cross-repo-test-signal",
   "uuid": "388a2bc7-e5f0-497a-9a49-11e9673f692b",
-  "status": "active",
+  "status": "completed",
   "type": "refactor",
   "priority": "P1",
   "created": "2026-12-25T20:32:17.756Z",
-  "updated": "2026-12-25T20:53:18.706Z",
-  "lastActivity": "2026-12-25T20:53:18.706Z",
+  "updated": "2026-12-25T21:05:28.076Z",
+  "lastActivity": "2026-12-25T21:05:28.076Z",
   "title": "Audit low-value tests across four repositories",
   "project": "specweave-umb",
   "repositories": [
@@ -14,5 +14,8 @@
     "repositories/anton-abyzov/specwithcode",
     "repositories/anton-abyzov/vskill",
     "repositories/anton-abyzov/vskill-platform"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-25T21:05:28.059Z",
+  "approvedAt": "2026-12-25T21:05:28.076Z"
 }
