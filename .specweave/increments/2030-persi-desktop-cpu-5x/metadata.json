@@ -1,12 +1,12 @@
 {
   "id": "2030-persi-desktop-cpu-5x",
   "uuid": "af6e1cab-c867-4b1a-8ac7-503370515c31",
-  "status": "active",
+  "status": "completed",
   "type": "refactor",
   "priority": "P1",
   "created": "2026-12-24T21:16:08.568Z",
-  "updated": "2026-12-25T22:43:32.449Z",
-  "lastActivity": "2026-12-25T22:43:32.449Z",
+  "updated": "2026-12-25T22:51:52.693Z",
+  "lastActivity": "2026-12-25T22:51:52.693Z",
   "title": "Make the Persi desktop app at least 5 times more CPU-efficient with many tasks running",
   "project": "specweave-umb",
   "previousIds": [
@@ -16,5 +16,7 @@
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-25T22:51:52.682Z",
+  "approvedAt": "2026-12-25T22:51:52.693Z"
 }
