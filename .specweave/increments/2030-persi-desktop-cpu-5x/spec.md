@@ -47,6 +47,7 @@ In: the window's reaction to background updates (thread list, sidebar, coordinat
 7. No waiting under the database write lock: on December 24, 2026 the live server stood still from 23:50:07 to 01:03:16, because a transaction waited for a settings reload that itself waited for that transaction's lock.
 8. Give the server its turn on a busy Mac. macOS ranks a child process like every agent and build, so with 65 to 91 programs wanting 18 cores the live server was ready to run for 48.9 of 49.4 seconds and got 14.4 seconds of CPU. The window is ranked as an app and lost nothing. `nice` changes nothing on macOS 27.3; `taskpolicy -a` starts the server with an app's rank.
 9. Give agents the snapshot the background sweeps already keep. On the live 1.3.33, four coordinators that resumed together asked for the thread list and held the server for 8 seconds, because each call read all 5,663 threads, and the archived ones twice. A caller waits for one running read at most, however many writes land meanwhile.
+10. Let the window spend memory to save CPU. With the renders gone, V8's garbage collection was half of the live window's remaining work: V8 keeps the heap small, and a hidden window gets a mode that collects every 6 seconds on the window's own thread. Persi's windows now ask V8 for room: 32 MB for new objects and a heap that may double before a full collection.
 
 The benchmark runs both builds headless on the same seeded scratch data and replays the same event stream, so the ratio compares like with like. The work came first and the server's rank last (T-12): a higher rank alone would only have hidden the same answers being recalculated. Rejected for the rank: a fixed thread priority through a native call works as well, but native code does not load in the app's startup path.
 
@@ -58,7 +59,7 @@ Risks: a cached value that misses an input shows a stale status. Every cache is 
 - none
 ### Defaulted (change any before sw-do)
 - D-01 Kind of release → the scheduled one; no urgent request (Anton's standing rule).
-- D-02 Delivery → one pull request per layer, so each can be measured and reverted alone: connections (#2018), page calculations (#2029), page background (#2031), paced lists (#2032), server sweeps (#2035), Git settings reader (#2036), row counters and message text (#2038), window memory (#2037), settings freeze (#2046), server CPU rank (#2047), agents' thread lists (#2048), callers waiting for a thread list (#2052), the window's memory record (#2053).
+- D-02 Delivery → one pull request per layer, so each can be measured and reverted alone: connections (#2018), page calculations (#2029), page background (#2031), paced lists (#2032), server sweeps (#2035), Git settings reader (#2036), row counters and message text (#2038), window memory (#2037), settings freeze (#2046), server CPU rank (#2047), agents' thread lists (#2048), callers waiting for a thread list (#2052), the window's memory record (#2053), room for the window's heap (T-14).
 - D-03 Lists may show a running thread's progress up to one second late (five while the window is hidden) → a person cannot read faster than that, and nothing that asks for attention waits.
 ### Open
 - none
@@ -100,6 +101,9 @@ Risks: a cached value that misses an input shows a stale status. Every cache is 
 
 ### T-13 Agents that list threads do not hold up the app
 - AC: AC-03, AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ShellSnapshotCache.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ShellSnapshotCache.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadManagementService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpThreadList.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/orchestrator/federatedProjectThreads.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ShellSnapshotCache.test.ts apps/server/src/mcp/toolkits/orchestrator/federatedProjectThreads.test.ts
+
+### T-14 The window's JavaScript engine gets room instead of collecting all the time
+- AC: AC-01, AC-02, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/electron/ElectronProtocol.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopProjectWindow.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/window/DesktopProjectWindow.test.ts apps/desktop/src/window/DesktopWindow.test.ts
 
 ### T-09 Measure both builds, review and deliver
 - AC: AC-01, AC-02, AC-03, AC-05, AC-06, AC-08, AC-09 | Files: .specweave/increments/2030-persi-desktop-cpu-5x/reports/results.md | Test: test -s .specweave/increments/2030-persi-desktop-cpu-5x/reports/results.md
