@@ -1,0 +1,20 @@
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-24T03:48:09.187Z","status":"active","model":"claude-opus-5-6"}
+{"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-24T04:20:19.819Z","note":"session 517dad4d-4964-4d9b-a758-198320948898","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T04:20:19.822Z","model":"claude-opus-5-6"}
+{"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T04:20:19.825Z","evidence":"1548932314: accountsModel tests 23 passed; web typecheck clean\nHEAD 30f00d5b6","link":"https://github.com/anton-abyzov/persi/pull/1976","model":"claude-opus-5-6"}
+{"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T04:20:27.828Z","model":"claude-opus-5-6"}
+{"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T04:20:27.832Z","evidence":"1548932314: usage accounts, machines and token guard tests 49 passed; web and server builds pass\nHEAD 30f00d5b6","link":"https://github.com/anton-abyzov/persi/pull/1976","model":"claude-opus-5-6"}
+{"t":"T-03","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T04:20:39.346Z","model":"claude-opus-5-6"}
+{"t":"T-03","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T04:20:39.350Z","evidence":"verify.mjs: Usage > Accounts: no problems; screenshots in reports/evidence\nHEAD 30f00d5b6","link":"https://github.com/anton-abyzov/persi/pull/1976","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T04:37:16.281Z","note":"review by gemini-4-neon (google) at 1548932314f5: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T04:47:10.680Z","note":"review by gemini-4-neon (google) at 7f4af42a6ace: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T04:47:35.998Z","note":"review by gemini-4-neon (google) at 7f4af42a6ace: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-24T05:53:37.597Z","note":"review by claude-opus-5-6 (claude) at 3bebf263e71d: fix first · reports/reviews/review-claude-opus-5-6-1.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"codex@anton-m5max-proled","at":"2026-12-24T14:41:16.057Z","note":"review by gpt-6.3-astra (openai) at 34086e567126: fix first · reports/reviews/review-gpt-6.3-astra-1.md"}
+{"t":"*","e":"note","by":"codex@anton-m5max-proled","at":"2026-12-24T14:47:14.409Z","note":"review by gpt-6.3-astra (openai) at 53ecac89ae2f: fix first · reports/reviews/review-gpt-6.3-astra-2.md"}
+{"t":"*","e":"note","by":"codex@anton-m5max-proled","at":"2026-12-24T14:47:26.211Z","note":"review by gpt-6.3-astra (openai) at 53ecac89ae2f: fix first · reports/reviews/review-gpt-6.3-astra-3.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-25T03:32:29.828Z","note":"review by gemini-4-neon (google) at 71298f650392: fix first · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-25T03:56:52.497Z","note":"review by gemini-4-neon (google) at eb4ec0f7fb3e: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-25T08:13:04.247Z","note":"review by gemini-4-neon (google) at eb4ec0f7fb3e: ship · reports/reviews/review-gemini-4-neon-6.md","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-25T08:13:18.274Z","status":"ready_for_review","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-25T08:13:18.279Z","status":"completed","model":"claude-opus-5-6"}
