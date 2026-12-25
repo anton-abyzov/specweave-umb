@@ -19,3 +19,5 @@
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-25T00:36:53.356Z","note":"review by gemini-4-neon (google) at 4daad592808a: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-25T00:48:07.467Z","note":"review by gemini-4-neon (google) at 9c000df8fb8d: fix first · reports/reviews/review-gemini-4-neon-2.md"}
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-25T00:52:34.622Z","note":"review by gemini-4-neon (google) at c6e06967a6cd: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"T-09","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T03:23:12.322Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-09","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T03:23:12.325Z","evidence":"PR 2028 merged fd0c9f766; released in Persi 1.3.32; coordinator answered with the folder missing on the installed app\nHEAD cf9f0c17ab","link":"https://github.com/anton-abyzov/persi/pull/2028","model":"claude-fable-5-2[1m]"}
