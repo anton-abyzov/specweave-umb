@@ -16,9 +16,9 @@ Out: a second mod; any change to the `new-year` mod's own files; the season date
 
 - [ ] AC-01: With New Year mode on and the setting never touched, no snowflakes fall. The hat, the settled snow, the lights and the countdown show as before.
 - [ ] AC-02: The New Year mode card in Settings > Mods has a "Falling snowflakes" switch while the mod runs. Turning it on starts the flakes in every open window of that browser or app, turning it off removes them, and the choice survives a reload.
-- [ ] AC-03: With flakes on, none is drawn over a composer (the input, its settled snow and the row of controls under it), in coordinator and ordinary chats, on desktop and phone widths.
+- [ ] AC-03: With flakes on, none is drawn over a composer (the input, its settled snow and the row of controls under it), in coordinator and ordinary chats, on desktop and phone widths, at rest. While a composer is resized or scrolled, or a style sheet change alone moves it, it is uncovered for one frame at most. A change to the page's content leaves no uncovered frame.
 - [ ] AC-04: Settled snow looks like real snow (uneven depth, shading, grain) in light and dark themes and at phone width. It does not depend on the setting, takes no clicks and changes no layout.
-- [ ] AC-05: Reduce Motion still hides falling flakes. If the setting is on while Reduce Motion or a modest machine hides them, the card says so and why.
+- [ ] AC-05: Reduce Motion still hides falling flakes. If the setting is on while Reduce Motion, a modest machine or slow frames keep them away, the card says so and why.
 - [ ] AC-06: Local recordings show Persi, turning on New Year mode, the settled snow, and the snowflakes setting off and on, using made-up data only, with no private name, thread, account or machine in any frame.
 - [ ] AC-07: One full, easy-to-follow local video shows how a person enables a mod: Settings > Mods, a mod that is bundled but not on, reviewing its access, approving it, seeing it run, and opening it. It shows the real interface and makes no popularity claim.
 - [ ] AC-08: A raw full-screen recording of the clean demo is kept as the source, and an edited cut of it with voice, captions, music and sound effects is saved beside it. Voice comes from access that already exists at no extra charge, only the demo script is sent to it, and every sound is one we have the rights to.
@@ -27,7 +27,7 @@ Out: a second mod; any change to the `new-year` mod's own files; the season date
 
 **Setting.** The app draws the scene, so the app holds the setting: one local-storage value read through `useLocalStorage`, which already keeps open windows of one browser in step. The mod is not edited, because an edited mod is paused until a person approves it again.
 
-**Composer.** The snow layer is cut out around every composer. The cut is measured when a composer or anything around it changes size, scrolls or animates, not on every frame. Rejected: an opaque ground under the composer, because a chat's composer floats over the messages and the ground would hide them.
+**Composer.** The snow layer is cut out around every composer. Every composer registers itself, whatever it shows, so agent chats and a chat with only a question are covered too. The cut is measured when the page's content changes, or when something around a composer changes size, scrolls or animates, in the frame that shows the change. A composer moved by a style sheet change alone is cut one frame later. Rejected: a 500 ms poll (up to 468 ms uncovered, with flakes over the box) and measuring every frame (40 ms of work a second at idle, against 0.3). Rejected: an opaque ground under the composer, because a chat's composer floats over the messages and the ground would hide them.
 
 **Settled snow.** A tileable picture drawn by a script in the repository from a lit height field, one for light and one for dark. No new dependency and no third-party art. Rejected: SVG lighting filters as a background, which browsers rasterize differently.
 
@@ -50,7 +50,7 @@ Out: a second mod; any change to the `new-year` mod's own files; the season date
 ## Tasks
 
 ### T-01 Snowflakes setting, composer and notice
-- AC: AC-01, AC-02, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/mods/scenes/, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StarterMods.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/newYear/, repositories/anton-abyzov/specwithcode/docs/studio/mods.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/mods/scenes apps/web/src/i18n/i18n.test.ts
+- AC: AC-01, AC-02, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/mods/scenes/, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/CoordinatorComposer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/SecretRequestCard.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StarterMods.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/newYear/, repositories/anton-abyzov/specwithcode/docs/studio/mods.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/mods/scenes apps/web/src/i18n/i18n.test.ts
 
 ### T-02 Realistic settled snow
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/mods/scenes/winter.css, repositories/anton-abyzov/specwithcode/apps/web/src/mods/scenes/settled-snow-light.webp, repositories/anton-abyzov/specwithcode/apps/web/src/mods/scenes/settled-snow-dark.webp, repositories/anton-abyzov/specwithcode/scripts/studio-mods/draw-settled-snow.mjs | Test: cd repositories/anton-abyzov/specwithcode && node scripts/studio-mods/verify-new-year.mjs
