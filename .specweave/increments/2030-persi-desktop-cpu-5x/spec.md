@@ -32,6 +32,7 @@ In: the window's reaction to background updates (thread list, sidebar, coordinat
 - [ ] AC-04: Statuses, groups, counts, attention, mention links and pull request chains are identical to the old calculation for generated thread sets, and a changed thread still shows its change.
 - [ ] AC-05: JavaScript heap and process memory on that workload are not higher than in 1.3.29, a running thread left open does not keep its old renders in memory, and heap sampling stops by itself.
 - [ ] AC-06: After the scheduled release the installed build on M5 is measured with the same tools as the 1.3.29 capture, and the before and after report is saved.
+- [ ] AC-07: A settings change while a write transaction runs never stops the server: a test with the real settings service, file watcher and database passes, and the log names a transaction that keeps the database write lock.
 
 ## Approach
 
@@ -41,6 +42,8 @@ In: the window's reaction to background updates (thread list, sidebar, coordinat
 4. Move or cache repeated server work (model identity, worktree scans, provider status comparison).
 5. Keep selectors that depend on what is inside the page off the page root: one of them made every added button or icon restyle the whole window.
 6. Let old renders go: a function React keeps between renders holds the whole scope of the render that made it, so renders chain back to the first one. A build step gives each kept function only the values it names.
+
+7. No waiting under the database write lock: on December 24, 2026 the live server stood still from 23:50:07 to 01:03:16, because a transaction waited for a settings reload that itself waited for that transaction's lock.
 
 The benchmark runs both builds headless on the same seeded scratch data and replays the same event stream, so the ratio compares like with like. Rejected: raising process priority or adding workers without cutting the work, because the profile shows the same answer being recalculated.
 
@@ -52,7 +55,7 @@ Risks: a cached value that misses an input shows a stale status. Every cache is 
 - none
 ### Defaulted (change any before sw-do)
 - D-01 Kind of release → the scheduled one; no urgent request (Anton's standing rule).
-- D-02 Delivery → one pull request per layer, so each can be measured and reverted alone: connections (#2018), page calculations (#2029), page background (#2031), paced lists (#2032), server sweeps (#2035), window memory. The Git settings reader ships apart from the sweeps, because it is new code of its own.
+- D-02 Delivery → one pull request per layer, so each can be measured and reverted alone: connections (#2018), page calculations (#2029), page background (#2031), paced lists (#2032), server sweeps (#2035), Git settings reader (#2036), row counters and message text (#2038), window memory (#2037), settings freeze (#2046).
 - D-03 Lists may show a running thread's progress up to one second late (five while the window is hidden) → a person cannot read faster than that, and nothing that asks for attention waits.
 ### Open
 - none
@@ -85,6 +88,9 @@ Risks: a cached value that misses an input shows a stale status. Every cache is 
 
 ### T-10 An added button or icon does not restyle the whole window
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/styles/ambient.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/ui/sidebar.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/designTokens.guard.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/designTokens.guard.test.ts
+
+### T-11 A settings change never freezes the app
+- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/serverSettings.ts, repositories/anton-abyzov/specwithcode/apps/server/src/serverSettings.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/InactiveThreadArchiveGuard.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/nodeSqliteClient.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/nodeSqliteClient.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/serverSettings.test.ts packages/shared/src/nodeSqliteClient.test.ts
 
 ### T-09 Measure both builds, review and deliver
 - AC: AC-01, AC-02, AC-03, AC-05, AC-06 | Files: .specweave/increments/2030-persi-desktop-cpu-5x/reports/results.md | Test: test -s .specweave/increments/2030-persi-desktop-cpu-5x/reports/results.md
