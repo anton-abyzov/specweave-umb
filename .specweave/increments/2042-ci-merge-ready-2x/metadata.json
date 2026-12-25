@@ -8,5 +8,11 @@
   "updated": "2026-12-25T18:51:39.360Z",
   "lastActivity": "2026-12-25T18:51:39.360Z",
   "title": "Make CI merge-ready time 2x faster",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode",
+    "repositories/anton-abyzov/vskill-platform",
+    "repositories/anton-abyzov/specweave"
+  ]
 }
