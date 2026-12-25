@@ -109,3 +109,7 @@ Risks: the shared Mac is near full disk and heavily loaded, so timing results ne
 
 ### T-14 Integration, review, license audit and release
 - AC: AC-11, AC-12 | Files: tidebreak-run/game/tests/**, tidebreak-run/game/ASSETS.md, tidebreak-run/game/docs/** | Test: cd tidebreak-run/game && npm run check:all
+
+### T-15 Keep planted shins clear of low obstacles
+
+- AC: AC-01 | Files: tidebreak-run/game/src/people/feet.ts, tidebreak-run/game/src/people/apart.ts, tidebreak-run/game/src/people/service.ts | Test: cd tidebreak-run/game && node --import tsx tests/contact.check.ts pinned,sweep,sill,scan1,scan2
