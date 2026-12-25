@@ -1,16 +1,19 @@
 {
   "id": "2034-fast-mode-unavailable-reason",
   "uuid": "0d9a2880-620a-4f36-8f26-eaea7c5468c4",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-25T04:46:18.511Z",
-  "updated": "2026-12-25T05:00:54.090Z",
-  "lastActivity": "2026-12-25T05:00:54.090Z",
+  "updated": "2026-12-25T05:34:01.449Z",
+  "lastActivity": "2026-12-25T05:34:01.449Z",
   "title": "Fast mode row says why it is unavailable on a Claude model",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-25T05:34:01.447Z",
+  "approvedAt": "2026-12-25T05:34:01.449Z"
 }
