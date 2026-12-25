@@ -239,6 +239,8 @@ A faster window must not show something else (AC-04). The old code ran beside th
 
 The first kind of difference in titles is a repair: a title that starts inside a word used to hide the title right after it, and no longer does. The second kind is Turkish and Greek letters whose lower case has another length.
 
+One more difference came out at the very end, and no comparison had caught it. Since #2064 the working lights rest while another app is in front. In 1.3.35 they also stood still while you worked in the preview inside Persi's own window, although the agent went on. [#2083](https://github.com/anton-abyzov/persi/pull/2083) repairs that.
+
 A changed thread still shows its change. In the comparison of chains 198,550 of 240,000 updates changed the answer, in both builds alike. The tests kept with the code cover the lists (`ThreadsPane.test.tsx`, `threadShell.test.ts`).
 
 ## The server on a busy Mac
@@ -317,5 +319,6 @@ The Mac was half idle then. It is not always: at 5:26 AM ET the agents' own prog
 - **Server:** `reports/data/server-rank-load-61.json`, `server-rank-load-17.json`, `thread-list-cost.json` and `signed-app-start-check.json`.
 - **The Mac's cores:** 45 seconds, looking at all programs once a second and following each one back to what started it.
 - **Before state:** `reports/before.md`.
+- **Reviews of the code:** another model family approved each of the 20 pull requests (`reports/reviews/`). In 11 of them one or two small commits followed, twelve in all, which answered its lesser points. The largest changed 36 lines of the product. That family did not read them again. A fresh Claude session read all twelve at the end and found the flaw in the lights described above.
 - **Check of this page:** a fresh session recomputed most of it from the raw data on December 25, 2026. It had 23 findings, among them a ratio for all of Persi that was too good (3.5 instead of 3.1) and a wrong reason for the server's memory. They are answered here. It did not open the app's database, so the numbers of running agents and stored updates were not checked a second time.
 - **Repeat it:** the benchmark, the tools, the raw run files and a guide are in `/Users/anton/.specwithcode/m4/evidence/persi-window-cpu/README.md`.
