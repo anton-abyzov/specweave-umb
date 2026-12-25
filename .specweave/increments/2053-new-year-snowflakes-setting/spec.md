@@ -21,6 +21,7 @@ Out: a second mod; any change to the `new-year` mod's own files; the season date
 - [ ] AC-05: Reduce Motion still hides falling flakes. If the setting is on while Reduce Motion or a modest machine hides them, the card says so and why.
 - [ ] AC-06: Local recordings show Persi, turning on New Year mode, the settled snow, and the snowflakes setting off and on, using made-up data only, with no private name, thread, account or machine in any frame.
 - [ ] AC-07: One full, easy-to-follow local video shows how a person enables a mod: Settings > Mods, a mod that is bundled but not on, reviewing its access, approving it, seeing it run, and opening it. It shows the real interface and makes no popularity claim.
+- [ ] AC-08: A raw full-screen recording of the clean demo is kept as the source, and an edited cut of it with voice, captions, music and sound effects is saved beside it. Voice comes from access that already exists at no extra charge, only the demo script is sent to it, and every sound is one we have the rights to.
 
 ## Approach
 
@@ -57,8 +58,8 @@ Out: a second mod; any change to the `new-year` mod's own files; the season date
 ### T-03 Headless evidence
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-mods/verify-new-year.mjs, .specweave/increments/2053-new-year-snowflakes-setting/reports/ | Test: cd repositories/anton-abyzov/specwithcode && node scripts/studio-mods/verify-new-year.mjs
 
-### T-04 Local demo recordings
-- AC: AC-06 | Files: .specweave/increments/2053-new-year-snowflakes-setting/reports/recordings.md | Test: test -s .specweave/increments/2053-new-year-snowflakes-setting/reports/recordings.md
+### T-04 Local demo recordings, full-screen raw and edited cut
+- AC: AC-06, AC-08 | Files: .specweave/increments/2053-new-year-snowflakes-setting/reports/recordings.md | Test: test -s .specweave/increments/2053-new-year-snowflakes-setting/reports/recordings.md
 
 ### T-05 How to enable a mod, full video
 - AC: AC-07 | Files: .specweave/increments/2053-new-year-snowflakes-setting/reports/mod-guide-video.md | Test: test -s .specweave/increments/2053-new-year-snowflakes-setting/reports/mod-guide-video.md
