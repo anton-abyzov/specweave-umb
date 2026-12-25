@@ -90,5 +90,5 @@ Checked live: the stores signed out, the social profiles in Anton's signed-in Ch
 | LinkedIn `company/146772223` | Persi | Persi logo and banner | Done. URL slug stays `specwithcode`: `getpersi` belongs to the spare December 6 page, whose tagline now has no old name |
 | Facebook `getpersi` | Persi | Persi avatar and cover | Done |
 | Instagram and Threads `@getpersi` | Persi | Persi picture | Done December 9 (no automated Instagram browsing since December 23) |
-| TikTok | Persi | Persi picture | Handle still `@specwithcode`. TikTok's website refuses the change and has no account switcher. The app route over iPhone Mirroring was interrupted on December 24, because another agent was driving the M5 desktop |
+| TikTok | Persi | Persi picture | Handle changed to `@getpersi` in the TikTok iPhone app on December 24, 2026. Logged-out check: `tiktok.com/@getpersi` serves Persi, and `@specwithcode` no longer resolves (status 10221) |
 | GitHub `anton-abyzov/persi` | Persi | persi.dev OG image | Done. `specweave` and `vskill` keep their own brands |
