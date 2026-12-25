@@ -22,3 +22,6 @@
 {"t":"*","e":"note","by":"background","at":"2026-12-25T17:42:08.856Z","note":"Background work done. 96 focused tests passed after b6d97b97ed. Timings use an in-memory store."}
 {"t":"T-09","e":"claim","by":"fleet","at":"2026-12-25T17:51:56.615Z","line":"Preserve existing sharing during a renewal warning"}
 {"t":"T-09","e":"done","by":"fleet","at":"2026-12-25T17:53:49.167Z","evidence":"377cca2a31, reproduced the valid grant rejection and misleading warning. 689 checks in 29 files passed, including preserved revocation and owner rules. Headless worker row confirmed warning and recovery.\nHEAD d4bbb268a","line":"Sharing continues during a failed renewal"}
+{"t":"*","e":"note","by":"fleet","at":"2026-12-25T18:12:45.204Z","note":"review by gemini-4-neon (google) at 377cca2a3135: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"fleet","at":"2026-12-25T18:13:05.938Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"fleet","at":"2026-12-25T18:13:05.940Z","status":"completed"}
