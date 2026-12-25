@@ -1,0 +1,17 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/serverSettings.test.ts packages/shared/src/nodeSqliteClient.test.ts
+# exit 0 — 2026-12-25T07:27:02.529Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-00cb22c6/repositories/anton-abyzov/specwithcode
+
+(node:33551) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33550) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  2 passed (2)
+      Tests  133 passed (133)
+   Start at  02:26:19
+   Duration  42.89s (tests 78%, import 12%, transform 10%)
+

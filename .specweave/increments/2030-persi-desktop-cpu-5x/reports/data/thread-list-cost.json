@@ -1,0 +1,38 @@
+{
+ "threads": 2864,
+ "archived": 2258,
+ "rows": [
+  {
+   "name": "before, one call",
+   "rounds": 6,
+   "p50": 4749.2,
+   "max": 5165.5,
+   "cpuMsPerCall": 1504,
+   "longestFreezeMs": 704
+  },
+  {
+   "name": "after, one call",
+   "rounds": 20,
+   "p50": 13,
+   "max": 74,
+   "cpuMsPerCall": 22,
+   "longestFreezeMs": 78
+  },
+  {
+   "name": "before, four at once",
+   "rounds": 4,
+   "p50": 17989.2,
+   "max": 23969.7,
+   "cpuMsPerCall": 5859,
+   "longestFreezeMs": 965
+  },
+  {
+   "name": "after, four at once",
+   "rounds": 20,
+   "p50": 10.7,
+   "max": 88.8,
+   "cpuMsPerCall": 13,
+   "longestFreezeMs": 93
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "what": "Window benchmark: 1.3.29 as shipped (A) beside the finished work (B: main at 42b1a3a8a3, all 16 pull requests) with the app's heap settings on the command line of Chromium. Headless Chromium, no Electron. Both measured servers start with an app's rank, so both windows receive the same updates. Every project of the sidebar was opened once, then 40 s of switching between the project with 2,564 threads and small ones. Every click held the mouse button for 80 ms; opening and going back are timed from letting go.",
+ "pairs": 3,
+ "seedThreads": 5122,
+ "loadAtStart": [
+  44,
+  41,
+  32
+ ],
+ "figures": {
+  "whole window process while switching, ms per s": {
+   "1.3.29": 1006.1,
+   "now": 276.3,
+   "ratioOfMedians": 3.64,
+   "perPair": {
+    "1.3.29": [
+     1018.5,
+     978.9,
+     1006.1
+    ],
+    "now": [
+     276.3,
+     275.1,
+     279.3
+    ],
+    "ratio": [
+     3.69,
+     3.56,
+     3.6
+    ]
+   }
+  },
+  "main thread while switching, ms per s": {
+   "1.3.29": 677.2,
+   "now": 155.7,
+   "ratioOfMedians": 4.35,
+   "perPair": {
+    "1.3.29": [
+     702.0,
+     657.0,
+     677.2
+    ],
+    "now": [
+     155.7,
+     154.2,
+     157.8
+    ],
+    "ratio": [
+     4.51,
+     4.26,
+     4.29
+    ]
+   }
+  },
+  "longest block while switching, ms": {
+   "1.3.29": 380,
+   "now": 130,
+   "ratioOfMedians": 2.92,
+   "perPair": {
+    "1.3.29": [
+     367,
+     380,
+     397
+    ],
+    "now": [
+     130,
+     129,
+     139
+    ],
+    "ratio": [
+     2.82,
+     2.95,
+     2.86
+    ]
+   }
+  },
+  "open the project with 2,564 threads p50, ms": {
+   "1.3.29": 361.9,
+   "now": 125.0,
+   "ratioOfMedians": 2.9,
+   "perPair": {
+    "1.3.29": [
+     357.3,
+     361.9,
+     366.7
+    ],
+    "now": [
+     126.5,
+     125.0,
+     123.7
+    ],
+    "ratio": [
+     2.82,
+     2.9,
+     2.96
+    ]
+   }
+  },
+  "open the project with 2,564 threads p95, ms": {
+   "1.3.29": 422.9,
+   "now": 136.3,
+   "ratioOfMedians": 3.1,
+   "perPair": {
+    "1.3.29": [
+     434.4,
+     386.0,
+     422.9
+    ],
+    "now": [
+     136.3,
+     130.0,
+     139.5
+    ],
+    "ratio": [
+     3.19,
+     2.97,
+     3.03
+    ]
+   }
+  },
+  "open a small project p50, ms": {
+   "1.3.29": 100.5,
+   "now": 51.2,
+   "ratioOfMedians": 1.96,
+   "perPair": {
+    "1.3.29": [
+     100.5,
+     104.3,
+     98.1
+    ],
+    "now": [
+     50.2,
+     51.2,
+     51.2
+    ],
+    "ratio": [
+     2.0,
+     2.04,
+     1.92
+    ]
+   }
+  },
+  "JavaScript heap after a collection, MB": {
+   "1.3.29": 160.1,
+   "now": 121.0,
+   "ratioOfMedians": 1.32,
+   "perPair": {
+    "1.3.29": [
+     160.1,
+     159.5,
+     160.5
+    ],
+    "now": [
+     121.0,
+     121.0,
+     121.1
+    ],
+    "ratio": [
+     1.32,
+     1.32,
+     1.33
+    ]
+   }
+  },
+  "connections per machine": {
+   "1.3.29": 2,
+   "now": 1,
+   "ratioOfMedians": 2.0,
+   "perPair": {
+    "1.3.29": [
+     2,
+     2,
+     2
+    ],
+    "now": [
+     1,
+     1,
+     1
+    ],
+    "ratio": [
+     2.0,
+     2.0,
+     2.0
+    ]
+   }
+  }
+ },
+ "problems": {}
+}

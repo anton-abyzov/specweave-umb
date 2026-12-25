@@ -1,0 +1,39 @@
+{
+ "at": "2026-12-25T08:21:35.567Z",
+ "app": "/Applications/Persi.app",
+ "load": "69",
+ "rows": [
+  {
+   "name": "plain",
+   "readyMs": 8107,
+   "pid": 34804,
+   "process": "34804  31  0 /Applications/Persi.app/Contents/MacOS/Persi",
+   "version": "1.3.33",
+   "children": [],
+   "stop": {
+    "exit": {
+     "code": null,
+     "signal": "SIGKILL"
+    },
+    "ms": 8228
+   }
+  },
+  {
+   "name": "app rank",
+   "readyMs": 2117,
+   "pid": 34805,
+   "process": "34805  46  0 /Applications/Persi.app/Contents/MacOS/Persi",
+   "version": "1.3.33",
+   "children": [
+    "ruby priority 31"
+   ],
+   "stop": {
+    "exit": {
+     "code": null,
+     "signal": "SIGKILL"
+    },
+    "ms": 8307
+   }
+  }
+ ]
+}

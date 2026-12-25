@@ -1,0 +1,24 @@
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=claude depth=standard repo=repositories/anton-abyzov/specwithcode base=c27b761667a748f4fa148b6d05529ddd4f977500 head=4083251140a290bd427037bf4aaa3c3baf6bf30b at=2026-12-25T09:03:20.578Z -->
+# Review: PR #2053 Keep the window's memory record when its call stacks are deep
+Verdict: ship · risk: low · 2 files · 2 findings (0 critical, 0 high, 1 medium, 1 low)
+Reviewer context: new session (Gemini 4 Neon on Antigravity reviewing Claude Opus 5.6; repo `anton-abyzov/persi`, branch `2030-memory-record-depth`, commit `4083251140a290bd427037bf4aaa3c3baf6bf30b` against `c27b761667`)
+
+## [medium] apps/desktop/src/telemetry/RendererHeapProfile.ts:290 untimed sendCommand can still wedge the recorder in starting or dumping
+
+`start()` awaits `HeapProfiler.enable` (`apps/desktop/src/telemetry/RendererHeapProfile.ts:260`) and `HeapProfiler.startSampling` (`:268`), and `dump()` awaits `HeapProfiler.getSamplingProfile` (`:290`), with no deadline. If any command never settles (an OOM-thrashing or hung renderer main thread at 4.25 GiB, or any other Electron `Debugger::DispatchProtocolMessage` drop), `session.phase` stays `"starting"` or `"dumping"`. Every subsequent `observe()` calls `decideHeapProfileStep()`, which returns `"none"` whenever `phase !== "sampling"` (`:69`). The recorder never pauses when memory drops below 2.75 GiB and leaves the debugger attached and V8 sampling active until the window closes, the renderer PID changes, DevTools opens, or another client detaches it.
+
+Fix: record `phaseStartedAtMs` when entering `"starting"` or `"dumping"`, and in `observe()` call `stop(webContents, session, "command-timed-out")` when `nowMs - session.phaseStartedAtMs` exceeds a timeout (for example, 60 seconds). Detaching in `stop()` ends V8 sampling and rejects Electron's pending command.
+
+## [low] apps/desktop/src/telemetry/RendererHeapProfile.test.ts:72 mock depth check omits 5 wrapper and leaf levels
+
+The mock checks `(frames ?? 128) * 2 > 200` (`apps/desktop/src/telemetry/RendererHeapProfile.test.ts:72`), which rejects only `frames >= 101` and also passes `0`, negative numbers, or `NaN`. In Electron 44.10.1, the full CDP reply `{ id, result: { profile: { head: { callFrame, children } } } }` adds 5 fixed nesting levels (envelope `{`, `result` `{`, `profile` `{`, `head` `{`, and the leaf `callFrame` `{` or `children` `[]`), giving total JSON depth `5 + frames * 2`. Live probing in Electron 44.10.1 confirmed `stackDepth: 97` succeeds (depth 199) and `stackDepth: 98` hangs (depth 201). Raising `HEAP_PROFILE_STACK_DEPTH` to 98, 99, or 100 would still pass both unit tests (`:251-260`, `:274-283`) while hanging in Electron. As a mocked unit test, `:274-283` proves only that `startSampling` passes a `stackDepth` satisfying the mock's predicate, not Electron's real `JSONReader` limit.
+
+Fix: check `!(typeof frames === "number" && frames > 0) || 5 + frames * 2 > 200` at `apps/desktop/src/telemetry/RendererHeapProfile.test.ts:72` (or measure actual nesting depth on a generated nested reply object).
+
+## Checked and could not break
+
+1. Cause and headroom (`apps/desktop/src/telemetry/RendererHeapProfile.ts:42`, `:268-271`): confirmed in Electron 44.10.1 using the provided repro (`heap-reply/main.cjs`) and a boundary probe. With default `stackDepth` (128 in V8's inspector), `frames: 90` and deeper hung without resolving or rejecting. Exact CDP reply depth is `5 + 2 * stackDepth`. `stackDepth: 97` returned at depth 199; `stackDepth: 98` hung at depth 201. `stackDepth: 64` produces max depth 133, leaving 67 levels (33 frames) of headroom below `base::JSONReader`'s 200-level limit.
+2. Frames kept by V8: verified in V8's `SamplingHeapProfiler::AddStack()` and empirically in Electron 44.10.1 with 200 distinct named frames (`fn_0` outer to `fn_199` inner). At `stackDepth: 64`, V8 walks from the allocation site outward and keeps the 64 nearest frames (`fn_137`..`fn_199`, `push`), dropping only outer frames (`fn_0`..`fn_136`). Total sampled bytes and allocation sites are intact.
+3. Same-PID reload while sampling: probed in Electron 44.10.1 (`webContents.reload()` with debugger attached and `stackDepth: 64`). V8's inspector restored `stackDepth: 64` across the reload and `getSamplingProfile` still returned at depth 133.
+4. `pause()` and `stop()` teardown: verified in Electron 44.10.1 that both `pause()` (`HeapProfiler.disable` + `detach()`) and `stop()` (`detach()` alone) stop V8's sampling heap profiler. Checked all synchronous and async races in `start()`, `dump()`, `pause()`, `observe()`, `devToolsOpened()`, and `reset()` (`RendererHeapProfile.ts:209-385`); overtaken starts and dumps guard with `isCurrent` / `session.phase` and do not detach or corrupt a replacement session.
+5. Unit test run: `pnpm --filter @specweave-studio/desktop exec vp test run src/telemetry/RendererHeapProfile.test.ts` passed all 31 tests.
