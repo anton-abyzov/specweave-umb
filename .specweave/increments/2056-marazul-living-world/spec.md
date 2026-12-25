@@ -32,6 +32,9 @@ Out: story, missions, enemies, shops, yacht and menus (increment 2038). A new en
 - [ ] AC-11: On M5 at 2560x1440 on High, the 95th percentile frame time on the fixed route stays under 16.7 ms with the full crowd. The first playable view needs under 80 MB and the whole game under 220 MB, without the story films, which stream on their own.
 - [ ] AC-12: Every new file has a recorded license that allows this use. All project checks pass through the checks runner. The tested build is live at https://tidebreak-run.anton-abyzov.workers.dev/ with the classic game and room service still working.
 
+- [ ] AC-13: For the first scenes and nearby people, buildings, cars and props, record which features run in the game and show each with headless captures. Cover photoscanned assets, clearcoat flakes, dynamic reflections, parallax occlusion mapping, translucent leaves, cascaded shadows, simulated ripples, volumetric smoke, heat distortion, sun shafts and per-object motion blur. Identify the build, quality setting, camera and limitations. Keep original designs and the asset ledger.
+- [ ] AC-14: People answer a push by stumbling, speaking, fleeing or pushing back. They do not choose a path onto a planter, through a flower bed or into the water. Distinguish a forced landing from a step and check how the person recovers.
+
 ## Approach
 
 Fix causes before adding features. Speed comes first because more people, glass and foam need the room.
@@ -113,3 +116,11 @@ Risks: the shared Mac is near full disk and heavily loaded, so timing results ne
 ### T-15 Keep planted shins clear of low obstacles
 
 - AC: AC-01 | Files: tidebreak-run/game/src/people/feet.ts, tidebreak-run/game/src/people/apart.ts, tidebreak-run/game/src/people/service.ts | Test: cd tidebreak-run/game && node --import tsx tests/contact.check.ts pinned,sweep,sill,scan1,scan2
+
+### T-16 Integrate the approved opening cast and check all eleven effects
+
+- AC: AC-13 | Files: tidebreak-run/game/art/people/**, tidebreak-run/game/public/models/people/**, .specweave/increments/2056-marazul-living-world/reports/opening/** | Test: cd tidebreak-run/game && npm run check:models && npm run check:render && npm run check:air && npm run check:water
+
+### T-17 Keep pedestrian footing safe through a push and recovery
+
+- AC: AC-14 | Files: tidebreak-run/game/src/ai/footing.ts, tidebreak-run/game/src/ai/foot.ts, tidebreak-run/game/src/ai/push.ts, tidebreak-run/game/src/people/balance.ts, tidebreak-run/game/src/people/hits.ts | Test: cd tidebreak-run/game && npm run check:push
