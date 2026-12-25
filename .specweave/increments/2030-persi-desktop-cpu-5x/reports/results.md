@@ -10,9 +10,13 @@ Running thread open, now | 121
 
 For the same recorded work the window now uses 6.5 times less CPU, both on the project page and with a running thread open. Its main thread, which every click waits for, uses 8.4 and 7.0 times less. The goal was at least 5 times, and the window meets it.
 
-All of Persi together, with its server, browser and graphics processes, uses 3.1 to 3.7 times less while agents work, and 2.5 times less while you switch threads. That misses 5 times: the server went down only 1.9 times and is now the largest part.
+All of Persi together, with its server, browser and graphics processes, uses 3.1 to 3.7 times less while agents work at the normal rate, and 2.5 times less while you switch threads. That misses 5 times: the server went down only 1.9 times and is now the largest part.
 
 These figures come from a test in headless Chromium, with both builds running side by side. The app on M5 has all 20 pull requests since December 25, 2026, 3:01 PM ET, as version 1.3.35. In its first hour it used 0.86 of a core with 16 agents running, and 0.79 over its first two hours. 1.3.29 used 1.21 with 7. That is 1.4 to 1.5 times less CPU in real use, for 2.4 times as many agents. Real work differs from day to day, so the test is the fair comparison.
+
+One wait is still long. Opening a busy thread kept the window working for 2.8 and 2.3 seconds in the two opens that were captured in the app. The test does not show this.
+
+Spare cores could not help. A window draws on one thread, and that thread was busy with work nobody needed. Spare memory could: the window's JavaScript data may now double before it is cleaned up (#2055), and old renders no longer pile up in it (#2037). In 40 seconds of the live window, garbage collection takes 0.4 to 0.5 seconds. On 1.3.33 it took 1.6 to 1.9.
 
 ## The same recorded work on both builds
 
@@ -220,8 +224,6 @@ The last capture shows what is left. Two busy threads were opened in it, while t
 | macOS ranked the server like any agent or build. On a full Mac it was ready to run for 48.9 of 49.4 seconds and got 14.4 seconds of CPU. | [#2047](https://github.com/anton-abyzov/persi/pull/2047) |
 | A settings change during a database write could freeze the server. On December 24, 2026 it stood still for 73 minutes. | [#2046](https://github.com/anton-abyzov/persi/pull/2046) |
 
-Spare cores could not help. A window draws on one thread, and that thread was busy with work nobody needed.
-
 ## The same answers as before
 
 A faster window must not show something else (AC-04). The old code ran beside the new code on the same input, and every answer was compared.
@@ -229,7 +231,7 @@ A faster window must not show something else (AC-04). The old code ran beside th
 | What was compared | How much | Difference |
 |---|---|---|
 | Which threads need attention (#2029) | 1,080,000 random lists and updates | none |
-| The drawn thread list with its statuses, groups and counts (#2029) | about 1,200 renders side by side | none |
+| The thread list as HTML, which shows each group with its count and each thread's status (#2029) | about 1,200 renders side by side | none |
 | What each thread waits on, subagent counts, delegation states, lists (#2057) | 600 runs of 150 updates, 1.96 million answers | none |
 | Alerts (#2057) | 800 runs, about 87,000 updates | none |
 | Pull request chains (1.3.29 beside `d680c876d7`) | 80,000 random threads in four states each, 640,000 answers | none |
@@ -269,11 +271,11 @@ bars | Working set of the window in the installed app, minutes 10 to 90 after th
 1.3.35, in view | 1176
 ```
 
-The memory that belongs to the window alone, its footprint, was 2.2 GB on 1.3.29 after 16.5 hours. On 1.3.35 it was 0.79 GB after one hour and 0.68 GB after two, with a peak of 1.1 GB. 1.3.33 had 0.57 GB after 5.7 hours, but its window was covered. The working set is larger than the footprint, because it also counts shared code, mapped files and memory that was already given back.
+The memory that belongs to the window alone, its footprint, was 2.2 GB on 1.3.29 after 16.5 hours. On 1.3.35 it was 0.79 GB after one hour and 0.68 GB after two, with a peak of 1.1 GB. 1.3.33 had 0.57 GB after 5.7 hours, but its window was covered. On 1.3.35 the working set is larger than the footprint, because it also counts shared code, mapped files and memory that was already given back.
 
 The window of 1.3.33 grew. Its working set per half hour (medians) was 539 MB from 5 AM ET, 633 from 7 AM, 698 from 9 AM, 900 to 968 between 10:30 AM and 1 PM, and 1,067 to 1,439 between 1 and 3 PM, when it was in view for part of the time. The highest reading was 1,622 MB. An open running thread kept its old renders there. #2037 ends that. In the test at ten times the activity the window of 1.3.33 held 152 MB of JavaScript data after 90 seconds and 225 MB after 240 seconds. The finished one held 131 MB and 135 MB.
 
-On 1.3.35 the first four half hours had 1,023, 1,157, 1,173 and 1,195 MB. Two hours are too short to say whether it grows. It may use more than 1.3.33 on purpose: #2055 lets its memory double before V8 cleans up, which is why garbage collection takes less time.
+On 1.3.35 it was 1,023 MB in minutes 15 to 30, and 1,157, 1,173 and 1,195 MB in the three half hours after that. Two hours are too short to say whether it grows. It may use more than 1.3.33 on purpose: #2055 lets its memory double before V8 cleans up, which is why garbage collection takes less time.
 
 The server's memory did not get smaller, and it swings. On 1.3.35 its footprint was 1.0 GB after one hour, 2.0 GB after 84 minutes and 1.0 GB after two hours, with a peak of 3.1 GB. On 1.3.29 it was 1.4 GB after 16.5 hours, with a peak of 3.4 GB. Its JavaScript data swings too: 1.9 GB after 84 minutes, and 0.41 to 0.43 GB right after each of the five full collections in the three minutes that followed. The working set moved between 1.4 and 3.5 GB. What else is in it, and whether it grows over days, was not looked into.
 
@@ -300,13 +302,13 @@ The Mac was half idle then. It is not always: at 5:26 AM ET the agents' own prog
 - **All of Persi together:** 3.1 to 3.7 times less while agents work at the normal rate, 2.4 to 2.9 while you switch or an open thread makes ten steps a second.
 - **The server:** 1.9 times less in the test. It is now the largest part of Persi's CPU. The two background sweeps that were a third of its work in the 1.3.29 profile cost much less now (#2035). When an agent makes the server read all threads, that takes 0.02 seconds of CPU instead of 1.5. Those reads were only about 1% of the server's CPU on 1.3.29, so this shortens waits more than it saves CPU. In three 40-second profiles of 1.3.35, database calls took 21 to 34% of its working time and garbage collection 3 to 11%. It also starts about 480 short programs a minute.
 - **Opening a busy thread in the app:** 2.8 and 2.3 seconds of work for the window in the two opens that were captured, 2.3 seconds of it without a pause. This is the longest wait left.
-- **Switching threads:** 3.3 times less CPU, and a thread opens 4.0 times faster. With real content it is 3.8 times less, and 2.8 times faster. Opening one is real work: its messages must be loaded and drawn, and that is spread over many components. Since #2059 the window draws a thread once instead of twice, so the time is shorter, but that one drawing is the longest block left: 290 ms in the median run, 311 ms in the worst.
+- **Switching threads:** 3.3 times less CPU, and a thread opens 4.0 times faster. With real content it is 3.8 times less, and 2.8 times faster. Opening one is real work: its messages must be loaded and drawn, and that is spread over many components. Since #2059 the window draws a thread once instead of twice, so the time is shorter, but that one drawing is the longest block left: 290 ms in the median run and 311 ms in the worst, with real content 326 and 341 ms.
 - **An open thread whose agent makes ten steps a second:** 4.5 times less for the window, 4.5 for its main thread. The new window also handled 2.4 times as many updates there. In a profile of this case React takes 45% of what is left on the main thread, and the browser itself (layout, styles, painting) 29%.
 - **The browser and graphics processes with a running thread open:** 3.5 times less. The conversation follows the agent by scrolling, and a moving picture has to be drawn.
 
 ## How it was measured
 
-- **Benchmark:** `reports/data/window-benchmark-final-main.json`, `window-benchmark-busy.json` and `window-benchmark-projects.json`. With a running thread open: `window-benchmark-open.json` and `window-benchmark-open-busy.json`. The project page with all 20 pull requests: `window-benchmark-finished.json` and `window-benchmark-finished-busy.json`. The test browser draws without a graphics card, so its graphics figures compare the two builds. They are not what the graphics process costs in the app. The page of these runs was built from `752017ed9e`. The commit after it changed tests and one line of a hook. Both builds run at the same time on the same seeded data, so other work on the Mac slows both alike. Both servers get an app's rank there. Without it, the server of 1.3.29 stood still for up to 20 seconds on the full Mac, and its window received only 13% and 38% of the updates in two pairs of runs. Earlier comparisons in the same folder: `window-benchmark-main.json` (3.3 times, before the heap settings), `window-benchmark-final.json` (4.6 times, before #2057) and `window-benchmark-t15.json` (6.6 times, before #2059).
+- **Benchmark:** `reports/data/window-benchmark-final-main.json`, `window-benchmark-busy.json` and `window-benchmark-projects.json`. With a running thread open: `window-benchmark-open.json` and `window-benchmark-open-busy.json`. The project page with all 20 pull requests: `window-benchmark-finished.json` and `window-benchmark-finished-busy.json`. The test browser draws without a graphics card, so its graphics figures compare the two builds. They are not what the graphics process costs in the app. The first three files used `42b1a3a8a3` (the first 16 pull requests). The four with all 20 used `752017ed9e`. The commit after that changed tests and one line of a hook. The runs with real content used the same page and the server of `d680c876d7`. Both builds run at the same time on the same seeded data, so other work on the Mac slows both alike. Both servers get an app's rank there. Without it, the server of 1.3.29 stood still for up to 20 seconds on the full Mac, and its window received only 13% and 38% of the updates in two pairs of runs. Earlier comparisons in the same folder: `window-benchmark-main.json` (3.3 times, before the heap settings), `window-benchmark-final.json` (4.6 times, before #2057) and `window-benchmark-t15.json` (6.6 times, before #2059).
 - **All processes:** `reports/data/all-processes.json`, with the ratio of every single pair.
 - **The same page on screen:** after a run with a thread open, the last pictures of both builds look identical in two of three pairs. In the third only the text of a notification differs. When a turn ends, the conversation stood at its end within 0.7 seconds in all six runs that looked at it.
 - **Threads with real content:** `reports/data/window-benchmark-real-threads.json`. The content stayed on M5 and was deleted after the test.
@@ -315,5 +317,5 @@ The Mac was half idle then. It is not always: at 5:26 AM ET the agents' own prog
 - **Server:** `reports/data/server-rank-load-61.json`, `server-rank-load-17.json`, `thread-list-cost.json` and `signed-app-start-check.json`.
 - **The Mac's cores:** 45 seconds, looking at all programs once a second and following each one back to what started it.
 - **Before state:** `reports/before.md`.
-- **Check of this page:** a fresh session recomputed it from the raw data on December 25, 2026. It found 23 mistakes, among them a ratio for all of Persi that was too good (3.5 instead of 3.1) and a wrong reason for the server's memory. They are corrected here.
+- **Check of this page:** a fresh session recomputed most of it from the raw data on December 25, 2026. It had 23 findings, among them a ratio for all of Persi that was too good (3.5 instead of 3.1) and a wrong reason for the server's memory. They are answered here. It did not open the app's database, so the numbers of running agents and stored updates were not checked a second time.
 - **Repeat it:** the benchmark, the tools, the raw run files and a guide are in `/Users/anton/.specwithcode/m4/evidence/persi-window-cpu/README.md`.

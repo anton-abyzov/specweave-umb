@@ -69,7 +69,7 @@ Risks: a cached value that misses an input shows a stale status. Every cache is 
 - D-05 The status of an open running thread shows its progress together with the lists, at most one second late → a new message, a question, an end or a stop still shows at once.
 - D-06 AC-06 is met only by an installed app that holds all 20 pull requests → 1.3.35 does, and it runs on M5 since December 25, 2026, 3:01 PM ET. It was measured in its first hour without a restart. The earlier readings of 1.3.33, with 7 of them, stay in the report.
 - D-07 AC-08 holds the former AC-09 word for word (its second sentence) → SpecWeave closes an increment with at most 8 criteria, and both are about a server that answers agents on a full Mac. Nothing was dropped. T-12 covers the first part, T-13 the second.
-- D-08 AC-04 is met with two known differences in mention links → a title that starts inside a word no longer hides the title after it, which is a repair, and Turkish and Greek letters whose lower case has another length can match differently. Statuses, groups, counts, attention and pull request chains gave the same answers in every comparison (`reports/results.md`, "The same answers as before").
+- D-08 AC-04 is met with two known differences in mention links → a title that starts inside a word no longer hides the title after it, which is a repair, and Turkish and Greek letters whose lower case has another length can match differently. The drawn thread list (statuses, groups, counts), attention and pull request chains were the same in every comparison (`reports/results.md`, "The same answers as before").
 ### Open
 - none
 
