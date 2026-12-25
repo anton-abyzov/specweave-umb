@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-25T17:36:23.234Z",
-  "updated": "2026-12-25T17:42:08.856Z",
-  "lastActivity": "2026-12-25T17:42:08.856Z",
+  "updated": "2026-12-25T17:53:49.167Z",
+  "lastActivity": "2026-12-25T17:53:49.167Z",
   "title": "Keep Persi responsive during fleet and background work",
   "project": "specweave-umb",
   "previousIds": [

@@ -69,3 +69,6 @@ Limit retries at the polling boundary so interactive actions remain available. K
 
 ### T-08 Document the CPU load signal on the wire
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/studioFleet.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/contracts/src/studioFleet.test.ts apps/server/src/fleet/machineLoadPolicy.test.ts
+
+### T-09 Preserve existing sharing when automatic renewal fails
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/personalShareDecision.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/personalShareDecision.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/fleetWorkers.ts, repositories/anton-abyzov/specwithcode/apps/web/src/studio/fleetWorkers.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/personalShareDecision.test.ts apps/server/src/fleet/FleetWorkerGrants.test.ts apps/web/src/studio/fleetWorkers.test.ts
