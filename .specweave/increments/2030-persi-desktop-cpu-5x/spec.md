@@ -34,6 +34,7 @@ In: the window's reaction to background updates (thread list, sidebar, coordinat
 - [ ] AC-06: After the scheduled release the installed build on M5 is measured with the same tools as the 1.3.29 capture, and the before and after report is saved.
 - [ ] AC-07: A settings change while a write transaction runs never stops the server: a test with the real settings service, file watcher and database passes, and the log names a transaction that keeps the database write lock.
 - [ ] AC-08: On a Mac where agents keep every core busy, the server's main thread gets the CPU time it asks for (share of a core and thread-open time reported before and after), the agents keep their ordinary rank, and a Mac that refuses the new start command still starts its server.
+- [ ] AC-09: An agent that lists, launches, routes, delegates or reviews threads never makes the server read every thread again: a call on 5,000 threads takes at least 20 times less server CPU than before, returns what a full read returns, shows a thread saved just before the call, and lists archived threads when asked.
 
 ## Approach
 
@@ -45,6 +46,7 @@ In: the window's reaction to background updates (thread list, sidebar, coordinat
 6. Let old renders go: a function React keeps between renders holds the whole scope of the render that made it, so renders chain back to the first one. A build step gives each kept function only the values it names.
 7. No waiting under the database write lock: on December 24, 2026 the live server stood still from 23:50:07 to 01:03:16, because a transaction waited for a settings reload that itself waited for that transaction's lock.
 8. Give the server its turn on a busy Mac. macOS ranks a child process like every agent and build, so with 65 to 91 programs wanting 18 cores the live server was ready to run for 48.9 of 49.4 seconds and got 14.4 seconds of CPU. The window is ranked as an app and lost nothing. `nice` changes nothing on macOS 27.3; `taskpolicy -a` starts the server with an app's rank.
+9. Give agents the snapshot the background sweeps already keep. On the live 1.3.33, four coordinators that resumed together asked for the thread list and held the server for 8 seconds, because each call read all 5,663 threads, and the archived ones twice.
 
 The benchmark runs both builds headless on the same seeded scratch data and replays the same event stream, so the ratio compares like with like. The work came first and the server's rank last (T-12): a higher rank alone would only have hidden the same answers being recalculated. Rejected for the rank: a fixed thread priority through a native call works as well, but native code does not load in the app's startup path.
 
@@ -56,7 +58,7 @@ Risks: a cached value that misses an input shows a stale status. Every cache is 
 - none
 ### Defaulted (change any before sw-do)
 - D-01 Kind of release → the scheduled one; no urgent request (Anton's standing rule).
-- D-02 Delivery → one pull request per layer, so each can be measured and reverted alone: connections (#2018), page calculations (#2029), page background (#2031), paced lists (#2032), server sweeps (#2035), Git settings reader (#2036), row counters and message text (#2038), window memory (#2037), settings freeze (#2046), server CPU rank (#2047).
+- D-02 Delivery → one pull request per layer, so each can be measured and reverted alone: connections (#2018), page calculations (#2029), page background (#2031), paced lists (#2032), server sweeps (#2035), Git settings reader (#2036), row counters and message text (#2038), window memory (#2037), settings freeze (#2046), server CPU rank (#2047), agents' thread lists (#2048).
 - D-03 Lists may show a running thread's progress up to one second late (five while the window is hidden) → a person cannot read faster than that, and nothing that asks for attention waits.
 ### Open
 - none
@@ -96,5 +98,8 @@ Risks: a cached value that misses an input shows a stale status. Every cache is 
 ### T-12 The server gets an app's share of the CPU on a busy Mac
 - AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/backend/DesktopBackendConfiguration.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/backend/DesktopBackendConfiguration.test.ts, repositories/anton-abyzov/specwithcode/docs/internals/overview.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/backend/DesktopBackendConfiguration.test.ts
 
+### T-13 Agents that list threads do not hold up the app
+- AC: AC-03, AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ShellSnapshotCache.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ShellSnapshotCache.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadManagementService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/OrchestratorMcpThreadList.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/orchestrator/federatedProjectThreads.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ShellSnapshotCache.test.ts apps/server/src/mcp/toolkits/orchestrator/federatedProjectThreads.test.ts
+
 ### T-09 Measure both builds, review and deliver
-- AC: AC-01, AC-02, AC-03, AC-05, AC-06, AC-08 | Files: .specweave/increments/2030-persi-desktop-cpu-5x/reports/results.md | Test: test -s .specweave/increments/2030-persi-desktop-cpu-5x/reports/results.md
+- AC: AC-01, AC-02, AC-03, AC-05, AC-06, AC-08, AC-09 | Files: .specweave/increments/2030-persi-desktop-cpu-5x/reports/results.md | Test: test -s .specweave/increments/2030-persi-desktop-cpu-5x/reports/results.md
