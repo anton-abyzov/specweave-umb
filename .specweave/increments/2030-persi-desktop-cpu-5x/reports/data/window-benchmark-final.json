@@ -1,5 +1,5 @@
 {
- "what": "Window benchmark: 1.3.29 as shipped (A) beside this work complete (B: main at 85a529ecfb with the heap settings of pull request 2055). Both measured servers start with an app's rank, so both windows receive the same updates. 60 s of agents working, then 30 s of switching threads.",
+ "what": "Window benchmark: 1.3.29 as shipped (A) beside this work complete (B: main at 85a529ecfb with the heap settings of pull request 2055 on the command line of Chromium). Headless Chromium, no Electron. Both measured servers start with an app's rank, so both windows receive the same updates. 60 s of agents working, then 30 s of switching threads.",
  "pairs": 3,
  "seedThreads": 5122,
  "loadAtStart": [
@@ -357,6 +357,28 @@
      13.77,
      16.72,
      13.75
+    ]
+   }
+  },
+  "provider status part of it, KB a minute": {
+   "1.3.29": 22522.0,
+   "now": 25.6,
+   "ratioOfMedians": 880.08,
+   "perPair": {
+    "1.3.29": [
+     22511.6,
+     27756.5,
+     22522.0
+    ],
+    "now": [
+     25.6,
+     25.6,
+     25.6
+    ],
+    "ratio": [
+     879.67,
+     1084.54,
+     880.17
     ]
    }
   }
