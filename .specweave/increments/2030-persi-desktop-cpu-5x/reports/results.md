@@ -2,38 +2,38 @@
 
 ```chart
 bars | Window CPU for the same work | ms per second
-1.3.29, whole process | 436
-Now, whole process | 94
-1.3.29, main thread | 355
-Now, main thread | 58
+1.3.29, whole process | 366
+Now, whole process | 55
+1.3.29, main thread | 299
+Now, main thread | 36
 ```
 
-For the same recorded work the window now uses 4.6 times less CPU. Its main thread, which every click waits for, uses 6.1 times less. The goal was 5 times for the whole window process, so that one misses it narrowly.
+For the same recorded work the window now uses 6.6 times less CPU. Its main thread, which every click waits for, uses 8.4 times less. The goal was at least 5 times.
 
 ## The same recorded work on both builds
 
-A benchmark replays one recorded event stream on 5,122 threads. It ran both builds at the same time, three pairs, while 51 to 113 programs wanted the Mac's 18 cores. Both windows received the same updates, 2.2 and 2.3 a second.
+A benchmark replays one recorded event stream on 5,122 threads. It ran both builds at the same time, five pairs, while 22 to 44 programs wanted the Mac's 18 cores. Both windows received the same updates, 2.2 and 2.3 a second.
 
 | | 1.3.29 | Now | Change |
 |---|---|---|---|
-| Whole window process while agents work | 436 ms of CPU per second | 94 | **4.6 times less** |
-| Its main thread, which every click waits for | 355 ms per second | 58 | **6.1 times less** |
-| Blocks over 50 ms while agents work | 147 a minute | 1 | almost gone |
-| Longest block while agents work | 327 ms | 68 ms | 4.8 times shorter |
-| Whole window process while switching threads | 1,122 ms per second | 376 | 3.0 times less |
-| Opening a thread, median | 760 ms | 286 ms | 2.7 times faster |
-| Opening a thread, slowest 5% | 1,130 ms | 519 ms | 2.2 times faster |
-| Going back to the list | 264 ms | 94 ms | 2.8 times faster |
-| Server while agents work | 295 ms per second | 162 | 1.8 times less |
-| Memory of the window process | 1,149 MB | 597 MB | 1.9 times less |
+| Whole window process while agents work | 366 ms of CPU per second | 55 | **6.6 times less** |
+| Its main thread, which every click waits for | 299 ms per second | 36 | **8.4 times less** |
+| Blocks over 50 ms while agents work | 151 a minute | none | gone |
+| Longest block while agents work | 287 ms | under 50 ms | |
+| Whole window process while switching threads | 944 ms per second | 302 | 3.1 times less |
+| Opening a thread, median | 635 ms | 260 ms | 2.4 times faster |
+| Opening a thread, slowest 5% | 874 ms | 398 ms | 2.2 times faster |
+| Going back to the list | 217 ms | 79 ms | 2.8 times faster |
+| Server while agents work | 239 ms per second | 147 | 1.6 times less |
+| Memory of the window process | 1,226 MB | 619 MB | 2.0 times less |
 | Traffic to the window | 24 MB a minute | 1.8 MB | 14 times less |
 | Provider status part of that traffic | 22.5 MB a minute | 0.03 MB | 880 times less |
 
-The three pairs agree: 4.5, 5.5 and 4.6 times for the whole process, 6.0, 6.7 and 6.1 for the main thread. "Now" is `main` at `85a529ecfb` with the heap settings of #2055, in headless Chromium. The installed app is measured below.
+The five pairs agree: 6.4 to 6.8 times for the whole process, 8.1 to 8.7 for the main thread. "Now" is this work up to #2057, in headless Chromium. The installed app is measured below.
 
 ## The installed app, real work
 
-Measured while it ran on M5, without a restart. This is real use, so the work differs: 1.3.33 had more than twice as many agents running. 1.3.33 holds 7 of the 14 pull requests. #2037, #2046, #2047, #2048, #2052, #2053 and #2055 come with the next release.
+Measured while it ran on M5, without a restart. This is real use, so the work differs: 1.3.33 had more than twice as many agents running. 1.3.33 holds 7 of the 16 pull requests.
 
 | | 1.3.29 | 1.3.33 | Change |
 |---|---|---|---|
@@ -73,6 +73,8 @@ About two thirds of the time in the 10 stretches over 200 ms left on 1.3.33 is g
 | Old renders stayed in memory: 1.40 GB of JavaScript heap, where 110 MB is enough. | [#2037](https://github.com/anton-abyzov/persi/pull/2037) |
 | The recorder that looks for memory leaks never stopped by itself. | [#2053](https://github.com/anton-abyzov/persi/pull/2053) |
 | With the window drawing far less, garbage collection was half of what was left. V8 kept the heap small although the Mac has 128 GB. | [#2055](https://github.com/anton-abyzov/persi/pull/2055) |
+| Each update still asked questions of every thread: is it working, does it need attention, how many subagents, what goes in the list. Now an update asks only about the threads it changed. | [#2057](https://github.com/anton-abyzov/persi/pull/2057) |
+| A thread's messages were requested only after the click, and the window waited about 65 ms for them with nothing to do. The request now starts when the mouse button goes down. | [#2059](https://github.com/anton-abyzov/persi/pull/2059) |
 | The server's background sweeps reread every thread and worktree although nothing had changed. | [#2035](https://github.com/anton-abyzov/persi/pull/2035) |
 | The server started about 120 git processes a minute only to read Git settings. | [#2036](https://github.com/anton-abyzov/persi/pull/2036) |
 | Each agent that listed threads made the server read all 5,663 of them, and the archived ones twice. | [#2048](https://github.com/anton-abyzov/persi/pull/2048), [#2052](https://github.com/anton-abyzov/persi/pull/2052) |
@@ -132,13 +134,12 @@ Persi itself was about 1.2 of the 18 cores on 1.3.29. It is 0.3 now, with more a
 
 ## What stayed under 5 times
 
-- **The whole window process:** 4.6 times. The rest is spread thin: in a profile of the new build the main thread is busy 5.8% of the time, and no function takes more than about 5% of that. V8's helper threads still collect garbage beside it.
-- **Switching threads:** 3.0 times less CPU, and a thread opens 2.7 times faster. Opening a thread is real work: its messages must be loaded and drawn.
-- **The server:** 1.8 times less in the benchmark. Its largest live cost, agents' thread lists, is not part of the benchmark and went down 68 times.
+- **Switching threads:** 3.1 times less CPU, and a thread opens 2.4 times faster. Opening a thread is real work: its messages must be loaded and drawn, about 255 ms of it, spread over many components.
+- **The server:** 1.6 times less in the benchmark. Its largest live cost, agents' thread lists, is not part of the benchmark and went down 68 times.
 
 ## How it was measured
 
-- **Benchmark:** `reports/data/window-benchmark-final.json`. Both builds run at the same time on the same seeded data, so other work on the Mac slows both alike. Both servers get an app's rank there. Without it, the server of 1.3.29 stood still for up to 20 seconds on the full Mac, and its window received only 13% and 38% of the updates in two runs. An earlier comparison without the heap settings is in `reports/data/window-benchmark-main.json`.
+- **Benchmark:** `reports/data/window-benchmark-t15.json`. Both builds run at the same time on the same seeded data, so other work on the Mac slows both alike. Both servers get an app's rank there. Without it, the server of 1.3.29 stood still for up to 20 seconds on the full Mac, and its window received only 13% and 38% of the updates in two runs. Earlier comparisons: `window-benchmark-main.json` (3.3 times, before the heap settings) and `window-benchmark-final.json` (4.6 times, before #2057), in the same folder.
 - **Installed app:** CPU time from `ps`, a JavaScript profile of the running window, and the running turns and events from the app's own database. Figures: `reports/data/live-m5.json`.
 - **Server:** `reports/data/server-rank-load-61.json`, `server-rank-load-17.json`, `thread-list-cost.json` and `signed-app-start-check.json`.
 - **The Mac's cores:** 45 seconds, looking at all programs once a second and following each one back to what started it.
