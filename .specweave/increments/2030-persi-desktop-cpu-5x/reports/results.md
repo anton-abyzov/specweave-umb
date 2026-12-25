@@ -107,6 +107,20 @@ bars | Memory of the installed app | GB
 
 These are the footprints after 16.5 and after 2.6 hours. At the same age (minutes 10 to 90) the window's working set was 1,748 MB on 1.3.29 and 557 MB on 1.3.33.
 
+## What fills the Mac now
+
+```chart
+stack | The Mac's 18 cores on December 25, 2026, 5:26 AM ET | cores
+Agents' own programs | 12.8
+Programs gone within a second | 3.1
+Other apps | 0.9
+macOS | 0.6
+Persi itself | 0.3
+Idle | 0.3
+```
+
+Persi itself was about 1.2 of the 18 cores on 1.3.29. It is 0.3 now, with more agents running. The rest is what the agents start: test browsers (2.7 cores), `ffmpeg` (2.6), Python, Unreal Editor, Blender, `node` and test runs. Persi treats 12 agents at a time as full for this Mac, but only as advice when it places new work. 18 were running.
+
 ## What stayed under 5 times
 
 - **The whole window process:** 4.6 times. The rest is spread thin: in a profile of the new build the main thread is busy 5.8% of the time, and no function takes more than about 5% of that. V8's helper threads still collect garbage beside it.
@@ -118,4 +132,5 @@ These are the footprints after 16.5 and after 2.6 hours. At the same age (minute
 - **Benchmark:** `reports/data/window-benchmark-final.json`. Both builds run at the same time on the same seeded data, so other work on the Mac slows both alike. Both servers get an app's rank there. Without it, the server of 1.3.29 stood still for up to 20 seconds on the full Mac, and its window received only 13% and 38% of the updates in two runs. An earlier comparison without the heap settings is in `reports/data/window-benchmark-main.json`.
 - **Installed app:** CPU time from `ps`, a JavaScript profile of the running window, and the running turns and events from the app's own database. Figures: `reports/data/live-m5.json`.
 - **Server:** `reports/data/server-rank-load-61.json`, `server-rank-load-17.json`, `thread-list-cost.json` and `signed-app-start-check.json`.
+- **The Mac's cores:** 45 seconds, looking at all programs once a second and following each one back to what started it.
 - **Before state:** `reports/before.md`. Raw captures: `/Users/anton/.specwithcode/m4/scratch/2026-12-24-renderer-cpu/`.
