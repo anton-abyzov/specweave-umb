@@ -1,0 +1,115 @@
+{
+ "what": "The app Anton uses on M5, measured while it ran. CPU seconds come from ps, turns and events from the app's own database for the same period.",
+ "readings": {
+  "1.3.29": {
+   "from": "2026-12-24T04:30:00Z",
+   "seconds": 59400,
+   "windowCpuSeconds": 41160,
+   "serverCpuSeconds": 27300,
+   "turnsRunning": 6.6,
+   "eventsPerSecond": 2.31,
+   "footprintMB": {
+    "window": 2200,
+    "windowPeak": 3600,
+    "server": 1400,
+    "serverPeak": 3400,
+    "graphics": 819,
+    "main": 176
+   },
+   "windowPercentOfACore": 69.3,
+   "serverPercentOfACore": 46.0,
+   "percentPerRunningAgent": {
+    "window": 10.5,
+    "server": 6.97
+   },
+   "msPerEvent": {
+    "window": 300,
+    "server": 199
+   }
+  },
+  "1.3.33": {
+   "from": "2026-12-25T07:34:21Z",
+   "seconds": 5666,
+   "windowCpuSeconds": 644.96,
+   "serverCpuSeconds": 2011.38,
+   "turnsRunning": 13.8,
+   "eventsPerSecond": 4.89,
+   "footprintMB": {
+    "window": 452,
+    "windowPeak": 721,
+    "server": 931,
+    "serverPeak": 3100,
+    "graphics": 273,
+    "main": 133
+   },
+   "windowPercentOfACore": 11.4,
+   "serverPercentOfACore": 35.5,
+   "percentPerRunningAgent": {
+    "window": 0.83,
+    "server": 2.57
+   },
+   "msPerEvent": {
+    "window": 23,
+    "server": 73
+   }
+  }
+ },
+ "profiles": [
+  {
+   "version": "1.3.29",
+   "seconds": 40.2,
+   "busySeconds": 21.9,
+   "stretchesOver50ms": 45,
+   "stretchesOver200ms": 22,
+   "longestMs": 4600
+  },
+  {
+   "version": "1.3.33",
+   "window": "visible and focused, 2 minutes after start",
+   "seconds": 40.0,
+   "busySeconds": 4.4,
+   "stretchesOver50ms": 16,
+   "stretchesOver200ms": 4,
+   "longestMs": 275
+  },
+  {
+   "version": "1.3.33",
+   "window": "hidden, 95 minutes after start",
+   "seconds": 40.0,
+   "busySeconds": 3.6,
+   "stretchesOver50ms": 16,
+   "stretchesOver200ms": 6,
+   "longestMs": 490
+  }
+ ],
+ "threadOpenServerMs": {
+  "1.3.29": {
+   "n": 45,
+   "p50": 352,
+   "p90": 1498,
+   "p95": 2391,
+   "max": 2968
+  },
+  "1.3.33": {
+   "n": 129,
+   "p50": 247,
+   "p90": 875,
+   "p95": 1171,
+   "max": 3804
+  }
+ },
+ "serverStoodStillOver10s": {
+  "1.3.29": {
+   "times": 6,
+   "hours": 22
+  },
+  "1.3.33": {
+   "times": 0,
+   "hours": 1.6
+  }
+ },
+ "windowWorkingSetMBMinutes10to90": {
+  "1.3.29": 1748,
+  "1.3.33": 557
+ }
+}

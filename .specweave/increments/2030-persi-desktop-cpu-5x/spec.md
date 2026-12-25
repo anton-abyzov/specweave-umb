@@ -59,7 +59,7 @@ Risks: a cached value that misses an input shows a stale status. Every cache is 
 - none
 ### Defaulted (change any before sw-do)
 - D-01 Kind of release → the scheduled one; no urgent request (Anton's standing rule).
-- D-02 Delivery → one pull request per layer, so each can be measured and reverted alone: connections (#2018), page calculations (#2029), page background (#2031), paced lists (#2032), server sweeps (#2035), Git settings reader (#2036), row counters and message text (#2038), window memory (#2037), settings freeze (#2046), server CPU rank (#2047), agents' thread lists (#2048), callers waiting for a thread list (#2052), the window's memory record (#2053), room for the window's heap (T-14).
+- D-02 Delivery → one pull request per layer, so each can be measured and reverted alone: connections (#2018), page calculations (#2029), page background (#2031), paced lists (#2032), server sweeps (#2035), Git settings reader (#2036), row counters and message text (#2038), window memory (#2037), settings freeze (#2046), server CPU rank (#2047), agents' thread lists (#2048), callers waiting for a thread list (#2052), the window's memory record (#2053), room for the window's heap (#2055).
 - D-03 Lists may show a running thread's progress up to one second late (five while the window is hidden) → a person cannot read faster than that, and nothing that asks for attention waits.
 ### Open
 - none
