@@ -20,12 +20,13 @@ Out: a second mod; any change to the `new-year` mod's own files; the season date
 - [ ] AC-04: Settled snow looks like real snow (uneven depth, shading, grain) in light and dark themes and at phone width. It does not depend on the setting, takes no clicks and changes no layout.
 - [ ] AC-05: Reduce Motion still hides falling flakes. If the setting is on while Reduce Motion or a modest machine hides them, the card says so and why.
 - [ ] AC-06: Local recordings show Persi, turning on New Year mode, the settled snow, and the snowflakes setting off and on, using made-up data only, with no private name, thread, account or machine in any frame.
+- [ ] AC-07: One full, easy-to-follow local video shows how a person enables a mod: Settings > Mods, a mod that is bundled but not on, reviewing its access, approving it, seeing it run, and opening it. It shows the real interface and makes no popularity claim.
 
 ## Approach
 
 **Setting.** The app draws the scene, so the app holds the setting: one local-storage value read through `useLocalStorage`, which already keeps open windows of one browser in step. The mod is not edited, because an edited mod is paused until a person approves it again.
 
-**Composer.** Composers sit above the snow layer on an opaque ground while the scene shows, so flakes pass behind them wherever they move. Rejected: cutting a hole in the snow layer from measured rectangles, which has to follow every resize, panel and banner.
+**Composer.** The snow layer is cut out around every composer. The cut is measured when a composer or anything around it changes size, scrolls or animates, not on every frame. Rejected: an opaque ground under the composer, because a chat's composer floats over the messages and the ground would hide them.
 
 **Settled snow.** A tileable picture drawn by a script in the repository from a lit height field, one for light and one for dark. No new dependency and no third-party art. Rejected: SVG lighting filters as a background, which browsers rasterize differently.
 
@@ -58,3 +59,6 @@ Out: a second mod; any change to the `new-year` mod's own files; the season date
 
 ### T-04 Local demo recordings
 - AC: AC-06 | Files: .specweave/increments/2053-new-year-snowflakes-setting/reports/recordings.md | Test: test -s .specweave/increments/2053-new-year-snowflakes-setting/reports/recordings.md
+
+### T-05 How to enable a mod, full video
+- AC: AC-07 | Files: .specweave/increments/2053-new-year-snowflakes-setting/reports/mod-guide-video.md | Test: test -s .specweave/increments/2053-new-year-snowflakes-setting/reports/mod-guide-video.md
