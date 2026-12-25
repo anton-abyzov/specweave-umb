@@ -114,5 +114,20 @@
  "windowWorkingSetMBMinutes10to90": {
   "1.3.29": 1748,
   "1.3.33": 557
+ },
+ "trafficToTheWindow40s": {
+  "1.3.29": {
+   "messages": 472,
+   "MB": 20.3,
+   "providerListMB": 17,
+   "connections": 12
+  },
+  "1.3.33": {
+   "messages": 288,
+   "MB": 6.56,
+   "providerListMB": 5.69,
+   "connections": 5,
+   "note": "All whole provider lists came from m1, which ran 1.3.31. The fix first shipped in 1.3.32."
+  }
  }
 }

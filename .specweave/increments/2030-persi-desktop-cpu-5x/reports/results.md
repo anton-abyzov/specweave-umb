@@ -33,7 +33,7 @@ The three pairs agree: 4.5, 5.5 and 4.6 times for the whole process, 6.0, 6.7 an
 
 ## The installed app, real work
 
-Measured while it ran on M5, without a restart. This is real use, so the work differs: 1.3.33 had more than twice as many agents running.
+Measured while it ran on M5, without a restart. This is real use, so the work differs: 1.3.33 had more than twice as many agents running. 1.3.33 holds 7 of the 14 pull requests. #2037, #2046, #2047, #2048, #2052, #2053 and #2055 come with the next release.
 
 | | 1.3.29 | 1.3.33 | Change |
 |---|---|---|---|
@@ -41,8 +41,12 @@ Measured while it ran on M5, without a restart. This is real use, so the work di
 | Agents running at a time | 6.6 | 15.1 | 2.3 times more work |
 | Window, share of one core | 69% | 11.3% | 6.1 times less |
 | Server, share of one core | 46% | 33.1% | 1.4 times less |
+| Traffic to the window in 40 seconds | 20.3 MB | 6.6 MB | 3.1 times less |
+| Connections for that traffic | 12 | 5 | |
 
 Divided by the number of running agents, window and server together went from 17.5% to 2.9% of a core. That figure flatters 1.3.33: part of the work does not grow with the number of agents, and it ran at night, when nobody clicked in the window. 1.3.29 covers a night and a working day.
+
+Of the 6.6 MB, 5.7 MB came from one machine. m1 still runs 1.3.31 and resends its whole provider list, 1.4 MB each time. The fix is in 1.3.32 and later, so this ends when m1 updates.
 
 ## How long the window stands still
 
@@ -55,6 +59,8 @@ A click or a key waits until the window's main thread is free. Each capture is 4
 | Stretches over 200 ms | 22 | 4 | 6 |
 | Longest stretch | 4,600 ms | 275 ms | 490 ms |
 
+About two thirds of the time in the 10 stretches over 200 ms left on 1.3.33 is garbage collection. #2037 and #2055 are aimed at that.
+
 ## What was wrong
 
 | What cost the CPU | Pull request |
@@ -66,7 +72,7 @@ A click or a key waits until the window's main thread is free. Each capture is 4
 | One changed thread redrew all visible rows, and each provider check redrew the whole conversation. | [#2038](https://github.com/anton-abyzov/persi/pull/2038) |
 | Old renders stayed in memory: 1.40 GB of JavaScript heap, where 110 MB is enough. | [#2037](https://github.com/anton-abyzov/persi/pull/2037) |
 | The recorder that looks for memory leaks never stopped by itself. | [#2053](https://github.com/anton-abyzov/persi/pull/2053) |
-| With the old renders gone, garbage collection was half of what was left. V8 kept the heap small although the Mac has 128 GB. | [#2055](https://github.com/anton-abyzov/persi/pull/2055) |
+| With the window drawing far less, garbage collection was half of what was left. V8 kept the heap small although the Mac has 128 GB. | [#2055](https://github.com/anton-abyzov/persi/pull/2055) |
 | The server's background sweeps reread every thread and worktree although nothing had changed. | [#2035](https://github.com/anton-abyzov/persi/pull/2035) |
 | The server started about 120 git processes a minute only to read Git settings. | [#2036](https://github.com/anton-abyzov/persi/pull/2036) |
 | Each agent that listed threads made the server read all 5,663 of them, and the archived ones twice. | [#2048](https://github.com/anton-abyzov/persi/pull/2048), [#2052](https://github.com/anton-abyzov/persi/pull/2052) |
@@ -79,10 +85,11 @@ Spare cores could not help. A window draws on one thread, and that thread was bu
 
 | 59 to 62 programs want 18 cores | Before | After #2047 |
 |---|---|---|
-| Share of a core a busy server thread gets | 24 to 33% | 98% |
-| Opening a thread, median | 170 ms | 8 ms |
-| Opening a thread, slowest 5% | 398 ms | 21 ms |
-| Opening a thread, longest | 627 ms | 80 ms |
+| Server answers a thread open, median | 170 ms | 8 ms |
+| Server answers a thread open, slowest 5% | 398 ms | 21 ms |
+| Server answers a thread open, longest | 627 ms | 80 ms |
+
+On another busy run (65 to 91 programs) one busy thread got 24 to 33% of a core at the old rank and 98% at the new one. With 17 programs, fewer than the cores, both ranks are equally fast (7 and 6 ms).
 
 Only the server's main thread gets the higher rank (46). The agents it starts keep the ordinary one (31). A Mac that refuses the new start command starts its server as before.
 
