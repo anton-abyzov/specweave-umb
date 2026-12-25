@@ -1,16 +1,19 @@
 {
   "id": "2037-detect-and-link-copies",
   "uuid": "85271414-7063-4422-aef0-a924f7b1fdd3",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-25T07:54:25.095Z",
-  "updated": "2026-12-25T08:42:03.966Z",
-  "lastActivity": "2026-12-25T08:42:03.966Z",
+  "updated": "2026-12-25T09:10:01.141Z",
+  "lastActivity": "2026-12-25T09:10:01.141Z",
   "title": "Every way of putting a project on another machine finds the existing copy first and links by default",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-25T09:10:01.139Z",
+  "approvedAt": "2026-12-25T09:10:01.141Z"
 }
