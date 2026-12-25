@@ -8,5 +8,6 @@
   "updated": "2026-12-25T07:54:25.095Z",
   "lastActivity": "2026-12-25T07:54:25.095Z",
   "title": "Every way of putting a project on another machine finds the existing copy first and links by default",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
