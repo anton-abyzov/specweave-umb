@@ -35,6 +35,10 @@ Out: Skydive's own models (no supported route), per-token APIs, publishing a spe
 ### Defaulted (change any before sw-do)
 - D-03 Screenshots of one request share one ephemeral thread that closes with the request (reversible)
 - D-04 Rules replace the planner's own risk score only for steps they can name as harmless (reversible)
+- D-05 A step counts as done only by its own effect: the same action on the same control or field of the same window, or a change at its own target. Later unrelated work, an error window or another app never settles it (December 25, 2026, from the GPT-6.3 Astra review)
+- D-06 When the planner says the request is done while steps stayed unconfirmed, Jarvis takes a new picture, names those steps, and asks what on screen proves the request, at most twice. The planner's words never settle a step: the person hears "On screen I see: ... I couldn't confirm every step.", and the request is not recorded as done. A bare "done" says only the doubt (AC-04, AC-08) (reversible)
+- D-07 Text, pages and scored buttons that may have gone out already ask before they go out again (reversible)
+- D-08 Until a move to the next cell of a sheet is seen, the text before and after it is read as one, so a secret typed in two parts still asks (December 25, 2026, from the Gemini 4 Neon review) (reversible)
 
 ### Open
 - none
