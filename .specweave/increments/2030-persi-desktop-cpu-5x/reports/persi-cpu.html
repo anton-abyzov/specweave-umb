@@ -57,7 +57,7 @@ th{color:var(--muted-foreground);font-weight:500}
 <main>
 <h1>Persi's window needs 6.5 times less CPU for the same work</h1>
 <p class="sub">M5, December 25, 2026. 1.3.29 and the finished code did the same recorded work side by side in a test browser: 5,122 threads, four agents streaming.</p>
-<p class="sub">All of Persi together, with the server, needs 3.2 to 3.7 times less. The goal was 5 times: the window meets it, Persi as a whole does not.</p>
+<p class="sub">All of Persi together, with its server, browser and graphics processes, needs 3.5 to 3.7 times less. The goal was 5 times: the window meets it, Persi as a whole does not.</p>
 
 <div class="legend"><span><i class="old"></i>1.3.29</span><span><i class="new"></i>Now</span></div>
 <p class="sub" style="margin:0;font-size:13px">Milliseconds of CPU per second while agents work</p>
@@ -91,7 +91,7 @@ th{color:var(--muted-foreground);font-weight:500}
 
 <h2>What stayed under 5 times</h2>
 <p>With a thread open whose agent makes ten steps a second, the window needs 4.5 times less. The busiest real thread made 0.6 steps a second.</p>
-<p>Switching threads takes 3.3 times less CPU. Opening one is real work: its messages must be loaded and drawn, and that drawing is the longest block of the test: 290 ms in the median run. In the app it was longer: two busy threads took 2.8 and 2.3 seconds to open on a full Mac.</p>
+<p>Switching threads takes 3.3 times less CPU. Opening one is real work: its messages must be loaded and drawn, and that drawing is the longest block of the test: 290 ms in the median run. In the app it was more: opening two busy threads on a full Mac kept the window working for 2.8 and 2.3 seconds.</p>
 <p>The server needs 1.9 times less in this test and is now the larger part of Persi. Its largest real cost before, agents asking for the thread list, went down 68 times, but the test does not contain it.</p>
 
 <h2>What was wrong</h2>
@@ -118,7 +118,7 @@ th{color:var(--muted-foreground);font-weight:500}
 </details>
 <details><summary>How it was measured</summary>
 <p>Both builds ran at the same time on the same seeded data, so other work on the Mac slowed both alike. 27 to 82 programs wanted the 18 cores when the pairs started. The whole-process ratio was 6.5 to 6.9 in the single pairs, the main thread's 8.3 to 9.0. The test uses headless Chromium with the same V8 settings as the app.</p>
-<p>The strips are JavaScript profiles of the installed app. It was never restarted for a measurement. The hour of 1.3.35 includes its start, with the window in view. The 16.5 hours of 1.3.29 cover a night and a working day.</p>
+<p>The strips are JavaScript profiles of the installed app. It was never restarted for a measurement. The hour of 1.3.35 includes its start, with the window in view for most of it. The 16.5 hours of 1.3.29 cover a night and a working day.</p>
 </details>
 </main>
 <div id="tip" role="status"></div>
