@@ -1,16 +1,19 @@
 {
   "id": "2041-fleet-background-performance",
   "uuid": "8044b6ac-ed12-43cf-a821-0b7030e723fe",
-  "status": "planned",
+  "status": "active",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-25T17:36:23.234Z",
-  "updated": "2026-12-25T17:36:23.234Z",
-  "lastActivity": "2026-12-25T17:36:23.234Z",
+  "updated": "2026-12-25T17:42:08.856Z",
+  "lastActivity": "2026-12-25T17:42:08.856Z",
   "title": "Keep Persi responsive during fleet and background work",
   "project": "specweave-umb",
   "previousIds": [
     "2040-fleet-background-performance"
   ],
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

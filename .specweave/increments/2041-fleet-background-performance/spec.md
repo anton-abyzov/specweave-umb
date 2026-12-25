@@ -40,6 +40,7 @@ Limit retries at the polling boundary so interactive actions remain available. K
 
 ## Review
 
+- Reviewer: google (gemini-4-neon)
 - Depth: deep
 - Required: yes
 
@@ -66,3 +67,5 @@ Limit retries at the polling boundary so interactive actions remain available. K
 ### T-07 Align process and rendering guidance with measured behavior
 - AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/process/ProviderProcessSupervisor.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/provider/RuntimeInstructions.test.ts apps/server/src/process/ProviderProcessSupervisor.test.ts
 
+### T-08 Document the CPU load signal on the wire
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/studioFleet.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/contracts/src/studioFleet.test.ts apps/server/src/fleet/machineLoadPolicy.test.ts

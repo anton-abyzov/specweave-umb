@@ -1,0 +1,22 @@
+{"t":"*","e":"note","by":"fleet","at":"2026-12-25T17:37:00.805Z","note":"renumbered from 2040-fleet-background-performance to 2041-fleet-background-performance"}
+{"t":"*","e":"status","by":"discovery","at":"2026-12-25T17:37:52.159Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"discovery","at":"2026-12-25T17:37:52.160Z","note":"session 01a2ae40-75f6-7140-8bcc-9fc416b82661"}
+{"t":"T-01","e":"claim","by":"discovery","at":"2026-12-25T17:37:52.161Z","line":"Coalescing background probes of offline machines"}
+{"t":"T-03","e":"claim","by":"sync","at":"2026-12-25T17:37:59.064Z","line":"Bound waits for linked synchronization calls"}
+{"t":"T-04","e":"claim","by":"sync","at":"2026-12-25T17:37:59.635Z","line":"Preserve conflicting instructions in a separate file"}
+{"t":"T-05","e":"claim","by":"background","at":"2026-12-25T17:38:05.798Z","line":"Backing off repeated pull request failures"}
+{"t":"T-05","e":"done","by":"background","at":"2026-12-25T17:39:09.297Z","evidence":"8fd9c70257, 27 reactor tests passed. Both summary and stack failure probes dropped from 7 to 4 reads per 7 sweeps. Healthy sibling retained all 7.\nHEAD ff1aaebbd","line":"Backed off failed reads and kept active pull requests fresh"}
+{"t":"T-06","e":"claim","by":"background","at":"2026-12-25T17:39:09.881Z","line":"Reusing encoded rows in large thread lists"}
+{"t":"T-01","e":"done","by":"discovery","at":"2026-12-25T17:39:52.866Z","evidence":"7b86e7455, 43 tests passed in studioFleet, fleetTransport and fleetTransport.teamRules. The overlapping discovery case failed before the fix.\nHEAD ff1aaebbd","line":"Shared overlapping polls and backed off unreachable machines"}
+{"t":"T-02","e":"claim","by":"discovery","at":"2026-12-25T17:39:53.383Z","line":"Checking CPU saturation and reporting failed renewals"}
+{"t":"T-03","e":"done","by":"sync","at":"2026-12-25T17:39:57.293Z","evidence":"1c5149b95, 20 client RPC tests passed, including the 30-second sync timeout and recovery on the same connection.\nHEAD ff1aaebbd","line":"Bound linked project sync calls without replaying writes or dropping the session"}
+{"t":"T-04","e":"done","by":"sync","at":"2026-12-25T17:39:57.862Z","evidence":"514675737e, 63 memory tests passed, including an intact conflict copy, convergence and later independent edits.\nHEAD ff1aaebbd","line":"Preserved both copies of unrelated project instructions"}
+{"t":"*","e":"note","by":"sync","at":"2026-12-25T17:40:02.054Z","note":"Sync tasks T-03 and T-04 finished. The focused checks passed in 1c5149b95 and 514675737e."}
+{"t":"T-06","e":"done","by":"background","at":"2026-12-25T17:40:29.611Z","evidence":"2e2c56ebb6, 23 storage tests passed. In-memory fixture with 3500 threads and one update per save, median of 11 warm saves was 10.86 ms versus 70.83 ms.\nHEAD ff1aaebbd","line":"Reused unchanged row encodings and kept identical saved bytes"}
+{"t":"T-07","e":"claim","by":"background","at":"2026-12-25T17:40:30.169Z","line":"Clarifying render placement and desktop priority behavior"}
+{"t":"T-07","e":"done","by":"background","at":"2026-12-25T17:41:03.452Z","evidence":"b7610b5d7a, 31 runtime guidance and supervisor tests passed including the shared instruction budget.\nHEAD ff1aaebbd","line":"Clarified desktop process priority and idle render placement"}
+{"t":"T-02","e":"done","by":"discovery","at":"2026-12-25T17:41:13.351Z","evidence":"773787ad9, 63 focused tests passed. Reproduced the placement and renewal warning defects before the fix, then verified automatic placement, explicit targets and grant recovery.\nHEAD ff1aaebbd","line":"Recognized CPU saturation and flagged failed renewals"}
+{"t":"T-08","e":"claim","by":"discovery","at":"2026-12-25T17:41:13.943Z","line":"Documenting CPU utilization in the fleet contract"}
+{"t":"T-08","e":"done","by":"discovery","at":"2026-12-25T17:41:21.466Z","evidence":"1acb12fe6, 14 tests passed for studioFleet and machineLoadPolicy. Updated the CPU load comment without changing the wire format.\nHEAD ff1aaebbd","line":"Documented the early CPU load signal"}
+{"t":"*","e":"note","by":"discovery","at":"2026-12-25T17:41:26.196Z","note":"Discovery, placement and renewal checks passed. Failed probes back off from 15 to 60 seconds. Automatic placement now defers a host at 98% CPU. Explicit choices still win."}
+{"t":"*","e":"note","by":"background","at":"2026-12-25T17:42:08.856Z","note":"Background work done. 96 focused tests passed after b6d97b97ed. Timings use an in-memory store."}
