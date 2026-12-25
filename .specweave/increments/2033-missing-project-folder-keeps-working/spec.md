@@ -71,7 +71,7 @@ Risks: Claude context across a folder flip (item 5, tested both ways); an agent 
 
 ### Defaulted (change any before sw-do)
 - D-01 Opt-in resolver, strict helpers unchanged (see Rejected).
-- D-02 Team rules: with the folder missing, repository rules cannot be read, so the turn has the rule posture of a folderless project. It is never held for that. Nothing derived from the missing root is granted. Named in the pull request for the reviewer.
+- D-02 Team rules (changed after review round 1): rules are read for the stored project folder, not the app folder. A folder that is not there keeps the last rules read for it. On a machine whose owner set zones, a missing folder with no earlier reading is held with the reason, since its remotes cannot be matched to a zone; a machine without zones runs the turn. This is the one case where a missing folder still stops a turn, and only where an administrator's zones could not otherwise be enforced.
 - D-03 Reports, designs, sheets and Library keep refusing while the folder is missing, with the missing-folder reason; only the turn folder falls back. Saving a thread report to the app folder is the one opt-in.
 - D-04 Clone again shows only with a saved repository URL for the root and an existing parent folder, never for a dangling link or absent drive.
 - D-05 A drive that returns between dispatch and turn start costs that run its checkpoint diff; the choice is not pinned per run.
