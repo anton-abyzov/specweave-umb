@@ -68,6 +68,7 @@ Risks: a cached value that misses an input shows a stale status. Every cache is 
 - D-03 Lists may show a running thread's progress up to one second late (five while the window is hidden) → a person cannot read faster than that, and nothing that asks for attention waits.
 - D-04 The working lights stand still while another app is in front for more than ten seconds → the status, its color and the counting time still show that an agent works, and spinners keep turning.
 - D-05 The status of an open running thread shows its progress together with the lists, at most one second late → a new message, a question, an end or a stop still shows at once.
+- D-06 AC-06 is met only by an installed app that holds all 20 pull requests → on December 25, 2026 M5 still runs 1.3.33 with 7 of them. Nobody restarts the app for a measurement, so the increment stays open until it has updated and is measured.
 ### Open
 - none
 

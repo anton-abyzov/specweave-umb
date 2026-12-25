@@ -8,7 +8,7 @@ Running thread open, 1.3.29 | 784
 Running thread open, now | 121
 ```
 
-For the same recorded work the window now uses 6.5 times less CPU, both on the project page and with a running thread open. Its main thread, which every click waits for, uses 8.4 and 7.0 times less. The goal was at least 5 times.
+For the same recorded work the window now uses 6.5 times less CPU, both on the project page and with a running thread open. Its main thread, which every click waits for, uses 8.4 and 7.0 times less. The goal was at least 5 times. These figures come from a test in headless Chromium, with both builds running side by side. The installed app is measured further down. On December 25, 2026 it is still 1.3.33, with 7 of the 20 pull requests.
 
 ## The same recorded work on both builds
 
@@ -69,7 +69,7 @@ The same with an agent that makes ten steps a second. The busiest real thread ma
 
 ### Switching
 
-The times count from letting go of the mouse button until the content shows. Every click held the button for 80 ms, about as long as a person does.
+The times count from letting go of the mouse button until the content shows. Every click held the button for 80 ms, about as long as a person does, and the new window uses that time to request the thread. Counted from pressing the button, a thread opens in 251 ms instead of 757, 3.0 times faster.
 
 | | 1.3.29 | Now | Change |
 |---|---|---|---|
@@ -80,8 +80,8 @@ The times count from letting go of the mouse button until the content shows. Eve
 | Opening a small project, median | 100 ms | 51 ms | 2.0 times faster |
 | Whole window process while switching threads | 1,025 ms per second | 309 | 3.3 times less |
 | Whole window process while switching projects | 1,006 ms per second | 276 | 3.6 times less |
-| Longest block while switching threads | 377 ms | 290 ms | 1.3 times shorter |
-| Longest block while switching projects | 380 ms | 130 ms | 2.9 times shorter |
+| Longest block while switching threads, median run | 377 ms | 290 ms | 1.3 times shorter |
+| Longest block while switching projects, median run | 380 ms | 130 ms | 2.9 times shorter |
 
 ## The installed app, real work
 
@@ -192,7 +192,7 @@ Persi itself was about 1.2 of the 18 cores on 1.3.29. It is 0.3 now, with more a
 
 ## What stayed under 5 times
 
-- **Switching threads:** 3.3 times less CPU, and a thread opens 4.0 times faster. Opening one is real work: its messages must be loaded and drawn, and that is spread over many components. Since #2059 the window draws a thread once instead of twice, so the time is shorter, but that one drawing is the longest block left: up to 290 ms.
+- **Switching threads:** 3.3 times less CPU, and a thread opens 4.0 times faster. Opening one is real work: its messages must be loaded and drawn, and that is spread over many components. Since #2059 the window draws a thread once instead of twice, so the time is shorter, but that one drawing is the longest block left: 290 ms in the median run, 311 ms in the worst.
 - **An open thread whose agent makes ten steps a second:** 4.5 times less for the window, 4.5 for its main thread. The new window also handled 2.4 times as many updates there. About a third of what is left is the browser's own work (layout, styles, painting), another third is React building the new lines.
 - **The browser and graphics processes with a running thread open:** 3.5 times less. The conversation follows the agent by scrolling, and a moving picture has to be drawn.
 - **The server:** 1.9 times less in the benchmark. Its largest live cost, agents' thread lists, is not part of the benchmark and went down 68 times.
