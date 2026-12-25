@@ -10,9 +10,9 @@ Measure linked memory reads, history decoding, revision selection, full exports 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Repeated unchanged digest requests on a 900+ note project avoid reading note bodies and take at most one fifth of the baseline median under the same headless workload.
-- [ ] AC-02: The digest and truncation flag match a fresh export after writes, deletion, same-name recreation, local-only changes and history changes. Excluded notes stay excluded.
-- [ ] AC-03: Full export pages and merge bases remain available, including retries after a failed version save. Invalid cursors and unlinked projects are still refused.
+- [x] AC-01: Repeated unchanged digest requests on a 900+ note project avoid reading note bodies and take at most one fifth of the baseline median under the same headless workload.
+- [x] AC-02: The digest and truncation flag match a fresh export after writes, deletion, same-name recreation, local-only changes and history changes. Excluded notes stay excluded.
+- [x] AC-03: Full export pages and merge bases remain available, including retries after a failed version save. Invalid cursors and unlinked projects are still refused.
 
 ## Approach
 
