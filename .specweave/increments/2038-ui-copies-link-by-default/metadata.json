@@ -8,5 +8,9 @@
   "updated": "2026-12-25T09:12:53.955Z",
   "lastActivity": "2026-12-25T09:12:53.955Z",
   "title": "Every screen that copies a project to another machine links by default, and a folder inside a repository can be linked",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
