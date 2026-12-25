@@ -1,0 +1,12 @@
+{
+  "id": "2037-detect-and-link-copies",
+  "uuid": "85271414-7063-4422-aef0-a924f7b1fdd3",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-25T07:54:25.095Z",
+  "updated": "2026-12-25T07:54:25.095Z",
+  "lastActivity": "2026-12-25T07:54:25.095Z",
+  "title": "Every way of putting a project on another machine finds the existing copy first and links by default",
+  "project": "specweave-umb"
+}
