@@ -65,3 +65,4 @@
 {"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-24T21:44:53.449Z","note":"review by claude-opus-5-6 (claude) at 5cb4fad2cef3: ship · reports/reviews/review-claude-opus-5-6-1.md","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-24T21:44:58.939Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-24T21:44:58.942Z","status":"completed","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-24T22:05:27.854Z","note":"review by gemini-4-neon (google) at 308ae6faced1: fix first · reports/reviews/review-gemini-4-neon-19.md"}
