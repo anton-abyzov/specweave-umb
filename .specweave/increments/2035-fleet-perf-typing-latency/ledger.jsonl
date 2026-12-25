@@ -20,3 +20,6 @@
 {"t":"*","e":"note","by":"antigravity@antons-macbook-pro#c9ac2c156f75","at":"2026-12-25T13:33:13.864Z","note":"review by gemini-4-neon (google) at 2c5aebfddd67: ship · reports/reviews/review-gemini-4-neon-4.md"}
 {"t":"T-08","e":"claim","by":"claude@antons-macbook-pro#0a6ea1fcaa72","at":"2026-12-25T13:39:31.108Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"done","by":"claude@antons-macbook-pro#0a6ea1fcaa72","at":"2026-12-25T13:39:31.109Z","evidence":"test -s .specweave/increments/2035-fleet-perf-typing-latency/reports/results.md → exit 0\nlog: .specweave/increments/2035-fleet-perf-typing-latency/reports/task-T-08.txt\nHEAD e923b9915","line":"Merged PR 2054: key to frame 1.7 to 2.8 times sooner on the final code; review says ship","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-pro#0a6ea1fcaa72","at":"2026-12-25T13:41:23.377Z","note":"review by gemini-4-neon (google) at 2c5aebfddd67: ship · reports/reviews/review-gemini-4-neon-5.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-pro#0a6ea1fcaa72","at":"2026-12-25T13:41:30.528Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-pro#0a6ea1fcaa72","at":"2026-12-25T13:41:30.530Z","status":"completed","model":"claude-fable-5-2[1m]"}
