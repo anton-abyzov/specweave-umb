@@ -204,4 +204,5 @@ Persi itself was about 1.2 of the 18 cores on 1.3.29. It is 0.3 now, with more a
 - **Installed app:** CPU time from `ps`, a JavaScript profile of the running window, and the running turns and events from the app's own database. Figures: `reports/data/live-m5.json`.
 - **Server:** `reports/data/server-rank-load-61.json`, `server-rank-load-17.json`, `thread-list-cost.json` and `signed-app-start-check.json`.
 - **The Mac's cores:** 45 seconds, looking at all programs once a second and following each one back to what started it.
-- **Before state:** `reports/before.md`. Raw captures: `/Users/anton/.specwithcode/m4/scratch/2026-12-24-renderer-cpu/`.
+- **Before state:** `reports/before.md`.
+- **Repeat it:** the benchmark, the tools, the raw run files and a guide are in `/Users/anton/.specwithcode/m4/evidence/persi-window-cpu/README.md`.
