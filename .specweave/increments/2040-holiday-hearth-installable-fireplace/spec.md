@@ -21,7 +21,7 @@ Out: copying the source's assets, wording or look; accounts, sign-in, analytics 
 - [ ] AC-03: An open page crosses midnight by itself: at 23:59:59 on December 31 it counts down, at 00:00:00 it shows the new year and fireworks with no reload.
 - [ ] AC-04: A tap on the hearth adds a log and the fire grows; left alone the fire burns down and the room dims; the state survives a reload. A tap on the mantel changes the lights. Sound is off until the viewer turns it on.
 - [ ] AC-05: A link with `to` and `from` names shows a personal greeting; the names are shown as plain text and capped in length.
-- [ ] AC-06: Works at phone and desktop sizes, honors reduced motion (no moving flame, snow or fireworks), and logs no console error and no request to another origin.
+- [ ] AC-06: Works at phone and desktop sizes, has a pause switch that stills the flame, snow and fireworks and is remembered, works the same with the system's Reduce motion on, and logs no console error and no request to another origin.
 - [ ] AC-07: Every asset is ours or licensed for this use, and `NOTICE.txt` in the app folder says where each came from.
 - [ ] AC-08: persi-site CI is green with the app in it, and the other pages are unchanged.
 - [ ] AC-09: Posts are live on the networks where the item fits, each opened after publishing with its link and media confirmed; skipped networks have a reason.
@@ -34,7 +34,7 @@ Out: copying the source's assets, wording or look; accounts, sign-in, analytics 
 4. Sound is synthesized in the browser (crackle, and music-box versions of public-domain carols), so there is no recording to license.
 5. PWA: `manifest.webmanifest` scoped to `/hearth/`, `sw.js` with a versioned precache, icons drawn as SVG and rasterized.
 6. persi-site: a rewrite so `/hearth/` serves the static file under `next start` and Vercel, a sitemap entry, and the existing site checks kept green. The site's CSP stays as it is: all files are same-origin.
-7. Checks: a Playwright script, headless, with the clock and time zone set, at phone and desktop sizes, reduced motion on and off; screenshots and a JSON result in `reports/`.
+7. Checks: a Playwright script, headless, with the clock and time zone set, at phone and desktop sizes, paused and playing, system reduced motion on; screenshots and a JSON result in `reports/`.
 8. Posts: a capture of the real app with its own synthesized sound; routing and accounts from the social-media-posting skill.
 
 Rejected: a Claude artifact of our own (needs a Claude account to keep, the thing Anton wants to beat); a native app (store review takes days); photoreal generated plates (closer to the source's look, and they raise the platforms' realistic-AI labelling question for a capture).
@@ -49,6 +49,9 @@ Risks: a production deploy of persi.dev carries whatever else is on `main`; gene
 - D-01 Install form: an installable web app at `persi.dev/hearth/` (Add to Home Screen on phones, Install on desktop Chrome and Edge, Add to Dock in Safari).
 - D-02 The season runs December 1 to January 14 (Old New Year); outside it the hearth still works and counts down to Christmas.
 - D-03 January 7 is named "Orthodox Christmas" with no country attached.
+- D-05 Motion follows the hearth's own pause switch, not the system's Reduce motion setting. persi.dev has a standing rule (December 12, 2026, `tests/motion-always.test.ts`) that nothing it serves reads that setting; the first draft did and failed that test.
+- D-06 Art: the two 2K plates from the first Higgsfield run are the draft. No further generation until Anton confirms the draft (his rule of December 25, 2026).
+- D-07 Posts wait for Anton's separate yes (same message); the launch order in the first brief no longer covers them.
 - D-04 Hosted inside persi-site instead of a new project, so there is no new domain, account or DNS record.
 ### Open
 - none
