@@ -29,28 +29,28 @@
   },
   "1.3.33": {
    "from": "2026-12-25T07:34:21Z",
-   "seconds": 5666,
-   "windowCpuSeconds": 644.96,
-   "serverCpuSeconds": 2011.38,
-   "turnsRunning": 13.8,
-   "eventsPerSecond": 4.89,
+   "seconds": 9183,
+   "windowCpuSeconds": 1038.08,
+   "serverCpuSeconds": 3039.23,
+   "turnsRunning": 15.1,
+   "eventsPerSecond": 5.11,
    "footprintMB": {
-    "window": 452,
+    "window": 491,
     "windowPeak": 721,
-    "server": 931,
-    "serverPeak": 3100,
+    "server": 979,
+    "serverPeak": 3133,
     "graphics": 273,
-    "main": 133
+    "main": 137
    },
-   "windowPercentOfACore": 11.4,
-   "serverPercentOfACore": 35.5,
+   "windowPercentOfACore": 11.3,
+   "serverPercentOfACore": 33.1,
    "percentPerRunningAgent": {
-    "window": 0.83,
-    "server": 2.57
+    "window": 0.75,
+    "server": 2.19
    },
    "msPerEvent": {
-    "window": 23,
-    "server": 73
+    "window": 22,
+    "server": 65
    }
   }
  },
@@ -61,7 +61,8 @@
    "busySeconds": 21.9,
    "stretchesOver50ms": 45,
    "stretchesOver200ms": 22,
-   "longestMs": 4600
+   "longestMs": 4600,
+   "processCpuSeconds": 32.6
   },
   {
    "version": "1.3.33",
@@ -70,7 +71,8 @@
    "busySeconds": 4.4,
    "stretchesOver50ms": 16,
    "stretchesOver200ms": 4,
-   "longestMs": 275
+   "longestMs": 275,
+   "processCpuSeconds": 7.4
   },
   {
    "version": "1.3.33",
@@ -79,7 +81,8 @@
    "busySeconds": 3.6,
    "stretchesOver50ms": 16,
    "stretchesOver200ms": 6,
-   "longestMs": 490
+   "longestMs": 490,
+   "processCpuSeconds": 5.6
   }
  ],
  "threadOpenServerMs": {
