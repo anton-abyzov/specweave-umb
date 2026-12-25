@@ -39,7 +39,7 @@ Idle | 18.3
 | JavaScript heap | 1.40 GB |
 | Process footprint | 2.2 GB, peak 3.6 GB; working set peak 4.57 GiB |
 
-The project had 4,815 threads, 2,563 of them not archived. Four runs were working.
+The project had 4,815 threads, 2,563 of them not archived. Three agents were working.
 
 ## Traffic to the window, 40 seconds
 

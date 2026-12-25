@@ -18,7 +18,7 @@ A live JavaScript profile of that running app (40 s, no restart) names the cause
 | Blocks of more than 200 ms | 22, together 18.4 s; the longest 4.6 s |
 | WebSocket traffic | 19.9 MB in 40 s, 17 MB of it whole provider-status lists; every pushed event arrives twice |
 
-Every small server event (about 1.3 a second) becomes one or more synchronous renders that recalculate everything for the project's 2,563 unarchived threads. All of it runs on one thread, so spare cores and memory do not help and a click waits for the block to end.
+Every small server event (about one a second) becomes one or more synchronous renders that recalculate everything for the project's 2,563 unarchived threads. All of it runs on one thread, so spare cores and memory do not help and a click waits for the block to end.
 
 ## Scope
 
@@ -46,7 +46,7 @@ In: the window's reaction to background updates (thread list, sidebar, coordinat
 7. No waiting under the database write lock: on December 24, 2026 the live server stood still from 23:50:07 to 01:03:16, because a transaction waited for a settings reload that itself waited for that transaction's lock.
 8. Give the server its turn on a busy Mac. macOS ranks a child process like every agent and build, so with 65 to 91 programs wanting 18 cores the live server was ready to run for 48.9 of 49.4 seconds and got 14.4 seconds of CPU. The window is ranked as an app and lost nothing. `nice` changes nothing on macOS 27.3; `taskpolicy -a` starts the server with an app's rank.
 9. Give agents the snapshot the background sweeps already keep. On the live 1.3.33, four coordinators that resumed together asked for the thread list and held the server for 8 seconds, because each call read all 5,663 threads, and the archived ones twice. A caller waits for one running read at most, however many writes land meanwhile.
-10. Let the window spend memory to save CPU. With the renders gone, V8's garbage collection was half of the live window's remaining work: V8 keeps the heap small, and a hidden window gets a mode that collects every 6 seconds on the window's own thread. Persi's windows now ask V8 for room: 32 MB for new objects and a heap that may double before a full collection.
+10. Let the window spend memory to save CPU. With the renders gone, V8's garbage collection was a third to a half of the live window's remaining work: V8 keeps the heap small, and a hidden window gets a mode that collects every 6 seconds on the window's own thread. Persi's windows now ask V8 for room: 32 MB for new objects and a heap that may double before a full collection.
 11. Use the time a click takes. A thread's messages are requested only after the click, and the window waits about 65 ms for them with nothing to do. A mouse button stays down for about that long, so the request starts on the press.
 12. Let the window rest while a running thread is open. A light that moved over the running tool's name asked the window's main thread for a new picture 120 times a second, for as long as the tool ran, and each step of the thread read the Markdown of all its replies again for the files menu. The light now moves on the graphics side in 30 steps, and each reply is read once.
 13. Draw a step once. One step of an agent reaches an open thread as two to four events within milliseconds, and each of them drew the conversation. They wait 16 ms for each other, and after a drawing the thread rests nine times as long as it took.
@@ -69,6 +69,7 @@ Risks: a cached value that misses an input shows a stale status. Every cache is 
 - D-05 The status of an open running thread shows its progress together with the lists, at most one second late → a new message, a question, an end or a stop still shows at once.
 - D-06 AC-06 is met only by an installed app that holds all 20 pull requests → 1.3.35 does, and it runs on M5 since December 25, 2026, 3:01 PM ET. It was measured in its first hour without a restart. The earlier readings of 1.3.33, with 7 of them, stay in the report.
 - D-07 AC-08 holds the former AC-09 word for word (its second sentence) → SpecWeave closes an increment with at most 8 criteria, and both are about a server that answers agents on a full Mac. Nothing was dropped. T-12 covers the first part, T-13 the second.
+- D-08 AC-04 is met with two known differences in mention links → a title that starts inside a word no longer hides the title after it, which is a repair, and Turkish and Greek letters whose lower case has another length can match differently. Statuses, groups, counts, attention and pull request chains gave the same answers in every comparison (`reports/results.md`, "The same answers as before").
 ### Open
 - none
 

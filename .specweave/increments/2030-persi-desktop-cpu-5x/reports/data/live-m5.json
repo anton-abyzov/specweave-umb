@@ -44,7 +44,7 @@
   "1.3.33": {
    "from": "2026-12-25T07:34:21Z",
    "seconds": 44764,
-   "window": "covered until about 1 PM ET, then in view for part of two hours",
+   "window": "in view for the first minutes, then covered until about 1 PM ET except for a few minutes, then in view for part of two hours",
    "turnsRunning": 14.1,
    "eventsPerSecond": 4.24,
    "footprintMB": {
@@ -84,7 +84,7 @@
    "parts": [
     {
      "timeET": "2:34 to 8:20 AM",
-     "view": "covered",
+     "view": "covered, the first minutes in view",
      "turnsRunning": 14.5,
      "eventsPerSecond": 4.44,
      "percentOfACore": {
@@ -138,9 +138,19 @@
     "serverPeak": 3139,
     "graphics": 1143,
     "main": 165,
-    "note": "read after 58 minutes; the server swings, see serverWorkingSetMB and serverMemoryMB",
-    "serverAfter84Minutes": 2018,
-    "windowAfter84Minutes": 702
+    "note": "read after 58 minutes, the peaks until then; the server swings, see serverWorkingSetMB and serverMemoryMB",
+    "graphicsPeak": 1622,
+    "after84Minutes": {
+     "window": 702,
+     "server": 2018
+    },
+    "after2Hours": {
+     "window": 681,
+     "server": 952,
+     "graphics": 829,
+     "main": 153,
+     "serverPeak": 3146
+    }
    },
    "windowCpuSeconds": 783.71,
    "serverCpuSeconds": 2061.37,
@@ -176,6 +186,19 @@
      "window": 1140.02
     },
     "shareOfOneCorePercent": 87.7
+   },
+   "after2Hours": {
+    "seconds": 7177,
+    "cpuSeconds": {
+     "main": 95.06,
+     "graphics": 216.53,
+     "server": 4000.92,
+     "window": 1344.11
+    },
+    "shareOfOneCorePercent": 78.8,
+    "turnsRunning": 15.9,
+    "eventsPerSecond": 6.76,
+    "serverStoodStillOver10s": 0
    }
   }
  },
@@ -292,8 +315,8 @@
  "windowWorkingSetMBMinutes10to90": {
   "1.3.29": 1748,
   "1.3.33": 557,
-  "1.3.35": 1116,
-  "note": "1.3.35: minutes 10 to 58. Its heap may grow further before a collection (#2055)."
+  "1.3.35": 1176,
+  "note": "Medians of the app's own readings. The window of 1.3.33 was covered in those minutes, the one of 1.3.35 in view. The heap of 1.3.35 may grow further before a collection (#2055)."
  },
  "trafficToTheWindow40s": {
   "1.3.29": {
@@ -349,7 +372,11 @@
    "fullCollectionsMs": 161,
    "smallCollections": 1007,
    "smallCollectionsMs": 1757,
-   "note": "From gc entries and process.memoryUsage() in the running server."
+   "note": "From gc entries and process.memoryUsage() in the running server.",
+   "javascriptHeapUsedAtMinute84": [
+    1769,
+    1911
+   ]
   }
  },
  "windowHeapMB": {
@@ -724,6 +751,32 @@
     "over5sPercent": 0.9,
     "togetherMinutes": 4.6
    }
+  },
+  "with starts of workers and threads, machine lists and memory lists": {
+   "1.3.29": {
+    "calls": 1577,
+    "median": 0.93,
+    "p90": 12.96,
+    "longest": 439.6,
+    "over5s": 325,
+    "over5sPercent": 20.6
+   },
+   "1.3.33": {
+    "calls": 1311,
+    "median": 0.46,
+    "p90": 19.25,
+    "longest": 1595.8,
+    "over5s": 298,
+    "over5sPercent": 22.7
+   },
+   "1.3.35": {
+    "calls": 490,
+    "median": 0.11,
+    "p90": 1.23,
+    "longest": 141.8,
+    "over5s": 8,
+    "over5sPercent": 1.6
+   }
   }
  },
  "coresOver45s": {
@@ -755,10 +808,44 @@
    ]
   },
   "1.3.35": {
-   "3:16 to 4:25 PM ET, minutes 15 to 84": [
+   "3:16 to 5:03 PM ET, minutes 15 to 121": [
     1427,
-    3374
+    3490
    ]
   }
+ },
+ "windowWorkingSetMBPerHalfHour": {
+  "what": "Median of the readings ps gave about every 2 minutes; MB = 1,048,576 bytes.",
+  "1.3.33, from this time ET": {
+   "04:30": 540,
+   "05:00": 539,
+   "05:30": 568,
+   "06:00": 590,
+   "06:30": 618,
+   "07:00": 633,
+   "07:30": 657,
+   "08:00": 669,
+   "08:30": 690,
+   "09:00": 698,
+   "09:30": 722,
+   "10:00": 714,
+   "10:30": 968,
+   "11:00": 900,
+   "11:30": 905,
+   "12:00": 943,
+   "12:30": 951,
+   "13:00": 1159,
+   "13:30": 1439,
+   "14:00": 1067,
+   "14:30": 1113
+  },
+  "1.3.33, highest reading": 1622,
+  "1.3.35, minutes since its start": {
+   "0 to 30": 1023,
+   "30 to 60": 1157,
+   "60 to 90": 1173,
+   "90 to 120": 1195
+  },
+  "1.3.35, highest reading": 1403
  }
 }
