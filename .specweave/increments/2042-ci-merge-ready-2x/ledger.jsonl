@@ -5,3 +5,5 @@
 {"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-25T20:26:30.492Z","evidence":"Baselines for 3 repositories in reports/ci-2x-report.md (Persi 842 s, specweave 203 s, vskill-platform 402 s)\nHEAD 27bd11073","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-25T20:26:31.637Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-25T20:26:31.639Z","evidence":"persi#2074 merged a8a86ce01d; run 51841510944 green; server 1,896 files / 25,504 tests and web 1,685 / 18,319 unchanged\nHEAD 27bd11073","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-25T20:26:32.768Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-25T20:26:32.772Z","evidence":"vskill-platform#259 merged 68e21ed0b7; unit tests 472 s to 364 s, 876 files / 10,641 tests unchanged; specweave measured and left unchanged (median 203 s)\nHEAD 27bd11073","model":"claude-fable-5-2[1m]"}
