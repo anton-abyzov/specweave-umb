@@ -33,7 +33,7 @@ Out: offering Fast on Opus 5.6 (Anthropic does not); a `fastMode` descriptor of 
 
 1. `packages/shared/src/claudeFastMode.ts`: `claudeFastElsewhere(provider, model)` returns the names of the provider's other models that carry a `fastMode` descriptor, or `undefined` when the provider is not `claudeAgent`, the model itself offers Fast, or no model does. `CLAUDE_FAST_MODE_DESCRIPTION` gains the usage-credits step.
 2. `apps/web/src/components/chat/ClaudeFastAvailability.tsx`: `ClaudeFastUnavailableSection`, shaped like `CodexUnavailableSpeedSection`: a heading, one disabled "Not available on this model" row, the reason and the fix.
-3. `TraitsPicker.tsx` renders it for `claudeAgent` when there is no Fast descriptor, and counts it in `hasAnyControls` so the menu opens for a model with no other option.
+3. `TraitsPicker.tsx` renders it for `claudeAgent` when there is no Fast descriptor. It is not counted in `hasAnyControls`: a model with no option at all (a dated Haiku id) keeps having no menu, because the trigger has nothing to show.
 4. Phrase files get the new strings in the eight languages.
 
 2006's AC-01 still holds: the row informs and does not offer.
