@@ -53,6 +53,8 @@ Risks: a production deploy of persi.dev carries whatever else is on `main`; gene
 - D-06 Art: the two 2K plates from the first Higgsfield run are the draft. No further generation until Anton confirms the draft (his rule of December 25, 2026).
 - D-07 Posts wait for Anton's separate yes (same message); the launch order in the first brief no longer covers them.
 - D-04 Hosted inside persi-site instead of a new project, so there is no new domain, account or DNS record.
+- D-06 Anton, December 25, 2026: keep the two 2K room plates as final (no more credits) and post with the drafted copy and the real-app capture. Posts say the app installs on phone, Mac or Windows. X, Threads and YouTube Shorts went out the same day; the rest are spread to December 28.
+
 ### Open
 - none
 
