@@ -1,16 +1,19 @@
 {
-  "id": "2042-persi-coordinator-unused-views",
+  "id": "2051-persi-coordinator-unused-views",
   "uuid": "fd514bde-14b9-4101-aa6a-2b09c61860f9",
   "status": "active",
   "type": "refactor",
   "priority": "P1",
   "created": "2026-12-25T18:36:57.607Z",
-  "updated": "2026-12-25T18:44:15.812Z",
-  "lastActivity": "2026-12-25T18:44:15.812Z",
+  "updated": "2026-12-25T19:03:25.133Z",
+  "lastActivity": "2026-12-25T19:03:25.133Z",
   "title": "Slop audit of the whole codebase",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
+  ],
+  "previousIds": [
+    "2042-persi-coordinator-unused-views"
   ]
 }
