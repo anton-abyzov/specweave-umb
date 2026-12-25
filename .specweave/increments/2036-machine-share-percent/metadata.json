@@ -8,5 +8,6 @@
   "updated": "2026-12-25T06:11:56.324Z",
   "lastActivity": "2026-12-25T06:11:56.324Z",
   "title": "Machine resources: show each row's share of the machine in percent",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
