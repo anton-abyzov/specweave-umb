@@ -1,12 +1,15 @@
 {
   "id": "2052-crawler-intake-cap",
   "uuid": "644a0042-ba18-4f88-80d8-70c6b19a5b7c",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-25T19:59:03.777Z",
-  "updated": "2026-12-25T19:59:03.777Z",
-  "lastActivity": "2026-12-25T19:59:03.777Z",
+  "updated": "2026-12-25T21:12:12.892Z",
+  "lastActivity": "2026-12-25T21:12:12.892Z",
   "title": "Cap new crawler rows",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/vskill-platform"
+  ]
 }

@@ -1,0 +1,9 @@
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-25T20:08:33.164Z","note":"review by gemini-4-neon (google) at a13dd5d52899: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-25T21:02:12.539Z","note":"review by gemini-4-neon (google) at 2f980c8733f4: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-25T21:08:06.660Z","note":"review by gemini-4-neon (google) at 120e98c23928: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-25T21:12:07.745Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-1[1m]"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-25T21:12:07.747Z","note":"session 5e3e3d22-59ef-4c07-b2ab-2c39ff53f730","model":"claude-fable-5-1[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T21:12:07.748Z","model":"claude-fable-5-1[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T21:12:09.601Z","evidence":"vskill-platform PR 260 merged as f30faf6b; vitest 720 passed in the checks copy at 8bfbebdc plus CI green at 120e98c2 (4 shards, e2e, crawler Node 20/22); reviews r1-r3 (Gemini 4 Neon), r3 ship\nHEAD aeafce465a","link":"https://github.com/anton-abyzov/vskill-platform/pull/260","model":"claude-fable-5-1[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T21:12:11.169Z","model":"claude-fable-5-1[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T21:12:12.892Z","evidence":"route.skillmd-check.test.ts: person and CI submissions never call intake-cap; passes in PR 260 CI at 120e98c2\nHEAD aeafce465a","link":"https://github.com/anton-abyzov/vskill-platform/pull/260","model":"claude-fable-5-1[1m]"}
