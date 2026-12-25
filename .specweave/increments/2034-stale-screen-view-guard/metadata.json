@@ -1,0 +1,12 @@
+{
+  "id": "2034-stale-screen-view-guard",
+  "uuid": "679497a2-69f9-423e-8401-5487e40d723a",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-25T03:52:55.680Z",
+  "updated": "2026-12-25T03:52:55.680Z",
+  "lastActivity": "2026-12-25T03:52:55.680Z",
+  "title": "Jarvis starts while another machine's screen was viewed",
+  "project": "specweave-umb"
+}
