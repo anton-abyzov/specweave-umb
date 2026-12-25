@@ -8,7 +8,11 @@ Running thread open, 1.3.29 | 784
 Running thread open, now | 121
 ```
 
-For the same recorded work the window now uses 6.5 times less CPU, both on the project page and with a running thread open. Its main thread, which every click waits for, uses 8.4 and 7.0 times less. The goal was at least 5 times. These figures come from a test in headless Chromium, with both builds running side by side. The installed app is measured further down. On December 25, 2026 it is still 1.3.33, with 7 of the 20 pull requests.
+For the same recorded work the window now uses 6.5 times less CPU, both on the project page and with a running thread open. Its main thread, which every click waits for, uses 8.4 and 7.0 times less. The goal was at least 5 times, and the window meets it.
+
+All of Persi together, with the server, uses 3.2 to 3.7 times less. That misses 5 times: the server went down only 1.9 times and is now the larger part.
+
+These figures come from a test in headless Chromium, with both builds running side by side. The app on M5 has all 20 pull requests since December 25, 2026, 3:01 PM ET, as version 1.3.35. In its first hour it used 0.86 of a core with 16 agents running. 1.3.29 used 1.21 with 7. That is 1.4 times less CPU in real use, for 2.4 times as many agents.
 
 ## The same recorded work on both builds
 
@@ -28,6 +32,18 @@ A benchmark replays one recorded event stream on 5,122 threads. It ran both buil
 | Provider status part of that traffic | 24 MB a minute | 0.03 MB | 940 times less |
 
 The five pairs agree: 6.4 to 6.9 times for the whole process, 8.3 to 9.0 for the main thread. Two more pairs with all 20 pull requests gave 6.8 and 7.0 times for the whole process.
+
+### All of Persi together
+
+The window is the part this work was about. These rows add the server, and then the browser and graphics processes, which the first five pairs did not record.
+
+| ms of CPU per second | 1.3.29 | Now | Change |
+|---|---|---|---|
+| Project page: window and server (5 pairs) | 601 | 189 | 3.2 times less |
+| Project page: with browser and graphics (2 pairs) | 677 | 194 | 3.5 times less |
+| Running thread open: with browser and graphics (3 pairs) | 1,514 | 404 | 3.7 times less |
+
+On the project page the server was 41% of the total and is 71% now.
 
 ### More agents at work
 
@@ -83,35 +99,93 @@ The times count from letting go of the mouse button until the content shows. Eve
 | Longest block while switching threads, median run | 377 ms | 290 ms | 1.3 times shorter |
 | Longest block while switching projects, median run | 380 ms | 130 ms | 2.9 times shorter |
 
+### Switching between threads with real content
+
+The threads of the test have 90 steps each. Real ones are heavier: half of 276 recent threads on M5 have more than 147 steps, and a tenth more than 1,372. So twelve threads of the test got the content of real ones, 123 to 1,421 steps each. Three pairs, 36 opens in each build.
+
+| | 1.3.29 | Now | Change |
+|---|---|---|---|
+| Opening a thread, median | 669 ms | 239 ms | **2.8 times faster** |
+| Opening a thread, slowest 5% | 1,261 ms | 429 ms | 2.9 times faster |
+| Going back to the list, median | 432 ms | 137 ms | 3.1 times faster |
+| Whole window process while switching | 801 ms per second | 213 | 3.8 times less |
+| Its main thread | 630 ms per second | 141 | 4.5 times less |
+| Longest block, median run | 754 ms | 326 ms | 2.3 times shorter |
+
 ## The installed app, real work
 
-Measured while it ran on M5, without a restart. This is real use, so the work differs: 1.3.33 had more than twice as many agents running. 1.3.33 holds 7 of the 20 pull requests.
+Measured while it ran on M5, without a restart. This is real use, so the work differs from version to version.
 
-| | 1.3.29 | 1.3.33 | Change |
+| | 1.3.29 | 1.3.33 | 1.3.35 |
 |---|---|---|---|
-| Measured for | 16.5 hours | 5.8 hours | |
-| Agents running at a time | 6.6 | 14.5 | 2.2 times more work |
-| Window, share of one core | 69% | 10.0% | 6.9 times less |
-| Server, share of one core | 46% | 33.1% | 1.4 times less |
-| Traffic to the window in 40 seconds | 20.3 MB | 6.6 MB | 3.1 times less |
-| Connections for that traffic | 12 | 5 | |
+| Pull requests of this work in it | none | 7 | all 20 |
+| Measured for | 16.5 hours | 12.4 hours | 1 hour |
+| Agents running at a time | 6.6 | 14.1 | 16.1 |
+| Updates the server stored, per second | 2.3 | 4.2 | 6.6 |
+| Window, share of one core | 69% | 13% | 22% |
+| Server, share of one core | 46% | 35% | 58% |
+| Graphics and main process | 6% | 2% | 6% |
+| **All of Persi, share of one core** | **121%** | **50%** | **86%** |
+| The same for each running agent | 18.4% | 3.6% | 5.4% |
+| The same for each stored update | 525 ms | 119 ms | 130 ms |
 
-Divided by the number of running agents, window and server together went from 17.5% to 3.0% of a core. That figure flatters 1.3.33. Part of the work does not grow with the number of agents. It ran from 2:34 to 8:20 AM ET, and its window was hidden or covered nearly all that time: the graphics process used 6 seconds of CPU in 7 hours. 1.3.29 covers a night and a working day. The next section compares both with the window in view: 4.4 times less CPU, with more than twice as many agents.
+All of Persi uses 1.4 times less CPU on 1.3.35 than on 1.3.29, with 2.4 times as many agents and 2.9 times as many updates. For each running agent that is 3.4 times less, for each update 4.0 times less. This fits the test. The window alone uses 3.1 times less, and 7.6 times less for each agent.
 
-Of the 6.6 MB, 5.7 MB came from one machine. m1 still runs 1.3.31 and resends its whole provider list, 1.4 MB each time. The fix is in 1.3.32 and later, so this ends when m1 updates.
+The server uses more of a core than on 1.3.29, because it stores more: one update costs it 88 ms of CPU now and cost 199 ms.
+
+1.3.33 looks better than 1.3.35 here, but its window was covered until about 1 PM, and macOS does not draw a covered window. The window of 1.3.35 was in view for its whole hour, and the start of the app is part of that hour. While 1.3.33 was in view (1:00 to 2:02 PM, 18.6 agents, 4.7 updates a second), its window used 27.5% of a core and its graphics process 12.1%. On 1.3.35 it is 22.2% and 4.0%, with 6.6 updates a second.
+
+| In 40 seconds | 1.3.29 | 1.3.33 | 1.3.35 |
+|---|---|---|---|
+| Traffic to the window | 20.3 MB | 6.6 MB | 14.0 MB |
+| Provider lists in it | 17 MB | 5.7 MB | 7.5 MB |
+| Connections | 12 | 5 | 5 |
+
+The provider lists of 1.3.33 and 1.3.35 came from one machine. m1 still runs 1.3.31 and resends its whole list, 1.4 to 1.5 MB each time. The fix is in 1.3.32 and later, so this ends when m1 updates. Two threads were opened during the last reading, 2.7 MB together.
+
+## How long agents wait for Persi
+
+```chart
+bars | Calls to Persi's own tools that took over 5 seconds | %
+1.3.29 | 17.4
+1.3.33 | 21.4
+1.3.35 | 0.9
+```
+
+Agents read, message and search each other's threads through the server. While a call runs, the agent usually waits. The app's database records when each call starts and ends. These are all such calls about this Mac: 1,429 on 1.3.29, 1,179 on 1.3.33 and 469 in the first hour of 1.3.35.
+
+| Seconds, half of the calls under / 90% under | 1.3.29 | 1.3.33 | 1.3.35 |
+|---|---|---|---|
+| List the threads | 9.2 / 46 | 7.8 / 50 | 0.05 / 1.4 |
+| Send a message to a thread | 1.4 / 129 | 0.8 / 24 | 0.35 / 1.1 |
+| Read a thread | 0.7 / 4.9 | 0.1 / 6.4 | 0.1 / 0.3 |
+| Search the threads | 1.7 / 9.8 | 5.7 / 20 | 2.2 / 4.8 |
+| Search the project's knowledge | 0.5 / 3.5 | 0.8 / 10 | 0.1 / 0.9 |
+| **All eight kinds of calls** | **0.8 / 9.9** | **0.35 / 17** | **0.1 / 0.9** |
+
+The Mac was busy in that hour too. From 3:45 to 4:01 PM ET the load average reached 87 on 18 cores, and none of 77 calls took over 5 seconds.
+
+The server stood still for over 10 seconds 6 times in the 23 hours of 1.3.29, 17 times in the 12 hours of 1.3.33, and not once in the first hour of 1.3.35. All 17 fell between 1:08 and 2:17 PM ET on December 25, 2026, while the load average was 45 to 146. 1.3.33 still ranks its server like any agent and reads every thread for each list. #2047, #2048 and #2052 change that. Both reasons fit, but no single one of the 17 was traced to its cause.
 
 ## How long the window stands still
 
-A click or a key waits until the window's main thread is free. Each capture is 40 seconds of the live window. 4 agents were running in the first one and about 14 in the others.
+A click or a key waits until the window's main thread is free. Each capture is 40 seconds of the live window.
 
-| | 1.3.29 | 1.3.33, visible | 1.3.33, hidden |
-|---|---|---|---|
-| Whole window process, CPU time | 32.6 s | 7.4 s | 5.6 s |
-| Main thread busy | 21.9 s | 4.4 s | 3.6 s |
-| Stretches over 200 ms | 22 | 4 | 6 |
-| Longest stretch | 4,600 ms | 275 ms | 490 ms |
+| | 1.3.29, in view | 1.3.33, in view | 1.3.33, hidden | 1.3.35, in view | 1.3.35, threads opened |
+|---|---|---|---|---|---|
+| Agents running | 3 | 5 | 14 | 16 | 22 |
+| Updates the server stored meanwhile | 28 | 48 | 69 | 517 | 354 |
+| Whole window process, CPU time | 32.6 s | 7.4 s | 5.6 s | 8.5 s | 17.2 s |
+| Main thread busy | 21.9 s | 4.4 s | 3.6 s | 5.1 s | 12.2 s |
+| Garbage collection in it | 1.3 s | 1.6 s | 1.9 s | 0.5 s | 0.4 s |
+| Stretches over 200 ms | 22 | 4 | 6 | 2 | 4 |
+| Longest stretch | 4,600 ms | 275 ms | 490 ms | 443 ms | 2,264 ms |
 
-About two thirds of the time in the 10 stretches over 200 ms left on 1.3.33 is garbage collection. #2037 and #2055 are aimed at that.
+The first and the fourth capture compare best: both in view, no thread opened. The main thread was busy 4.3 times less, with 5 times as many agents and 18 times as many updates.
+
+Garbage collection was two thirds of the long stretches left on 1.3.33. #2037 and #2055 were aimed at that. On 1.3.35 it takes a fifth to a third of the time it took there.
+
+The last capture shows what is left. Two busy threads were opened in it, while the load average was 58 to 87. Each open kept the window working for 2.8 and 2.3 seconds: about 25 drawings in a row, each followed by a measurement of the page. The 1.3.29 capture holds no such open, so there is no value from before. The test with real content has 326 ms as its longest block, so it does not show this case.
 
 ## What was wrong
 
@@ -168,40 +242,48 @@ bars | Memory of the installed app | GB
 1.3.29 server | 1.4
 1.3.33 window | 0.57
 1.3.33 server | 1.2
+1.3.35 window | 0.79
+1.3.35 server | 1.0
 ```
 
-These are the footprints after 16.5 and after 5.7 hours. At the same age (minutes 10 to 90) the window's working set was 1,748 MB on 1.3.29 and 557 MB on 1.3.33.
+These are the footprints after 16.5, 5.7 and 1.0 hours. In minutes 10 to 90 the window's working set was 1,748 MB on 1.3.29, 557 MB on 1.3.33 and 1,116 MB on 1.3.35, where the reading ends at minute 58. The window of 1.3.35 may use more on purpose: #2055 lets its memory double before V8 cleans up, which is why garbage collection takes less time. In its first hour it moved between 0.9 and 1.4 GB without a trend.
 
-The server does not grow: over the 50 minutes before 5:42 AM ET on December 25, 2026 it stayed between 1.1 and 1.3 GB of working set. JavaScript data takes 511 MB of that.
+The server of 1.3.33 does not grow: over the 50 minutes before 5:42 AM ET on December 25, 2026 it stayed between 1.1 and 1.3 GB of working set. JavaScript data takes 511 MB of that.
 
-The window of 1.3.33 still grows, by about 40 MB an hour: 539 MB of working set at 4:52 AM, 668 MB at 8:16 AM and 716 MB at 9:47 AM ET. An open running thread keeps its old renders there. #2037 ends that and is in 1.3.34. In the test at ten times the activity the window of 1.3.33 held 152 MB of JavaScript data after 90 seconds and 225 MB after 240 seconds. The finished one held 131 MB and 135 MB.
+The window of 1.3.33 still grew, by about 40 MB an hour: 539 MB of working set at 4:52 AM, 668 MB at 8:16 AM and 716 MB at 9:47 AM ET. An open running thread kept its old renders there. #2037 ends that. In the test at ten times the activity the window of 1.3.33 held 152 MB of JavaScript data after 90 seconds and 225 MB after 240 seconds. The finished one held 131 MB and 135 MB.
 
 ## What fills the Mac now
 
 ```chart
-stack | The Mac's 18 cores on December 25, 2026, 5:26 AM ET | cores
-Agents' own programs | 12.8
-Programs gone within a second | 3.1
-Other apps | 0.9
-macOS | 0.6
-Persi itself | 0.3
-Idle | 0.3
+stack | The Mac's 18 cores on December 25, 2026, 3:28 PM ET | cores
+Agents' own programs | 6.01
+Programs gone within a second | 1.2
+macOS | 0.83
+Persi itself | 0.7
+Other apps | 0.23
+Idle | 9.03
 ```
 
-Persi itself was about 1.2 of the 18 cores on 1.3.29. It is 0.3 now, with more agents running. The rest is what the agents start: test browsers (2.7 cores), `ffmpeg` (2.6), Python, Unreal Editor, Blender, `node` and test runs. Persi treats 12 agents at a time as full for this Mac, but only as advice when it places new work. 18 were running.
+Persi itself used 0.7 of the 18 cores in these 45 seconds, and 0.86 on average in the first hour of 1.3.35. On 1.3.29 it was 1.21, with fewer than half as many agents. The rest is what the agents start: Python, `node`, Blender, test browsers.
+
+The Mac was half idle then. It is not always: at 5:26 AM ET the agents' own programs took 12.8 cores and 0.3 were idle. Persi treats 12 agents at a time as full for this Mac, but only as advice when it places new work. 10 to 22 were running on December 25.
 
 ## What stayed under 5 times
 
-- **Switching threads:** 3.3 times less CPU, and a thread opens 4.0 times faster. Opening one is real work: its messages must be loaded and drawn, and that is spread over many components. Since #2059 the window draws a thread once instead of twice, so the time is shorter, but that one drawing is the longest block left: 290 ms in the median run, 311 ms in the worst.
+- **All of Persi together:** 3.2 to 3.7 times less in the test.
+- **The server:** 1.9 times less in the test. It is now the larger part of Persi's CPU. Its largest cost before, agents' thread lists, is not part of the test and went down 68 times. In three 40-second profiles of 1.3.35, database calls took 21 to 34% of its working time and garbage collection 3 to 11%. It also starts about 480 short programs a minute.
+- **Opening a busy thread in the app:** 2.3 and 2.8 seconds of work for the window in the two opens that were captured. This is the longest wait left.
+- **Switching threads:** 3.3 times less CPU, and a thread opens 4.0 times faster. With real content it is 3.8 times less, and 2.8 times faster. Opening one is real work: its messages must be loaded and drawn, and that is spread over many components. Since #2059 the window draws a thread once instead of twice, so the time is shorter, but that one drawing is the longest block left: 290 ms in the median run, 311 ms in the worst.
 - **An open thread whose agent makes ten steps a second:** 4.5 times less for the window, 4.5 for its main thread. The new window also handled 2.4 times as many updates there. About a third of what is left is the browser's own work (layout, styles, painting), another third is React building the new lines.
 - **The browser and graphics processes with a running thread open:** 3.5 times less. The conversation follows the agent by scrolling, and a moving picture has to be drawn.
-- **The server:** 1.9 times less in the benchmark. Its largest live cost, agents' thread lists, is not part of the benchmark and went down 68 times.
 
 ## How it was measured
 
 - **Benchmark:** `reports/data/window-benchmark-final-main.json`, `window-benchmark-busy.json` and `window-benchmark-projects.json`. With a running thread open: `window-benchmark-open.json` and `window-benchmark-open-busy.json`. The project page with all 20 pull requests: `window-benchmark-finished.json` and `window-benchmark-finished-busy.json`. The test browser draws without a graphics card, so its graphics figures compare the two builds. They are not what the graphics process costs in the app. The page of these runs was built from `752017ed9e`. The commit after it changed tests and one line of a hook. Both builds run at the same time on the same seeded data, so other work on the Mac slows both alike. Both servers get an app's rank there. Without it, the server of 1.3.29 stood still for up to 20 seconds on the full Mac, and its window received only 13% and 38% of the updates in two runs. Earlier comparisons in the same folder: `window-benchmark-main.json` (3.3 times, before the heap settings), `window-benchmark-final.json` (4.6 times, before #2057) and `window-benchmark-t15.json` (6.6 times, before #2059).
 - **The same page on screen:** after a run with a thread open, the last pictures of both builds are identical to the pixel in two of three pairs. In the third only the text of a notification differs. When a turn ends, the conversation stood at its end within 0.7 seconds in all six runs that looked at it.
-- **Installed app:** CPU time from `ps`, a JavaScript profile of the running window, and the running turns and events from the app's own database. Figures: `reports/data/live-m5.json`.
+- **Threads with real content:** `reports/data/window-benchmark-real-threads.json`. The content stayed on M5 and was deleted after the test.
+- **The list keeps its place:** both builds were scrolled to four places, opened a thread there and went back. Both then show the row that was left, in the middle and with the focus.
+- **Installed app:** CPU time from `ps`, a JavaScript profile of the running window, and the running agents and stored updates from the app's own database. The waits of agents are the start and end times in the same database. Figures: `reports/data/live-m5.json`. An earlier version of this page said that the server of 1.3.33 never stood still. That covered its first 1.6 hours only.
 - **Server:** `reports/data/server-rank-load-61.json`, `server-rank-load-17.json`, `thread-list-cost.json` and `signed-app-start-check.json`.
 - **The Mac's cores:** 45 seconds, looking at all programs once a second and following each one back to what started it.
 - **Before state:** `reports/before.md`.

@@ -1,5 +1,5 @@
 {
- "what": "The app Anton uses on M5, measured while it ran. CPU seconds come from ps, turns and events from the app's own database for the same period.",
+ "what": "The app Anton uses on M5, measured while it ran, without a restart. CPU seconds come from ps, running agents and stored updates from the app's own database for the same period. 1.3.29 holds none of the 20 pull requests of this increment, 1.3.33 holds 7, 1.3.35 holds all.",
  "readings": {
   "1.3.29": {
    "from": "2026-12-24T04:30:00Z",
@@ -16,24 +16,37 @@
     "graphics": 819,
     "main": 176
    },
-   "windowPercentOfACore": 69.3,
-   "serverPercentOfACore": 46.0,
    "percentPerRunningAgent": {
     "window": 10.5,
-    "server": 6.97
+    "server": 6.96,
+    "graphics": 0.66,
+    "main": 0.24,
+    "together": 18.36
    },
-   "msPerEvent": {
+   "window": "a night and a working day, in view for part of it",
+   "graphicsCpuSeconds": 2580,
+   "mainCpuSeconds": 936,
+   "percentOfACore": {
+    "window": 69.3,
+    "server": 46.0,
+    "graphics": 4.3,
+    "main": 1.6,
+    "together": 121.2
+   },
+   "cpuMsPerStoredUpdate": {
     "window": 300,
-    "server": 199
+    "server": 199,
+    "graphics": 19,
+    "main": 7,
+    "together": 525
    }
   },
   "1.3.33": {
    "from": "2026-12-25T07:34:21Z",
-   "seconds": 20743,
-   "windowCpuSeconds": 2070.74,
-   "serverCpuSeconds": 6864.15,
-   "turnsRunning": 14.5,
-   "eventsPerSecond": 4.54,
+   "seconds": 44764,
+   "window": "covered until about 1 PM ET, then in view for part of two hours",
+   "turnsRunning": 14.1,
+   "eventsPerSecond": 4.24,
    "footprintMB": {
     "window": 572,
     "windowPeak": 721,
@@ -43,15 +56,114 @@
     "main": 137,
     "note": "window and server read after 5.7 hours, the peaks after 2.6 hours"
    },
-   "windowPercentOfACore": 10.0,
-   "serverPercentOfACore": 33.1,
-   "percentPerRunningAgent": {
-    "window": 0.69,
-    "server": 2.28
+   "windowCpuSeconds": 5972.35,
+   "serverCpuSeconds": 15823.98,
+   "graphicsCpuSeconds": 579.54,
+   "mainCpuSeconds": 222.19,
+   "percentOfACore": {
+    "window": 13.3,
+    "server": 35.3,
+    "graphics": 1.3,
+    "main": 0.5,
+    "together": 50.5
    },
-   "msPerEvent": {
-    "window": 22,
-    "server": 73
+   "percentPerRunningAgent": {
+    "window": 0.95,
+    "server": 2.51,
+    "graphics": 0.09,
+    "main": 0.04,
+    "together": 3.58
+   },
+   "cpuMsPerStoredUpdate": {
+    "window": 31,
+    "server": 83,
+    "graphics": 3,
+    "main": 1,
+    "together": 119
+   },
+   "parts": [
+    {
+     "timeET": "2:34 to 8:20 AM",
+     "view": "covered",
+     "turnsRunning": 14.5,
+     "eventsPerSecond": 4.44,
+     "percentOfACore": {
+      "window": 10.0,
+      "server": 33.1,
+      "graphics": 0.0,
+      "main": 0.4
+     }
+    },
+    {
+     "timeET": "8:20 AM to 1:00 PM",
+     "view": "covered, a few minutes in view",
+     "note": "two parts of the log: 2.04 h with 10.0 agents (window 8.2, server 28.0) and 2.64 h with 14.0 agents (window 16.5, server 44.5)"
+    },
+    {
+     "timeET": "1:00 to 2:02 PM",
+     "view": "in view",
+     "turnsRunning": 18.6,
+     "eventsPerSecond": 4.69,
+     "percentOfACore": {
+      "window": 27.5,
+      "server": 34.4,
+      "graphics": 12.1,
+      "main": 1.1
+     }
+    },
+    {
+     "timeET": "2:02 to 3:00 PM",
+     "view": "in view for part of it",
+     "turnsRunning": 16.2,
+     "eventsPerSecond": 4.13,
+     "percentOfACore": {
+      "window": 20.5,
+      "server": 40.3,
+      "graphics": 2.5,
+      "main": 0.9
+     }
+    }
+   ]
+  },
+  "1.3.35": {
+   "from": "2026-12-25T20:01:47Z",
+   "seconds": 3524,
+   "window": "in view for most of the hour; the start of the app is included",
+   "turnsRunning": 16.1,
+   "eventsPerSecond": 6.64,
+   "footprintMB": {
+    "window": 787,
+    "windowPeak": 1136,
+    "server": 996,
+    "serverPeak": 3139,
+    "graphics": 1143,
+    "main": 165,
+    "note": "read after 58 minutes"
+   },
+   "windowCpuSeconds": 783.71,
+   "serverCpuSeconds": 2061.37,
+   "graphicsCpuSeconds": 139.95,
+   "mainCpuSeconds": 59.71,
+   "percentOfACore": {
+    "window": 22.2,
+    "server": 58.5,
+    "graphics": 4.0,
+    "main": 1.7,
+    "together": 86.4
+   },
+   "percentPerRunningAgent": {
+    "window": 1.38,
+    "server": 3.63,
+    "graphics": 0.25,
+    "main": 0.11,
+    "together": 5.37
+   },
+   "cpuMsPerStoredUpdate": {
+    "window": 33,
+    "server": 88,
+    "graphics": 6,
+    "main": 3,
+    "together": 130
    }
   }
  },
@@ -63,7 +175,11 @@
    "stretchesOver50ms": 45,
    "stretchesOver200ms": 22,
    "longestMs": 4600,
-   "processCpuSeconds": 32.6
+   "processCpuSeconds": 32.6,
+   "window": "in view",
+   "agentsRunning": 3,
+   "updatesStoredMeanwhile": 28,
+   "garbageCollectionSeconds": 1.32
   },
   {
    "version": "1.3.33",
@@ -73,7 +189,10 @@
    "stretchesOver50ms": 16,
    "stretchesOver200ms": 4,
    "longestMs": 275,
-   "processCpuSeconds": 7.4
+   "processCpuSeconds": 7.4,
+   "agentsRunning": 5,
+   "updatesStoredMeanwhile": 48,
+   "garbageCollectionSeconds": 1.61
   },
   {
    "version": "1.3.33",
@@ -83,7 +202,39 @@
    "stretchesOver50ms": 16,
    "stretchesOver200ms": 6,
    "longestMs": 490,
-   "processCpuSeconds": 5.6
+   "processCpuSeconds": 5.6,
+   "agentsRunning": 14,
+   "updatesStoredMeanwhile": 69,
+   "garbageCollectionSeconds": 1.91
+  },
+  {
+   "version": "1.3.35",
+   "window": "in view, 16 minutes after start",
+   "at": "2026-12-25T20:18:00Z",
+   "seconds": 40.0,
+   "busySeconds": 5.1,
+   "stretchesOver50ms": 16,
+   "stretchesOver200ms": 2,
+   "longestMs": 443,
+   "processCpuSeconds": 8.5,
+   "agentsRunning": 16,
+   "updatesStoredMeanwhile": 517,
+   "garbageCollectionSeconds": 0.53
+  },
+  {
+   "version": "1.3.35",
+   "window": "in view while threads were being switched, 44 minutes after start, load average 58 to 87",
+   "at": "2026-12-25T20:46:00Z",
+   "seconds": 40.0,
+   "busySeconds": 12.2,
+   "stretchesOver50ms": 46,
+   "stretchesOver200ms": 4,
+   "longestMs": 2264,
+   "processCpuSeconds": 17.2,
+   "agentsRunning": 22,
+   "updatesStoredMeanwhile": 354,
+   "garbageCollectionSeconds": 0.39,
+   "note": "Two busy threads were opened: 2.8 and 2.3 s of main-thread work."
   }
  ],
  "threadOpenServerMs": {
@@ -100,21 +251,37 @@
    "p90": 875,
    "p95": 1171,
    "max": 3804
+  },
+  "1.3.35": {
+   "n": 65,
+   "p50": 67,
+   "p90": 368,
+   "p95": 445,
+   "max": 1988
   }
  },
  "serverStoodStillOver10s": {
   "1.3.29": {
    "times": 6,
-   "hours": 22
+   "hours": 22.8,
+   "longestSeconds": 21
   },
   "1.3.33": {
+   "times": 17,
+   "hours": 12.4,
+   "longestSeconds": 22,
+   "note": "All between 1:08 and 2:17 PM ET on December 25, while agents printed load averages of 45 to 146 on 18 cores. An earlier count of 0 covered only the first 1.6 hours."
+  },
+  "1.3.35": {
    "times": 0,
-   "hours": 1.6
+   "hours": 1.0
   }
  },
  "windowWorkingSetMBMinutes10to90": {
   "1.3.29": 1748,
-  "1.3.33": 557
+  "1.3.33": 557,
+  "1.3.35": 1116,
+  "note": "1.3.35: minutes 10 to 58. Its heap may grow further before a collection (#2055)."
  },
  "trafficToTheWindow40s": {
   "1.3.29": {
@@ -129,6 +296,14 @@
    "providerListMB": 5.69,
    "connections": 5,
    "note": "All whole provider lists came from m1, which ran 1.3.31. The fix first shipped in 1.3.32."
+  },
+  "1.3.35": {
+   "messages": 503,
+   "MB": 14.01,
+   "providerListMB": 7.46,
+   "threadOpensMB": 2.74,
+   "connections": 5,
+   "note": "The five whole provider lists came from m1, which still ran 1.3.31. Two threads were opened during the 40 seconds."
   }
  },
  "serverMemoryMB": {
@@ -154,6 +329,383 @@
     "minutes 344": 5601
    },
    "note": "JavaScript heap in use, without a collection first."
+  }
+ },
+ "threadOpenWindowWaitMs": {
+  "what": "How long the window waited for the messages of a thread on this Mac, from the app's own trace log.",
+  "1.3.29": {
+   "n": 18,
+   "p50": 321,
+   "p90": 984,
+   "max": 1543
+  },
+  "1.3.35": {
+   "n": 31,
+   "p50": 52,
+   "p90": 353,
+   "max": 960
+  }
+ },
+ "agentsWaitSeconds": {
+  "what": "Seconds from the start to the end of each call an agent made to one of Persi's own tools on this Mac. Calls that name another machine are left out. 1.3.35 is its first hour, with load averages of 5 to 87.",
+  "studio_thread_list": {
+   "1.3.29": {
+    "calls": 97,
+    "median": 9.24,
+    "p90": 46.26,
+    "longest": 172.3,
+    "over5sPercent": 70
+   },
+   "1.3.33": {
+    "calls": 67,
+    "median": 7.75,
+    "p90": 49.77,
+    "longest": 129.5,
+    "over5sPercent": 58
+   },
+   "1.3.33 before 1 PM": {
+    "calls": 49,
+    "median": 4.71,
+    "p90": 25.08,
+    "longest": 51.0,
+    "over5sPercent": 47
+   },
+   "1.3.33 1 to 2:20 PM": {
+    "calls": 14,
+    "median": 46.42,
+    "p90": 121.17,
+    "longest": 129.5,
+    "over5sPercent": 100
+   },
+   "1.3.35": {
+    "calls": 57,
+    "median": 0.05,
+    "p90": 1.37,
+    "longest": 45.5,
+    "over5sPercent": 2
+   }
+  },
+  "studio_thread_send": {
+   "1.3.29": {
+    "calls": 118,
+    "median": 1.37,
+    "p90": 128.83,
+    "longest": 375.4,
+    "over5sPercent": 36
+   },
+   "1.3.33": {
+    "calls": 328,
+    "median": 0.84,
+    "p90": 24.1,
+    "longest": 1595.8,
+    "over5sPercent": 28
+   },
+   "1.3.33 before 1 PM": {
+    "calls": 257,
+    "median": 0.42,
+    "p90": 7.78,
+    "longest": 104.2,
+    "over5sPercent": 14
+   },
+   "1.3.33 1 to 2:20 PM": {
+    "calls": 66,
+    "median": 16.23,
+    "p90": 288.88,
+    "longest": 1595.8,
+    "over5sPercent": 82
+   },
+   "1.3.35": {
+    "calls": 115,
+    "median": 0.35,
+    "p90": 1.11,
+    "longest": 7.4,
+    "over5sPercent": 1
+   }
+  },
+  "studio_thread_read": {
+   "1.3.29": {
+    "calls": 889,
+    "median": 0.68,
+    "p90": 4.87,
+    "longest": 299.5,
+    "over5sPercent": 10
+   },
+   "1.3.33": {
+    "calls": 506,
+    "median": 0.09,
+    "p90": 6.4,
+    "longest": 1253.4,
+    "over5sPercent": 11
+   },
+   "1.3.33 before 1 PM": {
+    "calls": 432,
+    "median": 0.08,
+    "p90": 1.16,
+    "longest": 120.1,
+    "over5sPercent": 3
+   },
+   "1.3.33 1 to 2:20 PM": {
+    "calls": 37,
+    "median": 10.41,
+    "p90": 796.5,
+    "longest": 1253.4,
+    "over5sPercent": 70
+   },
+   "1.3.35": {
+    "calls": 199,
+    "median": 0.08,
+    "p90": 0.28,
+    "longest": 5.0,
+    "over5sPercent": 0
+   }
+  },
+  "studio_thread_search": {
+   "1.3.29": {
+    "calls": 25,
+    "median": 1.73,
+    "p90": 9.81,
+    "longest": 26.9,
+    "over5sPercent": 20
+   },
+   "1.3.33": {
+    "calls": 25,
+    "median": 5.66,
+    "p90": 19.59,
+    "longest": 33.9,
+    "over5sPercent": 56
+   },
+   "1.3.33 before 1 PM": {
+    "calls": 17,
+    "median": 3.97,
+    "p90": 19.25,
+    "longest": 19.6,
+    "over5sPercent": 41
+   },
+   "1.3.33 1 to 2:20 PM": {
+    "calls": 8,
+    "median": 11.02,
+    "p90": 33.86,
+    "longest": 33.9,
+    "over5sPercent": 88
+   },
+   "1.3.35": {
+    "calls": 14,
+    "median": 2.23,
+    "p90": 4.82,
+    "longest": 6.4,
+    "over5sPercent": 7
+   }
+  },
+  "task_status": {
+   "1.3.29": {
+    "calls": 109,
+    "median": 0.26,
+    "p90": 56.94,
+    "longest": 243.5,
+    "over5sPercent": 19
+   },
+   "1.3.33": {
+    "calls": 193,
+    "median": 0.34,
+    "p90": 18.56,
+    "longest": 240.0,
+    "over5sPercent": 19
+   },
+   "1.3.33 before 1 PM": {
+    "calls": 180,
+    "median": 0.33,
+    "p90": 19.36,
+    "longest": 240.0,
+    "over5sPercent": 17
+   },
+   "1.3.33 1 to 2:20 PM": {
+    "calls": 10,
+    "median": 5.15,
+    "p90": 23.52,
+    "longest": 23.5,
+    "over5sPercent": 50
+   },
+   "1.3.35": {
+    "calls": 11,
+    "median": 0.05,
+    "p90": 0.28,
+    "longest": 0.8,
+    "over5sPercent": 0
+   }
+  },
+  "studio_project_knowledge_search": {
+   "1.3.29": {
+    "calls": 143,
+    "median": 0.5,
+    "p90": 3.53,
+    "longest": 210.3,
+    "over5sPercent": 8
+   },
+   "1.3.33": {
+    "calls": 35,
+    "median": 0.78,
+    "p90": 10.4,
+    "longest": 15.2,
+    "over5sPercent": 23
+   },
+   "1.3.33 before 1 PM": {
+    "calls": 22,
+    "median": 0.15,
+    "p90": 1.14,
+    "longest": 3.7,
+    "over5sPercent": 0
+   },
+   "1.3.33 1 to 2:20 PM": {
+    "calls": 9,
+    "median": 10.4,
+    "p90": 15.24,
+    "longest": 15.2,
+    "over5sPercent": 89
+   },
+   "1.3.35": {
+    "calls": 36,
+    "median": 0.12,
+    "p90": 0.94,
+    "longest": 68.8,
+    "over5sPercent": 3
+   }
+  },
+  "studio_project_memory_read": {
+   "1.3.29": {
+    "calls": 26,
+    "median": 0.66,
+    "p90": 49.85,
+    "longest": 77.9,
+    "over5sPercent": 27
+   },
+   "1.3.33": {
+    "calls": 12,
+    "median": 4.29,
+    "p90": 33.33,
+    "longest": 53.8,
+    "over5sPercent": 25
+   },
+   "1.3.33 before 1 PM": {
+    "calls": 7,
+    "median": 4.29,
+    "p90": 5.29,
+    "longest": 5.3,
+    "over5sPercent": 14
+   },
+   "1.3.33 1 to 2:20 PM": {
+    "calls": 3,
+    "median": 33.33,
+    "p90": 53.78,
+    "longest": 53.8,
+    "over5sPercent": 67
+   },
+   "1.3.35": {
+    "calls": 20,
+    "median": 0.04,
+    "p90": 0.16,
+    "longest": 0.2,
+    "over5sPercent": 0
+   }
+  },
+  "studio_project_memory_write": {
+   "1.3.29": {
+    "calls": 22,
+    "median": 1.45,
+    "p90": 47.42,
+    "longest": 100.9,
+    "over5sPercent": 32
+   },
+   "1.3.33": {
+    "calls": 13,
+    "median": 0.11,
+    "p90": 5.94,
+    "longest": 51.7,
+    "over5sPercent": 15
+   },
+   "1.3.33 before 1 PM": {
+    "calls": 6,
+    "median": 0.05,
+    "p90": 0.28,
+    "longest": 0.3,
+    "over5sPercent": 0
+   },
+   "1.3.33 1 to 2:20 PM": {
+    "calls": 3,
+    "median": 2.2,
+    "p90": 5.94,
+    "longest": 5.9,
+    "over5sPercent": 33
+   },
+   "1.3.35": {
+    "calls": 17,
+    "median": 0.13,
+    "p90": 1.1,
+    "longest": 1.8,
+    "over5sPercent": 0
+   }
+  },
+  "all of these": {
+   "1.3.29": {
+    "calls": 1429,
+    "median": 0.76,
+    "p90": 9.85,
+    "longest": 375.4,
+    "over5s": 248,
+    "over5sPercent": 17.4,
+    "togetherMinutes": 182.8
+   },
+   "1.3.33": {
+    "calls": 1179,
+    "median": 0.35,
+    "p90": 17.02,
+    "longest": 1595.8,
+    "over5s": 252,
+    "over5sPercent": 21.4,
+    "togetherMinutes": 348.2
+   },
+   "1.3.33 before 1 PM": {
+    "calls": 970,
+    "median": 0.2,
+    "p90": 6.19,
+    "longest": 240.0,
+    "over5s": 113,
+    "over5sPercent": 11.6,
+    "togetherMinutes": 49.8
+   },
+   "1.3.33 1 to 2:20 PM": {
+    "calls": 150,
+    "median": 13.13,
+    "p90": 200.42,
+    "longest": 1595.8,
+    "over5s": 117,
+    "over5sPercent": 78.0,
+    "togetherMinutes": 270.1
+   },
+   "1.3.35": {
+    "calls": 469,
+    "median": 0.1,
+    "p90": 0.93,
+    "longest": 68.8,
+    "over5s": 4,
+    "over5sPercent": 0.9,
+    "togetherMinutes": 4.6
+   }
+  }
+ },
+ "coresOver45s": {
+  "1.3.33": {
+   "atET": "December 25, 2026, 5:26 AM",
+   "busy": 17.7,
+   "persi": 0.3
+  },
+  "1.3.35": {
+   "atET": "December 25, 2026, 3:28 PM",
+   "busy": 9.0,
+   "agentsPrograms": 6.0,
+   "programsGoneWithinASecond": 1.2,
+   "macOS": 0.8,
+   "persi": 0.7,
+   "other": 0.2
   }
  }
 }
