@@ -1,0 +1,18 @@
+{
+  "id": "2056-marazul-living-world",
+  "uuid": "07b384a7-7fe8-4f42-b530-436e602d2cde",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-25T06:48:18.765Z",
+  "updated": "2026-12-25T23:16:09.425Z",
+  "lastActivity": "2026-12-25T23:16:09.425Z",
+  "title": "Marazul solid living world: contact, falls, glass, water, sky, streets, cars, people and speed",
+  "project": "specweave-umb",
+  "parent": "2017-tidebreak-realism-rebuild",
+  "kind": "feature",
+  "externalLinks": {},
+  "previousIds": [
+    "2037-marazul-living-world"
+  ]
+}
