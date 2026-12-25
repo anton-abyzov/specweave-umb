@@ -1,13 +1,16 @@
 {
   "id": "2040-holiday-hearth-installable-fireplace",
   "uuid": "c7d78477-aa1e-4bc0-8eac-206b311fb6dd",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-25T17:34:49.958Z",
-  "updated": "2026-12-25T17:34:49.958Z",
-  "lastActivity": "2026-12-25T17:34:49.958Z",
+  "updated": "2026-12-25T18:44:41.433Z",
+  "lastActivity": "2026-12-25T18:44:41.433Z",
   "title": "Holiday Hearth: an installable fireplace that follows Christmas, New Year and Orthodox Christmas",
   "project": "specweave-umb",
-  "kind": "marketing"
+  "kind": "marketing",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ]
 }
