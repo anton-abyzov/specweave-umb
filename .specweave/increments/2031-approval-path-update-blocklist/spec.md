@@ -30,7 +30,7 @@ Out:
 ## Acceptance Criteria
 
 - [ ] AC-01: `/security` answers PASS only when the skill is public, not deprecated, not T0, not tainted, not blocked, and its newest version is approved with a full commit and a `git-tree:` hash. The answer names that version, commit and hash. Any lookup error answers PENDING.
-- [ ] AC-02: For a skill with an active block or a blocked delisting, `/security` answers FAIL with a critical count above 0 and `/versions` reports `BLOCKED`. `/versions` reports no approved tier for other delisted or T0 skills.
+- [ ] AC-02: For a skill with an active block or a blocked delisting, `/security` answers FAIL with a critical count above 0 and `/versions` reports `BLOCKED`. `/versions` reports `DELISTED` for other delisted skills and `UNVERIFIED` for T0 or tainted skills, never an approved tier.
 - [ ] AC-03: An external FAIL or critical finding still decides the `/security` answer. An external PASS alone never gives PASS. Missing external scans are reported outside `providers`.
 - [ ] AC-04: Publishing stores the `git-tree:` hash for a skill in a folder with more than 1,000 siblings. A failed lookup is recorded with its error and retried for the scanned commit only. A failed lookup never replaces a valid hash. Admin restore and approve write no hash.
 - [ ] AC-05: `vskill update` refuses a blocked skill before it writes anything, keeps the installed files and lock entry, exits 1 and prints the reason. `--force` and `--allow-unverified` do not lift it. Other skills in the same run still update.
@@ -64,7 +64,7 @@ Risks:
 ## Decisions
 
 ### Asked
-- D-01 Rescan our 63 live skills through the admin rescan route, which updates or adds about 63 version rows outside the hourly scan budget? Asked on a card, December 24, 2026. T-05 and T-06 wait for the answer.
+- D-01 Rescan our 63 live skills through the admin rescan route, which updates or adds about 63 version rows outside the hourly scan budget? → Yes, rescan the 63 (user, December 24, 2026): after the deploy, 3 to 5 first, then the rest.
 
 ### Defaulted (change any before sw-do)
 - D-02 `/security` pass means the first-party bundle verdict; external scans veto only.
@@ -95,7 +95,7 @@ Risks:
 - AC: AC-02 | Files: repositories/anton-abyzov/vskill-platform/src/app/api/v1/skills/[owner]/[repo]/[skill]/versions/route.ts, repositories/anton-abyzov/vskill-platform/src/app/api/v1/skills/[owner]/[repo]/[skill]/versions/__tests__/route.test.ts, repositories/anton-abyzov/vskill-platform/src/lib/skill-approval-state.ts, repositories/anton-abyzov/vskill-platform/src/lib/__tests__/skill-approval-state.test.ts | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- skill-approval-state versions/__tests__/route.test
 
 ### T-02 Bundle hash capture and exact-commit retry
-- AC: AC-04 | Files: repositories/anton-abyzov/vskill-platform/src/lib/submission/bundle-tree-hash.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/publish.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/bundle-hash-retry.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/__tests__/bundle-hash-retry.test.ts, repositories/anton-abyzov/vskill-platform/src/app/api/v1/admin/rejections/route.ts, repositories/anton-abyzov/vskill-platform/src/app/api/v1/admin/submissions/restore-published/route.ts, repositories/anton-abyzov/vskill-platform/scripts/build-worker-entry.ts | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- bundle-tree-hash bundle-hash-retry publish
+- AC: AC-04 | Files: repositories/anton-abyzov/vskill-platform/src/lib/integrity/bundle-tree-hash.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/publish.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/bundle-hash-retry.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/__tests__/bundle-hash-retry.test.ts, repositories/anton-abyzov/vskill-platform/src/app/api/v1/admin/rejections/route.ts, repositories/anton-abyzov/vskill-platform/src/app/api/v1/admin/submissions/restore-published/route.ts, repositories/anton-abyzov/vskill-platform/scripts/build-worker-entry.ts | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- bundle-tree-hash bundle-hash-retry publish
 
 ### T-03 First-party verdict in /security
 - AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/vskill-platform/src/app/api/v1/skills/[owner]/[repo]/[skill]/security/route.ts, repositories/anton-abyzov/vskill-platform/src/app/api/v1/skills/[owner]/[repo]/[skill]/security/__tests__/route.test.ts, repositories/anton-abyzov/vskill-platform/src/lib/first-party-verdict.ts, repositories/anton-abyzov/vskill-platform/src/lib/__tests__/first-party-verdict.test.ts | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- first-party-verdict security/__tests__/route.test
@@ -107,7 +107,7 @@ Risks:
 - AC: AC-07 | Files: repositories/anton-abyzov/vskill/plugins, repositories/anton-abyzov/specweave/plugins | Test: npm --prefix repositories/anton-abyzov/vskill run lint:skills-spec && npm --prefix repositories/anton-abyzov/specweave run lint:skills
 
 ### T-06 Rescan our skills and check the released CLI
-- AC: AC-07 | Files: .specweave/increments/2031-approval-path-update-blocklist/reports/rescan-own-skills.md | Test: bash -c 'curl -fsS https://verified-skill.com/api/v1/skills/anton-abyzov/vskill/scout/security | grep -q "\"overallStatus\":\"PASS\""'
+- AC: AC-07 | Files: .specweave/increments/2031-approval-path-update-blocklist/reports/rescan-own-skills.md | Test: bash -c 'curl -fsS https://verified-skill.com/api/v1/skills/anton-abyzov/vskill/scout/security | grep -q "\"overallVerdict\":\"PASS\""'
 
 ### T-07 Rerun the 610-bundle honest-skill sample
 - AC: AC-07 | Files: .specweave/increments/2031-approval-path-update-blocklist/reports/sample-610.md | Test: test -s .specweave/increments/2031-approval-path-update-blocklist/reports/sample-610.md
