@@ -1,3 +1,6 @@
 {"t":"*","e":"status","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:51.124Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:51.125Z","note":"session 01a2ae79-4886-75a1-b8aa-a5bc92698be7"}
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:51.126Z"}
+{"t":"T-02","e":"claim","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:42:27.723Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:44:17.135Z","evidence":"06b59f7f2c7532823e3a896d1afb1215d12c327a 55 focused tests, package scan and all 48 built assets matched the original hashes after preserving seven preview utilities.\nHEAD 8caecd61f","link":"https://github.com/anton-abyzov/vskill/pull/293"}
+{"t":"T-02","e":"done","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:44:17.742Z","evidence":"06b59f7f2c7532823e3a896d1afb1215d12c327a 55 focused tests, package scan and all 48 built assets matched the original hashes after preserving seven preview utilities.\nHEAD 8caecd61f","link":"https://github.com/anton-abyzov/vskill/pull/293"}

@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:52.081Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:52.083Z","note":"session 01a2ae79-4886-75a1-b8aa-a5bc92698be7"}
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:52.083Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:44:18.352Z","evidence":"c5be5f6682eba4fc3b93a5e0746ef45484e18cc6 22 focused tests passed. All four server-rendered pages matched the baseline byte for byte including 27 section headings.\nHEAD 8caecd61f","link":"https://github.com/anton-abyzov/vskill-platform/pull/258"}

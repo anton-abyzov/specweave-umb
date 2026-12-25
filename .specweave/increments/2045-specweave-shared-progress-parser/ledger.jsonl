@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:50.069Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:50.070Z","note":"session 01a2ae79-4886-75a1-b8aa-a5bc92698be7"}
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:50.071Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:44:16.462Z","evidence":"d00500c00dd6c4dc9a757cb7fd9bac187dda820f 63 tests, focused TypeScript compile, compiled import smoke, 288 parser comparisons and 14 metadata comparisons passed.\nHEAD 8caecd61f","link":"https://github.com/anton-abyzov/specweave/pull/2409"}

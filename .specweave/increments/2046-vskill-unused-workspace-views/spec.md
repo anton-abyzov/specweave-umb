@@ -22,6 +22,8 @@ Confirm exports have no readers, inspect routing and dynamic imports, compare ba
 
 - D-01 Keep one focused pull request per repository. Leave any file under active review alone.
 
+- D-02 The first build lost seven utility rules. The Markdown preview renders HTML from existing skills, so preserve those rules explicitly and require byte parity across all 48 artifacts.
+
 ### Open
 
 - none
@@ -31,3 +33,7 @@ Confirm exports have no readers, inspect routing and dynamic imports, compare ba
 ### T-01 Remove four retired workspace views
 
 - AC: AC-01 | Files: repositories/anton-abyzov/vskill/src/eval-ui/src/pages/ActivationTestPage.tsx, repositories/anton-abyzov/vskill/src/eval-ui/src/pages/workspace/LeftRail.tsx, repositories/anton-abyzov/vskill/src/eval-ui/src/pages/workspace/WorkspaceHeader.tsx, repositories/anton-abyzov/vskill/src/eval-ui/src/components/SkillSearch.tsx | Test: cd repositories/anton-abyzov/vskill && npx vitest run ActivationPanel.test RunDispatcherPanel.test DetailHeader. SearchPaletteCore.test App.find-skills-shortcuts.test
+
+### T-02 Preserve the styles available to skill previews
+
+- AC: AC-01 | Files: repositories/anton-abyzov/vskill/src/eval-ui/src/styles/globals.css | Test: cd repositories/anton-abyzov/vskill && npm run build:eval-ui
