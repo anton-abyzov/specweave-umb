@@ -5,8 +5,8 @@
   "type": "refactor",
   "priority": "P1",
   "created": "2026-12-24T21:16:08.568Z",
-  "updated": "2026-12-25T22:18:31.958Z",
-  "lastActivity": "2026-12-25T22:18:31.958Z",
+  "updated": "2026-12-25T22:43:32.449Z",
+  "lastActivity": "2026-12-25T22:43:32.449Z",
   "title": "Make the Persi desktop app at least 5 times more CPU-efficient with many tasks running",
   "project": "specweave-umb",
   "previousIds": [
