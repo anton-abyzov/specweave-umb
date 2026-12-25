@@ -86,7 +86,14 @@ Risks:
 - 2 low findings in `src/lib/submission/crawler-order.ts` from the PR 256 review, round 1.
 - The `hoodini/ai-agents-skills/vercel` label.
 - Stale external scan rows (131,874 PENDING, 397 RUNNING): cleanup needs the owner's approval.
-- Why 30% of hash lookups outside large folders still fail. The error status from T-02 will show it.
+- Hash lookups that fail at publish answer `GitHub 403` (the Worker's GitHub token is rate limited while scans run). The 10-minute retry fills them in; a larger token budget would remove the wait.
+- The crawler queues test fixtures as skills: 15 scanner fixtures under `src/scanner/__fixtures__/loader-campaign/` in vskill were submitted on December 24, 2026, and `anton-abyzov/specweave/0671` is a listed fixture. A block on one applies to that name only and trusted owners are never tainted, but discovery should skip fixture folders.
+- The app pins fleet skill installs to vskill 1.2.25 (`FLEET_VSKILL_VERSION`) and passes no `--allow-unverified`. Moving the pin to 1.3.x makes unapproved skills with scripts exit 3, so it needs a product decision first.
+- Versions that failed a scan before this change and already have a newer approved version stay approved. Repairing them is a production data write and needs the owner's approval.
+- Admin `reject` and `bulk-reject` do not yank versions; a delist error after the state write is only logged; an unblock leaves the BLOCKED delist reason.
+- `vskill enable` still runs `claude plugin install` for unapproved plugins; `local:` plugin entries are checked by plugin name only.
+- The Tier 2 free judge often returns no usable verdict, so rescans wait in RESCAN_REQUIRED for up to 6 tries.
+- 345 typecheck errors on platform `main` (338 before this change): the 7 new ones are test files passing mock environments.
 - Studio needs its own blocklist warning for pinned entries, which it skips without running the CLI.
 
 ## Tasks
