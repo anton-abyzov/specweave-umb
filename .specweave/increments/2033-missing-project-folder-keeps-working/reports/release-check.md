@@ -28,17 +28,29 @@ target removed.
 | Nothing created at the missing path | Passed. `ls -la work` after each run shows only the dangling link. |
 | Folder returns | Passed. After `work/target` was restored, the next turn of the same thread ran in `work/target` and listed its file. |
 | Routine, folder missing | Passed. A manual routine ran in the app folder and its last run reads `succeeded`. |
-| Coordinator turn | Not checked on the released build. See limits. |
-| Banner and error card | Not checked on the released build. Checked headless on the branch build: `reports/ui/`. |
+| Coordinator turn | Passed on the installed app, see below. |
+| Banner and error card | Banner passed on the installed app, see below. No error card appeared. |
+
+## Checks on the installed app (1.3.32)
+
+m4 moved to 1.3.32 by itself after a restart of the app; nothing was forced. Disposable project
+"Missing folder check 2033" on the installed app, folder a dangling symlink (`work/proj` to the absent
+`work/target`), checked headless at 10:22 PM EST and removed afterwards. The sign-in made for the check
+is revoked.
+
+| Check | Result |
+|---|---|
+| Coordinator turn | Passed. The coordinator answered in 5.3 seconds: "No, the project folder is unavailable: `.../work/proj` links to `.../work/target`, which is missing." |
+| Banner | Passed. It names the folder, the link target that is not there and the app folder threads run in, with `Relink...` and `Try again`. |
+| Nothing created at the missing path | Passed. `ls -la work` after the reply shows only the dangling link. |
+
+Evidence: `reports/release/coordinator-reply.png`, `reports/release/banner.png`, and the two `.txt` files
+beside them.
 
 ## Limits
 
-- The coordinator turn and the banner were not seen on the released build. The headless run opened
-  `/projects/<project id>` and got "Project unavailable"; the page needs the logical project id, and
-  the private copy was stopped before a retry. Coordinator behaviour is covered by tests
-  (`ProjectCoordinatorService.test.ts`), and a coordinator uses the same run-folder resolver as the
-  root thread checked above.
-- The installed app on m4 has not been checked: it was on 1.3.29 for the whole run.
+- "Clone again" and the error card were not exercised on the released build; the branch-build
+  screenshots in `reports/ui/` cover them.
 - A routine with an existing failure streak was tested in the suite only
   (`RunFailureBreaker.dispatch.test.ts`, `ScheduledTaskService.routines.test.ts`).
 
@@ -55,11 +67,5 @@ I stopped the private copy by PID as soon as this was found and removed its data
 `apps/server/src/resourceTelemetry/LeftoverProcesses.ts` stops a process tagged with a thread whose state
 it reads as `unknown`, and a second copy has no record of the first copy's threads. This is not part of
 this fix. Do not run a second copy on a machine with live threads until that is fixed.
-
-## Still owed
-
-The coordinator turn and the banner on the installed app, once m4 runs 1.3.32. m4 stayed on 1.3.29
-through 1.3.30 and 1.3.31, so it takes the update only when the app is quit and reopened or the update
-is accepted there. T-09 stays open until then.
 
 Log: `~/.specwithcode/m4/scratch/2026-12-24-2033-missing-folder/release-1.3.32/serve.log`
