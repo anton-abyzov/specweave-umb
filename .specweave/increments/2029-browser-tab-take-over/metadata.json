@@ -1,15 +1,18 @@
 {
   "id": "2029-browser-tab-take-over",
   "uuid": "fb265e5a-a431-4fa8-b0ec-18bdf33667e5",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T21:14:57.359Z",
-  "updated": "2026-12-24T22:38:31.050Z",
-  "lastActivity": "2026-12-24T22:38:31.050Z",
+  "updated": "2026-12-25T03:46:41.682Z",
+  "lastActivity": "2026-12-25T03:46:41.682Z",
   "title": "Take over a browser tab: keep control when the view grows, a full-size view, controls above notifications",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-25T03:46:41.679Z",
+  "approvedAt": "2026-12-25T03:46:41.682Z"
 }
