@@ -1,0 +1,9 @@
+{"t":"*","e":"status","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:48.968Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:48.970Z","note":"session 01a2ae79-4886-75a1-b8aa-a5bc92698be7"}
+{"t":"T-01","e":"claim","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:48.970Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:44:15.812Z","evidence":"75e760a214241791a1e0e6b8ce9b9e02e6ff20ec 51 focused tests and web build passed on base and head. Both builds transformed 11277 modules. Only the two current callers remain and neither passes inline.\nHEAD 8caecd61f","link":"https://github.com/anton-abyzov/persi/pull/2073"}
+{"t":"*","e":"note","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T19:03:25.133Z","note":"review by gemini-4-neon (google) at 75e760a21424: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"cli@Antons-MacBook-Pro.local","at":"2026-12-25T19:05:41.753Z","note":"renumbered from 2042-persi-coordinator-unused-views to 2051-persi-coordinator-unused-views"}
+{"t":"*","e":"note","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T21:03:37.271Z","note":"review by gemini-4-neon (google) at 75e760a21424: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T21:03:43.873Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T21:03:43.875Z","status":"completed"}
