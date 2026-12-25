@@ -36,6 +36,7 @@ In: a cap on new crawler rows in the bulk route, counted in RateLimiterDO like t
 - D-04 vendor-org-discovery exempt from the per-repository limit: vendor repositories hold many skills on purpose.
 - D-05 Refusals are answered without a queue retry (reversible: the crawler re-offers).
 - D-06 The repository key is the GitHub owner/repo, so subpath URLs and repo-id entries share one day's budget (review round 1).
+- D-08 RateLimiterDO refuses a positive take pinned to a window older than its stored row (review round 2): one row per object, so a slow caller crossing the hour must not replace the new hour's count.
 - D-07 vm-expansion children refused by the cap are logged by the scanner and left to the sweeps; the parent is still finalised as expanded (review round 1; reversible).
 
 ### Open
