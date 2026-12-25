@@ -3,3 +3,6 @@
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:38:52.083Z"}
 {"t":"T-01","e":"done","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:44:18.352Z","evidence":"c5be5f6682eba4fc3b93a5e0746ef45484e18cc6 22 focused tests passed. All four server-rendered pages matched the baseline byte for byte including 27 section headings.\nHEAD 8caecd61f","link":"https://github.com/anton-abyzov/vskill-platform/pull/258"}
 {"t":"*","e":"note","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T19:03:27.624Z","note":"review by gemini-4-neon (google) at c5be5f6682eb: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T19:51:53.723Z","note":"review by gemini-4-neon (google) at c5be5f6682eb: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T19:52:13.205Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T19:52:13.207Z","status":"completed"}

@@ -1,16 +1,19 @@
 {
   "id": "2046-vskill-unused-workspace-views",
   "uuid": "518929d4-7bc3-4b1e-91b7-74b0f6f84a7c",
-  "status": "active",
+  "status": "completed",
   "type": "refactor",
   "priority": "P1",
   "created": "2026-12-25T18:38:12.756Z",
-  "updated": "2026-12-25T19:03:26.976Z",
-  "lastActivity": "2026-12-25T19:03:26.976Z",
+  "updated": "2026-12-25T19:52:12.982Z",
+  "lastActivity": "2026-12-25T19:52:12.982Z",
   "title": "Slop audit of the whole codebase",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/vskill"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-25T19:52:12.981Z",
+  "approvedAt": "2026-12-25T19:52:12.982Z"
 }

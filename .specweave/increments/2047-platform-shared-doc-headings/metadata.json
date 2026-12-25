@@ -1,16 +1,19 @@
 {
   "id": "2047-platform-shared-doc-headings",
   "uuid": "d2c82408-df45-4920-85c1-10cc3df073bc",
-  "status": "active",
+  "status": "completed",
   "type": "refactor",
   "priority": "P1",
   "created": "2026-12-25T18:38:15.825Z",
-  "updated": "2026-12-25T19:03:27.624Z",
-  "lastActivity": "2026-12-25T19:03:27.624Z",
+  "updated": "2026-12-25T19:52:13.207Z",
+  "lastActivity": "2026-12-25T19:52:13.207Z",
   "title": "Slop audit of the whole codebase",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/vskill-platform"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-25T19:52:13.205Z",
+  "approvedAt": "2026-12-25T19:52:13.207Z"
 }

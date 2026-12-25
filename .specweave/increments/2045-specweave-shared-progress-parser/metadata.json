@@ -1,16 +1,19 @@
 {
   "id": "2045-specweave-shared-progress-parser",
   "uuid": "57741236-834b-4c57-ae60-32e48e2cf9d1",
-  "status": "active",
+  "status": "completed",
   "type": "refactor",
   "priority": "P1",
   "created": "2026-12-25T18:38:09.572Z",
-  "updated": "2026-12-25T19:03:25.781Z",
-  "lastActivity": "2026-12-25T19:03:25.781Z",
+  "updated": "2026-12-25T19:52:12.765Z",
+  "lastActivity": "2026-12-25T19:52:12.765Z",
   "title": "Slop audit of the whole codebase",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specweave"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-25T19:52:12.762Z",
+  "approvedAt": "2026-12-25T19:52:12.765Z"
 }

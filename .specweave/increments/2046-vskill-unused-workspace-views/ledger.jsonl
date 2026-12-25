@@ -5,3 +5,6 @@
 {"t":"T-01","e":"done","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:44:17.135Z","evidence":"06b59f7f2c7532823e3a896d1afb1215d12c327a 55 focused tests, package scan and all 48 built assets matched the original hashes after preserving seven preview utilities.\nHEAD 8caecd61f","link":"https://github.com/anton-abyzov/vskill/pull/293"}
 {"t":"T-02","e":"done","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T18:44:17.742Z","evidence":"06b59f7f2c7532823e3a896d1afb1215d12c327a 55 focused tests, package scan and all 48 built assets matched the original hashes after preserving seven preview utilities.\nHEAD 8caecd61f","link":"https://github.com/anton-abyzov/vskill/pull/293"}
 {"t":"*","e":"note","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T19:03:26.976Z","note":"review by gemini-4-neon (google) at 06b59f7f2c75: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T19:51:53.458Z","note":"review by gemini-4-neon (google) at 06b59f7f2c75: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T19:52:12.981Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-pro#9dec1869124a","at":"2026-12-25T19:52:12.982Z","status":"completed"}
