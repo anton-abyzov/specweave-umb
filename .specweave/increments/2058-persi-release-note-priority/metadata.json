@@ -6,8 +6,8 @@
   "kind": "fix",
   "priority": "P1",
   "created": "2026-12-26T05:01:00.478Z",
-  "updated": "2026-12-26T05:17:22.312Z",
-  "lastActivity": "2026-12-26T05:17:22.312Z",
+  "updated": "2026-12-26T05:23:18.761Z",
+  "lastActivity": "2026-12-26T05:23:18.761Z",
   "title": "Prioritize user-facing changes in Persi release notes",
   "project": "specweave-umb",
   "repositories": [
