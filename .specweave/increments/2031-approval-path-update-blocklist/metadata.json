@@ -1,17 +1,20 @@
 {
   "id": "2031-approval-path-update-blocklist",
   "uuid": "284f4d24-e40f-4c8b-a107-345d3c910cdc",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T22:03:51.526Z",
-  "updated": "2026-12-25T22:10:27.004Z",
-  "lastActivity": "2026-12-25T22:10:27.004Z",
+  "updated": "2026-12-26T03:30:52.605Z",
+  "lastActivity": "2026-12-26T03:30:52.605Z",
   "title": "Approval path answers for exact bundles and update checks the blocklist",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specweave",
     "repositories/anton-abyzov/vskill",
     "repositories/anton-abyzov/vskill-platform"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-26T03:30:52.603Z",
+  "approvedAt": "2026-12-26T03:30:52.605Z"
 }
