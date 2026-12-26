@@ -1,0 +1,12 @@
+{
+  "id": "2061-waiting-on-you-status",
+  "uuid": "6f7d8c74-e806-4cff-ac0b-b0ba177be1c9",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-26T05:49:48.943Z",
+  "updated": "2026-12-26T05:49:48.943Z",
+  "lastActivity": "2026-12-26T05:49:48.943Z",
+  "title": "Fix blocker detection and Waiting on you status",
+  "project": "specweave-umb"
+}
