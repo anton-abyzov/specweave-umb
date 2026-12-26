@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-26T14:57:37.404Z","note":"session 3209f219-9828-4de0-a1f9-389fcbf6ef22","model":"claude-opus-5-6"}
 {"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-26T14:57:37.405Z","model":"claude-opus-5-6"}
 {"t":"T-07","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-26T14:57:42.514Z","model":"claude-opus-5-6"}
+{"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-26T14:58:32.109Z","note":"New pages have fixed addresses, so writing can run beside the page moves","model":"claude-opus-5-6"}
