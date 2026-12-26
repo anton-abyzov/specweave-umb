@@ -1,12 +1,12 @@
 {
   "id": "2063-iphone-layout-accessibility-audit",
   "uuid": "dc1bef27-0194-4ee0-b814-76341e4d3a06",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-26T06:45:46.251Z",
-  "updated": "2026-12-26T10:36:39.320Z",
-  "lastActivity": "2026-12-26T10:36:39.320Z",
+  "updated": "2026-12-26T10:46:26.104Z",
+  "lastActivity": "2026-12-26T10:46:26.104Z",
   "title": "Check that the features recently added to the Persi iPhone app are well designed and display properly on the latest iPhones, then fix what is not",
   "project": "specweave-umb",
   "previousIds": [
@@ -15,5 +15,8 @@
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-26T10:46:26.101Z",
+  "approvedAt": "2026-12-26T10:46:26.104Z"
 }
