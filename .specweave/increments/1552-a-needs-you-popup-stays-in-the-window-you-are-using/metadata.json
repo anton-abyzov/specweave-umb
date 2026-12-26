@@ -1,0 +1,12 @@
+{
+  "id": "1552-a-needs-you-popup-stays-in-the-window-you-are-using",
+  "uuid": "11d2a5c9-d385-4a61-86f3-8bf1021d100a",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-28T20:15:47.972Z",
+  "updated": "2026-11-28T20:15:47.972Z",
+  "lastActivity": "2026-11-28T20:15:47.972Z",
+  "title": "A needs-you popup stays in the window you are using",
+  "project": "specweave-umb"
+}
