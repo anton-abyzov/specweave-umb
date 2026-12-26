@@ -70,6 +70,9 @@ assert current['screen']==base['screen']==[2560,1440,2]
 assert 'SwiftShader' in current['device'] and current['tier']=='high'
 assert current['sharedRequests']==current['unique']==base['unique']==45
 assert txt('payloads.tsv')==runpy.run_path(str(root/'bench/payloads.py'))['output'](root)
+assert [int(x) for x in txt('payloads.tsv').splitlines()[-1].split('\t')[1:3]]==[227061970,225782611]
+assert current['serverAssetBytes']==225866651
+print('Candidate response bodies through menu 225782611 bytes, through end 225866651 bytes')
 assert current['durationAfterControl']>=60000 and current['controlDelay']>1000
 assert current['menu']>10000 and current['transferToMenuOrTimeout']>80000000
 assert 'All 536 file hashes reproduced' in txt('bench/rebuilt.txt')

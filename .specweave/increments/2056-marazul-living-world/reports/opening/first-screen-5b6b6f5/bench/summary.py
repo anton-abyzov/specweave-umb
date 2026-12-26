@@ -67,6 +67,8 @@ The harness waited at least 33 seconds after the first menu observation before c
 
 ## What crossed the loopback server
 
+**Correction.** The original server recorded file sizes for bodyless `HEAD` requests. The [recalculation]({out}/bench/payloads.py) matches zero-byte browser entries to the rock, mooring post and effects probes. Removing 13 such entries lowers the candidate by 13,127,463 bytes to 225,782,611 bytes through the menu. The earlier baseline had 12 such entries. The vehicle image result is unchanged. The raw traces remain intact.
+
 The [response ledger]({out}/payloads.tsv) counts local payloads through the menu timestamp. The baseline column ends at timeout. The server clock and browser timeline differ by the initial request time. Navigation and instrumentation are excluded. The local server reports no-store bodies, so the total differs from the browser’s resource timing estimate.
 
 ```chart

@@ -2,15 +2,40 @@
 from pathlib import Path
 import json,re
 from collections import defaultdict,Counter
+def bodies(rows,last):
+ # The old loopback probe logged stat(file).size even for HEAD. Reconcile
+ # only the two known callers with bodyless responses in Resource Timing.
+ if all('method' in row for row in rows):
+  for row in rows:
+   assert row['method'] in ('GET','HEAD')
+   if row['method']=='HEAD': assert row['n']==0
+  return rows
+ heads=Counter(u for u,_,_,transfer,body in last['resources']
+               if u.startswith('/') and transfer==300 and body==0)
+ sizes={e['u']:e['n'] for e in rows}
+ for u,n in heads.items():
+  assert re.fullmatch('/models/props/(rock_[abc]|rock_small|bollard_ship)\.glb|/fx/(puff_[abc]\.webp|sheet\.png|shards(_mask)?\.png)',u),u
+  assert n+1==sum(e['u']==u for e in rows),u
+  assert any(k==u and body==sizes[u] for k,_,_,_,body in last['resources']),u
+ # These requests all complete before the relevant cutoff. Which duplicate
+ # GET or HEAD finished first makes no difference to the grouped byte count.
+ result=[]
+ for row in rows:
+  u=row['u']
+  if heads[u]>0:
+   result.append(dict(row,n=0))
+   heads[u]-=1
+  else:result.append(row)
+ assert sum(heads.values())==0
+ return result
 def ledger(root,name):
  folder=root/'bench'/name
  rows=lambda file:[json.loads(s) for s in (folder/file).read_text().splitlines()]
  start=rows('source.jsonl')[0]['at']
- last=rows('marks.jsonl')[-1]
- assert last['type']=='done'
+ last,=(e for e in rows('marks.jsonl') if e['type']=='done')
  end=start+(last['menu'] or last['ms'])
  keys=defaultdict(Counter)
- for e in rows('served.jsonl'):
+ for e in bodies(rows('served.jsonl'),last):
   u=e['u']
   if e['at']>end or u=='/':continue
   if u.startswith('/models/'):k='/'.join(u.split('/')[:3])

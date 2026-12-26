@@ -38,14 +38,16 @@ The harness waited at least 33 seconds after the first menu observation before c
 
 ## What crossed the loopback server
 
+**Correction.** The original server recorded file sizes for bodyless `HEAD` requests. The [recalculation](/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/first-screen-5b6b6f5/bench/payloads.py) matches zero-byte browser entries to the rock, mooring post and effects probes. Removing 13 such entries lowers the candidate by 13,127,463 bytes to 225,782,611 bytes through the menu. The earlier baseline had 12 such entries. The vehicle image result is unchanged. The raw traces remain intact.
+
 The [response ledger](/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/first-screen-5b6b6f5/payloads.tsv) counts local payloads through the menu timestamp. The baseline column ends at timeout. The server clock and browser timeline differ by the initial request time. Navigation and instrumentation are excluded. The local server reports no-store bodies, so the total differs from the browser’s resource timing estimate.
 
 ```chart
 stack | Local assets served through the menu | MB
 Vehicles | 76.724
 Textures | 59.178
-Props | 32.323
-Effects | 17.215
+Props | 27.803
+Effects | 8.608
 Motion | 11.025
 Other assets | 42.445
 ```
@@ -92,7 +94,7 @@ Each of six fresh Node processes used the same physics setup. The order was base
 
 I rechecked the [older physical evidence](/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/release-d9081b5/integration.md) on `d9081b5`. All 30 pair replays recorded instantaneous peaks and the four-step statistic. The single-step peak was 27.27 cm against a parked van at 30 m/s. The sustained peak was 4.95 cm against a parked sedan at 15 m/s. Archived approach coordinates are rounded. The edge test attempted 704 pushes and sampled hazards every six ticks. A separate replay recorded two neighboring pedestrians within 3 m at each of four impacts and actual AI calls on each of the 6, 12 and 24 tick schedules. [Impact trace](/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/first-screen-5b6b6f5/physical/pairs.log) · [Crowd trace](/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/first-screen-5b6b6f5/physical/pressure.log) · [Instrumentation](/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/first-screen-5b6b6f5/physical/observe-source.mjs)
 
-To check this archive, run `python3 /Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/first-screen-5b6b6f5/verify.py 5b6b6f55f7d17898acfe3c716b18e2ee0c64cad3`. Append `/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lead/first-screen/5b6b6f5/dist` to verify the local files against the captured hashes.
+To check this archive, run `python3 /Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/first-screen-5b6b6f5/verify.py 5b6b6f55f7d17898acfe3c716b18e2ee0c64cad3`. Append `/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lead/first-screen-quality/5b6b6f5/dist` to verify the local files against the captured hashes.
 
 ## Still required before release
 

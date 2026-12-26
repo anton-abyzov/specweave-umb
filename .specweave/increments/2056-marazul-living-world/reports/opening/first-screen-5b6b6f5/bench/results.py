@@ -7,9 +7,9 @@ root=Path(__file__).resolve().parent
 if root.name=='bench':root=root.parent
 def read(p):return list(map(json.loads,p.read_text().splitlines()))
 def scan(d):
- events=read(d/'marks.jsonl');end=events[-1]
- assert end['type']=='done',d
- server=read(d/'served.jsonl')
+ events=read(d/'marks.jsonl');end,=(e for e in events if e['type']=='done')
+ import runpy
+ server=runpy.run_path(str(Path(__file__).with_name('payloads.py')))['bodies'](read(d/'served.jsonl'),end)
  src=read(d/'source.jsonl')[0]
  shared=[r for r in server if re.fullmatch('/assets/[0-9a-f]{64}.webp',r['u'])]
  device=next((e.get('device') for e in events if e['type']=='renderer'),None)

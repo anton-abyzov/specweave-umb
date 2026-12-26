@@ -6,6 +6,7 @@ AI updates at each schedule {'planter': {6: 60, 12: 15, 24: 8}, 'bed': {6: 60, 1
 d9081b5 {'first': 190.29, 'world': 113.4, 'p95': 5.77}
 5b6b6f5 {'first': 147.2, 'world': 71.94, 'p95': 5.49}
 Tree transforms and collider signatures match.
+Candidate response bodies through menu 225782611 bytes, through end 225866651 bytes
 Shared vehicle response bytes 12329968 2611288
 Menu ms 303763.1 delay to movement ms 20651.4 post-control frames {'samples': 7, 'p95': 8937.2, 'p99': 8937.2, 'worst': 8937.2, 'tasks50': 6, 'maxTask': 8935}
 Reported transfer through menu or timeout 225863852 bytes
