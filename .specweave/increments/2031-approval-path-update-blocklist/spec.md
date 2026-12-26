@@ -39,8 +39,8 @@ Out:
 
 ## API and CLI terms
 
-- AC-02 requires the literal tier `UNVERIFIED` for T0 or tainted skills.
-- AC-05 covers the consent flag `--allow-unverified`.
+- The API returns the literal tier `UNVERIFIED` for T0 or tainted skills.
+- The CLI consent flag is `--allow-unverified`.
 
 ## Approach
 
