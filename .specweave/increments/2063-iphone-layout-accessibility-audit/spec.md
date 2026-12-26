@@ -38,3 +38,23 @@ Use December 1, 2026 from commit `20d562b158` as the fallback. Version 1.0.4 is 
 ### T-03 Check readable layouts and accessible controls across devices
 
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/ios/UITests/HitTargetAuditUITests.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/MobileReadabilityUITests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Drawer/ColumnHeader.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Drawer/DrawerView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Drawer/SidebarView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Drawer/DrawerSearchView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/CoordinatorSheet.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ModelOptionsMenu.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ThreadActionsMenu.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Overview/ProjectOverviewView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/Weave/Components/TitleCapsule.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/Weave/Components/DrawerContainer.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/Weave/Components/WeaveTextField.swift, .specweave/increments/2063-iphone-layout-accessibility-audit/reports/audit.md | Test: bash Tools/sim.sh test -only-testing:SpecWithCodeUITests/HitTargetAuditUITests
+
+### T-04 Clarify phone settings in the guides that failed the package check
+
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/docs/library.json, repositories/anton-abyzov/specwithcode/docs/user/appearance.md, repositories/anton-abyzov/specwithcode/docs/user/open-source-licenses.md | Test: cd packages/shared && ../../node_modules/.bin/vp test run src/settingsMenuLint.guard.test.ts src/settingsMenu.test.ts
+
+### T-05 Verify a thread opened directly with an appearance override
+
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ChatView.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/AdaptiveLayoutUITests.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/HitTargetAuditUITests.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/ThreadUITests.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/DuoFoldUITests.swift | Test: Run targeted ThreadUITests, AdaptiveLayoutUITests, HitTargetAuditUITests and DuoFoldUITests on owned simulators.
+
+### T-06 Keep the machine visible in the folded header and the instructions editor at least 44 pt tall
+
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ChatView.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Settings/ProjectSettingsSheet.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/Weave/Components/WeaveTextField.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/HitTargetAuditUITests.swift | Test: Inspect both folded header appearances, tap an edge of the Instructions field and repeat the target audit on the unfolded Duo.
+
+### T-07 Check provider selection after scrolling the folded model picker
+
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/ios/UITests/ModelOptionsUITests.swift | Test: Verify the chosen family and actual selection after scrolling on the folded Duo and an iPhone.
+
+### T-08 Read each Settings title only once
+
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Settings/GlobalSettingsSheet.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/HitTargetAuditUITests.swift | Test: Inspect combined and nested machine, display and voice labels in the Settings accessibility tree on each layout.
