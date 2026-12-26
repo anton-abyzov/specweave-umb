@@ -1,0 +1,6 @@
+src/render/index.ts
+src/render/warm.ts
+src/story/scene/index.ts
+src/story/scene/near.ts
+tests/render.check.ts
+tests/story.check.ts

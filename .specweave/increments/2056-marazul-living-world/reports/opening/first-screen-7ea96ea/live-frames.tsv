@@ -1,0 +1,14 @@
+tick	start_ms	work_ms	previous_interval_ms	fov	fern	pot	new_pipeline_cache_entries	cache_size	programs	control
+1	295147.5	38.0	1.8	56	False	False	0	452	756	False
+2	312596.3	909.5	17448.8	28	True	True	9	461	772	False
+3	337624.4	77.3	25028.1	38	False	False	0	461	772	False
+4	354580.5	71.8	16956.1	56	False	False	0	461	772	False
+5	367251.3	45.1	12670.8	56	False	False	0	461	772	False
+6	376156.4	51.9	8905.1	56	False	False	0	461	772	True
+7	385005.1	43.4	8848.7	56	False	False	0	461	772	True
+8	393927.6	54.7	8922.5	56	False	False	0	461	772	True
+9	402664.6	48.9	8736.9	56	False	False	0	461	772	True
+10	411777.2	41.2	9112.7	56	False	False	0	461	772	True
+11	420470.6	36.6	8693.4	56	False	False	0	461	772	True
+12	429370.8	40.1	8900.2	56	False	False	0	461	772	True
+13	437933.6	35.6	8562.8	56	False	False	0	461	772	True

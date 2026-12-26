@@ -1,0 +1,8 @@
+const {createGame}=await import(process.cwd()+'/src/core/game.ts')
+const {kitOf}=await import(process.cwd()+'/src/world/props/kit.ts')
+const {ctx,loop}=await createGame()
+const kit=kitOf(ctx)
+for(const id of ['cafe_table','parasol','cafe_chair'])for(const p of kit.all(id))if(Math.hypot(p.pos.x-570.55,p.pos.z+116.2)<3.8)console.log(id,p.pos.toArray(),p.def.h,p.scale)
+for(const [id,e] of ctx.entities.all)if(e.pos.distanceTo(ctx.me.pos)<38&&e.kind==='car')console.log(id,e.model,e.pos.toArray())
+console.log('ground',ctx.world.ground(557.2,-95))
+process.exit(0)

@@ -1,0 +1,21 @@
+Initial five checks: Story failed in gone. Three isolated replays passed. Repeat on 7ea96ea35e7478ffd3c2102b3327613bab155140
+typecheck exit 0
+render exit 0
+story exit 0
+scenes exit 0
+core exit 0
+Release remains held regardless of rerun.
+516 unchanged non-script assets excluding index.html
+All 536 local build digests match
+before menu 303763.1 ms, move 20651.4 ms, p95 8937.2 ms from 7 samples, bytes 225782611
+after menu 312595.7 ms, move 21576.1 ms, p95 9112.7 ms from 7 samples, bytes 225801689
+First directed camera [572.4024177217589, 3.4954782030067175, -118.90417596541768] interval before 17448.8 ms, to following tick 25028.1 ms. Cached pipeline insertions in that tick 9
+All recorded live pipeline insertions 9
+street shift m 0.0 rotation degrees 2e-06 clock delta s 0.0
+water shift m 0.0 rotation degrees 0.0 clock delta s 0.0
+day shift m 0.0 rotation degrees 0.0 clock delta s 0.0
+dusk shift m 0.0 rotation degrees 0.0 clock delta s 0.0
+fern shift m 0.0 rotation degrees 0.0 clock delta s 0.0
+sun shift m 0.0 rotation degrees 0.0 clock delta s 0.0
+Tracked warm-up work {'views': 9, 'rounds': 12, 'pipelines': 0, 'repeats': 0, 'submitted': 360, 'empty': 591, 'outstanding': 0, 'city': {'count': 3, 'forced': 1, 'mapsMs': 3420.8, 'cpuMs': 16844.0}, 'camera': {'count': 12, 'forced': 10, 'mapsMs': 1138.6, 'cpuMs': 4162.8}, 'replay': {'count': 0, 'forced': 0, 'mapsMs': 0, 'cpuMs': 0}}
+Diagnostics only. No hardware, full route, film timing or release certification.

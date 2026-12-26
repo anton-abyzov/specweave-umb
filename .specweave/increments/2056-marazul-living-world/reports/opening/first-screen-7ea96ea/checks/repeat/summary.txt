@@ -1,0 +1,5 @@
+typecheck exit 0
+render exit 0
+story exit 0
+scenes exit 0
+core exit 0

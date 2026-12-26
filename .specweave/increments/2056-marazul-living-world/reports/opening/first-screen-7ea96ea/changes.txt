@@ -1,0 +1,4 @@
+7ea96ea35e7478ffd3c2102b3327613bab155140 2056: follow the simulated café table through settling on either client
+a8ed3b73ad9f0aebd7ad4985642fe75d769b4608 2056: start the title clock on its first directed frame
+a6834e1005ad488232d23c043a861d2cef8aa898 2056: set the close-up fern on the café table and give each leaflet a folded edge
+bed377964d7403efb532c4bd32e177d244170675 2056: replay newly linked camera shaders and clip only hidden GL priming draws

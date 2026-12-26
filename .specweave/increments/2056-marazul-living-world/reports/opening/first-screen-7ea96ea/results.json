@@ -1,0 +1,170 @@
+{
+  "before": {
+    "html": "bbd72c4b2592d698d0f135d70d7c1e1ebb09f719cd81ea07f58fdcf5b7bb0229",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "ready": 276519.5,
+    "menu": 303763.1,
+    "delay": 20651.4,
+    "travelM": 0.09681,
+    "first": {
+      "samples": 96,
+      "p95": 16941.1,
+      "p99": 105317.2,
+      "maxFrame": 105317.2,
+      "tasks50": 39,
+      "maxTask": 104536
+    },
+    "title": {
+      "samples": 2,
+      "p95": 25216.4,
+      "p99": 25216.4,
+      "maxFrame": 25216.4,
+      "tasks50": 2,
+      "maxTask": 25214
+    },
+    "movement": {
+      "samples": 2,
+      "p95": 11394.1,
+      "p99": 11394.1,
+      "maxFrame": 11394.1,
+      "tasks50": 2,
+      "maxTask": 9255
+    },
+    "play": {
+      "samples": 7,
+      "p95": 8937.2,
+      "p99": 8937.2,
+      "maxFrame": 8937.2,
+      "tasks50": 6,
+      "maxTask": 8935
+    },
+    "elapsedAfterMovement": 70211.7,
+    "warmup": {
+      "begin": 4835,
+      "city": 33691,
+      "views": 191838,
+      "full": 46155,
+      "toMenu": 27244.1
+    },
+    "programs": null,
+    "cpuMedian": 24.68,
+    "cpuPeak": 99.83,
+    "heads": 13,
+    "sharedGets": 45,
+    "sharedBytes": 2611288,
+    "throughMenu": 225782611,
+    "groups": {
+      "/models/foliage": 10444367,
+      "/models/gadgets": 7137171,
+      "/models/people": 7318477,
+      "/models/props": 27803216,
+      "/models/vehicles": 76723752,
+      "assets": 2642816,
+      "audio": 4992570,
+      "basis": 527333,
+      "fonts": 192820,
+      "fx": 8607727,
+      "js": 8891748,
+      "motion": 11024609,
+      "signs": 297820,
+      "textures": 59178185
+    }
+  },
+  "after": {
+    "html": "c7e8b459a776a2cfe7849f3d2f00bdc925a0cd30a54a3dd87bf9d6b7f9b259a6",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "ready": 295145.8,
+    "menu": 312595.7,
+    "delay": 21576.1,
+    "travelM": 0.09687,
+    "first": {
+      "samples": 91,
+      "p95": 16553.1,
+      "p99": 121071.5,
+      "maxFrame": 121071.5,
+      "tasks50": 38,
+      "maxTask": 120289
+    },
+    "title": {
+      "samples": 3,
+      "p95": 25028.7,
+      "p99": 25028.7,
+      "maxFrame": 25028.7,
+      "tasks50": 2,
+      "maxTask": 25020
+    },
+    "movement": {
+      "samples": 1,
+      "p95": 8904.8,
+      "p99": 8904.8,
+      "maxFrame": 8904.8,
+      "tasks50": 2,
+      "maxTask": 12668
+    },
+    "play": {
+      "samples": 7,
+      "p95": 9112.7,
+      "p99": 9112.7,
+      "maxFrame": 9112.7,
+      "tasks50": 7,
+      "maxTask": 9110
+    },
+    "elapsedAfterMovement": 70117.5,
+    "warmup": {
+      "begin": 4856,
+      "city": 31409,
+      "views": 223547,
+      "full": 35334,
+      "toMenu": 17449.7
+    },
+    "programs": {
+      "views": 9,
+      "rounds": 12,
+      "pipelines": 0,
+      "repeats": 0,
+      "submitted": 360,
+      "empty": 591,
+      "outstanding": 0,
+      "city": {
+        "count": 3,
+        "forced": 1,
+        "mapsMs": 3420.8,
+        "cpuMs": 16844.0
+      },
+      "camera": {
+        "count": 12,
+        "forced": 10,
+        "mapsMs": 1138.6,
+        "cpuMs": 4162.8
+      },
+      "replay": {
+        "count": 0,
+        "forced": 0,
+        "mapsMs": 0,
+        "cpuMs": 0
+      }
+    },
+    "cpuMedian": 21.09,
+    "cpuPeak": 99.53,
+    "heads": 13,
+    "sharedGets": 45,
+    "sharedBytes": 2611288,
+    "throughMenu": 225801689,
+    "groups": {
+      "/models/foliage": 10444367,
+      "/models/gadgets": 7137171,
+      "/models/people": 7333545,
+      "/models/props": 27803216,
+      "/models/vehicles": 76723752,
+      "assets": 2642816,
+      "audio": 4992570,
+      "basis": 527333,
+      "fonts": 192820,
+      "fx": 8607727,
+      "js": 8895758,
+      "motion": 11024609,
+      "signs": 297820,
+      "textures": 59178185
+    }
+  }
+}

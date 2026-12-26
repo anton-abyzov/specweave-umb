@@ -1,0 +1,3 @@
+start: play began 0.4 s after the last one was done, both in control within 2 s
+saved: a reload keeps everything, broken data falls back
+start,saved ok in 6.3 s
