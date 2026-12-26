@@ -1,0 +1,40 @@
+# Check that the features recently added to the Persi iPhone app are well designed and display properly on the latest iPhones, then fix what is not
+
+## Problem
+
+Recent iPhone changes affect reading, decisions, navigation and keyboard ownership. Seven failing UI tests and the risk that a composer can take Search input need current simulator evidence before submission.
+
+## Scope
+
+Audit recent user-facing changes on iPhone 17, 18 Pro and Duo, including open-screen hinge transitions, across appearances and text sizes. Prioritize blocked actions, lost input and unusable screens. No physical devices, distribution, uploads or submission.
+
+## Acceptance Criteria
+
+- [ ] AC-01: A person can read and answer a pending request, send a message, and stop an active reply.
+- [ ] AC-02: Search owns typing while open. The composer keeps the intended focus and draft across layout changes.
+- [ ] AC-03: The selected thread and reading position survive folding. Navigation stays reachable in both layouts.
+- [ ] AC-04: Recent iPhone controls have meaningful spoken names, usable order and 44 pt targets. Critical content stays readable at larger sizes, in light and dark, with reduced motion and with the keyboard up.
+
+## Approach
+
+Map history to the native screens. Run the existing UI tests on disposable, headless devices before changing code. Inspect rendered frames and accessibility output to distinguish obsolete expectations from broken UI. Fix the smallest shared component responsible for each issue, then repeat the checks. Record device screenshots, scope and limits in the private report.
+
+## Decisions
+
+### Defaulted
+
+Use December 1, 2026 from commit `20d562b158` as the fallback. Version 1.0.4 is public but the build override does not identify a commit. Use native simulator fixtures and Xcode accessibility snapshots. Keep the 760 pt sidebar threshold.
+
+## Tasks
+
+### T-01 Triage submission risks and fix action or keyboard regressions
+
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ChatView.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/ThreadUITests.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/ComposerUITests.swift | Test: bash Tools/sim.sh test -only-testing:SpecWithCodeUITests/ThreadUITests -only-testing:SpecWithCodeUITests/ComposerUITests
+
+### T-02 Exercise open-screen folds and navigation
+
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/UITests/AdaptiveLayoutUITests.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/DuoFoldUITests.swift, repositories/anton-abyzov/specwithcode/apps/ios/Tools/duo-fold-test.sh | Test: bash Tools/duo-fold-test.sh
+
+### T-03 Check readable layouts and accessible controls across devices
+
+- AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/ios/UITests/HitTargetAuditUITests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Drawer/ColumnHeader.swift, .specweave/increments/2063-iphone-layout-accessibility-audit/reports/audit.md | Test: bash Tools/sim.sh test -only-testing:SpecWithCodeUITests/HitTargetAuditUITests

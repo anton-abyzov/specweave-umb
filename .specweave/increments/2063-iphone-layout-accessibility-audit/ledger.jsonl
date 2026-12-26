@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"cli@Anton-M5MAX-PROLED.local","at":"2026-12-26T06:47:49.218Z","note":"renumbered from 2061-iphone-layout-accessibility-audit to 2063-iphone-layout-accessibility-audit"}
+{"t":"*","e":"status","by":"codex@anton-m5max-proled","at":"2026-12-26T06:48:39.262Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@anton-m5max-proled","at":"2026-12-26T06:48:39.266Z","note":"session 01a2b117-585d-7ea2-9d2a-dc82725c7fd8"}
+{"t":"T-01","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-26T06:48:39.269Z","line":"Checking approval, sending and keyboard focus on headless iPhones"}
+{"t":"T-02","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-26T06:49:29.130Z","line":"Testing the open app through real Duo simulator folds"}
+{"t":"T-03","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-26T06:49:35.885Z","line":"Measuring contrast, clipping, targets and navigation on each display"}
