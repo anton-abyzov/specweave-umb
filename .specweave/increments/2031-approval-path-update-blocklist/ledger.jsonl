@@ -22,3 +22,8 @@
 {"t":"*","e":"session","by":"codex@antons-macbook-m4max#7922b697c2df","at":"2026-12-26T03:21:41.109Z","note":"session 01a2ae30-1227-78c3-b327-3313fcf77ecd"}
 {"t":"T-06","e":"claim","by":"codex@antons-macbook-m4max#7922b697c2df","at":"2026-12-26T03:21:41.110Z","note":"Resume this thread's blocked task after run 168 ended and the public hash arrived."}
 {"t":"T-06","e":"done","by":"codex@antons-macbook-m4max#7922b697c2df","at":"2026-12-26T03:21:42.363Z","evidence":"curl -fsS https://verified-skill.com/api/v1/skills/anton-abyzov/vskill/scout/security | grep -q '\"overallVerdict\":\"PASS\"' → exit 0\nlog: .specweave/increments/2031-approval-path-update-blocklist/reports/task-T-06.txt\nReleased vskill 1.3.1 installed hyperframes-best-practices with 3 scripts, VERIFIED, exit 0. All 5 files matched tree 873af6f925d8. Blocked skill exited 1. See reports/rescan-own-skills.md.\nHEAD ce17a9ce91"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max","at":"2026-12-26T03:30:47.654Z","note":"review by gemini-4-neon (google) at f5c54a38c8e4: ship · reports/reviews/review-gemini-4-neon-7.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max#7922b697c2df","at":"2026-12-26T03:30:48.047Z","note":"review by gemini-4-neon (google) at 5c3d4d7f2aa5: ship · reports/reviews/review-gemini-4-neon-8.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max#7922b697c2df","at":"2026-12-26T03:30:48.530Z","note":"review by gemini-4-neon (google) at d6d2a32e2782: ship · reports/reviews/review-gemini-4-neon-9.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max#7922b697c2df","at":"2026-12-26T03:30:52.603Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max#7922b697c2df","at":"2026-12-26T03:30:52.605Z","status":"completed"}
