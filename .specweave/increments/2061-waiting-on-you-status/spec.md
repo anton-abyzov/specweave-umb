@@ -40,3 +40,6 @@ Extend the shared report parser used by server and web. Exercise projection repl
 
 ### T-04 Preserve login requests and ignore quoted settlements
 - AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/reportDocument.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/reportDocument.test.ts, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/ThreadAttention.swift, repositories/anton-abyzov/specwithcode/apps/android/sync/src/main/kotlin/com/specwithcode/sync/StatusReport.kt, repositories/anton-abyzov/specwithcode/apps/web/src/studio/threadStatusCases.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/threadStatusCases/08.json | Test: cd repositories/anton-abyzov/specwithcode && pnpm exec vp test run packages/shared/src/reportDocument.test.ts apps/web/src/studio/threadStatusCases.test.ts
+
+### T-05 Align closure proof with the six web checks
+- AC: AC-03 | Files: .specweave/config.json | Test: node -e "const checks=Object.values(require('./.specweave/config.json').testing.ciProofChecks['repositories/anton-abyzov/specwithcode'])[0]; for(let i=1;i<=6;i++)require('node:assert')(checks.includes('PR Gate (web '+i+'/6)'))"
