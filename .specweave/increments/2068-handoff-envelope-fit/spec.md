@@ -25,13 +25,15 @@ Out: a separate transport for checkpoint metadata over 4 MiB (it is refused befo
 
 ## Approach
 
-1. `handoffSeed` in `handoffPreflight.ts` stays word for word: it is what older receivers run. A new pure planner (`handoffSeedPlan.ts`) returns it unchanged when it fits with its final framing. Otherwise it writes a compact message from whole lines only: mandatory rules and the record reference first, then next step, leased owners, receipts, notes, skipped paths and messages while they fit, with a count for what is left out. Mandatory text is bounded by the schema (label 120, branch 512), so it always fits.
-2. The full record is written under the state directory (`HandoffContextStore.ts`), keyed by the continuation thread, atomically, and read back by digest before the acceptance is claimed. The thread record keeps the digest and the source, thread, sequence and epoch. A new read tool, `studio_handoff_context`, pages it behind the same access check as other thread reads.
-3. The first turn of an idle continuation verifies the record. The structured journal, `resumeTurnKey` and the epoch guards stay authoritative.
+1. `handoffSeed` in `handoffPreflight.ts` stays word for word: it is what older receivers run. A new pure planner (`handoffSeedPlan.ts`) returns it unchanged when it fits with its final framing. Otherwise it writes a compact message from whole lines only: mandatory rules and the record reference first, then the next step, running children, receipts, done, open questions, skipped paths and the last messages while they fit, with a count for what is left out. Mandatory text is bounded by the schema (label 120, branch 512), so it always fits.
+2. The full record is written under the state directory (`HandoffContextStore.ts`), named by the continuation thread and its digest, written if absent, and read back before anything else on the destination changes. A missing or altered file is rebuilt from the local replica when that gives the same digest. The thread record keeps the digest and the source, thread, sequence and epoch. A new read tool, `studio_handoff_context`, pages it. A thread reads only its own record; a client outside a thread names one and passes the same access check as other thread reads.
+3. The turn gate verifies the record before any first turn, idle or resumed. The structured journal, `resumeTurnKey` and the epoch guards stay authoritative.
 4. `checkpointLocked` puts the parent instruction in the first child's brief only, leaves parent receipts to the checkpoint's own journal (every receiver already lists them), and adds an optional `effects` array per child.
 5. Capability `handoff.context-fit`. Without it, the source runs the older formatter on its own checkpoint in `peerPreflight` and again after it stopped a running turn, and refuses before the takeover.
 6. `threadFailures` gains the unknown-child check; takeover uses its answer. Size can no longer fail on an updated receiver.
-7. `releaseRefused` reports whether it was saved; only then does the interrupted turn restart.
+7. `releaseRefused` reports whether it was saved; only then does the interrupted turn restart. A later tick restarts it only for a move recorded as failed, including an old hold that no machine accepted.
+
+Limits: a crash between the saved release and the restart leaves the turn stopped. A move refused before it was sent, whose release could not be saved, is released later without a restart. Record files stay on disk when their thread is deleted.
 
 Rejected: raising 3,500 (it still puts unbounded old assignments in a new session); a pointer to the source thread (the source may be off); parsing child text to decide what is safe.
 
