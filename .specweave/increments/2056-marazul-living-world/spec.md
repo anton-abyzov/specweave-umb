@@ -128,3 +128,7 @@ Risks: the shared Mac is near full disk and heavily loaded, so timing results ne
 ### T-18 Release the door handle before the seat pose takes over
 
 - AC: AC-08 | Files: tidebreak-run/game/src/people/vehicle.ts | Test: cd tidebreak-run/game && npm run check:seat && TB_SEAT_PLAYERS=1 npm run check:seat
+
+### T-19 Fix pursuit and rescue regressions in the combined street and vehicle build
+
+- AC: AC-05, AC-08, AC-09, AC-12 | Files: tidebreak-run/game/src/ai/rivals/ashore.ts, tidebreak-run/game/src/ai/rivals/sea.ts, tidebreak-run/game/src/ai/rivals/wheels.ts, tidebreak-run/game/src/ai/rivals/law.ts | Test: cd tidebreak-run/game && npm run check:rivals
