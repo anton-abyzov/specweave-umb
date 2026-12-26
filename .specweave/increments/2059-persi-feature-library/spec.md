@@ -30,14 +30,14 @@ Out:
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `reports/inventory/features.json` lists every user-facing feature with a plain name, one-line benefit, area, code evidence (path:line at a named commit), platforms, its current page, and status correct, outdated, missing or internal. Every Settings page, app route, CLI command and `CHANGELOG.md` heading is covered by a feature or listed as skipped with a reason.
-- [ ] AC-02: `reports/inventory/pages.json` holds one row for each of the 170 app docs, 14 public pages and 22 published guides: audience, accuracy verdict, evidence for each wrong claim, and disposition keep, update, merge, move or retire. A script checks that no file is missing or listed twice.
-- [ ] AC-03: Each claim found wrong in a user page is corrected in a merged pull request or listed as open with its reason. `docs/README.md` leads to every user page.
-- [ ] AC-04: `reports/recommendation.md` names one public home and one channel mix, each with reasons, sources and what would change the choice.
-- [ ] AC-05: The Shared Desktop sample page has at least 3 real screenshots from the current app on an isolated demo profile with no private data, leads with the benefit, then steps, then limits, and says plainly that the first approval on a Linux computer needs its administrator password and cannot be granted from a distance. It claims no Linux result that increment 2018 has not recorded.
-- [ ] AC-06: A 16:9 tutorial draft and a 9:16 Short draft for Shared Desktop exist with script, captions and a frame check. Every app screen in them is a real capture; diagrams are clearly drawn as diagrams. Nothing is published.
-- [ ] AC-07: The sample page renders on the proposed home at 1440 px and 390 px, light and dark, with working links and alt text, on a build that is not public until Anton accepts it.
-- [ ] AC-08: GPT-6.3 Astra has reviewed the inventory, the page corrections and the sample; every finding is checked against the code and fixed or answered.
+- [x] AC-01: `reports/inventory/features.json` lists every user-facing feature with a plain name, one-line benefit, area, code evidence (path:line at a named commit), platforms, its current page, and status correct, outdated, missing or internal. Every Settings page, app route, CLI command and `CHANGELOG.md` heading is covered by a feature or listed as skipped with a reason.
+- [x] AC-02: `reports/inventory/pages.json` holds one row for each of the 170 app docs, 14 public pages and 22 published guides: audience, accuracy verdict, evidence for each wrong claim, and disposition keep, update, merge, move or retire. A script checks that no file is missing or listed twice.
+- [x] AC-03: Each claim found wrong in a user page is corrected in a merged pull request or listed as open with its reason. `docs/README.md` leads to every user page.
+- [x] AC-04: `reports/recommendation.md` names one public home and one channel mix, each with reasons, sources and what would change the choice.
+- [x] AC-05: The Shared Desktop sample page has at least 3 real screenshots from the current app on an isolated demo profile with no private data, leads with the benefit, then steps, then limits, and says plainly that the first approval on a Linux computer needs its administrator password and cannot be granted from a distance. It claims no Linux result that increment 2018 has not recorded.
+- [x] AC-06: A 16:9 tutorial draft and a 9:16 Short draft for Shared Desktop exist with script, captions and a frame check. Every app screen in them is a real capture; diagrams are clearly drawn as diagrams. Nothing is published.
+- [x] AC-07: The sample page renders on the proposed home at 1440 px and 390 px, light and dark, with working links and alt text, on a build that is not public until Anton accepts it.
+- [x] AC-08: GPT-6.3 Astra has reviewed the inventory, the page corrections and the sample; every finding is checked against the code and fixed or answered.
 
 ## Approach
 
@@ -86,7 +86,7 @@ Risks: the app releases every 6 hours, so a capture can age. Each picture record
 **Dependencies**: T-05
 
 ### T-07 Shared Desktop tutorial draft and Short draft
-- AC: AC-06 | Files: .specweave/increments/2059-persi-feature-library/reports/video/ | Test: ffprobe -v error .specweave/increments/2059-persi-feature-library/reports/video/shared-desktop-tutorial.mp4
+- AC: AC-06 | Files: .specweave/increments/2059-persi-feature-library/reports/video/ | Test: ffprobe -v error .specweave/increments/2059-persi-feature-library/reports/video/shared-desktop/tutorial-draft.mp4
 **Dependencies**: T-05
 
 ### T-08 GPT-6.3 Astra review and fixes

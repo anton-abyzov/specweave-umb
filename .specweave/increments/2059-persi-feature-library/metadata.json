@@ -1,18 +1,19 @@
 {
   "id": "2059-persi-feature-library",
   "uuid": "b8ca3eaa-b79e-4737-9eab-235e4aced6b2",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-26T06:43:51.731Z",
-  "updated": "2026-12-26T06:43:51.731Z",
-  "lastActivity": "2026-12-26T06:43:51.731Z",
+  "updated": "2026-12-26T08:47:42.439Z",
+  "lastActivity": "2026-12-26T08:47:42.439Z",
   "title": "Persi feature library: every feature with real pictures, short text and videos",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
-    "repositories/anton-abyzov/specwithcode",
     "repositories/anton-abyzov/persi-site",
-    "repositories/anton-abyzov/specweave"
-  ]
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {}
 }
