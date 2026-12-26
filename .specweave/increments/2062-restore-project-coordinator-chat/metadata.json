@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-26T06:44:52.469Z",
-  "updated": "2026-12-26T06:48:53.208Z",
-  "lastActivity": "2026-12-26T06:48:53.208Z",
+  "updated": "2026-12-26T07:06:58.794Z",
+  "lastActivity": "2026-12-26T07:06:58.794Z",
   "title": "Restore the coordinator chat when selecting a project",
   "project": "specweave-umb",
   "previousIds": [
