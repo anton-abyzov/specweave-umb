@@ -16,3 +16,9 @@ Read the User Timing entries on a real visit. Keep the browser, cold cache state
 | `tb:distant:begin` | Two animation callbacks after readiness, the idle queue can start the remaining distance levels. Check network requests and stalls during play. |
 
 Do not sum overlapping intervals. A delayed event loop also delays promise callbacks. Driver-only shader time and physical display latency need separate evidence. A visit on SwiftShader cannot establish accelerated M5 performance.
+
+## Keep visits separate
+
+Use the normal title route. Omit `?stats`, `?manual` and room links for this measurement. Each disables deferred car loading. Isolate one timed visit at a time. Create a unique identifier for each document load, including automatic reloads of the same URL. Include it in every observation and save the actual renderer, adapter, quality, viewport, pixel ratio and host CPU samples with each visit. Carry the same identifiers onto captures from separate picture visits. If the adapter is unknown, leave it unidentified.
+
+Use the `tb:menu:interactive` mark from that document as the cutoff for readiness. Compare each measurement’s start and end with the cutoff. Report work completed by the cutoff separately from work already submitted but still pending, and work started later. Preserve unfinished promise waits as unknown if the visit ends. Separate first picture, successful input, movement and sustained gameplay. The picture probe waited for a canvas readback and upload before counting. Its summary already included the mark for the distant queue.

@@ -44,14 +44,16 @@ if 'paired' in results:
  import statistics
  before=statistics.median(pair["baseline"]["blocks"])
  after=statistics.median(pair["candidate"]["blocks"])
- paired_text=f"In a separate {out('paired')} comparison, the old solver used {before:.4f} ms and the new one {after:.4f} ms of median process CPU per full step at {cpu('paired')}. The revised solver was faster in {pair['wins']} of 60 paired blocks. The solvers alternated order, ran the same 40 sprint steps per block and reached identical positions. The difference is negligible. There is no evidence of a meaningful solver speedup. The old solver also met the target here. The original failure was a CPU budget overrun under high load. The evidence points to load sensitivity, and does not isolate a single cause for that load."
+ paired_text=f"In a separate {out('paired')} comparison, the old solver used {before:.4f} ms and the new one {after:.4f} ms of median process CPU per full step at {cpu('paired')}. The revised solver was faster in {pair['wins']} of 60 paired blocks. The solvers alternated order, ran the same 40 sprint steps per block and reached identical positions. The difference is negligible. There is no evidence of a meaningful solver speedup. The old solver also met the target here. The cause of the earlier overrun remains unknown. Its reported load is context only. The paired test supports parity and the separate quiet check establishes budget compliance."
 md=f"""# Marazul opening, December 25, 2026
 
 **Keep release and staging on hold.** {result_title}
 
 Local game `{rev}` on `lane/physical` in [the shared repository](/Users/anton/Projects/github/specweave-umb/tidebreak-run/game). The checkout stays on `main`. No deployment. {link('review.html','Open the visual comparison')} · {link('integration.log','Integrated changes and ancestry')} · {link('checks.json','Results and CPU by check')} · {link('candidate.sha256','Build hashes')}
 
-## What the first screen costs
+AC-11 and AC-13 remain open. Release still needs cold startup measurements, sustained frame times with the full crowd, moving wake footage and evidence of all eleven effects. Neither WebGPU attempt produced a saved frame. The package remains above its size limit.
+
+## What loads before the title
 
 ```chart
 stack | Unique car model files | files
@@ -73,7 +75,7 @@ The local build has {int(allfiles):,} files and {int(total):,} bytes. Its {int(n
 
 {note}
 
-The clean desktop Auto path selects High on both backends. Explicit user or URL selections still apply. A coarse-pointer device keeps adaptive selection. Low has neither ambient occlusion nor atmospheric haze. Low and Medium disable object motion blur. High keeps them, plus volume smoke, heat distortion, shadows, reflections and parallax. High starts at one internal sample per display pixel up to 2.1 million pixels. Larger screens retain the previous adaptive scale. No texture was reduced. These settings alone cannot establish all eleven visual requirements in AC-13.
+The desktop Auto code selects High for both backends. The completed captures confirm this setting only on WebGL2. Explicit user or URL selections still apply. A coarse-pointer device keeps adaptive selection. Low has neither ambient occlusion nor atmospheric haze. Low and Medium disable object motion blur. High keeps them, plus volume smoke, heat distortion, shadows, reflections and parallax. High starts at one internal sample per display pixel up to 2.1 million pixels. Larger screens retain the previous adaptive scale. No texture was reduced. These settings alone cannot establish all eleven visual requirements in AC-13.
 
 """
 def gallery(oldfile,newfile,label):
@@ -93,7 +95,7 @@ md+=f"""The fern keeps its folded leaflets with the initial focus moved onto the
 
 {link('pictures/marks.jsonl','Frame state and event order')} · {link('methods/bench.js','Functional capture method')} · {link('capture-cpu.json','Host load during the picture run')} · {link('pictures/system.jsonl','Host samples')}
 
-## Why cloth failed
+## What the cloth checks establish
 
 The old {link('previous/cloth-bf1956e.txt','cloth result')} failed its process CPU budget on a busy host. All physical checks passed. Its CPU percentage was unrecorded. The reported one-minute load was 36 on an 18-CPU host.
 
