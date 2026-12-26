@@ -1,0 +1,13 @@
+{
+  "id": "2060-full-access-jarvis-fewer-prompts",
+  "uuid": "311c102e-8ebb-410f-a557-55d14cbd3e80",
+  "status": "active",
+  "type": "feature",
+  "kind": "feature",
+  "priority": "P1",
+  "created": "2026-12-26T05:36:00.239Z",
+  "updated": "2026-12-26T05:36:00.239Z",
+  "lastActivity": "2026-12-26T05:36:00.239Z",
+  "title": "Minimize Full access and Jarvis confirmation prompts",
+  "project": "specweave-umb"
+}
