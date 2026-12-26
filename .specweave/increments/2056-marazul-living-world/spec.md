@@ -132,3 +132,11 @@ Risks: the shared Mac is near full disk and heavily loaded, so timing results ne
 ### T-19 Fix pursuit and rescue regressions in the combined street and vehicle build
 
 - AC: AC-05, AC-08, AC-09, AC-12 | Files: tidebreak-run/game/src/ai/rivals/ashore.ts, tidebreak-run/game/src/ai/rivals/sea.ts, tidebreak-run/game/src/ai/rivals/wheels.ts, tidebreak-run/game/src/ai/rivals/law.ts | Test: cd tidebreak-run/game && npm run check:rivals
+
+### T-20 Reduce first-step work and overlap first-screen asset loading
+
+- AC: AC-11 | Files: tidebreak-run/game/src/world/props/solid.ts, tidebreak-run/game/src/world/index.ts, tidebreak-run/game/src/core/game.ts, tidebreak-run/game/src/people/clips.ts, tidebreak-run/game/src/core/assets.ts, tidebreak-run/game/src/cars/manifest.ts, tidebreak-run/game/src/cars/visuals.ts, tidebreak-run/game/src/cars/look/model.ts, tidebreak-run/game/src/people/service.ts, tidebreak-run/game/tests/startup.check.ts | Test: cd tidebreak-run/game && node --import tsx tests/startup.check.ts
+
+### T-21 Warm the title and opening without repeatedly drawing an invisible city
+
+- AC: AC-11, AC-13 | Files: tidebreak-run/game/src/main.ts, tidebreak-run/game/src/render/warm.ts, tidebreak-run/game/src/story/scene/preflight.ts, tidebreak-run/game/src/story/scene/near.ts, tidebreak-run/game/src/story/scene/index.ts, tidebreak-run/game/tests/render.check.ts, tidebreak-run/game/tests/story.check.ts | Test: cd tidebreak-run/game && npm run check:render && npm run check:story
