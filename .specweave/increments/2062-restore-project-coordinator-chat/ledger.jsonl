@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"coordinator-707dad0b","at":"2026-12-26T06:45:54.278Z","note":"renumbered from 2060-restore-project-coordinator-chat to 2062-restore-project-coordinator-chat"}
+{"t":"*","e":"status","by":"coordinator-707dad0b","at":"2026-12-26T06:47:32.349Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"coordinator-707dad0b","at":"2026-12-26T06:47:32.396Z","note":"session 01a2b117-387a-7541-8479-0987253593cf"}
+{"t":"T-01","e":"claim","by":"coordinator-707dad0b","at":"2026-12-26T06:47:32.407Z","line":"Reproduce the full-width panel and check returns to the coordinator"}
+{"t":"T-03","e":"claim","by":"coordinator-707dad0b","at":"2026-12-26T06:48:40.829Z","line":"Pass the project link activation through the fixture router"}
+{"t":"T-02","e":"claim","by":"coordinator-707dad0b","at":"2026-12-26T06:48:53.208Z","line":"Restore the chat when selecting a project or using the panel control"}

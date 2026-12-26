@@ -1,0 +1,19 @@
+{
+  "id": "2062-restore-project-coordinator-chat",
+  "uuid": "4316fbab-b5ca-4326-b9df-e0e7b5965e8a",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-26T06:44:52.469Z",
+  "updated": "2026-12-26T06:48:53.208Z",
+  "lastActivity": "2026-12-26T06:48:53.208Z",
+  "title": "Restore the coordinator chat when selecting a project",
+  "project": "specweave-umb",
+  "previousIds": [
+    "2060-restore-project-coordinator-chat"
+  ],
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
