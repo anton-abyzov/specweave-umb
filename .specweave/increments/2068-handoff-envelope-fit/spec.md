@@ -31,9 +31,9 @@ Out: a separate transport for checkpoint metadata over 4 MiB (it is refused befo
 4. `checkpointLocked` puts the parent instruction in the first child's brief only, leaves parent receipts to the checkpoint's own journal (every receiver already lists them), and adds an optional `effects` array per child.
 5. Capability `handoff.context-fit`. Without it, the source runs the older formatter on its own checkpoint in `peerPreflight` and again after it stopped a running turn, and refuses before the takeover.
 6. `threadFailures` gains the unknown-child check; takeover uses its answer. Size can no longer fail on an updated receiver.
-7. `releaseRefused` reports whether it was saved; only then does the interrupted turn restart. A later tick restarts it only for a move recorded as failed, including an old hold that no machine accepted.
+7. `releaseRefused` reports whether it was saved; only then does the interrupted turn restart. A later release restarts it too, after a restart cut the move or a failed save, but only when the newest stop request of that run is the handoff's own; a person's Stop, an update, the watchdog or another agent leaves it stopped.
 
-Limits: a crash between the saved release and the restart leaves the turn stopped. A move refused before it was sent, whose release could not be saved, is released later without a restart. Record files stay on disk when their thread is deleted.
+Limits: a crash between the saved release and the restart leaves the turn stopped. Record files stay on disk when their thread is deleted.
 
 Rejected: raising 3,500 (it still puts unbounded old assignments in a new session); a pointer to the source thread (the source may be off); parsing child text to decide what is safe.
 

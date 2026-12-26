@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-26T14:48:46.197Z",
-  "updated": "2026-12-26T14:48:46.197Z",
-  "lastActivity": "2026-12-26T14:48:46.197Z",
+  "updated": "2026-12-26T15:28:09.501Z",
+  "lastActivity": "2026-12-26T15:28:09.501Z",
   "title": "Cross-machine handoff fits its opening prompt and preflight tells the truth",
   "project": "specweave-umb",
   "kind": "fix"
