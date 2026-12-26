@@ -28,3 +28,4 @@
 {"t":"*","e":"session","by":"codex@anton-m5max-proled","at":"2026-12-26T10:04:00.417Z","note":"session 01a2b1c1-ec69-77c0-bd04-1fad05c8cb0f"}
 {"t":"T-09","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-26T10:04:00.419Z","line":"Verify the checklist after a jump into a long thread"}
 {"t":"T-10","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-26T10:12:45.603Z","line":"Read current checklist steps without scrolling the chat"}
+{"t":"T-09","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-26T10:15:28.025Z","evidence":"The long fixture returned row 62 of 126, but the scroll distance stayed zero on tap. Repeated on previous main and twice on the reviewed patch. The regression case is retained in a8cefbb89. /Users/anton/Projects/github/specweave-umb/.specweave/increments/2063-iphone-layout-accessibility-audit/reports/follow-up/long-checklist-before.jsonl\nHEAD 5a3717e80","link":"https://github.com/anton-abyzov/persi/pull/2095"}
