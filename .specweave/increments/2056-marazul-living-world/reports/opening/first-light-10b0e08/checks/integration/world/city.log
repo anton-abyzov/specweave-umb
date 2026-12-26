@@ -1,0 +1,50 @@
+ok    road surface: 5000 points, collider within 1.0 cm of the drawn height
+ok    pavements and kerbs: 3988 points, 3602 kerbs between 14 and 15 cm high
+ok    land, plots and sea bed: 7455 places, nothing falls through
+ok    docks and ramps: 8 docks, 8 ramps
+ok    storm drain stays open: 78 floor samples, hatch, channel and sea wall clear
+ok    villa drives and plots: 6 drives clear, natural ground up to 2.13 m
+ok    grass avoids raised Heron plots, stairs and boardwalks: 6 raised surfaces, plot edge and boardwalk clear, 2 lawns and 1 median aligned
+ok    prop files and licenses: 52 licensed models, 39036760 bytes
+ok    sea walls are steep, beaches are not: 36 wall and 45 beach samples
+ok    lanes, signals and pavements: lanes 654, connectors 436, tightest 1.29, routeMs 0.61, steps 17, detour 3.31, far h1 to low, 2103 m for 636 m, walk 6744, parking 1359, signals 44
+ok    nothing stands in a lane: 38 km of lane clearance sweeps
+ok    nothing stands in a footway: 45 km of footway clearance sweeps
+ok    props stay within budget: 46630 in the city, at most 4950 copies and 123 looks from one spot (448,288)
+ok    every place stands on something: 23 places
+ok    a closed Sable Bridge is one smooth road: largest step 1.5 cm
+ok    Sable barriers protect the opening and release traffic after closing: warning, gates, open channel, closed deck
+ok    a close pass leaves the bench bolted down: seat and back still fixed
+ok    a sedan breaks the meter and bench on Coralline Drive: 8.18 to 7.26 m/s, continued beyond the seat
+PASS  streets in 14.8 s
+
+ok    props move, break and come to rest: things 1581, breaks 2527, restMs 0.001, liveBodies 0, cone 1.626, bin 19.921, chair 14.628, rest 2.8, lampTilt 90.055, carBefore 9.474, carAfter 7.419
+PASS  props in 22.3 s
+
+ok    designs: 267 (coral 53, meridian 52, paint 62, breakwater 85, heron 15), 186 names, the same seed gives the same city
+ok    inside their blocks: 267 designs, 130028 solid corners, all inside
+ok    clear of roads: 35060 solid corners against 2078 stretches of road
+ok    no two buildings share ground: 216 lots, none overlap
+ok    street fixtures meet their solids: 340 contacts, including 208 post corners and 128 float vertices
+ok    standing surfaces have a solid under them: 3500 free points on 3254 surfaces (202 more under something that stands there), solid within 2.0 cm, 1 off, ground() 0 wrong, 57 deep at most
+ok    cover points: 14170 points (3543 checked): 0 off the ground, 0 inside a solid, 0 with no cover on the protected side
+ok    fire stairs and corridors, walked with a capsule: 115 x fire stair, 1 x corridor, 1 x terrace steps, 1 x parking ramps, 1 x deck ramps, 1 x deck stair, 1 x bandstand, 7 x dock steps, 1 x mezzanine stair, 2 x outside stair, 1 x slipway, 2 x bund steps, 2 x villa stair, 1 x lighthouse stair, 6419 m on foot, highest roof reached 40.5 m
+ok    paseos, alleys and yards, walked with a capsule: 205 paths, 9631 m, none blocked
+ok    paths are straight lines through free air and cross no road: 205 paths, 24481 places every 0.4 m
+ok    what you see is solid: 1789 rays at 48 buildings: 9 (0.5 %) hit something drawn with no solid within 0.75 m (plain 7, metal 1, concrete 1); 0 of 814 solid hits (0.0 %) have nothing drawn within 0.75 m; for example c2_e1 plain at 549.3,10.2,-300.7, nearest solid 3.4 m
+ok    at body height the city is as solid as it looks: 6074 places on the paths, 19731 things seen, 0 spots not solid within 0.95 m; 20105 solids met, 0 spots not drawn within 0.95 m; 0 looks met jets of water
+ok    no two floors lie at the same height: 1001539 points looked at
+ok    cost to draw: far city 440k triangles in 90 meshes; worst street view adds 347k triangles in 149 meshes (Flamenco Avenue at 450.0,-155.0); largest building m33_deck 66k; slowest build 70 ms; solids 12772 boxes and 14432 triangles laid in 656 ms
+ok    bank doors: 10 ids asked for are in the plan, 21 doors in all
+      route front      123.4 m, 34.3 s at jog speed; brief ok in 33.7 s, people ok in 33.6 s; held shut: bank_front 0.12 m, bank_staff 0.07 m, shutter_b 0.81 m, vault 1.52 m, vault_cage 0.44 m
+      route side       125.0 m, 34.7 s at jog speed; brief ok in 33.9 s, people ok in 33.8 s; held shut: bank_side 0.62 m, bank_security 0.17 m, shutter_b 0.81 m, vault 1.52 m
+      route roof       160.4 m, 44.6 s at jog speed; brief ok in 41.5 s, people ok in 41.5 s; held shut: bank_roof 0.17 m, bank_stairs 0.92 m, shutter_b 0.81 m, vault 1.52 m
+      route drain      429.6 m, 119.3 s at jog speed; brief ok in 118.6 s, people ok in 118.4 s; held shut: vault 0.33 m, shutter_a 0.37 m, bank_plant 0.17 m, sewer 2.50 m
+      route stairs_up  107.7 m, 29.9 s at jog speed; brief ok in 29.5 s, people ok in 27.0 s
+      trap: trapped() ok, 40 random walks of 6 s (14440 steps) inside vc_mid, vault and cage, 0 escapes
+      leaks: 2000 horizontal rays, 0 escape the shell; 114700 wall-face rays, 0 holes; 32230 room-air points, 0 in a solid; 300 downward rays, 0 off the floor height; 300 upward rays, 0 off the ceiling; 300 roof rays, 0 over the parapet
+ok    bank routes: bank routes: all checks passed on plan.ts as written
+buildings: all checks passed in 15.4 s
+PASS  buildings in 15.9 s
+
+city: PASS in 30.7 s

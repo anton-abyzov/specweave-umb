@@ -1,0 +1,41 @@
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 573 modules transformed.
+
+(!) outDir /Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/index.html                                 2.49 kB │ gzip:     1.30 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/worklet-CbibjFl2.js                18.65 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/basis_transcoder-o4Hde_L7.js       57.52 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/CREDITS.txt                              408.19 kB │ gzip:    37.67 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/basis_transcoder-VXdx5NbI.wasm    527.33 kB │ gzip:   248.94 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/menu-BrC-JwGA.css                   6.58 kB │ gzip:     2.11 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/look-ClOsDdXX.css                  24.94 kB │ gzip:     5.47 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/preflight-DQX_Ori1.js               1.02 kB │ gzip:     0.64 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/curtain-Big07wMS.js                 1.22 kB │ gzip:     0.67 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/course-D95FMiSo.js                  4.31 kB │ gzip:     2.30 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/spawn-B-ng6zfU.js                   4.91 kB │ gzip:     2.39 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/draw-Dzg7Gd5i.js                    7.39 kB │ gzip:     3.21 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/chart-SeTRl8iV.js                   8.52 kB │ gzip:     3.95 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/draw-BzUkDDtW.js                   12.46 kB │ gzip:     5.46 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/mixer-BVdJYXdq.js                  13.62 kB │ gzip:     5.75 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/look-B8XyVSHc.js                   21.65 kB │ gzip:     9.96 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/menu-CW95RODK.js                   24.93 kB │ gzip:    10.00 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/view-D2CyBfyb.js                   30.98 kB │ gzip:    11.75 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/surface-4xi7DL94.js                33.84 kB │ gzip:    13.61 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/draw-B0ZWklMN.js                   41.56 kB │ gzip:    17.22 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/visuals-B_xaPSNM.js                44.56 kB │ gzip:    18.92 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/shapes-Bodw-Fvd.js                 76.84 kB │ gzip:    29.07 kB
+../../m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/10b0e0806d239ad925d7ed0eca3b7534af9b47b1-first/dist/assets/index-xX169zog.js               8,502.90 kB │ gzip: 3,135.67 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 6000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.84s
+Shared 47 vehicle textures across 205 references. Verified exact image and geometry bytes.
+files 536 total bytes 337778362 non-film bytes 329460417

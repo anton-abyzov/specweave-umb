@@ -1,0 +1,32 @@
+ok   1 alone: lead-in, lines on time, one 'end' at 10.00 s, video gone after 0.02 s, current follows the room
+ok   2 alone: a tap only shows the hint and wakes the sound, a 0.45 s hold skips, the film is over 17 ms later
+ok   2 alone: the Skip button and skip() from code skip at once
+ok   3 room, host skips: hidden in 0.22 s, note after 0.60 s, the partner's 655 frames match a run without the skip
+ok   3 room, both skip: the runner ends the film when the second skip arrives, both clear at once
+ok   4 missing file: the guest reports 'failed' at -0.88 s and shows the live picture with subtitles, the host plays to the end
+ok   4 unknown film: 'failed' at the first frame, current stays non-null with seconds 0 until the runner ends it
+ok   5 slow and stalled: never ready fails at 5.00 s, a stall at 10 s fails 6.00 s in, a 3 s stall recovers by seeking (then 0.00 s off)
+ok   6 timing: clock 0.18 s off (0.143 s apart at first), decoder 1.5 % slow, video 2 s late; from 3.5 s on, asked 0.000 s and videos 0.044 s apart over 503 frames and a part boundary
+ok   7 late joiners: one at 9.02 s is asked for second 9.02 and plays 0.000 s from the room; one with 1.47 s left ends at once; one already seen waits
+ok   8 the runner ends the film at 5.00 s: quick fade, released, no report; the same film again plays and reports again
+ok   9 host change in the middle: the film goes on, nothing is reported twice, the new host ends it
+ok   10 pause in a room: the picture holds at 3.00 s, resume is asked for 5.02 s at room 5.02 s
+ok   10 paused past the end: nothing while paused, 'end' on resume at room 12.00 s; the host's last frame faded in 0.52 s, note after 1.00 s
+ok   10 pause alone: the film holds at 3.00 s and goes on from 3.02 s
+ok   10 hidden tab: frames stop for 3 s, then the picture is asked for 6.02 s at room 6.02 s
+ok   10 a hitch alone: the element came back 1.90 s ahead, waited 1.90 s on its frame and went on
+ok   10 a hitch alone, with a strict stall limit and with a pause during the wait
+ok   11 sound: muted until the first key press, a refused unmuted play() falls back to muted, a refused muted play() fails
+ok   12 two showings with a skip and a pause: 0 writes and 0 reads of ctx.camera
+ok   13 data: 2 film(s), 13 part file(s): /films/opening/2.mp4 1.1 MB 5.00 s, /films/opening/4.mp4 0.5 MB 2.42 s, /films/opening/8c.mp4 1.2 MB 2.42 s, /films/opening/9b.mp4 0.8 MB 2.42 s, /films/the_log/1.mp4 1.3 MB 4.00 s, /films/the_log/7.mp4 1.3 MB 7.00 s
+ok   14 headless: no document, 'failed' at once (opening:failed:0.02), frame() never throws
+ok   15 old and stale showings: a skip never counts for another showing, an old block never plays or reports again
+ok   15 an overlay that cannot be built: the first-sight rules come first, one report at most
+ok   15 a guest skip in flight across a retry is dropped; the retry waits for both
+ok   16 ends of files: no play() at an element's end (0 rewinds), the last frame holds until the next part or the end
+ok   17 options: subtitles off, volume, preload, reduced motion
+ok   19 lead 'hold': nothing drawn until the first picture at 1.55 s, black with it from then on
+ok   19 lead 'hold' with nothing held: black and the button from the first frame
+ok   18 sound starts only on a real user activation: a key but Escape, a mouse press, the end of a touch
+ok   every one of 65 reports named the showing its browser had at that moment
+films ok (0.2 s)

@@ -1,0 +1,4 @@
+old solver sha256 7c9a922480a072fb8c6231203bc58b71ce13df885adf8c9b974ad70b1a897c84
+IDENTICAL full 600 steps 8490 position components per step plus previous, normals, tears, loads and contacts. Contact count 72012
+IDENTICAL cheap 600 steps 8490 position components per step plus previous, normals, tears, loads and contacts. Contact count 99614
+IDENTICAL still 600 steps 8490 position components per step plus previous, normals, tears, loads and contacts. Contact count 0

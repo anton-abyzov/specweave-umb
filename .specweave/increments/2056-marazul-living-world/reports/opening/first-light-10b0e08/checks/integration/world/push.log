@@ -1,0 +1,82 @@
+  brush: 40 people the player walks into: goes on 40
+  again: bumped once: goes on 17, calls out 11, steps aside 11, argues 1. Three times: argues 12, calls out 8, steps aside 7, shoves back 6, flees 6, goes on 1. From 0.60 to 1.88, 0 calmer than before
+  together: 13 groups of three shoved at once, 21 gestures, 0 times two of a group began the same one within a quarter of a second
+again ok in 35.5 s
+  planter: 3020 spots beside a way, 16 picked
+  bed: 1309 spots beside a way, 16 picked
+  quay: 1431 spots beside a way, 12 picked
+  beach: 479 spots beside a way, 4 picked
+  stroll: 48 people beside planters, beds and edges. Steps into them while walking 45 s: 0, in a fright: 0. 17059 plants count, 49 hang over a way
+stroll ok in 41.7 s
+  kinds: 201 people after one shove: steps aside 59, calls out 56, argues 35, flees 25, shoves back 15, goes on 11
+  kinds: the same 40 people pushed again on another day: 40 answer as before
+  argues: 35 people face the player 0.48 s after they stand again at the latest, and stay between 0.73 and 2.18 m
+  shoves back: 15 people, 0 more than once, the player is moved 1.42 to 1.57 m
+  flees: 25 people, after 8 s 14 to 23 m away
+  flees: beside the stairs at 551, 61 the runner is 19 m away after 8 s
+kinds ok in 48.6 s
+  planter: 3020 spots beside a way, 18 picked
+  bed: 1309 spots beside a way, 12 picked
+  quay: 1431 spots beside a way, 10 picked
+  beach: 479 spots beside a way, 4 picked
+  recovery edges 2 person 1000082 beach 40 side 2, entered at 616.52,-6.97 after 1.3 s, at 20 s ground, dry ground from 1.6 s, stable true
+  recovery edges 2 person 1000254 beach 40 side 6, entered at 616.81,-10.76 after 1.2 s, at 20 s ground, dry ground from 1.6 s, stable true
+  edges 2: 44 places, 176 pushes. By their own steps: 0 (none). Walked against a planter or bench: 0. Land hazards at 20 s: 0 (none). Thrown there by a hard blow: 2 (beach>water 2). Fastest turn 7.4 rad/s, 0 of 30349 looks over 7.5
+edges2 ok in 54.1 s
+  planter: 3020 spots beside a way, 18 picked
+  bed: 1309 spots beside a way, 12 picked
+  quay: 1431 spots beside a way, 10 picked
+  beach: 479 spots beside a way, 4 picked
+  recovery edges 3 person 1000082 beach 40 side 3, entered at 617.72,-7.79 after 1.1 s, at 20 s ground, dry ground from 1.5 s, stable true
+  recovery edges 3 person 1000072 quay 35 side 3, entered at 398.81,-495.41 after 1.5 s, at 20 s ground, dry ground from 17.4 s, stable true
+  recovery edges 3 person 1000246 beach 40 side 7, entered at 614.76,-10.80 after 2.0 s, at 20 s ground, dry ground from 2.4 s, stable true
+  edges 3: 44 places, 176 pushes. By their own steps: 0 (none). Walked against a planter or bench: 0. Land hazards at 20 s: 0 (none). Thrown there by a hard blow: 4 (beach>water 2, quay>water 1, bed>bed 1). Fastest turn 8.0 rad/s, 1 of 29778 looks over 7.5
+edges3 ok in 54.2 s
+  planter: 3020 spots beside a way, 18 picked
+  bed: 1309 spots beside a way, 12 picked
+  quay: 1431 spots beside a way, 10 picked
+  beach: 479 spots beside a way, 4 picked
+  recovery edges 1 person 1000082 beach 40 side 1, entered at 615.18,-7.56 after 1.4 s, at 20 s ground, dry ground from 1.8 s, stable true
+  recovery edges 1 person 1000252 beach 40 side 5, entered at 617.79,-10.74 after 1.2 s, at 20 s ground, dry ground from 1.6 s, stable true
+  recovery edges 1 person 1000242 quay 35 side 5, entered at 398.71,-491.71 after 1.6 s, at 20 s climb, dry ground from 21.7 s, stable true
+  edges 1: 44 places, 176 pushes. By their own steps: 0 (none). Walked against a planter or bench: 0. Land hazards at 20 s: 0 (none). Thrown there by a hard blow: 7 (beach>water 2, quay>water 1, bed>bed 4). Fastest turn 7.6 rad/s, 2 of 30008 looks over 7.5
+edges1 ok in 55.2 s
+  planter: 3020 spots beside a way, 18 picked
+  bed: 1309 spots beside a way, 12 picked
+  quay: 1431 spots beside a way, 10 picked
+  beach: 479 spots beside a way, 4 picked
+  recovery edges 0 person 1000082 beach 40 side 0, entered at 615.21,-7.53 after 1.4 s, at 20 s ground, dry ground from 1.8 s, stable true
+  recovery edges 0 person 1000252 beach 40 side 4, entered at 618.16,-9.35 after 1.1 s, at 20 s ground, dry ground from 1.5 s, stable true
+  recovery edges 0 person 1000242 quay 35 side 4, entered at 397.52,-493.89 after 1.3 s, at 20 s ground, dry ground from 19.1 s, stable true
+  edges 0: 44 places, 176 pushes. By their own steps: 0 (none). Walked against a planter or bench: 0. Land hazards at 20 s: 0 (none). Thrown there by a hard blow: 7 (beach>water 2, quay>water 1, bed>bed 3, planter>raised 1). Fastest turn 8.1 rad/s, 4 of 29463 looks over 7.5
+edges0 ok in 55.5 s
+  police: 4 nervous people shoved twice, 4 four times: 2 calls (reckless), 0 crimes, wanted level up to 0.28, nobody armed
+  scuffle: 12 of 12 hot-headed people, up to 5 blows, over after 8.7 s at the latest. The player keeps 48 health or more and falls 0 times
+  partner: runs into 6 people 23 times, strongest answer 1 of 3
+trouble ok in 20.8 s
+  guest: runs into 3 walkers from behind, only touches 1, the host hears of 4, 4 answer
+  guest: 6 people pushed by the guest, thought for by the host: faces the guest 6. The guest was moved up to 1.56 m and read 9 lines: "What's your problem?" "Nothing to say? I thought so." "Hey, look up!" "Seriously?"
+guest ok in 17.2 s
+  blocked planter: waited 0.8 s, final height over street -0.000 m, resumed early false
+blocked ok in 6.5 s
+  keys: a tap on V pushes 1 time and hurts 0 times, heat 0.0. The fire button hurts 1 time. Held and pushed away: 1 push, hurt 0 times
+  keys: V at 5.1 m/s: 1 push, hurt 0 times. V at an officer with somebody in between: 1 push, hurt 0 times
+  fear: hears a shot, is bumped by a neighbour, runs 28 m. Cowers, the player runs into them, gets 27 m away
+  start: 15 people in the first picture, 0 see a hole where there is pavement
+keys ok in 14.4 s
+  planter: 3020 spots beside a way, 0 picked
+  bed: 1309 spots beside a way, 0 picked
+  quay: 1431 spots beside a way, 9 picked
+  beach: 479 spots beside a way, 3 picked
+  swim: 12 blown off an edge, 8 into the water, 8 out again after 21, 20, 17, 26, 3, 2, 1, 2 s, looked at for 30 s
+swim ok in 14.7 s
+  planter: 3031 spots beside a way, 1 picked
+  bed: 1309 spots beside a way, 1 picked
+  quay: 1431 spots beside a way, 1 picked
+  beach: 479 spots beside a way, 1 picked
+  planter person 1000045: bump true, neighbours within 3 m 2, AI intervals 6,12,24, pose levels 0,1,2, hazard steps 0, observed 720 steps
+  bed person 1000142: bump true, neighbours within 3 m 2, AI intervals 6,12,24, pose levels 0,1,2, hazard steps 0, observed 720 steps
+  quay person 1000189: bump true, neighbours within 3 m 2, AI intervals 6,12,24, pose levels 0,1,2, hazard steps 0, observed 720 steps
+  beach person 1000228: bump true, neighbours within 3 m 2, AI intervals 6,12,24, pose levels 0,1,2, hazard steps 0, observed 720 steps
+pressure ok in 21.9 s
+push: all parts ok in 79 s

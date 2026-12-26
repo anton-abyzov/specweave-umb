@@ -1,0 +1,47 @@
+private check: private root found, 0 source folder(s), 1282 private files, 120 folders
+
+part 1: leak scan
+ok    a   fresh production build in 3.4 s (waited 0.0 s for a heavy slot)
+ok    b   no "private" folder in 955 files, 653.4 MB in public, fresh build (466 verbatim copies of public files, scanned in 5.4 s)
+ok    c   no scanned file has the sha256 of any of 1282 private files (24 same-size pairs hashed)
+ok    d   no scanned path contains any of 168 distinctive private names
+ok    e   345 text files hold no private path, home path or unexplained private name (170 needles)
+ok    f   no unexplained match among 1457 48-byte binary fingerprints (known Classic samples require an exact public digest)
+      f: 160 private binaries under 400 bytes have no slices (rule c still covers them), 79 slice positions had only flat bytes
+ok    g   vite.config.ts: the private route is a serve-only plugin
+ok    g   resolved build config has no private-files plugin
+ok    g   .gitignore ignores /private/
+ok    g   git ls-files: 1896 tracked files, none private
+ok    h   dev server with TB_PRIVATE_DIR: GET /private/manifest.json is 200
+ok    h   /private/..%2f..%2fpackage.json is 404
+ok    h   /private/%2e%2e/package.json is 404
+ok    h   /private/..%2fpackage.json is 404
+ok    h   /private/%2e%2e%2f%2e%2e%2fpackage.json is 404
+ok    h   dev server without TB_PRIVATE_DIR: /private/manifest.json is 404
+      route test took 0.2 s
+
+part 2: private character
+ok    2   export folder holds only manifest.json and .glb files
+ok    2   manifest "private": role lead, height 1.8655, hipHeight 1.0106, 1 file(s) present and under 24 MB
+      55 joints (53 required, 2 optional, 0 x_*)
+      T-pose: limbs within 0.0 degrees of their axes
+      feet at y = 0.000 m, height 1.866 m (manifest 1.8655), 57142 triangles (manifest 57142), face shapes on "skin", pelvis at 1.011 m (hipHeight 1.0106)
+ok    2   /private/private.glb: skeleton, T-pose, bind pose, size, face shapes, triangles and accessors are all valid
+      likeness (landmark agreement v1: MediaPipe face mesh subset S (eyes, brows, nose, mouth, jaw); camera per photo solved on the rigid set from multi-view raycast consensus points, f35 prior, detector bias corrected by matched renders; value = detector on photo vs detector on the model rendered from that camera, mean of the five region means, percent of inter-ocular distance; before = older model, after = new):
+        photo          role      before   after
+        photo 1        fit         3.20    5.00
+        photo 2        fit         4.49    4.92
+        photo 3        fit         4.75    4.05
+        photo 4        fit        11.55   10.25
+        photo 5        fit         7.26    4.77
+        photo 6        fit         4.00    4.69
+        photo 7        fit         5.75    5.59
+        photo 8        fit         5.36    4.91
+        photo 9        holdout     5.23    3.42
+        photo 10       holdout     5.06    4.80
+        mean                       5.66    5.24
+        holdout                    5.15    4.11
+ok    2   likeness: mean error 5.66 -> 5.24
+ok    2   likeness: held-out error 5.15 -> 4.11
+
+private check passed in 9.6 s

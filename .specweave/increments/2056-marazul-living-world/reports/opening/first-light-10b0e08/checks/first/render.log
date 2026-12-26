@@ -1,0 +1,31 @@
+ok  a camera cut cannot turn the previous view into motion across the new shot
+ok  water and wake fades use increasing smoothstep limits on both backends
+ok  route timings retain spikes, reject incomplete data and use an unrounded 16.7 ms cutoff
+ok  streets get wet within half a minute of rain and need minutes to dry
+ok  a player sees the street turn wet: dots after two seconds, shining after twenty
+ok  joining during a storm finds wet streets
+ok  puddles fill after the street is wet, and outlast the wet street
+ok  thunder comes only with heavy rain, and with a believable distance
+ok  the same seed gives the same storm for every player
+ok  the sun sets in the west, warm, and the moon takes over without a jump
+ok  lamps know day from night
+ok  hundreds of lamps come and go without leftovers
+ok  a siren alternates red and blue, a faulty tube flickers but mostly works
+ok  one material per name and options, whatever their order
+ok  quality level changes are announced once
+ok  a slow graphics card gets fewer pixels, a fast one gets them back, nobody gets flicker between the two
+ok  fewer pixels first, then a leaner frame, and back in the same order
+ok  a slow frame that is not the graphics card does not cost any pixels
+ok  sustained CPU load staggers distant reflections and shadows without changing resolution
+ok  the automatic level: strong cards get High, laptops Medium, weak ones Low
+ok  graphics time counts the passes, not the gaps between them
+ok  effects can read the lamps, and get nothing instead of an error without a screen
+ok  at golden hour grey stays grey and the sun clears the hotels until shortly before it sets
+ok  camera shake dies away
+ok  walking people and instanced palms leave no smear: their last place is tracked
+ok  no shared surface turns black because of a broken shader
+ok  one-shot maps compiled in parallel, restored draw/target and drew once on each mock backend
+ok  shaders of the city are built side by side, and maps that are drawn once wait for theirs
+ok  a picture leaves main memory once the graphics card has it
+ok  joints, cracks and planks have real depth, and every copy of a surface keeps it
+render: 29 checks passed

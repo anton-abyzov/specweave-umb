@@ -1,0 +1,50 @@
+[
+  {
+    "appearance": "dark",
+    "width": 390,
+    "contentHeight": 2008,
+    "capturedHeight": 2008,
+    "consoleMessages": [],
+    "screenshot": {
+      "mimeType": "image/png",
+      "width": 390,
+      "height": 2008
+    }
+  },
+  {
+    "appearance": "light",
+    "width": 390,
+    "contentHeight": 2008,
+    "capturedHeight": 2008,
+    "consoleMessages": [],
+    "screenshot": {
+      "mimeType": "image/png",
+      "width": 390,
+      "height": 2008
+    }
+  },
+  {
+    "appearance": "dark",
+    "width": 728,
+    "contentHeight": 1466,
+    "capturedHeight": 1466,
+    "consoleMessages": [],
+    "screenshot": {
+      "mimeType": "image/png",
+      "width": 728,
+      "height": 1466
+    }
+  },
+  {
+    "appearance": "light",
+    "width": 728,
+    "contentHeight": 1466,
+    "capturedHeight": 1466,
+    "consoleMessages": [],
+    "screenshot": {
+      "mimeType": "image/png",
+      "width": 728,
+      "height": 1466
+    }
+  }
+]
