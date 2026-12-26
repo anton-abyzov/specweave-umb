@@ -1,0 +1,128 @@
+ok   boats: the fishing boat at Coral Pier, 60 s of storm 0.8 | rolls up to 27.4 deg (half the time over 5.6), pitches up to 18.7, rises and falls 2.08 m, moves 1.61 m at most, ropes pull up to 19.7 of 37 kN, 4 of 4 hold, worst jolt 5.6 m/s2
+ok   boats: 16 boats dropped from 3 to 8 m at odd angles into a full storm | fastest 12.6 m/s, spin 4.8 rad/s, 7 upside down, none lost
+ok   boats: a boat at every dock | 12 tied to 8 of 8 docks, 3 under way
+ok   boats: every kind of boat can be drawn | 7 kinds, fisher, skiff, trawler, harbor_police, rescue, sail, runabout from a finished model
+ok   boats: the harbour with 15 boats, 8 of them near | 0.282 ms per step for all (middle value 0.302), 19 us per boat, moored ones moved 1.20 m at most
+ok   boats: no broken numbers and no errors, storm | 0 broken poses, no errors
+     boats storm took 5.5 s, done at 5.5 s
+ok   boats: a rope can be untied from the dock | "Untie bow line" after 0.7 s, 3 of 4 left, 1 within reach from the middle of the dock
+ok   boats: engines start when somebody takes the wheel, and stop without fuel | old diesel 1.6 s, sport boat 0.8 s after sitting down, empty tank stalls it
+ok   boats: no boat drives on without its skipper | throttle 0.7 with a skipper, 0.0 after they are gone
+ok   boats: a bag on the floor of a skiff stays dry | 100 % of its air left after 7 s, 0.7 m from the middle
+ok   boats: ramming a dock and a quay wall at 38 knots | both stop outside at 6.4 and 5.6 m from the edge, hull 0.00 and 0.51, thrown up 0.4 m at most, engine stalls
+ok   boats: ropes hold against the full engine | 3.5 of 37 kN, moved 0.2 m
+ok   boats: a boat upside down throws its people out | seats empty, engine stalled
+ok   boats: boats strand on the beach | sport boat runs up at 37 kn, slides to 2.1 m above the sea and keeps 50 % of its hull, fishing boat stuck in 0.2 m of water, one 'aground' each
+ok   boats: ropes part under a load no engine makes | all hold a steady 58 kN sideways, about 1.1 times the weight of the boat, and are gone at 63
+ok   boats: a swimmer turns a skiff upright | -4 deg after 8 s, with 278 l left to bail
+ok   boats: an untied boat drifts off | 6.6 m in 31 s of light wind, "Tie up" offered on deck
+ok   boats: the fishing boat at Coral Pier, 60 s of storm 0.15 | rolls up to 3.3 deg (half the time over 1.0), pitches up to 6.2, rises and falls 0.64 m, moves 0.99 m at most, ropes pull up to 5.2 of 37 kN, 4 of 4 hold, worst jolt 1.2 m/s2
+ok   boats: a shot-up sport boat sinks, a fishing boat with one hole has time | sport boat gone after 60 s, fishing boat 4 % full after 30 s and 9 % after 72 s
+ok   boats: a full skiff floats awash on its foam | 100 % full, waterline 0.69 m under
+ok   boats: no boat with foam goes to the bottom | rescue 100 % full, waterline 0.44 m under, rowboat 100 % full, waterline 0.50 m under
+ok   boats: no broken numbers and no errors, fair | 0 broken poses, no errors
+     boats fair took 6.1 s, done at 6.1 s
+ok   deck: height on known triangles | 4,000 points, 0.0000 cm off, 0 holes, 0 ghosts, roof 2.20 from above and floor 0.10 from below
+ok   deck: height on tilted boats | 1127 attitudes of 8 kinds of boat up to 52 deg, 0.000 cm off, 0 not found
+ok   deck: railings run around the boat only | fisher 18.5 m of railing, 3.5 m of walls; skiff 9.2 m of railing, no walls; runabout 15.4 m of railing, 2.8 m of walls; trawler 30.2 m of railing, 18.7 m of walls; sail 21.0 m of railing, 15.2 m of walls; harbor_police 18.2 m of railing, 3.8 m of walls; rowboat 6.3 m of railing, no walls; rescue 11.4 m of railing, no walls
+ok   deck: a rolling deck shifts a person a little | flat calm 0.00 cm, rolling 2.5 deg 4.6 cm without a stumble
+ok   deck: a hard roll costs steps, crouching helps | sets of 19 deg rolls: 2 stumbles and 55 cm in 40 s standing, 0 and 11 cm crouched
+ok   deck: 40 degrees of heel throws a person overboard | slides 0.20 s and is over the rail after 1.3 s with 3.2 m/s; crouched still aboard, moved 42 cm
+ok   deck: crouching holds on for longer | never went over
+ok   deck: 20 degrees is no danger, a wet deck is | 20 deg moved 31 cm; 25 deg dry slides 0.0 s, awash 9.9 s
+ok   deck: who goes over clears the side of the boat | 41 falls from every kind of boat: feet at least 2 cm above the rail (or above 0.7 m of it) and 45 cm outside the hull when they pass the gunwale, tightest on the rescue at 42 deg
+ok   deck: the wheelhouse of the finished fisher keeps people in | 45 deg to both sides: at the wheel they slide 63 cm and 63 cm to the wall, on the open deck they are over the rail after 1.3 and 1.3 s
+ok   deck: the cabin wall stops a slide | trawler side deck at 40 deg, both sides: stopped after 28 cm and 28 cm by the cabin; on the low side the 0.95 m rail holds
+ok   deck: feet stay on the deck of a fast boat | up to 15 m/s with turns and waves: feet within 0.13 cm of the deck, carried along with 0.9 cm of slip in 20 s, holding on they shift 26 cm
+ok   deck: feet stay on a moored deck | 0.01 cm at 2.5 deg, 0.02 cm in the sets
+ok   deck: jumping off keeps the speed of the deck | deck 5.0 m/s, in the air 0.45 s, enters the water at 6.1 m/s
+ok   deck: then the sea takes over | sinks to 6.1 m without air, oxygen down to 0.44, up again after 14.6 s, then back to 1.00, events gasp gasp
+ok   deck: old pier, 30 s in fair weather | heels up to 2.3 deg, shifts 4.0 cm left and 3.7 cm right, 0 stumbles, feet within 0.00 cm
+ok   deck: Coral Pier, 30 s in fair weather | heels up to 6.5 deg, shifts 7.2 cm left and 8.1 cm right, 0 stumbles, feet within 0.01 cm
+ok   deck: old pier in storm 0.8 | heels up to 7.0 deg, shifts 9.7 cm left and 9.4 cm right, 0 stumbles, feet within 0.01 cm
+ok   deck: Coral Pier in storm 0.8 costs stumbles | heels up to 21.7 deg, shifts 51.8 cm left and 8.4 cm right, 11 stumbles, feet within 0.41 cm
+ok   deck: over the side in the harbour | 0.7 s in the air, mouth 81 cm under, breathing again after 9.4 s, oxygen 0.90 at worst and 1.00 at the end, floating 2.7 m from the boat
+ok   deck: a boat pulled over throws its passenger into the sea | slides 0.2 s and goes over the rail at 34 deg of heel, then swims 3.8 m from the boat
+     deck took 2.3 s, done at 8.4 s
+ok   boats: a skiff heels when somebody steps aboard at the side | 80 kg at 48 cm off the middle: -9.1 deg at first, -5.2 deg while they stand there, 0.1 deg after they left
+ok   boats: an old boat comes back from 60 degrees and stays over from 125 | rolled over by hand, held for 2 s, let go. After 14 s: 5 deg and 177 deg, trawler from 60: 1 deg, hull filling 10 %
+ok   boats: a sailing boat rights itself from 150 degrees | 6 deg, 2 % water aboard
+ok   boats: a sport boat stays over | 178 deg
+ok   boats: a tow puts it right again | -2 deg, 0 % water, hull 1
+ok   boats: Old rowing boat runs, turns and stops | 3.7 kn (2.2 to 4.5), 2 kn after 1.6 s, bow up to 3.0 deg then 0.5, 117 % of its volume under water, 90 deg to the right in 5.1 s, mean heel 0.7 deg inwards, stops from 4 kn in 4 m and 2.6 s
+ok   boats: Harbour skiff runs, turns and stops | 24.2 kn (21 to 27), 18 kn after 4.2 s, bow up to 5.7 deg then 2.3, 23 % of its volume under water, 90 deg to the right in 3.7 s, mean heel 14.6 deg inwards, stops from 24 kn in 32 m and 5.5 s
+ok   boats: Sport runabout runs, turns and stops | 39.6 kn (34 to 42), 18 kn after 2.1 s, bow up to 4.6 deg then 2.2, 59 % of its volume under water, 90 deg to the right in 4.9 s, mean heel 11.4 deg inwards, stops from 39 kn in 53 m and 5.9 s
+ok   boats: Harbour rescue boat runs, turns and stops | 37.2 kn (33 to 42), 18 kn after 2.9 s, bow up to 9.2 deg then 2.2, 29 % of its volume under water, 90 deg to the right in 5.8 s, mean heel 9.5 deg inwards, stops from 37 kn in 61 m and 6.5 s
+ok   boats: Harbor Precinct launch runs, turns and stops | 39.8 kn (36 to 44), 18 kn after 3.2 s, bow up to 7.8 deg then 2.7, 37 % of its volume under water, 90 deg to the right in 7.0 s, mean heel 6.5 deg inwards, stops from 40 kn in 70 m and 6.9 s
+ok   boats: Sailing sloop runs, turns and stops | 6.0 kn (5.6 to 7.2), 4 kn after 5.9 s, bow up to 2.3 deg then 0.7, 88 % of its volume under water, 90 deg to the right in 7.2 s, mean heel 0.1 deg inwards, stops from 5 kn in 12 m and 7.8 s
+ok   boats: Old fishing boat runs, turns and stops | 7.4 kn (6.8 to 8.2), 5 kn after 5.4 s, bow up to 2.2 deg then 1.2, 102 % of its volume under water, 90 deg to the right in 7.9 s, mean heel 0.5 deg inwards, stops from 7 kn in 15 m and 7.4 s
+ok   boats: Harbour trawler runs, turns and stops | 9.1 kn (8 to 9.6), 6 kn after 6.3 s, bow up to 2.5 deg then 2.5, 98 % of its volume under water, 90 deg to the right in 9.4 s, mean heel 0.1 deg outwards, stops from 8 kn in 26 m and 9.4 s
+ok   boats: finished boats float at their painted waterline | height off the line, trim and heel after 4 s: fisher 0 cm, -0.1 and 0.1 deg, weighs 99 % of its drawn hull; skiff 0 cm, -0.4 and 0.4 deg, weighs 70 % of its drawn hull; runabout -0 cm, 0.2 and 0.4 deg, weighs 94 % of its drawn hull; trawler 3 cm, -0.2 and 0.3 deg, weighs 94 % of its drawn hull; sail -0 cm, -0.4 and -0.3 deg, weighs 94 % of its drawn hull; harbor_police -1 cm, 0.1 and 1.0 deg, weighs 72 % of its drawn hull; rowboat 0 cm, -0.0 and -0.9 deg, weighs 101 % of its drawn hull; rescue -0 cm, -0.4 and 0.5 deg, weighs 87 % of its drawn hull
+ok   boats: only light hulls plane | fishing boat 7.4 kn at full power, skiff 24.2 kn
+ok   boats: no broken numbers and no errors, calm | 0 broken poses, no errors
+     boats calm took 3.5 s, done at 9.1 s
+ok   overboard: jump off the fisher | storm 0.05: 1 jump, swims after 1.5 s; 0.35: 1 jump, swims after 1.5 s; 0.6: 1 jump, swims after 1.4 s; 0.9: 1 jump, swims after 1.6 s
+ok   overboard: jump off the harbor_police | storm 0.15: 1 jump, swims after 2.6 s, falling for 17 ms before leaving ground state; 0.6: 1 jump, swims after 1.7 s, falling for 33 ms before leaving ground state
+ok   overboard: jump off the runabout | storm 0.15: 1 jump, swims after 1.3 s; 0.6: 1 jump, swims after 1.3 s
+ok   overboard: jump off the skiff | storm 0.15: 1 jump, swims after 1.1 s; 0.6: 1 jump, swims after 1.2 s
+ok   overboard: walking against the rail keeps you on board, storm 0.15 | 8 s against both sides of the fisher
+ok   overboard: walking against the rail keeps you on board, storm 0.5 | 8 s against both sides of the fisher
+ok   overboard: jumping sideways keeps forward speed | deck 4.66 m/s, person 4.68 m/s at takeoff
+ok   overboard: no errors | none
+     overboard took 2.9 s, done at 12.0 s
+ok   two players: both have the same weather | the host asked for storm 0.6, now 0.60 and 0.60
+ok   two players: both stand at the same sea | at most 0.5 cm apart at 3 places after 7 s
+ok   two players: a bag in the water is there for both | seen after 0.18 s, at most 0.20 m apart
+ok   two players: both have the same boats | 15 boats, 0 missing for the guest, 3 within 300 m at most 0.20 m apart, the distant ones 0.48 m
+ok   two players: boats of the other player leave wakes too | 20 wake trains for the host, 19 for the guest, the sea behind the runabout 2.2 cm apart on average, at most 3.5 cm
+ok   two players: every player has decks of their own | 15 and 15 decks
+ok   two players: the boats at sea sail on when the host leaves | new host after 0.5 s, 3 of 3 have a skipper, went 8, 31, 9 m in 4 s
+ok   two players: no moored boat is lost with the host | 12 of 12 are still there
+ok   two players: a leaking boat goes on leaking for its new owner | 50 and 50 cm2 before, 50 and 50 after, 0.5 then 1.2 % full
+ok   two players: no errors | none
+     coop took 4.2 s, done at 12.6 s
+ok   swim: full lungs float with the mouth just out | treading water: mouth 2.1 cm above the water, 94 % under, calm after 6.2 s; lying flat: mouth 6.4 cm above the water, 94 % under, calm after 4.2 s
+ok   swim: drifting in fair weather is no drowning | harbour flat: face under 0 % of the time, longest 0.0 s, lowest oxygen 1.00; upright: face under 1 % of the time, longest 0.5 s, lowest oxygen 0.99; open sea upright without a stroke: face under 41 % of the time, longest 1.6 s, lowest oxygen 0.95
+ok   swim: a storm washes over the head | face under 70 % of the time, longest 4.9 s, lowest oxygen 0.86
+ok   swim: an empty or loaded body sinks | empty lungs 0.26 m/s, empty lungs upright 0.54 m/s, 30 kg of loot 0.90 m/s, 30 kg of loot upright 1.23 m/s, 60 kg of loot upright 1.49 m/s
+ok   swim: jumping in | quay feet first 2.9 m, mouth out after 5.5 s; Coral Pier feet first 3.1 m, mouth out after 6.1 s; Sable Bridge feet first 3.4 m, mouth out after 7.2 s; Sable Bridge flat 2.2 m, mouth out after 5.0 s; roof feet first 3.9 m, mouth out after 9.1 s; roof flat 2.3 m, mouth out after 6.2 s
+ok   swim: waves carry a body and do not fling it | harbour: 11 cm side to side (the water 9 cm), 11 cm up and down, never more than 7 cm off the surface, drift 0 cm/s (dye 0 cm/s), top speed 0.2 m/s; ocean: 98 cm side to side (the water 82 cm), 97 cm up and down, never more than 12 cm off the surface, drift 2 cm/s (dye 0 cm/s), top speed 0.9 m/s; ocean in a storm: 435 cm side to side (the water 355 cm), 416 cm up and down, never more than 110 cm off the surface, drift 12 cm/s (dye 0 cm/s), top speed 3.5 m/s
+ok   swim: breath lasts as long as promised | 35.0 s at rest, 52.0 s after calm breathing, 13.0 s sprinting, 21.9 s badly hurt, 26.3 s with 30 kg
+ok   swim: blackout five seconds later, once | choke at 35.0 s, drown at 40.0 s, 1 time in 90 s under water
+ok   swim: a gasp, then the breath comes back | up with 14 % left: 1 gasp; from nothing 30 % after 1.5 s and full after 6.3 s
+ok   swim: a rescued person can drown again | 1 time, after 57.0 s
+ok   swim: somebody revived has the full five seconds again | out of air after 35.0 s, black out 5.0 s later
+ok   swim: one quick breath helps | 32.0 s left before, 35.4 s after half a second at the surface
+ok   swim: the tide turns | channel 0.42 m/s south at minute 2.5, -0.42 m/s at minute 7.5, 0.1 cm/s at the walls
+ok   swim: a swimmer feels the current once | 0.41 m/s near the surface where the current is 0.41, 0.16 m/s at the bed
+ok   swim: the rip is beaten sideways | 30 s adrift carries 21 m out to sea, swimming 0.8 m/s straight back gains 3.5 m in 30 s, sideways it lets go after 17 s
+ok   swim: light falls with depth and at night | noon 0.93 0.66 0.43 0.28 at 0.5, 3, 6, 9 m, night 0.039 at 3 m, no jump over 0.003 through the day
+ok   buoyancy: a sealed car shell floats | 44 % under (Archimedes says 44 %), 0.00 cm/s left after 30 s
+ok   buoyancy: a car that fills at the front goes down nose first | nose 89 deg down, under after 18 s, fastest 1.3
+ok   buoyancy: things dropped from 5 m do not explode | 200 kg crate hits at 9.2 m/s, jumps back to 0.3 m, still after 40 s; 12 kg bag hits at 9.5 m/s, jumps back to 0.0 m, still after 40 s; 2 kg bottle hits at 9.6 m/s, jumps back to 0.0 m, still after 40 s; 1350 kg car hits at 9.0 m/s, jumps back to 0.7 m, still after 40 s
+ok   buoyancy: 1,000 random attitudes | 20000 steps in a full storm, 0 not finite, 0 gained energy, hardest push 79 g
+ok   buoyancy: movement dies out in calm water | fastest per 10 s: crate 3.41 0.03 0.00 0.00 0.00 0.00; car 2.71 0.05 0.00 0.00 0.00 0.00; plank 3.07 0.04 0.00 0.00 0.00 0.00; bag 4.26 0.00 0.00 0.00 0.00 0.00; one column 0.13 0.00 0.00 0.00 0.00 0.00
+ok   buoyancy: a lost bag drifts with the tide | 23.5 m in a minute, the current did 23.6 m, never more than 4 cm from the surface
+     swim took 2.1 s, done at 14.1 s
+ok   waves: height equals brute force at storm 0 | 500 points, median 0.00 cm, 99th 0.02 cm, worst 0.0 cm at bay -201.3,508.2, folded 0, no reference 0
+ok   waves: height equals brute force at storm 0.15 | 500 points, median 0.00 cm, 99th 0.01 cm, worst 0.1 cm at beach 609.1,-483.3, folded 0, no reference 0
+ok   waves: height equals brute force at storm 0.6 | 500 points, median 0.00 cm, 99th 0.00 cm, worst 0.1 cm at bay -142.1,503.4, folded 0, no reference 0
+ok   waves: height equals brute force at storm 1 | 500 points, median 0.00 cm, 99th 0.00 cm, worst 0.0 cm at beach 609.4,-333.1, folded 0, no reference 0
+ok   waves: normals match the slope | median 0.01 deg, 99th 0.65 deg
+ok   waves: upward speed is the motion of the water | rms error 0.01 cm/s of 36.4 cm/s
+ok   waves: sideways speed is the motion of the water | rms error 0.0 cm/s of 31.3 cm/s, reported speed is 1.000 times the drawn one
+ok   waves: a predicted height is the later height | worst 0.0000 cm over 1500 predictions of 0.4 to 10.6 s
+ok   waves: the first guess does not change the answer | storm 0: 0.00 cm at the 99.9th, 0.01 cm worst; storm 0.15: 0.00 cm at the 99.9th, 0.01 cm worst; storm 0.6: 0.01 cm at the 99.9th, 0.02 cm worst; storm 1: 0.01 cm at the 99.9th, 0.03 cm worst
+ok   waves: baked field equals the layout | 4000 grid points: shore 0.003 cm, bed 0.000 cm on 3100 wet points, shelter 3.0e-8, other shore type 0
+ok   waves: bed between grid points | median 0.00 cm, 99th 0.6 cm, worst 14.4 cm (only limits wave height)
+ok   waves: no jumps at storm 0 | 0.72 cm per 5 cm step at Heron Key east 575.2,1087.8 (67225 steps), 1.04 cm per 1/60 s at 805,362
+ok   waves: no jumps at storm 0.15 | 0.75 cm per 5 cm step at beach to ocean 811.8,-97.1 (67225 steps), 1.63 cm per 1/60 s at 849,-176
+ok   waves: no jumps at storm 0.6 | 2.15 cm per 5 cm step at beach to ocean 808.4,-97.2 (67225 steps), 3.03 cm per 1/60 s at 994,-633
+ok   waves: no jumps at storm 1 | 3.19 cm per 5 cm step at beach to ocean 809.5,-97.1 (67225 steps), 7.42 cm per 1/60 s at 795,617
+ok   waves: wake trains keep their shape and height | up to 35.6 cm high, 0.00 cm from the formula, never above the sum of their amplitudes
+ok   waves: wake trains die out | 0.000 cm left after 26 s, 0 still in the list, 1.22 cm per 1/60 s while alive
+ok   waves: interpolated wake leaves physics in place | half a tick: group moved 1.283 cm, expected 1.282 cm
+ok   waves: no pops when many boats pass | 144 trains from three boats, largest change 2.08 cm per 1/60 s at 11.4 s
+ok   waves: cheap enough for 1,000 hull points per step | 0.37 us per warm sample, 0.33 us per cold one
+     waves took 2.5 s, done at 15.1 s
+water: all ok in 15.1 s

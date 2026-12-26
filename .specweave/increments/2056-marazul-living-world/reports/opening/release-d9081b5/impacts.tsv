@@ -1,0 +1,166 @@
+Target	5 m/s	15 m/s	30 m/s
+airy_0	unconfirmed	unconfirmed	unconfirmed
+airy_1	hit	hit	unconfirmed
+airy_2	hit	unconfirmed	hit
+bait_kiosk	hit	hit	hit
+banana	unconfirmed	hit	hit
+banyan_0	hit	hit	hit
+banyan_1	hit	unconfirmed	hit
+banyan_2	hit	hit	hit
+barrel_rust	hit	hit	hit
+barrel_steel	hit	hit	hit
+barrel_wood	hit	hit	hit
+barrier_a	hit	hit	hit
+bench_slat	hit	hit	hit
+bike_rack	hit	hit	hit
+billboard	hit	hit	hit
+block_wall	hit	hit	hit
+boat_cover	hit	hit	hit
+boat_over	hit	hit	hit
+boat_sail	hit	hit	hit
+boat_skiff	hit	hit	hit
+boat_work	hit	hit	hit
+boat_wreck	hit	hit	hit
+bollard_coral	hit	hit	hit
+bollard_meridian	hit	hit	hit
+bollard_old	hit	hit	hit
+bollard_yard	hit	hit	hit
+buffer_stop	hit	hit	hit
+buoy_rail	hit	hit	hit
+bus_shelter	unconfirmed	hit	hit
+cable_drum	hit	hit	hit
+carton_load	hit	hit	hit
+causeway_foot	no free approach in the route sample	no free approach in the route sample	no free approach in the route sample
+causeway_lamp	no free approach in the route sample	no free approach in the route sample	no free approach in the route sample
+container_20	hit	hit	hit
+container_40	hit	hit	hit
+covered_car	hit	hit	hit
+davit	hit	hit	hit
+dead_bus	hit	hit	hit
+dock_cleat	low enough to drive over	low enough to drive over	low enough to drive over
+dock_power	hit	hit	hit
+dock_pump	hit	hit	hit
+dock_pump_teal	hit	hit	hit
+dock_reel	unconfirmed	hit	hit
+dock_stud	hit	hit	hit
+drum_tray	hit	hit	unconfirmed
+dumpster	hit	hit	hit
+dumpster_big	hit	hit	hit
+fig_street_0	hit	hit	hit
+fig_street_1	hit	hit	hit
+fig_street_2	hit	hit	hit
+fig_street_3	hit	hit	hit
+fish_boxes	unconfirmed	hit	hit
+flame_0	hit	hit	hit
+flame_1	hit	hit	hit
+flame_2	hit	hit	hit
+flood_mast (group 1)	hit	hit	hit
+flood_mast (group 2)	not placed	not placed	not placed
+forklift	hit	hit	hit
+fuel_island	hit	hit	hit
+gas_cage	hit	hit	hit
+generator	hit	hit	hit
+guard_rail	hit	hit	hit
+gull_piles	hit	hit	hit
+gut_stall	hit	hit	hit
+hawser	low enough to drive over	low enough to drive over	low enough to drive over
+hedge_high	hit	hit	hit
+hedge_low	hit	hit	hit
+hose_reel	hit	hit	hit
+hydrant	hit	hit	hit
+ibc_tanks	hit	hit	hit
+ice_house	hit	hit	hit
+info_pillar	hit	hit	hit
+lamp_coral	hit	hit	hit
+lamp_heron	hit	hit	hit
+lamp_meridian	hit	hit	hit
+lamp_meridian_twin	hit	hit	hit
+lamp_old	hit	hit	hit
+lamp_prom	hit	hit	hit
+lamp_yard	hit	hit	hit
+life_post	hit	hit	hit
+lifeguard_tower	hit	hit	hit
+light_garden	hit	hit	hit
+load_platform	hit	hit	hit
+load_ramp	hit	hit	hit
+low_lamp	unconfirmed	unconfirmed	unconfirmed
+mail_box	hit	hit	hit
+mangrove_0	unconfirmed	unconfirmed	no free approach in the route sample
+mangrove_1	no free approach in the route sample	no free approach in the route sample	no free approach in the route sample
+mangrove_2	unconfirmed	unconfirmed	no free approach in the route sample
+meter	hit	hit	hit
+net_heap	hit	hit	hit
+net_pile	no free approach in the route sample	no free approach in the route sample	no free approach in the route sample
+net_rack	hit	hit	hit
+net_row	nets spread on the ground, up to 45 cm: wheels go over them	nets spread on the ground, up to 45 cm: wheels go over them	nets spread on the ground, up to 45 cm: wheels go over them
+news_ledger	hit	hit	hit
+news_tide	hit	hit	hit
+notice	hit	hit	hit
+palm_coco_0	hit	hit	hit
+palm_coco_1	hit	hit	hit
+palm_coco_2	hit	hit	hit
+palm_date	hit	hit	hit
+palm_fan_0	hit	hit	hit
+palm_fan_1	hit	hit	hit
+palm_royal_0	hit	hit	hit
+palm_royal_1	hit	hit	hit
+phone_box	hit	hit	hit
+picnic_table	hit	hit	hit
+pier_bench	hit	hit	hit
+pier_bin	unconfirmed	hit	hit
+pier_lamp	hit	hit	hit
+pier_lifebuoy	unconfirmed	unconfirmed	unconfirmed
+pier_scope	unconfirmed	unconfirmed	unconfirmed
+pipe_stack	hit	hit	hit
+pole_wood	hit	hit	hit
+pole_wood_tx	hit	hit	hit
+portal_crane	hit	hit	hit
+reach_stacker	hit	hit	hit
+sable_lamp	unconfirmed	unconfirmed	unconfirmed
+sable_pylon	hit	hit	hit
+scrap_heap	hit	hit	hit
+shore_bollard	hit	hit	hit
+shore_drift_0	unconfirmed	unconfirmed	unconfirmed
+shore_drift_1	unconfirmed	hit	unconfirmed
+shore_drift_2	unconfirmed	unconfirmed	unconfirmed
+shore_rock_a	nothing at the height of a car	nothing at the height of a car	nothing at the height of a car
+shore_rock_b	no free approach in the route sample	no free approach in the route sample	no free approach in the route sample
+shore_rock_c	unconfirmed	no free approach in the route sample	no free approach in the route sample
+shore_rock_d	no free approach in the route sample	no free approach in the route sample	no free approach in the route sample
+shore_rock_e	nothing at the height of a car	nothing at the height of a car	nothing at the height of a car
+shore_rock_small	low enough to drive over	low enough to drive over	low enough to drive over
+shore_roots_0	thin roots give way, the stem in the middle stops the car	thin roots give way, the stem in the middle stops the car	thin roots give way, the stem in the middle stops the car
+shore_roots_1	thin roots give way, the stem in the middle stops the car	thin roots give way, the stem in the middle stops the car	thin roots give way, the stem in the middle stops the car
+shore_roots_2	thin roots give way, the stem in the middle stops the car	thin roots give way, the stem in the middle stops the car	thin roots give way, the stem in the middle stops the car
+shore_shower	unconfirmed	unconfirmed	unconfirmed
+sign_post	hit	hit	hit
+sign_stop	hit	hit	hit
+sign_tall	hit	hit	hit
+signal_long	hit	hit	hit
+signal_pair	hit	hit	hit
+signal_post	hit	hit	hit
+signal_short	hit	hit	hit
+signal_walk	hit	hit	hit
+site_cabin	hit	hit	hit
+sleepers	hit	hit	hit
+steel_skip	hit	hit	hit
+tarp_load	hit	hit	hit
+timber_stack	hit	hit	hit
+trailer_cold	hit	hit	hit
+trailer_flat	hit	hit	hit
+trailer_haul	hit	hit	hit
+trap_wall	hit	hit	hit
+trough_coral	hit	hit	hit
+trough_meridian	hit	hit	hit
+truck_wash	hit	hit	hit
+tyre_stack	hit	hit	hit
+utility_a	hit	hit	hit
+utility_b	hit	hit	hit
+wagon_flat	hit	hit	hit
+weighbridge	hit	hit	hit
+wheel_loader	hit	hit	hit
+wire_rolls	hit	hit	hit
+yard_cart	hit	hit	hit
+yard_gantry	hit	hit	no free approach in the route sample
+yard_jersey	hit	hit	hit
+yard_tub	hit	hit	hit

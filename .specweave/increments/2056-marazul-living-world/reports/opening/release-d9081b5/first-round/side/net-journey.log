@@ -1,0 +1,35 @@
+3.6 phase prep
+8.1 guest planned the job [
+  '3.6 Study the bank plan (0.9 s)',
+  '5.3 Take the staff card (0.6 s)'
+]
+18.9 phase approach
+22.1 Drives the corsa
+26.4 both aboard 1000032
+31.0 side seat at 562.5, 2.1, -91.9 approach none 40 75
+61.0 side seat at 470.5, 2.1, -331.8 approach none 39 73
+91.0 side seat at 118.6, 2.1, -333.3 approach none 37 62
+113.6 Swipe the staff card (0.5 s)
+115.8 phase inside
+121.0 side ground at 55.9, 2.9, -268.0 inside none 38 67
+128.9 Swipe the staff card (0.5 s)
+131.2 grip ground at 52.6, 2.9, -250.4
+136.6 grip ground at 52.7, 2.9, -250.2
+/Users/anton/.specwithcode/verify/game/src/mission/playtest.ts:46
+  fail(s: string): never { throw Error(`${s}. ${this.where()}. Phase ${this.m.phase}. Sees: ${this.sees()}`) }
+                                 ^
+
+
+Error: Stuck on foot on the way to 55, -250.6, 2.3 m short. ground at 52.7, 2.9, -250.2. Phase inside. Sees: no prompt
+    at Driver.fail (/Users/anton/.specwithcode/verify/game/src/mission/playtest.ts:46:34)
+    at Driver.walk (/Users/anton/.specwithcode/verify/game/src/mission/playtest.ts:64:86)
+    at walk.next (<anonymous>)
+    at Driver.walk (/Users/anton/.specwithcode/verify/game/tests/net.check.ts:1003:20)
+    at walk.next (<anonymous>)
+    at Driver.circuit (/Users/anton/.specwithcode/verify/game/src/mission/playtest.ts:172:219)
+    at circuit.next (<anonymous>)
+    at Driver.job (/Users/anton/.specwithcode/verify/game/src/mission/playtest.ts:260:80)
+    at job.next (<anonymous>)
+    at Object.journey (/Users/anton/.specwithcode/verify/game/tests/net.check.ts:1081:16)
+
+Node.js v22.20.0

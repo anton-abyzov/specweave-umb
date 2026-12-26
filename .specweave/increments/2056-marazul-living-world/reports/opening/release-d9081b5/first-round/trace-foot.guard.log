@@ -1,0 +1,129 @@
+  0 me 100 ground -125.0,206.0 hold 80 d11.0 ground at -125.0,217.0 | hold 80 d13.9 ground at -118.0,218.0 
+  0 me 100 ground -125.0,206.0 watch 80 d11.0 ground at -125.0,217.0 | hold 80 d13.9 ground at -118.0,218.0 Hand: Who is that?
+  1 me 100 ground -125.0,206.0 watch* 80 d11.0 ground at -125.0,217.0 | watch* 80 d13.9 ground at -118.0,218.0 Hand: Who is that?
+  2 me 100 ground -125.0,206.0 watch* 80 d11.0 ground at -125.0,217.0 | watch* 80 d13.9 ground at -118.0,218.0 Hand: This is a work site. Turn round.
+  3 me 100 ground -125.0,206.0 watch* 80 d11.0 ground at -125.0,217.0 | watch* 80 d13.9 ground at -118.0,218.0 Hand: This is a work site. Turn round.
+  4 me 100 ground -125.0,206.0 watch* 80 d11.0 ground at -125.0,217.0 | watch* 80 d13.9 ground at -118.0,218.0 Hand: This is a work site. Turn round.
+  5 me 100 ground -125.0,206.0 watch* 80 d11.0 ground at -125.0,217.0 | watch* 80 d13.9 ground at -118.0,218.0 Hand: This is a work site. Turn round.
+  6 me 100 ground -125.0,206.0 watch* 80 d11.0 ground at -125.0,217.0 | watch* 80 d13.9 ground at -118.0,218.0 Hand: This is a work site. Turn round.
+  7 me 100 ground -125.0,206.0 watch* 80 d11.0 ground at -125.0,217.0 | watch* 80 d13.9 ground at -118.0,218.0 Hand: This is a work site. Turn round.
+  8 me 100 ground -125.0,206.0 watch* 80 d11.0 ground at -125.0,217.0 | watch* 80 d13.9 ground at -118.0,218.0 Hand: This is a work site. Turn round.
+  9 me 100 ground -125.0,206.0 watch* 80 d11.0 ground at -125.0,217.0 | watch* 80 d13.9 ground at -118.0,218.0 Hand: This is a work site. Turn round.
+ 10 me 100 ground -125.0,206.0 watch* 80 d11.0 ground at -125.0,217.0 | watch* 80 d13.9 ground at -118.0,218.0 Hand: This is a work site. Turn round.
+ 11 me 100 ground -125.0,213.0 watch* 80 d4.0 ground at -125.0,217.0 | watch* 80 d8.6 ground at -118.0,218.0 Hand: This is a work site. Turn round.
+ 12 me 100 ground -125.0,213.0 fight* 80 d3.9 ground at -125.0,216.9 | fight* 80 d6.7 ground at -119.3,216.5 Hand: This is a work site. Turn round.
+ 13 me 100 ground -125.0,213.0 fight* 80 d3.3 ground at -124.8,216.3 | fight* 80 d2.2 ground at -122.9,213.7 Hand: This is a work site. Turn round.
+ 13 me 100 ground -125.0,155.0 fight* 80 d60.4 ground at -124.7,215.4 | fight* 80 d58.2 ground at -123.9,213.2 Hand: This is a work site. Turn round.
+ 14 me 100 ground -125.0,155.0 fight* 80 d57.6 ground at -125.6,212.6 | watch* 80 d57.1 ground at -125.7,212.1 Hand: This is a work site. Turn round.
+ 15 me 100 ground -125.0,155.0 watch* 80 d53.2 ground at -127.5,208.2 | watch* 80 d54.6 ground at -125.4,209.6 Hand: This is a work site. Turn round.
+ 16 me 100 ground -125.0,155.0 watch 80 d53.4 ground at -127.1,208.3 | watch 80 d55.4 ground at -123.8,210.4 Hand: This is a work site. Turn round.
+ 17 me 100 ground -125.0,155.0 fight 80 d56.8 ground at -125.7,211.8 | fight 80 d58.2 ground at -121.9,213.2 Hand: This is a work site. Turn round.
+ 18 me 100 ground -125.0,155.0 fight 80 d60.2 ground at -123.0,215.1 | fight* 80 d59.0 air at -123.1,214.0 Hand: This is a work site. Turn round.
+ 19 me 100 ground -125.0,155.0 fight* 80 d60.4 ground at -117.5,215.0 | watch* 80 d57.8 ground at -125.2,212.8 Hand: This is a work site. Turn round.
+ 20 me 100 ground -125.0,155.0 watch* 80 d59.7 air at -116.0,214.1 | watch* 80 d54.9 ground at -125.4,209.9 Hand: This is a work site. Turn round.
+ 21 me 100 ground -125.0,155.0 fight* 80 d59.1 ground at -118.3,213.7 | watch 80 d53.7 ground at -124.4,208.7 Hand: This is a work site. Turn round.
+ 22 me 100 ground -125.0,155.0 fight* 80 d58.2 ground at -123.1,213.2 | watch 80 d56.0 ground at -122.8,211.0 Hand: This is a work site. Turn round.
+ 23 me 100 ground -125.0,155.0 hold* 80 d56.2 ground at -127.1,211.2 | hold 80 d58.2 ground at -122.7,213.2 Hand: This is a work site. Turn round.
+ 24 me 100 ground -125.0,155.0 hold* 80 d54.8 ground at -127.6,209.8 | hold 80 d58.0 ground at -124.3,213.0 Hand: This is a work site. Turn round.
+ 25 me 100 ground -125.0,155.0 hold 80 d54.4 ground at -127.3,209.4 | hold 80 d58.2 ground at -124.7,213.3 Hand: This is a work site. Turn round.
+ 26 me 100 ground -125.0,155.0 hold 80 d55.3 ground at -127.0,210.3 | hold 80 d58.0 ground at -123.8,213.0 Hand: This is a work site. Turn round.
+ 27 me 100 ground -125.0,155.0 hold 80 d55.8 ground at -126.1,210.8 | hold 80 d57.6 ground at -122.9,212.6 Hand: This is a work site. Turn round.
+ 28 me 100 ground -125.0,155.0 hold 80 d55.9 ground at -125.0,211.0 | hold 80 d57.6 ground at -121.9,212.5 Hand: This is a work site. Turn round.
+ 29 me 100 ground -125.0,155.0 hold 80 d56.7 ground at -124.7,211.7 | hold 80 d58.5 ground at -121.2,213.3 Hand: This is a work site. Turn round.
+ 30 me 100 ground -125.0,155.0 hold 80 d57.8 ground at -124.7,212.8 | hold 80 d59.4 ground at -120.6,214.3 Hand: This is a work site. Turn round.
+ 31 me 100 ground -125.0,155.0 hold 80 d58.9 ground at -124.8,213.9 | hold 80 d60.4 ground at -119.9,215.2 Hand: This is a work site. Turn round.
+ 32 me 100 ground -125.0,155.0 hold 80 d60.1 ground at -124.9,215.1 | hold 80 d61.4 ground at -119.3,216.2 Hand: This is a work site. Turn round.
+ 33 me 100 ground -125.0,155.0 hold 80 d60.8 ground at -124.9,215.8 | hold 80 d62.1 ground at -118.9,216.8 Hand: This is a work site. Turn round.
+ 33 me 100 ground -125.0,155.0 watch 80 d61.2 ground at -125.0,216.3 | hold 80 d62.5 ground at -118.6,217.1 Hand: Who is that?
+ 34 me 100 ground -125.0,155.0 watch 54 d61.5 ground at -125.0,216.5 | watch 80 d62.9 ground at -118.5,217.6 Hand: Who is that?
+ 35 me 100 ground -125.0,155.0 fight* 54 d65.6 ground at -124.9,220.6 | fight* 80 d63.6 ground at -118.7,218.3 Hand: Who is that?
+ 36 me 100 ground -125.0,155.0 watch* 54 d71.1 ground at -125.0,226.1 | fight* 80 d67.1 ground at -120.0,221.9 Hand: Give it back.
+ 37 me 100 ground -125.0,155.0 watch 54 d73.0 ground at -124.5,228.0 | watch* 80 d72.2 ground at -121.6,227.1 Hand: Give it back.
+ 38 me 100 ground -125.0,155.0 watch 54 d70.5 ground at -124.5,225.5 | watch 80 d74.0 ground at -121.7,228.9 Hand: Give it back.
+ 39 me 100 ground -125.0,155.0 fight* 54 d68.2 ground at -125.5,223.2 | watch 80 d71.6 ground at -120.7,226.5 Hand: Give it back.
+ 40 me 100 ground -125.0,155.0 watch* 54 d71.0 ground at -125.6,226.0 | fight* 80 d69.8 ground at -121.4,224.7 Hand: Give it back.
+ 41 me 100 ground -125.0,155.0 watch 54 d72.2 ground at -124.8,227.2 | fight* 80 d68.9 ground at -123.5,223.9 Hand: Give it back.
+ 42 me 100 ground -125.0,155.0 fight 54 d69.5 ground at -125.0,224.5 | watch* 80 d71.4 ground at -123.6,226.4 Hand: Give it back.
+ 43 me 100 ground -125.0,155.0 watch* 54 d71.2 ground at -125.3,226.2 | fight 80 d69.8 ground at -122.2,224.8 Hand: Give it back.
+ 44 me 100 ground -125.0,155.0 watch 54 d72.8 ground at -124.9,227.8 | fight* 80 d69.3 ground at -120.9,224.2 Hand: Give it back.
+ 45 me 100 ground -125.0,155.0 fight 54 d70.2 ground at -125.0,225.2 | watch* 80 d72.1 ground at -121.6,227.0 Hand: Give it back.
+ 46 me 100 ground -125.0,155.0 fight* 54 d68.2 ground at -126.0,223.2 | fight 80 d70.4 ground at -120.9,225.3 Hand: Give it back.
+ 47 me 100 ground -125.0,155.0 watch* 54 d71.2 ground at -126.0,226.2 | fight* 80 d69.9 ground at -121.4,224.8 Hand: Give it back.
+ 48 me 100 ground -125.0,155.0 watch 54 d71.9 ground at -125.2,226.9 | watch* 80 d72.4 ground at -121.7,227.3 Hand: Give it back.
+ 49 me 100 ground -125.0,155.0 fight 54 d69.3 ground at -124.8,224.3 | fight 80 d70.5 ground at -121.0,225.4 Hand: Give it back.
+ 50 me 100 ground -125.0,155.0 watch* 54 d71.3 ground at -125.3,226.3 | fight* 80 d70.7 ground at -120.4,225.5 Hand: Give it back.
+ 51 me 100 ground -125.0,155.0 watch 54 d72.0 ground at -126.1,227.0 | watch 80 d72.0 ground at -121.9,226.9 Hand: Give it back.
+ 52 me 100 ground -125.0,155.0 fight 54 d69.4 ground at -125.3,224.4 | fight 80 d69.6 ground at -120.9,224.5 Hand: Give it back.
+ 53 me 100 ground -125.0,155.0 watch* 54 d71.0 ground at -124.6,226.0 | fight* 80 d70.9 ground at -120.6,225.8 Hand: Give it back.
+ 54 me 100 ground -125.0,155.0 watch 54 d71.7 ground at -125.3,226.7 | watch 80 d72.4 ground at -121.7,227.3 Hand: Give it back.
+ 55 me 100 ground -125.0,155.0 search 54 d69.0 ground at -125.3,224.0 | search 80 d70.2 ground at -120.8,225.1 Hand: Check behind that.
+ 56 me 100 ground -125.0,155.0 search 54 d66.4 ground at -125.2,221.4 | search 80 d69.3 ground at -122.7,224.3 Hand: Check behind that.
+ 57 me 100 ground -125.0,155.0 search* 54 d64.6 ground at -125.1,219.7 | fight 80 d67.0 ground at -123.6,222.0 Hand: Found them. Close in.
+ 58 me 100 ground -125.0,155.0 fight* 54 d62.3 ground at -125.3,217.3 | fight* 80 d62.2 ground at -124.2,217.2 Hand: Found them. Close in.
+ 59 me 100 ground -125.0,155.0 fight* 54 d57.5 ground at -125.5,212.5 | watch* 80 d56.8 ground at -125.1,211.8 Hand: Found them. Close in.
+ 60 me 100 ground -125.0,155.0 hold* 54 d55.5 air at -125.2,210.5 | hold* 80 d54.4 ground at -125.2,209.4 Hand: Found them. Close in.
+ 61 me 100 ground -125.0,155.0 hold 54 d55.8 ground at -125.1,210.8 | hold 80 d53.8 ground at -124.6,208.8 Hand: Found them. Close in.
+ 62 me 100 ground -125.0,155.0 hold 54 d56.8 ground at -125.0,211.8 | hold 80 d54.3 ground at -123.9,209.3 Hand: Found them. Close in.
+ 63 me 100 ground -125.0,155.0 hold 54 d57.8 ground at -124.9,212.8 | hold 80 d54.4 ground at -122.9,209.4 Hand: Found them. Close in.
+ 64 me 100 ground -125.0,155.0 hold 54 d58.9 ground at -124.8,213.9 | hold 80 d54.6 ground at -121.9,209.6 Hand: Found them. Close in.
+ 65 me 100 ground -125.0,155.0 hold 54 d60.0 ground at -124.8,215.0 | hold 80 d55.6 ground at -121.4,210.5 Hand: Found them. Close in.
+ 66 me 100 ground -125.0,155.0 hold 54 d61.1 ground at -124.9,216.1 | hold 80 d56.6 ground at -121.0,211.5 Hand: Found them. Close in.
+ 67 me 100 ground -125.0,155.0 hold 54 d61.2 ground at -124.7,216.2 | hold 80 d57.7 ground at -120.5,212.5 Hand: Found them. Close in.
+ 68 me 100 ground -125.0,155.0 hold 54 d61.2 ground at -124.7,216.2 | hold 80 d58.8 ground at -120.1,213.6 Hand: Found them. Close in.
+ 69 me 100 ground -125.0,155.0 hold 54 d61.2 ground at -124.7,216.2 | hold 80 d59.8 ground at -119.6,214.6 Hand: Found them. Close in.
+ 70 me 100 ground -125.0,155.0 watch* 54 d61.2 ground at -124.7,216.2 | hold 80 d60.9 ground at -119.1,215.6 Hand: Found them. Close in.
+ok foot.guard: a word after 2 s, a blow after 2 s at four metres, back at the post 20 s after the crew left, shot at they come 12 m [7 s]
+  0 me 100 ground 12.5,366.0 hold 80 d17.0 ground at 12.5,383.0 | hold 80 d25.0 ground at 13.0,391.0 
+  0 me 100 ground 12.5,366.0 watch 0 d17.0 downed at 12.5,383.0 | watch 80 d25.0 ground at 13.0,391.0 Hand: That is not one of ours.
+  1 me 100 ground -52.0,-60.0 down 0 d447.7 downed at 12.3,383.0 | watch* 80 d455.6 ground at 13.0,391.0 Hand: That is not one of ours.
+  2 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.2 | fight 80 d453.7 ground at 12.9,389.1 Hand: That is not one of ours.
+  3 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | fight 80 d448.9 ground at 13.0,384.2 Hand: That is not one of ours.
+  4 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | fight 80 d443.5 ground at 13.0,378.7 Hand: That is not one of ours.
+  5 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d437.6 ground at 12.7,372.8 Hand: That is not one of ours.
+  6 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d431.9 ground at 12.5,367.0 Hand: That is not one of ours.
+  7 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d429.0 ground at 12.0,364.2 Hand: That is not one of ours.
+  8 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d428.9 ground at 11.9,364.1 Hand: That is not one of ours.
+  9 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d429.5 ground at 11.5,364.8 Hand: That is not one of ours.
+ 10 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d433.7 ground at 11.2,369.1 Hand: That is not one of ours.
+ 11 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d437.4 ground at 10.7,372.9 Hand: That is not one of ours.
+ 12 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d438.4 ground at 10.4,374.0 Hand: That is not one of ours.
+ 13 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d438.5 ground at 10.4,374.0 Hand: That is not one of ours.
+ 14 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d439.0 ground at 10.5,374.5 Hand: That is not one of ours.
+ 15 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d441.4 ground at 10.5,377.0 Hand: That is not one of ours.
+ 16 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d443.9 ground at 10.5,379.5 Hand: That is not one of ours.
+ 17 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d446.4 ground at 10.4,382.0 Hand: That is not one of ours.
+ 18 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d448.9 ground at 10.2,384.5 Hand: That is not one of ours.
+ 19 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d451.0 ground at 9.9,386.7 Hand: That is not one of ours.
+ 20 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d451.9 ground at 10.0,387.7 Hand: That is not one of ours.
+ 21 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d451.9 ground at 10.0,387.7 Hand: That is not one of ours.
+ 22 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d451.9 ground at 9.9,387.7 Hand: That is not one of ours.
+ 23 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d451.9 ground at 9.9,387.7 Hand: That is not one of ours.
+ 24 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d452.6 ground at 11.2,388.2 Hand: That is not one of ours.
+ 25 me 100 ground -52.0,-60.0 down 0 d447.8 downed at 12.0,383.3 | search 80 d452.7 ground at 11.8,388.2 Hand: That is not one of ours.
+ 26 me 100 ground -52.0,-60.0 gone | search 80 d452.9 ground at 10.8,388.5 Hand: That is not one of ours.
+ 27 me 100 ground -52.0,-60.0 gone | search 80 d454.7 ground at 9.5,390.5 Hand: That is not one of ours.
+ 28 me 100 ground -52.0,-60.0 gone | search 80 d454.9 ground at 7.5,391.0 Hand: That is not one of ours.
+ 29 me 100 ground -52.0,-60.0 gone | search 80 d454.6 ground at 5.8,390.9 Hand: That is not one of ours.
+ 30 me 100 ground -52.0,-60.0 gone | search 80 d454.1 ground at 5.5,390.4 Hand: That is not one of ours.
+ 31 me 100 ground -52.0,-60.0 gone | search 80 d453.8 ground at 3.9,390.3 Hand: That is not one of ours.
+ 32 me 100 ground -52.0,-60.0 gone | search 80 d454.1 ground at 1.5,390.9 Hand: That is not one of ours.
+ 33 me 100 ground -52.0,-60.0 gone | search 80 d454.5 ground at 0.6,391.4 Hand: That is not one of ours.
+ 34 me 100 ground -52.0,-60.0 gone | search 80 d454.5 ground at 0.6,391.5 Hand: That is not one of ours.
+ 35 me 100 ground -52.0,-60.0 gone | search 80 d455.0 ground at 1.3,391.9 Hand: That is not one of ours.
+ 36 me 100 ground -52.0,-60.0 gone | search 80 d455.1 ground at 2.1,391.9 Hand: That is not one of ours.
+ 37 me 100 ground -52.0,-60.0 gone | search 80 d455.1 ground at 2.2,391.9 Hand: That is not one of ours.
+ 38 me 100 ground -52.0,-60.0 gone | search 80 d455.7 ground at 4.1,392.2 Hand: That is not one of ours.
+ 39 me 100 ground -52.0,-60.0 gone | search 80 d456.4 ground at 6.6,392.6 Hand: That is not one of ours.
+ 40 me 100 ground -52.0,-60.0 gone | search 80 d457.0 ground at 9.1,392.9 Hand: That is not one of ours.
+FAILED foot.edge: the mate comes
+AssertionError [ERR_ASSERTION]: the mate comes
+    at Object.foot.edge (/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lanes/first-visit/tests/rivals.check.ts:513:5)
+    at async <anonymous> (/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lanes/first-visit/tests/rivals.check.ts:817:33) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+rivals: FAILED in foot.guard,foot.edge

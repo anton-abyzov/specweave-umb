@@ -1,0 +1,37 @@
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 572 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                 2.49 kB │ gzip:     1.30 kB
+dist/assets/worklet-CbibjFl2.js                18.65 kB
+dist/assets/basis_transcoder-o4Hde_L7.js       57.52 kB
+dist/CREDITS.txt                              408.19 kB │ gzip:    37.67 kB
+dist/assets/basis_transcoder-VXdx5NbI.wasm    527.33 kB │ gzip:   248.94 kB
+dist/assets/menu-BrC-JwGA.css                   6.58 kB │ gzip:     2.11 kB
+dist/assets/look-ClOsDdXX.css                  24.94 kB │ gzip:     5.47 kB
+dist/assets/preflight-DkLQDa1A.js               0.69 kB │ gzip:     0.47 kB
+dist/assets/curtain-Big07wMS.js                 1.22 kB │ gzip:     0.67 kB
+dist/assets/near-CHh1uMez.js                    1.38 kB │ gzip:     0.80 kB
+dist/assets/course-D1zBipjR.js                  4.31 kB │ gzip:     2.30 kB
+dist/assets/spawn-CTSjY1rw.js                   4.91 kB │ gzip:     2.39 kB
+dist/assets/draw-CUPmZOPW.js                    7.39 kB │ gzip:     3.22 kB
+dist/assets/chart-C2Kg0mQW.js                   8.52 kB │ gzip:     3.94 kB
+dist/assets/draw-CBQ4CIs3.js                   12.43 kB │ gzip:     5.46 kB
+dist/assets/mixer-CGx2RXNZ.js                  13.62 kB │ gzip:     5.75 kB
+dist/assets/look-1fwikm07.js                   21.64 kB │ gzip:     9.95 kB
+dist/assets/menu-Cx_JDs5s.js                   24.91 kB │ gzip:    10.02 kB
+dist/assets/view-yADY7ctx.js                   30.98 kB │ gzip:    11.74 kB
+dist/assets/surface-Tjq7t0Sl.js                33.02 kB │ gzip:    13.34 kB
+dist/assets/draw-BZyNT3sM.js                   41.59 kB │ gzip:    17.19 kB
+dist/assets/visuals-Bd5348Zp.js                43.70 kB │ gzip:    18.52 kB
+dist/assets/shapes-UW3Ygnac.js                 76.85 kB │ gzip:    29.12 kB
+dist/assets/index-BTVoLk1-.js               8,489.61 kB │ gzip: 3,129.14 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 6000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.88s
+Shared 47 vehicle textures across 205 references. Verified exact image and geometry bytes.

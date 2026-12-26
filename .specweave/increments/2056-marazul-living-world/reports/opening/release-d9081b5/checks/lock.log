@@ -1,0 +1,7 @@
+ok  a place is given back once
+ok  a job of the first version counts and keeps its folder
+ok  any command: exit code, who holds a slot, and a stop that reaches the command
+ok  first come, first served, and a killed holder makes room at once
+ok  a job that ends after it gave its slot back takes nobody else's
+ok  36 jobs that end properly, fail, are killed, block or leave a child: three at once, none left waiting
+lock: 6 checks passed

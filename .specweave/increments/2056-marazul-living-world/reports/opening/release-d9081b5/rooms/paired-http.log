@@ -1,0 +1,31 @@
+Verifying http://127.0.0.1:18645 2026-12-26T00:50:58.371Z
+Room service healthy
+404 private/manifest.json
+404 private/private.glb
+404 models/people/Anton.glb
+404 .env
+404 api/unknown
+404 src/main.ts
+200 / 2675 text/html; charset=utf-8 sha256 OK
+200 ?menu 2675 text/html; charset=utf-8 sha256 OK
+200 classic?menu 15137 text/html; charset=utf-8 sha256 OK
+200 classic 15137 text/html; charset=utf-8 sha256 OK
+200 studio.js 9320 text/javascript; charset=utf-8 sha256 OK
+200 app.webmanifest 750 application/manifest+json sha256 OK
+200 prompts 23183 text/html; charset=utf-8 sha256 OK
+200 CREDITS.txt 420390 text/plain; charset=utf-8 sha256 OK
+200 models/people/manifest.json 43177 application/json sha256 OK
+200 audio/manifest.json 29937 application/json sha256 OK
+200 game.js 27640 text/javascript; charset=utf-8 sha256 OK
+200 models/vehicles/manifest.json 196460 application/json sha256 OK
+200 sound.js 5814 text/javascript; charset=utf-8 sha256 OK
+200 models/people/mara/mara_lod0.glb 6093604 model/gltf-binary sha256 OK
+200 models/people/rio/rio_lod0.glb 7155652 model/gltf-binary sha256 OK
+200 assets/index-BTVoLk1-.js 8489619 text/javascript; charset=utf-8 sha256 OK
+200 fonts/archivo.woff2 90096 font/woff2 sha256 OK
+200 models/foliage/far_color.ktx2 1307804 image/ktx2 sha256 OK
+200 assets/basis_transcoder-VXdx5NbI.wasm 527333 application/wasm sha256 OK
+200 models/vehicles/marlin/lod0.glb 4622132 model/gltf-binary sha256 OK
+200 art/shop.webp 283388 image/webp sha256 OK
+200 audio/core.ogg.bin 3445988 application/octet-stream sha256 OK
+PASS

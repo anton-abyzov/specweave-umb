@@ -1,0 +1,70 @@
+  0 me 100 ground -52.0,-60.0  
+  0 me 100 ground -52.0,-60.0 hold 65 d0.0 seat at -52.0,-60.0 | hold 80 d0.0 seat at -52.0,-60.0 
+  1 me 100 ground -46.0,28.0 hold 65 d87.4 seat at -51.6,-59.2 | hold 80 d87.5 seat at -52.4,-59.2 
+  1 me 100 ground -46.0,28.0 hold 65 d87.4 seat at -51.6,-59.2 | hold 80 d87.5 seat at -52.4,-59.2 
+  2 me 100 ground -46.0,28.0 go 65 d86.2 seat at -51.5,-58.1 | go 80 d86.3 seat at -52.4,-58.1 
+  3 me 100 ground -46.0,27.9 go 65 d80.9 seat at -51.4,-52.8 | go 80 d81.0 seat at -52.3,-52.8 
+  4 me 100 ground -46.0,27.9 go 65 d72.6 seat at -51.4,-44.5 | go 80 d72.7 seat at -52.2,-44.5 
+  5 me 100 ground -46.0,27.9 go 65 d61.8 seat at -51.4,-33.6 | go 80 d61.9 seat at -52.2,-33.6 
+  6 me 100 ground -46.0,27.9 chase* 65 d49.6 seat at -51.4,-21.4 | chase* 80 d49.7 seat at -52.2,-21.4 
+  7 me 100 ground -46.0,27.9 chase* 65 d36.9 seat at -51.4,-8.5 | chase* 80 d37.0 seat at -52.2,-8.5 
+  8 me 100 ground -46.0,27.9 chase* 65 d25.1 seat at -51.4,3.4 | chase* 80 d25.3 seat at -52.2,3.4 
+  9 me 100 ground -46.0,27.9 halt* 65 d16.4 seat at -51.4,12.5 | halt* 80 d16.7 seat at -52.2,12.5 
+ 10 me 100 ground -46.0,27.9 halt* 65 d10.8 seat at -51.4,18.6 | halt* 80 d11.3 seat at -52.2,18.6 
+ 11 me 100 ground -46.0,27.9 halt* 65 d8.4 exit at -51.4,21.6 | halt* 80 d8.9 exit at -52.2,21.6 
+ 12 me 100 ground -46.0,27.9 drift* 65 d7.6 ground at -50.5,21.8 | drift* 80 d9.4 ground at -53.1,21.8 
+ 13 me 100 ground -46.0,27.9 fight* 65 d7.1 ground at -50.2,22.2 | fight 80 d9.8 ground at -53.7,21.8 Hand: Hands off our things.
+ 14 me 100 ground -46.0,27.9 fight* 65 d4.4 ground at -48.4,24.3 | fight 80 d12.4 ground at -56.6,21.6 Hand: Hands off our things.
+ 15 me 100 ground -46.0,27.9 fight* 65 d3.7 ground at -48.1,24.8 | fight* 80 d9.6 ground at -54.4,23.4 Hand: Hands off our things.
+ 16 me 100 ground -46.0,27.9 fight* 65 d3.7 ground at -48.1,24.9 | fight* 80 d4.7 ground at -50.5,26.6 Hand: Hands off our things.
+ 17 me 100 ground -46.0,27.9 fight* 65 d1.9 ground at -47.3,26.5 | fight 80 d4.5 ground at -49.0,31.2 Hand: Hands off our things.
+ 17 me 100 ground -50.6,43.9 fight* 65 d17.2 ground at -46.9,27.2 | fight* 80 d12.7 ground at -48.5,31.4 Hand: Hands off our things.
+ 18 me 100 ground -50.6,43.9 fight* 65 d16.7 ground at -46.7,27.7 | fight 80 d13.4 ground at -47.9,30.9 Hand: Hands off our things.
+ 18 me 100 ground -50.6,43.9 fight* 65 d15.7 ground at -46.7,28.7 | fight 80 d14.8 ground at -46.9,29.5 Hand: Hands off our things.
+ 18 me 100 ground -50.7,43.7 fight* 65 d15.4 ground at -46.6,28.9 | fight 80 d15.6 ground at -45.1,29.1 Hand: Hands off our things.
+ 19 me 100 enter -50.8,43.3 fight* 65 d14.6 ground at -46.6,29.3 | fight 80 d16.3 ground at -44.5,28.2 Hand: Hands off our things.
+ 19 me 100 enter -50.8,43.7 fight* 65 d13.9 ground at -46.8,30.4 | fight* 80 d16.8 ground at -45.4,27.8 Hand: Hands off our things.
+ 20 me 100 enter -51.1,43.7 fight* 65 d12.4 ground at -47.2,31.9 | fight* 80 d16.1 ground at -46.7,28.2 Hand: Hands off our things.
+ 20 me 100 enter -51.6,43.8 fight* 65 d10.7 ground at -47.6,33.9 | fight* 80 d14.7 ground at -47.6,29.6 Hand: Hands off our things.
+ 20 me 100 seat -51.6,43.8 fight* 65 d10.6 ground at -47.6,33.9 | fight* 80 d14.6 ground at -47.6,29.7 Hand: Hands off our things.
+ 21 me 100 seat -51.7,45.3 board* 65 d6.4 ground at -49.4,39.3 | board* 80 d10.7 ground at -48.9,34.9 Hand: Hands off our things.
+ 22 me 100 seat -51.7,49.4 board 65 d7.7 ground at -51.0,41.7 | board 80 d12.7 air at -47.9,37.2 Hand: Hands off our things.
+ 23 me 100 seat -51.7,54.0 board 65 d14.2 ground at -51.2,39.7 | board 80 d18.8 ground at -45.8,36.1 Hand: Hands off our things.
+ 24 me 100 seat -51.7,58.6 board 65 d23.3 ground at -51.2,35.3 | board 80 d25.3 ground at -47.8,33.6 Hand: Hands off our things.
+ 25 me 100 seat -51.7,63.2 fall 65 d32.7 ragdoll at -51.6,30.5 | board 80 d33.9 ground at -51.6,29.3 Hand: Hands off our things.
+ 26 me 100 seat -51.7,67.8 fall 65 d38.8 ragdoll at -52.4,29.0 | board* 80 d40.5 vault at -55.7,27.6 Hand: Hands off our things.
+ 27 me 100 seat -51.7,72.4 fall* 65 d43.4 getup at -52.4,29.0 | board 80 d44.9 ground at -58.6,28.1 Hand: Hands off our things.
+ 28 me 100 seat -51.7,77.1 fall 65 d48.2 getup at -52.1,28.9 | board 80 d52.1 ground at -58.2,25.3 Hand: Hands off our things.
+ 29 me 100 seat -51.7,81.7 fall 65 d52.8 getup at -51.9,28.9 | board 80 d61.2 ground at -58.4,20.9 Hand: Hands off our things.
+ 30 me 100 seat -51.7,86.3 fall 65 d57.0 getup at -51.7,29.3 | board* 80 d65.4 ground at -55.4,21.0 Hand: Hands off our things.
+ 31 me 100 seat -51.7,91.0 board 65 d62.0 ground at -51.7,29.0 | drift* 80 d69.1 enter at -52.8,21.9 Hand: Hands off our things.
+ 32 me 100 seat -51.7,95.6 board 65 d69.8 ground at -50.9,25.8 | drift* 80 d73.7 exit at -52.3,21.8 Hand: Hands off our things.
+ 33 me 100 seat -51.7,100.2 drift* 65 d78.5 enter at -50.2,21.8 | drift* 80 d78.4 ground at -53.1,21.8 Hand: Hands off our things.
+ 34 me 100 seat -51.7,104.8 drift* 65 d83.0 seat at -51.4,21.8 | drift* 80 d83.3 enter at -53.2,21.5 Hand: Hands off our things.
+ 35 me 100 seat -51.7,111.3 drift* 65 d89.5 seat at -51.4,21.8 | drift* 80 d89.5 enter at -52.5,21.8 Hand: Hands off our things.
+ 36 me 100 seat -51.7,119.6 drift 65 d97.8 seat at -51.4,21.8 | drift 80 d97.8 seat at -52.2,21.8 Hand: Hands off our things.
+ 37 me 100 seat -51.7,128.1 chase 65 d104.8 seat at -51.4,23.3 | chase 80 d104.8 seat at -52.2,23.3 Hand: Hands off our things.
+ 37 me 100 seat -51.7,130.3 chase 65 d105.9 seat at -51.4,24.4 | chase 80 d105.9 seat at -52.2,24.4 Hand: Hands off our things.
+ 38 me 100 seat -51.7,138.8 chase 65 d107.0 seat at -51.4,31.8 | chase 80 d107.0 seat at -52.2,31.8 Hand: Hands off our things.
+ 39 me 100 seat -51.7,147.4 chase 65 d105.8 seat at -51.4,41.6 | chase 80 d105.8 seat at -52.2,41.6 Hand: Hands off our things.
+ 40 me 100 seat -51.7,156.0 search 65 d101.5 seat at -51.4,54.5 | search 80 d101.5 seat at -52.2,54.5 Hand: Hands off our things.
+ 41 me 100 seat -51.7,164.5 search 65 d94.9 seat at -51.4,69.6 | search 80 d94.9 seat at -52.2,69.6 Hand: Hands off our things.
+ 42 me 100 seat -51.7,173.1 search 65 d87.1 seat at -51.4,86.0 | search 80 d87.1 seat at -52.2,86.0 Hand: Hands off our things.
+ 43 me 100 seat -51.7,181.7 chase* 65 d78.6 seat at -51.4,103.1 | chase* 80 d78.6 seat at -52.2,103.1 Skipper: Found them. Close in.
+ 44 me 100 seat -51.7,190.3 chase* 65 d72.2 seat at -51.4,118.1 | chase* 80 d72.2 seat at -52.2,118.1 Skipper: Found them. Close in.
+ 45 me 100 seat -51.7,198.8 chase* 65 d66.6 seat at -51.4,132.2 | chase* 80 d66.6 seat at -52.2,132.2 Skipper: Found them. Close in.
+ 46 me 100 seat -51.7,207.4 chase* 65 d61.4 seat at -51.4,146.0 | chase* 80 d61.4 seat at -52.2,146.0 Skipper: Found them. Close in.
+ 47 me 100 seat -51.7,216.0 chase* 65 d55.7 seat at -51.4,160.3 | chase* 80 d55.7 seat at -52.2,160.3 Skipper: Found them. Close in.
+ 48 me 100 seat -51.7,224.5 close* 65 d48.4 seat at -51.4,176.1 | close* 80 d48.4 seat at -52.2,176.1 Skipper: Found them. Close in.
+FAILED orders.off: they catch up, 40 m
+AssertionError [ERR_ASSERTION]: they catch up, 40 m
+    at Object.orders.off (/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lanes/first-visit/tests/rivals.check.ts:610:356)
+    at async <anonymous> (/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lanes/first-visit/tests/rivals.check.ts:817:33) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+rivals: FAILED in orders.off

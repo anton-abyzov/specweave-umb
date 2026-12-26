@@ -1,0 +1,10 @@
+(version 1)
+(allow default)
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:*") (remote unix-socket))
+(deny file-write*
+  (subpath (param "STAGE")) (subpath (param "OLD")) (subpath (param "PROJECT"))
+  (subpath (param "CERT")) (subpath (param "CERT_OUT"))
+  (subpath (param "WR_HOME")) (subpath (param "WR_PREFS")))
+
+(allow file-write* (subpath "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/site/.wrangler/tmp"))

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebreak Run · Physical integration</title>
+<style>
+  /*
+   * html-report template. Every color reads a host theme variable first
+   * (SpecWithCode injects --background, --foreground, ...),
+   * then falls back to its own light/dark palette, so the same file looks
+   * right inside a host frame, as a Claude artifact, or opened from disk.
+   */
+  :root {
+    color-scheme: light dark;
+    --r-bg: var(--background, #faf9f7);
+    --r-fg: var(--foreground, #1f1e1c);
+    --r-muted: var(--muted-foreground, #6b6862);
+    --r-border: var(--border, #e4e1db);
+    --r-surface: var(--card, #f3f1ec);
+    --r-code-bg: var(--code-background, #efece6);
+    --r-code-fg: var(--code-foreground, #2b2a27);
+    --r-accent: var(--accent, #c96442);
+    --r-ok: var(--success-foreground, #047857);
+    --r-ok-bg: color-mix(in srgb, var(--success, #10b981) 14%, transparent);
+    --r-bad: var(--destructive-foreground, #b42318);
+    --r-bad-bg: color-mix(in srgb, var(--destructive, #ef4444) 14%, transparent);
+    --r-warn: var(--warning-foreground, #a15c07);
+    --r-warn-bg: color-mix(in srgb, var(--warning, #f59e0b) 16%, transparent);
+    --r-serif: "New York", ui-serif, "Iowan Old Style", Charter, Georgia, serif;
+    --r-sans: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif);
+    --r-mono: var(--font-mono, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --r-bg: var(--background, #1f1e1d);
+      --r-fg: var(--foreground, #eceae4);
+      --r-muted: var(--muted-foreground, #a19d94);
+      --r-border: var(--border, #3a3935);
+      --r-surface: var(--card, #262624);
+      --r-code-bg: var(--code-background, #2c2b28);
+      --r-code-fg: var(--code-foreground, #e6e3dc);
+      --r-ok: var(--success-foreground, #34d399);
+      --r-bad: var(--destructive-foreground, #f87171);
+      --r-warn: var(--warning-foreground, #fbbf24);
+    }
+  }
+  html { background: var(--r-bg); color: var(--r-fg); font-family: var(--r-sans); }
+  body { margin: 0; }
+  /* Opened on its own (wider than any host frame), center the page. */
+  @media (min-width: 1200px) { body { padding: 56px 0; } .report { margin: 0 auto; } }
+  .report { max-width: 680px; padding: 8px 0 32px; }
+  .report * { box-sizing: border-box; }
+
+  /* Properties: the facts a reader scans first. */
+  .props { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 10px 16px; margin: 0; font-size: 14px; }
+  .props dt { color: var(--r-muted); font-size: 13px; padding-top: 1px; }
+  .props dd { margin: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+  hr { border: 0; border-top: 1px solid var(--r-border); margin: 24px 0 28px; }
+
+  h1 { font-family: var(--r-serif); font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -0.012em; margin: 0; text-wrap: balance; }
+  .lead, .report p, .report li { font-family: var(--r-serif); font-size: 16px; line-height: 1.6; }
+  .lead { margin: 14px 0 0; }
+  h2 { font-family: var(--r-serif); font-weight: 500; font-size: 21.5px; line-height: 1.3; margin: 32px 0 8px; }
+  .report ul { margin: 0; padding-left: 1.25rem; }
+  .report li + li { margin-top: 6px; }
+  .report p { margin: 8px 0; }
+  a { color: var(--r-accent); text-underline-offset: 2px; }
+
+  code, .chip {
+    font-family: var(--r-mono); font-size: 13px; background: var(--r-code-bg); color: var(--r-code-fg);
+    border: 1px solid var(--r-border); border-radius: 6px; padding: 1px 6px; white-space: nowrap;
+  }
+  .pill { font-family: var(--r-sans); font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .pill.ok { color: var(--r-ok); background: var(--r-ok-bg); }
+  .pill.bad { color: var(--r-bad); background: var(--r-bad-bg); }
+  .pill.warn { color: var(--r-warn); background: var(--r-warn-bg); }
+  .pill.neutral { color: var(--r-muted); background: var(--r-surface); }
+
+  /* Test or check results: one row each, status first. */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0; }
+  th { text-align: left; font-weight: 500; color: var(--r-muted); font-size: 12.5px; border-bottom: 1px solid var(--r-border); padding: 6px 8px 6px 0; }
+  td { border-bottom: 1px solid var(--r-border); padding: 8px 8px 8px 0; vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  /* Screenshots: two up on wide frames, one up on phones. */
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 10px 0; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--r-border); border-radius: 10px; }
+  figcaption { font-size: 12.5px; color: var(--r-muted); margin-top: 6px; }
+
+  details { border: 1px solid var(--r-border); border-radius: 10px; padding: 8px 12px; margin: 10px 0; }
+  summary { cursor: pointer; font-size: 14px; }
+  pre { font-family: var(--r-mono); font-size: 12.5px; line-height: 1.5; overflow-x: auto; margin: 8px 0 0; white-space: pre; }
+
+  body{padding:0}
+  .report{box-sizing:border-box;max-width:716px;margin:0 auto;padding:14px 16px 24px}
+  h1,h2,.report p,.report li{font-family:var(--r-sans)}
+  h1{font-weight:670;font-size:27px;letter-spacing:-.027em}
+  h2{margin:24px 0 8px;font-size:18px;font-weight:660}
+  .report p{font-size:15px;line-height:1.52}
+  .stamp{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--r-muted);margin-bottom:13px}
+  .pill{color:var(--r-fg);border:1px solid color-mix(in srgb,#d3843a 62%,transparent);background:color-mix(in srgb,#d3843a 13%,transparent)}
+  .legend{font-size:13px;color:var(--r-muted);display:flex;gap:4px 18px;flex-wrap:wrap;margin:12px 0}
+  .legend i{display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:2px}
+  .old{background:#bd7946}.new{background:#14937e}
+  .row{display:grid;grid-template-columns:132px 1fr;gap:10px;margin-bottom:13px;align-items:center}
+  .row b{font-weight:610;font-size:14px}.row small{display:block;font-size:13px;color:var(--r-muted)}
+  .graph{padding-right:37px}
+  .bar{position:relative;height:10px;border-radius:0 2px 2px 0}
+  .bar+.bar{margin-top:9px}
+  .bar span{position:absolute;left:calc(100% + 6px);top:-3px;font-size:13px;font-weight:610;line-height:16px;font-variant-numeric:tabular-nums}
+  .report .note,footer{color:var(--r-muted);font-size:13px}
+  details{padding:7px 10px}
+  summary{font-weight:550}
+  th,td{line-height:1.44}
+  tbody th{font-size:14px;color:var(--r-fg);width:28%}
+  footer{display:flex;gap:8px 16px;flex-wrap:wrap;margin-top:18px;padding-top:13px;border-top:1px solid var(--r-border)}
+  a{color:var(--r-fg);text-decoration:underline;text-decoration-color:var(--r-muted);text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--r-fg);outline-offset:3px}
+  @media(max-width:460px){.report{padding:10px 8px 20px}.row{grid-template-columns:105px 1fr;gap:4px}.row small{font-size:12px}h1{font-size:24px}.legend{gap:4px 12px}tbody th{width:29%}}
+</style>
+</head>
+<body>
+
+<article class="report">
+<header class="stamp"><span class="pill">Release held</span><code>lane/physical</code><code>d9081b5</code><span>December 25, 2026</span></header>
+<h1>Drivers now let go of the door</h1>
+<p>The revised cabins and poses are in the local build. Both leads tried every seat. A stale reach used to pull the wrist back toward the handle as the driver stepped out.</p>
+<figure aria-label="Peak wrist travel after stepping out of a parked car, in millimetres per step. Values available in the data table.">
+<h2>Wrist travel on stepping out</h2>
+<div class="legend"><span><i class="old"></i>Before · first step</span><span><i class="new"></i>Now · larger of two steps</span><span>mm per step</span></div>
+<div class="row"><div><b>Rio</b><small>Coupe driver</small></div><div class="graph"><div class="bar old" style="width:98.2927%"><span>403</span></div><div class="bar new" style="width:2.1951%"><span>9</span></div></div></div><div class="row"><div><b>Rio</b><small>Pickup driver</small></div><div class="graph"><div class="bar old" style="width:65.3659%"><span>268</span></div><div class="bar new" style="width:0.4878%"><span>2</span></div></div></div><div class="row"><div><b>Mara</b><small>Pickup passenger</small></div><div class="graph"><div class="bar old" style="width:64.1463%"><span>263</span></div><div class="bar new" style="width:1.4634%"><span>6</span></div></div></div>
+<figcaption>The largest step just after release was 10 mm across all 120 exits. The full motion still needs visual review.</figcaption>
+</figure>
+<details><summary>Seat measurements</summary><table><thead><tr><th>Seat</th><th class="num">Before (mm)</th><th class="num">Now (mm)</th></tr></thead><tbody><tr><td>Rio · Coupe driver</td><td class="num">403</td><td class="num">9</td></tr><tr><td>Rio · Pickup driver</td><td class="num">268</td><td class="num">2</td></tr><tr><td>Mara · Pickup passenger</td><td class="num">263</td><td class="num">6</td></tr></tbody></table>
+<p class="note">Both leads repeated 60 cycles against the staged models. All matched the source run. <a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/release-d9081b5/checks/packed/seat.log">Staged results</a></p></details>
+<h2>Why the release is on hold</h2>
+<p>A group with different game versions can reconnect and transfer control, yet lose the story. Two current clients kept their chapter.</p>
+<table><thead><tr><th>Host</th><th>After the current player requested False Light</th></tr></thead><tbody>
+<tr><th scope="row"><a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/release-d9081b5/clients/story-old.log">Earlier build</a></th><td>Both players stayed in Roam.</td></tr>
+<tr><th scope="row"><a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/release-d9081b5/clients/story-new.log">Current build</a></th><td>The older guest saw no chapter, even after becoming host.</td></tr>
+<tr><th scope="row"><a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/release-d9081b5/clients/control.log">Both current</a></th><td>Both entered the opening. The next host kept False Light.</td></tr>
+</tbody></table>
+<h2>What passed locally</h2>
+<p>All three two-player heist routes and 60 rival scenarios passed. The run covered 27 of 29 named checks. I left the game preview stopped, so I skipped the UI and WebGL unit checks.</p>
+<p>The collision tests confirmed 402 strikes. Another 40 approaches lacked proof of contact and 53 cases had no attempt. <a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/release-d9081b5/impacts.tsv">Every target and speed</a></p>
+<p class="note">Still open are browser timing, visual quality, performance, audio rights and independent package verification. Nothing was deployed.</p>
+<footer><a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/release-d9081b5/integration.md">Integration report</a><a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/release-d9081b5/package-verified.txt">Verification results</a><a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/release-d9081b5/package/inventory.json">Build inventory</a></footer>
+</article></body></html>

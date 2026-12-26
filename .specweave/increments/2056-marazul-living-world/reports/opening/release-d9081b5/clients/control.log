@@ -1,0 +1,7 @@
+joined {"mode":"roam","clients":[{"client":"new","host":true,"slot":1,"online":true,"people":2,"body":1000001,"chapter":null,"film":null,"story":false,"phase":"roam","mission":"roam","errors":0},{"client":"new","host":false,"slot":2,"online":true,"people":2,"body":2000001,"chapter":null,"film":null,"story":false,"phase":"roam","mission":"roam","errors":0}]}
+guest reconnect {"mode":"roam","clients":[{"client":"new","host":true,"slot":1,"online":true,"people":2,"body":1000001,"chapter":null,"film":null,"story":false,"phase":"roam","mission":"roam","errors":0},{"client":"new","host":false,"slot":2,"online":true,"people":2,"body":2000001,"chapter":null,"film":null,"story":false,"phase":"roam","mission":"roam","errors":0}]}
+request from current client true
+after story request {"mode":"story","clients":[{"client":"new","host":true,"slot":1,"online":true,"people":2,"body":1000001,"chapter":"false_light","film":null,"story":true,"phase":"story","mission":"story","errors":0},{"client":"new","host":false,"slot":2,"online":true,"people":2,"body":2000001,"chapter":"false_light","film":null,"story":true,"phase":"story","mission":"story","errors":0}]}
+Opening observed on 2 clients
+host transfer {"mode":"story","clients":[{"client":"new","host":true,"slot":2,"online":true,"people":2,"body":2000001,"chapter":"false_light","film":null,"story":true,"phase":"story","mission":"story","errors":0}]}
+Joined and retained guest body through a reconnect and host handover. Compare chapter and film fields separately.

@@ -1,0 +1,17 @@
+{
+  "rooms": {
+    "README.md": "3b41322561b70c37cea3f37c25536171cf930c7d2d0ea3c9bad8434033795fb5",
+    "worker.js": "12a448044de920c4ff0365bcf0d5629f86925c29f13cdeb37d5a8cebee2b92d1",
+    "worker.js.map": "5ae6d8f2fbe41f83fce4de0050ccd63cd8e470a04624b6bd06a55e3de007e62e"
+  },
+  "site-a": {
+    "README.md": "be3fbb7097c6e0b78c40ad58113fd988be0b7a8cee630a0ec563bf58adca1b26",
+    "site.js": "73ed15e654d562b26d35db84c828451cab336a408c1d16a9fcdfcd70f56a5dfa",
+    "site.js.map": "5abd4c553a9112f4321aa13d4dbc82be59f6fa6d2785a26c009ca4a5d1e1edf5"
+  },
+  "site-b": {
+    "README.md": "2cf0bd55da5d11d02a40e74c1276439c542e67ad03ca2910a1d7ffe7a0bcd038",
+    "site.js": "73ed15e654d562b26d35db84c828451cab336a408c1d16a9fcdfcd70f56a5dfa",
+    "site.js.map": "4d76bd43209b87ec125d82c2d32d9e73b5f4e0f269e687a72c6ab44c7c41f6c1"
+  }
+}

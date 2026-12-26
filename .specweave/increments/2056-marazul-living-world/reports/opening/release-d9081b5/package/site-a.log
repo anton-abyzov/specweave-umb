@@ -1,0 +1,12 @@
+
+ ⛅️ wrangler 4.171.0
+────────────────────
+✨ Read 819 files from the assets directory /Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/site/dist-a
+Total Upload: 139.19 KiB / gzip: 41.11 KiB
+Your Worker has access to the following bindings:
+Binding                                Resource            
+env.MATCH (TideMatch)                  Durable Object      
+env.MARAZUL (tidebreak-run-rooms)      Worker              
+env.ASSETS                             Assets              
+
+--dry-run: exiting now.

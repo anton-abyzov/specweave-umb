@@ -1,0 +1,7 @@
+19:50  up 21:35, 3 users, load averages: 25.61 14.67 11.51
+barrel_rust 30 from -581.8,2.1,-3.0 yaw 4.86 deep 0.04 climb 0.30 on 0.30 went 36.9 pushed fold 0.86 30 m/s from -581.8, -3.0, yaw 4.86, 0.62 m up struck true route [-581.8233964974047,2.1399999999999997,-3.047204665009706,4.864520979647388,30,-588.6,2.13,-2]
+PASS 2 kinds, 48 approaches at 30, 22, 15, 30, 22, 15, 30, 22, 15, 30, 22, 15, 30, 22, 15, 30, 22, 15, 30, 22, 15, 30, 22, 15 m/s: nothing reaches behind the crumpled front, nobody climbs a wall. Not driven at: none
+barrier_a 22 from -263.6,2.1,-440.1 yaw 2.28 deep 0.00 climb 0.05 on -0.07 went 14.0 pushed fold 0.86 22 m/s from -263.6, -440.1, yaw 2.28 struck true route [-263.56027823951587,2.1399999999999997,-440.07734746448335,2.283220353292346,22,-259,2.13,-444]
+Confirmed dock barrier at 22 m/s, sustained penetration 0.0000 m, peak lift 0.0492 m
+PASS 6 kinds, 86 approaches at 30, 22, 15, 30, 22, 15, 30, 22, 15, 30, 22, 15, 30, 22, 15, 30, 22, 15, 30, 22, 15, 30, 22, 15 m/s: nothing reaches behind the crumpled front, nobody climbs a wall. Not driven at: none
+19:51  up 21:36, 3 users, load averages: 22.78 15.37 11.92
