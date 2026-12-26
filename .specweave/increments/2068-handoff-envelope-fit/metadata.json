@@ -8,5 +8,6 @@
   "updated": "2026-12-26T14:48:46.197Z",
   "lastActivity": "2026-12-26T14:48:46.197Z",
   "title": "Cross-machine handoff fits its opening prompt and preflight tells the truth",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
