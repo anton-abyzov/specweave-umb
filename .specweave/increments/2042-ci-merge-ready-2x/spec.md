@@ -22,12 +22,12 @@ Out: removing or weakening any test or required check; paid or larger runners; t
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A report gives, for each of the 3 repositories, the median and slow-end time from push to required checks green and the runner minutes per push, before and after, from real runs, with the scripts and run ids to repeat it.
+- [x] AC-01: A report gives, for each of the 3 repositories, the median and slow-end time from push to required checks green and the runner minutes per push, before and after, from real runs, with the scripts and run ids to repeat it.
 - [ ] AC-02: In `anton-abyzov/persi`, a pull request that runs the full web and server suites has no `Checks` job longer than 420 s on 3 consecutive green runs, and the verdict job still proves every server shard and every package suite ran exactly once.
-- [ ] AC-03: The same tests run before and after: the web and server test file and test counts summed over shards match the counts of the last run before the change, within tests added or removed on `main` in between.
-- [ ] AC-04: The report states plainly, per repository, whether 2x was reached, using at least 30 green pushes after the last change for Persi, or says the sample is too small.
-- [ ] AC-05: Pull requests pass required CI, an adversarial review by another model family has no open high finding, and they are merged.
-- [ ] AC-06: Project memory `reference_optimization_prompts_playbook.md` has section "5. CI speed" under 25 lines.
+- [x] AC-03: The same tests run before and after: the web and server test file and test counts summed over shards match the counts of the last run before the change, within tests added or removed on `main` in between.
+- [x] AC-04: The report states plainly, per repository, whether 2x was reached, using at least 30 green pushes after the last change for Persi, or says the sample is too small.
+- [x] AC-05: Pull requests pass required CI, an adversarial review by another model family has no open high finding, and they are merged.
+- [x] AC-06: Project memory `reference_optimization_prompts_playbook.md` has section "5. CI speed" under 25 lines.
 
 ## Approach
 
