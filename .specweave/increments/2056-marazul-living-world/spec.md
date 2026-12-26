@@ -124,3 +124,7 @@ Risks: the shared Mac is near full disk and heavily loaded, so timing results ne
 ### T-17 Keep pedestrian footing safe through a push and recovery
 
 - AC: AC-14 | Files: tidebreak-run/game/src/ai/footing.ts, tidebreak-run/game/src/ai/foot.ts, tidebreak-run/game/src/ai/push.ts, tidebreak-run/game/src/people/balance.ts, tidebreak-run/game/src/people/hits.ts | Test: cd tidebreak-run/game && npm run check:push
+
+### T-18 Release the door handle before the seat pose takes over
+
+- AC: AC-08 | Files: tidebreak-run/game/src/people/vehicle.ts | Test: cd tidebreak-run/game && npm run check:seat && TB_SEAT_PLAYERS=1 npm run check:seat
