@@ -1,16 +1,19 @@
 {
   "id": "2058-persi-release-note-priority",
   "uuid": "f73b423c-adfa-4a5b-83a4-59194e2c707a",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "kind": "fix",
   "priority": "P1",
   "created": "2026-12-26T05:01:00.478Z",
-  "updated": "2026-12-26T05:23:18.761Z",
-  "lastActivity": "2026-12-26T05:23:18.761Z",
+  "updated": "2026-12-26T07:02:30.220Z",
+  "lastActivity": "2026-12-26T07:02:30.220Z",
   "title": "Prioritize user-facing changes in Persi release notes",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-26T07:02:30.218Z",
+  "approvedAt": "2026-12-26T07:02:30.220Z"
 }
