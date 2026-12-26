@@ -1,0 +1,16 @@
+src/cars/look/model.ts
+src/cars/manifest.ts
+src/core/assets.ts
+src/core/game.ts
+src/main.ts
+src/people/clips.ts
+src/render/index.ts
+src/render/warm.ts
+src/story/scene/index.ts
+src/story/scene/near.ts
+src/story/scene/preflight.ts
+src/world/index.ts
+src/world/props/solid.ts
+tests/render.check.ts
+tests/startup.check.ts
+tests/story.check.ts

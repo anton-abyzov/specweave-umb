@@ -1,0 +1,31 @@
+SAMPLE sedan parked, from behind 5 0.0025273479986935854 0.0008463200647383928
+SAMPLE van parked, from behind 5 0.016411637887358665 0.001220382982864976
+SAMPLE sedan parked, from behind 15 0.015225986018776894 0
+SAMPLE van parked, from behind 15 0.014542079530656338 0
+SAMPLE sedan parked, from behind 30 0.02718016505241394 0
+SAMPLE van parked, from behind 30 0.2726793885231018 0
+SAMPLE sedan parked, into the side 5 0.004855187609791756 0.0011036442592740059
+SAMPLE van parked, into the side 5 0.02686350978910923 0.000502476585097611
+SAMPLE sedan parked, into the side 15 0.05369294062256813 0.03999477997422218
+SAMPLE van parked, into the side 15 0.06352633237838745 0.00007742417074041441
+SAMPLE sedan parked, into the side 30 0 0
+SAMPLE van parked, into the side 30 0 0
+SAMPLE sedan parked, head on 5 0.01645473577082157 0.00023916619829833508
+SAMPLE van parked, head on 5 0.0005636088317260146 0.0004173170600552112
+SAMPLE sedan parked, head on 15 0.081166110932827 0.04953331872820854
+SAMPLE van parked, head on 15 0.014436558820307255 0
+SAMPLE sedan parked, head on 30 0.014400600455701351 0
+SAMPLE van parked, head on 30 0.09436526894569397 0
+SAMPLE sedan driving ahead at a third 5 0.01310050394386053 0
+SAMPLE van driving ahead at a third 5 0.014969944022595882 0.00008154625538736582
+SAMPLE sedan driving ahead at a third 15 0.01257970929145813 0
+SAMPLE van driving ahead at a third 15 0.014080925844609737 0
+SAMPLE sedan driving ahead at a third 30 0.04940856620669365 0.02357981912791729
+SAMPLE van driving ahead at a third 30 0.012986259534955025 0
+SAMPLE sedan oncoming at the same speed 5 0.0000487514007545542 0
+SAMPLE van oncoming at the same speed 5 0.015123602002859116 0
+SAMPLE sedan oncoming at the same speed 15 0.01395487505942583 0
+SAMPLE van oncoming at the same speed 15 0.014768501743674278 0
+SAMPLE sedan oncoming at the same speed 30 0 0
+SAMPLE van oncoming at the same speed 30 0.09201087802648544 0.03936541825532913
+30

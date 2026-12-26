@@ -1,0 +1,62 @@
+
+car        0-100 s  400 m s  top km/h  100-0 dry  wet m   g dry  wet   roll  slalom  1 m drop  settle  handbrake  slide / caught
+corsa          5.2     13.4       261       36.1   56.8    0.96  0.69    2.6      61     -12 cm    1.4       122°     46° / 1.1 s
+sedan          9.0     16.5       213       41.4   62.3    0.86  0.63    4.8      60     -16 cm    2.0        85°     34° / 1.0 s
+police         5.8     13.9       259       40.6   59.1    0.89  0.64    2.7      60     -16 cm    1.4        92°     29° / 0.9 s
+van           13.3     18.7       163       45.9   71.1    0.76  0.56    3.1      54     -18 cm    2.1        95°     40° / 1.1 s
+pickup         6.9     14.9       240       41.6   65.9    0.83  0.59    3.5      55     -19 cm    1.8        84°     41° / 1.2 s
+taxi          11.5     18.6       211       44.5   67.2    0.80  0.57    6.0      54     -22 cm    3.5        91°     42° / 1.2 s
+suv            6.5     14.8       250       41.3   61.5    0.87  0.61    4.6      58     -19 cm    1.9        93°     37° / 1.0 s
+box           30.2     23.8       123       53.7   75.6    0.70  0.49    2.7      50     -19 cm    1.8        64°     36° / 1.3 s
+muscle         6.8     14.7       215       41.6   57.3    0.86  0.61    2.9      55     -16 cm    1.9        90°     45° / 1.3 s
+wagon         10.2     17.4       212       45.7   66.2    0.81  0.59    5.4      58     -17 cm    2.1        77°     42° / 1.3 s
+cashtruck     30.3     24.2       130       53.9   77.6    0.69  0.50    1.7      46     -18 cm    1.8        72°     32° / 1.2 s
+ambulance      9.6     17.0       188       45.8   68.6    0.78  0.57    3.9      54     -19 cm    1.9        85°     37° / 1.1 s
+bus           51.8     27.8       114       56.0   79.9    0.67  0.48    2.3      31     -19 cm    2.3        32°      6° / 0.5 s
+
+crash                 peak g  Δv km/h  fold m  energy kJ  other m
+ 15 km/h wall              8       11    0.08         10     0.00
+ 50 km/h wall             26       48    0.52        131     0.00
+ 80 km/h wall             74       72    0.79        273     0.00
+ 50 km/h pole             57       47    0.79         93     0.00
+ 50 km/h offset           19       44    0.64        129     0.00
+ 70 km/h glance            3        2    0.00          1     0.00
+ 50 km/h car_side         21       24    0.38         61     0.26
+ 60 km/h car_rear         16       30    0.26         45     0.38
+
+manners
+  15 cm kerb        worst 6.5 g (muscle, 80 km/h, brake 0.6), deepest fold 0.00 m
+  asked curve       worst 0.92 times the radius (bus, 200 m at 100 km/h)
+  truck on a hill   5 %: 4 shifts, 74 km/h   9.3 %: 3 shifts, 62 km/h
+  rolling back 50   stops in 1.7 s
+  far from you      pulls away at worst at 94 % of the speed it has near you (sedan)
+  broadside at 60   coupe 0.84 g, truck 0.64 g and leans 4 degrees
+
+city
+  creep_mm          0.82
+  sleeps            true
+  hill_creep_mm     0
+  seated            true
+  street            {"fast":81.01,"stopped":0.06,"reverse":-39.91,"gear":-1,"x":453.97}
+  hands_apart       0.32
+  out               true
+  run_over          {"hurt":41.5,"car_kmh":38.55}
+  roof              {"upside":true,"before":null,"kicks":3,"after":"window","clear":2.26,"y":0,"running":false}
+  state             {"healthy":78,"wreck":91,"broken":8,"fold":0,"parts":0,"lamps":true,"dents":1}
+  repaired          true
+  errors            []
+  sink_corsa        {"under":17.82,"bed":31.73,"nose":-79.54,"held":1474.09,"opens":31.42,"power":10.3,"drift":17.07,"engine":0,"flood":0.96,"seen":"flooding stall dead sunk"}
+  sink_sedan_open   {"under":8.17,"bed":19.97,"nose":-86.44,"held":3443.8,"opens":null,"power":9.42,"drift":20.25,"engine":0,"flood":0.97,"seen":"glass flooding stall dead sunk"}
+  sink_van          {"under":31.85,"bed":42.77,"nose":-15.57,"held":1578.49,"opens":42.08,"power":10.28,"drift":21.73,"engine":0,"flood":0.97,"seen":"flooding stall dead sunk"}
+  seat              {"up":0.19,"off":0.46,"turned":0,"hands":0.65}
+  house             {"kmh":64.8,"fold":0.84,"windscreen":2,"bonnet":2,"bumper":2,"lamps":6,"coolant":0.8,"leaking":0.17,"loose":2,"engine":0.36,"hurt":100,"seen":"glass stall"}
+  flat              {"good":{"x":0.03,"air":1,"said":false},"cut":{"x":2.13,"air":0,"said":true}}
+  roof_exit         {"upside":true,"presses":1,"out":0.02,"window":1}
+  feet_mm           {"corsa":6,"sedan":0,"police":0,"van":0,"pickup":0,"taxi":0,"suv":0,"box":0,"ambulance":0,"bus":5,"cashtruck":20,"marlin":6,"muscle":0,"wagon":0}
+  escape            {"presses":5,"refused":2,"held":1310.3,"out":5.6,"under":false,"health":100,"state":"swim","window":1}
+  fleet             {"game_ms":1.56,"game_p95":2.15,"cars_ms":0.64,"rapier_ms":0.58,"cars_p03":0.6,"cars_p95":1.18,"rapier_p95":0.65,"tiers":[8,0,30],"awake":38,"slowest":13.18}
+  pile_up           {"game_ms":5.41,"game_p95":7.4,"cars_ms":2.38,"rapier_ms":2.58,"cars_p03":1.67,"cars_p95":3.76,"rapier_p95":4.23,"damaged":25}
+  detail            {"jump_mm_s":[5,2,4,3,6,1,3,5],"rest_mm_s":[2,1,2,1,4,1,2,4],"changes":32}
+  paint             {"metres2":7601.47,"found":0.84,"dry":[1,1],"wet":[0.7,0.46]}
+
+cars ok in 14.6 s

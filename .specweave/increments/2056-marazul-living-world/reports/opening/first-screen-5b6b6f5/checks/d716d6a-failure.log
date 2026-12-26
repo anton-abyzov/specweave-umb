@@ -1,0 +1,18 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+56 !== 52
+
+    at <anonymous> (/Users/anton/.specwithcode/verify/game/tests/startup.check.ts:19:8) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 56,
+  expected: 52,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.20.0

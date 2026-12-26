@@ -1,0 +1,15 @@
+1.1 load 31.7 44.2 52.4
+25.0 ready 1
+96.9 long frames: gap ms | film second after it | pipelines (their JS ms) | shader builds (ms) | pictures
+96.9 24570 |  | 4 (0) | 25 (226) | {"tb sun shadow":1,"output":3}
+96.9 367 |  | 3 (0) | 7 (72) | {"tb cube":3}
+96.9 850 |  | 0 (0) | 0 (0) | {}
+96.9 267 | 0 | 0 (0) | 4 (53) | {}
+96.9 50 | 20.93 | 6 (0) | 8 (187) | {"tb lamp shadow":1,"output":5}
+96.9 267 | 21.21 | 0 (0) | 8 (111) | {}
+96.9 400 | 22.22 | 0 (0) | 0 (0) | {}
+96.9 400 | 22.71 | 0 (0) | 0 (0) | {}
+96.9 50 | 45.24 | 4 (0) | 5 (75) | {"tb sun shadow":1,"tb mirror":2,"output":1}
+96.9 total 30 pipelines, 105 builds, 1016 ms of builds
+96.9 load 20.5 36.7 48.6
+96.9 errors []

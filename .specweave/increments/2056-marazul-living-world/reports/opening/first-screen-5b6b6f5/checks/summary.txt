@@ -1,0 +1,9 @@
+startup exit 0
+typecheck exit 0
+render exit 0
+core exit 0
+story exit 0
+scenes exit 0
+cars exit 0
+seat exit 0
+city exit 0

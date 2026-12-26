@@ -1,0 +1,12 @@
+Nine selected checks passed on 5b6b6f55f7d17898acfe3c716b18e2ee0c64cad3
+Local build matches all 536 digests.
+Disk excluding films 329449526 bytes, exceeds 220 MB
+Replayed d9081b5. Peak step and four consecutive steps, metres 0.2726793885231018 0.04953331872820854
+AI updates at each schedule {'planter': {6: 60, 12: 15, 24: 8}, 'bed': {6: 60, 12: 15, 24: 7}, 'quay': {6: 60, 12: 15, 24: 7}, 'beach': {6: 60, 12: 15, 24: 7}}
+d9081b5 {'first': 190.29, 'world': 113.4, 'p95': 5.77}
+5b6b6f5 {'first': 147.2, 'world': 71.94, 'p95': 5.49}
+Tree transforms and collider signatures match.
+Shared vehicle response bytes 12329968 2611288
+Menu ms 303763.1 delay to movement ms 20651.4 post-control frames {'samples': 7, 'p95': 8937.2, 'p99': 8937.2, 'worst': 8937.2, 'tasks50': 6, 'maxTask': 8935}
+Reported transfer through menu or timeout 225863852 bytes
+Hold. Diagnostic results only. No M5 GPU or release certification.
