@@ -1,0 +1,12 @@
+{
+  "id": "2066-jarvis-instant-look",
+  "uuid": "c93f3182-e438-4b8b-99eb-217e21067bfc",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-26T07:17:10.140Z",
+  "updated": "2026-12-26T07:17:10.140Z",
+  "lastActivity": "2026-12-26T07:17:10.140Z",
+  "title": "Persi Jarvis works on a busy Mac",
+  "project": "specweave-umb"
+}
