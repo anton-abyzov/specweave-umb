@@ -58,3 +58,7 @@ Use December 1, 2026 from commit `20d562b158` as the fallback. Version 1.0.4 is 
 ### T-08 Read each Settings title only once
 
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Settings/GlobalSettingsSheet.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/HitTargetAuditUITests.swift | Test: Inspect combined and nested machine, display and voice labels in the Settings accessibility tree on each layout.
+
+### T-09 Check a jump to a checklist with a long conversation above and below it
+
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/FixtureEngine.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ChatView.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/DuoFoldUITests.swift, .specweave/increments/2063-iphone-layout-accessibility-audit/reports/audit.md | Test: Exercise the progress button with a temporary long transcript. Use the same live fold test and inspect the step before opening, after opening and after closing. Retain a regression case if the failure reproduces.
