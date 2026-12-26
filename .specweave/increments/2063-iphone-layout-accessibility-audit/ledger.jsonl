@@ -10,3 +10,5 @@
 {"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-26T09:17:33.552Z","note":"session 4dc047bb-3092-414f-ba21-f1636d61cd3d","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-26T09:17:33.554Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-26T09:17:33.554Z","evidence":"Approve, send, stop and Search focus pass on iPhone 17, 18 Pro and folded Duo; PR 2092 head 8ceeddf9bd\nHEAD 01102a3f3","link":"https://github.com/anton-abyzov/persi/pull/2092","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-26T09:17:35.948Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-26T09:17:35.949Z","evidence":"Four live fold tests pass on the Duo simulator; reading position, draft, thread and keyboard kept; reports/test-results-final.txt\nHEAD 01102a3f3","link":"https://github.com/anton-abyzov/persi/pull/2092","model":"claude-fable-5-2[1m]"}
