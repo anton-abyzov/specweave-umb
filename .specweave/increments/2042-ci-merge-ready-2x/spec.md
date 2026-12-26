@@ -66,3 +66,6 @@ Risk: more jobs per push can queue behind the account's concurrent job limit whe
 
 ### T-05 After measurements, review, merge, report and playbook section
 - AC: AC-01, AC-04, AC-05, AC-06 | Files: .specweave/increments/2042-ci-merge-ready-2x/reports/ci-2x-report.md | Test: test -s .specweave/increments/2042-ci-merge-ready-2x/reports/ci-2x-report.md
+
+### T-06 Keep Persi web transform cache warm across version-only releases and align Actions cache keys with salt inputs
+- AC: AC-02, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/vite/transformCache.ts, repositories/anton-abyzov/specwithcode/apps/web/vite/transformCache.test.ts, repositories/anton-abyzov/specwithcode/apps/web/vite.config.ts, repositories/anton-abyzov/specwithcode/.github/workflows/checks.yml, repositories/anton-abyzov/specwithcode/.github/workflows/desktop-windows-linux.yml | Test: node repositories/anton-abyzov/specwithcode/apps/web/vite/transformCache.ts --print-key
