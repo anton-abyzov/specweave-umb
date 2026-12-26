@@ -1,6 +1,6 @@
 """Recheck candidate, timing ledger, images and selected checks. No rendering or network access."""
 from pathlib import Path
-import hashlib,json,runpy,math,sys,struct
+import hashlib,json,runpy,math,sys,struct,statistics
 assert __debug__
 q=Path(__file__).resolve().parent
 b=q/'bench'
@@ -34,6 +34,7 @@ print('Initial five checks: Story failed in gone. Three isolated replays passed.
 print(text('checks/repeat/summary.txt').strip())
 print('Release remains held regardless of rerun.')
 assert 'Independent build verified: True' in text('inventory.txt')
+print('Saved independent build inventory:',text('inventory.txt').splitlines()[0])
 assert (b/'after.js').read_text().count("shot('title')")==1
 base=hashes(q.parent/'first-screen-5b6b6f5/candidate.sha256')
 new=hashes(q/'candidate.sha256')
@@ -51,11 +52,25 @@ assert data['before']['html']==base['index.html'] and data['after']['html']==new
 assert data['before']['renderer']==data['after']['renderer']
 baseEvents=v['records'](q.parent/'first-screen-5b6b6f5/bench/5b6b6f5-high/marks.jsonl')
 now=events('timing')
-for es,(name,r) in zip([baseEvents,now],data.items()):
+sources=[q.parent/'first-screen-5b6b6f5/bench/5b6b6f5-high',b/'timing']
+for src,es,(name,r) in zip(sources,[baseEvents,now],data.items()):
  end=v['cut'](es)
  assert all(e['type']!='capture' for e in es[:es.index(end)])
  assert r['heads']==13 and r['sharedGets']==45 and r['sharedBytes']==2611288
- print(name,'menu',r['menu'],'ms, move',r['delay'],'ms, p95',r['play']['p95'],'ms from',r['play']['samples'],'samples, bytes',r['throughMenu'])
+ source,=v['records'](src/'source.jsonl')
+ samples=[(s['at']-source['at'],s['busy']) for s in v['records'](src/'system.jsonl') if s['busy'] is not None]
+ def load(a,b):
+  busy=[x for t,x in samples if a<=t<b]
+  return f'{statistics.median(busy)*100:.2f}% / {max(busy)*100:.2f}%'
+ for label,metric,a,z in [
+    ('menu',str(r['menu'])+' ms',0,end['menu']),
+    ('Free roam to movement',str(r['delay'])+' ms',end['action'],end['controlled']),
+    ('first minute p95',str(r['play']['p95'])+' ms from '+str(r['play']['samples'])+' intervals',end['controlled'],end['controlled']+60000)]:
+  cpu=load(a,z)
+  assert cpu in text('report.md') and cpu in text('comparison.html')
+  print(name,label,metric,'host CPU median / peak',cpu)
+ print(name,'bytes through menu',r['throughMenu'])
+ assert r['play']['samples']==7 and round(r['travelM']*100,1)==9.7
 assert data['before']['throughMenu']==225782611 and data['after']['throughMenu']==225801689
 assert data['after']['first']['maxTask']==120289
 assert data['after']['groups']['js']-data['before']['groups']['js']==4010
@@ -73,10 +88,11 @@ assert end['cacheAtStart']>0
 poses=end['poses']
 directed=[(i,p) for i,p in enumerate(poses) if p.get('focus') is not None and not p['action']]
 i,first=directed[0]
+assert i==1 and poses[0]['cached']==452 and first['cached']==461
 assert first['newCacheEntries']==9 and sum(p['newCacheEntries'] for p in poses)==9
 assert first['fern'] and first['pot'] and first['fov']==28
 assert math.dist(first['eye'],[572.4,3.5,-118.9])<.02
-print('First directed camera',first['eye'],'interval before',first['dt'],'ms, to following tick',poses[i+1]['dt'],'ms. Cached pipeline insertions in that tick',first['newCacheEntries'])
+print('First directed camera',first['eye'],'interval before',first['dt'],'ms, to following tick',poses[i+1]['dt'],'ms. Cache insertions between tick completions 1 and 2',first['newCacheEntries'])
 print('All recorded live pipeline insertions',sum(p['newCacheEntries'] for p in poses))
 assert "Uncaught TypeError: Cannot read properties of null (reading 'width')" in [e['message'] for e in events('after') if e['type']=='error']
 shots={'before':{},'after':{}}

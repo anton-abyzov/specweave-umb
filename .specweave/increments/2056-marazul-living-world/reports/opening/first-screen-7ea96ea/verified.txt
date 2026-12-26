@@ -5,11 +5,17 @@ story exit 0
 scenes exit 0
 core exit 0
 Release remains held regardless of rerun.
+Saved independent build inventory: 536 files. Same content for all 516 non-JavaScript assets besides index.html.
 516 unchanged non-script assets excluding index.html
-All 536 local build digests match
-before menu 303763.1 ms, move 20651.4 ms, p95 8937.2 ms from 7 samples, bytes 225782611
-after menu 312595.7 ms, move 21576.1 ms, p95 9112.7 ms from 7 samples, bytes 225801689
-First directed camera [572.4024177217589, 3.4954782030067175, -118.90417596541768] interval before 17448.8 ms, to following tick 25028.1 ms. Cached pipeline insertions in that tick 9
+before menu 303763.1 ms host CPU median / peak 14.78% / 99.83%
+before Free roam to movement 20651.4 ms host CPU median / peak 54.96% / 67.03%
+before first minute p95 8937.2 ms from 7 intervals host CPU median / peak 57.37% / 80.92%
+before bytes through menu 225782611
+after menu 312595.7 ms host CPU median / peak 13.71% / 99.53%
+after Free roam to movement 21576.1 ms host CPU median / peak 55.57% / 67.19%
+after first minute p95 9112.7 ms from 7 intervals host CPU median / peak 56.59% / 78.24%
+after bytes through menu 225801689
+First directed camera [572.4024177217589, 3.4954782030067175, -118.90417596541768] interval before 17448.8 ms, to following tick 25028.1 ms. Cache insertions between tick completions 1 and 2 9
 All recorded live pipeline insertions 9
 street shift m 0.0 rotation degrees 2e-06 clock delta s 0.0
 water shift m 0.0 rotation degrees 0.0 clock delta s 0.0
