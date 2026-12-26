@@ -2,36 +2,32 @@
 
 ## Problem
 
-Fix blocker detection and Waiting on you status
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+A completed walkthrough shows an open decision because the negative verdict includes a scope.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Report verdicts, carried decisions, client status, report callouts and reporting instructions. Preserve real cards and separate dependency waits.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Qualified negatives including the raw walkthrough produce no open decision on fresh or existing threads, while mixed requests survive.
+- [ ] AC-02: Explicit resolution clears a prior decision, unrelated replies preserve it, and agents omit empty blocker labels.
+- [ ] AC-03: The banner, Needs you bucket and report callout agree for negative and actionable reports.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Extend the shared report parser used by server and web. Exercise projection replay and the headless workspace fixture.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- None
+### Defaulted
+- Preserve increment 1737 carry until explicit resolution or dismissal.
 ### Open
-- none
+- None
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
-
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-01 Align report verdicts, instructions and projections
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/reportDocument.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/reportDocument.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/openDecisionNote.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/openDecisionNote.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.reportedBlocker.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.test.ts, repositories/anton-abyzov/specwithcode/scripts/prompt-size.baseline.json, repositories/anton-abyzov/specwithcode/apps/web/src/studio/threadStatusCases.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/openDecision.test.ts | Test: cd repositories/anton-abyzov/specwithcode && pnpm --dir packages/shared exec vitest run src/reportDocument.test.ts

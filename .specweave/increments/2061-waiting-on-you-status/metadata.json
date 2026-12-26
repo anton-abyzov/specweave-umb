@@ -8,5 +8,6 @@
   "updated": "2026-12-26T05:49:48.943Z",
   "lastActivity": "2026-12-26T05:49:48.943Z",
   "title": "Fix blocker detection and Waiting on you status",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
