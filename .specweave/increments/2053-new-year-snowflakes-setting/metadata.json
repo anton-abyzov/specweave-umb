@@ -1,15 +1,30 @@
 {
   "id": "2053-new-year-snowflakes-setting",
   "uuid": "f2270d51-d92c-439f-9640-4531712e6df7",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-25T20:12:31.162Z",
-  "updated": "2026-12-25T20:28:37.498Z",
-  "lastActivity": "2026-12-25T20:28:37.498Z",
+  "updated": "2026-12-26T05:56:47.063Z",
+  "lastActivity": "2026-12-26T05:56:47.063Z",
   "title": "New Year mode: snowflakes setting and realistic settled snow",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "pr": {
+    "number": 2079,
+    "url": "https://github.com/anton-abyzov/persi/pull/2079",
+    "state": "MERGED",
+    "baseRefName": "main",
+    "headRefName": "2053-snowflakes-setting",
+    "headRefOid": "d0f7a2dc9cebd4349aa0abd7f44a650ff4773a74",
+    "mergeCommit": "7c74d65704a9fe470b4e4253b63f9e38341b0e82",
+    "mergedAt": "2026-12-26T04:51:26Z",
+    "mergedBy": "anton-abyzov",
+    "branchPreserved": true
+  },
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-26T05:56:47.049Z",
+  "approvedAt": "2026-12-26T05:56:47.063Z"
 }

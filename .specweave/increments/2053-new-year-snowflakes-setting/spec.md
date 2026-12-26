@@ -27,11 +27,11 @@ Out: a second mod; any change to the `new-year` mod's own files; the season date
 
 **Setting.** The app draws the scene, so the app holds the setting: one local-storage value read through `useLocalStorage`, which already keeps open windows of one browser in step. The mod is not edited, because an edited mod is paused until a person approves it again.
 
-**Composer.** The snow layer is cut out around every composer. Every composer registers itself, whatever it shows, so agent chats and a chat with only a question are covered too. The cut is measured when the page's content changes, or when something around a composer changes size, scrolls or animates, in the frame that shows the change. A composer moved by a style sheet change alone is cut one frame later. Rejected: a 500 ms poll (up to 468 ms uncovered, with flakes over the box) and measuring every frame (40 ms of work a second at idle, against 0.3). Rejected: an opaque ground under the composer, because a chat's composer floats over the messages and the ground would hide them.
+**Composer.** The snow layer is cut out around every composer. Every composer registers itself, whatever it shows, so agent chats and a chat with only a question are covered too. The cut is measured when the page's content changes (before that frame paints), or when something around a composer changes size, scrolls, switches chats, animates, or moves via a style sheet alone (at most one frame later). Rejected: a 500 ms poll (up to 468 ms uncovered, with flakes over the box) and measuring every frame (40 ms of work a second at idle, against 0.3). Rejected: an opaque ground under the composer, because a chat's composer floats over the messages and the ground would hide them.
 
 **Settled snow.** A tileable picture drawn by a script in the repository from a lit height field, one for light and one for dark. No new dependency and no third-party art. Rejected: SVG lighting filters as a background, which browsers rasterize differently.
 
-**Notice.** The card reads the same conditions as the scene (`decideSnow`), so the two cannot disagree.
+**Notice.** The card runs the same `decideSnow` check as the scene (reacting to reduced-motion, viewport-width, and the scene's shared slow-stop state), so both reflect the same reasons when flakes stay hidden.
 
 **Recordings.** Recorded headless from the PR branch in a private demo instance with its own empty data folder, edited locally with installed tools.
 
