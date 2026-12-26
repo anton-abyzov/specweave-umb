@@ -30,12 +30,17 @@ Out:
 ## Acceptance Criteria
 
 - [ ] AC-01: `/security` answers PASS only when the skill is public, not deprecated, not T0, not tainted, not blocked, and its newest version is approved with a full commit and a `git-tree:` hash. The answer names that version, commit and hash. Any lookup error answers PENDING.
-- [ ] AC-02: For a skill with an active block or a blocked delisting, `/security` answers FAIL with a critical count above 0 and `/versions` reports `BLOCKED`. `/versions` reports `DELISTED` for other delisted skills and `UNVERIFIED` for T0 or tainted skills, never an approved tier.
+- [ ] AC-02: For a skill with an active block or a blocked delisting, `/security` answers FAIL with a critical count above 0 and `/versions` reports `BLOCKED`. `/versions` reports `DELISTED` for other delisted skills and the unapproved tier defined below for T0 or tainted skills, never an approved tier.
 - [ ] AC-03: An external FAIL or critical finding still decides the `/security` answer. An external PASS alone never gives PASS. Missing external scans are reported outside `providers`.
 - [ ] AC-04: Publishing stores the `git-tree:` hash for a skill in a folder with more than 1,000 siblings. A failed lookup is recorded with its error and retried for the scanned commit only. A failed lookup never replaces a valid hash. Admin restore and approve write no hash.
-- [ ] AC-05: `vskill update` refuses a blocked skill before it writes anything, keeps the installed files and lock entry, exits 1 and prints the reason. `--force` and `--allow-unverified` do not lift it. Other skills in the same run still update.
+- [ ] AC-05: `vskill update` refuses a blocked skill before it writes anything, keeps the installed files and lock entry, exits 1 and prints the reason. Neither `--force` nor the consent flag defined below can override the block. Other skills in the same run still update.
 - [ ] AC-06: `vskill update` writes nothing for a public source when the blocklist cannot be read and no cached copy exists. Registry entries keep their repository and refuse T0. Private and local sources still update.
 - [ ] AC-07: Released vskill installs one of our skills with scripts with exit 0 and no prompt, and exits 1 for a blocked skill. The 610-bundle sample is rerun and its false-positive and extra-prompt counts are recorded.
+
+## API and CLI terms
+
+- AC-02 requires the literal tier `UNVERIFIED` for T0 or tainted skills.
+- AC-05 covers the consent flag `--allow-unverified`.
 
 ## Approach
 
