@@ -1001,13 +1001,16 @@ studio_has_owners_cmd() {
 # app's own removal guard (apps/server/src/git/worktreeRemovalSafety.ts).
 THREAD_BINDINGS_SQL="SELECT 'thread' AS k, json_extract(payload_json,'\$.worktreePath') AS p, json_extract(payload_json,'\$.branch') AS b, archived_at IS NOT NULL AS archived FROM orchestration_v2_projection_threads WHERE deleted_at IS NULL AND (json_extract(payload_json,'\$.worktreePath') IS NOT NULL OR json_extract(payload_json,'\$.branch') IS NOT NULL) UNION ALL SELECT 'project', workspace_root, NULL, 0 FROM projection_projects WHERE deleted_at IS NULL UNION ALL SELECT 'session', json_extract(payload_json,'\$.cwd'), NULL, 0 FROM orchestration_v2_projection_provider_sessions WHERE status != 'stopped' AND json_extract(payload_json,'\$.cwd') IS NOT NULL"
 
+# account_id <name>: ^[a-z0-9]{1,32}$ and not main (a-z would match capitals in UTF-8).
+account_id() { case "$1" in ''|main|*[!abcdefghijklmnopqrstuvwxyz0123456789]*) return 1 ;; esac; [ "${#1}" -le 32 ]; }
 # studio_homes: the SpecWithCode homes on this machine that have a database:
-# ~/.specwithcode itself, each ~/.specwithcode/<id>, and $STUDIO_HOME. It only
-# checks that the database file exists; it never opens it.
+# ~/.specwithcode, each ~/.specwithcode/<id>, the account homes accounts/<id>
+# under either, and $STUDIO_HOME. It only checks that the database file exists.
 studio_homes() {
   local home
   {
-    for home in "$SW_HOME_REAL" "$SW_HOME_REAL"/*/ ${STUDIO_HOME:+"$STUDIO_HOME"}; do
+    for home in "$SW_HOME_REAL" "$SW_HOME_REAL"/*/ "$SW_HOME_REAL"/accounts/*/ "$SW_HOME_REAL"/*/accounts/*/ ${STUDIO_HOME:+"$STUDIO_HOME"}; do
+      case "$home" in */accounts/*/) account_id "$(basename "$home")" || continue ;; esac
       if [ -e "$home/userdata/statev2.sqlite" ]; then real_path "$home"; fi
     done
   } | awk '!seen[$0]++'
@@ -1050,10 +1053,15 @@ load_thread_bindings() {
   fi
   BINDINGS_SOURCE="db query ($([ "$n" -gt 0 ] && printf '%s homes' "$n" || printf 'default home'))"
   # `worktree owners` (when this CLI has it) only adds folders; branches,
-  # projects and sessions always come from the db query above.
+  # projects and sessions always come from the db query above. One home per call.
   if studio_has_owners_cmd; then
-    if with_timeout 60 specweave-studio worktree owners --json >"$dir/owners.raw" 2>/dev/null &&
-      parse_thread_bindings owners "$dir/owners.raw"; then
+    local owners_ok=1 m=0
+    while IFS= read -r home <&4; do
+      m=$((m + 1))
+      with_timeout 60 specweave-studio worktree owners ${home:+--base-dir "$home"} --json </dev/null >"$dir/owners-$m.raw" 2>/dev/null &&
+        parse_thread_bindings owners "$dir/owners-$m.raw" || owners_ok=0
+    done 4<<<"$homes"
+    if [ "$owners_ok" -eq 1 ]; then
       BINDINGS_SOURCE="$BINDINGS_SOURCE and worktree owners"
     else
       log "cleanup: warning: specweave-studio worktree owners gave output cleanup cannot read; using the db query only"
@@ -1064,9 +1072,9 @@ load_thread_bindings() {
 
 # parse_thread_bindings db|owners <raw file>: add the rows of one read to
 # $BOUND_PATHS, $HELD_PATHS and $BOUND_BRANCHES. db: JSON lines with the columns
-# k, p, b, archived of THREAD_BINDINGS_SQL. owners: a JSON array (or {"owners": [...]})
-# of rows that each name a folder. Fails, adding nothing, on any row it does not
-# understand, and on an owners list with no rows.
+# k, p, b, archived of THREAD_BINDINGS_SQL. owners: JSON lines as the CLI prints
+# (none for a home with no threads), or a JSON array or {"owners": [...]}, of rows
+# that name a folder. Fails, adding nothing, on a row it does not understand or an empty list.
 parse_thread_bindings() {
   python3 - "$1" "$2" "$BOUND_PATHS" "$HELD_PATHS" "$BOUND_BRANCHES" <<'PY'
 import json, os, sys
@@ -1076,10 +1084,15 @@ try:
     if mode == 'db':
         rows = [json.loads(line) for line in text.splitlines() if line.strip()]
     else:
-        doc = json.loads(text) if text else None
-        rows = doc.get('owners') if isinstance(doc, dict) else doc
+        try:
+            doc = json.loads(text) if text else None
+        except ValueError:
+            doc = [json.loads(line) for line in text.splitlines() if line.strip()]
+        rows = doc.get('owners', [doc]) if isinstance(doc, dict) else doc
 except ValueError:
     sys.exit(1)
+if mode == 'owners' and not text:
+    sys.exit(0)
 if not isinstance(rows, list) or (mode == 'owners' and not rows):
     sys.exit(1)
 def flag(row, *keys):
@@ -1117,7 +1130,7 @@ for row in rows:
         key = next((k for k in ('worktreePath', 'realPath', 'path') if k in row), None)
         if key is None:
             sys.exit(1)
-        if flag(row, 'deleted', 'deletedAt', 'deleted_at', 'archived', 'archivedAt', 'archived_at'):
+        if flag(row, 'deleted', 'deletedAt', 'deleted_at', 'archived', 'archivedAt', 'archived_at') or row.get('state') in ('archived', 'deleted'):
             continue
         path = canon(row[key])
         if path is None:
@@ -1156,18 +1169,17 @@ path_holds() {
 }
 
 # managed_home <real path>: the SpecWithCode home whose worktrees or scratch
-# folder holds this path (~/.specwithcode or ~/.specwithcode/<id>), if any.
+# folder holds this path (~/.specwithcode, ~/.specwithcode/<id>, accounts/<id> under either), if any.
 managed_home() {
-  local rest="${1#"$SW_HOME_REAL"/}" first second
+  local rest="${1#"$SW_HOME_REAL"/}" a b c d e
   [ "$rest" != "$1" ] || return 1
-  first="${rest%%/*}"
-  rest="${rest#*/}"
-  [ "$rest" != "$first" ] && [ -n "$rest" ] || return 1
-  case "$first" in worktrees|scratch) printf '%s' "$SW_HOME_REAL"; return 0 ;; esac
-  second="${rest%%/*}"
-  rest="${rest#*/}"
-  [ "$rest" != "$second" ] && [ -n "$rest" ] || return 1
-  case "$second" in worktrees|scratch) printf '%s/%s' "$SW_HOME_REAL" "$first"; return 0 ;; esac
+  IFS=/ read -r a b c d e <<<"$rest"
+  case "$a/$b" in worktrees/?*|scratch/?*) printf '%s' "$SW_HOME_REAL"; return 0 ;; esac
+  case "$b/$c" in worktrees/?*|scratch/?*) printf '%s/%s' "$SW_HOME_REAL" "$a"; return 0 ;; esac
+  case "$a/$c/$d" in accounts/worktrees/?*|accounts/scratch/?*)
+    account_id "$b" && printf '%s/accounts/%s' "$SW_HOME_REAL" "$b" && return 0 ;; esac
+  case "$b/$d/$e" in accounts/worktrees/?*|accounts/scratch/?*)
+    account_id "$c" && printf '%s/%s/accounts/%s' "$SW_HOME_REAL" "$a" "$c" && return 0 ;; esac
   return 1
 }
 
