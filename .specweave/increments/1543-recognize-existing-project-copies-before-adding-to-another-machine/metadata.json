@@ -1,16 +1,18 @@
 {
   "id": "1543-recognize-existing-project-copies-before-adding-to-another-machine",
   "uuid": "f8ea7a5f-2983-4efb-9493-b40662cb8e88",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-20T19:31:08.162Z",
-  "updated": "2026-12-27T20:53:25.584Z",
-  "lastActivity": "2026-12-27T20:53:25.584Z",
+  "updated": "2026-12-27T21:01:06.544Z",
+  "lastActivity": "2026-12-27T21:01:06.544Z",
   "title": "Recognize existing project copies before adding to another machine",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-27T21:01:06.542Z",
+  "approvedAt": "2026-12-27T21:01:06.544Z"
 }
