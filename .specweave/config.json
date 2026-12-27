@@ -87,6 +87,15 @@
         "npm run test:unit:fast": [
           "unit"
         ]
+      },
+      "repositories/anton-abyzov/vskill-platform": {
+        "npm test": [
+          "vitest",
+          "vitest shard 1/4",
+          "vitest shard 2/4",
+          "vitest shard 3/4",
+          "vitest shard 4/4"
+        ]
       }
     }
   },
