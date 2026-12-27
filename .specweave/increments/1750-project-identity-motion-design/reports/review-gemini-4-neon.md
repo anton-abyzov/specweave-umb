@@ -1,4 +1,4 @@
-<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=claude depth=standard repo=repositories/anton-abyzov/specwithcode base=db8706888c04f5641515462361669550935e03a3 head=47455d9bb80be454c351d6a54c55a87d7fb0ec82 at=2026-12-27T19:24:29.671Z -->
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=claude depth=standard repo=repositories/anton-abyzov/specwithcode base=4aeb8a3629d2a7a8f88af753f79623cda0ec601c head=47455d9bb80be454c351d6a54c55a87d7fb0ec82 at=2026-12-27T19:25:42.227Z -->
 # Review: 1750 Project identity, motion and a sleeker Persi design (close review)
 Verdict: ship · risk: low · 29 files · 0 new findings (0 critical, 0 high, 0 medium, 3 carried low)
 Reviewer context: new session (Gemini 4 Neon on Antigravity, reviewing Claude Fable 5.2)
