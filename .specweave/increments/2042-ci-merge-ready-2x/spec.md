@@ -22,18 +22,18 @@ Out: removing or weakening any test or required check; paid or larger runners; t
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A report gives, for each of the 3 repositories, the median and slow-end time from push to required checks green and the runner minutes per push, before and after, from real runs, with the scripts and run ids to repeat it.
+- [x] AC-01: A report gives, for each of the 3 repositories, the median and slow-end time from push to required checks green and the runner minutes per push, before and after, from real runs, with the scripts and run ids to repeat it.
 - [ ] AC-02: In `anton-abyzov/persi`, a pull request that runs the full web and server suites has no `Checks` job longer than 420 s on 3 consecutive green runs, and the verdict job still proves every server shard and every package suite ran exactly once.
-- [ ] AC-03: The same tests run before and after: the web and server test file and test counts summed over shards match the counts of the last run before the change, within tests added or removed on `main` in between.
-- [ ] AC-04: The report states plainly, per repository, whether 2x was reached, using at least 30 green pushes after the last change for Persi, or says the sample is too small.
-- [ ] AC-05: Pull requests pass required CI, an adversarial review by another model family has no open high finding, and they are merged.
-- [ ] AC-06: Project memory `reference_optimization_prompts_playbook.md` has section "5. CI speed" under 25 lines.
+- [x] AC-03: The same tests run before and after: the web and server test file and test counts summed over shards match the counts of the last run before the change, within tests added or removed on `main` in between.
+- [x] AC-04: The report states plainly, per repository, whether 2x was reached, using at least 30 green pushes after the last change for Persi, or says the sample is too small.
+- [x] AC-05: Pull requests pass required CI, an adversarial review by another model family has no open high finding, and they are merged.
+- [x] AC-06: Project memory `reference_optimization_prompts_playbook.md` has section "5. CI speed" under 25 lines.
 
 ## Approach
 
 1. Measure with `scripts/studio-ci-eval/collect.mjs` and `score.mjs` from the app repository, plus per-job timings from the Actions jobs API. Scratch: `~/.specwithcode/m5/scratch/2026-12-25-ci-2x/`.
 2. One change per round, measured on the pull request's own runs:
-   - Round 1, `.github/workflows/checks.yml`: web suite from 2 to 6 shards, server suite from 6 shards on 3 runners to 12 shards on 6 runners (still 2 at a time per runner; `test-sharded.mjs` already supports 12).
+   - Round 1, `.github/workflows/checks.yml`: web suite from 2 to 6 shards, server suite from 6 shards on 3 runners to 18 shards on 9 runners (originally planned 12 on 6; expanded to 18 on 9 in persi#2074 with refreshed CI shard weights).
    - Round 2: the web build in the Google, Slack and desktop jobs (the Babel transform), if a cache or a narrower filter is safe.
    - Round 3: `vskill-platform` unit tests and `specweave` documentation build, the longest paths there.
 3. Rejected earlier and kept rejected: retries inside a gate, automatic reruns, a tsBuildInfo cache, Linux for the release self-test.
@@ -46,7 +46,7 @@ Risk: more jobs per push can queue behind the account's concurrent job limit whe
 - none
 ### Defaulted (change any before sw-do)
 - D-01 Runner minutes may rise by the setup time of the extra shard runners (about 80 s each); the repository is public, so standard runners are free (reversible).
-- D-02 Sharding is changed only in the workflow; test files, weights and vitest configs stay with the "Web test signal audit" thread (reversible).
+- D-02 Sharding changes stay in the workflow and generated CI shard weights (`shardWeights.json`, refreshed from CI in persi#2074); test files and vitest configs stay with the "Web test signal audit" thread (reversible).
 ### Open
 - none
 
@@ -55,8 +55,8 @@ Risk: more jobs per push can queue behind the account's concurrent job limit whe
 ### T-01 Baselines for the 3 repositories
 - AC: AC-01 | Files: .specweave/increments/2042-ci-merge-ready-2x/reports/ci-2x-report.md | Test: test -s .specweave/increments/2042-ci-merge-ready-2x/reports/ci-2x-report.md
 
-### T-02 Persi: 6 web shards and 12 server shards on 6 runners
-- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/.github/workflows/checks.yml | Test: GH_TOKEN="$(gh auth token --user anton-abyzov)" gh pr checks <pr> -R anton-abyzov/persi --required
+### T-02 Persi: 6 web shards and 18 server shards on 9 runners
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/.github/workflows/checks.yml, repositories/anton-abyzov/specwithcode/scripts/release/shardWeights.json | Test: GH_TOKEN="$(gh auth token --user anton-abyzov)" gh pr checks <pr> -R anton-abyzov/persi --required
 
 ### T-03 Persi: shorten the web build in the Google, Slack and desktop jobs
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/.github/workflows/checks.yml, repositories/anton-abyzov/specwithcode/.github/workflows/desktop-windows-linux.yml, repositories/anton-abyzov/specwithcode/apps/web/vite.config.ts | Test: GH_TOKEN="$(gh auth token --user anton-abyzov)" gh pr checks <pr> -R anton-abyzov/persi --required
@@ -66,3 +66,6 @@ Risk: more jobs per push can queue behind the account's concurrent job limit whe
 
 ### T-05 After measurements, review, merge, report and playbook section
 - AC: AC-01, AC-04, AC-05, AC-06 | Files: .specweave/increments/2042-ci-merge-ready-2x/reports/ci-2x-report.md | Test: test -s .specweave/increments/2042-ci-merge-ready-2x/reports/ci-2x-report.md
+
+### T-06 Keep Persi web transform cache warm across version-only releases and align Actions cache keys with salt inputs
+- AC: AC-02, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/vite/transformCache.ts, repositories/anton-abyzov/specwithcode/apps/web/vite/transformCache.test.ts, repositories/anton-abyzov/specwithcode/apps/web/vite.config.ts, repositories/anton-abyzov/specwithcode/.github/workflows/checks.yml, repositories/anton-abyzov/specwithcode/.github/workflows/desktop-windows-linux.yml | Test: node repositories/anton-abyzov/specwithcode/apps/web/vite/transformCache.ts --print-key
