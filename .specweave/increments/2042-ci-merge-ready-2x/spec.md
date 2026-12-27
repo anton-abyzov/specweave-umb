@@ -34,8 +34,12 @@ Out: removing or weakening any test or required check; paid or larger runners; t
 1. Measure with `scripts/studio-ci-eval/collect.mjs` and `score.mjs` from the app repository, plus per-job timings from the Actions jobs API. Scratch: `~/.specwithcode/m5/scratch/2026-12-25-ci-2x/`.
 2. One change per round, measured on the pull request's own runs:
    - Round 1, `.github/workflows/checks.yml`: web suite from 2 to 6 shards, server suite from 6 shards on 3 runners to 18 shards on 9 runners (originally planned 12 on 6; expanded to 18 on 9 in persi#2074 with refreshed CI shard weights).
-   - Round 2: the web build in the Google, Slack and desktop jobs (the Babel transform), if a cache or a narrower filter is safe.
-   - Round 3: `vskill-platform` unit tests and `specweave` documentation build, the longest paths there.
+   - Round 2: the web build in the Google, Slack and desktop jobs (the Babel transform), if a cache or a narrower filter is safe (persi#2080, stabilized across version-only releases in persi#2106).
+   - Round 3: `vskill-platform` unit tests and `specweave` documentation build, the longest paths there (vskill-platform#259).
+   - Round 4 (post-#2106 AC-02 closure): eliminate every remaining post-#2106 job over 420 s and bring Actions cache below the 10 GB eviction ceiling without dropping coverage or adding paid runners:
+     - `T-07`: refresh `apps/server/src/testUtils/shardWeights.json` from 3 post-#2106 full-suite runs, fold server runner shard pairing `(1,18)..(9,10)`, move `Grade core thread outcomes` off `server 1`, key Playwright and Electron caches by package version instead of `apps/*/package.json`, guard Linux `install-deps chromium` with `ldd` missing-lib detection, and limit `packages` `libsecret-1-dev` + Electron runtime install to group 1.
+     - `T-08`: shard `PR Gate (fleet)` across 3 weighted macOS runners with longest-first ordering (`scripts/studio-fleet/run-tests.sh --shard`), split Linux helper cross-compile checks across shards, and verify complete non-overlapping fleet test coverage in `verdict` (`PR Gate`).
+     - `T-09`: re-score `AC-02` on 3 consecutive green full-suite runs, verify cache usage and failure causes, update `ci-2x-report.md` and playbook section 5, and close the increment or report the measured floor.
 3. Rejected earlier and kept rejected: retries inside a gate, automatic reruns, a tsBuildInfo cache, Linux for the release self-test.
 
 Risk: more jobs per push can queue behind the account's concurrent job limit when many pull requests push at once. The report compares queue times.
@@ -69,3 +73,12 @@ Risk: more jobs per push can queue behind the account's concurrent job limit whe
 
 ### T-06 Keep Persi web transform cache warm across version-only releases and align Actions cache keys with salt inputs
 - AC: AC-02, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/vite/transformCache.ts, repositories/anton-abyzov/specwithcode/apps/web/vite/transformCache.test.ts, repositories/anton-abyzov/specwithcode/apps/web/vite.config.ts, repositories/anton-abyzov/specwithcode/.github/workflows/checks.yml, repositories/anton-abyzov/specwithcode/.github/workflows/desktop-windows-linux.yml | Test: node repositories/anton-abyzov/specwithcode/apps/web/vite/transformCache.ts --print-key
+
+### T-07 Persi: cut server and packages tail, eliminate redundant Linux apt installs, and stabilize Playwright/Electron cache keys
+- AC: AC-02, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/testUtils/shardWeights.json, repositories/anton-abyzov/specwithcode/.github/workflows/checks.yml, repositories/anton-abyzov/specwithcode/.github/workflows/platform-tests.yml | Test: GH_TOKEN="$(gh auth token --user anton-abyzov)" gh pr checks <pr> -R anton-abyzov/persi --required
+
+### T-08 Persi: shard PR Gate (fleet) across 3 weighted macOS runners with verdict coverage proof
+- AC: AC-02, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-fleet/run-tests.sh, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/shardWeights.json, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-run-tests-shard.mjs, repositories/anton-abyzov/specwithcode/.github/workflows/checks.yml | Test: node --test repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-run-tests-shard.mjs
+
+### T-09 Re-score AC-02 on 3 consecutive green full-suite runs, verify cache and failures, update report and playbook, and close 2042
+- AC: AC-01, AC-02, AC-04, AC-05, AC-06 | Files: .specweave/increments/2042-ci-merge-ready-2x/reports/ci-2x-report.md, .specweave/increments/2042-ci-merge-ready-2x/spec.md | Test: test -s .specweave/increments/2042-ci-merge-ready-2x/reports/ci-2x-report.md
