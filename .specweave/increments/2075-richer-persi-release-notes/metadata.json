@@ -1,12 +1,16 @@
 {
   "id": "2075-richer-persi-release-notes",
   "uuid": "ca0389d7-da72-4077-979c-8c29982de33a",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
+  "kind": "feature",
   "priority": "P1",
   "created": "2026-12-27T17:32:36.883Z",
-  "updated": "2026-12-27T17:32:36.883Z",
-  "lastActivity": "2026-12-27T17:32:36.883Z",
+  "updated": "2026-12-27T17:33:52.016Z",
+  "lastActivity": "2026-12-27T17:33:52.016Z",
   "title": "Add context and public links to Persi release notes",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
