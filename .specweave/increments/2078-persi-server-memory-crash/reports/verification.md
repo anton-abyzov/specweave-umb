@@ -28,6 +28,26 @@ node node_modules/vite-plus/bin/vp test run --maxWorkers=1 apps/server/src/orche
 
 The gated build ran `node apps/server/scripts/cli.ts build`.
 
+## Verification copy and test order
+
+An earlier job left a generated deprecation notice in the shared dependency lockfile. The verification tool refused to change the copy, so those initial attempts did not reach the tests. The prior worker preserved the change and restored the file under the gate at 1:26:21 PM EST. A zero-byte Git index lock was set aside under the gate after checking its identity, the clean tree and that no Git process held it.
+
+The successful runner checked the requested lockfile hash against the installed dependency fingerprint, required the existing test runner and asserted the checked-out commit before running each command. Both successful checks name `247c6eb76fa39210a00a7edcd548c7b2f2e2609a`. The focused run finished at 1:28:54 PM EST and the build at 1:29:09 PM EST, after the cleanup. The verification copy was clean after the build. No dependencies were installed. The aggregate receipt also retains the earlier preparation failures. The two successful command entries and their exit codes distinguish them from those attempts.
+
+## Additional synthetic measurements
+
+Two scratch processes ran under the checks gate with Node 22, exposed garbage collection and a 128 MiB old-space limit. The fixture held 16 handoffs totaling 39,954,422 bytes. It used synthetic ID arrays, one current handoff, and receipts from an earlier session. The comparison kept the raw SQLite results of startup and its control recheck alive together, then measured the change in JavaScript heap after garbage collection.
+
+```chart
+bars | Retained JavaScript heap for paired reads | MB
+Before | 79.910
+After | 2.495
+```
+
+The original two full reads retained 79,910,352 bytes. The patched selector and skipped recheck retained 2,495,264 bytes. The old reads exceeded the probe's 64 MiB comparison budget and the patch stayed below it. This was a nonfatal check. It isolates raw result retention before decoding and models overlapping reads. The actual server need not hold both raw result sets simultaneously.
+
+A separate in-memory SQLite fixture held 164 synthetic payloads totaling 409,532,982 bytes. One synchronous header query took 138 ms and one window query with the wire field removal took 135 ms. These are single observations on a shared machine using synthetic rows. They do not measure production response time or disk I/O. The turn selector and header SQL came from the reviewed code. The simplified window query used all ready rows.
+
 ## Pull request checks
 
 At 1:32 PM EST on December 27, 2026, GitHub reported 23 successful checks including `PR Gate` and 14 skipped checks on `247c6eb76fa39210a00a7edcd548c7b2f2e2609a`. No check failed or remained pending. The pull request was open and mergeable with automatic merging disabled.
@@ -42,4 +62,6 @@ All three tasks are recorded. The owner requested the open PR as the stopping po
 
 ## Limits
 
-The byte counter measures the SQLite boundary. It does not measure peak heap or wall-clock improvement. SQLite still inspects JSON. A large set of eligible retries or current-session receipts, full transcript reads or deliberate canonical reads can still consume substantial memory. No live application restart, live reproduction, data migration or assertion of production stability was made.
+The byte and retained-heap probes do not measure peak server memory. SQLite still parses JSON synchronously. Large current-session receipts, eligible retries, transcripts and other full reads can consume substantial memory. The [findings](findings.md) identify outstanding automated reads in usage-limit recovery and coordinator reconciliation, and explain why omitted IDs accumulate. No live replay, data migration or production stability test was performed.
+
+The existing duplicate increment number warning for `2034` is unrelated. Neither of those increments was changed.
