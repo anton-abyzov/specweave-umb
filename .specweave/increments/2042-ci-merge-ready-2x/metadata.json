@@ -1,12 +1,12 @@
 {
   "id": "2042-ci-merge-ready-2x",
   "uuid": "85f6d107-c1f9-45b6-a9f7-302251a9e0b6",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-25T18:51:39.360Z",
-  "updated": "2026-12-27T08:00:20.792Z",
-  "lastActivity": "2026-12-27T08:00:20.792Z",
+  "updated": "2026-12-27T09:51:48.318Z",
+  "lastActivity": "2026-12-27T09:51:48.318Z",
   "title": "Make CI merge-ready time 2x faster",
   "project": "specweave-umb",
   "kind": "feature",
@@ -14,5 +14,8 @@
     "repositories/anton-abyzov/specweave",
     "repositories/anton-abyzov/specwithcode",
     "repositories/anton-abyzov/vskill-platform"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-27T09:51:48.305Z",
+  "approvedAt": "2026-12-27T09:51:48.318Z"
 }
