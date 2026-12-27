@@ -18,7 +18,7 @@ In:
 
 1. Generated default project mark: one shared, deterministic generator (tinted tile, one seeded motif, the existing monogram and hue) drawn live in the renderer and written as the app-created `assets/icon.svg`. App-generated icon files no longer hide the live mark.
 2. A designed preview of the full direction (sidebar, thread view, cards, composer footer status, type, spacing, light and dark, motion) and a decision card for Anton.
-3. After the pick: shared motion primitives (tone change settle, worker card arrival, handoff state) in CSS only, and the restyle as token changes in new CSS files.
+3. After the pick: shared motion primitives (tone change settle, worker card arrival, handoff state) as one-shot compositor animations, and the restyle as token changes in new CSS files.
 4. Optional image-model generation of a project image, only through a route Anton approves on the card.
 
 Out: the Persi mark and top-left lockup (1738, 1740), visible text renames (1740), the window memory fix (1748), iOS and mobile ports of the new mark (later increment; both keep today's monogram and hue, so a project stays recognisable), a stored image icon kind and blob store (needs a capability-gated contract change; only if the image route is approved).
@@ -42,11 +42,11 @@ Phase 1 (ships first, no contract change):
 1. `packages/shared/src/projectMark.ts`: monogram (moved from web), hue index (same hash, same 18-colour order), a 32-bit seed hash, the motif table and `projectMarkShapes(name)` returning plain shape data in a 16 x 16 box; `projectMarkSvg(name)` for the file; `isAppGeneratedProjectIcon(svg)` recognising `data-generator="persi-project-mark"` and the old server square.
 2. `apps/web/src/projectIdentity.ts` delegates to it; `ProjectMonogram.tsx` becomes the mark renderer (currentColor, CSS gradient background, a hairline inset, shapes memoised per seed).
 3. `ManagedProjectFolders.ts` writes `projectMarkSvg(name)`; `ProjectFaviconResolver.ts` reads `assets/icon.svg` (under 4 KB only) during automatic discovery and skips it when app-generated.
-4. Fixture `apps/web/tests/project-mark/` with the real component, plus a row in `docs/operations/checks.md`.
+4. A headless fixture with the real component, kept out of the repository under the test keep bar; its screenshots are in `reports/project-mark/`.
 
 Phase 2: preview page from the real baseline (seeded server, headless) and two or three directions that differ on the real conflict: Weave strict (no card shadows, iris only, 120 ms colour transitions) versus Weave with documented app exceptions (elevation, gold marker, motion). Questions on the same card: what "status bar" means (restyle the composer footer status or add a bar), and the image route (Codex `image_generation` on a ChatGPT plan is the only candidate; its billing is unproven).
 
-Phase 3: `apps/web/src/styles/motion.css` and `apps/web/src/styles/persi.css` (new files), small data attributes on existing rows, no lines added to files over 1,500 lines. Sequenced after 1740 for shared files (`base.css`, `SidebarChrome.tsx`).
+Phase 3: `apps/web/src/components/studio/shell/toneMotion.ts` and `apps/web/src/components/studio/shell/orbit.css` (new files), small data attributes on existing rows, no lines added to files over 1,500 lines. Sequenced after 1740 for shared files (`base.css`, `SidebarChrome.tsx`).
 
 Rejected: seeding on `logicalProject.id` (the icon would change the day a project is linked); a new `generated` icon kind now (older servers reject unknown kinds on save, and the save fans out to every checkout); illustrated characters as defaults (brand rule: generated images never become the shipped mark or UI; Orca's look is not ours); a React animation library (none in the bundle today, and per-frame JavaScript is what the heap work forbids).
 
@@ -55,7 +55,7 @@ Risks: the motif must read at 16 px (verified on screenshots at 16, 18, 28 and 4
 ## Decisions
 
 ### Asked
-- D-01 (December 27, 2026) Direction → B, Orbit: brand neutrals, three shadow steps, a gold bar on the active row, 32 px rows, motion for state changes, worker start and handover (user). Status bar → restyle the composer footer, no new bar (user). Project images → generated marks only for now, no image model (user).
+- D-01 (December 27, 2026) Direction → B, Orbit: brand neutrals, two shadow steps, a gold bar on the active row, 32 px rows, motion for state changes, worker start and handover (user). Status bar → restyle the composer footer, no new bar (user). Project images → generated marks only for now, no image model (user).
 ### Defaulted (change any before sw-do)
 - D-02 Keep the seed, monogram and hue of today's badge and add the motif on top → default, so no project changes colour and iOS and mobile stay recognisable.
 - D-03 No new icon kind in Phase 1 → default; a shuffle or style picker needs a capability-gated contract change first.
