@@ -14,3 +14,5 @@
 {"t":"T-07","e":"skip","by":"claude@anton-m5max-proled","at":"2026-12-27T18:03:55.213Z","note":"D-01 chose generated marks only, so no image model route is built","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-27T18:18:53.315Z","note":"review by gemini-4-neon (google) at f48b67761c81: fix first · reports/reviews/review-gemini-4-neon-4.md"}
 {"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-27T18:25:13.892Z","note":"review by gemini-4-neon (google) at acf3c9657fbb: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"T-05","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-27T18:32:22.824Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-27T18:32:22.828Z","evidence":"PR https://github.com/anton-abyzov/persi/pull/2133 merged as 7e8959e56f; 33 checks green on acf3c9657f; 88 web tests, tsc web clean, headless orbit fixture all checks passed; review-gemini-4-neon-5.md verdict ship\nHEAD 994c91152","link":"https://github.com/anton-abyzov/persi/pull/2133","model":"claude-fable-5-2[1m]"}
