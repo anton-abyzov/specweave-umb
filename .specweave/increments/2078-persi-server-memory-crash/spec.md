@@ -10,7 +10,7 @@ Identify the process and the strongest supported allocation path. Bound that pat
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Correlate both crashes with child GC and restart evidence. Distinguish prior incidents and document limits on attribution.
+- [x] AC-01: Correlate both crashes with child GC and restart evidence. Distinguish prior incidents and document limits on attribution.
 - [ ] AC-02: Show a failure before the change and a pass after on the same headless scratch workload. Preserve normal results.
 - [ ] AC-03: Record focused checks, independent review, pull request checks and remaining risks. Leave the pull request unmerged.
 
@@ -30,7 +30,7 @@ Match process and GC timestamps locally, compare the last operations of both ser
 
 ### Open
 
-- Allocation attribution depends on available evidence.
+- No crash-time profile identifies every live object. See the findings for the attribution limit.
 
 ## Tasks
 
@@ -40,7 +40,7 @@ Match process and GC timestamps locally, compare the last operations of both ser
 
 ### T-02 Bound the server workload and verify the regression
 
-- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/ | Test: Run the focused synthetic regression on the baseline and patched module.
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/turnStartHandoffs.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProviderTurnStartService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/TurnStartReads.test.ts | Test: node node_modules/vite-plus/bin/vp test run --maxWorkers=1 apps/server/src/orchestration-v2/TurnStartReads.test.ts (app verification copy)
 
 ### T-03 Verify the pull request and record review
 
