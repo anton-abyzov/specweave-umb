@@ -1,1 +1,5 @@
 {"t":"*","e":"status","by":"codex@anton-m5max-proled","at":"2026-12-27T18:16:29.791Z","status":"active"}
+{"t":"*","e":"session","by":"codex@anton-m5max-proled","at":"2026-12-27T18:20:06.905Z","note":"session 01a2b8b6-5c41-7e31-8716-4872ff8412ac"}
+{"t":"T-01","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-27T18:20:06.907Z"}
+{"t":"T-01","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-27T18:20:06.908Z","evidence":"test -s .specweave/increments/2078-persi-server-memory-crash/reports/findings.md → exit 0\nlog: .specweave/increments/2078-persi-server-memory-crash/reports/task-T-01.txt\nHEAD 0d1078403"}
+{"t":"T-02","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-27T18:20:24.747Z"}
