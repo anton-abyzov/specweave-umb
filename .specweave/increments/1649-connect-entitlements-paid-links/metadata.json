@@ -1,17 +1,19 @@
 {
   "id": "1649-connect-entitlements-paid-links",
   "uuid": "9f08c208-eee8-480e-ac65-bf01e3703c40",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T04:32:35.696Z",
-  "updated": "2026-12-18T14:46:01.042Z",
-  "lastActivity": "2026-12-18T14:46:01.042Z",
+  "updated": "2026-12-27T17:41:34.057Z",
+  "lastActivity": "2026-12-27T17:41:34.057Z",
   "title": "Connect entitlements and paid managed links",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specweave",
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-27T17:41:34.056Z",
+  "approvedAt": "2026-12-27T17:41:34.057Z"
 }
