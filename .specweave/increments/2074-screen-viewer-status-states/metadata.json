@@ -8,5 +8,6 @@
   "updated": "2026-12-27T05:34:32.144Z",
   "lastActivity": "2026-12-27T05:34:32.144Z",
   "title": "Screen viewer: a designed stage, header and ended, waiting and error states",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
