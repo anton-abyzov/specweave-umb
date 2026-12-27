@@ -1,0 +1,205 @@
+  ok    models    max cm near floor/heel/ball, 8 s each. mara walk 1.40 m/s 0.08/0.18/0.08, mara jog 3.08 m/s 0.02/none/0.02, mara sprint 5.79 m/s 0.83/none/1.03, mara strafe 2.19 m/s 0.90/none/0.89, rio walk 1.38 m/s 0.19/0.38/0.21, rio jog 3.04 m/s 0.16/none/0.16, rio sprint 5.70 m/s 1.33/none/1.37, rio strafe 2.16 m/s 1.14/none/1.14, officer_a walk 1.38 m/s 0.20/0.38/0.23, officer_a jog 3.04 m/s 0.20/none/0.20, officer_a sprint 5.75 m/s 1.33/none/1.44, officer_a strafe 2.16 m/s 1.21/none/1.21  (1.9 s)
+  ok    looks     optional manifest, lead fallback, dye, mask and bag  (0.0 s)
+  ok    packs     zero to four bundles, one fitted pack for Mara and Rio, separate props only on an outfit without a pack  (0.5 s)
+  ok    armed     2.98 s of sighted steps, peak aim error 0.112 degrees, then jog  (0.2 s)
+  ok    feet      slide per step: walk 0.0 cm, jog 0.0 cm, sprint 0.0 cm, at worst 0.4 cm  (0.1 s)
+  ok    go        moves within 83.3 ms, 7.4 m in 2 s, stops in 3 advancing + 1 closing steps, 1.50 s and 2.8 m, turns back within 1.9 m  (0.1 s)
+  ok    stairs    8 steps, feet inside a step 3.1% of the time, hips at most 1.8 m/s  (0.0 s)
+  ok    wall      distance kept: sprint 0.31 m, jog 0.33 m, along 0.99 m  (0.1 s)
+  ok    climb     0.9 m vault, 1.25 m climb, 2.1 m climb  (0.1 s)
+  ok    fall      down and up again in 3.9 s, falls from 2, 5, 14 m cost 0, 24, 100 health  (0.2 s)
+  ok    copy      furthest joint median 7.7 cm, p95 30.6 cm running, falling and getting up, 62 fields  (0.1 s)
+  ok    search    600 queries, median 6.0 μs, p95 11.7 μs  (0.1 s)
+  ok    distant   24 people stand for 14 s, no joint moves more than 12.1 cm a step, the calmest across the street still stirs 43.3 cm in 8 s  (1.0 s)
+  ok    crowd     40 people take 5.7 units a step (1.94 ms, a unit takes 0.350 ms)  (1.9 s)
+  ok    wire      two clients, foot error median/p95 before 11.8 cm/24.7 cm, after 13.4 cm/24.6 cm, stale ticks 25, fresh sample 42 ticks after burst, aligned 335/345  (0.8 s)
+  ok    deck      fisher swimming at 1.20 s, back aboard at 7.75 s, harbor_police swimming at 1.42 s, back aboard at 9.87 s  (1.1 s)
+  ok    swim      head 5.7 cm above the water, freestyle 0.98 m/s, 3.0 m down, up in 3.0 s, wet 1.0  (0.4 s)
+  ok    car       in 4.2 s, out 2.0 s  (0.8 s)
+PASS sprint into ped, closest 0.5311 m
+PASS sprint into cop, closest 0.5307 m
+PASS sprint into guard, closest 0.5302 m
+PASS sprint into player, closest 0.5304 m
+PASS remote owner kept position
+ok walkers 1.2 s
+PASS pinned officer distance 0.5301 m, front 2.128 m, back 2.661 m
+PASS pinned pose, toe drift over 3 s 0.0001 m, highest toe 0.015 m, peak residual speed 0.000 m/s
+PASS backed out of shoulder contact by 0.793 m
+PASS two clients at 100 ms ping, closest local / guest / owners 0.5778 / 0.5996 / 0.7543 m
+PASS head-on approach at 100 ms, separated after passing by 19.11 m, largest reverse step 0.0000 m
+PASS passing 0.8 m lanes, closest 1.148 m, slowest 4.80 m/s
+PASS closest head centres 0.3006 m in 13 runs against somebody who cannot get away, walk, 0 steps after they met, step 118
+PASS coincident network update separated 0.5300 m without moving remote
+ok pinned 1.0 s
+PASS long step vs guard stopped at 1.4700 m without generating a climbable wall
+PASS thin wall long step ended at 1.6769 m
+PASS rail long step ended at 1.6949 m
+PASS post long step ended at 1.6501 m
+PASS vehicle long step ended at 1.6769 m
+PASS single-file co-op, closest 0.5703 m, settled 0.6084 m, largest reverse step 0.0001 m, swapped false
+ok net100 2.2 s
+PASS light prop long step ended at 1.6768 m
+contact net100: passed in 2.25 s
+PASS contact pushed light prop
+PASS heavy prop long step ended at 1.6768 m
+PASS contact pushed heavy prop
+PASS low prop long step ended at 1.6817 m
+PASS contact pushed low prop
+PASS trigger long step ended at 4.0005 m
+PASS curb long step ended at 4.0005 m
+PASS two players press a crab pot, closest centres 1.222 m, deepest shin 0.000 m
+PASS another floor does not block the path
+PASS body sweep at detail level 0
+PASS body sweep at detail level 1
+PASS body sweep at detail level 2
+ok sweep 0.1 s
+PASS crowded doorway, start 0: 20/20 through in 12.50 s, closest 0.5300 m, cut wall false
+PASS downed body, closest 0.5924 m
+ok fallen 0.2 s
+PASS detail 0, bucket gap 0.299 m
+PASS detail 0, tyre gap 0.300 m
+PASS detail 0, both crates stay below the sole, height 0.499 m
+PASS detail 0, stack moved 0.051 m, sole gap 0.0001 m, held true
+PASS detail 0, two people against bucket, touched true/true, nearest 0.530 m, deepest 0.0077 m
+PASS detail 0, two people against tyre, touched true/true, nearest 1.159 m, deepest 0.0030 m
+PASS detail 0, two people against stack, touched true/true, nearest 1.009 m, deepest 0.0000 m
+PASS detail 1, bucket gap 0.299 m
+PASS detail 1, tyre gap 0.300 m
+PASS detail 1, both crates stay below the sole, height 0.499 m
+PASS detail 1, stack moved 0.051 m, sole gap 0.0001 m, held true
+PASS detail 1, two people against bucket, touched true/true, nearest 0.530 m, deepest 0.0077 m
+PASS detail 1, two people against tyre, touched true/true, nearest 1.159 m, deepest 0.0030 m
+PASS detail 1, two people against stack, touched true/true, nearest 1.009 m, deepest 0.0000 m
+PASS detail 2, bucket gap 0.299 m
+PASS detail 2, tyre gap 0.300 m
+PASS detail 2, both crates stay below the sole, height 0.499 m
+PASS detail 2, stack moved 0.051 m, sole gap 0.0001 m, held true
+PASS detail 2, two people against bucket, touched true/true, nearest 0.530 m, deepest 0.0077 m
+PASS detail 2, two people against tyre, touched true/true, nearest 1.159 m, deepest 0.0030 m
+PASS detail 2, two people against stack, touched true/true, nearest 1.009 m, deepest 0.0000 m
+PASS remote landing after removal of the supporting body
+ok landing 0.4 s
+PASS crowded doorway, start 1: 20/20 through in 12.62 s, closest 0.5300 m, cut wall false
+PASS driver and passenger exit, closest 2.732 m
+PASS parked car stopped player 2.36 m behind its centre
+PASS moving car: 143 fast frames, 0 invisible hulls, knockdown true
+ok car 1.4 s
+contact car: passed in 1.39 s
+PASS crowded doorway, start 8: 20/20 through in 13.68 s, closest 0.5300 m, cut wall false
+ok doorway 4.9 s
+PASS security opening 1 m, standing guard, player 9.34 m, Rio 7.59 m past door, closest 0.5300 m, crossed wall false, crossed guard false
+PASS lying: 12 ways over head, hips and legs, deepest -0.008 m (arm_l, walk, from 90 degrees at the pelvis)
+PASS lying: a body gives way when pushed, farthest 1.90 m
+PASS lying: a jump leads over the body, 4 of 4 past it
+ok lying 2.7 s
+PASS security opening 1 m, fallen guard, player 23.73 m, Rio 8.28 m past door, closest 0.5300 m, crossed wall false, crossed guard false
+ok door 1.5 s
+contact doorway,door: passed in 6.41 s
+PASS bench: 16 ways at somebody who sits, deepest -0.002 m (leg_l, sprint, from 225 degrees)
+PASS bench: 16 ways at somebody who sits, deepest -0.012 m (leg_l, sprint, from 225 degrees)
+PASS bench: nobody slides along it, farthest 0.021 m in all
+PASS bench: got up 0 times for somebody who walks into them, 1 times for a sprint
+ok bench 1.8 s
+PASS sill: a door of 1 m with a raised floor, 12 ways, stuck at none
+PASS sill: three stairs of plain steps are climbed, not one missing
+PASS sill: single edges up to .35 m are stepped on, not one missing
+PASS sill: shins stay out of an edge with a wall right behind it
+PASS sill: 48 ways round the corner of a wall, 0 stuck
+ok sill 2.5 s
+PASS deck: trawler, adrift and at 1.4 m/s, 585 steps aboard, closest 0.530 m
+PASS roofs: onto 14 kinds of cars, 42 of 56 tries, the others are too high or have glass right behind the edge
+ok roofs 4.9 s
+contact roofs: passed in 4.92 s
+PASS deck: trawler, somebody lies on it (downed), 480 steps, deepest for two steps in a row -0.008 m, for one -0.008 m (arm_l)
+PASS cardoor: 16 ways at somebody getting in or out, 1408 steps, deepest for two steps in a row -0.008 m, for one -0.008 m (arm_l, getting out, step 51, jog from -12 degrees)
+PASS cardoor: whoever gets in or out gets there with somebody pushing, 0 did not
+PASS cardoor: an ordinary exit leaves the seat empty and a deliberate takeover changes the driver
+ok cardoor 2.5 s
+contact walkers,pinned,sweep,fallen,landing,lying,bench,sill,cardoor: passed in 12.45 s
+PASS deck: trawler, somebody walks at the one at the helm, 213 steps in touch, deepest for two steps in a row -0.006 m, for one -0.006 m (arm_r)
+PASS deck: fisher, adrift and at 1.1 m/s, 600 steps aboard, closest 0.529 m
+PASS deck: fisher, somebody lies on it (downed), 480 steps, deepest for two steps in a row -0.014 m, for one -0.013 m (leg_r)
+PASS deck: fisher, somebody walks at the one at the helm, 486 steps in touch, deepest for two steps in a row -0.007 m, for one -0.007 m (torso)
+PASS two clients at 30 ms ping, closest local / guest / owners 0.6178 / 0.6379 / 0.6508 m
+PASS head-on approach at 30 ms, separated after passing by 19.80 m, largest reverse step 0.0000 m
+ok net30 1.3 s
+ok deck 6.9 s
+PASS two clients at 160 ms ping, closest local / guest / owners 0.5488 / 0.5612 / 0.6792 m
+PASS head-on approach at 160 ms, separated after passing by 19.84 m, largest reverse step 0.0000 m
+ok net160 0.9 s
+contact net30,net160: passed in 2.18 s
+pass 1, lying copy at 0 degrees: closest gap 0.0129 m
+pass 1, lying copy at 45 degrees: closest gap 0.0121 m
+pass 1, lying copy at 90 degrees: closest gap 0.0120 m
+pass 1, lying copy at 135 degrees: closest gap 0.0830 m
+pass 1, lying copy at 180 degrees: closest gap 0.0101 m
+pass 1, lying copy at 225 degrees: closest gap 0.0121 m
+pass 1, lying copy at 270 degrees: closest gap 0.0103 m
+pass 1, lying copy at 315 degrees: closest gap 0.0081 m
+PASS netlying: 7 of 8 ways reach a lying copy at 100 ms ping, deepest for two steps in a row -0.008 m, for one -0.008 m (arm_l, from 315 degrees)
+pass 2, lying copy at 0 degrees: closest gap 0.0080 m
+pass 2, lying copy at 45 degrees: closest gap 0.0158 m
+pass 2, lying copy at 90 degrees: closest gap 0.0120 m
+pass 2, lying copy at 135 degrees: closest gap 0.0080 m
+pass 2, lying copy at 180 degrees: closest gap 0.0080 m
+pass 2, lying copy at 225 degrees: closest gap 0.0081 m
+pass 2, lying copy at 270 degrees: closest gap 0.0080 m
+pass 2, lying copy at 315 degrees: closest gap 0.0082 m
+PASS netlying: 8 of 8 ways reach a lying copy at 100 ms ping, deepest for two steps in a row -0.008 m, for one -0.008 m (arm_l, from 0 degrees)
+PASS lying copy reached from 8 of 8 directions over both passes
+ok netlying 2.2 s
+contact deck,netlying: passed in 9.11 s
+PASS every kind that stops people has its drawn points in tests/contact/drawn.json.gz
+PASS 63 things: nobody gets more than 3 cm into the drawing (the cloth of a beach_umbrella 9 cm), deepest 3.0 cm (buffer_stop), widest gap in front of one 0.70 m (boat_sail)
+ok fit2 14.5 s
+contact fit2: passed in 14.49 s
+PASS 63 things: nobody gets more than 3 cm into the drawing (the cloth of a beach_umbrella 9 cm), deepest 2.7 cm (pier_lamp), widest gap in front of one 0.42 m (causeway_foot)
+ok fit3 27.5 s
+contact fit3: passed in 27.54 s
+PASS 63 things: nobody gets more than 3 cm into the drawing (the cloth of a beach_umbrella 9 cm), deepest 3.0 cm (dumpster_big), widest gap in front of one 0.70 m (mangrove_1)
+ok fit1 29.6 s
+contact fit1: passed in 29.65 s
+PASS camera: 43 places (8 bank, wall, 4 bank, corner, 8 bank, narrow, 8 city, wall, 1 city, corner, 6 bank, low roof, 4 city, low roof, 1 city, narrow, 3 beside a vehicle), 23220 steps of turning, near plane in something solid 0 times
+PASS camera: something between the lens and the player 0 times
+PASS camera: largest jump while turning 0.13 m (bank, narrow at 44.21,2.90,-298.05, yaw 2.02, pitch -0.85), more than 0.15 m on 0 steps
+ok camera 19.1 s
+contact camera: passed in 19.12 s
+net_heap regression route {"from":{"x":0.2402068473083523,"y":1.36,"z":393.28481852211013},"yaw":4.977081732437408,"speed":30,"target":{"x":-6.6,"y":1.35,"z":394.9},"struck":true}
+PASS net_heap regression hit the intended target at 30 m/s
+200 of 223 approaches confirmed on the intended target. Unconfirmed: airy_0@5, airy_0@15, airy_0@30, airy_2@15, banana@5, banyan_1@15, bus_shelter@5, dock_reel@5, drum_tray@30, low_lamp@5, low_lamp@15, low_lamp@30, mangrove_0@5, mangrove_0@15, mangrove_2@5, mangrove_2@15, pier_bin@5, pier_lifebuoy@5, pier_lifebuoy@15, pier_lifebuoy@30, shore_drift_1@5, shore_drift_1@30, shore_rock_c@5
+net_heap at 5 m/s: peak 0.027 m, final height -0.003 m, target contact true, margin to lift limit 1.223 m
+net_heap at 15 m/s: peak 0.173 m, final height 0.033 m, target contact true, margin to lift limit 1.077 m
+net_heap at 30 m/s: peak 0.193 m, final height -0.043 m, target contact true, margin to lift limit 1.057 m
+PASS 76 kinds, 223 approaches at 5, 15, 30 m/s: nothing reaches behind the crumpled front, nobody climbs a wall. Not driven at: causeway_lamp, dock_cleat, hawser, shore_rock_a, shore_rock_e, shore_roots_0, shore_roots_2
+ok cars1 49.8 s
+contact cars1: passed in 49.78 s
+No approach: causeway_foot (only from the water), dock_cleat (closed in by other things)
+PASS 92 kinds, 3724 ways of real people: nobody gets more than 3 cm into one (the cloth of beach_umbrella and parasol may brush the head by 20 cm)
+PASS every one of them was reached (the arched roots shore_roots_0, shore_roots_1 count from 45 cm away)
+ok scan2 141.2 s
+contact scan2: passed in 141.18 s
+fish_boxes regression route {"from":{"x":45.93647284463988,"y":2.155213966600534,"z":280.87415354662306},"yaw":1.6693071807045181,"speed":30,"target":{"x":54.6,"y":2.1464539007092194,"z":280},"struck":true}
+banyan_0 regression route {"from":{"x":458.3353567630549,"y":2.0785363919088993,"z":-501.33361916652046},"yaw":1.4389488365548475,"speed":30,"target":{"x":466.8726223085541,"y":2.036387375911879,"z":-500.1307082336086},"struck":true}
+No approach: causeway_lamp (closed in by other things), flood_mast (not placed)
+PASS 93 kinds, 3884 ways of real people: nobody gets more than 3 cm into one (the cloth of beach_umbrella and parasol may brush the head by 20 cm)
+PASS every one of them was reached (the arched roots shore_roots_0, shore_roots_1 count from 45 cm away)
+ok scan1 145.2 s
+contact scan1: passed in 145.23 s
+PASS 30 crashes of two cars, deepest 5 m/s van parked, into the side: 1 cm on axis, 0 cm by shape, up 0.02 m, dents 6 and 4 cm, 6 turned too soon for the centre line, all 30 measured by shape (worst 5 cm)
+ok clash 10.9 s
+contact clash: passed in 10.89 s
+PASS banyan_0 regression hit the intended target at 30 m/s
+PASS fish_boxes regression hit the intended target at 30 m/s
+202 of 219 approaches confirmed on the intended target. Unconfirmed: airy_1@30, fish_boxes@5, pier_scope@5, pier_scope@15, pier_scope@30, sable_lamp@5, sable_lamp@15, sable_lamp@30, shore_drift_0@5, shore_drift_0@15, shore_drift_0@30, shore_drift_2@5, shore_drift_2@15, shore_drift_2@30, shore_shower@5, shore_shower@15, shore_shower@30
+banyan_0 at 5 m/s: peak 0.007 m, final height 0.003 m, target contact true, margin to lift limit 1.243 m
+banyan_0 at 15 m/s: peak 0.034 m, final height -0.001 m, target contact true, margin to lift limit 1.216 m
+banyan_0 at 30 m/s: peak 0.624 m, final height 0.617 m, target contact true, margin to lift limit 0.626 m
+fish_boxes at 5 m/s: peak 0.007 m, final height -0.004 m, target contact false, margin to lift limit 1.243 m
+fish_boxes at 15 m/s: peak 0.120 m, final height -0.050 m, target contact true, margin to lift limit 1.130 m
+fish_boxes at 30 m/s: peak 0.300 m, final height -0.068 m, target contact true, margin to lift limit 0.950 m
+PASS 73 kinds, 219 approaches at 5, 15, 30 m/s: nothing reaches behind the crumpled front, nobody climbs a wall. Not driven at: causeway_foot, flood_mast, mangrove_1, net_pile, net_row, shore_rock_b, shore_rock_d, shore_rock_small, shore_roots_1
+ok cars2 33.8 s
+contact cars2: passed in 33.80 s
+contact: all parts ok in 204.8 s
+  ok    contact   body sweeps, crowds, props, two seats, vehicles and delayed co-op  (205.7 s)
+people ok, 19 parts in 224.5 s

@@ -1,0 +1,22 @@
+joined {"mode":"roam","clients":[{"client":"new","host":true,"slot":1,"online":true,"people":2,"body":1000001,"chapter":null,"film":null,"story":false,"phase":"roam","mission":"roam","errors":0},{"client":"new","host":false,"slot":2,"online":true,"people":2,"body":2000001,"chapter":null,"film":null,"story":false,"phase":"roam","mission":"roam","errors":0}]}
+guest reconnect {"mode":"roam","clients":[{"client":"new","host":true,"slot":1,"online":true,"people":2,"body":1000001,"chapter":null,"film":null,"story":false,"phase":"roam","mission":"roam","errors":0},{"client":"new","host":false,"slot":2,"online":true,"people":2,"body":2000001,"chapter":null,"film":null,"story":false,"phase":"roam","mission":"roam","errors":0}]}
+request from current client true
+after story request {"mode":"story","clients":[{"client":"new","host":true,"slot":1,"online":true,"people":2,"body":1000001,"chapter":"false_light","film":null,"story":true,"phase":"story","mission":"story","errors":0},{"client":"new","host":false,"slot":2,"online":true,"people":2,"body":2000001,"chapter":"false_light","film":null,"story":true,"phase":"story","mission":"story","errors":0}]}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert(g.ctx.story.active && g.ctx.story.run.film?.id==='opening')
+
+    at <anonymous> (/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lead/physical/release-audit/both.mjs:47:29) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.20.0

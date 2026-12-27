@@ -1,0 +1,18 @@
+{
+  "id": "1444-track-scoped-quota-alert-banner",
+  "uuid": "e52ed125-0482-40a1-a525-bacce23a411f",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-23T03:25:55.661Z",
+  "updated": "2026-11-23T04:45:55.069Z",
+  "lastActivity": "2026-11-23T04:45:55.069Z",
+  "title": "Track-scoped quota alert banner",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-23T04:45:55.068Z",
+  "approvedAt": "2026-11-23T04:45:55.069Z"
+}

@@ -1,0 +1,229 @@
+jump van 0 rio in enter vehicle 121 0 190
+jump van 0 rio in enter vehicle 122 0 197
+jump van 0 rio in enter vehicle 123 0 181
+jump wagon 0 rio in enter vehicle 124 0 202
+jump police 0 rio in enter vehicle 124 0 203
+jump wagon 0 rio in enter vehicle 125 0 207
+jump police 0 rio in enter vehicle 125 0 209
+jump wagon 0 rio in enter vehicle 126 0 180
+jump police 0 rio in enter vehicle 126 0 182
+jump van 0 rio in enter vehicle 134 1 176
+jump muscle 0 rio in enter vehicle 142 0 208
+jump muscle 0 rio in enter vehicle 143 0 226
+jump muscle 0 rio in enter vehicle 144 0 216
+jump muscle 0 rio in enter vehicle 145 0 173
+jump sedan 0 mara out ground ground 308 0 252
+jump wagon 0 rio out ground ground 308 0 276
+jump taxi 0 mara out ground ground 308 0 204
+jump police 0 rio out ground ground 308 0 282
+jump suv 0 mara out ground ground 308 0 213
+jump van 0 rio out ground ground 308 0 314
+jump ambulance 0 mara out ground ground 308 0 231
+jump muscle 0 rio out ground ground 308 0 403
+jump pickup 0 mara out ground ground 308 0 218
+sedan seat 0 mara: 309 steps, peak wrist/ankle step 252/109 mm, crown clearance in/seated/out 34/24/24 mm
+wagon seat 0 rio: 309 steps, peak wrist/ankle step 276/86 mm, crown clearance in/seated/out 111/16/23 mm
+taxi seat 0 mara: 309 steps, peak wrist/ankle step 204/90 mm, crown clearance in/seated/out 34/23/24 mm
+police seat 0 rio: 309 steps, peak wrist/ankle step 282/85 mm, crown clearance in/seated/out 107/16/23 mm
+suv seat 0 mara: 309 steps, peak wrist/ankle step 213/107 mm, crown clearance in/seated/out 28/26/26 mm
+van seat 0 rio: 309 steps, peak wrist/ankle step 314/107 mm, crown clearance in/seated/out 92/43/26 mm
+ambulance seat 0 mara: 309 steps, peak wrist/ankle step 231/103 mm, crown clearance in/seated/out 84/82/82 mm
+muscle seat 0 rio: 309 steps, peak wrist/ankle step 403/97 mm, crown clearance in/seated/out 144/32/24 mm
+pickup seat 0 mara: 309 steps, peak wrist/ankle step 218/97 mm, crown clearance in/seated/out 26/24/21 mm
+jump ambulance 1 rio in enter vehicle 122 1 188
+jump ambulance 1 rio in enter vehicle 123 1 194
+jump ambulance 1 rio in enter vehicle 124 1 173
+jump sedan 1 rio in enter vehicle 129 1 195
+jump sedan 1 rio in enter vehicle 130 1 200
+jump suv 1 rio in enter vehicle 130 0 176
+jump sedan 1 rio in enter vehicle 131 1 178
+jump taxi 1 rio in enter vehicle 131 1 196
+jump taxi 1 rio in enter vehicle 132 1 192
+jump taxi 1 rio in enter vehicle 133 1 164
+jump ambulance 1 rio in enter vehicle 133 0 176
+jump pickup 1 rio in enter vehicle 134 1 170
+jump pickup 1 rio in enter vehicle 140 0 177
+jump muscle 1 mara in enter vehicle 146 1 169
+jump muscle 1 mara in enter vehicle 147 1 188
+jump muscle 1 mara in enter vehicle 148 1 170
+jump sedan 1 rio out ground ground 305 1 338
+jump wagon 1 mara out ground ground 305 1 209
+jump taxi 1 rio out ground ground 305 1 319
+jump police 1 mara out ground ground 305 1 211
+jump suv 1 rio out ground ground 305 1 293
+jump van 1 mara out ground ground 305 1 243
+jump ambulance 1 rio out ground ground 305 1 303
+jump muscle 1 mara out ground ground 305 1 312
+jump pickup 1 rio out ground ground 305 1 315
+sedan seat 1 rio: 306 steps, peak wrist/ankle step 338/104 mm, crown clearance in/seated/out 110/10/15 mm
+wagon seat 1 mara: 306 steps, peak wrist/ankle step 209/85 mm, crown clearance in/seated/out 41/47/26 mm
+taxi seat 1 rio: 306 steps, peak wrist/ankle step 319/90 mm, crown clearance in/seated/out 108/17/23 mm
+police seat 1 mara: 306 steps, peak wrist/ankle step 211/85 mm, crown clearance in/seated/out 40/47/24 mm
+suv seat 1 rio: 306 steps, peak wrist/ankle step 293/107 mm, crown clearance in/seated/out 41/22/24 mm
+van seat 1 mara: 306 steps, peak wrist/ankle step 243/107 mm, crown clearance in/seated/out 111/126/108 mm
+ambulance seat 1 rio: 306 steps, peak wrist/ankle step 303/103 mm, crown clearance in/seated/out 72/35/30 mm
+muscle seat 1 mara: 306 steps, peak wrist/ankle step 312/93 mm, crown clearance in/seated/out 64/39/24 mm
+pickup seat 1 rio: 306 steps, peak wrist/ankle step 315/97 mm, crown clearance in/seated/out 35/21/24 mm
+jump muscle 2 rio in enter vehicle 121 0 208
+jump muscle 2 rio in enter vehicle 122 0 248
+jump muscle 2 rio in enter vehicle 123 0 248
+jump muscle 2 rio in enter vehicle 124 0 219
+jump muscle 2 rio in enter vehicle 125 0 174
+jump wagon 2 rio in enter vehicle 132 0 174
+jump police 2 rio in enter vehicle 132 0 176
+jump wagon 2 rio in enter vehicle 133 0 169
+jump police 2 rio in enter vehicle 133 0 171
+jump taxi 2 mara in enter vehicle 140 0 163
+jump suv 2 mara in enter vehicle 140 0 181
+jump suv 2 mara in enter vehicle 141 0 176
+jump muscle 2 rio out exit vehicle 266 1 177
+jump suv 2 mara out exit vehicle 267 1 171
+jump muscle 2 rio out exit vehicle 267 1 198
+jump sedan 2 mara out ground ground 310 0 272
+jump wagon 2 rio out ground ground 310 0 327
+jump taxi 2 mara out ground ground 310 0 270
+jump police 2 rio out ground ground 310 0 326
+jump muscle 2 rio out ground ground 310 0 189
+sedan seat 2 mara: 311 steps, peak wrist/ankle step 272/85 mm, crown clearance in/seated/out 52/42/25 mm
+wagon seat 2 rio: 311 steps, peak wrist/ankle step 327/104 mm, crown clearance in/seated/out 97/10/10 mm
+taxi seat 2 mara: 311 steps, peak wrist/ankle step 270/90 mm, crown clearance in/seated/out 47/47/33 mm
+police seat 2 rio: 311 steps, peak wrist/ankle step 326/85 mm, crown clearance in/seated/out 105/15/25 mm
+suv seat 2 mara: 311 steps, peak wrist/ankle step 181/136 mm, crown clearance in/seated/out 28/35/37 mm
+muscle seat 2 rio: 311 steps, peak wrist/ankle step 248/109 mm, crown clearance in/seated/out 94/21/21 mm
+jump suv 3 rio in enter vehicle 127 1 211
+jump suv 3 rio in enter vehicle 128 1 228
+jump suv 3 rio in enter vehicle 129 1 214
+jump suv 3 rio in enter vehicle 130 1 171
+jump taxi 3 rio in enter vehicle 133 1 194
+jump taxi 3 rio in enter vehicle 134 1 189
+jump taxi 3 rio in enter vehicle 135 1 160
+jump suv 3 rio in enter vehicle 135 0 181
+jump suv 3 rio sat seat vehicle 161 1 160
+jump suv 3 rio out exit vehicle 263 0 247
+jump suv 3 rio out exit vehicle 264 0 179
+jump sedan 3 rio out ground ground 306 1 365
+jump wagon 3 mara out ground ground 306 1 242
+jump taxi 3 rio out ground ground 306 1 334
+jump police 3 mara out ground ground 306 1 242
+sedan seat 3 rio: 307 steps, peak wrist/ankle step 365/85 mm, crown clearance in/seated/out 89/23/26 mm
+wagon seat 3 mara: 307 steps, peak wrist/ankle step 242/85 mm, crown clearance in/seated/out 43/44/26 mm
+taxi seat 3 rio: 307 steps, peak wrist/ankle step 334/93 mm, crown clearance in/seated/out 116/20/22 mm
+police seat 3 mara: 307 steps, peak wrist/ankle step 242/85 mm, crown clearance in/seated/out 39/41/22 mm
+suv seat 3 rio: 307 steps, peak wrist/ankle step 247/133 mm, crown clearance in/seated/out 42/25/25 mm
+muscle seat 3 mara: 307 steps, peak wrist/ankle step 154/119 mm, crown clearance in/seated/out 59/56/59 mm
+jump ambulance 0 rio in enter vehicle 122 0 188
+jump ambulance 0 rio in enter vehicle 123 0 194
+jump ambulance 0 rio in enter vehicle 124 0 173
+jump suv 0 rio in enter vehicle 125 0 160
+jump sedan 0 rio in enter vehicle 127 0 161
+jump sedan 0 rio in enter vehicle 128 0 197
+jump sedan 0 rio in enter vehicle 129 0 199
+jump pickup 0 rio in enter vehicle 129 0 176
+jump sedan 0 rio in enter vehicle 130 0 172
+jump taxi 0 rio in enter vehicle 130 0 202
+jump suv 0 rio in enter vehicle 130 1 176
+jump pickup 0 rio in enter vehicle 130 0 171
+jump taxi 0 rio in enter vehicle 131 0 202
+jump taxi 0 rio in enter vehicle 132 0 171
+jump ambulance 0 rio in enter vehicle 133 1 176
+jump pickup 0 rio in enter vehicle 136 1 176
+jump muscle 0 mara in enter vehicle 146 0 169
+jump muscle 0 mara in enter vehicle 147 0 189
+jump muscle 0 mara in enter vehicle 148 0 171
+jump sedan 0 rio out ground ground 305 0 312
+jump wagon 0 mara out ground ground 305 0 213
+jump taxi 0 rio out ground ground 305 0 318
+jump police 0 mara out ground ground 305 0 210
+jump suv 0 rio out ground ground 305 0 289
+jump van 0 mara out ground ground 305 0 248
+jump ambulance 0 rio out ground ground 305 0 300
+jump muscle 0 mara out ground ground 305 0 312
+jump pickup 0 rio out ground ground 305 0 268
+sedan seat 0 rio: 306 steps, peak wrist/ankle step 312/91 mm, crown clearance in/seated/out 121/16/20 mm
+wagon seat 0 mara: 306 steps, peak wrist/ankle step 213/86 mm, crown clearance in/seated/out 38/27/28 mm
+taxi seat 0 rio: 306 steps, peak wrist/ankle step 318/90 mm, crown clearance in/seated/out 122/15/17 mm
+police seat 0 mara: 306 steps, peak wrist/ankle step 210/85 mm, crown clearance in/seated/out 35/26/27 mm
+suv seat 0 rio: 306 steps, peak wrist/ankle step 289/107 mm, crown clearance in/seated/out 69/15/15 mm
+van seat 0 mara: 306 steps, peak wrist/ankle step 248/107 mm, crown clearance in/seated/out 113/111/110 mm
+ambulance seat 0 rio: 306 steps, peak wrist/ankle step 300/103 mm, crown clearance in/seated/out 73/27/20 mm
+muscle seat 0 mara: 306 steps, peak wrist/ankle step 312/98 mm, crown clearance in/seated/out 67/33/30 mm
+pickup seat 0 rio: 306 steps, peak wrist/ankle step 268/97 mm, crown clearance in/seated/out 51/26/24 mm
+jump van 1 rio in enter vehicle 121 1 191
+jump van 1 rio in enter vehicle 122 1 198
+jump van 1 rio in enter vehicle 123 1 181
+jump wagon 1 rio in enter vehicle 124 1 200
+jump police 1 rio in enter vehicle 124 1 202
+jump wagon 1 rio in enter vehicle 125 1 205
+jump police 1 rio in enter vehicle 125 1 208
+jump wagon 1 rio in enter vehicle 126 1 179
+jump police 1 rio in enter vehicle 126 1 181
+jump van 1 rio in enter vehicle 134 0 175
+jump muscle 1 rio in enter vehicle 142 1 208
+jump muscle 1 rio in enter vehicle 143 1 226
+jump muscle 1 rio in enter vehicle 144 1 216
+jump muscle 1 rio in enter vehicle 145 1 173
+jump sedan 1 mara out ground ground 308 1 249
+jump wagon 1 rio out ground ground 308 1 280
+jump taxi 1 mara out ground ground 308 1 205
+jump police 1 rio out ground ground 308 1 275
+jump suv 1 mara out ground ground 308 1 220
+jump van 1 rio out ground ground 308 1 316
+jump ambulance 1 mara out ground ground 308 1 236
+jump muscle 1 rio out ground ground 308 1 400
+jump pickup 1 mara out ground ground 308 1 263
+sedan seat 1 mara: 309 steps, peak wrist/ankle step 249/104 mm, crown clearance in/seated/out 38/42/23 mm
+wagon seat 1 rio: 309 steps, peak wrist/ankle step 280/85 mm, crown clearance in/seated/out 107/22/26 mm
+taxi seat 1 mara: 309 steps, peak wrist/ankle step 205/90 mm, crown clearance in/seated/out 37/40/25 mm
+police seat 1 rio: 309 steps, peak wrist/ankle step 275/85 mm, crown clearance in/seated/out 86/15/17 mm
+suv seat 1 mara: 309 steps, peak wrist/ankle step 220/107 mm, crown clearance in/seated/out 26/45/22 mm
+van seat 1 rio: 309 steps, peak wrist/ankle step 316/107 mm, crown clearance in/seated/out 98/52/51 mm
+ambulance seat 1 mara: 309 steps, peak wrist/ankle step 236/103 mm, crown clearance in/seated/out 84/99/80 mm
+muscle seat 1 rio: 309 steps, peak wrist/ankle step 400/93 mm, crown clearance in/seated/out 121/26/30 mm
+pickup seat 1 mara: 309 steps, peak wrist/ankle step 263/97 mm, crown clearance in/seated/out 23/36/20 mm
+jump suv 2 rio in enter vehicle 130 0 211
+jump suv 2 rio in enter vehicle 131 0 228
+jump suv 2 rio in enter vehicle 132 0 214
+jump taxi 2 rio in enter vehicle 133 0 194
+jump suv 2 rio in enter vehicle 133 0 171
+jump taxi 2 rio in enter vehicle 134 0 189
+jump taxi 2 rio in enter vehicle 135 0 161
+jump suv 2 rio in enter vehicle 138 1 179
+jump suv 2 rio out exit vehicle 260 1 249
+jump suv 2 rio out exit vehicle 261 1 180
+jump sedan 2 rio out ground ground 303 0 370
+jump wagon 2 mara out ground ground 303 0 249
+jump taxi 2 rio out ground ground 303 0 336
+jump police 2 mara out ground ground 303 0 241
+jump muscle 2 mara out ground ground 303 0 174
+sedan seat 2 rio: 304 steps, peak wrist/ankle step 370/85 mm, crown clearance in/seated/out 90/27/24 mm
+wagon seat 2 mara: 304 steps, peak wrist/ankle step 249/102 mm, crown clearance in/seated/out 43/43/26 mm
+taxi seat 2 rio: 304 steps, peak wrist/ankle step 336/90 mm, crown clearance in/seated/out 123/17/25 mm
+police seat 2 mara: 304 steps, peak wrist/ankle step 241/85 mm, crown clearance in/seated/out 39/41/23 mm
+suv seat 2 rio: 304 steps, peak wrist/ankle step 249/136 mm, crown clearance in/seated/out 50/28/28 mm
+muscle seat 2 mara: 304 steps, peak wrist/ankle step 174/110 mm, crown clearance in/seated/out 57/56/59 mm
+jump muscle 3 rio in enter vehicle 125 1 209
+jump muscle 3 rio in enter vehicle 126 1 234
+jump muscle 3 rio in enter vehicle 127 1 232
+jump muscle 3 rio in enter vehicle 128 1 205
+jump muscle 3 rio in enter vehicle 129 1 164
+jump taxi 3 mara in enter vehicle 131 1 163
+jump wagon 3 rio in enter vehicle 132 1 175
+jump police 3 rio in enter vehicle 132 1 176
+jump wagon 3 rio in enter vehicle 133 1 169
+jump police 3 rio in enter vehicle 133 1 170
+jump suv 3 mara in enter vehicle 145 1 175
+jump suv 3 mara in enter vehicle 146 1 174
+jump muscle 3 rio out exit vehicle 263 0 176
+jump suv 3 mara out exit vehicle 264 0 168
+jump muscle 3 rio out exit vehicle 264 0 197
+jump sedan 3 mara out ground ground 307 1 276
+jump wagon 3 rio out ground ground 307 1 326
+jump taxi 3 mara out ground ground 307 1 222
+jump police 3 rio out ground ground 307 1 331
+sedan seat 3 mara: 308 steps, peak wrist/ankle step 276/85 mm, crown clearance in/seated/out 53/42/27 mm
+wagon seat 3 rio: 308 steps, peak wrist/ankle step 326/85 mm, crown clearance in/seated/out 106/13/18 mm
+taxi seat 3 mara: 308 steps, peak wrist/ankle step 222/90 mm, crown clearance in/seated/out 47/52/33 mm
+police seat 3 rio: 308 steps, peak wrist/ankle step 331/85 mm, crown clearance in/seated/out 102/12/19 mm
+suv seat 3 mara: 308 steps, peak wrist/ankle step 175/133 mm, crown clearance in/seated/out 27/35/37 mm
+muscle seat 3 rio: 308 steps, peak wrist/ankle step 234/118 mm, crown clearance in/seated/out 89/20/21 mm
+seats ok: 13 inertias, 9 cabins, 120 bodies, 60 ways in and out (crown to the lining -23 mm on the way in, -10 seated, -10 on the way out, head at most 10 degrees a step). Worst: hips 66 mm under the point, head 14 under the lining, face 18 degrees off level (mara, pickup), sole 3 off the pad, soles -24 against the carpet, shoes -29 against the car, legs -9 under the rim, 5 with a pedal down, and 0 under the dash, the shoe 3 off the pad it presses and 0 from the toe board, wrists 84 from it. 2.9 s

@@ -1,16 +1,19 @@
 {
   "id": "1946-jarvis-speech-settings",
   "uuid": "691d6832-9c01-4853-b010-4f33ac304168",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T15:29:09.394Z",
-  "updated": "2026-12-18T16:27:00.364Z",
-  "lastActivity": "2026-12-18T16:27:00.364Z",
+  "updated": "2026-12-24T16:43:29.457Z",
+  "lastActivity": "2026-12-24T16:43:29.457Z",
   "title": "Give Persi Jarvis its own settings and optional GPT-Live Transcribe",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T16:43:29.452Z",
+  "approvedAt": "2026-12-24T16:43:29.457Z"
 }

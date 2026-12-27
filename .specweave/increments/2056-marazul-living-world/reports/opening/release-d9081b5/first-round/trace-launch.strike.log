@@ -1,0 +1,89 @@
+  0 d 60 crew 0 m/s at 734,1050 launch 0.0 m/s at 728.0,1110.0 hold,hold,hold,hold me 100 rio 100 hull 1.00 | 1.00 1.00 
+  2 d 66 crew 8 m/s at 734,1044 launch 2.5 m/s at 727.7,1109.3 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Runabout, dead ahead.
+  4 d 76 crew 12 m/s at 734,1022 launch 9.1 m/s at 726.6,1097.6 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Runabout, dead ahead.
+  6 d 76 crew 11 m/s at 734,999 launch 13.1 m/s at 725.4,1075.1 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Runabout, dead ahead.
+  8 d 71 crew 11 m/s at 735,976 launch 15.7 m/s at 724.1,1046.2 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Runabout, dead ahead.
+ 10 d 63 crew 12 m/s at 737,953 launch 16.3 m/s at 724.6,1014.3 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Runabout, dead ahead.
+ 12 d 53 crew 12 m/s at 739,930 launch 17.8 m/s at 724.2,980.6 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Runabout, dead ahead.
+ 14 d 43 crew 11 m/s at 741,907 launch 16.9 m/s at 723.7,945.8 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Lamp: Hold still in the light.
+ 16 d 33 crew 11 m/s at 742,884 launch 17.1 m/s at 725.2,912.1 beside,beside,beside,beside me 100 rio 100 hull 1.00 | 1.00 1.00 Lamp: Hold still in the light.
+ 18 d 23 crew 11 m/s at 743,861 launch 17.7 m/s at 729.2,878.4 beside,beside,beside,beside me 100 rio 100 hull 1.00 | 1.00 1.00 Lamp: Hold still in the light.
+ 20 d 13 crew 12 m/s at 743,838 launch 15.3 m/s at 732.5,845.1 beside,beside,beside,beside me 100 rio 100 hull 0.98 | 1.00 1.00 Lamp: Hold still in the light.
+ 22 d 9 crew 12 m/s at 744,815 launch 13.3 m/s at 735.2,816.5 beside,beside,beside,beside me 100 rio 100 hull 0.98 | 1.00 1.00 Lamp: Hold still in the light.
+ 24 d 6 crew 12 m/s at 743,791 launch 12.1 m/s at 737.6,792.4 ram,ram,ram,ram me 100 rio 100 hull 0.98 | 1.00 1.00 Skipper: Hold on.
+ 26 d 3 crew 11 m/s at 743,768 launch 12.0 m/s at 740.5,767.6 beside,beside,beside,beside me 100 rio 100 hull 0.97 | 1.00 1.00 Skipper: Hold on.
+ 28 d 4 crew 8 m/s at 744,749 launch 9.5 m/s at 741.6,746.5 ram,ram,ram,ram me 100 rio 100 hull 0.97 | 1.00 1.00 Skipper: Hold on.
+ 30 d 5 crew 6 m/s at 745,735 launch 6.8 m/s at 743.2,730.0 ram,ram,ram,ram me 100 rio 100 hull 0.95 | 1.00 1.00 Skipper: Hold on.
+ 32 d 5 crew 4 m/s at 745,725 launch 4.2 m/s at 744.2,719.2 beside,beside,beside,beside me 100 rio 100 hull 0.94 | 1.00 1.00 Skipper: Hold on.
+ 34 d 1 crew 6 m/s at 746,714 launch 4.5 m/s at 745.5,713.1 ram,ram,ram,ram me 100 rio 100 hull 0.89 | 0.98 1.00 Skipper: Hold on.
+ 36 d 1 crew 10 m/s at 745,698 launch 10.1 m/s at 744.5,697.7 beside,beside,beside,beside me 100 rio 100 hull 0.89 | 0.98 1.00 Skipper: Hold on.
+ 38 d 1 crew 11 m/s at 744,676 launch 11.5 m/s at 743.7,674.9 ram,ram,ram,ram me 100 rio 100 hull 0.89 | 0.98 1.00 Skipper: Hold on.
+ 40 d 1 crew 12 m/s at 743,652 launch 11.7 m/s at 742.6,651.6 ram,ram,ram,ram me 100 rio 100 hull 0.89 | 0.98 1.00 Lamp: Hold still in the light.
+ 42 d 1 crew 12 m/s at 744,629 launch 11.7 m/s at 744.0,628.0 beside,beside,beside,beside me 100 rio 100 hull 0.89 | 0.98 1.00 Lamp: Hold still in the light.
+ 44 d 1 crew 12 m/s at 745,605 launch 12.2 m/s at 744.6,604.7 ram,ram,ram,ram me 100 rio 100 hull 0.89 | 0.98 1.00 Skipper: Into the side.
+ok launch.strike: level for 20 s at up to 12 m/s, hold,chase,beside,ram, hull against hull with up to 2040 Ns, 1 pucks, hull of the crew 0.89, of the launch 0.98 [6 s]
+  0 d 59 crew 1 m/s at 733,799 launch 0.0 m/s at 735.0,740.0 hold,hold,hold,hold me 100 rio 100 hull 1.00 | 1.00 1.00 
+  2 d 57 crew 0 m/s at 733,798 launch 2.9 m/s at 735.1,741.7 hunt,hunt,hunt,hunt me 100 rio 100 hull 1.00 | 1.00 1.00 
+  4 d 45 crew 1 m/s at 733,798 launch 8.7 m/s at 735.6,753.2 ram,ram,ram,ram me 100 rio 100 hull 1.00 | 1.00 1.00 
+  6 d 22 crew 0 m/s at 732,797 launch 12.3 m/s at 734.4,774.9 ram,ram,ram,ram me 100 rio 100 hull 1.00 | 1.00 1.00 
+  8 d 5 crew 5 m/s at 731,798 launch 6.9 m/s at 733.1,792.6 hunt,hunt,hunt,hunt me 100 rio 100 hull 0.92 | 0.96 1.00 
+  8 d 4 crew 3 m/s at 731,799 launch 5.8 m/s at 733.2,795.7 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 10 d 3 crew 3 m/s at 731,805 launch 3.7 m/s at 734.0,805.5 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 12 d 4 crew 2 m/s at 730,809 launch 3.4 m/s at 733.6,811.9 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 14 d 11 crew 2 m/s at 729,813 launch 4.5 m/s at 737.7,818.7 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 16 d 16 crew 2 m/s at 729,816 launch 3.9 m/s at 744.0,822.5 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 18 d 25 crew 1 m/s at 728,819 launch 4.7 m/s at 752.7,822.4 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 20 d 33 crew 1 m/s at 727,820 launch 2.9 m/s at 760.8,820.4 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 22 d 38 crew 1 m/s at 727,822 launch 2.5 m/s at 765.2,818.7 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 24 d 45 crew 1 m/s at 726,824 launch 3.2 m/s at 770.9,818.5 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 26 d 52 crew 1 m/s at 725,825 launch 3.6 m/s at 777.1,822.4 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 28 d 56 crew 1 m/s at 725,827 launch 4.8 m/s at 780.6,829.9 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 30 d 57 crew 1 m/s at 724,828 launch 4.7 m/s at 780.1,839.0 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 32 d 56 crew 1 m/s at 723,829 launch 4.7 m/s at 776.3,847.5 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+ 34 d 54 crew 1 m/s at 722,831 launch 4.8 m/s at 770.8,854.9 search,search,search,search me 100 rio 100 hull 0.92 | 0.96 1.00 
+  0 d 60 crew 1 m/s at 736,800 launch 0.0 m/s at 735.0,740.0 hold,hold,hold,hold me 100 rio 100 hull 1.00 | 1.00 1.00 
+  1 d 60 crew 0 m/s at 736,800 launch 0.5 m/s at 734.7,739.9 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: I see their wake.
+  3 d 55 crew 1 m/s at 735,800 launch 5.3 m/s at 734.5,744.6 ram,ram,ram,ram me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: I see their wake.
+  5 d 38 crew 1 m/s at 736,799 launch 11.2 m/s at 734.6,761.0 ram,ram,ram,ram me 100 rio 100 hull 1.00 | 1.00 1.00 Lamp: Lamp on them.
+  7 d 14 crew 1 m/s at 735,799 launch 11.7 m/s at 735.8,785.6 ram,ram,ram,ram me 100 rio 100 hull 1.00 | 1.00 1.00 Lamp: Lamp on them.
+ok launch.ram: an empty boat is hit after 6 s and thrown to 5.0 m/s, hull 0.92, the launch 0.96, then left alone, one with the crew in it after 7 s [8 s]
+  0 d 28 crew 0 m/s at 682,120 launch 0.0 m/s at 687.1,147.0 hold,hold,hold,hold me 100 rio 100 hull 1.00 | 1.00 1.00 
+  2 d 30 crew 5 m/s at 683,115 launch 2.8 m/s at 686.5,145.4 beside,beside,beside,beside me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Slow now. Hands ready.
+  4 d 36 crew 11 m/s at 683,99 launch 8.0 m/s at 686.0,134.8 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Slow now. Hands ready.
+  6 d 41 crew 15 m/s at 684,72 launch 12.3 m/s at 685.0,113.7 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Slow now. Hands ready.
+  8 d 47 crew 17 m/s at 685,40 launch 15.4 m/s at 682.5,86.2 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Slow now. Hands ready.
+ 10 d 49 crew 18 m/s at 684,5 launch 16.9 m/s at 679.4,53.7 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Slow now. Hands ready.
+ 12 d 48 crew 15 m/s at 682,-28 launch 17.8 m/s at 675.6,19.2 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Slow now. Hands ready.
+ 14 d 39 crew 11 m/s at 682,-53 launch 15.9 m/s at 672.8,-15.6 chase,chase,chase,chase me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Slow now. Hands ready.
+ 16 d 32 crew 7 m/s at 681,-72 launch 10.9 m/s at 671.1,-42.2 beside,beside,beside,beside me 100 rio 100 hull 1.00 | 1.00 1.00 Skipper: Slow now. Hands ready.
+ 18 d 23 crew 3 m/s at 683,-80 launch 7.3 m/s at 670.2,-60.4 board,board,board,board me 100 rio 100 hull 0.51 | 1.00 1.00 Lamp: Look here.
+ 20 d 19 crew 2 m/s at 683,-84 launch 0.4 m/s at 669.1,-70.9 board,board,board,board me 100 rio 100 hull 0.51 | 0.28 0.70 Lamp: Look here.
+ 22 d 23 crew 2 m/s at 684,-88 launch 0.6 m/s at 669.7,-70.1 board,board,board,board me 100 rio 100 hull 0.51 | 0.28 0.70 Lamp: Look here.
+ 24 d 24 crew 1 m/s at 684,-89 launch 0.4 m/s at 670.4,-69.5 board,board,board,board me 100 rio 100 hull 0.51 | 0.28 0.70 Lamp: Look here.
+ 26 d 23 crew 0 m/s at 683,-89 launch 0.7 m/s at 670.4,-69.1 board,board,board,board me 100 rio 100 hull 0.51 | 0.28 0.70 Lamp: Look here.
+ 28 d 23 crew 2 m/s at 681,-88 launch 1.2 m/s at 670.4,-68.2 board,board,board,board me 100 rio 100 hull 0.51 | 0.28 0.70 Lamp: Look here.
+ 30 d 25 crew 3 m/s at 678,-91 launch 0.5 m/s at 671.2,-66.8 board,board,board,board me 100 rio 100 hull 0.51 | 0.28 0.70 Lamp: Look here.
+ 32 d 28 crew 3 m/s at 679,-97 launch 3.7 m/s at 669.0,-70.0 board,board,board,board me 100 rio 100 hull 0.51 | 0.28 0.70 Lamp: Look here.
+ 34 d 32 crew 3 m/s at 681,-102 launch 0.6 m/s at 666.6,-74.0 board,board,board,board me 100 rio 100 hull 0.51 | 0.17 0.70 Lamp: Look here.
+ 36 d 38 crew 3 m/s at 682,-108 launch 0.5 m/s at 665.6,-74.2 chase,chase,chase,chase me 100 rio 100 hull 0.51 | 0.17 0.70 Skipper: I see their wake.
+ 38 d 45 crew 3 m/s at 683,-115 launch 0.9 m/s at 665.2,-73.1 chase,chase,chase,chase me 100 rio 100 hull 0.51 | 0.17 0.70 Skipper: I see their wake.
+ 40 d 53 crew 3 m/s at 683,-121 launch 1.0 m/s at 665.8,-71.2 chase,chase,chase,chase me 100 rio 100 hull 0.51 | 0.17 0.70 Skipper: I see their wake.
+ 42 d 60 crew 3 m/s at 683,-127 launch 0.8 m/s at 666.7,-69.2 chase,chase,chase,chase me 100 rio 100 hull 0.51 | 0.17 0.70 Skipper: I see their wake.
+ 44 d 64 crew 3 m/s at 683,-133 launch 3.7 m/s at 665.2,-71.9 chase,chase,chase,chase me 100 rio 100 hull 0.51 | 0.17 0.70 Skipper: I see their wake.
+ 46 d 62 crew 3 m/s at 683,-140 launch 3.0 m/s at 665.7,-79.7 chase,chase,chase,chase me 100 rio 100 hull 0.51 | 0.17 0.70 Skipper: I see their wake.
+ 48 d 63 crew 3 m/s at 683,-146 launch 3.1 m/s at 666.5,-84.9 chase,chase,chase,chase me 100 rio 100 hull 0.51 | 0.16 0.70 Skipper: I see their wake.
+ 50 d 62 crew 3 m/s at 683,-152 launch 5.1 m/s at 672.0,-91.1 chase,chase,chase,chase me 100 rio 100 hull 0.51 | 0.16 0.70 Skipper: I see their wake.
+ 52 d 64 crew 3 m/s at 683,-158 launch 4.5 m/s at 681.4,-94.6 chase,chase,chase,chase me 100 rio 100 hull 0.51 | 0.16 0.70 Skipper: I see their wake.
+ 54 d 66 crew 3 m/s at 683,-164 launch 5.8 m/s at 690.4,-98.7 chase,chase,chase,chase me 100 rio 100 hull 0.51 | 0.16 0.70 Skipper: I see their wake.
+FAILED launch.under: the launch does not wreck itself, hull 0.16
+AssertionError [ERR_ASSERTION]: the launch does not wreck itself, hull 0.16
+    at Object.launch.under (/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lanes/first-visit/tests/rivals.check.ts:341:112)
+    at async <anonymous> (/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lanes/first-visit/tests/rivals.check.ts:817:33) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+rivals: FAILED in launch.strike,launch.ram,launch.under

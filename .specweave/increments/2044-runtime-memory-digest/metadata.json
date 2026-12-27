@@ -1,0 +1,19 @@
+{
+  "id": "2044-runtime-memory-digest",
+  "uuid": "8a0a45c4-35c5-4653-8868-9ebb0beb8239",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-25T18:37:29.702Z",
+  "updated": "2026-12-25T21:48:07.917Z",
+  "lastActivity": "2026-12-25T21:48:07.917Z",
+  "title": "10x win hunt in the runtime",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-25T21:48:07.915Z",
+  "approvedAt": "2026-12-25T21:48:07.917Z"
+}

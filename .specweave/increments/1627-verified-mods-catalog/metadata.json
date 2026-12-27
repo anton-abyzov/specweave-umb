@@ -5,10 +5,14 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T14:25:56.133Z",
-  "updated": "2026-12-18T14:45:59.769Z",
-  "lastActivity": "2026-12-18T14:45:59.769Z",
+  "updated": "2026-12-27T07:23:03.466Z",
+  "lastActivity": "2026-12-27T07:23:03.466Z",
   "title": "Verified Mods catalog on verified-skill.com with starter mods",
   "project": "specweave-umb",
   "parent": "1626-mods-chat-to-panel",
-  "externalLinks": {}
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode",
+    "repositories/anton-abyzov/vskill-platform"
+  ]
 }

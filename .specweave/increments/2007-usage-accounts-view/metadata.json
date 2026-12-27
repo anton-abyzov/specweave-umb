@@ -1,12 +1,19 @@
 {
   "id": "2007-usage-accounts-view",
   "uuid": "0f3bc491-9abb-4e34-a3ad-44d91a6ed3cf",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T03:47:10.462Z",
-  "updated": "2026-12-24T03:47:10.462Z",
-  "lastActivity": "2026-12-24T03:47:10.462Z",
+  "updated": "2026-12-25T08:13:18.279Z",
+  "lastActivity": "2026-12-25T08:13:18.279Z",
   "title": "Usage Accounts: every provider account across all machines in one view",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-25T08:13:18.274Z",
+  "approvedAt": "2026-12-25T08:13:18.279Z"
 }

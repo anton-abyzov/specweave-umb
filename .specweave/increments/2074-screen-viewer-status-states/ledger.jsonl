@@ -1,0 +1,16 @@
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:01.927Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:01.928Z","note":"session 0c7aa9a5-992e-46f1-850d-2faee69d735b","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:01.929Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:01.930Z","evidence":"Fixture scenes in c8829c82a; 47 before screenshots in reports/before\nHEAD fd69166527","link":"https://github.com/anton-abyzov/persi/pull/2116","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:03.400Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:03.401Z","evidence":"7b42e2551, 988c968cd: ScreenViewerNotice.tsx, screenViewerTone.logic.ts; tone and guard tests pass (688 tests)\nHEAD fd69166527","link":"https://github.com/anton-abyzov/persi/pull/2116","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:04.882Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:04.883Z","evidence":"7b42e2551..bdd8b5f8c: header badge, no header button when over, focus to notice, claim states; ScreenViewerNotice.test.tsx 4 tests pass\nHEAD fd69166527","link":"https://github.com/anton-abyzov/persi/pull/2116","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:06.292Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:06.293Z","evidence":"verify-states.mjs and verify.mjs pass headless; typecheck, build, fmt pass; reports/verification.md, 61 after screenshots\nHEAD fd69166527","link":"https://github.com/anton-abyzov/persi/pull/2116","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-27T05:56:44.546Z","note":"review by gemini-4-neon (google) at bdd8b5f8c0e5: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-05","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-27T06:06:39.887Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-27T06:06:39.888Z","evidence":"Review verdict ship (gemini-4-neon), findings fixed in e3c444720; PR 2116 merged as 493efd6e5, 31 checks green\nHEAD fd69166527","link":"https://github.com/anton-abyzov/persi/pull/2116","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-27T07:21:43.243Z","note":"review by gemini-4-neon (google) at 8151b210177f: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-27T07:22:33.291Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-27T07:22:33.294Z","status":"completed","model":"claude-fable-5-2[1m]"}

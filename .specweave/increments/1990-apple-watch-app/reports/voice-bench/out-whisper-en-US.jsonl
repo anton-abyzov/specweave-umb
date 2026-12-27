@@ -1,0 +1,36 @@
+{"file": "en-US-00-clean.wav", "text": "Ask Percy what is running right now.", "error": "", "seconds": 15.17399287223816}
+{"file": "en-US-00-snr10.wav", "text": "Ask Percy what is running right now.", "error": "", "seconds": 0.6382021903991699}
+{"file": "en-US-00-snr3.wav", "text": "Ask Percy what is running right now.", "error": "", "seconds": 0.8310580253601074}
+{"file": "en-US-01-clean.wav", "text": "Tell the coordinator to open a pull request for the watch branch.", "error": "", "seconds": 0.8355638980865479}
+{"file": "en-US-01-snr10.wav", "text": "Tell the coordinator to open a full request for the watch branch.", "error": "", "seconds": 0.8146910667419434}
+{"file": "en-US-01-snr3.wav", "text": "Tell the coordinator to open a full request for the watch branch.", "error": "", "seconds": 0.9270501136779785}
+{"file": "en-US-02-clean.wav", "text": "Start a new increment in specWave for the login bug.", "error": "", "seconds": 0.851146936416626}
+{"file": "en-US-02-snr10.wav", "text": "Let's start a new increment in specweed for the login bug.", "error": "", "seconds": 0.7625949382781982}
+{"file": "en-US-02-snr3.wav", "text": "Let's start a new increment in spec lead for the log in bug.", "error": "", "seconds": 0.726923942565918}
+{"file": "en-US-03-clean.wav", "text": "Ask spec with code to hand off this thread to the other machine.", "error": "", "seconds": 0.9031407833099365}
+{"file": "en-US-03-snr10.wav", "text": "Ask spec with coach a hand off this thread to the other machine.", "error": "", "seconds": 0.6884229183197021}
+{"file": "en-US-03-snr3.wav", "text": "Ask spec with coach a hand off the stretch of the other machine.", "error": "", "seconds": 0.7139661312103271}
+{"file": "en-US-04-clean.wav", "text": "Run the tests in the work tree and tell me what failed.", "error": "", "seconds": 0.771247148513794}
+{"file": "en-US-04-snr10.wav", "text": "Run the tests in the work tree and tell me what failed.", "error": "", "seconds": 0.707658052444458}
+{"file": "en-US-04-snr3.wav", "text": "Run the tests in the work tree and tell me what failed.", "error": "", "seconds": 0.6559789180755615}
+{"file": "en-US-05-clean.wav", "text": "Approve the command and publish the next tag.", "error": "", "seconds": 0.6651058197021484}
+{"file": "en-US-05-snr10.wav", "text": "Approve the command and publish the next tag.", "error": "", "seconds": 0.6707379817962646}
+{"file": "en-US-05-snr3.wav", "text": "Approve the command and publish the next tab.", "error": "", "seconds": 0.7320899963378906}
+{"file": "en-US-06-clean.wav", "text": "Ask Codex to review the diff before we merge.", "error": "", "seconds": 0.8043160438537598}
+{"file": "en-US-06-snr10.wav", "text": "Ask Codex to review the dip before we merge.", "error": "", "seconds": 0.8630719184875488}
+{"file": "en-US-06-snr3.wav", "text": "Ask Codex to review the dip before we merge.", "error": "", "seconds": 0.690281867980957}
+{"file": "en-US-07-clean.wav", "text": "Switch this thread to Claude code and continue.", "error": "", "seconds": 0.7219769954681396}
+{"file": "en-US-07-snr10.wav", "text": "Switch this thread to clock code and continue.", "error": "", "seconds": 0.6822168827056885}
+{"file": "en-US-07-snr3.wav", "text": "Switch the spreadsheet to clock code and continue.", "error": "", "seconds": 0.7319841384887695}
+{"file": "en-US-08-clean.wav", "text": "Install the skill plugin and refresh the marketplace.", "error": "", "seconds": 0.6625001430511475}
+{"file": "en-US-08-snr10.wav", "text": "Install the skill clock in and refresh the marketplace.", "error": "", "seconds": 0.6586141586303711}
+{"file": "en-US-08-snr3.wav", "text": "Install the skill clock in and refresh the marketplace.", "error": "", "seconds": 0.6513609886169434}
+{"file": "en-US-09-clean.wav", "text": "Check GitHub for failing checks on the main branch.", "error": "", "seconds": 0.6801631450653076}
+{"file": "en-US-09-snr10.wav", "text": "Check GitHub for failing checks on the main branch.", "error": "", "seconds": 0.6947259902954102}
+{"file": "en-US-09-snr3.wav", "text": "Check gift hub for failing checks on the main branch.", "error": "", "seconds": 0.6591742038726807}
+{"file": "en-US-10-clean.wav", "text": "Tell Percy to move my meeting with Stuart to Friday afternoon.", "error": "", "seconds": 0.6870031356811523}
+{"file": "en-US-10-snr10.wav", "text": "Tell Percy to move my meeting with Stuart to Friday afternoon.", "error": "", "seconds": 0.7427880764007568}
+{"file": "en-US-10-snr3.wav", "text": "Tell Percy to move my meeting with Stuart to Friday afternoon.", "error": "", "seconds": 0.7494659423828125}
+{"file": "en-US-11-clean.wav", "text": "Stop the release and roll back the last deploy.", "error": "", "seconds": 0.7465031147003174}
+{"file": "en-US-11-snr10.wav", "text": "Stop the release and roll back the last deploy.", "error": "", "seconds": 0.7690351009368896}
+{"file": "en-US-11-snr3.wav", "text": "Let's stop the release and roll back the last default.", "error": "", "seconds": 0.6807801723480225}

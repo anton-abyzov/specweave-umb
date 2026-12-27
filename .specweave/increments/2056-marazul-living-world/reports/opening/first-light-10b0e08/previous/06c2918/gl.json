@@ -1,0 +1,16 @@
+[
+  {
+    "check": "samplers",
+    "revision": "06c29189dfae15471c3b5ed145c306dffe0f8c34",
+    "exit": 0,
+    "start": 1798252790467,
+    "end": 1798252865500,
+    "samples": 297,
+    "median_pct": 56.4,
+    "peak_pct": 83.2,
+    "load1": 9.5,
+    "log": "samplers.log",
+    "source": "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/06c29189dfae15471c3b5ed145c306dffe0f8c34-gl/samplers.log",
+    "sha256": "01d0c9c2c3119f4bb1412190f2461d4a9ae774ce5253935ed5d122cd2c5a19b3"
+  }
+]

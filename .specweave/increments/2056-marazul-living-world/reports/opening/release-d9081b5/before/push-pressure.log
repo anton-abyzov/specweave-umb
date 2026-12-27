@@ -1,0 +1,23 @@
+  planter: 0 spots beside a way, 0 picked
+  bed: 0 spots beside a way, 0 picked
+  quay: 0 spots beside a way, 0 picked
+  beach: 0 spots beside a way, 0 picked
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 4
+
+    at Object.pressure (/Users/anton/.specwithcode/verify/game/tests/push.check.ts:513:10)
+    at async <anonymous> (/Users/anton/.specwithcode/verify/game/tests/push.check.ts:559:111) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 4,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.20.0

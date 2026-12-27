@@ -10,12 +10,12 @@ Offer a direct Claude planner in the Mac setup and settings. Keep the existing l
 
 ## Acceptance Criteria
 
-- [ ] AC-01: The comparison identifies the upstream revision, license, planner, credential source, model choice, action feedback and supported authentication contract.
-- [ ] AC-02: A user can select an available image-capable Claude model in onboarding and settings, see where requests go and who bills them, save it and see the active choice after reopening.
-- [ ] AC-03: Only explicit Anthropic API credentials reach the official endpoint. Switching provider or model, losing access or invalidating consent cannot disclose screenshots to a new recipient or silently fall back.
-- [ ] AC-04: A screen and request produce a bounded Claude response. Only valid commands reach existing action checks. A subsequent step sees the action result. Stop, malformed replies, truncation and refusal remain safe.
-- [ ] AC-05: The setup and runtime show useful recovery for authentication, unsupported models, service overload, rate and spending limits. Costs respect the existing session guard, including any separately selected check.
-- [ ] AC-06: Existing providers still work. A controlled two-step run proves request, result and completion. A real authenticated run and real Mac interaction are identified separately when authorized.
+- [x] AC-01: The comparison identifies the upstream revision, license, planner, credential source, model choice, action feedback and supported authentication contract.
+- [x] AC-02: A user can select an available image-capable Claude model in onboarding and settings, see where requests go and who bills them, save it and see the active choice after reopening.
+- [x] AC-03: Only explicit Anthropic API credentials reach the official endpoint. Switching provider or model, losing access or invalidating consent cannot disclose screenshots to a new recipient or silently fall back.
+- [x] AC-04: A screen and request produce a bounded Claude response. Only valid commands reach existing action checks. A subsequent step sees the action result. Stop, malformed replies, truncation and refusal remain safe.
+- [x] AC-05: The setup and runtime show useful recovery for authentication, unsupported models, service overload, rate and spending limits. Costs respect the existing session guard, including any separately selected check.
+- [x] AC-06: Existing providers still work. A controlled two-step run proves request, result and completion. A real authenticated run and real Mac interaction are identified separately when authorized.
 
 ## Approach
 

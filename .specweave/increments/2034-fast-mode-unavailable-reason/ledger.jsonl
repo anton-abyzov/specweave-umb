@@ -1,0 +1,12 @@
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-25T04:58:26.589Z","note":"review by gemini-4-neon (google) at 3c0b60eeafeb: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-25T05:00:50.976Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-25T05:00:50.978Z","note":"session 0b00c770-a398-427c-b1a5-8e18af86061b","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T05:00:50.979Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T05:00:50.979Z","evidence":"persi 3c0b60eea; vp test run claudeFastMode.test.ts ClaudeNativeModels.test.ts ClaudeModelCatalog.test.ts passed in the checks copy\nHEAD 8fb6c30ff9","line":"Helper names the models with Fast; text names usage credits","link":"https://github.com/anton-abyzov/persi/pull/2042","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T05:00:52.562Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T05:00:52.563Z","evidence":"persi 3c0b60eea; vp test run ClaudeFastAvailability.test.tsx TraitsPicker.test.ts i18n.test.ts: 444 passed in the checks copy\nHEAD 8fb6c30ff9","line":"Disabled Fast section in the options menu","link":"https://github.com/anton-abyzov/persi/pull/2042","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T05:00:54.089Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T05:00:54.090Z","evidence":"verify.mjs ok: 6 screenshots in reports/; Opus 5.6 and Sonnet 5.6 show the note, Opus 5.5 shows the switch, a forced click saved nothing\nHEAD 8fb6c30ff9","line":"Headless screenshots of the menu","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-25T05:33:37.278Z","note":"review by gemini-4-neon (google) at bbae86332b50: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-25T05:34:01.447Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-25T05:34:01.449Z","status":"completed","model":"claude-fable-5-2[1m]"}

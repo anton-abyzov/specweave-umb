@@ -1,0 +1,8 @@
+{"t":"*","e":"status","by":"codex@anton-m5max-proled","at":"2026-12-26T22:40:19.162Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@anton-m5max-proled","at":"2026-12-26T22:40:19.165Z","note":"session 01a2b480-0d9a-7c80-afc1-55354879265d"}
+{"t":"T-01","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-26T22:40:19.166Z","line":"Checking machine requirements before launching workers"}
+{"t":"T-02","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-26T22:46:15.681Z","line":"Checking destination support on handoffs and routine runs"}
+{"t":"T-01","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-26T22:46:53.501Z","evidence":"f633720d6, 170 focused tests passed and the original launch request passed a separate handler replay\nHEAD c41d54ece","line":"Checked program and OS fit before launch and preserved needs on new threads"}
+{"t":"T-02","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-26T22:52:24.165Z","evidence":"301eacd20f, 141 focused tests passed. Type diagnostics tracked in T-03.\nHEAD c41d54ece","line":"Verified refusal before lease transfer and guard dispatch."}
+{"t":"T-03","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-26T22:52:26.832Z"}
+{"t":"T-03","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-26T22:57:03.738Z","evidence":"683e529d6e, 119 routing tests plus original omitted-needs request replay, server build passed. Same 39 type diagnostics as 10fd608d56.\nHEAD c41d54ece","line":"Checked new and old peers, program phrasing, timeouts, clock skew, and the original launch."}

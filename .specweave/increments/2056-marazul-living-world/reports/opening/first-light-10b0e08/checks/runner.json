@@ -1,0 +1,9 @@
+{
+  "modified": 1798253871478,
+  "overlap": [
+    "rivals"
+  ],
+  "revision": "10b0e0806d239ad925d7ed0eca3b7534af9b47b1",
+  "rerunDigest": "2bd55d0bfca065895a083df6f3385d124f3eed8d3b4fee0807e8a5e0fa3b4d01",
+  "error": "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/run.sh: line 33: syntax error near unexpected token `then'"
+}

@@ -4,3 +4,14 @@
 {"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-08T17:21:59.653Z","note":"session 3248e352-d8b9-40ee-8ecd-651df056a90e","model":"claude-opus-5-5[1m]"}
 {"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-08T17:21:59.654Z","model":"claude-opus-5-5[1m]"}
 {"t":"*","e":"note","by":"cli@Anton-M5MAX-PROLED.local","at":"2026-12-24T04:24:26.984Z","note":"renumbered from 1715-full-access-computer-chrome to 2011-full-access-computer-chrome"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-24T05:05:09.416Z","note":"review by claude-opus-5-6 (claude) at d1d0c6ebede6: fix first · reports/reviews/review-claude-opus-5-6-1.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-24T05:25:00.306Z","note":"review by claude-opus-5-6 (claude) at f0d6133510ba: fix first · reports/reviews/review-claude-opus-5-6-2.md","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"gemini@anton-m5max-proled","at":"2026-12-24T06:12:14.258Z"}
+{"t":"T-01","e":"done","by":"gemini@anton-m5max-proled","at":"2026-12-24T06:12:14.261Z","evidence":"PR #1978 commit 55a6902cf959: all 24 CI checks green (typecheck, server 1/2/3, web 1/2, packages 1/2/3, Google, Slack, desktop); reports/T-01-provider-trace.md\nHEAD b9abacc78","link":"https://github.com/anton-abyzov/persi/pull/1978"}
+{"t":"T-02","e":"claim","by":"gemini@anton-m5max-proled","at":"2026-12-24T06:12:31.362Z"}
+{"t":"T-02","e":"done","by":"gemini@anton-m5max-proled","at":"2026-12-24T06:12:31.397Z","evidence":"PR #1978 commit 55a6902cf959: web 1/2, web 2/2, typecheck, ComposerToolReadiness.dom.test.tsx and toolReadiness.logic.test.ts green; reports/T-02-readiness.md\nHEAD b9abacc78","link":"https://github.com/anton-abyzov/persi/pull/1978"}
+{"t":"T-03","e":"claim","by":"gemini@anton-m5max-proled","at":"2026-12-24T06:12:49.592Z"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T06:37:56.392Z","note":"review by claude-opus-5-6 (claude) at 55a6902cf959: ship · reports/reviews/review-claude-opus-5-6-3.md"}
+{"t":"T-03","e":"done","by":"gemini@anton-m5max-proled","at":"2026-12-24T06:42:37.700Z","evidence":"PR #1978 squash-merged into main (97232491c29ad7b4b90c025497ad3e7b502fd647) with 24/24 CI checks green on 55a6902cf959, specweave verify PASS, and Round 3 cross-family review by claude-opus-5-6 Verdict: ship (reports/reviews/review-claude-opus-5-6-3.md); reports/T-03-verification-and-review.md\nHEAD b9abacc78","link":"https://github.com/anton-abyzov/persi/pull/1978"}
+{"t":"*","e":"status","by":"gemini@anton-m5max-proled","at":"2026-12-24T06:42:47.008Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"gemini@anton-m5max-proled","at":"2026-12-24T06:42:47.012Z","status":"completed"}

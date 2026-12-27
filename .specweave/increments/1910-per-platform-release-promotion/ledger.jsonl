@@ -9,3 +9,9 @@
 {"t":"T-03","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T18:58:59.657Z","evidence":"Merged persi#1754 (52f66e8174); release-train.yml, release-windows-linux.yml, release-macos.yml YAML OK\nHEAD 05e20ebd8"}
 {"t":"T-04","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T18:59:02.874Z"}
 {"t":"T-04","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T18:59:02.876Z","evidence":"Merged persi-site#47 (90ee8f66fe); deployed to persi.dev (HTTP 302 to v1.3.0 assets for /download/*)\nHEAD 05e20ebd8"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T23:01:47.864Z","note":"review by gpt-6.3-astra (openai) at 851ec4ef3256: fix first · reports/reviews/review-gpt-6.3-astra-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-18T00:01:13.146Z","note":"review by gpt-6.3-astra (openai) at 98c679e7a11b: fix first · reports/reviews/review-gpt-6.3-astra-2.md"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-18T05:23:46.426Z","note":"review by claude-opus-5-5 (claude) at 9ec9d5945b41: fix first · reports/reviews/review-claude-opus-5-5-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-24T15:44:19.532Z","note":"review by gpt-6.3-astra (openai) at c559a06810: ship · reports/reviews/review-gpt-6.3-astra-3.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-24T15:44:20.490Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-24T15:44:20.492Z","status":"completed","model":"claude-opus-5-5[1m]"}

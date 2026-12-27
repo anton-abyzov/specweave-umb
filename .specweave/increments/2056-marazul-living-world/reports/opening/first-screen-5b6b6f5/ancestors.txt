@@ -1,0 +1,5 @@
+b750f7d1675ca2c3b07492fdee32a06e5874f057 2038: supply velocity in the bank door tests and check an abandoned approach
+d9081b56961c8c06b2d94bef437dcf9a7508bac2 2056: slow before pilings, part at van doors and rescue after losing sight of the crew
+b5f3c54d3009ec44b31f3c137f967897987ca498 2038: the lamp grid is sized for the largest picture once, so a sharper picture no longer rebuilds every shader
+247a9d74579f2086ac9b5ff8c36f4985b290fb8b 2038: shaders for things that turn up later are built in the background and rehearsed behind the loading screen, so the film no longer stands still
+09b9a7244f4ca8ba93370635096735719dadcb2d 2038: pictures are lent to the graphics card and let go once it has them, about 1.1 GB less held by the page

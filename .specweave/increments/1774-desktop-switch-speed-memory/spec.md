@@ -34,7 +34,7 @@ Out:
 - [x] AC-01: Headless M5-scale baseline and post-fix measurements are recorded under `.specweave/increments/1774-desktop-switch-speed-memory/reports/`, capturing window-switch (after >= 30s hide), project-switch, and thread-switch timings (broken down by server subscribe, decode, and render) plus byte-ranked V8 heap and Blink/RSS/physical memory metrics.
 - [x] AC-02: Returning to a desktop window hidden/occluded for >= 30s probes live connections without resubscribing healthy shell or thread streams or flashing "Syncing...", while a dead socket probe failure still triggers reconnect and resubscription and OS sleep/wake (`systemResumes`) remains intact.
 - [x] AC-03: Server `LegacyV1ThreadImporter.ensureTranscript` skips SQLite lookups for already-checked native v2 threads while preserving invalidation if legacy imports run and bounding cache size.
-- [ ] AC-04: Renderer memory (V8 JS heap and Electron renderer workingSet/physical footprint on the identical scripted M5-scale workload) is reduced by at least 3x compared to the baseline, backed by unit tests for every retention cap, deduplication, and eviction path.
+- [ ] AC-04: Renderer memory is reduced by the shipped gains accepted by the owner on December 27, 2026 (the original 3x target was missed on app heap and peak physical footprint): offline combined `#1627 + #1650` vs December 10, 2026 `099df1757` cut final Renderer RSS 3.02x (`1,455.1 MB -> 481.6 MB`), final post-GC V8 JS heap 1.45x (`124.6 MB -> 86.2 MB`; pre-GC 12-thread V8 heap 2.53x, `233.1 MB -> 92.0 MB`), and final peak physical footprint 2.03x (`837.8 MB -> 412.0 MB`); on the December 12, 2026 dataset, `?compact=1` vs `?compact=0` cut HTTP `/api/orchestration/shell` wire size 4.19x (`8.02 MB -> 1.92 MB`) and combined `#1627 + #1650` vs December 12 `main` (`4e733da1c`) cut retained V8 thread shells 4.48x (`3,429 -> 765`); live M5 `1.1.81` candidate `53a86c6cb` (PR `#1524` + `#1604`, pre-`#1650`) vs `v1.1.71` cut V8 dirty heap 1.11x (`2.00 GiB -> 1.80 GiB`), physical footprint 1.15x (`2.30 GiB -> 2.00 GiB`, peak `3.30 GiB -> 2.90 GiB` / 1.14x), and PartitionAlloc resident 3.74x as reported (`2.00 GiB -> 535.0 MB`) with 0 crashes; backed by unit tests for retention caps, deduplication, eviction, and shell compaction.
 - [x] AC-05: Switching between chats and projects is measurably faster without cross-thread state leakage (drafts, in-flight sends, dialogs, scroll position) and passes all targeted unit tests and full repo checks via `specweave-studio checks run`.
 - [x] AC-06: PR is reviewed by Claude Opus 5.5 (`claude-opus-5-5`), verified blockers are resolved, required CI is green, PR is merged into `main`, and an urgent release is requested via `scripts/release/request-release.sh`.
 
@@ -55,7 +55,7 @@ Out:
 ## Decisions
 
 ### Asked
-- none
+- D-03 AC-04, December 27, 2026: On a decision card in the M5 board review thread, Anton chose "Accept the shipped gains and close" for increment `1774-desktop-switch-speed-memory`, accepting closure without hitting the original 3x target on app heap and peak physical footprint. Offline combined `#1627 + #1650` vs December 10, 2026 `099df1757` achieved 3.02x lower final Renderer RSS (`1,455.1 MB -> 481.6 MB`), 1.45x lower final post-GC V8 JS heap (`124.6 MB -> 86.2 MB`; 2.53x pre-GC 12-thread `233.1 MB -> 92.0 MB`), and 2.03x lower peak physical footprint (`837.8 MB -> 412.0 MB`); live M5 `1.1.81` (`53a86c6cb`, PR `#1524` + `#1604`) vs `v1.1.71` achieved 1.11x lower V8 dirty heap (`2.00 GiB -> 1.80 GiB`), 1.15x lower physical footprint (`2.30 GiB -> 2.00 GiB`), and 3.74x lower PartitionAlloc resident (`2.00 GiB -> 535.0 MB`).
 
 ### Defaulted (change any before sw-do)
 - D-01: On desktop occlusion hide -> show (>= 30s), probe live sessions and check routes without resubscribing healthy streams (reversible; safer than plain `retry-hint` because dead sockets still fail probe and reconnect).
@@ -63,6 +63,12 @@ Out:
 
 ### Open
 - none
+
+### Follow-ups (non-blocking, from `reports/reviews/review-claude-opus-5-5-4.md`)
+- F-01 `[medium]` `apps/server/src/orchestration-v2/ShellCompaction.ts:359` and `apps/web/src/lib/archivedThreadsState.ts:40`: Settings > Archived always requests `{ compact: true }`, dropping unpinned archived nested subagents from the archived snapshot so the UI cannot unarchive or delete them (rows remain intact in SQLite).
+- F-02 `[medium]` `apps/web/src/studio/useProjectPaneSelection.ts:85`: A pasted `?thread=<subagentId>` link without `threadEnvironment` for an omitted idle nested subagent on another connected machine checks only the URL's machine, gets 404, closes the pane, and shows "No connected machine has it...".
+- F-03 `[low]` `apps/web/src/studio/useProjectPaneSelection.ts:315`: Persistent non-404 hydration failures (5xx, 403, relay failure) leave the pane pending with no toast (same gap in the intermediate-ancestor effect at lines 296-307).
+- F-04 `[low]` `apps/server/src/orchestration-v2/ShellCompaction.ts:654`: Compacted archived live stream omits updates (such as unpin) for rows already known to the client in `knownArchivedParents` (latent; no in-tree client subscribes to `orchestration.subscribeArchivedShell`).
 
 ## Tasks
 

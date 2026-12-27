@@ -1,0 +1,42 @@
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=claude depth=standard repo=repositories/anton-abyzov/specwithcode base=55683de0aa0200b4f44556768d065f175d5f38b6 head=d033082249ed64d35d8a6c6df1e88b92c29851e6 at=2026-12-25T04:39:07.636Z -->
+# Review: 2030-persi-desktop-cpu-5x PR #2037 (Round 2)
+Verdict: fix first · risk: high · 3 files · 1 finding (0 critical, 1 high)
+Reviewer context: new session (gemini-4-neon on Antigravity reviewing Claude Opus 5.6, commit `d033082249ed64d35d8a6c6df1e88b92c29851e6`, diff from round 1 `f7ad1e9e83945db4622c6ba426d9093b2f1497e8`)
+
+## [high] apps/web/vite/scopeFreeCallbacks.ts:122-128 `listVariables` traverses non-binding `Identifier` nodes inside destructuring targets, crashing the build via `checkUses` when a property key or member name shadows a module-level binding
+
+The round 2 fix in `listVariables` (`apps/web/vite/scopeFreeCallbacks.ts:122-128`) walks every `Identifier` inside any `Pattern` or TypeScript assignment target and calls `scope.getBinding(node.name)?.reassign(path)`. That visits non-binding, non-referenced identifiers inside the target, including non-computed `ObjectProperty.key` names (`({ status: s } = payload)` and `for ({ name: last } of rows)`), non-computed `MemberExpression.property` names inside array patterns (`[ref.current] = [x]`), and non-computed member properties inside computed pattern keys (`({ [obj.k]: v } = src)`).
+
+Exact sequence that makes it fail:
+
+1. The module defines or imports a top-level binding such as `import { status } from "dep"`, `const name = ...`, or `const current = ...`.
+2. A component declares a prop or local variable with the same name (`export function Test({ status = "local", x = "ok" })`).
+3. A callback inside that component contains a destructuring assignment whose target has a non-binding `Identifier` with that name (for example `({ status: s } = { status: x })`), while not referencing the local variable as a value.
+4. During the first `listVariables(program)` call (`apps/web/vite/scopeFreeCallbacks.ts:43`), `target.traverse({ Identifier })` visits `status` inside `{ status: s }`. Inside the component, `scope.getBinding("status")` resolves to the component's local binding, so `program.scope.bindings.status.constantViolations.length` remains `0` when `usesOfModuleNames(program)` runs (`apps/web/vite/scopeFreeCallbacks.ts:47,261-262`).
+5. `variablesFromAround` (`apps/web/vite/scopeFreeCallbacks.ts:155-170`) does not capture `status` because a non-computed property key or member property is neither a `ReferencedIdentifier` nor returned by `path.getBindingIdentifiers()`. `canMove` moves the callback to module level as `function _cb(x) { ... }` without a `status` parameter.
+6. During the second `listVariables(program)` call (`apps/web/vite/scopeFreeCallbacks.ts:56`), `target.traverse({ Identifier })` visits the same `status` node inside `_cb` at module scope. Now `scope.getBinding("status")` resolves to the module-level binding, adding a `constantViolation` to `program.scope.bindings.status` and raising its count from `0` to `1`.
+7. `checkUses(program, uses)` (`apps/web/vite/scopeFreeCallbacks.ts:57,271-279`) sees `1 !== 0` and aborts the build with `Error: apps/web/vite/scopeFreeCallbacks.ts moved a callback to module level that lost its variable "status".`
+
+Proof by test (executed through Vite + `@rolldown/plugin-babel` + `scopeFreeCallbacksPreset()` in `/tmp/review-2037-r2/attack_r2.mjs`, `/tmp/review-2037-r2/attack_r2_part2.mjs`, and `/tmp/review-2037-r2/attack_r2_part4.mjs`):
+
+- Plain React Compiler JSX handler with no `useCallback` and no TypeScript assertions (`import { status } from "dep"; export function Test({ status = "local", x = "ok" }) { return <div><Button onRun={() => { let s = ""; ({ status: s } = { status: x }); return s; }} /><Button onRun={() => status} /></div>; }`): before `<div><b>ok</b><b>local</b></div>`, after build fails in `compiled` mode with `RolldownError: [BabelError] /fixture.tsx: apps/web/vite/scopeFreeCallbacks.ts moved a callback to module level that lost its variable "status".` (`P4-9`, also `P4-7` and `P3-5b`).
+- `useCallback` with object destructuring assignment `({ status: s } = { status: "done" })` (`P2-2`), `for-of` object destructuring `for ({ name: last } of [{ name: x }]) {}` (`P2-6`), and computed key member property `({ [obj.k]: v } = { a: x })` (`P2-13`): all pass before and crash the build after in both `as-written` and `compiled` modes.
+- `useCallback` with array destructuring into a member expression `[ref.current] = ["updated"]` (`R2-2`): passes before (`<span>updated:local-current</span>`) and crashes the build after in `as-written` mode (and in any component skipped by the React Compiler).
+
+Smallest fix: in `listVariables`, replace `target.traverse({ Identifier: ... })` with a small recursive helper that walks only lvalue positions of `target` (`ObjectPattern` property `value` and `RestElement.argument`, `ArrayPattern` non-null `elements`, `RestElement.argument`, `AssignmentPattern.left`, and unwrapping `isTypeScript()` nodes via `expression`), calling `scope.getBinding(id.node.name)?.reassign(path)` only on `Identifier` targets found under a TypeScript wrapper. That never touches property keys, member property names, computed keys, default value expressions, or type names.
+
+## Checked and found clean
+
+- Focused test suites: `apps/web/vite/scopeFreeCallbacks.test.ts` (4/4 passing), `apps/desktop/src/telemetry/RendererHeapProfile.test.ts` (30/30 passing), `apps/web/src/components/BranchToolbarBranchSelector.test.tsx` (12/12 passing), and `apps/web/src/components/shareBundles/BundleViewer.test.tsx` (19/19 passing in `jsdom`).
+- Round 1 fixes re-verified against all round 1 attack scripts (`attack.mjs`, `attack2.mjs`, `attack3.mjs`, `attack4.mjs`, `attack5.mjs`, `attack_heap.mjs`): TypeScript assertions inside destructuring and `for-of` targets (including write-only callbacks with `a! = 42`, `(a as number) = 42`, and `({ x: (a as number) } = { x: 42 })`), callbacks inside `catch` parameter defaults, parameter defaults and `ClassExpression` headers, private fields (`#field`), circular imports calling hoisted exported functions (including `export default function`), and `Number.POSITIVE_INFINITY` in `RendererHeapProfile.ts`.
+- Directives and exports: `"use client"` directives remain above hoisted `function _cb(...)` declarations; anonymous `export default function () {}` and named `export default function Test()` work in both `as-written` and `compiled` modes, including circular imports.
+- Name clashes: local `const _cb` (referenced and unreferenced), prop `_cb`, block-scoped `_cb`, `catch (_cb)`, nested callback `_cb`, local `enum _cb`, and module-level `export const _cb` all avoid collisions because Babel's `program.scope.generateUid("cb")` emits `_cb2`/`_cb3`.
+- Source maps: Vite builds with `sourcemap: true` (unminified and minified, `as-written` and `compiled`) emit zero `SOURCEMAP_BROKEN` warnings, and VLQ decoding confirms lines inside moved callback bodies map back to their original source lines.
+- Vitest module transform: inspected Vite `client` vs `ssr` transforms and `moduleRunnerTransform` on `BranchToolbarBranchSelector.tsx` (20 `_cb` factories in `client`, 0 in `ssr`) and `BundleViewer.tsx` (1 `_cb` factory, imports inside `_cb` rewritten cleanly to `__vite_ssr_import_*`).
+- Additional JS/TS/React Compiler shapes: callbacks inside destructuring defaults in function bodies (`VariableDeclarator` and `AssignmentExpression`, including forward sibling references and later `var` reassignment), callbacks inside JSX props, nested components, hook return values, `catch` bodies with destructuring, `var` inside `while`/`do-while`/`for-of`/`if`-in-loop, labeled loops with `continue outer`, labeled non-loop blocks with `break`, `try`/`catch` reassignment, and type-only references (`typeof localVar`, local `type`/`interface`/generic `T`, and `import type` shadowed by a local variable) all produced matching results before and after.
+
+## Not checked
+
+- Vitest coverage instrumentation (`--coverage`), because `@vitest/coverage-v8` is not installed in the checkout and installing packages there is disallowed.
+- Full monorepo test suites, lint, and repository-wide TypeScript typecheck (excluded by review rules).
+- Live Electron `webContents.debugger` runtime behavior for `RendererHeapProfile.ts`.
