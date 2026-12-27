@@ -31,7 +31,7 @@ Out: the Persi mark and top-left lockup (1738, 1740), visible text renames (1740
 - [ ] AC-04: Anton sees a designed preview of the direction (html_render) and picks on a decision card; the pick is recorded under Decisions before any restyle code lands.
 - [ ] AC-05: Motion: a status dot settles once when its state changes, a worker card arrives once when the worker starts in the live turn, and a handoff shows its state change, in CSS only (transform and opacity). Nothing animates on mount, on scroll of history, on a reconnect snapshot or when more than 40 rows change at once, and reduced motion shows the final state. A fixture asserts `document.getAnimations()` for each case.
 - [ ] AC-06: The restyle from the picked direction lands as tokens in new CSS files (neutrals, elevation scale, a fixed gold active marker drawn as a bar, duration tokens, sidebar density); user themes keep working; the theme, boot and contrast tests pass with updated pins.
-- [ ] AC-07: If Anton approves an image route, a project can get a generated image from it; with no approval this AC is skipped with the reason recorded.
+- [ ] AC-07: Skipped: D-01 chose generated marks only, no image model.
 - [ ] AC-08: Each PR passes required CI, gets a Review-track review with findings settled, and is merged; the scheduled release ships it.
 
 ## Approach
@@ -54,13 +54,13 @@ Risks: the motif must read at 16 px (verified on screenshots at 16, 18, 28 and 4
 ## Decisions
 
 ### Asked
-- D-01 Design direction, status bar meaning and image route → asked on a decision card after the preview (pending).
+- D-01 (December 27, 2026) Direction → B, Orbit: brand neutrals, three shadow steps, a gold bar on the active row, 32 px rows, motion for state changes, worker start and handover (user). Status bar → restyle the composer footer, no new bar (user). Project images → generated marks only for now, no image model (user).
 ### Defaulted (change any before sw-do)
 - D-02 Keep the seed, monogram and hue of today's badge and add the motif on top → default, so no project changes colour and iOS and mobile stay recognisable.
 - D-03 No new icon kind in Phase 1 → default; a shuffle or style picker needs a capability-gated contract change first.
 - D-04 The Persi mark, lockup and text renames stay with 1738 and 1740 → default.
 ### Open
-- D-01 above.
+- none
 
 ## Tasks
 
