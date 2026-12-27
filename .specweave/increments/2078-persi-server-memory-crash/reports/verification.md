@@ -1,10 +1,10 @@
 # Verification for Persi server memory use
 
-[Pull request 2134](https://github.com/anton-abyzov/persi/pull/2134) is intentionally unmerged. No release or deployment was requested. The test base is `936311364c` and the initial patch is `247c6eb76f`.
+[Pull request 2134](https://github.com/anton-abyzov/persi/pull/2134) is intentionally unmerged. No release or deployment was requested. The test base is `936311364c` and the reviewed patch is `247c6eb76f`.
 
 ## Measured handoff text returned to JavaScript
 
-| Read | Before (bytes) | After (bytes) | Handoff bodies retained after |
+| Read | Before (bytes) | After (bytes) | Handoff data returned after |
 | --- | ---: | ---: | --- |
 | Turn startup | 8,140,023 | 1,703 | Current body and 33 small lookup rows |
 | Control recheck | 8,140,023 | 0 | None |
@@ -27,6 +27,18 @@ node node_modules/vite-plus/bin/vp test run --maxWorkers=1 apps/server/src/orche
 ```
 
 The gated build ran `node apps/server/scripts/cli.ts build`.
+
+## Pull request checks
+
+At 1:32 PM EST on December 27, 2026, GitHub reported 23 successful checks including `PR Gate` and 14 skipped checks on `247c6eb76fa39210a00a7edcd548c7b2f2e2609a`. No check failed or remained pending. The pull request was open and mergeable with automatic merging disabled.
+
+## Independent review
+
+The [independent review](reviews/review-gemini-4-neon-1.md) returned a ship verdict on the exact PR head. The only finding was low priority. The committed tests cover startup, canonical data, wire snapshots and receipt reads. A follow-up could add direct service tests for a change of native session, the fresh-branch guard and retry or compact selection. The scratch comparison covers selection and receipt eligibility, and the service guard was checked against the code.
+
+The review also noted that a changed native session may cause two targeted reads and that the window path selects the wire projection implicitly. Neither restores an unconditional read of past handoff bodies. No change was made to the reviewed head.
+
+All three tasks are recorded. The owner requested the open PR as the stopping point. The increment remains active for post-merge verification and closure. The repository's strict closure rules name additional web checks that did not run for this server-only PR. No closure override was used.
 
 ## Limits
 
