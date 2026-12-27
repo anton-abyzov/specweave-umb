@@ -24,7 +24,7 @@ Out: changing, weakening or routing around any provider safeguard; resending a d
 - [x] AC-03: The status page does not count a thread whose latest failure is a safeguard refusal as a provider error.
 - [x] AC-04: When any earlier run on the provider thread's current native session ended in a safeguard refusal, the next turn opens a fresh native session, and the history handed to that provider thread leaves out its declined runs. Refusals stored before this change (code `api_error` beside the CLI's refusal sentence) are read the same way. Earlier history stays, and nothing is deleted from the app's records.
 - [x] AC-05: The coordinator card for this failure leads with "The model declined this message.", offers no retry of the declined message, and still offers Switch model.
-- [ ] AC-06: The `cyber-security` coordinator on M5 answers again with its history intact.
+- [x] AC-06: The `cyber-security` coordinator on M5 answers again with its history intact.
 
 ## Approach
 
