@@ -28,11 +28,10 @@ Out: the Persi mark and top-left lockup (1738, 1740), visible text renames (1740
 - [ ] AC-01: A project with no chosen icon and no favicon shows the generated mark: a tinted tile, one motif picked from the seed, and the same monogram and hue as before (seed `iconSeedTitle ?? title`, no existing project changes colour). The same name always gives the same mark.
 - [ ] AC-02: A project the app creates in a new folder writes the same mark to `assets/icon.svg`, tagged as app-generated. Automatic favicon discovery skips app-generated icons (the new tag and the old plain square), so existing app-created projects also show the live mark. A saved favicon, a `specweave-studio.json` iconPath and every other icon file still win.
 - [ ] AC-03: The mark costs nothing measurable: a pure, memoised function with no store state, no SVG filters and no `<defs>` ids; a headless fixture with the real `ProjectFavicon` renders 200 projects with no running animations, in light and dark at 1440 and 390 px, with screenshots saved to the increment's `reports/`.
-- [ ] AC-04: Anton sees a designed preview of the direction (html_render) and picks on a decision card; the pick is recorded under Decisions before any restyle code lands.
+- [ ] AC-04: Anton sees a designed preview of the direction (html_render) and picks on a decision card; the pick is recorded under Decisions before any restyle code lands. The optional image-model project image is skipped: D-01 chose generated marks only, no image model.
 - [ ] AC-05: Motion: a status dot settles once when its state changes, the thread card around a dot lifts once when that dot turns to working, and a handover badge fades to its new state, as one-shot compositor animations (transform and opacity) started by one `MutationObserver`. Only dots and handover badges move; rows, bars and labels that carry a tone do not. Nothing animates on mount (a card that mounts already working does not lift), on scroll of history, for an unchanged value, in a hidden window or when more than 40 elements change at once (a reconnect that really changes up to 40 states animates them), and reduced motion shows the final state. A headless fixture, kept out of the repository under the test keep bar, asserts `document.getAnimations()` for each case.
 - [ ] AC-06: The restyle from the picked direction lands as the default palette in `shell.css` (brand neutrals) and a new `orbit.css` (elevation scale, one gold bar on the open row in the app's `--gold`, sidebar density); user themes keep working and the theme, boot and contrast tests pass.
 - [ ] AC-09: The composer footer follows the Orbit direction (D-01: restyle the composer footer, no new status bar), checked on the real composer in a headless fixture at wide and narrow widths. The default colours held outside CSS (`STUDIO_CODE_*_THEME_COLORS`, which also seeds custom themes, mobile and `html_render` pages, plus the boot splash and the window background that the boot test ties to it) move to the Orbit neutrals together, with their pinned tests.
-- [ ] AC-07: Skipped: D-01 chose generated marks only, no image model.
 - [ ] AC-08: Each PR passes required CI, gets a Review-track review with findings settled, and is merged; the scheduled release ships it.
 
 ## Approach
@@ -84,7 +83,7 @@ Risks: the motif must read at 16 px (verified on screenshots at 16, 18, 28 and 4
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/shell.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/orbit.css, repositories/anton-abyzov/specwithcode/apps/web/src/styles/ambient.css, repositories/anton-abyzov/specwithcode/apps/web/src/index.css | Test: `pnpm exec vp test run --project unit src/themePalette.test.ts src/themeBoot.test.ts`
 
 ### T-07 Optional image-model project image
-- AC: AC-07 | Files: decided after D-01 | Test: decided after D-01
+- AC: AC-04 | Files: decided after D-01 | Test: decided after D-01
 
 ### T-08 Review, merge and release
 - AC: AC-08 | Files: none | Test: `gh pr checks <n>` green and merged
