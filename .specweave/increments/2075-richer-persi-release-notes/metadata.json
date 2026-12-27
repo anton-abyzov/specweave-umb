@@ -6,8 +6,8 @@
   "kind": "feature",
   "priority": "P1",
   "created": "2026-12-27T17:32:36.883Z",
-  "updated": "2026-12-27T17:45:21.183Z",
-  "lastActivity": "2026-12-27T17:45:21.183Z",
+  "updated": "2026-12-27T17:56:15.703Z",
+  "lastActivity": "2026-12-27T17:56:15.703Z",
   "title": "Add context and public links to Persi release notes",
   "project": "specweave-umb",
   "repositories": [
