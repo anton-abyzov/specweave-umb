@@ -28,9 +28,10 @@ Out: the live picture, its letterbox and the control ring; the Keys bar, Linux k
 - [ ] AC-06: The header names the state in every phase (connecting, waiting, code, live, ended) with one badge, keeps all live controls and their `data-*` hooks, and wraps without clipping at 360px.
 - [ ] AC-07: When a view ends, no button shows a focus ring it did not earn. Focus moves to the notice itself (not to `View again`), `Tab` then reaches `View again` first, a keyboard focus ring is visible on every button, and Escape still closes the in-window viewer. No key handler is added to the own-window route.
 - [ ] AC-08: All actions and behaviour are preserved: `View again`, `Close`, `End`, `End and leave unlocked`, `Cancel`, `Request control`, display choice, code entry with its autofocus and error, the lock panel, and the selectors `data-screen-viewer`, `data-screen-message`, `data-screen-elsewhere`, `data-screen-code-form`, `data-screen-status`, `role="status"` and `aria-live`.
-- [ ] AC-09: Headless before and after screenshots of the ended state and the other states, dark and light, desktop and narrow, are saved in `reports/`, and a headless check asserts AC-02, AC-05 and AC-07. Focused unit tests, the token guard, web typecheck and web build pass.
 
 ## Approach
+
+Evidence, kept out of the criteria: headless before and after screenshots (dark and light, desktop and narrow) go in `reports/`, a headless check asserts AC-02, AC-05 and AC-07, and focused unit tests, the token guard, web typecheck and web build pass.
 
 Design plan (frontend-design pass, inside Persi's tokens; no new token):
 
@@ -85,7 +86,7 @@ Risks: a view can end remotely while the person types into the remote machine, s
 ## Tasks
 
 ### T-01 State scenes in the headless fixture and before screenshots
-- AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/screen-viewer-keys/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/screen-viewer-keys/verify-states.mjs, .specweave/increments/2074-screen-viewer-status-states/reports/before | Test: node apps/web/tests/screen-viewer-keys/verify-states.mjs <evidence-directory> --shots-only
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/screen-viewer-keys/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/screen-viewer-keys/verify-states.mjs, .specweave/increments/2074-screen-viewer-status-states/reports/before | Test: node apps/web/tests/screen-viewer-keys/verify-states.mjs <evidence-directory> --shots-only
 
 ### T-02 Shared stage and notice, tone and header state logic, copy
 - AC: AC-01, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewerNotice.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewer.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenViewer.logic.test.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/screenViewer.logic.test.ts apps/web/src/designTokens.guard.test.ts
@@ -94,7 +95,7 @@ Risks: a view can end remotely while the person types into the remote machine, s
 - AC: AC-02, AC-05, AC-06, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewerRun.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenViewerNotice.test.tsx, repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/
 
 ### T-04 Headless check, after screenshots, typecheck and build
-- AC: AC-02, AC-05, AC-07, AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/screen-viewer-keys/verify-states.mjs, .specweave/increments/2074-screen-viewer-status-states/reports/after, .specweave/increments/2074-screen-viewer-status-states/reports/verification.md | Test: node apps/web/tests/screen-viewer-keys/verify-states.mjs <evidence-directory>
+- AC: AC-02, AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/screen-viewer-keys/verify-states.mjs, .specweave/increments/2074-screen-viewer-status-states/reports/after, .specweave/increments/2074-screen-viewer-status-states/reports/verification.md | Test: node apps/web/tests/screen-viewer-keys/verify-states.mjs <evidence-directory>
 
 ### T-05 Cross-family review, PR, merge
-- AC: AC-09 | Files: .specweave/increments/2074-screen-viewer-status-states/reports/reviews | Test: gh pr checks <number> --repo anton-abyzov/persi
+- AC: AC-08 | Files: .specweave/increments/2074-screen-viewer-status-states/reports/reviews | Test: gh pr checks <number> --repo anton-abyzov/persi
