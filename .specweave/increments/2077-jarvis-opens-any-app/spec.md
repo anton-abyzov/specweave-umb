@@ -14,12 +14,12 @@ The Chrome extension was not the cause: Persi never opens the extension's popup 
 
 In: on a Mac, Jarvis finds and opens every installed app the way Spotlight does, protected apps included; requests that name Spotlight or Launchpad; app names the index missed.
 
-Out: looking at, clicking or typing in a protected app (still refused); Windows (unchanged); Jarvis settings and model choice.
+Out: clicking or typing in a protected app (still refused); what Jarvis may look at (unchanged: never Persi, System Settings or a password app, while a terminal can be seen by a later request); Windows (unchanged); Jarvis settings and model choice.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: "Open Persi", "open Terminal", "open System Settings" and "open Passwords" bring that app to the front on a Mac. Jarvis takes no picture of it, and the request ends there.
-- [ ] AC-02: Every other step in a protected app is still refused: looking, clicking, typing, and opening it as one of several steps.
+- [ ] AC-01: "Open Persi", "open Terminal", "open System Settings" and "open Passwords" bring that app to the front on a Mac. The launch takes no picture, and the request ends there.
+- [ ] AC-02: Clicking and typing in a protected app are still refused. A planner line alone never opens one: the person's own words must name the app, and must not refuse it. In a longer request it opens only as the last step.
 - [ ] AC-03: "Search Spotlight for X and open it", "use Spotlight to open X" and "open X from Launchpad" open X. "Open Spotlight" opens the search field.
 - [ ] AC-04: With the real app list of a Mac, "Persi", "Percy", "Keychain Access", "Launchpad" and "Codex" each resolve to the right app.
 - [ ] AC-05: The planner writes an `open` line for a request that names Spotlight, on GPT-6.1 Terra and GPT-6.2 Sol, and does not answer that it can't.
@@ -41,6 +41,7 @@ Risk: a request can now bring a terminal or a password app forward. It changes n
 ### Defaulted (change any before sw-do)
 - D-01 Which protected apps may open → all of them, password apps included, because Spotlight opens them too and nothing is read or typed there (reversible).
 - D-02 A request with two apps, one protected → Jarvis asks for one app at a time.
+- D-04 Text on the screen could make the model write an `open` line → a protected app opens only when the person's own words name it. Found in review.
 - D-03 Windows → unchanged, because this report is about a Mac.
 
 ### Open
