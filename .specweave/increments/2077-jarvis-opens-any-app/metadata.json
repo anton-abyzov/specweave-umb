@@ -1,0 +1,13 @@
+{
+  "id": "2077-jarvis-opens-any-app",
+  "uuid": "e4b8cba2-37da-4b69-a9a1-9e4ab2e0fcd8",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-27T17:53:35.178Z",
+  "updated": "2026-12-27T17:53:35.178Z",
+  "lastActivity": "2026-12-27T17:53:35.186Z",
+  "title": "Jarvis opens any installed app",
+  "project": "specweave-umb",
+  "parent": "2066-jarvis-instant-look"
+}
