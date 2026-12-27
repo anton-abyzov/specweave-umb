@@ -2,3 +2,5 @@
 {"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:01.928Z","note":"session 0c7aa9a5-992e-46f1-850d-2faee69d735b","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:01.929Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:01.930Z","evidence":"Fixture scenes in c8829c82a; 47 before screenshots in reports/before\nHEAD fd69166527","link":"https://github.com/anton-abyzov/persi/pull/2116","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:03.400Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-27T05:50:03.401Z","evidence":"7b42e2551, 988c968cd: ScreenViewerNotice.tsx, screenViewerTone.logic.ts; tone and guard tests pass (688 tests)\nHEAD fd69166527","link":"https://github.com/anton-abyzov/persi/pull/2116","model":"claude-fable-5-2[1m]"}
