@@ -104,3 +104,9 @@ The generator checks the enriched draft against the release rules before writing
 | Use reviewed copy for these historical commits | Quote PR bodies | The bodies mix public guidance with implementation details. Future PRs can supply a release paragraph. |
 | Name affected apps when no paragraph exists | Show only the title | A complete file list can establish scope without guessing behavior. |
 | Collapse maintenance | Omit it | Readers can inspect the three test changes in 1.3.44. |
+
+## Delivery
+
+[Persi PR 2125](https://github.com/anton-abyzov/persi/pull/2125) merged as `936311364cc1e07bea01fcf7e1d6570048d5d519`. All eight changed files match the reviewed head `629a54244d9da4476e930fa7b61fb1891164400b`. GitHub passed 13 jobs and skipped 14. The checks copy passed 33 release tool tests, 40 release train tests, 149 self-checks, the PR gate and six server shards.
+
+SpecWeave verified five commands and all three criteria, with no task skips. The final cross-family review found no blockers. Its first recording used the umbrella directory. The next record binds the same verdict to the correct Persi repository and delta. Increment 2075 completed on December 27, 2026. Coverage data was unavailable. Jira and Azure DevOps each had zero stories to close and no credentials configured. No release was requested or published by this work.
