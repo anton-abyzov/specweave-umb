@@ -20,12 +20,12 @@ In: count live Cloudflare tunnels, not allocations; never leave an unlinked tunn
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A tunnel counts against its account and the global cap until Cloudflare confirms it deleted. Unlinking an online machine disconnects and deletes its tunnel, or keeps the slot held until it does. Cleanup of idle and orphan tunnels runs in production, not dry-run.
-- [ ] AC-02: The global cap is checked against the live Cloudflare tunnel count for the account (all stages share it), refreshed by cron, and refuses new tunnels when free links reach their cap. A production deploy fails when the cap is unset. A kill switch refuses new managed links and keeps existing ones.
-- [ ] AC-03: Free links, founders included, share one free pool capped at 800, or the zone's DNS record limit if lower. A founder keeps 10 links while the pool has room. When it is full, new free links of any kind wait and the app says why. Paid links are outside the free pool.
-- [ ] AC-04: A paid entitlement row (Clerk user, extra links, source, period end) adds to the free limit: limit = override, else max(founder, free) + paid. When a period ends, the extra links stop counting, the newest links over the limit are unlinked after 7 days of notice, and nothing past the limit keeps a tunnel.
-- [ ] AC-05: Managed links need a verified email. The relay keeps an unsalted per-install device hash next to the salted one and refuses a second free account's link from the same install (warning only for 30 days, then enforced).
-- [ ] AC-06: Alerts reach the owner by email or push at 800 and 900 tunnels. The zone's record limit and Cloudflare capacity billing are checked and written in this spec before any cap is raised.
+- [x] AC-01: A tunnel counts against its account and the global cap until Cloudflare confirms it deleted. Unlinking an online machine disconnects and deletes its tunnel, or keeps the slot held until it does. Cleanup of idle and orphan tunnels runs in production, not dry-run.
+- [x] AC-02: The global cap is checked against the live Cloudflare tunnel count for the account (all stages share it), refreshed by cron, and refuses new tunnels when free links reach their cap. A production deploy fails when the cap is unset. A kill switch refuses new managed links and keeps existing ones.
+- [x] AC-03: Free links, founders included, share one free pool capped at 800, or the zone's DNS record limit if lower. A founder keeps 10 links while the pool has room. When it is full, new free links of any kind wait and the app says why. Paid links are outside the free pool.
+- [x] AC-04: A paid entitlement row (Clerk user, extra links, source, period end) adds to the free limit: limit = override, else max(founder, free) + paid. When a period ends, the extra links stop counting, the newest links over the limit are unlinked after 7 days of notice, and nothing past the limit keeps a tunnel.
+- [x] AC-05: Managed links need a verified email. The relay keeps an unsalted per-install device hash next to the salted one and refuses a second free account's link from the same install (warning only for 30 days, then enforced).
+- [x] AC-06: Alerts reach the owner by email or push at 800 and 900 tunnels. The zone's record limit and Cloudflare capacity billing are checked and written in this spec before any cap is raised.
 - [ ] AC-07: At the limit the app offers three choices: your own route (Tailscale or your own Cloudflare tunnel, with their plan terms named), unlink a machine, or get an extra link (hidden while checkout is off). Checkout and the billing portal run on the web, never in the desktop app, behind a flag that is off by default. A webhook writes the entitlement row by Clerk user, and account deletion removes it.
 - [ ] AC-08: /pricing, /studio and the READMEs say the same thing: the app and your own cloud are free; machines on your own route take no managed link; extra managed links are paid; Hetzner bills you directly; SpecWithCode never resells models or compute.
 
@@ -67,6 +67,18 @@ Rejected:
 - Set: global cap `950`, free pool `800`, cleanup `enabled`. Dry run of the new predicate on production D1: 114 slots occupied, 108 in the free pool, 6 granted, 2 unlinked tunnels for the reaper; most links on one account is 6.
 - Install hash (deviation from the fifth criterion): the install hash is peppered (a relay-held random secret), not unsalted, so the stored value cannot be matched against a hardware id outside the relay. It is compared only across accounts.
 - At-limit choice (partial on the seventh criterion): the at-limit choices ship with the extra-link choice hidden. The checkout, portal and entitlement webhook wait on D-05; manual grants use the admin machine-limit route or an entitlement row (`docs/operations/connect-launch.md`, Extra machine links).
+
+## Close (December 27, 2026)
+
+- Review round 4 (Gemini 4 Neon on Antigravity, owner approved) read `cae41a239` and the changes on main since the merge: verdict ship, no critical, high or medium finding. Both round 3 fixes confirmed.
+- Production, read on December 27: 157 live managed links on 21 Cloudflare tunnels, 141 rows with a confirmed deleted tunnel, 76 tunnels recorded again since the December 5 cleanup (machines get their tunnel back when they come online), 51 links with an install hash, caps `950` and `800`, cleanup `enabled`, no entitlement rows.
+- Criteria one to six are proven by the relay tests and these readings. The alerts at 800 and 900 are proven by tests only; the count has never come near.
+- Not proven, left unticked:
+  - The seventh criterion in part. Shipped: the at-limit choices, with the extra-link choice hidden behind a flag that is off. Not built: checkout, the billing portal and the entitlement webhook. They wait on D-05.
+  - The eighth criterion in part. Shipped: the pricing page and the app README give the extra-link price and say own routes take no link. Missing: "Hetzner bills you directly" on either, and any of it on the product page.
+- Open low findings, none of which can raise the bill, since Cloudflare refuses tunnels past bought capacity:
+  - A sleeping linked machine may wake past the global cap. It matters only if other stages or hand-made tunnels hold more than 50 tunnels on the account; they hold about 5.
+  - The census stamps its time after the count returns, so a tunnel made in that instant is missed until the next count.
 
 ## Decisions
 
