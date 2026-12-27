@@ -8,3 +8,8 @@
 {"t":"T-04","e":"claim","by":"antigravity@minisforum","at":"2026-12-27T18:33:03.108Z"}
 {"t":"T-04","e":"done","by":"antigravity@minisforum","at":"2026-12-27T19:06:22.572Z","evidence":"Commit b810e6509 in anton-abyzov/persi: added 32 phrases across all 8 catalogs (i18n.test.ts + retiredPhrases.test.ts 405/405 passed), built headless state-matrix fixture apps/web/tests/project-copies/ (39/39 screenshots verified across 13 views desktop+390px mobile light+dark, zero overflow, keyboard+touch selection, drift+retry, 0 menu discovery RPCs), AddToMachineDialog.test.tsx 34/34 passed\nHEAD 2408490f3"}
 {"t":"T-05","e":"claim","by":"antigravity@minisforum","at":"2026-12-27T19:06:23.724Z"}
+{"t":"*","e":"note","by":"claude@minisforum#7f4212f2a0a7","at":"2026-12-27T19:20:28.456Z","note":"review by claude-opus-5-6 (claude) at cf219ad178eb: fix first · reports/reviews/review-claude-opus-5-6-1.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@minisforum#999780793400","at":"2026-12-27T19:53:53.226Z","note":"review by claude-opus-5-6 (claude) at 9df78da6187c: fix first · reports/reviews/review-claude-opus-5-6-2.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@minisforum#11a10fd94e07","at":"2026-12-27T20:29:52.608Z","note":"review by claude-opus-5-6 (claude) at 6836d7573ca1: fix first · reports/reviews/review-claude-opus-5-6-4.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@minisforum#3f8770da6bec","at":"2026-12-27T20:46:21.353Z","note":"review by claude-opus-5-6 (claude) at 721c61b61941: ship · reports/reviews/review-claude-opus-5-6-6.md","model":"claude-opus-5-6"}
+{"t":"T-05","e":"release","by":"antigravity@minisforum","at":"2026-12-27T20:53:22.365Z","note":"released by antigravity@minisforum#8af4453f36e2"}
