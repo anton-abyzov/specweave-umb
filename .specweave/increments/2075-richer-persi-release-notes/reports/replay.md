@@ -17,7 +17,7 @@ The new draft checks GitHub merge identities and reads only opt-in release text 
 
 ### Highlights
 
-- **Guide update: when you can move a thread** ([#2113](https://github.com/anton-abyzov/persi/pull/2113), [#2115](https://github.com/anton-abyzov/persi/pull/2115), [Increment 2067](https://github.com/anton-abyzov/specweave-umb/tree/33f201c2d4f469f46402430cec5451c80ad1f101/.specweave/increments/2067-persi-library-roll-out))
+- **Guide update: when you can move a thread** ([#2113](https://github.com/anton-abyzov/persi/pull/2113), [#2115](https://github.com/anton-abyzov/persi/pull/2115), [Increment 2067](https://github.com/anton-abyzov/specweave-umb/tree/e7c127cbd22fdb1845178b332c075c64592a0ce4/.specweave/increments/2067-persi-library-roll-out))
   - A working chat can join a project and keep running unless the move starts a new thread. To move back to Chats, wait for the thread and its helpers to finish. The project folder only needs to be available if one of them works there.
   - If a routine posts to a helper and the move keeps the same thread, pause or redirect the routine first. Both moves require an online machine.
 
@@ -32,13 +32,13 @@ The new draft checks GitHub merge identities and reads only opt-in release text 
 
 ### Highlights
 
-- **See what’s happening before a remote screen appears** ([#2116](https://github.com/anton-abyzov/persi/pull/2116), [#2118](https://github.com/anton-abyzov/persi/pull/2118), [Increment 2074](https://github.com/anton-abyzov/specweave-umb/tree/33f201c2d4f469f46402430cec5451c80ad1f101/.specweave/increments/2074-screen-viewer-status-states))
+- **See what’s happening before a remote screen appears** ([#2116](https://github.com/anton-abyzov/persi/pull/2116), [#2118](https://github.com/anton-abyzov/persi/pull/2118), [Increment 2074](https://github.com/anton-abyzov/specweave-umb/tree/e7c127cbd22fdb1845178b332c075c64592a0ce4/.specweave/increments/2074-screen-viewer-status-states))
   - The viewer distinguishes connecting, waiting for a picture and connection errors. When a session ends, you can reopen it or close the viewer from one place.
   - A distinct icon separates a locked screen from an ended session without relying on color alone.
 
 <details><summary>Maintenance</summary>
 
-- **Catch incomplete test runs** ([#2122](https://github.com/anton-abyzov/persi/pull/2122), [#2120](https://github.com/anton-abyzov/persi/pull/2120), [#2119](https://github.com/anton-abyzov/persi/pull/2119), [Increment 2042](https://github.com/anton-abyzov/specweave-umb/tree/33f201c2d4f469f46402430cec5451c80ad1f101/.specweave/increments/2042-ci-merge-ready-2x))
+- **Catch incomplete test runs** ([#2122](https://github.com/anton-abyzov/persi/pull/2122), [#2120](https://github.com/anton-abyzov/persi/pull/2120), [#2119](https://github.com/anton-abyzov/persi/pull/2119), [Increment 2042](https://github.com/anton-abyzov/specweave-umb/tree/e7c127cbd22fdb1845178b332c075c64592a0ce4/.specweave/increments/2042-ci-merge-ready-2x))
   - The release checks reject missing or duplicate server test groups.
   - Three macOS runners share the fleet tests.
   - Checks now split the server suite into 24 groups and the web suite into 8 using measured run times.
@@ -57,14 +57,17 @@ The new draft checks GitHub merge identities and reads only opt-in release text 
 
 ### Highlights
 
-- **Move threads between Chats and a project** ([#2108](https://github.com/anton-abyzov/persi/pull/2108), [Increment 2072](https://github.com/anton-abyzov/specweave-umb/tree/33f201c2d4f469f46402430cec5451c80ad1f101/.specweave/increments/2072-move-thread-between-project-and-chats))
+- **Move threads between Chats and a project** ([#2108](https://github.com/anton-abyzov/persi/pull/2108), [Increment 2072](https://github.com/anton-abyzov/specweave-umb/tree/e7c127cbd22fdb1845178b332c075c64592a0ce4/.specweave/increments/2072-move-thread-between-project-and-chats))
   - Move a chat into a project, keep it listed in both places, or move it back to Chats. Moving it back preserves the conversation, working folder and helpers.
 
 ### Improvements and fixes
 
-- **Copy a thread after its worktree is removed** ([#2110](https://github.com/anton-abyzov/persi/pull/2110), [Increment 2068](https://github.com/anton-abyzov/specweave-umb/tree/33f201c2d4f469f46402430cec5451c80ad1f101/.specweave/increments/2068-handoff-envelope-fit))
+- **Copy a thread after its worktree is removed** ([#2110](https://github.com/anton-abyzov/persi/pull/2110), [Increment 2068](https://github.com/anton-abyzov/specweave-umb/tree/e7c127cbd22fdb1845178b332c075c64592a0ce4/.specweave/increments/2068-handoff-envelope-fit))
   - Persi can now find the saved checkpoint in a nested repository. The handoff dialog also distinguishes an unreachable machine from a reply it could not read.
-- **Follow four guides with screenshots** ([#2109](https://github.com/anton-abyzov/persi/pull/2109), [Increment 2067](https://github.com/anton-abyzov/specweave-umb/tree/33f201c2d4f469f46402430cec5451c80ad1f101/.specweave/increments/2067-persi-library-roll-out))
+
+### Guides and docs
+
+- **Follow four guides with screenshots** ([#2109](https://github.com/anton-abyzov/persi/pull/2109), [Increment 2067](https://github.com/anton-abyzov/specweave-umb/tree/e7c127cbd22fdb1845178b332c075c64592a0ce4/.specweave/increments/2067-persi-library-roll-out))
   - See how to compare models, move a chat to another machine, import projects and set up Persi Jarvis.
 
 ## Anonymous link checks
@@ -80,8 +83,8 @@ The new draft checks GitHub merge identities and reads only opt-in release text 
 - `200 https://github.com/anton-abyzov/persi/pull/2119`
 - `200 https://github.com/anton-abyzov/persi/pull/2120`
 - `200 https://github.com/anton-abyzov/persi/pull/2122`
-- `200 https://github.com/anton-abyzov/specweave-umb/tree/33f201c2d4f469f46402430cec5451c80ad1f101/.specweave/increments/2042-ci-merge-ready-2x`
-- `200 https://github.com/anton-abyzov/specweave-umb/tree/33f201c2d4f469f46402430cec5451c80ad1f101/.specweave/increments/2067-persi-library-roll-out`
-- `200 https://github.com/anton-abyzov/specweave-umb/tree/33f201c2d4f469f46402430cec5451c80ad1f101/.specweave/increments/2068-handoff-envelope-fit`
-- `200 https://github.com/anton-abyzov/specweave-umb/tree/33f201c2d4f469f46402430cec5451c80ad1f101/.specweave/increments/2072-move-thread-between-project-and-chats`
-- `200 https://github.com/anton-abyzov/specweave-umb/tree/33f201c2d4f469f46402430cec5451c80ad1f101/.specweave/increments/2074-screen-viewer-status-states`
+- `200 https://github.com/anton-abyzov/specweave-umb/tree/e7c127cbd22fdb1845178b332c075c64592a0ce4/.specweave/increments/2042-ci-merge-ready-2x`
+- `200 https://github.com/anton-abyzov/specweave-umb/tree/e7c127cbd22fdb1845178b332c075c64592a0ce4/.specweave/increments/2067-persi-library-roll-out`
+- `200 https://github.com/anton-abyzov/specweave-umb/tree/e7c127cbd22fdb1845178b332c075c64592a0ce4/.specweave/increments/2068-handoff-envelope-fit`
+- `200 https://github.com/anton-abyzov/specweave-umb/tree/e7c127cbd22fdb1845178b332c075c64592a0ce4/.specweave/increments/2072-move-thread-between-project-and-chats`
+- `200 https://github.com/anton-abyzov/specweave-umb/tree/e7c127cbd22fdb1845178b332c075c64592a0ce4/.specweave/increments/2074-screen-viewer-status-states`
