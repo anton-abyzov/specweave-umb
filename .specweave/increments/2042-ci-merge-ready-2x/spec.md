@@ -23,7 +23,7 @@ Out: removing or weakening any test or required check; paid or larger runners; t
 ## Acceptance Criteria
 
 - [x] AC-01: A report gives, for each of the 3 repositories, the median and slow-end time from push to required checks green and the runner minutes per push, before and after, from real runs, with the scripts and run ids to repeat it.
-- [ ] AC-02: In `anton-abyzov/persi`, a pull request that runs the full web and server suites has no `Checks` job longer than 420 s on 3 consecutive green runs, and the verdict job still proves every server shard and every package suite ran exactly once.
+- [x] AC-02: In `anton-abyzov/persi`, a pull request that runs the full web and server suites has no `Checks` job longer than 420 s on 3 consecutive green runs, and the verdict job still proves every server shard and every package suite ran exactly once.
 - [x] AC-03: The same tests run before and after: the web and server test file and test counts summed over shards match the counts of the last run before the change, within tests added or removed on `main` in between.
 - [x] AC-04: The report states plainly, per repository, whether 2x was reached, using at least 30 green pushes after the last change for Persi, or says the sample is too small.
 - [x] AC-05: Pull requests pass required CI, an adversarial review by another model family has no open high finding, and they are merged.
@@ -38,7 +38,7 @@ Out: removing or weakening any test or required check; paid or larger runners; t
    - Round 3: `vskill-platform` unit tests and `specweave` documentation build, the longest paths there (vskill-platform#259).
    - Round 4 (post-#2106 AC-02 closure): eliminate every remaining post-#2106 job over 420 s and bring Actions cache below the 10 GB eviction ceiling without dropping coverage or adding paid runners:
      - `T-07`: refresh `apps/server/src/testUtils/shardWeights.json` from a full 1,902-file CI run, expand server to 24 shards / 12 runners with folded pairs `(1,24)..(12,13)` and `fetch-depth: 1` on `server_full`, expand full-suite web to 8 shards, move `Grade core thread outcomes` to server 12, key Playwright and Electron caches by installed package version instead of `apps/*/package.json`, guard Linux `install-deps chromium` with `ldd` missing-lib detection in `ensure-playwright-shell.sh`, and limit `packages` `libsecret-1-dev` + Electron runtime install to group 1 (persi#2119).
-     - `T-08`: shard `PR Gate (fleet)` across 3 weighted macOS runners with longest-first ordering (`scripts/studio-fleet/run-tests.sh --shard`), split Linux helper cross-compile checks across shards, and verify complete non-overlapping fleet test coverage in `verdict` (`PR Gate`).
+     - `T-08`: shard `PR Gate (fleet)` across 3 weighted macOS runners with longest-first ordering (`scripts/studio-fleet/run-tests.sh --shard`), split Linux helper cross-compile checks across shards, and verify complete non-overlapping fleet test coverage in `verdict` (`PR Gate`) (persi#2120).
      - `T-09`: re-score `AC-02` on 3 consecutive green full-suite runs, verify cache usage and failure causes, update `ci-2x-report.md` and playbook section 5, and close the increment or report the measured floor.
 3. Rejected earlier and kept rejected: retries inside a gate, automatic reruns, a tsBuildInfo cache, Linux for the release self-test.
 
