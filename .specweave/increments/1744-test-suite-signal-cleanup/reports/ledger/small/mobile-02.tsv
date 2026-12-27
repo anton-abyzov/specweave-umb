@@ -1,0 +1,2 @@
+apps/mobile/src/features/connection/ConnectionFormField.test.tsx		*	1	delete	copy-style	Renders the label twice with both components mocked; only checks aria markup copy, not real accessibility	
+apps/mobile/src/features/cloud/cloudEnvironmentPresentation.test.ts	available cloud environment presentation	keeps relay status checks distinct from connection attempts	1	delete	copy-style	Only asserts the pending status wording; state stays available either way	

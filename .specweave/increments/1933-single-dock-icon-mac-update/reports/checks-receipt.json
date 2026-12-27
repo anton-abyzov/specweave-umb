@@ -1,0 +1,40 @@
+{
+ "sha": "3f1bc97c2e059174d8437c8ab0b5b5040c4b7698",
+ "cwd": "/Users/anton/.specwithcode/verify/persi",
+ "repo": "anton-abyzov/persi",
+ "runCwd": ".",
+ "ok": true,
+ "exitCode": 0,
+ "commands": [
+  {
+   "command": "npm run verify:pr -- --jobs 1 --no-server",
+   "argv": [
+    "npm",
+    "run",
+    "verify:pr",
+    "--",
+    "--jobs",
+    "1",
+    "--no-server"
+   ],
+   "runCwd": ".",
+   "ok": true,
+   "exitCode": 0,
+   "finishedAt": "2026-12-18T08:06:08.943Z"
+  },
+  {
+   "command": "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\"",
+   "runCwd": ".",
+   "ok": true,
+   "exitCode": 0,
+   "finishedAt": "2026-12-18T09:13:09.368Z",
+   "ranAs": "npm run test:server:sharded -- --shards 6 --out /var/folders/jx/h60xy9hx45744vg4cqhx842r0000gn/T/tmp.zcHp50q72l"
+  }
+ ],
+ "source": "/Users/anton/.specwithcode/checks-receipts/3f1bc97c2e059174d8437c8ab0b5b5040c4b7698.json",
+ "note": "Copied from the persi checks gate receipt. The server command is written as the config template; ranAs keeps the expanded mktemp path. A failed entry from another thread (gate probe, exit 7, apps/server) was left out.",
+ "logs": [
+  "/Users/anton/.specwithcode/m4/scratch/2026-12-18-1933-close/run-checks.log",
+  "/Users/anton/.specwithcode/m4/scratch/2026-12-18-1933-close/run-sharded.log"
+ ]
+}

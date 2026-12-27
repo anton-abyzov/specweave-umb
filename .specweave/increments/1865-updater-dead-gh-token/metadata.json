@@ -1,0 +1,19 @@
+{
+  "id": "1865-updater-dead-gh-token",
+  "uuid": "274fddb5-7df7-4096-b92e-afbd57a313db",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-14T15:44:49.305Z",
+  "updated": "2026-12-14T17:27:19.486Z",
+  "lastActivity": "2026-12-14T17:27:19.486Z",
+  "title": "Desktop update checks succeed when the gh token is dead",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-14T17:27:19.485Z",
+  "approvedAt": "2026-12-14T17:27:19.486Z"
+}

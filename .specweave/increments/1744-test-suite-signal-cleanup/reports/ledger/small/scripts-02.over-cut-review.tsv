@@ -1,0 +1,1 @@
+scripts/desktop-windows-linux-workflow.test.ts	desktop-windows-linux.yml real-OS gates	refuses a condition it does not understand	1	delete	trivial	One-line throw of the test's own condition reducer; a new condition fails the gate run at once	

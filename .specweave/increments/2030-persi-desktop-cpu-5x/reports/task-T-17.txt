@@ -1,0 +1,13 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/threadArtifacts.test.ts apps/web/src/components/chat/reasoningPreview.test.tsx apps/web/src/markdown-links.pathlists.test.ts apps/web/src/markdown-links.shorthand.test.ts
+# exit 0 — 2026-12-25T14:46:30.540Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-00cb22c6/repositories/anton-abyzov/specwithcode
+
+
+ Test Files  4 passed (4)
+      Tests  28 passed (28)
+   Start at  09:46:28
+   Duration  1.88s (import 63%, transform 33%, tests 2%, setup 1%)
+

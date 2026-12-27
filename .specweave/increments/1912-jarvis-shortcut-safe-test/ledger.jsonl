@@ -1,0 +1,14 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-17T18:59:05.574Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-17T18:59:05.577Z","note":"session 01a2855d-327f-7b80-96eb-44c5b8c28480"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T18:59:05.579Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:03:08.997Z","evidence":"The offline helper reproduced both errors. All 327 desktop tests in the focused file passed, including overlapping starts, cancellation, registration loss and three active owners. The desktop bundle built.\nHEAD ef4b6372e"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:03:18.424Z"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-17T19:04:21.917Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:11:11.957Z","evidence":"535 focused tests passed in eight files, including the setup rebind and menu test. The macOS preload passed the isolated bridge check with a window event target.\nHEAD 464df757a"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-17T19:11:26.632Z","evidence":"The headless welcome fixture passed at 960 by 700 with 82 screenshots. Repeated presses triggered zero session or microphone calls.\nHEAD 464df757a"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-17T19:26:58.886Z","note":"review by gemini-4-neon (google) at d71465d910d1: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:32:54.997Z","note":"review by gemini-4-neon (google) at 80d422dcc230: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:58:36.445Z","note":"review by gemini-4-neon (google) at a0664c14421e: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T20:45:27.198Z","note":"review by gemini-4-neon (google) at bc7b970c0417: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-17T20:45:32.715Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-17T20:45:32.717Z","status":"completed"}

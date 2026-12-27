@@ -1,0 +1,168 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <app worktree>
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts (34 tests | 12 failed) 598ms
+   ❯ lock-screen control (34)
+     × retains the original grace deadline after control ends during Return 8ms
+     × retains the original grace deadline after control ends during stopped submission 109ms
+     × retains the original grace deadline after control ends during late reply 108ms
+     × transfers late Return responsibility to a proven view reconnect 11ms
+     × transfers late Return responsibility to a proven control reconnect 10ms
+     × checks a pending Return after revoke without losing the end decision 6ms
+     × checks a pending Return after revoke after disconnect without losing the end decision 6ms
+     × checks a pending Return after other device without losing the end decision 10ms
+     × checks a pending Return after local without losing the end decision 6ms
+     × checks a pending Return after leave without losing the end decision 5ms
+     × keeps the helper's lock reading when a display changes during the first probe 107ms
+     × retries an unavailable lock reading on the next sync 5ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > retains the original grace deadline after control ends during Return
+AssertionError: expected [ 'unlock_tried' ] to deeply equal [ 'unlock_tried', 'unlock_ok' ]
+
+- Expected
++ Received
+
+  [
+    "unlock_tried",
+-   "unlock_ok",
+  ]
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts:270:22
+    268|       await r.advance(5000);
+    269|       await v.drain();
+    270|       expect(log(r)).toEqual(["unlock_tried", "unlock_ok"]);
+       |                      ^
+    271|       expect(v.states.at(-1)).toMatchObject({ relock: "armed" });
+    272|       await r.advance(39999);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > retains the original grace deadline after control ends during stopped submission
+AssertionError: expected [ 'unlock_tried', 'unlock_failed' ] to deeply equal [ 'unlock_tried', 'unlock_ok' ]
+
+- Expected
++ Received
+
+  [
+    "unlock_tried",
+-   "unlock_ok",
++   "unlock_failed",
+  ]
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts:270:22
+    268|       await r.advance(5000);
+    269|       await v.drain();
+    270|       expect(log(r)).toEqual(["unlock_tried", "unlock_ok"]);
+       |                      ^
+    271|       expect(v.states.at(-1)).toMatchObject({ relock: "armed" });
+    272|       await r.advance(39999);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > retains the original grace deadline after control ends during late reply
+AssertionError: expected [ 'unlock_tried', 'relocked' ] to deeply equal [ 'unlock_tried', 'unlock_ok' ]
+
+- Expected
++ Received
+
+  [
+    "unlock_tried",
+-   "unlock_ok",
++   "relocked",
+  ]
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts:270:22
+    268|       await r.advance(5000);
+    269|       await v.drain();
+    270|       expect(log(r)).toEqual(["unlock_tried", "unlock_ok"]);
+       |                      ^
+    271|       expect(v.states.at(-1)).toMatchObject({ relock: "armed" });
+    272|       await r.advance(39999);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > transfers late Return responsibility to a proven view reconnect
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > transfers late Return responsibility to a proven control reconnect
+ScreenShareRecordError: Record out of order.
+ ❯ fail packages/shared/src/screenShareChannel.ts:790:11
+    788|   const fail = (message: string): never => {
+    789|     broken = true;
+    790|     throw new ScreenShareRecordError(message);
+       |           ^
+    791|   };
+    792|   return {
+ ❯ packages/shared/src/screenShareChannel.ts:807:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > checks a pending Return after revoke without losing the end decision
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > checks a pending Return after revoke after disconnect without losing the end decision
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > checks a pending Return after other device without losing the end decision
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > checks a pending Return after local without losing the end decision
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > checks a pending Return after leave without losing the end decision
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts:320:55
+    318|       await r.advance(5000);
+    319|       const shouldLock = end.startsWith("revoke") || end === "other de…
+    320|       expect(log(r).filter((e) => e === "unlock_ok")).toHaveLength(end…
+       |                                                       ^
+    321|       expect(r.control.orphans).toBe(shouldLock ? 1 : 0);
+    322|       await r.advance(45000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > keeps the helper's lock reading when a display changes during the first probe
+AssertionError: expected [] to deeply equal [ 'unlock_ok' ]
+
+- Expected
++ Received
+
+- [
+-   "unlock_ok",
+- ]
++ []
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts:343:20
+    341|     r.control.onGate?.(null);
+    342|     await v.drain();
+    343|     expect(log(r)).toEqual(["unlock_ok"]);
+       |                    ^
+    344|     expect(v.states.at(-1)).toMatchObject({ relock: "armed" });
+    345|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > retries an unavailable lock reading on the next sync
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts:353:30
+    351|     await v.tell(R.controlRequest, {});
+    352|     await v.tell(R.showDisplay, { displayId: "2" });
+    353|     expect(r.control.probes).toBe(2);
+       |                              ^
+    354|     r.state.lockState = "unlocked";
+    355|     r.control.onGate?.(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  12 failed | 156 passed (168)
+   Start at  01:35:13
+   Duration  1.94s (tests 48%, import 32%, transform 19%, setup 1%)

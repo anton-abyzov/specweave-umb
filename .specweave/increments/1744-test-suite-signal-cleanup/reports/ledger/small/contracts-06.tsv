@@ -1,0 +1,1 @@
+packages/contracts/src/terminal.test.ts	TerminalOpenInput	rejects invalid env keys	1	fix	missing-field	Input omits terminalId so it fails for that reason, not the bad env key; add terminalId so the env check is what rejects	

@@ -1,0 +1,34 @@
+ui input: 15 ok in 0.0 s
+  every action from the keyboard alone, in both layouts 10 ms
+  the keys the combat lane asked for 2 ms
+  short taps 0 ms
+  losing the window lets go of everything 1 ms
+  a menu keeps its keys to itself 1 ms
+  every action from a gamepad 5 ms
+  sticks and triggers 0 ms
+  touch buttons are large, apart and on the screen 3 ms
+  every action by touch 9 ms
+  invitations never redirect the player to a pasted destination 1 ms
+  changing keys 1 ms
+  hold or toggle 1 ms
+  the last device names the keys 0 ms
+  looking 1 ms
+  the test script still works 0 ms
+ui show: 11 ok in 0.2 s
+  a quiet walk shows almost nothing 3 ms
+  the optional table appears nearby and a waypoint never hides the heist 1 ms
+  health comes when it matters 1 ms
+  a hit points at who did it, a fall at nobody 1 ms
+  officers are on the chart only when you know about them 1 ms
+  at sea a boat that lies in wait is shown once it is lit, and apart from one that hunts 1 ms
+  breath under water, with honest seconds 1 ms
+  traps say what, why and how to get out 1 ms
+  words wait for each other 1 ms
+  words stay readable on the whitest wall and the blackest water 1 ms
+  speed in the right unit 0 ms
+ui play: 4 ok in 9.1 s
+  a fight with raw keys 768 ms
+  walking and turning with four keys 183 ms
+  the menu key stops the world and gives it back 45 ms
+  getting in, driving off and braking with raw keys 1032 ms
+ui: all parts ok in 10 s

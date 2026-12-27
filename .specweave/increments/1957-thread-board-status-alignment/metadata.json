@@ -1,0 +1,18 @@
+{
+  "id": "1957-thread-board-status-alignment",
+  "uuid": "fd79c1d1-b52b-449e-9a1a-c5a93b8c03bb",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T04:35:16.303Z",
+  "updated": "2026-12-19T19:36:41.740Z",
+  "lastActivity": "2026-12-19T19:36:41.740Z",
+  "title": "Unified thread and board status alignment",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-19T19:36:41.738Z",
+  "approvedAt": "2026-12-19T19:36:41.740Z"
+}

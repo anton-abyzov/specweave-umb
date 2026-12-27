@@ -1,0 +1,22 @@
+{
+  "id": "1885-mobile-persi-icon-machine-switcher",
+  "uuid": "bb6f961c-eab8-448c-91c0-4fd63e028754",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-15T17:21:52.389Z",
+  "updated": "2026-12-15T22:49:44.617Z",
+  "lastActivity": "2026-12-15T22:49:44.617Z",
+  "title": "Fix mobile Persi icon and machine switcher",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "previousIds": [
+    "1884-mobile-persi-icon-machine-switcher"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-15T22:49:44.616Z",
+  "approvedAt": "2026-12-15T22:49:44.617Z"
+}

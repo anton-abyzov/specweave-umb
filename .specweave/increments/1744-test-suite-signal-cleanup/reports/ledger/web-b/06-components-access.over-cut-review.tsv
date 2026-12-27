@@ -1,0 +1,2 @@
+apps/web/src/components/access/FullDiskAccess.test.tsx		says running threads need a restart when only new runs have it	1	delete	copy-style	asserts one status wording; no branch beyond a label	
+apps/web/src/components/access/FullDiskAccess.test.tsx		names the app macOS asks about when another app started the service	1	delete	copy-style	asserts one instruction sentence; host choice is covered by settingsRequestFor test	

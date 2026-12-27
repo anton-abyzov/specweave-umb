@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/ThreadLifecycleService.test.ts		maps application lifecycle operations to V2-native commands	1	keep-unsure		Mocked ThreadManagement, but only guard that archive/delete etc map to the right command; a swap would delete threads	

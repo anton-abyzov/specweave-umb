@@ -1,0 +1,19 @@
+{"t":"*","e":"status","by":"claude@macbookpro-344","at":"2026-12-09T19:22:09.479Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@macbookpro-344","at":"2026-12-09T19:22:09.481Z","note":"session 278fe3ad-072f-4ea7-8355-acb3b41f1571","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:22:09.482Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:32.305Z","evidence":"21e3f0d09; swift test --filter EngineLiveAudio 3 pass; crash reproduced in scratch with the Watch reports' stack; watchOS and iOS builds succeed\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:33.960Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:35.713Z","evidence":"78feeda91; swift test --filter WatchLive 25 pass (start limit, link code, Mac timeout)\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:37.377Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:39.022Z","evidence":"78feeda91; LiveEndCause and relay lastEnded tests pass; Watch and iPhone log cause and length\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:40.716Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:42.394Z","evidence":"b265373e6; vp test run VoiceBridge.test.ts 44 pass, quiet 115 s stays open, closes at 2 min\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:44.057Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:45.802Z","evidence":"ef36b71ad; built Watch Info.plist has UIBackgroundModes audio; watchOS Simulator build succeeds; wrist-down behaviour is device-only proof\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T19:36:47.586Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T19:36:49.395Z","evidence":"917746bf3; headless watchOS Simulator screenshot shows Talk to Persi and Live with Persi first\nHEAD 8ee0af1d","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"claim","by":"claude@macbookpro-344","at":"2026-12-09T20:07:08.265Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"done","by":"claude@macbookpro-344","at":"2026-12-09T20:07:08.267Z","evidence":"test -s .specweave/increments/1742-watch-live-voice-stays-on/reports/install.md → exit 0\nlog: .specweave/increments/1742-watch-live-voice-stays-on/reports/task-T-07.txt\nHEAD 6fd41dfa","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@macbookpro-344","at":"2026-12-09T21:28:18.105Z","note":"review by gemini-4-neon (google) at 7543f969b278: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@macbookpro-344","at":"2026-12-09T21:28:19.149Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@macbookpro-344","at":"2026-12-09T21:28:19.152Z","status":"completed","model":"claude-fable-5-2[1m]"}

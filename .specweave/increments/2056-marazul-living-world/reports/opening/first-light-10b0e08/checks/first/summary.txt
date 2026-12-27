@@ -1,0 +1,8 @@
+typecheck exit 0
+startup exit 0
+parity exit 0
+cloth exit 0
+people/crowd exit 0
+render exit 0
+water exit 0
+build exit 0

@@ -1,0 +1,16 @@
+{
+  "id": "1982-connect-independent-verification",
+  "uuid": "bb9952e3-73f5-47ac-a5bf-11798f8a8b75",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T23:53:38.564Z",
+  "updated": "2026-12-24T04:36:38.710Z",
+  "lastActivity": "2026-12-24T04:36:38.710Z",
+  "title": "Enforce independent verification across Persi Connect machines",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

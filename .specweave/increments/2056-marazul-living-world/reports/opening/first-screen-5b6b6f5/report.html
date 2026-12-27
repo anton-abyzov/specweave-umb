@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tidebreak Run • Startup on M5</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:clamp(15px,3.2vw,26px);background:var(--background,#fbfaf6);color:var(--foreground,#202524);font:15px/1.48 var(--font-sans,system-ui);font-variant-numeric:tabular-nums}
+main{max-width:805px;margin:auto}p{margin:10px 0}header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--muted-foreground,#455b57);font-weight:600;font-size:12px;letter-spacing:.035em}header strong{font-weight:700;letter-spacing:.1em;color:var(--warning-foreground,#8c410f);background:var(--warning-surface,#ffeddc);border-radius:5px;padding:5px 9px}
+h1{font-size:clamp(24px,4.5vw,30px);font-weight:660;line-height:1.17;letter-spacing:-.035em;margin:18px 0}
+section{border-top:1px solid var(--border,#d2d9d8);padding:14px 0 15px}
+h2{font-size:15px;line-height:1.4;margin:0 0 10px}.lane{display:grid;grid-template-columns:68px 1fr 92px;align-items:center;gap:10px;font-size:14px;min-height:27px}code{font-size:13px;font-family:var(--font-mono,monospace)}.lane span{background:var(--secondary,#e4e9ec);border-radius:3px}.lane b{text-align:right;white-space:nowrap;font-size:14px}.lane i{background:var(--muted-foreground,#66747d);display:block;height:13px;border-radius:3px}.lane.after i{background:var(--chart-2,#117f74)}.faint,small{font-size:13px;color:var(--muted-foreground,#516661)}
+aside{padding-left:14px;border-left:3px solid var(--warning,#d48429);margin:12px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:right;padding:8px 1px;border-bottom:1px solid var(--border,#d2d9d8);vertical-align:top}th:first-child,td:first-child{text-align:left}summary{cursor:pointer;font-weight:600;font-size:14px;padding:10px 0}summary:focus-visible,a:focus-visible{outline:2px solid var(--ring,#147377)}a{color:inherit;text-underline-offset:3px}footer{font-size:13px;display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:450px){body{padding:14px}.lane{grid-template-columns:60px 1fr 84px;gap:7px}.lane b,td,th{font-size:13px}.lane code{font-size:12px}}
+</style><main><header><span>TIDEBREAK RUN &nbsp; / &nbsp; M5 &nbsp; · &nbsp; DECEMBER 25, 2026</span><strong>RELEASE HELD</strong></header>
+<h1>A faster first step still misses the budget</h1>
+<section aria-label="First simulation step · median of three runs"><h2>First simulation step · median of three runs</h2>
+ <div class="lane"><code>d9081b5</code><span><i style="width:100%"></i></span><b>190.29 ms</b></div>
+ <div class="lane after"><code>5b6b6f5</code><span><i style="width:77.3526%"></i></span><b>147.20 ms</b></div>
+ </section>
+<section aria-label="Response bodies for the same 45 vehicle images"><h2>Response bodies for the same 45 vehicle images</h2>
+ <div class="lane"><code>d9081b5</code><span><i style="width:100%"></i></span><b>12.33 MB</b></div>
+ <div class="lane after"><code>5b6b6f5</code><span><i style="width:21.1784%"></i></span><b>2.61 MB</b></div>
+ </section>
+<p>The first step took 43.1 ms less. All 186 tree poses and 29,944 collider signatures matched. Sharing images removed 156 repeat requests.</p>
+<aside><b>The menu missed its 10-second target.</b> It appeared after 303.76 s with SwiftShader. The owner’s 23-second wait came from another build. Software rendering cannot establish whether the M5 GPU got faster.</aside>
+<table><thead><tr><th>First visit</th><th>Measured</th><th>Target</th></tr></thead><tbody>
+<tr><td>Free roam movement</td><td>20.65 s</td><td>≤ 1 s</td></tr>
+<tr><td>Through menu</td><td>225.86 MB</td><td>&lt; 80 MB</td></tr>
+<tr><td>On disk, films excluded</td><td>329.45 MB</td><td>&lt; 220 MB</td></tr>
+</tbody></table>
+<p class="faint">Browser resource timings omit some requests. The first minute supplied 7 frame intervals. M5 GPU performance, the fixed route and Safari memory remain unverified.</p>
+<details><summary>Checks, data and limits</summary><table><thead><tr><th>Build</th><th>First step</th><th>Image bytes</th></tr></thead><tbody>
+<tr><td>d9081b5</td><td>190.29 ms</td><td>12,329,968</td></tr>
+<tr><td>5b6b6f5</td><td>147.20 ms</td><td>2,611,288</td></tr>
+</tbody></table>
+<p>All nine selected checks passed on <code>5b6b6f5</code>. The build matches 536 recorded hashes. The original browser run reached its 200-second deadline before the menu, so a menu speedup cannot be calculated.</p>
+<p>The single-step vehicle overlap on <code>d9081b5</code> reached 27.27 cm. The four-step peak was 4.95 cm. The corrected report separates both measurements.</p></details>
+<footer><a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/first-screen-5b6b6f5/integration.md">Full results</a><a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/first-screen-5b6b6f5/verified.txt">Checks</a><a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/first-screen-5b6b6f5/results.json">Timings</a><a href="/Users/anton/Projects/github/specweave-umb/.specweave/increments/2056-marazul-living-world/reports/opening/release-d9081b5/integration.md">Contact correction</a></footer>
+</main></html>

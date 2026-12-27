@@ -1,0 +1,5 @@
+apps/web/src/cloud/cloudEnvironments.logic.test.ts	cloud environments card	shows slot use as 'n of max'	1	delete	copy-style	Display wording of slot counts; no gate or branch worth a stop-work fix	
+apps/web/src/cloud/cloudEnvironments.logic.test.ts	cloud environments card	names the route and whether it still holds a slot	1	delete	copy-style	Route label wording only	
+apps/web/src/cloud/cloudEnvironments.logic.test.ts	cloud environments card	tells the picker a sleeping environment wakes when work is sent	1	delete	copy-style	Picker hint wording only	
+apps/web/src/cloud/connectSessionEnd.test.ts	when the window warns that its Connect sign-in ends (1417, AC-11)	writes the time left the way the button shows it	1	delete	copy-style	Duration formatting for a button label; stage and recheck tests keep the logic	
+apps/web/src/cloud/connectRoutePlan.test.ts	connectReachCopy	asks for the Connect sign-in when signed out	1	trim	copy-style	Drop the title and description wording assertions; keep the signIn flag	

@@ -1,0 +1,19 @@
+{
+  "id": "1911-persi-slash-search",
+  "uuid": "186ef415-2a4f-48b1-a672-cabd2ce3db54",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T18:29:00.445Z",
+  "updated": "2026-12-17T19:26:43.759Z",
+  "lastActivity": "2026-12-17T19:26:43.759Z",
+  "title": "persi.dev search for per/si: diagnose punctuation, indexing and ranking, ship organic fixes",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-17T19:26:43.752Z",
+  "approvedAt": "2026-12-17T19:26:43.759Z"
+}

@@ -1,0 +1,16 @@
+# Can I promise Friday?
+
+**A 55-second portrait film.** Anton speaks and operates his own watch. One project, two opinions, one decision. The premise is a launch note for a demo project called Field Notes. Before the take, put a short launch note promising Friday and a genuine unresolved physical-device check into that project. Use public-safe demo data and identify the project as a demo. Let the models discover the conflict themselves.
+
+| Cut | Voice | Picture |
+|---|---|---|
+| 0–6 s | **Anton:** “I already pay for Claude Code. Watch me get a second opinion on my launch, right from my wrist.” | Open mid-gesture on the real watch. Tap the actual conversation. Show the Claude mark beside its first caption. |
+| 6–17 s | **Anton, into watch:** “Persi, ask Field Notes to have Claude Opus 5.5 read my Friday launch note. Have Gemini 4 Neon check the promise against our open tasks. Can I send it?” | Hold the wrist through dictation. Read back the project name on Heard. Tap Send. Keep the actual destination card if the app asks. |
+| 17–25 s | **Anton:** “That went to my project coordinator. Here’s the note I was about to send.” | Match the project title from the wrist to the real coordinator window on M5. Enlarge the sentence about Friday, then the actual first model’s assessment. |
+| 25–36 s | **Anton:** “And here’s what the second reader found.” Then stop talking. | Show Gemini’s actual response beside the cited open task. Hold the key phrase for two seconds. Label any elapsed wait. Use the verified official mark next to each model label. |
+| 36–47 s | **Persi:** use the actual spoken answer. Reserve this space for one decision and its reason. | Return to the same wrist angle. Let the answer play cleanly. Tap the real reply to show its text. The optional speaking graphic sits beside the camera crop, tagged “Motion study.” |
+| 47–55 s | **Anton, if the check is still open:** “I’ll hold the Friday promise until I’ve tested it on the watch. Glad I asked.” | End on the relevant task and the wrist in one frame. Small Persi wordmark and persi.dev. |
+
+**Direction.** Say Persi as “PUR-see.” Treat the two models as Anton’s picks for this review. The first reads the proposed promise, the second tests it against evidence. If the first already spots the issue, keep that take and say “Both picked up the same open check.” If neither finds it, show what happened and change the closing verdict. Never supply the answer as if Persi said it. For a second opening take: “My launch note says Friday. I’m asking the two models I use for reviews if I can actually promise that.”
+
+**Proof at the edit.** Name the models only if the recorded provider/model receipts match. Capture their real badges or composite the exact official marks from the app’s provider logo assets beside the first and subsequent named appearances. Show the access source for Gemini as configured. Avoid implying a Claude subscription includes Gemini. Keep the paired iPhone available. If the watch opens a project coordinator directly instead of Persi routing across projects, identify that route in voice (“I opened Field Notes on my watch”) and drop the cross-project claim. If the result lands only on M5, end on M5 and describe that honestly.

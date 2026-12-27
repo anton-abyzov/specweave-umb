@@ -1,0 +1,10 @@
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-12T21:49:24.119Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antons-macbook-m4max","at":"2026-12-12T21:49:24.126Z","note":"session 01a26986-cda7-75e3-8d8f-dbc5f687d727"}
+{"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-12T21:49:24.127Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-12T21:49:24.132Z","evidence":"82 focused Swift tests passed serially. Retry uses fresh host approval and rejects a changed route. Offline disable stays local.\nHEAD 05b992ec07","link":"https://github.com/anton-abyzov/specwithcode/pull/1624"}
+{"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max","at":"2026-12-12T21:51:22.399Z"}
+{"t":"T-02","e":"done","by":"codex@antons-macbook-m4max","at":"2026-12-12T21:51:22.402Z","evidence":"Signed Debug iPhone and embedded Watch build 1841 verified with codesign --verify --strict. Recorded release gates in reports/release.md. Distribution pending.\nHEAD 05b992ec07","link":"https://github.com/anton-abyzov/specwithcode/pull/1624"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-12T22:00:57.478Z","note":"review by gemini-4-neon (google) at a97cc3345875: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-12T22:07:48.408Z","note":"review by gemini-4-neon (google) at 799c44f454a5: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-13T04:37:27.290Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max","at":"2026-12-13T04:37:27.318Z","status":"completed"}

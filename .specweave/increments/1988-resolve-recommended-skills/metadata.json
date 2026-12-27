@@ -1,0 +1,19 @@
+{
+  "id": "1988-resolve-recommended-skills",
+  "uuid": "68c1a7bb-695e-4f44-b7ca-551fd382a6e7",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-21T14:12:57.899Z",
+  "updated": "2026-12-21T16:07:45.888Z",
+  "lastActivity": "2026-12-21T16:07:45.888Z",
+  "title": "Resolve and recommended skills",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-21T16:07:45.886Z",
+  "approvedAt": "2026-12-21T16:07:45.888Z"
+}

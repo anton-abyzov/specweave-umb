@@ -1,12 +1,15 @@
 {
   "id": "1504-adversarial-review-of-artifacts-tutorial-scripts",
   "uuid": "99266a33-3102-41b0-820f-409da6e5e584",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-27T07:19:55.154Z",
-  "updated": "2026-12-04T17:11:35.105Z",
-  "lastActivity": "2026-12-04T17:11:35.105Z",
+  "updated": "2026-12-05T18:14:35.119Z",
+  "lastActivity": "2026-12-05T18:14:35.119Z",
   "title": "Adversarial review of artifacts tutorial scripts",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T18:14:35.117Z",
+  "approvedAt": "2026-12-05T18:14:35.119Z"
 }

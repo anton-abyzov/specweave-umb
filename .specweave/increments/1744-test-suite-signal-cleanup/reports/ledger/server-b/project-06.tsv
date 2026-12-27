@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/ProjectContextAdapters.test.ts		Codex starts a prompt waiting for a restore once, on its own native turn, not a late one	1	fix		Real 50ms Effect.sleep waits for the event reader before asserting the waiting prompt adopted second-turn; flaky under load, await the event	
+apps/server/src/project/ProjectContextLineDiff.test.ts		refuses a diff that does not fit the previous text	1	delete	dead-export	applyProjectContextLineDiff is only a test oracle; no production caller, so its refusal guards nothing	

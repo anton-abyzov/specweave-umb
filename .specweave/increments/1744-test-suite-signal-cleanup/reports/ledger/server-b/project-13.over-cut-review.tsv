@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/currentTimeLine.test.ts		follows daylight saving and half-hour zones	1	delete	duplicate	DST and half-hour offsets exercise Intl through the same utcOffset path as the exact-format case	names the weekday, date, time, zone abbreviation, IANA zone and offset
+apps/server/src/project/firstFeatureSample.test.ts	firstFeatureGuideAfterMark	starts a left guide again with a new start and no end	1	delete	duplicate	restarting a left guide with a new start and no end is asserted in the guide-marks case	records guide marks on the sample only
+apps/server/src/project/firstFeatureSample.test.ts	firstFeatureGuideAfterMark	keeps a finished guide finished	1	delete	duplicate	finished guide stays finished is asserted in the guide-marks case and the racing-marks case	records guide marks on the sample only

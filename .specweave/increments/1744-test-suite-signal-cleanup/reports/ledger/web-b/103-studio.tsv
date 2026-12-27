@@ -1,0 +1,13 @@
+apps/web/src/studio/projectKnowledgeModel.test.ts	project knowledge presentation	explains each mode, and that the coordinator only gets a catalog	1	delete	copy-style	Asserts exact UI copy; mode logic is covered by the failed-build and capacity cases	
+apps/web/src/studio/projectKnowledgeModel.test.ts	project knowledge presentation	states the inline allowance plainly in both modes	1	delete	copy-style	Exact wording of allowance text; threshold logic stays in the past-allowance case	in search mode, claims memory is past the allowance only when it is
+apps/web/src/studio/projectKnowledgeModel.test.ts	project knowledge presentation	counts left-out files by reason, or says nothing when none are	1	delete	copy-style	Pluralised sentence wording only	
+apps/web/src/studio/projectKnowledgeModel.test.ts	project knowledge presentation	rounds token estimates the way people read them	1	delete	copy-style	Display rounding of an estimate no user relies on exactly	
+apps/web/src/studio/projectKnowledgeModel.test.ts	project knowledge presentation	shows a hit's date and leaves out one the host did not send	1	delete	copy-style	Locale date formatting of a display label	
+apps/web/src/studio/projectPaneModel.test.ts	library files	names the Kind column as a file manager does	1	delete	copy-style	Column label wording	
+apps/web/src/studio/projectPaneModel.test.ts	library files	formats sizes in decimal units	1	delete	copy-style	Display formatting of a size	
+apps/web/src/studio/projectPaneModel.test.ts	library files	shows the time for today and the date otherwise	1	delete	copy-style	Display date formatting	
+apps/web/src/studio/projectPaneModel.test.ts	library files	takes the last path segment as the name	1	delete	trivial	Last path segment split, no branch worth a case	
+apps/web/src/studio/projectPaneModel.test.ts	project pull requests	groups drafts with open pull requests	1	delete	trivial	Three-way label lookup	
+apps/web/src/studio/projectRepositories.test.ts	copyRepositoryText	says the copy has everything when every checkout is there	1	delete	copy-style	Sentence wording; the missing and different cases cover the summary logic	names missing checkouts and what is in the way of the others
+apps/web/src/studio/projectListVisibility.test.ts	project pickers	says why a current selection cannot be chosen	1	delete	copy-style	Exact label text per reason; reason selection is tested elsewhere	never offers an archived or automated selection; describes it apart instead
+apps/web/src/studio/projectOrder.test.ts		compares orders by content	1	delete	trivial	Two-line equality helper with no branch	

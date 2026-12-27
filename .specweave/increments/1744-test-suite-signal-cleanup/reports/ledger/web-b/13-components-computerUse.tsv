@@ -1,0 +1,1 @@
+apps/web/src/components/computerUse/ComputerUsePermissions.test.tsx		says computer use is macOS only when the machine runs %s	1/row2	delete	each-row	Linux takes the same unsupported-platform branch as Windows; test 8 also covers linux	1/row1

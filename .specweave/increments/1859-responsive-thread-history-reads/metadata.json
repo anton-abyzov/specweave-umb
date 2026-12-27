@@ -1,0 +1,19 @@
+{
+  "id": "1859-responsive-thread-history-reads",
+  "uuid": "8370498c-ade7-457b-9f59-b90047089ffd",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-14T12:19:19.782Z",
+  "updated": "2026-12-14T13:13:12.901Z",
+  "lastActivity": "2026-12-14T13:13:12.901Z",
+  "title": "Keep local thread history responsive during background reads",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-14T13:13:12.898Z",
+  "approvedAt": "2026-12-14T13:13:12.901Z"
+}

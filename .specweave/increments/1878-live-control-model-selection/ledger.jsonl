@@ -1,0 +1,26 @@
+{"t":"*","e":"status","by":"live-lead","at":"2026-12-15T01:10:07.280Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"live-lead","at":"2026-12-15T01:10:07.283Z","note":"session 01a27701-f6f1-77e2-b5a3-06ac9288938b"}
+{"t":"T-01","e":"claim","by":"live-lead","at":"2026-12-15T01:10:07.284Z"}
+{"t":"T-02","e":"claim","by":"live-lead","at":"2026-12-15T01:11:04.260Z"}
+{"t":"T-03","e":"claim","by":"live-lead","at":"2026-12-15T01:13:37.711Z"}
+{"t":"T-01","e":"done","by":"live-lead","at":"2026-12-15T01:18:19.062Z","evidence":"Offline resolver and AppKit session fixtures pass. Reproduced aliases, incomplete and negated speech, ambiguous controls and a correction. reports/local.log\nHEAD b89933d13"}
+{"t":"T-04","e":"claim","by":"live-lead","at":"2026-12-15T01:18:20.733Z"}
+{"t":"*","e":"note","by":"cli@AntonM5AXPROLED.lan","at":"2026-12-15T01:25:57.339Z","note":"renumbered from 1876-live-control-model-selection to 1878-live-control-model-selection"}
+{"t":"T-02","e":"done","by":"live-lead","at":"2026-12-15T01:26:28.438Z","evidence":"9 focused provider, catalogue and parser tests passed, including policy, no retry and unknown ID cases. Offline only.\nHEAD 27d6d6772"}
+{"t":"T-03","e":"done","by":"live-lead","at":"2026-12-15T01:26:31.400Z","evidence":"Authenticated loopback HTTP test, 28 desktop tests, two focused type checks and an inherited Node to Swift socket exchange passed without provider traffic.\nHEAD 27d6d6772"}
+{"t":"T-04","e":"done","by":"live-lead","at":"2026-12-15T01:26:55.245Z","evidence":"Swift socket tests passed including cancellation, stale reply, malformed frame and modified preview. AppKit rendered verified one-time destination in light and dark appearance. End-to-end descriptor proof with Electron transport against Swift fixture passed.\nHEAD 27d6d6772"}
+{"t":"T-06","e":"claim","by":"live-lead","at":"2026-12-15T01:26:56.285Z"}
+{"t":"T-06","e":"done","by":"live-lead","at":"2026-12-15T01:32:00.807Z","evidence":"Offscreen native fixture in both appearances passed. Verified safe-area layout on two displays, visible mic state, local Stop on mouse-down, stale work rejection, one-minute same-window limit and the elapsed provider warning. No live audio captured.\nHEAD 27d6d6772"}
+{"t":"T-07","e":"claim","by":"live-lead","at":"2026-12-15T01:32:01.844Z"}
+{"t":"T-07","e":"done","by":"live-lead","at":"2026-12-15T01:34:13.923Z","evidence":"Verified the stable Chrome Developer ID requirement against the local application. Access policy and resolver fixtures passed for signature failure, role exclusion, canonical names and guidance only. No live website or browser action.\nHEAD 27d6d6772"}
+{"t":"T-05","e":"claim","by":"live-lead","at":"2026-12-15T01:34:14.668Z"}
+{"t":"T-05","e":"done","by":"live-lead","at":"2026-12-15T01:36:48.829Z","evidence":"The five offline Swift fixtures, the arm64 build and Intel object compilation passed. Mac menu injection, IPC, HTTP and provider boundary tests passed, as did focused desktop and server type checks. Timed 1000 local selections on M5 with median 0.066 ms, p95 0.111 ms. Apple matched 5/6 expected outcomes. The final case was unavailable and took no action. No physical mic, press, paid model, signing or end-to-end speed claim.\nHEAD 27d6d6772"}
+{"t":"T-08","e":"claim","by":"live-lead","at":"2026-12-15T01:43:39.427Z"}
+{"t":"T-08","e":"done","by":"live-lead","at":"2026-12-15T01:47:44.840Z","evidence":"c21ccac23. Recompiled Swift fixture passed the one-ID round trip through the desktop, local server and mock Jev transport. The release stager produced arm64, ad hoc hardened signature and audio entitlement verified. Apple's recognizer selected Zoom In from the generated sentence in debug and hardened-runtime tests. Five suites and 38 desktop tests passed. No live microphone, physical approval or provider traffic.\nHEAD b7c321a28"}
+{"t":"T-09","e":"claim","by":"live-lead","at":"2026-12-15T01:52:12.206Z"}
+{"t":"T-09","e":"done","by":"live-lead","at":"2026-12-15T01:55:41.577Z","evidence":"App 28df7bd20 and c21ccac23 address six reviewer findings. Five Swift suites, 38 desktop tests, 78 driver and rules tests passed. Scoped desktop and server types passed. The native fixture returned one ID and made zero external calls. M5 recognized Zoom In from a generated clip, no live microphone. See reports/t09-native.log, reports/t09-provider.log, reports/t09-speech.log and reports/round-trip-verified.log.\nHEAD f1db0c0f3"}
+{"t":"T-10","e":"claim","by":"live-lead","at":"2026-12-15T02:02:50.898Z"}
+{"t":"T-10","e":"done","by":"live-lead","at":"2026-12-15T02:04:41.425Z","evidence":"App 0179fac96 reproduced and fixed the saturated toolbar case. The same 320-node fixture changed from child missing to child present. The web area refused a read, the Mac callback now drops a late finish, and all five native suites plus 38 desktop tests passed. See reports/nested-before.log, reports/nested-after.log and reports/t10-native.log.\nHEAD 762a6bb50"}
+{"t":"*","e":"note","by":"live-lead","at":"2026-12-15T02:21:33.538Z","note":"review by gemini-4-neon (google) at 0179fac966f3: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"live-lead","at":"2026-12-15T02:21:39.074Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"live-lead","at":"2026-12-15T02:21:39.077Z","status":"completed"}

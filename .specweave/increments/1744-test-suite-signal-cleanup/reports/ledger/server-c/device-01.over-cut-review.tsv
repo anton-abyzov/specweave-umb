@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/device/DeviceService.test.ts		host retry exposes actionable failure without internal IDs or diagnostics	1	delete	duplicate	Same untyped-cause branch and retryHost check as the each-table row for an untyped offline cause	reports $name through manual and agent host readiness 1/row6
+apps/server/src/device/hubToken.test.ts		hub sockets carry the token on the upgrade	1	delete	duplicate	The real socket proxy test already needs the Bearer hub token on the upgrade to pass	preserves binary input and admission frames through the real socket proxy
+apps/server/src/device/deviceSetupTargets.test.ts	device setup targets	opens each named target on a Mac with a fixed command	1	delete	trivial	Asserts a constant command table and opened:true; a wrong app name shows at once on first use; refusal tests stay	
+apps/server/src/device/localSshDeviceHost.test.ts		removes only self targets from a fanned-out host list	1	delete	duplicate	Effect.filter wrapper; the SSH reconcile test already keeps a remote host through it	reconciles SSH host settings without publishing no-op changes

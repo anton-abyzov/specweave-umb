@@ -1,0 +1,404 @@
+file	describe_path	title	occurrence
+apps/desktop/scripts/verify-preload-bundle.test.mjs	desktop preload bundle verifier	ignores import-like text in strings	1
+apps/desktop/scripts/verify-preload-bundle.test.mjs	desktop preload bundle verifier	rejects unsupported require calls with comments before the opening parenthesis	1
+apps/desktop/src/app/DesktopClerkOAuthTransport.test.ts	the desktop's Clerk OAuth open handler	a logger that throws changes nothing: the wait, the callback and cleanup all still work	1
+apps/desktop/src/app/DesktopClerkOAuthTransport.test.ts	the desktop's Clerk OAuth open handler	cleanup still removes everything when one removal throws	1
+apps/desktop/src/app/DesktopClerkOAuthTransport.test.ts	the desktop's Clerk OAuth open handler	opens %s	1
+apps/desktop/src/app/DesktopConnectionCatalogStore.test.ts	DesktopConnectionCatalogStore	reports the failed catalog write operation and path	1
+apps/desktop/src/app/DesktopConnectionCatalogStore.test.ts	DesktopConnectionCatalogStore	reports the legacy migration stage	1
+apps/desktop/src/app/DesktopEarlyElectronStartup.test.ts	DesktopEarlyElectronStartup	preserves absolute root paths when resolving early settings	1
+apps/desktop/src/app/DesktopEarlyElectronStartup.test.ts	DesktopEarlyElectronStartup	treats whitespace-only STUDIO_HOME as unconfigured in development	1
+apps/desktop/src/artifactApps/ArtifactAppLaunchers.test.ts	macArtifactAppBundle	rejects an unsanitized name with %s	1/row2
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	resolveArtifactAppName	uses the look-alike suffix	1
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	%j -> %j	1/row10
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	%j -> %j	1/row12
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	%j -> %j	1/row17
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	%j -> %j	1/row20
+apps/desktop/src/artifactApps/ArtifactAppName.test.ts	sanitizeArtifactAppName	%j -> %j	1/row6
+apps/desktop/src/artifactApps/ArtifactAppPowerService.test.ts	ArtifactAppPowerService permissions	names the system tray outside macOS	1
+apps/desktop/src/artifactApps/ArtifactAppRecords.test.ts	ArtifactAppRecords	reads %s as no installs	1/row1
+apps/desktop/src/artifactApps/ArtifactAppRecords.test.ts	ArtifactAppRecords	reads %s as no installs	1/row2
+apps/desktop/src/artifactApps/ArtifactAppRecords.test.ts	ArtifactAppRecords	reads %s as no installs	1/row5
+apps/desktop/src/artifactApps/ArtifactAppRouting.test.ts	resolveArtifactAppLaunch	ignores anything that is not a well-formed launch URL	1
+apps/desktop/src/backend/DesktopBackendConfiguration.test.ts	DesktopBackendConfiguration	resolveWsl reuses the primary's bootstrap token	1
+apps/desktop/src/backend/localServiceAttach.test.ts	parseWindowsCommandLine	applies the backslash-before-quote and doubled-quote rules	1
+apps/desktop/src/backend/localServiceAttach.test.ts	reservedServicePorts	collects the recorded ports	1
+apps/desktop/src/cli/commandLineTool.test.ts	review round 1	skips a dangling .bash_profile on macOS, as bash does	1
+apps/desktop/src/computerUse/computerUseJxaScripts.test.ts	JXA_AX_ACTION_SCRIPT and JXA_WINDOWS_SCRIPT window disambiguation	captures kCGWindowName in JXA_WINDOWS_SCRIPT for title-based AX verification	1
+apps/desktop/src/computerUse/computerUseJxaScripts.test.ts	JXA_INPUT_SCRIPT safety invariants	never posts global Escape or unchecked global mouse-up when cancelling a drag	1
+apps/desktop/src/computerUse/computerUseJxaScripts.test.ts	JXA_INPUT_SCRIPT safety invariants	refuses control characters in foreground unicodeText before posting any key event	1
+apps/desktop/src/computerUse/computerUseSteps.test.ts	iPhone Mirroring	handles the new steps in the input script and reads windows by bundle id	1
+apps/desktop/src/electron/DesktopProcessErrorGuard.test.ts	installDesktopProcessErrorGuards	escalates local TCP ERR_STREAM_WRITE_AFTER_END as fatal	1
+apps/desktop/src/electron/DesktopProcessErrorGuard.test.ts	installDesktopProcessErrorGuards	escalates writing to an unopened net.Socket (ERR_SOCKET_CLOSED) as fatal	1
+apps/desktop/src/electron/DesktopProcessErrorGuard.test.ts	installDesktopProcessErrorGuards	treats real closed UDP socket ERR_SOCKET_DGRAM_NOT_RUNNING as fatal	1
+apps/desktop/src/electron/ElectronProtocol.test.ts	ElectronProtocol	preserves protocol registration failures	1
+apps/desktop/src/electron/ElectronProtocol.test.ts	ElectronProtocol	preserves protocol unregistration failures	1
+apps/desktop/src/electron/ElectronShell.test.ts	ElectronShell	copies text to the system clipboard	1
+apps/desktop/src/electron/ElectronShell.test.ts	ElectronShell	does not open non-remote editor URLs	1
+apps/desktop/src/electron/ElectronUpdater.test.ts	ElectronUpdater	preserves the execution-time channel on download failures	1
+apps/desktop/src/electron/ElectronUpdater.test.ts	ElectronUpdater	scopes updater event listeners	1
+apps/desktop/src/electron/ElectronUpdater.test.ts	ElectronUpdater	sets full changelog mode	1
+apps/desktop/src/ipc/DesktopIpc.test.ts	DesktopIpc	preserves sync unregistration context and cause in the finalizer defect	1
+apps/desktop/src/ipc/methods/artifactApps.test.ts	artifact app IPC	uninstalls and lists through the installer and records	1
+apps/desktop/src/ipc/methods/computerUse.test.ts	first-run resume marker	keeps the machines Files and commands was answered for	1
+apps/desktop/src/ipc/methods/preview.test.ts	preview IPC methods	keeps the public automation status tab id limit	1
+apps/desktop/src/ipc/methods/preview.test.ts	preview IPC methods	preserves lone surrogates without collapsing them to replacement characters	1
+apps/desktop/src/ipc/methods/snapShot.test.ts	window capture IPC	checks shortcut availability for a trusted renderer	1
+apps/desktop/src/ipc/methods/snapShot.test.ts	window capture IPC	forwards the accessibility permission preference from a trusted renderer	1
+apps/desktop/src/ipc/methods/snapShot.test.ts	window capture IPC	suppresses the active shortcut for a trusted renderer	1
+apps/desktop/src/linuxCleanRestart.test.ts	cleanRestartEnvFile	quotes its own path too	1
+apps/desktop/src/preview/BrowserImport/SafariCookies.test.ts	isPermissionDenied	does not treat an unrelated failure as permission denied	1
+apps/desktop/src/preview/BrowserImport/SafariCookies.test.ts	safariAccessGranted	does not mistake TCC denial for a grant	1
+apps/desktop/src/preview/PickedElementPayload.test.ts	isPickedElementPayload	accepts an empty stack array	1
+apps/desktop/src/preview/PickedElementPayload.test.ts	isPickedElementPayload	rejects payloads with %s	1/row3
+apps/desktop/src/preview/PickedElementPayload.test.ts	isPickedElementPayload	rejects payloads with %s	1/row4
+apps/desktop/src/preview/PickedElementPayload.test.ts	isPickedElementPayload	rejects payloads with %s	1/row6
+apps/desktop/src/preview/PickedElementPayload.test.ts	isPickedElementPayload	rejects payloads with %s	1/row8
+apps/desktop/src/preview/PickedElementPayload.test.ts	isPickedElementPayload	rejects payloads with %s	1/row9
+apps/desktop/src/preview/WebviewPreferences.test.ts	PREVIEW_WEBVIEW_PREFERENCES	contains no whitespace (Electron's parser does not trim)	1
+apps/desktop/src/preview/WebviewPreferences.test.ts	PREVIEW_WEBVIEW_PREFERENCES	uses canonical JS-boolean string literals (not yes/no, on/off, 1/0)	1
+apps/desktop/src/screenShare/screenShareImports.test.ts	the screen-share host (1490 AC-10)	would catch every form of such an import	1
+apps/desktop/src/screenShare/screenShareSession.logic.test.ts	what was sealed as the session ended	with nothing held back, the last word is sealed and says why	1
+apps/desktop/src/settings/DesktopAppSettings.test.ts	DesktopSettings	defaults packaged nightly builds to the nightly update channel	1
+apps/desktop/src/settings/DesktopClientSettings.test.ts	DesktopClientSettings	saves through a symlinked client settings file without replacing the link	1
+apps/desktop/src/settings/DesktopSavedEnvironments.test.ts	DesktopSavedEnvironments	treats empty saved environment documents as empty	1
+apps/desktop/src/snapShot/CaptureShortcutConfig.test.ts		preserves a UTF-8 BOM through preview and apply	1
+apps/desktop/src/snapShot/PortalCaptureShortcut.test.ts		reports denied/cancelled response %s and offers the desktop permissions UI	1/row2
+apps/desktop/src/snapShot/captureConfigEdit.test.ts	Niri capture config edits	preserves Unicode spacing around nodes and line continuations	1
+apps/desktop/src/ssh/DesktopSshEnvironment.test.ts	sshEnvironment	keeps prompt presentation diagnostics distinct from the legacy wrapper message	1
+apps/desktop/src/telemetry/DesktopCrashReporter.test.ts	DesktopCrashReporter	sends a self test report when asked	1
+apps/desktop/src/updates/DesktopUpdates.test.ts	DesktopUpdates	preserves complete causes for update poller and event failures	1
+apps/desktop/src/updates/DesktopUpdates.test.ts	DesktopUpdates	says a dev run is not a production build before the updater is configured	1
+apps/desktop/src/updates/DesktopUpdates.test.ts	DesktopUpdates	updates and broadcasts state from updater events	1
+apps/desktop/src/updates/DesktopUpdates.test.ts	DesktopUpdates	words update notices for found and downloaded releases	1
+apps/desktop/src/updates/appActivationGate.test.ts	evaluateAppActivation	says the service is behind without blaming an error it does not have	1
+apps/desktop/src/updates/installAttempt.test.ts	the install attempt review	does not look in a Linux journal elsewhere	1
+apps/desktop/src/updates/signedDebInstall.test.ts	installSignedDeb	reports the helper's refusal %i, without a prompt	1/row2
+apps/desktop/src/updates/signedDebInstall.test.ts	installSignedDeb	reports the helper's refusal %i, without a prompt	1/row3
+apps/desktop/src/updates/signedDebInstall.test.ts	installSignedDeb	reports the helper's refusal %i, without a prompt	1/row4
+apps/desktop/src/updates/studioServiceUpdates.test.ts	studioServiceUpdates	names the agent's launchd job after the service	1
+apps/desktop/src/voice/vocabulary.test.ts	vocabulary parsing	keeps an ordinary term: %s	1/row11
+apps/desktop/src/voice/vocabulary.test.ts	vocabulary parsing	keeps an ordinary term: %s	1/row2
+apps/desktop/src/window/QuitHold.test.ts	makeQuitShortcutHandler	quits on a quick second press in hold mode	1
+apps/desktop/src/wsl/wslPathParsing.test.ts	extractDistroFromUncPath	returns null when the segment is not a valid distro name	1
+apps/mobile/src/connection/background-activity.test.ts	mobile background activity	keeps delimiter-containing environment and scope values distinct	1
+apps/mobile/src/connection/environment-cache-store.test.ts	cooperative shell cache encoding	keeps concurrent saves independent	1
+apps/mobile/src/connection/environment-cache-store.test.ts	mobile SQLite environment cache store	round-trips schema-validated VCS refs	1
+apps/mobile/src/features/agent-awareness/liveActivityPreferences.test.ts	liveActivityPreferences	pushes enabled Live Activity preferences to relay registrations	1
+apps/mobile/src/features/agent-awareness/notificationNavigation.test.ts	extractAgentNotificationDeepLink	normalizes explicit thread deep links from APNs payload data	1
+apps/mobile/src/features/agent-awareness/remoteRegistration.test.ts	makeRelayDeviceRegistrationRequest	overrides persisted preferences for an in-flight registration	1
+apps/mobile/src/features/connection/environmentSections.test.ts	mobile environment settings sections	keeps an available saved relay environment as a fallback when listing is unavailable	1
+apps/mobile/src/features/connection/environmentSections.test.ts	mobile environment settings sections	keeps failed relay environments in the local connection row	1
+apps/mobile/src/features/connection/environmentSections.test.ts	mobile environment settings sections	offers Studio Connect for a machine saved only over the LAN, as an added route	1
+apps/mobile/src/features/devices/device-stream-document.test.ts	native device stream messages	ignores invalid bridge messages: %s	1/row3
+apps/mobile/src/features/devices/device-stream-document.test.ts	native device stream messages	ignores invalid bridge messages: %s	1/row9
+apps/mobile/src/features/home/threadArchive.test.ts	threadCanArchive	*	1
+apps/mobile/src/features/sharing/incoming-share-inbox.test.ts	IncomingShareInbox	keeps content-identical shares addressable by their own ids	1
+apps/mobile/src/features/sharing/incoming-share-model.test.ts	incoming native shares	uses the destination server's attachment limit in share warnings	1
+apps/mobile/src/features/terminal/useTerminalSurfaceBuffer.test.ts		does not carry history into another terminal target (%s)	1/row2
+apps/mobile/src/features/terminal/useTerminalSurfaceBuffer.test.ts		does not carry history into another terminal target (%s)	1/row3
+apps/mobile/src/features/threads/use-composer-command-menu.test.ts	workspace command discovery retry	does not poll a healthy %s workspace without discovery	1/row2
+apps/mobile/src/features/updates/app-updates.test.ts	registerHiddenUpdateTap	unlocks the manual check on the fifth tap	1
+apps/mobile/src/lib/appLinking.test.ts	shouldHandleAppLink	handles path-bearing URL %s	1/row3
+apps/mobile/src/lib/attachmentDownload.test.ts	downloadAndShareAttachment	uses a safe basename for %j	1/row4
+apps/mobile/src/lib/connection.test.ts	mobile remote connection records	identifies native tablets separately from phones	1
+apps/mobile/src/lib/connection.test.ts	mobile remote connection records	includes the mobile app version when the client provides it	1
+apps/mobile/src/lib/markdownLinks.test.ts	resolveMarkdownLinkPresentation	extracts external link hosts	1
+apps/mobile/src/lib/markdownMedia.test.ts	resolveMarkdownMediaPreview	keeps encoded filename and UNC semantics for %s	1/row2
+apps/mobile/src/lib/storage.test.ts	mobile connection storage	drops the removed Android layout preference (%s)	1/row2
+apps/mobile/src/lib/storage.test.ts	mobile connection storage	drops the removed theme transition preference	1
+apps/mobile/src/lib/storage.test.ts	mobile connection storage	persists independent light and dark theme choices	1
+apps/mobile/src/state/pending-task-editor-writes.test.ts	pending task editor writes	chains three rapid editor saves in order	1
+apps/mobile/src/state/pending-task-editor-writes.test.ts	pending task editor writes	lets a later editor retry after its predecessor write fails	1
+apps/mobile/src/state/teamRules.test.ts	Team rules section	lists reach and tools	1
+apps/mobile/src/state/teamRules.test.ts	Team rules section	shows only what the rules set	1
+apps/mobile/src/state/thread-outbox.test.ts	thread outbox	replaces an existing message when an enqueue retry uses the same id	1
+apps/mobile/src/state/thread-provider-switching.test.ts	threadAllowsProviderSwitch	offers every provider when the session can hand the conversation off	1
+apps/mobile/src/state/use-composer-drafts.test.ts	mobile composer drafts	decodes model option memory from the composer document	1
+apps/mobile/src/state/use-composer-drafts.test.ts	mobile composer drafts	hydrates generic file attachments from their saved local paths	1
+apps/mobile/src/state/use-composer-drafts.test.ts	mobile composer drafts	hydrates the global sticky model selection	1
+apps/mobile/src/state/use-composer-drafts.test.ts	mobile composer drafts	removes $name after its last reference is deleted, while retaining native images	1/row2
+infra/relay/src/admin/ConnectAdmin.test.ts	what a Connect owner reads	totals across every account	1
+infra/relay/src/admin/ConnectAdmin.test.ts	who may use the Connect admin routes	hides every route from an empty owner list too	1
+infra/relay/src/admin/ConnectAdminActions.test.ts	who may change a Connect account	the public API description does not list the action routes	1
+infra/relay/src/admin/ConnectAdminFilters.test.ts	the Connect admin's account filters	narrows a search's ids by the filter too	1
+infra/relay/src/admin/ConnectAdminQueries.test.ts	the Connect admin's read of the relay database	round-trips its own cursor	1
+infra/relay/src/agentActivity/AgentActivityPublisher.test.ts	AgentActivityPublisher	queues push notifications for notification-only environment links	1
+infra/relay/src/agentActivity/AgentActivityPublisher.test.ts	makeAggregateState	drops finished threads from the aggregate after the display window	1
+infra/relay/src/agentActivity/AgentActivityRows.test.ts	AgentActivityRows	preserves activity context on persistence failures	1
+infra/relay/src/agentActivity/ApnsClient.test.ts	ApnsClient	preserves APNs request context and the HTTP cause	1
+infra/relay/src/agentActivity/ApnsDeliveryQueue.test.ts	ApnsDeliveryQueue	preserves job identity and the queue sender cause	1
+infra/relay/src/agentActivity/DeliveryAttempts.test.ts	DeliveryAttempts	preserves operation context and causes for persistence failures	1
+infra/relay/src/agentActivity/Devices.test.ts	Devices	attaches the user to device list failures	1
+infra/relay/src/agentActivity/Devices.test.ts	Devices	identifies the failed device registration stage	1
+infra/relay/src/agentActivity/Devices.test.ts	Devices	identifies the failed device unregistration stage	1
+infra/relay/src/agentActivity/FcmDeliveries.test.ts	Android delivery routing	trims and truncates alert text like iOS	1
+infra/relay/src/agentActivity/LiveActivities.test.ts	LiveActivities	preserves correlation context and causes for persistence failures	1
+infra/relay/src/agentActivity/MobileRegistrations.test.ts	MobileRegistrations	registers devices through the device persistence service	1
+infra/relay/src/agentActivity/MobileRegistrations.test.ts	MobileRegistrations	unregisters the current user's device	1
+infra/relay/src/agentActivity/notificationBadge.test.ts	waitingCount	treats a missing row as not waiting	1
+infra/relay/src/auth/DpopProofs.test.ts	DpopProofReplay	prunes expired proof rows from the maintenance path	1
+infra/relay/src/deploymentConfig.test.ts	relayResourceNameForStage	isolates production and personal stages	1
+infra/relay/src/environments/EnvironmentLinks.test.ts	EnvironmentLinks	retains link lookup failures with user and environment identity	1
+infra/relay/src/environments/ManagedEndpointAllocations.test.ts	ManagedEndpointAllocations	retains database failures with allocation operation and identity	1
+infra/relay/src/environments/ManagedEndpointReaper.test.ts	ManagedEndpointReaper	records dry-run counters on the sweep span	1
+infra/relay/src/environments/ManagedTunnelLimits.test.ts	ManagedTunnelLimits	retains database failures with operation and user identity	1
+infra/relay/src/reports/Reports.test.ts	crash reports	answers a CORS preflight from the marketing site	1
+packages/client-runtime/src/connection/errors.test.ts	mapRemoteDpopEnvironmentError	does not present a generic environment auth error as confirmed clock skew	1
+packages/client-runtime/src/connection/presentation.test.ts	connection presentation	preserves profile display information without exposing credentials	1
+packages/client-runtime/src/connection/presentation.test.ts	connection presentation	preserves the latest failure while the next attempt is active	1
+packages/client-runtime/src/connection/resolver.test.ts	ConnectionResolver	exports the complete relay authorization flow through the product tracer	1
+packages/client-runtime/src/connection/supervisor.test.ts	retryMaxDelayMs for a machine that was just connected	never lengthens the ladder of the server on this machine	1
+packages/client-runtime/src/environment/endpoint.test.ts	advertised endpoint helpers	creates provider-neutral endpoint records	1
+packages/client-runtime/src/markdownImages.test.ts	classifyMarkdownImageSource	blocks unsupported or unresolved source %s	1/row10
+packages/client-runtime/src/markdownImages.test.ts	classifyMarkdownImageSource	blocks unsupported or unresolved source %s	1/row4
+packages/client-runtime/src/markdownImages.test.ts	classifyMarkdownImageSource	blocks unsupported or unresolved source %s	1/row9
+packages/client-runtime/src/markdownImages.test.ts	classifyMarkdownImageSource	maps %s to a workspace file	1/row11
+packages/client-runtime/src/markdownImages.test.ts	classifyMarkdownImageSource	maps %s to a workspace file	1/row2
+packages/client-runtime/src/markdownImages.test.ts	classifyMarkdownImageSource	maps %s to a workspace file	1/row7
+packages/client-runtime/src/markdownLinks.test.ts	fileBasename	labels %s as %s	1/row3
+packages/client-runtime/src/markdownLinks.test.ts	inlineCodeFilePathCandidate	distinguishes file paths from code and hostnames in %s	1/row16
+packages/client-runtime/src/markdownLinks.test.ts	inlineCodeFilePathCandidate	distinguishes file paths from code and hostnames in %s	1/row18
+packages/client-runtime/src/markdownLinks.test.ts	inlineCodeFilePathCandidate	distinguishes file paths from code and hostnames in %s	1/row21
+packages/client-runtime/src/markdownLinks.test.ts	inlineCodeFilePathCandidate	distinguishes file paths from code and hostnames in %s	1/row22
+packages/client-runtime/src/markdownLinks.test.ts	inlineCodeFilePathCandidate	distinguishes file paths from code and hostnames in %s	1/row23
+packages/client-runtime/src/markdownLinks.test.ts	inlineCodeFilePathCandidate	distinguishes file paths from code and hostnames in %s	1/row24
+packages/client-runtime/src/markdownLinks.test.ts	inlineCodeFilePathCandidate	distinguishes file paths from code and hostnames in %s	1/row3
+packages/client-runtime/src/markdownLinks.test.ts	isMarkdownFileLinkLabel	classifies %s for %s	1/row1
+packages/client-runtime/src/markdownLinks.test.ts	parseMarkdownFileLink	does not treat %s as a file	1/row5
+packages/client-runtime/src/markdownLinks.test.ts	parseMarkdownFileLink	does not treat %s as a file	1/row9
+packages/client-runtime/src/markdownLinks.test.ts	parseMarkdownFileLink	recognizes %s as a file	1/row13
+packages/client-runtime/src/markdownLinks.test.ts	parseMarkdownFileLink	recognizes %s as a file	1/row2
+packages/client-runtime/src/markdownLinks.test.ts	parseMarkdownFileLink	recognizes %s as a file	1/row4
+packages/client-runtime/src/markdownLinks.test.ts	workspaceRelativeFilePath	relates %s to %s	1/row15
+packages/client-runtime/src/markdownLinks.test.ts	workspaceRelativeFilePath	relates %s to %s	1/row19
+packages/client-runtime/src/markdownLinks.test.ts	workspaceRelativeFilePath	relates %s to %s	1/row2
+packages/client-runtime/src/markdownLinks.test.ts	workspaceRelativeFilePath	relates %s to %s	1/row20
+packages/client-runtime/src/markdownLinks.test.ts	workspaceRelativeFilePath	relates %s to %s	1/row5
+packages/client-runtime/src/markdownLinks.test.ts	workspaceRelativeFilePath	relates %s to %s	1/row7
+packages/client-runtime/src/mediaReference.test.ts	mediaFileReference	preserves %s and only labels paths inside %s as relative	1/row11
+packages/client-runtime/src/mediaReference.test.ts	mediaFileReference	preserves %s and only labels paths inside %s as relative	1/row7
+packages/client-runtime/src/mediaSource.test.ts	resolveMediaSource	serves Studio attachment files in place like any other host path	1
+packages/client-runtime/src/mediaSource.test.ts	resolveMediaSource > host paths	resolves %s through the environment	1/row2
+packages/client-runtime/src/mediaSource.test.ts	resolveMediaSource > host paths	resolves %s through the environment	1/row5
+packages/client-runtime/src/mediaSource.test.ts	resolveMediaSource > host paths	resolves %s through the environment	1/row6
+packages/client-runtime/src/mediaSource.test.ts	resolveMediaSource > host paths	resolves %s through the environment	1/row8
+packages/client-runtime/src/mediaSource.test.ts	resolveMediaSource > host paths	returns null for the non-media path %s	1/row3
+packages/client-runtime/src/mediaSource.test.ts	resolveMediaSource > host paths	tells whether %s was written relative to the workspace	1/row2
+packages/client-runtime/src/mediaSource.test.ts	resolveMediaSource > host paths	tells whether %s was written relative to the workspace	1/row5
+packages/client-runtime/src/mediaSource.test.ts	resolveMediaSource > host paths	tells whether %s was written relative to the workspace	1/row7
+packages/client-runtime/src/operations/commands.test.ts	V2 environment commands	detaches a project's folder with project.folder.detach	1
+packages/client-runtime/src/operations/commands.test.ts	V2 environment commands	dismisses a pending user-input request	1
+packages/client-runtime/src/operations/commands.test.ts	V2 environment commands	dispatches settle and unsettle commands without timestamps	1
+packages/client-runtime/src/operations/commands.test.ts	V2 environment commands	preserves caller command ids for idempotent V2 commands	1
+packages/client-runtime/src/operations/projects.test.ts	add project shared logic	only allows project creation in connected environments	1
+packages/client-runtime/src/relay/managedRelay.test.ts	ManagedRelayClient	preserves typed relay trace IDs on client errors	1
+packages/client-runtime/src/rpc/session.test.ts	RpcSessionFactory	closes this machine's websocket when the session scope is released	1
+packages/client-runtime/src/state/entities.test.ts	V2 client presentation	keeps an older waiting run visible over a newer cancelled run	1
+packages/client-runtime/src/state/entities.test.ts	V2 client presentation	keeps runtime running when there is no background roster	1
+packages/client-runtime/src/state/entities.test.ts	V2 client presentation	keeps terminal runtime completed when there are no pending background tasks	1
+packages/client-runtime/src/state/entities.test.ts	V2 client presentation	parks runtime idle over stale checkpoint waiting when the roster is nonempty	1
+packages/client-runtime/src/state/projectAttention.test.ts		does not prove zero for a subagent whose parent identity is absent	1
+packages/client-runtime/src/state/projectAttention.test.ts	dependency waiting is not user attention	does not count or notify for %s	1/row3
+packages/client-runtime/src/state/projectAttention.test.ts	dependency waiting is not user attention	ignores answered flags when the server reports no pending request	1
+packages/client-runtime/src/state/projectAttention.test.ts	ownership and remote permissions	keeps a missing fork ancestor incomplete	1
+packages/client-runtime/src/state/projectGrouping.test.ts	buildProjectGroups	keeps a custom name beside the default folder title at %s	1/row2
+packages/client-runtime/src/state/projectGrouping.test.ts	buildProjectGroups	keeps a custom name beside the default folder title at %s	1/row5
+packages/client-runtime/src/state/runtime.test.ts	atom command result helpers	maps successful command values	1
+packages/client-runtime/src/state/runtime.test.ts	atom command result helpers	settles raw promise boundaries as successes or defects	1
+packages/client-runtime/src/state/sharedSettings.test.ts	filterSharedServerPatch	preserves supported restart preference %s	1/row2
+packages/client-runtime/src/state/threadHistoryController.test.ts	ThreadHistoryController	unregister removes only its own matching registration	1
+packages/client-runtime/src/state/threadHistoryMerge.test.ts	threadHistoryMerge	retains live rows that arrived after the older page was fetched	1
+packages/client-runtime/src/state/threadRelationships.test.ts	thread relationships	keeps parent %s independent of child %s	1/row3
+packages/client-runtime/src/state/threadRelationships.test.ts	thread relationships	keeps parent %s independent of child %s	1/row4
+packages/client-runtime/src/state/threadRunHealth.test.ts	threadRunHealth	reads every approval kind as your approval	1
+packages/client-runtime/src/state/threadSnoozed.test.ts	three-day Snooze	persists the shared ISO wake time without pausing running work and wakes early for attention	1
+packages/client-runtime/src/state/threads-sync.test.ts	EnvironmentThreads	publishes cached data immediately from a warm cache	1
+packages/client-runtime/src/state/threads-sync.test.ts	EnvironmentThreads	reduces live events and persists the latest thread	1
+packages/client-runtime/src/studioToolSummary.test.ts	summarizeStudioToolCalls	treats a returned %s as a failed call even if the provider says completed	1/row3
+packages/client-runtime/src/studioToolSummary.test.ts	summarizeStudioToolCalls	treats a returned %s as a failed call even if the provider says completed	1/row4
+packages/contracts/src/adversarialReview.test.ts	thread.review-mode.set	accepts %s	1/row2
+packages/contracts/src/advisor.test.ts	thread.advisor-mode.set	accepts %s	1/row2
+packages/contracts/src/baseSchemas.test.ts	trimmed non-empty strings	`${name}: generated values round-trip`	1
+packages/contracts/src/browserProfile.test.ts	isBuiltInBrowserProfileId	separates built-ins from user profiles	1
+packages/contracts/src/browserProfile.test.ts	resolveBrowserProfiles	keeps incognito ephemeral	1
+packages/contracts/src/checkpointDiff.test.ts		parses full thread diff input with whitespace ignoring enabled	1
+packages/contracts/src/checkpointDiff.test.ts		parses turn diff input with whitespace ignoring enabled	1
+packages/contracts/src/clientRpcPermissions.test.ts	the sync plan (1390 AC-11)	has exactly four actions	1
+packages/contracts/src/design.test.ts	design contracts	decodes operations and a design system with provenance	1
+packages/contracts/src/desktopUpdateActions.test.ts	an updater answer sent to a window	says whether a check ran	1
+packages/contracts/src/desktopUpdateActions.test.ts	what a window and the desktop read from each other	a window reads the state of a check in progress	1
+packages/contracts/src/environment.test.ts	ExecutionEnvironmentDescriptor	treats a missing attachment upload capability as unsupported	1
+packages/contracts/src/environment.test.ts	ExecutionEnvironmentDescriptor	treats a missing pull-request capability as unsupported under version skew	1
+packages/contracts/src/environment.test.ts	ExecutionEnvironmentDescriptor	treats missing server-resolved command context as unsupported	1
+packages/contracts/src/filesystem.test.ts	New project create failures	decodes an older server's message-only failure	1
+packages/contracts/src/filesystem.test.ts	browse results for New project	accepts a project name on browse, and an input without one	1
+packages/contracts/src/filesystem.test.ts	browse results for New project	decodes an older server's result with no outcome, links or permission flag	1
+packages/contracts/src/filesystem.test.ts	browse results for New project	types an unreadable folder instead of an empty listing	1
+packages/contracts/src/git.test.ts	GitPreparePullRequestThreadInput	accepts pull request references and mode	1
+packages/contracts/src/git.test.ts	GitResolvePullRequestResult	decodes resolved pull request metadata	1
+packages/contracts/src/git.test.ts	GitRunStackedActionInput	accepts explicit stacked actions and requires a client-provided actionId	1
+packages/contracts/src/git.test.ts	VcsCreateWorktreeInput	accepts omitted newRefName for existing-refName worktrees	1
+packages/contracts/src/keybindings.test.ts		parses keybindings array payload	1
+packages/contracts/src/keybindings.test.ts		parses resolved keybindings arrays	1
+packages/contracts/src/machineHandoff.test.ts	machine handoff wire and permissions	gives actionable closed-category errors without exposing Git command details	1
+packages/contracts/src/modelSelection.test.ts		ModelSelection accepts an explicit instanceId routing key	1
+packages/contracts/src/orchestrationDispatch.test.ts		decodes a dispatch error before its bootstrap thread was created	1
+packages/contracts/src/orchestrationV2.test.ts	orchestration V2 contracts	decodes app-owned delegated task commands	1
+packages/contracts/src/orchestrationV2.test.ts	orchestration V2 contracts	decodes checkpoint captures that attach to scopes, nodes, and optional app run ordinals	1
+packages/contracts/src/orchestrationV2.test.ts	orchestration V2 contracts	decodes durable created-thread timeline records	1
+packages/contracts/src/orchestrationV2.test.ts	orchestration V2 contracts	decodes nested checkpoint scopes without making child scopes advance app run count	1
+packages/contracts/src/orchestrationV2.test.ts	orchestration V2 contracts	decodes orchestration lifecycle turn items for compaction, handoff, and fork UI	1
+packages/contracts/src/orchestrationV2.test.ts	orchestration V2 contracts	decodes strictly typed turn items for known tools and dynamic fallback tools	1
+packages/contracts/src/orchestrationV2.test.ts	orchestration V2 contracts	exports the V2 branded ids through the public contracts entrypoint	1
+packages/contracts/src/orchestratorMcp.test.ts	orchestrator MCP contracts	decodes a machine list	1
+packages/contracts/src/orchestratorMcp.test.ts	orchestrator MCP contracts	decodes mixed prompted and empty thread batches	1
+packages/contracts/src/orchestratorMcp.test.ts	orchestrator MCP contracts	decodes project-scoped thread orchestration requests	1
+packages/contracts/src/orchestratorMcp.test.ts	orchestrator MCP contracts	round-trips the new machine failure codes	1
+packages/contracts/src/personOnlyRefusal.compat.test.ts	a person-only refusal as a 1.0 web client decodes it	decodes a refusal with no machine name too	1
+packages/contracts/src/preview.test.ts	DiscoveredLocalServer	decodes a server with process metadata	1
+packages/contracts/src/preview.test.ts	DiscoveredLocalServer	decodes a server without process metadata	1
+packages/contracts/src/preview.test.ts	PreviewAutomationOpenInput	accepts the inline preview visibility flag	1
+packages/contracts/src/preview.test.ts	PreviewEvent	decodes closed without snapshot	1
+packages/contracts/src/preview.test.ts	PreviewEvent	decodes failed with code/description	1
+packages/contracts/src/preview.test.ts	PreviewEvent	decodes opened	1
+packages/contracts/src/preview.test.ts	PreviewEvent	decodes resized with tab viewport state	1
+packages/contracts/src/preview.test.ts	PreviewNavStatus	decodes Idle	1
+packages/contracts/src/preview.test.ts	PreviewNavStatus	decodes LoadFailed with code/description	1
+packages/contracts/src/preview.test.ts	PreviewNavStatus	decodes Loading with title	1
+packages/contracts/src/preview.test.ts	PreviewSessionSnapshot	round-trips a Success snapshot	1
+packages/contracts/src/project.test.ts	studio_project_create options and result	reports existing, published or the publish failure, and the machine	1
+packages/contracts/src/projectEnvironment.test.ts	project environment	names the base branch and dependency state on an added repository	1
+packages/contracts/src/projectFolderWire.test.ts	a project with no folder on the wire	round-trips a list of full projects	1
+packages/contracts/src/projectLink.test.ts	project link contracts	names the fix in every refusal	1
+packages/contracts/src/projectLink.test.ts	project link contracts	tells the two unlink sides apart	1
+packages/contracts/src/projectLinkStandby.test.ts	standby re-arm consent	keeps the result and capability readable by older clients	1
+packages/contracts/src/projectPlanLink.test.ts	linked plan contracts	names the machine holding a refused claim	1
+packages/contracts/src/projectPlanLink.test.ts	linked plan contracts	registers both plan link methods	1
+packages/contracts/src/projectSkillRepos.test.ts	skill repo reference	names the machine to sign in on	1
+packages/contracts/src/projectSkillRepos.test.ts	skill source versions	shows the version with the short source commit	1
+packages/contracts/src/projectSkillsActions.test.ts	skills control center contracts	names each refusal in plain words, a detail winning over the generic one	1
+packages/contracts/src/projectWorkspaceErrors.test.ts	project workspace error transport	explains the existing full-access ACP alternative without changing any permissions	1
+packages/contracts/src/projectWorkspaceErrors.test.ts	project workspace error transport	preserves actionable %s errors across the wire	1
+packages/contracts/src/projectWorkspaceErrors.test.ts	project workspace error transport	retains quota guidance for actual memory validation failures	1
+packages/contracts/src/provider.test.ts	ProviderSendTurnInput	accepts claude modelSelection including ultrathink	1
+packages/contracts/src/provider.test.ts	ProviderSendTurnInput	accepts codex modelSelection	1
+packages/contracts/src/provider.test.ts	ProviderSessionStartInput	accepts claude runtime knobs	1
+packages/contracts/src/provider.test.ts	ProviderSessionStartInput	accepts cursor provider	1
+packages/contracts/src/provider.test.ts	ProviderSessionStartInput	accepts fork-provided driver kinds as branded slugs	1
+packages/contracts/src/provider.test.ts	provider feedback	accepts a thread and an optional feedback reason	1
+packages/contracts/src/provider.test.ts	provider feedback	returns the shareable Codex feedback identifier	1
+packages/contracts/src/provider.test.ts	providerInstanceId routing key (slice-2 invariant)	decodes ProviderSession for fork-provided driver kinds	1
+packages/contracts/src/provider.test.ts	providerInstanceId routing key (slice-2 invariant)	decodes a ProviderSessionStartInput with providerInstanceId (post-migration producer)	1
+packages/contracts/src/providerCredits.test.ts	native provider credit balances	rejects nonnumeric or unbounded balances (%#)	1/row13
+packages/contracts/src/providerCredits.test.ts	native provider credit balances	rejects nonnumeric or unbounded balances (%#)	1/row15
+packages/contracts/src/providerCredits.test.ts	native provider credit balances	rejects nonnumeric or unbounded balances (%#)	1/row16
+packages/contracts/src/providerCredits.test.ts	native provider credit balances	rejects nonnumeric or unbounded balances (%#)	1/row5
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceConfig	accepts a minimal config envelope for a driver	1
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceConfig	decodes envelopes that name an unknown driver and preserves their config opaquely	1
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceConfig	rejects driver values that do not satisfy the slug pattern	1
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceRef	decodes a driver ref	1
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceRef	decodes a fork-defined driver ref without complaint	1
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceRef	rejects refs whose driver field is not a valid slug	1
+packages/contracts/src/providerInstance.test.ts	provider slug validation (shared by driver + instance ids) > $schemaName	rejects %s	1/row4
+packages/contracts/src/providerInstance.test.ts	provider slug validation (shared by driver + instance ids) > $schemaName	rejects %s	1/row6
+packages/contracts/src/providerRuntime.test.ts	ProviderRuntimeEvent	accepts fork-provided driver kinds as branded slugs	1
+packages/contracts/src/providerRuntime.test.ts	ProviderRuntimeEvent	decodes proposed-plan completion events	1
+packages/contracts/src/providerSetup.test.ts	fresh sign-in, sign-out and account target	carries the fresh intent and the shared-store confirmation	1
+packages/contracts/src/providerUsageLimits.test.ts	native credit withdrawal contract	rejects a non-string credit withdrawal timestamp	1
+packages/contracts/src/pullRequest.test.ts	PullRequestListInput	has no continuation when the listing is being read from the top	1
+packages/contracts/src/pullRequest.test.ts	PullRequestListInput	has no search when none was asked for	1
+packages/contracts/src/pullRequest.test.ts	PullRequestListInput	takes back the continuation a result handed out, keyed the way it arrived	1
+packages/contracts/src/pullRequest.test.ts	PullRequestListResult	keys a viewer by host, so two hosts of one kind stay separate accounts	1
+packages/contracts/src/pullRequest.test.ts	PullRequestReviewerRequestInput	carries the same shape whichever direction the request goes	1
+packages/contracts/src/pullRequest.test.ts	PullRequestReviewerRequestInput	keeps a team apart from a person, which is a different thing to ask	1
+packages/contracts/src/pullRequest.test.ts	leaving a merge for the host to make once it is ready	carries the strategy the deferred merge should use, as merging now does	1
+packages/contracts/src/pullRequest.test.ts	leaving a merge for the host to make once it is ready	takes the arming back without a strategy, because there is nothing to choose	1
+packages/contracts/src/pullRequest.test.ts	updating a branch that has fallen behind its base	carries the way the branch should be brought up to date	1
+packages/contracts/src/pullRequest.test.ts	updating a branch that has fallen behind its base	takes the action without a method, which is the host's own default	1
+packages/contracts/src/rpc.test.ts	subscribeServerConfig payload compatibility	is accepted by a server whose schema predates the field	1
+packages/contracts/src/scheduledTask.test.ts	a routine's runner and the revision a change was made against	names the machine that runs a routine and whether it is this one	1
+packages/contracts/src/screenShareControlList.test.ts	screen control list name (1519)	reads a live state with or without the list	1
+packages/contracts/src/server.test.ts	ServerConfig storage	is ignored by a client whose config schema predates it	1
+packages/contracts/src/server.test.ts	ServerProvider	decodes continuation group metadata	1
+packages/contracts/src/server.test.ts	ServerProvider	decodes optional legacy model metadata	1
+packages/contracts/src/server.test.ts	resolveEnvironmentMachineKind	uses detection from a bare descriptor before connecting	1
+packages/contracts/src/settings.test.ts	ClientSettings composer collapse	drops the retired blur trigger key	1
+packages/contracts/src/settings.test.ts	ClientSettings external browser target	round-trips a browser profile target	1
+packages/contracts/src/settings.test.ts	ClientSettings proactive panels	is opt-in and accepts client-local updates	1
+packages/contracts/src/settings.test.ts	ClientSettings recording input overlays	defaults both overlays off and accepts independent opt-ins	1
+packages/contracts/src/settings.test.ts	ClientSettings window capture	accepts capture preference updates	1
+packages/contracts/src/settings.test.ts	ClientSettings window capture	defaults capture off while keeping its feedback enabled	1
+packages/contracts/src/settings.test.ts	ServerSettings SpecWithCode Browser preference	prefers SpecWithCode Browser unless the user turned it off	1
+packages/contracts/src/settings.test.ts	ServerSettings environment icon	defaults to null	1
+packages/contracts/src/settings.test.ts	ServerSettings environment icon	keeps a kind this build knows	1
+packages/contracts/src/settings.test.ts	ServerSettings personal assistant	shows Persi by default and keeps a machine's saved choice	1
+packages/contracts/src/settings.test.ts	ServerSettings response streaming	defaults to paragraph buffering	1
+packages/contracts/src/settings.test.ts	ServerSettings thread settlement	allows both automatic rules to be disabled	1
+packages/contracts/src/settings.test.ts	ServerSettings worktree defaults	accepts start-from-origin updates	1
+packages/contracts/src/settings.test.ts	ServerSettings.providerInstances (slice-2 invariant)	decodes a multi-instance map mixing first-party and fork drivers	1
+packages/contracts/src/settings.test.ts	ServerSettings.providerInstances (slice-2 invariant)	defaults to an empty record so legacy configs without the key still decode	1
+packages/contracts/src/settings.test.ts	ServerSettings.providerInstances (slice-2 invariant)	rejects instance keys that violate the slug pattern	1
+packages/contracts/src/settings.test.ts	ServerSettings.removeAgentCreditsOnMerge	keeps agent credits by default and accepts opt-in patches	1
+packages/contracts/src/settings.test.ts	ServerSettings.sourceControlWritingStyle	defaults all style settings for legacy configs	1
+packages/contracts/src/settings.test.ts	ServerSettingsPatch.providerInstances	preserves a fork-defined driver entry through patch decoding	1
+packages/contracts/src/settings.test.ts	custom model settings	accepts a renamed custom model on an ACP registry instance	1
+packages/contracts/src/studioFleet.test.ts	studio fleet worker contracts	decodes worker results and remote worker records	1
+packages/contracts/src/studioFleet.test.ts	studio fleet worker contracts	decodes worker status on a machine	1
+packages/contracts/src/studioProjectFile.test.ts	StudioProjectFile	decodes a full project file	1
+packages/contracts/src/taskRouting.test.ts	taskRouting setting	can be overridden per project and patched	1
+packages/contracts/src/terminal.test.ts	TerminalAttachInput	accepts explicit inactive-session restart intent	1
+packages/contracts/src/terminal.test.ts	TerminalClearInput	accepts an explicit terminalId	1
+packages/contracts/src/terminal.test.ts	TerminalCloseInput	accepts optional deleteHistory	1
+packages/contracts/src/terminal.test.ts	TerminalEvent	accepts activity events	1
+packages/contracts/src/terminal.test.ts	TerminalEvent	accepts closed events	1
+packages/contracts/src/terminal.test.ts	TerminalEvent	accepts exited events	1
+packages/contracts/src/terminal.test.ts	TerminalEvent	accepts output events	1
+packages/contracts/src/terminal.test.ts	TerminalOpenInput	accepts valid open input	1
+packages/contracts/src/terminal.test.ts	TerminalResizeInput	accepts valid size	1
+packages/contracts/src/terminal.test.ts	TerminalResizeInput	rejects missing terminalId	1
+packages/contracts/src/terminal.test.ts	TerminalSessionSnapshot	accepts running snapshots	1
+packages/contracts/src/terminal.test.ts	TerminalThreadInput	trims thread ids	1
+packages/contracts/src/terminal.test.ts	TerminalWriteInput	accepts non-empty data	1
+packages/contracts/src/terminal.test.ts	TerminalWriteInput	rejects missing terminalId	1
+packages/contracts/src/threadExecution.test.ts	wire compatibility	decodes a stored thread without an execution record	1
+packages/contracts/src/threadExecution.test.ts	wire compatibility	formats the unknown label	1
+packages/contracts/src/threadExecution.test.ts	wire compatibility	keys a turn by thread and run	1
+packages/contracts/src/threadLifecycleEvidence.test.ts	lifecycle receipt persistence contract	rejects incomplete receipts missing %s	1/row2
+packages/contracts/src/threadLifecycleEvidence.test.ts	lifecycle receipt persistence contract	rejects incomplete receipts missing %s	1/row4
+packages/contracts/src/threadLifecycleEvidence.test.ts	lifecycle receipt persistence contract	rejects incomplete receipts missing %s	1/row7
+packages/contracts/src/threadLifecycleEvidence.test.ts	lifecycle receipt persistence contract	rejects incomplete receipts missing %s	1/row8
+packages/contracts/src/threadPullRequest.test.ts		decodes thread pull request links with snapshot and stack	1
+packages/effect-codex-app-server/src/protocol.test.ts	effect-codex-app-server protocol	preserves JSONL framing and UTF-8 across %i-byte input chunks	1/row3
+packages/ssh/src/tunnel.test.ts	ssh tunnel scripts	accepts pretty-printed pairing JSON from the remote CLI	1
+scripts/computer-use/iphone-mirroring-check.test.mjs	dry run	never passes a lost press as a suggestion that stayed on screen	1
+scripts/desktop-windows-linux-workflow.test.ts	desktop-windows-linux.yml real-OS gates	refuses a condition it does not understand	1
+scripts/merge-update-manifests.test.ts	merge-update-manifests	merges arm64 and x64 Windows update manifests into one multi-arch manifest	1
+scripts/release-macos-workflow.test.ts	release-macos.yml runner	defaults to the self-hosted M1 release runner	1
+scripts/release-windows-linux.test.ts	Windows feed merge	gives each arch an installer whose name holds that arch	1
+scripts/release-windows-linux.test.ts	planUpload	requires both platforms and the checksum file	1
+scripts/release-windows-linux.test.ts	version-free names	names one per Windows build and two per Linux build	1
+scripts/resolve-nightly-release.test.ts		preserves the GITHUB_OUTPUT configuration cause	1
+scripts/resolve-nightly-release.test.ts	readDesktopBaseVersion	preserves desktop package decode context and its schema cause	1
+scripts/resolve-nightly-release.test.ts	readDesktopBaseVersion	preserves desktop package read context and its platform cause	1
+scripts/resolve-previous-release-tag.test.ts		distinguishes stdout and stderr read failures	1
+scripts/resolve-previous-release-tag.test.ts		preserves git tag spawn context and the exact platform cause	1
+scripts/resolve-previous-release-tag.test.ts		preserves the GITHUB_OUTPUT append path and exact cause	1
+scripts/resolve-previous-release-tag.test.ts		reports git tag non-zero exits without manufacturing a cause	1
+scripts/studio-projects/native-acceptance.test.mjs		four-run ceiling retains the fifth observed run as failed evidence and denies a new dispatch at four	1
+scripts/studio-projects/native-approval.test.mjs		five-run ceiling independently retains and rejects a sixth attempt or provider turn	1
+scripts/studio-projects/native-approval.test.mjs		four-run approval policy accepts the reviewed cap and refuses any fifth observed run, turn or attempt	1
+scripts/studio-projects/native-approval.test.mjs		guard diagnostics preserve their static reason while omitting mutated tool input	1
+scripts/studio-projects/native-tool-detail.test.mjs		exact runtime wire projector omits required output details for all five approved operations	1
+scripts/studio-projects/release-version.test.mjs		owned acceptance MCP fixture emits real NDJSON and refuses external calls	1
+scripts/studio-projects/tutorial-capture.test.mjs		media containment rejects symlinks outside the task-owned capture root	1
+scripts/studio-toolchain/bootstrap-pnpmfile.test.mjs		does not rewrite unrelated packages, versions, dependency ranges or dependency kinds	1
+scripts/studio-toolchain/fixture-preservation-audit.test.mjs		a Studio fixture beside an inherited one does not excuse a change to it	1
+scripts/studio-toolchain/fixture-preservation-audit.test.mjs		arbitrary metadata is rejected even inside an approved recording	1
+scripts/studio-verify/copilot-coordinator-native.test.mjs		reused or unrelated PIDs cannot pass the exact identity signal guard	1
+scripts/studio-verify/typecheck-gate.test.mjs		fails a crash exit even after baselined diagnostics	1
+scripts/update-release-package-versions.test.ts	update-release-package-versions	logs when nothing changed	1
+scripts/update-release-package-versions.test.ts	update-release-package-versions	preserves GITHUB_OUTPUT write context and the filesystem cause	1
+scripts/update-release-package-versions.test.ts	update-release-package-versions	preserves manifest write context and the filesystem cause	1
+scripts/update-release-package-versions.test.ts	update-release-package-versions	rejects a missing version positional during cli parsing	1
+scripts/update-release-package-versions.test.ts	update-release-package-versions	rejects unknown flags during cli parsing	1

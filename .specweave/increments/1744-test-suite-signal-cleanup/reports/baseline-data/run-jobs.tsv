@@ -1,0 +1,19 @@
+job	runner	conclusion	seconds	billed_minutes_rounded_up
+Changed paths	ubuntu-24.04	success	6	1
+PR Gate (typecheck)	ubuntu-24.04	success	392	7
+Native fingerprint diff	ubuntu-24.04	success	68	2
+PR Gate (web 1/2)	ubuntu-24.04	success	765	13
+PR Gate (server 1)	ubuntu-24.04	success	815	14
+PR Gate (web 2/2)	ubuntu-24.04	success	878	15
+PR Gate (packages)	ubuntu-24.04	success	748	13
+PR Gate (fleet)	macos-15	success	569	10
+PR Gate (server 3)	ubuntu-24.04	success	684	12
+PR Gate (mobile native)	macos-15	success	263	5
+PR Gate (Google)	ubuntu-24.04	success	341	6
+PR Gate (server 2)	ubuntu-24.04	success	581	10
+PR Gate (Linux worker rollout)	ubuntu-24.04	success	11	1
+PR Gate (release)	macos-15	success	578	10
+Security / Workflow security (zizmor)	ubuntu-24.04	success	13	1
+Security / Dependency vulnerabilities (osv-scanner)	ubuntu-24.04	success	11	1
+Security / Secrets in commits (gitleaks)	ubuntu-24.04	success	42	1
+PR Gate	ubuntu-24.04	success	16	1

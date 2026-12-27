@@ -1,0 +1,18 @@
+$ cd repositories/anton-abyzov/persi-site && npm test 2>&1 | tail -4 && npm run build 2>&1 | tail -3 && grep -A6 '^| Page | Form' /Users/anton/Projects/github/specweave-umb/.specweave/increments/1738-persi-dev-site/reports/gates-home/GATES.md && grep 'All gates pass' /Users/anton/Projects/github/specweave-umb/.specweave/increments/1738-persi-dev-site/reports/gates-home/GATES.md
+# exit 0 — 2026-12-09T21:09:08.514Z
+
+      Tests  29 passed (29)
+   Start at  16:09:00
+   Duration  421ms (tests 75%, transform 13%, import 10%, worker 1%)
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+| Page | Form | Theme | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT | INP |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `/` | mobile | light | 98 | 100 | 100 | 100 | 2.3 s | 0 | 20 ms | n/a |
+| `/` | mobile | dark | 98 | 100 | 100 | 100 | 2.3 s | 0 | 20 ms | n/a |
+| `/` | desktop | light | 100 | 100 | 100 | 100 | 0.6 s | 0 | 0 ms | n/a |
+| `/` | desktop | dark | 100 | 100 | 100 | 100 | 0.6 s | 0 | 0 ms | n/a |
+| `/compare/orca/` | mobile | light | 100 | 100 | 100 | 100 | 1.1 s | 0.001 | 50 ms | n/a |
+All gates pass.

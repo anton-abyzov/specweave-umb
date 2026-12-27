@@ -1,0 +1,15 @@
+{
+  "id": "1696-machine-grant-messages",
+  "uuid": "42b0d653-6386-4208-b18d-d8b856810fc8",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T20:25:04.288Z",
+  "updated": "2026-12-05T21:10:49.122Z",
+  "lastActivity": "2026-12-05T21:10:49.122Z",
+  "title": "Fix stale machine grant messaging and owner identity",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T20:48:00.742Z",
+  "approvedAt": "2026-12-05T20:48:00.743Z"
+}

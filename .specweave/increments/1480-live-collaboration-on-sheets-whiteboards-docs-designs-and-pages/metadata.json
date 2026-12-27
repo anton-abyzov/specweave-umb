@@ -1,15 +1,16 @@
 {
   "id": "1480-live-collaboration-on-sheets-whiteboards-docs-designs-and-pages",
   "uuid": "a38fa712-feee-44bf-b38c-314ef419eeb5",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-25T03:28:49.869Z",
-  "updated": "2026-11-25T11:33:16.419Z",
-  "lastActivity": "2026-11-25T11:33:16.419Z",
+  "updated": "2026-12-05T18:24:14.000Z",
+  "lastActivity": "2026-12-05T18:24:14.000Z",
   "title": "Live collaboration on sheets, whiteboards, docs, designs and pages",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "pauseReason": "Closing review FIX FIRST (GPT-6.2-Sol at de1c815de) \u2014 needs follow-up fix PR."
 }

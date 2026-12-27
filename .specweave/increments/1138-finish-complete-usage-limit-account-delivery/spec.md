@@ -31,3 +31,13 @@ Use the existing worktree and branch, preserve its original commits, merge curre
 
 ### T-03 Verify and close 1138
 - AC: AC-03 | Files: none | Test: specweave verify 1138, fresh closure review, required manual acceptance, and specweave complete 1138
+
+### T-04 Preserve quota observation time and separate billing and local hub identities
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/ClaudeProvider.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/ClaudeProvider.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/Drivers/ClaudeDriver.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/claudeUsageLimits.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/usageLimits.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/usageLimits.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/UsageLimitsPooled.tsx | Test: Focused provider and usage tests, web and server builds
+
+
+### T-05 Keep API rows during probe failures and distinguish all local hub URL forms
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/usageLimits.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/usageLimits.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/UsageLimitsPooled.tsx | Test: Focused quota and billing tests
+
+### T-06 Assert the native observation time at the Claude SDK boundary
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/provider/ClaudeCapabilitiesProbe.test.ts | Test: ClaudeCapabilitiesProbe, ClaudeProvider, ClaudeQuotaFailure and shared usageLimits tests

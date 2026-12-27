@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/persistence/Sqlite.test.ts		applies busy_timeout in the shared persistence setup	1	delete	duplicate	Same layerSetupWith as layerFromPath; WAL test asserts busy_timeout 5000 and the concurrent-writer test proves it behaviourally	opens the server database in WAL mode with synchronous = NORMAL
+apps/server/src/persistence/Sqlite.test.ts		sets temp_store = MEMORY in the shared persistence setup	1	fold	duplicate	Same rig and setup as the WAL pragma test; add one PRAGMA temp_store = 2 assertion there, then drop this case	opens the server database in WAL mode with synchronous = NORMAL

@@ -1,0 +1,14 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T08:29:04.475Z","note":"review by gemini-4-neon (google) at 0e96415cec1b: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T08:53:40.670Z","note":"review by gemini-4-neon (google) at cd68640d8b5b: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T09:12:44.003Z","note":"session f67bd6df-7319-4194-9b72-142fb0723755","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:12:44.005Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:12:45.029Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:12:46.075Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T09:12:47.152Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:12:48.269Z","evidence":"persi-site 6692eae: scripts/hero-world (earth.mjs, routes.mjs, places.mjs, render.mjs, sky.mjs) reproduces star-core.webp and plate-night.webp byte for byte (cmp); places.mjs layout checks pass\nHEAD 06bf85771","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:12:49.397Z","evidence":"persi-site PR 20 merged as 6692eae: nine marks on white discs, ten routes, first frame equals the engine frame; canonical prototype and art folder ported three-way with the Machines work kept\nHEAD 06bf85771","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:12:50.427Z","evidence":"typecheck, lint, 161 tests, build and scripts/gates.mjs exit 0 on 6dd7e27 (tree equal to 6692eae); Lighthouse home mobile 95, desktop 100; reports/gates/GATES.md\nHEAD 06bf85771","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T09:12:51.639Z","evidence":"Gemini 4 Neon on Antigravity: round 1 fix first, round 2 ship; CI green; vercel prod deploy; https://persi.dev/ live with 9 marks, 10 routes and the Blue Marble note at 1440 and 390, reports/live-verify.json, reports/before-after-1440.jpg\nHEAD 06bf85771","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T09:13:35.544Z","note":"review by gemini-4-neon (google) at cd68640d8b5b: ship · reports/reviews/review-gemini-4-neon-4.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T09:13:36.892Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T09:13:36.895Z","status":"completed","model":"claude-fable-5-2[1m]"}

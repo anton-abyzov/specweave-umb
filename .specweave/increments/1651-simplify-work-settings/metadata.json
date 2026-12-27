@@ -1,0 +1,12 @@
+{
+  "id": "1651-simplify-work-settings",
+  "uuid": "33709075-e1b2-4837-8d02-8ea675d9b491",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T05:43:46.602Z",
+  "updated": "2026-12-05T05:43:46.602Z",
+  "lastActivity": "2026-12-05T05:43:46.602Z",
+  "title": "Simplify Machines, Providers and Models settings",
+  "project": "specweave-umb"
+}

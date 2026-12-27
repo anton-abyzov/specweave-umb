@@ -1,0 +1,2 @@
+apps/web/src/components/design/systems/workspace/SystemMenu.test.tsx	SystemMenu	runs Rename, Duplicate and Open in Settings	1	delete	mock-mirror	Clicks items and asserts the props passed in were called; no real collaborator runs.	
+apps/web/src/components/design/systems/workspace/SystemWorkspace.test.tsx	SystemWorkspace	opens Files over the cards and goes to the section a file is shown in	1	delete	mock-mirror	FilesBrowser is mocked; asserts class name and props passed through the mock.	

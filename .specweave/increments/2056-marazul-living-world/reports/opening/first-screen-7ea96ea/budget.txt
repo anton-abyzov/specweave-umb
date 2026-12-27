@@ -1,0 +1,11 @@
+Measured bytes by category {'rest': 90096212, 'textures': 59178185, 'car other': 18184684, 'car near': 27316812, 'boat other': 11858372, 'boat near': 19167424}
+Nearest vehicle files plus world textures 105662421
+Remaining if every other vehicle level could wait 195758633
+Remaining even if all vehicle geometry could wait 149274397
+Simulation entities {'boats': 15, 'cars': 9} without manifest 0
+Leaf car 7 possible level files 4773620 bytes
+Leaf boat 6 possible level files 136256 bytes
+Title car 9 possible level files 11136168 bytes
+Title boat 6 possible level files 136256 bytes
+All nine car 14 possible level files 11253040 bytes
+All nine boat 8 possible level files 2403976 bytes

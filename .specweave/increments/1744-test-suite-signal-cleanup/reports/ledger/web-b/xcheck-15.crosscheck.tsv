@@ -1,0 +1,1 @@
+72-hooks	apps/web/src/hooks/useScratchProject.newChat.test.ts	says nothing when a replaced request fails after its chat folder was opened	Only test of the handleNewThread .catch + superseded() branch (useScratchProject.ts ~227); the claimed twin fails at openScratch, a different branch

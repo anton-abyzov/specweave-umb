@@ -1,0 +1,1 @@
+infra/relay/src/auth/DpopProofs.test.ts	DpopProofReplay	prunes expired proof rows from the maintenance path	1	delete	mock-mirror	Fake DB records delete/where calls only; no real collaborator, cutoff not checked	retains the prune cutoff and database failure

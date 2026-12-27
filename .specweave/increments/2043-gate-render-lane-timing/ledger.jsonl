@@ -1,0 +1,14 @@
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-25T18:57:23.245Z","status":"active","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-25T19:14:10.333Z","note":"review by gemini-4-neon (google) at faab71c82679: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-25T19:22:24.849Z","note":"review by gemini-4-neon (google) at 5a689743c99c: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-25T19:35:09.531Z","note":"review by gemini-4-neon (google) at 25f56858aa42: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-25T19:49:52.727Z","note":"session bf8c5cdb-b18b-404e-9345-7a5a037c56db","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-25T19:49:52.731Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-25T19:49:52.734Z","evidence":"Merged in persi PR 2075 as 81dff67e20; hosted PR Gate green on 25f56858aa (typecheck, packages 3/3, server 3/3); focused tests passed locally\nHEAD eeea31a44","link":"https://github.com/anton-abyzov/persi/pull/2075","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-25T19:51:10.007Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-25T19:51:10.010Z","evidence":"Merged in persi PR 2075 as 81dff67e20; hosted PR Gate green on 25f56858aa (typecheck, packages 3/3, server 3/3); focused tests passed locally\nHEAD eeea31a44","link":"https://github.com/anton-abyzov/persi/pull/2075","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-25T19:52:44.279Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-25T19:52:44.283Z","evidence":"Merged in persi PR 2075 as 81dff67e20; hosted PR Gate green on 25f56858aa (typecheck, packages 3/3, server 3/3); focused tests passed locally\nHEAD eeea31a44","link":"https://github.com/anton-abyzov/persi/pull/2075","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-25T20:16:56.126Z","note":"review by gemini-4-neon (google) at 81dff67e20f0: ship · reports/reviews/review-gemini-4-neon-4.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-25T20:17:20.354Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-25T20:17:20.361Z","status":"completed","model":"claude-fable-5-2[1m]"}

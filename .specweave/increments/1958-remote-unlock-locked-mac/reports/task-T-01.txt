@@ -1,0 +1,2 @@
+$ grep -q "D-19.5" .specweave/increments/1958-remote-unlock-locked-mac/spec.md
+# exit 0 — 2026-12-19T04:28:56.870Z

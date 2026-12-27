@@ -1,0 +1,2 @@
+apps/web/src/components/studio/LinkedAssistantOfflineSeats.test.ts	offlineSeatMachines (1448 AC-20)	says it in one plain line	1	delete	copy-style	Asserts one UI sentence constant; the four logic cases above cover who is named.	
+apps/web/src/components/studio/HandoffWorkspaceSummary.test.tsx		uses only a destination-advertised storage default, keeping older servers unknown	1	trim	copy-style	Drop the final renderToStaticMarkup block and its "machine default; project overrides" assertion; keep the destinationDefaultWorktreeStorage asserts.	

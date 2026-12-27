@@ -1,10 +1,15 @@
 {
   "id": "1332-copy-progress-you-can-read-phases-a-real-bar-speed-and-time-left-same-in-the-background",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "created": "2026-11-20T19:55:25.778Z",
-  "lastActivity": "2026-11-20T19:55:25.778Z",
+  "lastActivity": "2026-12-13T21:22:48.697Z",
   "externalLinks": {},
   "priority": "medium",
-  "updated": "2026-11-20T19:55:25.778Z"
+  "updated": "2026-12-13T21:22:48.697Z",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-13T21:22:48.694Z",
+  "approvedAt": "2026-12-13T21:22:48.697Z"
 }

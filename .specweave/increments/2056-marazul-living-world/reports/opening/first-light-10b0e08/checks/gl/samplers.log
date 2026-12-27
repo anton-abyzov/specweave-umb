@@ -1,0 +1,11 @@
+READY http://127.0.0.1:31581/?webgl&manual&tier=high
+file:///Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/units.mjs:61
+ const result=await Promise.race([answer,new Promise((_,r)=>{limit=setTimeout(()=>r(Error('No unit result')),420000)})])
+                                                                                    ^
+
+Error: No unit result
+    at Timeout.<anonymous> (file:///Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lead/first-light/units.mjs:61:85)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+
+Node.js v22.20.0

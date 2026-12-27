@@ -1,0 +1,17 @@
+{
+  "id": "2069-jarvis-2-requirements",
+  "uuid": "4354390c-6ccf-4f78-86af-d9fd0752ae3b",
+  "kind": "feature",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-26T16:18:22.034Z",
+  "updated": "2026-12-27T09:48:40.515Z",
+  "lastActivity": "2026-12-27T09:48:40.515Z",
+  "title": "Jarvis 2",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

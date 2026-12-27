@@ -1,0 +1,17 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-15T01:15:51.982Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-15T01:15:51.985Z","note":"session 01a27743-7fe9-74a3-a42d-cd7b5417ff9d"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T01:15:51.987Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-15T01:16:21.386Z","evidence":"cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/mods/StudioMods.test.ts → exit 0\nlog: .specweave/increments/1877-persi-starter-mods/reports/task-T-01.txt\nnote: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.\n\n RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-7fe2b60b/repositories/anton-abyzov/specwithcode\n\n\n Test Files  1 passed (1)\n      Tests  7 passed (7)\n   Start at  20:16:20\n   Duration  1.07s (import 58%, transform 33%, tests 8%, setup 1%)\nHEAD 816da95bf"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T01:16:22.903Z"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T01:21:15.249Z"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T01:22:35.120Z"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-15T01:22:59.818Z","evidence":"3fb7ccab6, 125 focused tests passed including origin changes in both directions and manifest parity\nHEAD 9ac492369"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-15T01:23:27.402Z","evidence":"14a07a8b0, 20 of 20 examples verified headless with empty, sample and capped data, reports/catalog.json\nHEAD 9ac492369"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-15T01:24:00.353Z","evidence":"3fb7ccab6, private server with bundled client, all six panes, cancellation, timer, reload, disable and copied example passed. See reports/starters.log\nHEAD 9ac492369"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-15T01:31:49.709Z","note":"review by gemini-4-neon (google) at 3fb7ccab67a6: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-15T01:32:35.913Z"}
+{"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-15T01:33:06.348Z","evidence":"396 tests passed in i18n and retired phrases, 8 locale files formatted, reports/locales.log\nHEAD c197fba1e"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-15T01:34:39.131Z","note":"review by gemini-4-neon (google) at 7ec8e2162bba: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-15T01:52:44.623Z","note":"review by gemini-4-neon (google) at 84c52874cea8: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-15T01:53:20.210Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-15T01:53:20.212Z","status":"completed"}

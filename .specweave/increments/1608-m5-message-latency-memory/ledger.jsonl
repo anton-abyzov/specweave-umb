@@ -1,0 +1,35 @@
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T15:25:21.841Z"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T15:30:26.048Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T15:33:14.075Z","evidence":"EffectWorkerSlots.test.ts + EffectWorker.test.ts: 25/25 passed\nHEAD f96333e1ab"}
+{"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T15:33:34.024Z"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T15:33:55.190Z","evidence":"ThreadSettlementService.test.ts: 51/51 passed\nHEAD f96333e1ab"}
+{"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T15:40:05.586Z","evidence":"CoordinatorMessageStore.test.ts + ProjectContextDelivery.test.ts + CoordinatorMessageRpc/Outbox (39/39 pass); all 7 PR1 suites 115/115 pass\nHEAD f96333e1ab"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T15:46:23.426Z","note":"review by gpt-6.2-sol (openai) at 5e316f0f05a5: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T15:57:46.782Z","note":"review by gpt-6.2-sol (openai) at 6d368bc6c6ca: ship · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"T-06","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T16:13:10.530Z"}
+{"t":"T-05","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T16:13:10.767Z"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T16:13:10.965Z"}
+{"t":"T-04","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T16:39:34.091Z","evidence":"DesktopConnectionCatalogStore.test.ts (10/10) + platform.test.ts (22/22) + typecheck passed; PR #1217 HEAD 484c0cdde\nHEAD f96333e1ab","link":"https://github.com/anton-abyzov/specwithcode/pull/1217"}
+{"t":"T-05","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T16:39:48.671Z","evidence":"useCoordinatorMessages.test.tsx (2/2) + ChatMarkdown.bare-names.test.tsx (14/14) + typecheck + vp lint clean; PR #1217 HEAD 484c0cdde\nHEAD f96333e1ab","link":"https://github.com/anton-abyzov/specwithcode/pull/1217"}
+{"t":"T-06","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T16:40:11.057Z","evidence":"threads-sync.test.ts (55/55) + storage.test.ts (15/15) + typecheck + vp lint clean; PR #1217 HEAD 484c0cdde\nHEAD f96333e1ab","link":"https://github.com/anton-abyzov/specwithcode/pull/1217"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T16:44:10.183Z","note":"review by gpt-6.2-sol (openai) at 484c0cdde1b5: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"T-07","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T17:30:06.560Z"}
+{"t":"T-07","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T18:11:35.126Z","evidence":"PR anton-abyzov/specwithcode#1222 (commit e7b715471): DpopReplayStore SQLite TTL store + streaming opendir bounded legacy drain; 124/124 auth tests across 12 files pass, tsc --noEmit 0 errors, vp lint clean\nHEAD f96333e1ab","link":"https://github.com/anton-abyzov/specwithcode/pull/1222"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T20:30:34.676Z","note":"review by gpt-6.2-sol (openai) at 4b4191fdf01c: fix first · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-04T08:40:10.453Z","note":"review by gpt-6.2-sol (openai) at 11c8e3c4a7e83f2ba9cfd5a0b953bc97c5133b39: fix first · reports/reviews/review-gpt-6.2-sol-6.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-04T08:48:05.225Z","note":"review by gpt-6.2-sol (openai) at 11c8e3c4a7e8: fix first · reports/reviews/review-gpt-6.2-sol-7.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-04T16:57:58.324Z","note":"review by gpt-6.2-sol (openai) at 123d8e3f36e5: fix first · reports/reviews/review-gpt-6.2-sol-8.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T01:14:42.251Z","note":"review by gpt-6.2-sol (openai) at 646d8ef5a95e: fix first · reports/reviews/review-gpt-6.2-sol-9.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T01:30:13.080Z","note":"review by gpt-6.2-sol (openai) at 44ce7fa6a0e3: fix first · reports/reviews/review-gpt-6.2-sol-11.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T01:30:25.619Z","note":"review by gpt-6.2-sol (openai) at 44ce7fa6a0e3: fix first · reports/reviews/review-gpt-6.2-sol-12.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T01:41:48.848Z","note":"review by gpt-6.2-sol (openai) at ddc335303abe: fix first · reports/reviews/review-gpt-6.2-sol-13.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T02:02:34.359Z","note":"review by gpt-6.2-sol (openai) at 09c1f4b74626: fix first · reports/reviews/review-gpt-6.2-sol-14.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T02:31:58.810Z","note":"review by gpt-6.2-sol (openai) at 15c3ef0dd6f0: fix first · reports/reviews/review-gpt-6.2-sol-15.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T04:54:18.569Z","note":"review by gpt-6.2-sol (openai) at 91432f3d560d: fix first · reports/reviews/review-gpt-6.2-sol-16.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T05:24:10.642Z","note":"review by gpt-6.2-sol (openai) at a0aed0f8282a: fix first · reports/reviews/review-gpt-6.2-sol-17.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T05:44:35.632Z","note":"review by gpt-6.2-sol (openai) at c28edd8e9c4a: fix first · reports/reviews/review-gpt-6.2-sol-18.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T19:21:09.239Z","note":"review by gpt-6.2-sol (openai) at 0054684b670b: fix first · reports/reviews/review-gpt-6.2-sol-19.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T19:31:05.300Z","note":"review by gpt-6.2-sol (openai) at a748d5cd7927: ship · reports/reviews/review-gpt-6.2-sol-20.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T22:22:38.549Z","note":"review by gpt-6.2-sol (openai) at a07e46deb40d: ship · reports/reviews/review-gpt-6.2-sol-21.md"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T22:22:39.523Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T22:22:39.528Z","status":"completed"}

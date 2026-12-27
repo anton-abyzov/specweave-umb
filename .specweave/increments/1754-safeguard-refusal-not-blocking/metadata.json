@@ -1,0 +1,12 @@
+{
+  "id": "1754-safeguard-refusal-not-blocking",
+  "uuid": "8a9a6d75-d4c7-47e8-ba6b-627107345cf1",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-10T00:48:38.046Z",
+  "updated": "2026-12-10T00:48:38.046Z",
+  "lastActivity": "2026-12-10T00:48:38.046Z",
+  "title": "A safeguard refusal on one session never blocks the rest of SpecWithCode",
+  "project": "specweave-umb"
+}

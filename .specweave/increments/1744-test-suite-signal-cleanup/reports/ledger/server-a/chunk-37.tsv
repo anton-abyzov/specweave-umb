@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/ProviderSessionManager.test.ts		ProviderSessionManagerV2 records provider session and turn metrics	1	keep-unsure		Only guard of studio_provider_* metrics documented in docs/operations/observability.md; ops telemetry, not user-facing	

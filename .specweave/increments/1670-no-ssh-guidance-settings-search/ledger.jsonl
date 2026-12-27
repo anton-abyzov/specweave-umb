@@ -1,0 +1,18 @@
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T22:06:51.872Z","status":"active"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T22:23:23.748Z","note":"review by gpt-6.2-sol (openai) at cf0a7a0af7f8: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T22:33:00.002Z","note":"review by gpt-6.2-sol (openai) at 425ed9f9fd2f: fix first · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T22:40:46.438Z","note":"review by gpt-6.2-sol (openai) at 00e830b725af: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T22:41:44.690Z","note":"review by gpt-6.2-sol (openai) at 00e830b725af: fix first · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T22:50:27.981Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T22:50:27.983Z","evidence":"cf0a7a0af (StudioOrchestrationInstructions.ts + fileTransfer/tools.ts unit tests)\nHEAD c673ed6e04"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T22:50:30.178Z"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T22:50:30.179Z","evidence":"cf0a7a0af, 425ed9f9f, 00e830b72 (systemSettingsLinks.ts + MacPermission.ts + ElectronShell.ts + ChatMarkdown.tsx + CoordinatorMessageCard.tsx + ConversationCoordinatorMessages.tsx)\nHEAD c673ed6e04"}
+{"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T22:50:32.469Z"}
+{"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T22:50:32.470Z","evidence":"cf0a7a0af, 425ed9f9f, 00e830b72, 70b420e3c (settingsSearchModel.ts + settingsSearch.ts + SettingsSidebarNav.tsx + CommandPalette.tsx + CommandPalette.logic.ts, 161/161 web tests passing)\nHEAD c673ed6e04"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T22:50:34.629Z"}
+{"t":"T-04","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T22:50:34.631Z","evidence":"PR anton-abyzov/specwithcode#1316 @ 70b420e3c, vp fmt/lint/typecheck + server/web/desktop unit tests green\nHEAD c673ed6e04"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T22:53:44.792Z","note":"review by gpt-6.2-sol (openai) at 70b420e3c854: ship · reports/reviews/review-gpt-6.2-sol-5.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T22:54:21.444Z","note":"review by gpt-6.2-sol (openai) at 70b420e3c854: ship · reports/reviews/review-gpt-6.2-sol-6.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T23:09:19.799Z","note":"review by gpt-6.2-sol (openai) at 70b420e3c854: ship · reports/reviews/review-gpt-6.2-sol-7.md"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T23:09:35.473Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T23:09:35.476Z","status":"completed"}

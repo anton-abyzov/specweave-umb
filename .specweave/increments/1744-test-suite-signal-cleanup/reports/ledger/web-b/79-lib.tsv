@@ -1,0 +1,5 @@
+apps/web/src/lib/threadResolveBlocker.test.ts	describeThreadResolveBlocker	builds a confirm message without raw ids	1	delete	copy-style	Asserts confirm dialog wording and a substring; no branch.	
+apps/web/src/lib/threadSort.test.ts	sortThreads	uses updatedAt as a fallback for created_at sorting when createdAt is invalid	1	delete	exotic-edge	Invalid date string cannot come from the typed store.	
+apps/web/src/lib/turnDiffTree.test.ts	buildTurnDiffTree	keeps zero-valued file stats and includes only their numeric contribution	1	delete	duplicate	Same aggregation branch as the nested stats test.	builds nested directory nodes with aggregated stats
+apps/web/src/lib/turnDiffTree.test.ts	buildTurnDiffTree	preserves leading/trailing whitespace in path segments	1	delete	exotic-edge	Paths with leading spaces are a rare case with no user impact.	
+apps/web/src/lib/utils.test.ts	getLocalFileManagerName	uses the %s file manager name	1	delete	copy-style	Asserts OS file manager labels only.	

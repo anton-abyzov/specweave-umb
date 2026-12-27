@@ -1,13 +1,15 @@
 {
   "id": "1584-mcp-explainer-clones",
   "uuid": "ca6f51dd-8cd9-409d-8fae-f4f43e2069d2",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-30T23:44:24.624Z",
-  "updated": "2026-12-01T04:07:01.026Z",
-  "lastActivity": "2026-12-01T04:07:01.026Z",
+  "updated": "2026-12-05T18:15:42.641Z",
+  "lastActivity": "2026-12-05T18:15:42.641Z",
   "title": "Viral MCP explainer reels: clone 15 winning references in Russian and English",
   "project": "specweave-umb",
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T18:15:42.640Z",
+  "approvedAt": "2026-12-05T18:15:42.641Z"
 }

@@ -1,0 +1,19 @@
+{
+  "id": "2074-screen-viewer-status-states",
+  "uuid": "15ad2391-62bf-4346-8c7d-6210702b810d",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-27T05:34:32.144Z",
+  "updated": "2026-12-27T07:22:33.294Z",
+  "lastActivity": "2026-12-27T07:22:33.294Z",
+  "title": "Screen viewer: a designed stage, header and ended, waiting and error states",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-27T07:22:33.291Z",
+  "approvedAt": "2026-12-27T07:22:33.294Z"
+}

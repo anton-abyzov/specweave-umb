@@ -1,0 +1,7 @@
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-04T19:56:39.996Z","note":"review by gemini-4-neon (google) at d70682570f19: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-04T20:23:25.060Z","note":"review by gemini-4-neon (google) at 983d21353fb0: fix first · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T18:15:54.136Z","note":"review by gemini-4-neon (google) at 8df5b932e7: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-18T14:45:59.769Z","status":"active"}
+{"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-27T07:23:03.462Z","note":"session 98032563-6aea-48a7-996b-1c4cf873648e","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-27T07:23:03.464Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-27T07:23:03.466Z","evidence":"PR #1270 merged as a113ffb74 at reviewed head 8df5b932e; Gemini 4 Neon ship at that head (reports/reviews/review-gemini-4-neon-5.md); 21 mods now on main with new-year\nHEAD 014b81709","line":"Starter mods merged","link":"https://github.com/anton-abyzov/persi/pull/1270","model":"claude-fable-5-2[1m]"}

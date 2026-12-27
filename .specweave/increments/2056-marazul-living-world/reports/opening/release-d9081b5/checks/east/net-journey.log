@@ -1,0 +1,60 @@
+3.6 phase prep
+8.1 guest planned the job [
+  '3.6 Study the bank plan (0.9 s)',
+  '5.3 Take the staff card (0.6 s)'
+]
+18.9 phase approach
+22.1 Drives the corsa
+26.4 both aboard 1000032
+31.0 east seat at 562.5, 2.1, -91.9 approach none 40 75
+61.0 east seat at 470.5, 2.1, -331.8 approach none 39 73
+91.0 east seat at 118.6, 2.1, -333.3 approach none 37 62
+121.0 east ground at 92.5, 2.1, -190.5 approach none 43 71
+151.0 east ground at 24.2, 2.5, -217.9 approach none 42 76
+167.4 Swipe the staff card (0.5 s)
+169.1 phase inside
+181.0 east ground at 51.0, 2.9, -259.6 inside chase 44 71
+185.1 grip ground at 51.9, 2.9, -251.3
+185.7 Swipe the staff card (0.5 s)
+191.7 grip ground at 57.9, 2.9, -254.3
+194.8 Cut the shutter circuit (5.0 s)
+196.8 grip ground at 57.6, 2.9, -253.0
+198.5 reposition by security door ground at 57.5, 2.9, -252.8 0
+207.8 grip ground at 51.0, 2.9, -256.8
+216.0 east ground at 51.0, 2.9, -278.6 inside chase 40 66
+220.0 phase vault
+227.8 grip ground at 24.2, 2.9, -281.8
+229.1 Set the drill (2.8 s)
+232.2 grip ground at 24.2, 2.9, -281.9
+242.2 grip ground at 24.3, 2.9, -282.0
+244.0 Released the drill at 52%
+247.0 grip ground at 24.2, 2.9, -281.9
+251.8 grip ground at 24.3, 2.9, -282.0
+252.3 east ground at 24.3, 2.9, -282.0 vault chase 36 59
+257.3 grip ground at 24.3, 2.9, -281.9
+262.7 grip ground at 24.3, 2.9, -281.9
+262.7 Released the drill at 100%
+267.2 grip ground at 20.1, 2.9, -280.1
+272.3 grip ground at 20.7, 2.9, -279.9
+276.8 grip ground at 25.3, 2.9, -282.0
+283.9 Fill a bag (2.2 s)
+286.1 grip ground at 22.7, 2.9, -288.8
+289.8 east ground at 24.7, 2.9, -281.1 vault chase 39 63
+295.6 phase escape
+305.6 Push the exit bar (0.5 s)
+307.8 grip ground at 71.2, 2.9, -267.0
+313.3 grip ground at 70.1, 2.9, -268.5
+318.7 grip ground at 70.0, 2.9, -268.5
+323.5 east ground at 77.5, 2.2, -267.8 escape chase 35 56
+330.1 grip ground at 94.0, 2.0, -268.7
+335.2 Throw the bags in (0.6 s)
+338.1 grip enter at 98.8, 2.1, -270.4
+339.2 driver, passenger and bag 1000032
+346.8 phase exfil
+356.0 east seat at -30.9, 2.1, -181.8 exfil search 35 50
+386.0 east seat at -402.4, 2.1, -151.7 exfil search 28 34
+408.2 at Roller Door 9 seat at -465.1, 2.1, 29.7 search
+414.2 phase won
+414.2 Pull the door down and count (1.2 s)
+415.3 won east 8000 CR per player
+journey ok in 367.6 s

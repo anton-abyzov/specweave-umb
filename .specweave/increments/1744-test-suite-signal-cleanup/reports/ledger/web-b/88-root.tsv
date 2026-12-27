@@ -1,0 +1,28 @@
+apps/web/src/projectIconOptions.test.ts	projectIconOptions	maps persisted colors to theme-aware classes	1	delete	trivial	one lookup of a class string, no branch	
+apps/web/src/projectIconOptions.test.ts	project icon choices	never offers brain or padlock artwork	1	delete	one-off-fix	guards one past icon retirement, cosmetic	
+apps/web/src/projectIdentity.test.ts	deriveProjectIdentity	generates different hues for different project names	1	delete	heuristic	asserts only more than one hue from a hash	
+apps/web/src/projectIdentity.test.ts	deriveProjectIdentity	derives %s as %s	1/row3	delete	each-row	same multi-word branch as Silver Orchard	1/row2
+apps/web/src/projectScripts.test.ts	projectScripts helpers	omits the shortcut for legacy script ID %j without crashing script menus	1/row4	delete	each-row	same invalid-char branch as a.b	1/row3
+apps/web/src/proposedPlan.test.ts	proposedPlanTitle	returns null when the plan has no heading	1	delete	duplicate	no-heading branch also covered by thread title fallback	falls back when the plan has no markdown heading
+apps/web/src/proposedPlan.test.ts	buildProposedPlanMarkdownFilename	falls back to a generic filename when the plan has no heading	1	delete	duplicate	same no-heading branch as thread title fallback	falls back when the plan has no markdown heading
+apps/web/src/proposedPlan.test.ts	buildCollapsedProposedPlanPreviewMarkdown	appends an overflow marker when the preview truncates remaining content	1	delete	copy-style	preview truncation marker polish	
+apps/web/src/proseFilePaths.test.ts	prosePathMatches	reads names in any script as one path	1	delete	exotic-edge	non-Latin script path edge cases	
+apps/web/src/proseFilePaths.test.ts	prosePathMatches	reports where each path sits	1	delete	duplicate	offsets are exercised by the remark transform test	turns prose paths into marked inline code and leaves links and code alone
+apps/web/src/providerHostedDocument.test.ts	providerHostedDocument	recognizes %s	1/row4	delete	each-row	same recognition branch as a kept row	1/row1
+apps/web/src/providerHostedDocument.test.ts	providerHostedDocument	recognizes %s	1/row11	delete	each-row	same recognition branch as a kept row	1/row10
+apps/web/src/providerHostedDocument.test.ts	providerHostedDocument	recognizes %s	1/row16	delete	each-row	same recognition branch as a kept row	1/row15
+apps/web/src/providerHostedDocument.test.ts	providerHostedDocument	leaves %s alone	1/row3	delete	each-row	same non-document branch as a kept row	1/row2
+apps/web/src/providerHostedDocument.test.ts	providerHostedDocument	leaves %s alone	1/row4	delete	each-row	same non-document branch as a kept row	1/row2
+apps/web/src/providerInstances.test.ts	applyProviderInstanceSettings	treats a removed custom instance named %s as disabled	1/row2	delete	each-row	toString takes the same branch as constructor	1/row1
+apps/web/src/providerInstances.test.ts	resolveDefaultProviderModelSelection	uses the only available %s instance	1/row2	delete	each-row	same single-instance branch as codex	1/row1
+apps/web/src/providerInstances.test.ts	resolveDefaultProviderModelSelection	uses the only available %s instance	1/row3	delete	each-row	same single-instance branch as codex	1/row1
+apps/web/src/providerInstances.test.ts	provider icon metadata	does not repeat a source the name already states	1	delete	copy-style	display name wording	
+apps/web/src/providerInstances.test.ts	provider icon metadata	keeps both Copilot instances next to each other in picker order	1	delete	copy-style	picker ordering polish	
+apps/web/src/providerSkillSearch.test.ts	searchProviderSkills	searches skills with a %s prefix	1/row3	delete	each-row	same prefix-strip branch as $ and euro rows	1/row1
+apps/web/src/providerSkillSearch.test.ts	searchProviderSkills	searches skills with a %s prefix	1/row4	delete	each-row	same prefix-strip branch as $ and euro rows	1/row1
+apps/web/src/providerSkillSearch.test.ts	searchProviderSkills	searches skills with a %s prefix	1/row5	delete	each-row	same prefix-strip branch as $ and euro rows	1/row1
+apps/web/src/providerSkillSearch.test.ts	searchProviderSkills	searches skills with a %s prefix	1/row6	delete	each-row	same prefix-strip branch as $ and euro rows	1/row1
+apps/web/src/providerSkillSearch.test.ts	searchProviderSkills	searches skills with a %s prefix	1/row7	delete	each-row	same prefix-strip branch as $ and euro rows	1/row1
+apps/web/src/providerSkillSearch.test.ts	searchProviderSkills	searches skills with a %s prefix	1/row8	delete	each-row	same prefix-strip branch as $ and euro rows	1/row1
+apps/web/src/pullRequestReference.test.ts	parsePullRequestReference	accepts gh pr checkout commands with #number references	1	delete	duplicate	gh command plus #number covered by gh raw number and #number cases	accepts #number references
+apps/web/src/pullRequestReference.test.ts	parsePullRequestReference	accepts az repos pr checkout commands with extra flags	1	delete	duplicate	same az branch as raw id	accepts az repos pr checkout commands with raw numbers

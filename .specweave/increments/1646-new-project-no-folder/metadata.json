@@ -1,12 +1,18 @@
 {
   "id": "1646-new-project-no-folder",
   "uuid": "03425812-6cd0-42f8-8bfe-566b3e5d0d81",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-05T04:13:13.344Z",
-  "updated": "2026-12-05T04:13:13.344Z",
-  "lastActivity": "2026-12-05T04:13:13.344Z",
+  "updated": "2026-12-05T08:49:30.414Z",
+  "lastActivity": "2026-12-05T08:49:30.414Z",
   "title": "New project with no folder by default",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T08:49:30.410Z",
+  "approvedAt": "2026-12-05T08:49:30.414Z"
 }

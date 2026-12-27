@@ -1,0 +1,12 @@
+{
+  "id": "1724-hetzner-cloud-control-test",
+  "uuid": "efed5c5c-d5c7-4927-bffd-7bb00838138c",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-08T21:29:42.617Z",
+  "updated": "2026-12-08T21:29:42.617Z",
+  "lastActivity": "2026-12-08T21:29:42.618Z",
+  "title": "Test Hetzner cloud machine provisioning and cross-machine control",
+  "project": "specweave-umb"
+}

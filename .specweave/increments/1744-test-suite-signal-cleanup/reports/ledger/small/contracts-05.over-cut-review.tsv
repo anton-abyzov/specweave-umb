@@ -1,0 +1,64 @@
+packages/contracts/src/provider.test.ts	ProviderSessionStartInput	accepts claude runtime knobs	1	delete	duplicate		accepts codex-compatible payloads
+packages/contracts/src/provider.test.ts	ProviderSessionStartInput	accepts cursor provider	1	delete	duplicate		accepts codex-compatible payloads
+packages/contracts/src/provider.test.ts	ProviderSessionStartInput	accepts fork-provided driver kinds as branded slugs	1	delete	duplicate		accepts %s (providerInstance.test.ts)
+packages/contracts/src/provider.test.ts	ProviderSendTurnInput	accepts codex modelSelection	1	delete	duplicate		accepts codex-compatible payloads
+packages/contracts/src/provider.test.ts	ProviderSendTurnInput	accepts claude modelSelection including ultrathink	1	delete	duplicate		accepts codex-compatible payloads
+packages/contracts/src/provider.test.ts	provider feedback	accepts a thread and an optional feedback reason	1	delete	type-redundant		
+packages/contracts/src/provider.test.ts	provider feedback	returns the shareable Codex feedback identifier	1	delete	type-redundant		
+packages/contracts/src/provider.test.ts	providerInstanceId routing key (slice-2 invariant)	decodes a ProviderSessionStartInput with providerInstanceId (post-migration producer)	1	delete	duplicate		accepts fork-provided driver kinds as branded slugs
+packages/contracts/src/provider.test.ts	providerInstanceId routing key (slice-2 invariant)	decodes ProviderSession for fork-provided driver kinds	1	delete	duplicate		propagates providerInstanceId through ProviderSession decode
+packages/contracts/src/providerCredits.test.ts	native provider credit balances	rejects nonnumeric or unbounded balances (%#)	1/row5	delete	each-row		1/row4
+packages/contracts/src/providerCredits.test.ts	native provider credit balances	rejects nonnumeric or unbounded balances (%#)	1/row10	delete	each-row		1/row9
+packages/contracts/src/providerCredits.test.ts	native provider credit balances	rejects nonnumeric or unbounded balances (%#)	1/row13	delete	each-row		1/row12
+packages/contracts/src/providerCredits.test.ts	native provider credit balances	rejects nonnumeric or unbounded balances (%#)	1/row15	delete	each-row		1/row14
+packages/contracts/src/providerCredits.test.ts	native provider credit balances	rejects nonnumeric or unbounded balances (%#)	1/row16	delete	each-row		1/row14
+packages/contracts/src/providerInstance.test.ts	provider slug validation (shared by driver + instance ids) > $schemaName	rejects %s	1/row3	delete	each-row		1/row2
+packages/contracts/src/providerInstance.test.ts	provider slug validation (shared by driver + instance ids) > $schemaName	rejects %s	1/row4	delete	each-row		1/row2
+packages/contracts/src/providerInstance.test.ts	provider slug validation (shared by driver + instance ids) > $schemaName	rejects %s	1/row6	delete	each-row		1/row5
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceRef	decodes a driver ref	1	delete	trivial		
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceRef	decodes a fork-defined driver ref without complaint	1	delete	duplicate		accepts %s
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceRef	rejects refs whose driver field is not a valid slug	1	delete	duplicate		rejects %s
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceConfig	accepts a minimal config envelope for a driver	1	delete	trivial		
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceConfig	decodes envelopes that name an unknown driver and preserves their config opaquely	1	delete	duplicate		preserves driver-opaque config payloads verbatim
+packages/contracts/src/providerInstance.test.ts	ProviderInstanceConfig	rejects driver values that do not satisfy the slug pattern	1	delete	duplicate		rejects %s
+packages/contracts/src/providerRuntime.test.ts	ProviderRuntimeEvent	accepts fork-provided driver kinds as branded slugs	1	delete	duplicate		accepts %s (providerInstance.test.ts)
+packages/contracts/src/providerRuntime.test.ts	ProviderRuntimeEvent	decodes proposed-plan completion events	1	delete	type-redundant		decodes user-input.requested with structured questions
+packages/contracts/src/providerSetup.test.ts	fresh sign-in, sign-out and account target	carries the fresh intent and the shared-store confirmation	1	delete	type-redundant		
+packages/contracts/src/providerUsageLimits.test.ts	native credit withdrawal contract	rejects a non-string credit withdrawal timestamp	1	delete	type-redundant		retains an unorderable timestamp for the admission consumer to refuse
+packages/contracts/src/pullRequest.test.ts	PullRequestListResult	keys a viewer by host, so two hosts of one kind stay separate accounts	1	delete	type-redundant		round-trips through the JSON codec the RPC serializes with
+packages/contracts/src/pullRequest.test.ts	PullRequestListInput	trims a search, so what is sent is what was typed	1	delete	type-redundant		bounds a search, because it travels into a command and a query string
+packages/contracts/src/pullRequest.test.ts	PullRequestListInput	has no search when none was asked for	1	delete	trivial		
+packages/contracts/src/pullRequest.test.ts	PullRequestListInput	takes back the continuation a result handed out, keyed the way it arrived	1	delete	type-redundant		round-trips through the JSON codec the RPC serializes with
+packages/contracts/src/pullRequest.test.ts	PullRequestListInput	has no continuation when the listing is being read from the top	1	delete	trivial		
+packages/contracts/src/pullRequest.test.ts	PullRequestReviewerRequestInput	carries the same shape whichever direction the request goes	1	delete	type-redundant		refuses a request that names nobody, which no host would do anything with
+packages/contracts/src/pullRequest.test.ts	PullRequestReviewerRequestInput	keeps a team apart from a person, which is a different thing to ask	1	delete	type-redundant		
+packages/contracts/src/pullRequest.test.ts	updating a branch that has fallen behind its base	carries the way the branch should be brought up to date	1	delete	type-redundant		refuses a way no host offers
+packages/contracts/src/pullRequest.test.ts	updating a branch that has fallen behind its base	takes the action without a method, which is the host's own default	1	delete	trivial		
+packages/contracts/src/pullRequest.test.ts	leaving a merge for the host to make once it is ready	carries the strategy the deferred merge should use, as merging now does	1	delete	type-redundant		
+packages/contracts/src/pullRequest.test.ts	leaving a merge for the host to make once it is ready	takes the arming back without a strategy, because there is nothing to choose	1	delete	trivial		
+packages/contracts/src/pullRequest.test.ts	naming the file a tick belongs to	still refuses a path that is nothing at all	1	delete	type-redundant		refuses a path far longer than any real one
+packages/contracts/src/rpc.test.ts	subscribeServerConfig payload compatibility	is accepted by a server whose schema predates the field	1	delete	trivial		
+packages/contracts/src/scheduledTask.test.ts	a routine's runner and the revision a change was made against	names the machine that runs a routine and whether it is this one	1	delete	type-redundant		
+packages/contracts/src/server.test.ts	ServerProvider	decodes continuation group metadata	1	delete	type-redundant		
+packages/contracts/src/server.test.ts	ServerProvider	decodes optional legacy model metadata	1	delete	type-redundant		decodes a model from before capability and billing fields
+packages/contracts/src/server.test.ts	server config forward compatibility	drops editor ids this build does not know	1	delete	duplicate		drops providers this build cannot decode instead of failing the whole array
+packages/contracts/src/server.test.ts	ServerConfig storage	is ignored by a client whose config schema predates it	1	delete	trivial		
+packages/contracts/src/server.test.ts	resolveEnvironmentMachineKind	uses detection from a bare descriptor before connecting	1	delete	duplicate		uses detection when nothing is picked
+packages/contracts/src/settings.test.ts	ServerSettings personal assistant	shows Persi by default and keeps a machine's saved choice	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ServerSettings response streaming	defaults to paragraph buffering	1	delete	trivial		round-trips %s as an environment setting and project override
+packages/contracts/src/settings.test.ts	ServerSettings SpecWithCode Browser preference	prefers SpecWithCode Browser unless the user turned it off	1	delete	trivial		
+packages/contracts/src/settings.test.ts	custom model settings	accepts a renamed custom model on an ACP registry instance	1	delete	duplicate		accepts legacy bare slugs alongside full entries
+packages/contracts/src/settings.test.ts	ClaudeSettings auto-compaction	accepts a supported auto-compaction threshold: %s	1	delete	type-redundant		rejects an unsupported auto-compaction threshold: %s
+packages/contracts/src/settings.test.ts	ServerSettings thread settlement	allows both automatic rules to be disabled	1	delete	type-redundant		rejects an auto-settle threshold outside 1..90: %s
+packages/contracts/src/settings.test.ts	ServerSettings.providerInstances (slice-2 invariant)	defaults to an empty record so legacy configs without the key still decode	1	delete	duplicate		decodes a fully empty config (legacy on-disk shape) without complaint
+packages/contracts/src/settings.test.ts	ServerSettings.providerInstances (slice-2 invariant)	decodes a multi-instance map mixing first-party and fork drivers	1	delete	duplicate		decodes a multi-instance map mixing first-party and fork drivers (providerInstance.test.ts)
+packages/contracts/src/settings.test.ts	ServerSettings.providerInstances (slice-2 invariant)	rejects instance keys that violate the slug pattern	1	delete	duplicate		rejects keys that fail the instance-id pattern (providerInstance.test.ts)
+packages/contracts/src/settings.test.ts	ServerSettings worktree defaults	defaults start-from-origin on for legacy configs	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ServerSettings worktree defaults	accepts start-from-origin updates	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ServerSettings.sourceControlWritingStyle	defaults all style settings for legacy configs	1	delete	trivial		trims partial style updates
+packages/contracts/src/settings.test.ts	ServerSettingsPatch.providerInstances	preserves a fork-defined driver entry through patch decoding	1	delete	duplicate		preserves driver-opaque config payloads verbatim (providerInstance.test.ts)
+packages/contracts/src/settings.test.ts	ServerSettingsPatch string normalization	trims encoded server settings values before validation	1	delete	duplicate		trims string settings while decoding patches
+packages/contracts/src/settings.test.ts	ServerSettings environment icon	defaults to null	1	delete	trivial		decodes a kind from a newer server as null instead of failing the snapshot
+packages/contracts/src/settings.test.ts	ServerSettings environment icon	keeps a kind this build knows	1	delete	type-redundant		decodes a kind from a newer server as null instead of failing the snapshot
+packages/contracts/src/settings.test.ts	ServerSettings environment icon	round-trips through encode	1	delete	type-redundant		decodes a kind from a newer server as null instead of failing the snapshot
+packages/contracts/src/settings.test.ts	ServerSettings.removeAgentCreditsOnMerge	keeps agent credits by default and accepts opt-in patches	1	delete	trivial		

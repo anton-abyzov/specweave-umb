@@ -1,0 +1,12 @@
+{
+  "id": "1864-remote-worker-ask-instant-signal",
+  "uuid": "71ec0f84-5a14-40cc-b194-e0526e54faa1",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-14T14:55:58.416Z",
+  "updated": "2026-12-14T14:55:58.416Z",
+  "lastActivity": "2026-12-14T14:55:58.416Z",
+  "title": "Remote worker ask: instant signal, request kind, own alert, then drop the coordinator wake",
+  "project": "specweave-umb"
+}

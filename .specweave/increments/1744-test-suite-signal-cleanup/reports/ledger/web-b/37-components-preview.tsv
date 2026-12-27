@@ -1,0 +1,32 @@
+apps/web/src/components/preview/PreviewEmptyState.test.tsx	PreviewEmptyState	names servers by page title and lists SpecWithCode instances last	1	delete	duplicate	Ordering and naming covered by localServerLabel tests	localServerLabel.test.ts describeLocalServer / arrangeLocalServers
+apps/web/src/components/preview/PreviewEmptyState.test.tsx	PreviewEmptyState	headlines an unknown binary as Local server, keeping its name on the second line	1	delete	duplicate	Same label rule as localServerLabel unknown-process case	localServerLabel.test.ts never headlines an unknown process name
+apps/web/src/components/preview/PreviewEmptyState.test.tsx	PreviewEmptyState	renders only the recents group when no servers are found	1	delete	copy-style	Static markup: group heading presence only	
+apps/web/src/components/preview/PreviewEmptyState.test.tsx	PreviewEmptyState	keeps the original empty state when both groups are empty	1	delete	copy-style	Static markup: asserts a heading string	
+apps/web/src/components/preview/PreviewEmptyState.test.tsx	PreviewEmptyState	renders an out-of-range lastVisitedAt entry without throwing	1	delete	exotic-edge	Date 1e20 edge; harmless if it renders oddly	
+apps/web/src/components/preview/PreviewMoreMenu.test.tsx	PreviewMoreMenu Open in submenu	re-reads installed browsers each time the menu opens	1	delete	mock-mirror	Asserts a mock callback fired from a mocked menu open	
+apps/web/src/components/preview/PreviewPanelShell.test.ts	getPreviewPanelMaxWidth	rounds fractional CSS pixels down	1	delete	duplicate	Same floor branch as the 70% ultra-wide case	getPreviewPanelMaxWidth allows the panel to use 70%
+apps/web/src/components/preview/PreviewPanelShell.test.ts	getPreviewPanelMaxWidth	rounds fractional row widths down	1	delete	duplicate	Same floor branch as the reserved sibling column case	getPreviewPanelMaxWidth reserves the sibling column minimum
+apps/web/src/components/preview/PreviewPanelShell.test.ts	getPreviewPanelMaxWidth	stays at the panel minimum even when the row is narrower than the reservation	1	delete	duplicate	Same minimum-floor branch	getPreviewPanelMaxWidth never drops below the panel minimum
+apps/web/src/components/preview/agentBrowserCursorLogic.test.ts		*	1	delete	copy-style	Opacity polish constants; no user acts on the exact values	
+apps/web/src/components/preview/fileExplorerLabel.test.ts	revealInFileExplorerLabel	maps %s to %s	1/row2	delete	each-row	Label lookup row	1/row1
+apps/web/src/components/preview/fileExplorerLabel.test.ts	revealInFileExplorerLabel	maps %s to %s	1/row3	delete	each-row	Label lookup row	1/row1
+apps/web/src/components/preview/localServerLabel.test.ts	describeLocalServer	falls back to a friendly process name	1	delete	duplicate	Process-name mapping covered directly	localServerLabel.test.ts friendlyProcessName maps common runtimes and tunnels
+apps/web/src/components/preview/localServerLabel.test.ts	describeLocalServer	says Local server when nothing is known	1	delete	duplicate	Same Local server fallback branch	localServerLabel.test.ts never headlines an unknown process name
+apps/web/src/components/preview/openTerminalLinkInPreview.test.ts	openTerminalLinkInPreview	opens public URLs in-app too, not only local servers	1	delete	duplicate	Same in-app open branch	openTerminalLinkInPreview.test.ts waits for hydrated viewport and profile defaults before opening
+apps/web/src/components/preview/PreviewView.test.tsx	PreviewView navigation	lets clicks reach the empty state over an idle server tab	1	delete	copy-style	Asserts a CSS class on static markup	
+apps/web/src/components/preview/PreviewView.test.tsx	PreviewView navigation	keeps the native preview window as a secondary action	1	delete	mock-mirror	Asserts mocked picture-in-picture callbacks only	
+apps/web/src/components/preview/PreviewView.test.tsx	PreviewView navigation	opens and closes a thread-scoped floating preview for the active tab	1	delete	mock-mirror	Asserts mocked mini-player calls only	
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row2	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row4	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row5	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row6	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row7	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row8	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row9	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row10	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row11	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row12	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row13	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row14	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	maps %s to a friendly message	1/row15	delete	each-row	Same lookup branch as a kept row	1/row3
+apps/web/src/components/preview/errorCodeMessages.test.ts	describePreviewError	preserves the unknown description %s	1/row2	delete	each-row	Same pass-through branch	1/row1

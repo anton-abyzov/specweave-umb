@@ -1,0 +1,9 @@
+apps/mobile/src/widgets/AgentActivity.test.ts	AgentActivity widget layout	tints each row by its own phase using the web sidebar's dark palette	1	delete	copy-style	Asserts palette hex values per phase; colour polish.	-
+apps/mobile/src/widgets/AgentActivity.test.ts	AgentActivity widget layout	switches to the web sidebar's light palette when the scheme is light	1	delete	copy-style	Asserts light palette hex values; colour polish.	-
+apps/mobile/src/widgets/AgentActivity.test.ts	AgentActivity widget layout	orders rows attention-first in the banner	1	delete	copy-style	Row order in the banner is display polish.	-
+apps/mobile/src/widgets/AgentActivity.test.ts	AgentActivity widget layout	summarizes the attention count in the banner header	1	delete	copy-style	Asserts header wording only.	-
+apps/mobile/src/widgets/AgentActivity.test.ts	AgentActivity widget layout	uses the attention tint for the compact presentations when a row needs input	1	delete	copy-style	Asserts tint colour and label text in compact views.	-
+apps/mobile/src/widgets/AgentActivity.test.ts	AgentActivity widget layout	reads Failed when the finished work ended in failure	1	delete	duplicate	Same failed-outcome branch covered with more rows in the mixed-outcome case.	lets a failure dominate mixed finished outcomes across every presentation
+apps/mobile/src/widgets/AgentActivity.test.ts	AgentActivity widget layout	renders up to five rows in the banner	1	delete	copy-style	Truncation threshold of banner rows.	-
+apps/mobile/src/widgets/SubscriptionUsage.android.test.ts	SubscriptionUsage Android layout	invites connecting when nothing has been checked	1	delete	copy-style	Asserts empty-state wording and a surface colour.	-
+apps/mobile/src/widgets/subscriptionUsageSnapshot.test.ts	subscription widget snapshots	clears data after removing environments	1	delete	trivial	One-line empty-map check; no branch beyond filter on empty input.	-

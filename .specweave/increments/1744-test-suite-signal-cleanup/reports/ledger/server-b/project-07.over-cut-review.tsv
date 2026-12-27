@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/ProjectFaviconResolver.test.ts	ProjectFaviconResolverLive > resolvePath	continues to later sources after an outside-root icon href	1	delete	duplicate	Outside-root href is skipped by the same WorkspacePathOutsideRootError catch as 1077; continuing to later sources is the shared firstInOrder loop	skips icon metadata paths outside the workspace
+apps/server/src/project/ProjectLink.folderless.test.ts	ProjectLink with no folder (1647)	advertises optionalProjectFolder to other machines	1	delete	trivial	orchestratorFeatures returns a constant optionalProjectFolder: true; the refusal path for a peer without it is kept by 1167	

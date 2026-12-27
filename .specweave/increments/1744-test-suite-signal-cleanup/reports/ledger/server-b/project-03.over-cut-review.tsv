@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/IncrementCopies.test.ts	the newest copy of an increment	honors a newer %s status over a longer stale ledger and honors a later restart	1/row2	delete	each-row	backlog matches the same parked regex and maps to planned like the planned row	1/row1
+apps/server/src/project/IncrementCopies.test.ts	the newest copy of an increment	reads a default branch whose name the old pattern refused	1	delete	one-off-fix	Guard for the old REF_NAME pattern refusing a plus sign; a narrow regex fix that would not recur	
+apps/server/src/project/IncrementCopies.test.ts	the newest copy of an increment	counts how far behind a project folder on a branch named with a plus sign is	1	delete	one-off-fix	Same plus-sign REF_NAME fix as 373, through the checked-out branch for the behind count	
+apps/server/src/project/IncrementCopies.test.ts	the newest copy of an increment	shows the project folder's reviews once a linked reports folder becomes a real one	1	delete	exotic-edge	Symlink swap back to a real reports folder refreshing displayed reviews; link refusal stays guarded by 370 and 374	

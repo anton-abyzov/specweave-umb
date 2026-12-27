@@ -1,0 +1,8 @@
+STALE-BANNER phase=talking problem=No reply yet. Check the chat on your iPhone. effect=Optional(probe.SessionState.Effect.speak(text: "Fresh reply.", replyId: "a1")) shownReply=Fresh reply.
+OFFLINE phase=thinking problem=nil
+LONG plainChars=5384 capped=4000 spokenChars=340 pipesInSpoken=true spoken=Here is the status. | Project | State |. |---|---|. | SpecWeave | green |. | vskill | red |. This sentence pads the reply so it is long. This sentence pads the reply so it is long. This sentence pads 
+LANG text="Готово." spoken="Готово." dominant=bg
+LANG text="Готово.\n```swift\nlet x = 1\n```" spoken="Готово. The rest is on your iPhone." dominant=en
+LANG text="Готово. Я опубликовал версию три один." spoken="Готово. Я опубликовал версию три один." dominant=ru
+LANG text="Done." spoken="Done." dominant=en
+HEARD delete production database

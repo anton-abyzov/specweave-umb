@@ -1,0 +1,3 @@
+apps/desktop/src/updates/signedDebInstall.test.ts	installSignedDeb	reports the helper's refusal %i, without a prompt	1/row2	delete	each-row	Any helper refusal status is thrown with its stderr through the same branch as exit 65	1/row1
+apps/desktop/src/updates/signedDebInstall.test.ts	installSignedDeb	reports the helper's refusal %i, without a prompt	1/row3	delete	each-row	Any helper refusal status is thrown with its stderr through the same branch as exit 65	1/row1
+apps/desktop/src/updates/signedDebInstall.test.ts	installSignedDeb	reports the helper's refusal %i, without a prompt	1/row4	delete	each-row	Any helper refusal status is thrown with its stderr through the same branch as exit 65	1/row1

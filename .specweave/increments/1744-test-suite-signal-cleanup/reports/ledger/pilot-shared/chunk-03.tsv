@@ -1,0 +1,27 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+packages/shared/src/dateTime.test.ts		*	1	delete	stale	compareDateTimeStrings has no importer in apps or packages; the tests guard code nothing runs	
+packages/shared/src/decisionModel.test.ts	routingDecisionRequest	asks the lane and the kind of work about the task's title and brief	1	delete	trivial	Asserts the constant shape of the request object; no branch	
+packages/shared/src/decisionModel.test.ts	routingDecisionRequest	cuts a long brief to the state limit	1	delete	trivial	One-line slice; an over-long state only makes the optional routing call fail to its fallback	
+packages/shared/src/decisionModel.test.ts	parseDecisionResponse	reads a decision response and refuses anything else	1	delete	type-redundant	Checks the schema decode wrapper accepts and refuses; the schema guarantees it	
+packages/shared/src/decisionModel.test.ts		formats a probability as a whole percent	1	delete	copy-style	Percent wording in a routing reason	
+packages/shared/src/delimitedPreview.test.ts	delimited file previews > with delimiter %j	preserves a final quoted empty record without requiring a line ending	1	delete	exotic-edge	A lone quoted empty last record in a read-only preview; worst case one blank row shown	
+packages/shared/src/delimitedPreview.test.ts	delimited file previews > with delimiter %j	keeps a quoted empty record at the row limit	1	delete	exotic-edge	Quoted empty record exactly at row 100 of a read-only preview	
+packages/shared/src/designOps.test.ts	designOps	creates a one-page document with a frame sized for its kind	1	delete	trivial	Asserts default frame sizes and id format constants	
+packages/shared/src/designRender.test.ts	designRender	resolves tokens per mode	1	delete	duplicate	Token lookup per mode, fallback and rem to px are walked by the detach test	writes each token as the value it shows in the current mode
+packages/shared/src/designRender.test.ts	design frame srcdoc	re-resolves the tokens when the design switches systems	1	delete	duplicate	Passing another system takes the same token path as the per-mode component test	gives a component frame the system's tokens in the design's mode
+packages/shared/src/designRender.test.ts	design frame srcdoc	is empty without a system or tokens	1	delete	trivial	Empty-input guard returning an empty string	
+packages/shared/src/designRender.test.ts	design frame srcdoc	labels a component the system lacks with the layer's name	1	delete	copy-style	Placeholder label text for a missing component	
+packages/shared/src/designRender.test.ts	detachDesignTokens	does nothing without a system	1	delete	trivial	Null-system guard returning an empty list	
+packages/shared/src/designSystemOps.test.ts	newDesignSystem	starts empty with Light and Dark at revision 0	1	delete	trivial	Asserts the constants of a new design system	
+packages/shared/src/designSystemOps.test.ts	applyDesignSystemOperations	sets and removes the name and description	1	delete	trivial	Trim and clear of two text fields; no shared branch	
+packages/shared/src/designSystemOps.test.ts	colors	reads %s as hex and alpha	1/row2	delete	each-row	Short hex with alpha takes the same hex branch as the 8-digit row	reads %s as hex and alpha (row 4)
+packages/shared/src/designSystemOps.test.ts	colors	reads %s as hex and alpha	1/row3	delete	each-row	Plain 6-digit hex is the 8-digit row without alpha	reads %s as hex and alpha (row 4)
+packages/shared/src/designSystemOps.test.ts	colors	reads %s as hex and alpha	1/row9	delete	each-row	Comma hsla: comma-with-alpha parsing is row 6, hsl conversion is row 8	reads %s as hex and alpha (row 8)
+packages/shared/src/devProxy.test.ts		*	1	delete	tooling	Compares two dev-only proxy constant lists; a drift shows at once in browser dev	
+packages/shared/src/effortLevel.test.ts	effort helpers	finds the effort descriptor, not a boolean thinking toggle	1	delete	duplicate	The fallback case resolves optionId effort past the boolean toggle	falls back to the nearest level, preferring the higher one on a tie
+packages/shared/src/effortLevel.test.ts	effort helpers	replaces an earlier value for the same option	1	delete	duplicate	The ultracode case replaces the earlier effort value through withEffortSelection	maps 'ultracode' to Extra High plus the separate Ultracode toggle
+packages/shared/src/effortLevel.test.ts	effort helpers	reads a selection's effort value	1	delete	trivial	Getter over a selection array	
+packages/shared/src/expiringQuota.test.ts	expiringQuota	is null without usage windows	1	delete	trivial	Null guard on missing usage windows	
+packages/shared/src/expiringQuota.test.ts	expiringQuota	rounds the wait up to whole minutes, at least 1	1	delete	trivial	Math.max(1, ceil) on a sub-minute wait; the horizon boundary is pinned by the 90/91 minute case	
+packages/shared/src/expiringQuota.test.ts	describeExpiringQuota	speaks in minutes under two hours and in hours after	1	delete	copy-style	Wording of the expiring quota reason	
+packages/shared/src/fallbackOptions.test.ts	describeFallbackOptions	lists families in a fixed order, Copilot's Opus under Claude	1	delete	copy-style	Display order of settings groups	

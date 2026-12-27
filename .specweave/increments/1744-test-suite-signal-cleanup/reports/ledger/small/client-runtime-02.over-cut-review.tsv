@@ -1,0 +1,2 @@
+packages/client-runtime/src/connection/resolver.test.ts	ConnectionResolver	exports the complete relay authorization flow through the product tracer	1	delete	heuristic	Tracer plumbing diagnostics only; relay authorization result is kept by the prepares-relay case	-
+packages/client-runtime/src/connection/supervisor.test.ts	retryMaxDelayMs for a machine that was just connected	never lengthens the ladder of the server on this machine	1	delete	duplicate	Same loopback ceiling is asserted in the last line of the retryMaxDelayMs relay case	retryMaxDelayMs/1

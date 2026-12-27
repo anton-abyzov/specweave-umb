@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/ProjectionStore.slowQueries.test.ts		returns the previous rows and stays under the slow-statement budget at 3,600 threads	1	fix		Previously flaky (#1317, p95 50ms to 100ms under shard load): absolute wall-clock P50/P95 budgets stay load-dependent; keep ratios, gate absolutes	
+apps/server/src/orchestration-v2/ProjectionStore.modelIdentity.test.ts	thread model identity	pairs a pre-switched thread with the model it moved off until a pick clears it	1	keep-unsure		Preswitch record alone with no fallback message is a distinct SQL branch; partly overlaps the same-provider case lines 282-293	

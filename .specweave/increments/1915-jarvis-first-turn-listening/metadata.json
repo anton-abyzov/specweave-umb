@@ -1,0 +1,16 @@
+{
+  "id": "1915-jarvis-first-turn-listening",
+  "uuid": "3b03a0e0-badc-4a3b-a243-249ec637970b",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T18:45:14.192Z",
+  "updated": "2026-12-17T21:09:14.294Z",
+  "lastActivity": "2026-12-17T21:09:14.294Z",
+  "title": "Persi Jarvis starts one clear listening turn after setup and always shows the microphone state",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-17T21:09:14.286Z",
+  "approvedAt": "2026-12-17T21:09:14.294Z"
+}

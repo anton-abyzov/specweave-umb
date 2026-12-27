@@ -1,0 +1,26 @@
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-05T21:56:15.512Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T21:56:15.519Z"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T21:57:19.252Z"}
+{"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T21:58:14.249Z"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T22:00:17.451Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T22:08:11.190Z","evidence":"Created googleAccountCapabilities.ts + 9 unit tests (pass); baseline screenshot in reports/before-google-settings.png\nHEAD 522ba8d34c"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T22:08:13.690Z","evidence":"Created GoogleAccountCapabilitiesOverview.tsx and GooglePercyAccessSection.tsx; vp check 0 errors, tsc 0 errors\nHEAD 522ba8d34c"}
+{"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T22:08:15.205Z","evidence":"Refactored GoogleAccountSettings.tsx (1146 lines), googleAccountSettings.logic.ts, PersonalDataAccessSection.tsx + 24/24 vitest tests pass\nHEAD 522ba8d34c"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T22:10:09.054Z","note":"review by gemini-4-neon (google) at efa82a86dc4e: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-05","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T22:12:31.072Z"}
+{"t":"T-06","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T22:13:18.699Z"}
+{"t":"T-07","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-05T22:13:18.962Z"}
+{"t":"T-05","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T22:28:48.138Z","evidence":"10d78d0c3: macOS Keychain migration + Gmail send approval index/discard/purge + 219 server tests pass\nHEAD 522ba8d34c"}
+{"t":"T-06","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T22:28:49.145Z","evidence":"10d78d0c3: legacy grant fail-closed, non-own Gmail write block, status allowedSources redaction, Percy read-only default + coupling, briefing auto-accept-edits + seat resting\nHEAD 522ba8d34c"}
+{"t":"T-07","e":"done","by":"copilot@antonm5axproled","at":"2026-12-05T22:28:50.080Z","evidence":"10d78d0c3: URL token secret scan, LinkedMemorySync memoization, 45s Gmail metadata cache, callback copy fix\nHEAD 522ba8d34c"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T22:30:48.219Z","note":"review by gpt-6.2-sol (openai) at 10d78d0c3377: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-05T22:47:51.633Z","note":"review by gpt-6.2-sol (openai) at 2228c102d07a: fix first · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T00:00:42.302Z"}
+{"t":"T-04","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T00:00:42.304Z","evidence":"Merged anton-abyzov/specwithcode#1314 (merge commit a8da3edd04c5b241533fa9d15381f4e40f51faf3, green head fd213336ec1de92eaff182c3962adcc5c850c892 with 23/23 CI checks passing); before/after dark+light screenshots captured in reports/; adversarial reviews completed (Gemini 4 Neon & GPT-6.2 Sol); release requested (run 47585375702).\nHEAD 522ba8d34c"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T01:09:58.170Z","note":"review by gpt-6.2-sol (openai) at fd213336ec1d: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T02:40:24.634Z","note":"review by gpt-6.2-sol (openai) at 38738a64ed44: fix first · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T03:02:54.786Z","note":"review by gpt-6.2-sol (openai) at 80af59c617bb: fix first · reports/reviews/review-gpt-6.2-sol-5.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T03:42:57.703Z","note":"review by gpt-6.2-sol (openai) at 2f2c341f5b9d: fix first · reports/reviews/review-gpt-6.2-sol-6.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-06T04:12:21.292Z","note":"review by gpt-6.2-sol (openai) at db18c9bc1009: ship · reports/reviews/review-gpt-6.2-sol-7.md"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-06T04:12:49.618Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-06T04:12:49.620Z","status":"completed"}

@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/ProjectionStore.shellSnapshotCache.test.ts	shared shell snapshot for sweeps	keeps serving an idle server's snapshot without scanning again	1	delete	duplicate	Idle reuse lives in ShellSnapshotCache; the unit twin asserts reuse over 9 sweeps plus the cap; store wiring is covered by the first case	apps/server/src/orchestration-v2/ShellSnapshotCache.test.ts ::  > keeps reusing a snapshot no write has touched, up to the cap

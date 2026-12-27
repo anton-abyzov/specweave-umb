@@ -1,0 +1,1 @@
+apps/web/src/cloud/connectCliAuth.test.ts	connectCliAuth	returns null when the CLI OAuth client id is not configured	1	delete	duplicate	Same null-build branch is exercised by the fallback-to-current-URL test	falls back to the current URL when the authorize URL cannot be built

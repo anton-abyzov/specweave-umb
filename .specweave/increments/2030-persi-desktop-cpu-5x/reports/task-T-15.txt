@@ -1,0 +1,13 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/client-runtime/src/state/threadAnswers.test.ts packages/client-runtime/src/state/threadShell.test.ts
+# exit 0 — 2026-12-25T12:23:52.133Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-00cb22c6/repositories/anton-abyzov/specwithcode
+
+
+ Test Files  2 passed (2)
+      Tests  11 passed (11)
+   Start at  07:23:47
+   Duration  4.37s (import 44%, transform 35%, tests 20%, setup 1%)
+

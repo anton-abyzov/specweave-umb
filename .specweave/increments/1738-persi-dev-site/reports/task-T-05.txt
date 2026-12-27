@@ -1,0 +1,69 @@
+$ cd repositories/anton-abyzov/persi-site && node scripts/check-headers.mjs && lsof -ti:4310 | xargs kill; npm run build:export && test -f out/404.html && test -f out/de/compare/orca/index.html
+# exit 0 — 2026-12-09T18:17:56.287Z
+
+check-headers: ok (28 checks)
+
+> persi-site@0.1.0 build:export
+> PERSI_EXPORT=1 next build
+
+▲ Next.js 16.5.1 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 30ms
+- Experiments (use with caution):
+  ✓ globalNotFound
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 646ms
+  Running TypeScript ...
+  Finished TypeScript in 768ms ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/117) ...
+  Generating static pages using 15 workers (29/117) 
+  Generating static pages using 15 workers (58/117) 
+  Generating static pages using 15 workers (87/117) 
+✓ Generating static pages using 15 workers (117/117) in 495ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├   /[locale]
+│ ├ ● /de
+│ ├ ● /es
+│ ├ ● /fr
+│ └ ● [+3 more paths]
+├   /[locale]/compare
+│ ├ ● /de/compare
+│ ├ ● /es/compare
+│ ├ ● /fr/compare
+│ └ ● [+3 more paths]
+├   /[locale]/compare/[slug]
+│ ├ ● /de/compare/t3-code
+│ ├ ● /de/compare/orca
+│ ├ ● /de/compare/bb
+│ └ ● [+27 more paths]
+├   /[locale]/download
+│ ├ ● /de/download
+│ ├ ● /es/download
+│ ├ ● /fr/download
+│ └ ● [+3 more paths]
+├ ○ /compare
+├   /compare/[slug]
+│ ├ ● /compare/t3-code
+│ ├ ● /compare/orca
+│ ├ ● /compare/bb
+│ └ ● [+2 more paths]
+├ ○ /download
+├ ○ /manifest.webmanifest
+├   /og/[locale]/[file]
+│ ├ ● /og/en/home.png
+│ ├ ● /og/en/download.png
+│ ├ ● /og/en/compare.png
+│ └ ● [+53 more paths]
+├ ○ /robots.txt
+└ ○ /sitemap.xml
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+

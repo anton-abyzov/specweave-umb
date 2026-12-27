@@ -1,0 +1,7 @@
+{
+  "skill": "sync",
+  "files": {
+    "agents/openai.yaml": "5bd1baac5b24a2fa68d00519e4afa21bbf3afb94c0c269c4c97a2b4999285289",
+    "SKILL.md": "9d18894e7a029b028676ad5bbf66481b8e5cb4b3fd1e100f5547a41c8e044524"
+  }
+}

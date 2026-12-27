@@ -1,0 +1,16 @@
+{
+  "id": "2072-move-thread-between-project-and-chats",
+  "uuid": "ae2ba1f2-dddc-4649-bc11-28387f28d7c3",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-26T21:53:40.121Z",
+  "updated": "2026-12-26T23:36:09.465Z",
+  "lastActivity": "2026-12-26T23:36:09.465Z",
+  "title": "Move a thread fully between a project and Chats, or keep it in Chats",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-26T23:36:09.464Z",
+  "approvedAt": "2026-12-26T23:36:09.465Z"
+}

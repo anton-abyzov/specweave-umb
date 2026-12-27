@@ -1,0 +1,19 @@
+{
+  "id": "1994-report-card-narrow-panes",
+  "uuid": "83c0800c-b13a-4f58-a535-38a349f2c9e8",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-22T23:05:57.302Z",
+  "updated": "2026-12-23T00:52:46.594Z",
+  "lastActivity": "2026-12-23T00:52:46.594Z",
+  "title": "Report cards stay readable at every thread pane width and on phones",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-23T00:52:46.586Z",
+  "approvedAt": "2026-12-23T00:52:46.594Z"
+}

@@ -1,0 +1,16 @@
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T15:29:21.548Z"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T15:30:41.580Z"}
+{"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T15:30:41.746Z"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T15:37:55.341Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T15:38:02.932Z","evidence":"Added ToolSearch to CLAUDE_READ_ONLY_ALLOWED_TOOLS while keeping ENABLE_CLAUDEAI_MCP_SERVERS=false; verified with ClaudeReadOnlyConnectors.test.ts and ClaudeAdapterV2.test.ts (275 tests pass).\nHEAD c1a64bc567"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T15:38:03.431Z","evidence":"Added optional ttl to withMainThreadPromptCache and wired advisor-purpose threads to 5m TTL (preserving explicit env overrides); verified with ClaudePromptCache.test.ts and ClaudeAdapterV2.test.ts.\nHEAD c1a64bc567"}
+{"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T15:38:03.902Z","evidence":"Added preserveWarmRoute to resolveClaudeSessionAdvisor, keyed advisorRoutes and lastPromptCacheActivity by nativeThreadId (+ model), and verified warm-retention / post-TTL flip via TestClock in ClaudeAdapterV2.test.ts and claudeModelOptions.test.ts.\nHEAD c1a64bc567"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T15:41:42.328Z","note":"review by gpt-6.2-sol (openai) at 6d0ec69db233: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T15:58:54.520Z","note":"review by gpt-6.2-sol (openai) at 8df500035d43: fix first · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T16:08:22.906Z","note":"review by gpt-6.2-sol (openai) at 7b71672dc349: ship · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-07T00:43:38.868Z","note":"session a3b1e15a-eec8-435e-bcc7-a52ada4a43b5","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-07T00:43:38.871Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-07T00:43:38.872Z","evidence":"PR anton-abyzov/specwithcode#1215: all 21 CI checks green on df4d53411; squash-merged as 51541434c8; review by gpt-6.2-sol round 3 verdict ship (reports/reviews/review-gpt-6.2-sol-3.md); release requested for the 05:07 UTC window\nHEAD c1a64bc567","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-07T02:06:05.996Z","note":"review by gpt-6.2-sol (openai) at df4d53411ef9: ship · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-07T02:06:22.507Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-07T02:06:22.509Z","status":"completed","model":"claude-opus-5-5[1m]"}

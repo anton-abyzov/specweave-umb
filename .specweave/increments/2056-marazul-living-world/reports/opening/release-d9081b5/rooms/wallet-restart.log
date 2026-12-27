@@ -1,0 +1,10 @@
+d9081b56961c8c06b2d94bef437dcf9a7508bac2
+2026-12-26T00:51:02.687Z http://127.0.0.1:18652
+before coop_roam restored separate wallets 0 0
+Award once per peer, duplicate ignored 150 275
+2026-12-26T00:51:27.939Z http://127.0.0.1:18652
+after story restored separate wallets 150 275
+Award once per peer, duplicate ignored 1650 1775
+2026-12-26T00:52:33.420Z http://127.0.0.1:18652
+confirm story restored separate wallets 1650 1775
+PASS
