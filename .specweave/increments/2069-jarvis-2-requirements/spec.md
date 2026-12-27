@@ -1,9 +1,9 @@
 # Jarvis 2 — Requirements, Discovery Evidence, and Architecture Plan
 
-> **Document Status:** Active Local Feature Increment (Implementation Hold Released — Local Build Only; No Push/Publish/Deploy)
-> **Local Build Scope & Remaining Holds:** The requirements-collection implementation hold is released for local from-scratch Jarvis 2 implementation and verification in an isolated worktree. Remaining holds stay active: do not push, publish, deploy, send external messages, download/install new software or model weights, change credentials/security/system settings, install/configure on M3 yet, use the shared M5 display, or modify old Persi Jarvis (`liveAgent`).
-> **Increment:** `2069-jarvis-2-requirements` (local only; not pushed; number `2069` not reserved under `refs/specweave/` while unpushed)
-> **Last Updated:** December 26, 2026
+> **Document Status:** Active Feature Increment (Optional Mac Preview Authorized December 27, 2026 — Draft PR #2123 Pushed; Merge & Release Held Pending Gate 3 Skydive Comparison)
+> **Scope & Active Holds:** On December 27, 2026, Anton authorized the optional Mac preview in Persi beside old Jarvis as fallback, once it passes (1) independent cross-family review, (2) real Mac test, and (3) measured Skydive comparison, then release, install, and test. Pushing `feat/2069-jarvis-2` and opening Draft PR `https://github.com/anton-abyzov/persi/pull/2123` proceeded under that authorization. Active holds remain: do not merge to `main` or release until Gate 3 and GitHub CI pass; zero new spend, zero agreements, zero security/TCC prompts, zero external messages/posts, zero edits to `liveAgent/`, and clean-room separation from Skydive internals.
+> **Increment:** `2069-jarvis-2-requirements`
+> **Last Updated:** December 27, 2026
 
 ---
 
@@ -328,32 +328,47 @@ Because the user requested a **from-scratch** Jarvis 2, the core architecture, t
 
 ## 7. Acceptance Criteria
 
-- [ ] AC-01: Complete separation from old Persi Jarvis (`liveAgent`): separate `jarvis2` namespaces (`packages/shared/src/jarvis2`, `apps/server/src/jarvis2`, `apps/desktop/src/jarvis2`, `native/jarvis2-control`), dedicated `jarvis2-config.json` and `jarvis2:*` secret slots, feature-flagged off by default (`JARVIS_2_ENABLED`), zero edits to and zero imports from `liveAgent`.
-- [ ] AC-02: Platform order (`Mac first`, then `Windows`, then `Linux`) encoded via explicit cross-platform adapter contracts (`macOS` implemented first, `Windows` next stub, `Linux` after stub).
-- [ ] AC-03: Replaceable planner model router covering machine-connected plan (with ultra-fast mode capability explicitly reported as `unknown` where unverified), OpenAI API, OpenRouter, Anthropic API / Claude Code (blocking consumer Claude subscription tunneling), and free/local models, enforcing zero silent paid fallback and explicit consent on recipient changes.
-- [ ] AC-04: Replaceable voice parsing (`SpeechInputProvider`: Apple Speech, NVIDIA Parakeet local contract, Whisper local contract, OpenAI Transcribe cloud contract) and optional text-parsing / 0 ms instant Mac command router (`TextParserProvider` + deterministic instant commands).
-- [ ] AC-05: Replaceable output voice (`VoiceOutputProvider`: macOS built-in `AVSpeechSynthesizer` default, local neural TTS contract, ElevenLabs and OpenAI TTS contracts) with echo-safe half-duplex mic coordination and immediate barge-in/stop handling.
-- [ ] AC-06: Seamless Mac operation turn loop: 0 ms instant app open/stop routing, fast single-shot screenshot + AX perception contract, ephemeral unfamiliar-app visual layout orientation cache, open-turn batch execution, deterministic safety gate (harmless immediate, irreversible physical-click only), and hardware-priority stop (`Esc-Esc` / mouse move / Stop button).
-- [ ] AC-07: Clean-room macOS Swift native helper (`native/jarvis2-control/`) implementing the Jarvis 2 JSONL protocol, fast app resolver, layout-region summarizer, takeover/stop state machine, and Apple Speech / `AVSpeechSynthesizer` adapters, compiling cleanly with `xcrun swiftc` and passing offline pure-logic self-tests without triggering TCC prompts, windows, or input events.
-- [ ] AC-08: Local verification passes in the isolated worktree and shared verify copy (`specweave-studio checks copy` + `checks run`) for Jarvis 2 tests, repo TypeScript typecheck, `knip:check`, and Swift compile + offline self-test, with all gaps/limitations (no push, no downloads, no live paid calls, no M3 install, no M5 display, no release packaging) explicitly reported.
+### Phase 1 — Isolated Local Foundation (Contracts, Pure Logic, Storage, Flag-Gated Wiring, Native Scaffold)
+- [x] AC-01: Complete separation from old Persi Jarvis (`liveAgent`): separate `jarvis2` namespaces (`packages/shared/src/jarvis2`, `apps/server/src/jarvis2`, `apps/desktop/src/jarvis2`, `native/jarvis2-control`), dedicated `jarvis2-config.json` and `jarvis2-*` secret slots (zero file I/O on startup when off), feature-flagged off by default (`JARVIS_2_ENABLED`), zero edits to and zero imports from `liveAgent`.
+- [x] AC-02: Platform order (`Mac first`, then `Windows`, then `Linux`) encoded via explicit cross-platform adapter contracts (`macOS` JSONL client first, `Windows` next stub, `Linux` after stub).
+- [x] AC-03: Replaceable planner model registry and offline router contract covering machine-connected plan (with ultra-fast mode capability explicitly reported as `unverified_unknown`), OpenAI API, OpenRouter, Anthropic API / Claude Code (blocking consumer Claude subscription tunneling), and free/local models, enforcing zero silent paid fallback and explicit consent on recipient changes. *(Live provider HTTP/WebRTC transports are Phase 2 `T-07`.)*
+- [x] AC-04: Replaceable voice parsing registry (`SpeechInputProvider`: Apple Speech, NVIDIA Parakeet local contract, Whisper local contract, OpenAI Transcribe cloud contract) and optional text-parsing / 0 ms instant Mac command router (`TextParserProvider` + deterministic instant commands). *(Live STT audio capture and weight downloads are Phase 2 `T-06`/`T-07`.)*
+- [x] AC-05: Replaceable output voice registry (`VoiceOutputProvider`: macOS built-in `AVSpeechSynthesizer` default, local neural TTS contract, ElevenLabs and OpenAI TTS contracts) with echo-safe half-duplex mic coordinator state machine and immediate barge-in/stop handling. *(Live TTS playback is Phase 2 `T-06`/`T-07`.)*
+- [x] AC-06: Seamless Mac operation turn-loop state machine: 0 ms instant app open/stop routing, fast single-shot screenshot + AX perception contract, ephemeral unfamiliar-app visual layout orientation cache, open-turn batch execution, deterministic safety gate (harmless immediate, irreversible physical-click only), and hardware-priority stop (`Esc-Esc` / mouse move / Stop button). *(Live OS capture/input/IPC/hotkey wiring is Phase 2 `T-06`/`T-07`.)*
+- [x] AC-07: Clean-room macOS Swift native helper scaffold (`native/jarvis2-control/`) implementing the Jarvis 2 JSONL protocol, fast filesystem app resolver, layout-region summarizer, takeover/stop state machine, and static voice-engine capability manifest, compiling cleanly with `xcrun swiftc` and passing offline pure-logic self-tests without triggering TCC prompts, windows, or input events. *(Live `SFSpeechRecognizer`, `AVSpeechSynthesizer`, `AXUIElement`, `CGEvent`, `NSWorkspace`, and ScreenCaptureKit calls are Phase 2 `T-06`.)*
+- [x] AC-08: Local verification passes in the isolated worktree and shared verify copy (`specweave-studio checks copy` + `checks run`) for Jarvis 2 tests, `liveAgent` regression smoke tests, `typecheck-gate.sh` (0 new diagnostics), `vp lint` (0 errors), Knip jarvis2 filter (0 unused files/exports), and Swift compile + offline self-test, with all gaps/limitations explicitly reported.
+
+### Phase 2 — Live OS Runtime, Provider Transports, UI & Benchmarks (Optional Mac Preview Authorized December 27, 2026)
+- [x] AC-09: Wire real macOS runtime APIs into `native/jarvis2-control/` (`SFSpeechRecognizer`, `AVSpeechSynthesizer`, `NSWorkspace`, `AXUIElement`, `CGEvent`, single-shot screenshot capture, and real `Esc-Esc` / mouse-move event taps) with explicit non-prompting TCC gating.
+- [x] AC-10: Wire live planner/STT/TTS provider transports (Codex plan, OpenAI API, OpenRouter, Anthropic API, local Ollama/MLX, ElevenLabs/OpenAI TTS), Electron IPC/hotkey/Settings UI, packaging of `persi-jarvis2-control`, and a real cross-engine mutual-exclusion lock (`liveControlGate`) shared with `liveAgent` (with zero edits inside `liveAgent/` folders).
+- [ ] AC-11: Complete Gate 3 measured Skydive comparison on M5, confirm OQ-02..OQ-06 defaults if desired, undraft PR #2123 for full GitHub CI, merge, and let the 6-hour scheduled release ship and verify install.
 
 ---
 
 ## 8. Tasks
 
-> **Remaining Holds:** M3 installation/configuration, pushing, publishing, deploying, downloading new software/model weights, changing credentials/system settings, and using the shared M5 display remain held.
+> **Remaining Holds:** Merging PR #2123 to `main` and releasing remain held until Gate 3 (measured Skydive comparison on M5) and GitHub CI pass. Downloading model weights, new spend, changing credentials/system settings (including TCC prompts), M3 install, and using the shared M5 display without coordination remain held.
 
 ### T-01 Shared Jarvis 2 contracts, platform matrix, provider registries, safety gate, instant commands, and layout cache
-- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06 | Files: [repositories/anton-abyzov/specwithcode/packages/shared/src/jarvis2/, repositories/anton-abyzov/specwithcode/packages/shared/package.json] | Test: [vp test run packages/shared/src/jarvis2]
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06 | Files: [repositories/anton-abyzov/specwithcode/packages/shared/src/jarvis2/, repositories/anton-abyzov/specwithcode/packages/shared/package.json] | Test: [vp test run packages/shared/src/jarvis2/jarvis2.test.ts]
 
 ### T-02 Server Jarvis 2 isolated config store, model/voice/TTS routers, capability honesty, and flag-gated HTTP routes
-- AC: AC-01, AC-03, AC-04, AC-05 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/jarvis2/, repositories/anton-abyzov/specwithcode/apps/server/src/server.ts] | Test: [vp test run apps/server/src/jarvis2]
+- AC: AC-01, AC-03, AC-04, AC-05 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/jarvis2/, repositories/anton-abyzov/specwithcode/apps/server/src/server.ts, repositories/anton-abyzov/specwithcode/apps/server/src/http.ts] | Test: [vp test run apps/server/src/jarvis2/jarvis2.test.ts]
 
-### T-03 Desktop Jarvis 2 turn loop, echo-safe voice/TTS coordinator, fast Mac perception & layout cache, helper pipe, and flag-gated Electron registration
-- AC: AC-01, AC-02, AC-04, AC-05, AC-06 | Files: [repositories/anton-abyzov/specwithcode/apps/desktop/src/jarvis2/, repositories/anton-abyzov/specwithcode/apps/desktop/src/main.ts] | Test: [vp test run apps/desktop/src/jarvis2]
+### T-03 Desktop Jarvis 2 turn-loop engine, echo-safe voice/TTS coordinator, layout cache, helper pipe, and flag-gated Electron registration
+- AC: AC-01, AC-02, AC-04, AC-05, AC-06 | Files: [repositories/anton-abyzov/specwithcode/apps/desktop/src/jarvis2/, repositories/anton-abyzov/specwithcode/apps/desktop/src/main.ts] | Test: [vp test run apps/desktop/src/jarvis2/jarvis2.test.ts]
 
-### T-04 Clean-room macOS Swift native helper and offline self-test
+### T-04 Clean-room macOS Swift native helper scaffold and offline pure-logic self-test
 - AC: AC-01, AC-02, AC-06, AC-07 | Files: [repositories/anton-abyzov/specwithcode/native/jarvis2-control/] | Test: [bash native/jarvis2-control/check.sh]
 
 ### T-05 Local verification suite and report
-- AC: AC-08 | Files: [.specweave/increments/2069-jarvis-2-requirements/reports/] | Test: [specweave-studio checks run -- pnpm typecheck, pnpm knip:check, vp test run jarvis2, bash native/jarvis2-control/check.sh]
+- AC: AC-08 | Files: [.specweave/increments/2069-jarvis-2-requirements/reports/] | Test: [specweave-studio checks run -- vp test, vp lint, typecheck-gate.sh, knip, bash native/jarvis2-control/check.sh]
+
+### T-06 Live macOS native runtime in jarvis2-control (SFSpeech, AVSpeech, AX, CGEvent, capture, takeover)
+- AC: AC-09 | Files: [repositories/anton-abyzov/specwithcode/native/jarvis2-control/] | Test: [bash native/jarvis2-control/check.sh]
+
+### T-07 Live provider transports, Electron IPC/hotkey/Settings UI, packaging, and shared liveControlGate mutual-exclusion lock
+- AC: AC-10 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/jarvis2/, repositories/anton-abyzov/specwithcode/apps/desktop/src/jarvis2/, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/liveControlGate.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/channels.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/screenShare.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/main.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/ipc.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/Jarvis2PreviewCard.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/routes/settings.jarvis.tsx, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.ts, repositories/anton-abyzov/specwithcode/scripts/lib/mac-live-control.ts] | Test: [vp test run packages/shared/src/jarvis2 apps/server/src/jarvis2 apps/desktop/src/jarvis2 apps/web/src/components/settings/Jarvis2PreviewCard.test.tsx scripts/build-desktop-artifact.test.ts]
+
+### T-08 Real-Mac latency/parity benchmark, packaging, and PR/release once holds lift
+- AC: AC-11 | Files: [.specweave/increments/2069-jarvis-2-requirements/reports/] | Test: [specweave verify 2069-jarvis-2-requirements]
