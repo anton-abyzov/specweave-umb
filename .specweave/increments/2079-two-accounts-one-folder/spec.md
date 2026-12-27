@@ -91,13 +91,13 @@ Risks: each account forks its own copy, so the two continuations diverge by desi
 ## Tasks
 
 ### T-01 Real isolated run of the first message on the build before the fix
-- AC: AC-01 | Files: .specweave/increments/2018-two-accounts-one-folder/reports | Test: test -s .specweave/increments/2018-two-accounts-one-folder/reports/import-first-message-before.md
+- AC: AC-01 | Files: .specweave/increments/2079-two-accounts-one-folder/reports | Test: test -s .specweave/increments/2079-two-accounts-one-folder/reports/import-first-message-before.md
 
 ### T-02 First message in an imported thread forks
 - AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2, repositories/anton-abyzov/specwithcode/apps/server/src/project/AgentSessionImporter.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/AgentSessionImporter.integration.test.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/orchestrationV2.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ProviderTurnStartService.test.ts apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts apps/server/src/project/AgentSessionImporter.integration.test.ts
 
 ### T-03 The same run on the fixed build
-- AC: AC-01 | Files: .specweave/increments/2018-two-accounts-one-folder/reports | Test: test -s .specweave/increments/2018-two-accounts-one-folder/reports/import-first-message-after.md
+- AC: AC-01 | Files: .specweave/increments/2079-two-accounts-one-folder/reports | Test: test -s .specweave/increments/2079-two-accounts-one-folder/reports/import-first-message-after.md
 
 ### T-04 Account process logs, stderr file, crash-loop stop and quit-all test
 - AC: AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/accounts, repositories/anton-abyzov/specwithcode/packages/contracts/src/desktopAccounts.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/account, repositories/anton-abyzov/specwithcode/apps/web/src/i18n | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/accounts apps/web/src/components/account apps/web/src/i18n/i18n.test.ts
@@ -124,4 +124,4 @@ Risks: each account forks its own copy, so the two continuations diverge by desi
 - AC: AC-16 | Files: scripts/release/release.sh, scripts/release/release-self-test.sh, AGENTS.md | Test: bash scripts/release/release-self-test.sh
 
 ### T-12 SpecWeave release that carries the claim scope
-- AC: AC-14 | Files: .specweave/increments/2018-two-accounts-one-folder/reports | Test: test "$(npm view specweave version)" != "3.2.12" && npx -y specweave@latest task whoami 2>/dev/null; SPECWEAVE_AGENT_SCOPE=abc npx -y specweave@latest task whoami | grep -q '#abc'
+- AC: AC-14 | Files: .specweave/increments/2079-two-accounts-one-folder/reports | Test: test "$(npm view specweave version)" != "3.2.12" && npx -y specweave@latest task whoami 2>/dev/null; SPECWEAVE_AGENT_SCOPE=abc npx -y specweave@latest task whoami | grep -q '#abc'
