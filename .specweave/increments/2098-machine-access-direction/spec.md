@@ -45,3 +45,6 @@ Use the existing two grant records and app connection state. Separate app openin
 ### T-02 Localize and document the separate permissions
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/machineAccess, repositories/anton-abyzov/specwithcode/docs/user/add-a-machine.md | Test: node node_modules/vite-plus/bin/vp test run --project unit apps/web/src/i18n
 
+
+### T-03 Explain the device code wherever it appears
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/inlineApprovalCode.tsx | Test: node node_modules/vite-plus/bin/vp test run --project unit ConnectDeviceViews.test.tsx AccountJoinCard.test.tsx
