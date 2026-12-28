@@ -1,0 +1,16 @@
+{
+  "id": "2092-simplify-jarvis-settings",
+  "uuid": "3a7704ce-b1e9-4199-81b2-8a60baf03d19",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-28T14:52:06.631Z",
+  "updated": "2026-12-28T15:12:18.008Z",
+  "lastActivity": "2026-12-28T15:12:18.008Z",
+  "title": "Improve and simplify the Persi Jarvis settings",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
