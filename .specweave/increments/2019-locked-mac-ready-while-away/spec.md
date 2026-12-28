@@ -66,8 +66,8 @@ Research, design and adversarial review: `~/.specwithcode/m4/scratch/2026-12-24-
 Increment 1960 (`1960-away-access-locked-machines`, away access to locked machines through the system's own sign-in) is folded into this increment and 2018. The owner approved this on December 28, 2026. 1960 was never on `main`. Its last plan is commit `fa3769505` on branch `away-remote-access`, with 0 of 15 tasks done.
 
 - **Already covered here:** reaching, unlocking and re-locking a Mac (AC-01), grant end dates in the viewer (AC-04), the Mac readiness card and travel docs (AC-05).
-- **Added to 2018, not here:** the real session end time in the viewer (2018 AC-15) and the rest of the travel docs (2018 AC-16). This increment has shipped, so no criterion or task is added and AC-01's 14-day proof is unchanged.
-- **Replaced by D-02:** 1960 planned a fixed end date that use never extends. The owner chose renewal on every view.
+- **Added to 2018, not here:** a row for a waiting restart on the Mac card (2018 AC-14), the real session end time in the viewer (2018 AC-15), the rest of the travel docs (2018 AC-16) and a Mac outage test after this proof ends (2018 AC-17). This increment has shipped, so no criterion or task is added and AC-01's 14-day proof is unchanged.
+- **Replaced by D-02:** 1960 planned a fixed end date that use never extends. The owner chose renewal on use, within the limits of AC-06.
 - **Not carried over:** a relayed connection to Apple Screen Sharing.
 
 ## Approach
