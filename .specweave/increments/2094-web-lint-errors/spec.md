@@ -6,7 +6,7 @@ The December 28, 2026 audit found 66 errors across 25 files in a subset of the w
 
 ## Scope
 
-In scope are web lint errors in settings and usage alerts outside other owners' changes. Measure the full web app and report remaining errors by file, rule and ownership. Keep 1558, 1709, PR #2182 and other owners' active work separate. Leave rules, baselines, dependencies, app preferences and permissions unchanged. No install, merge, deployment or closure.
+In scope are web lint errors in settings and usage alerts outside other owners' changes. Measure the full web app and report remaining errors by file, rule and ownership. Keep 1558, 1709, PR #2182 and other owners' active work separate. Leave rules, baselines, dependencies, app preferences and permissions unchanged. No installs or deployment. The coordinator authorized updating the branch with current main, merging #2187 after review of the final head and green required CI, and closing only 2094 if its own criteria pass. No release request. Leave #568, #1947, #1309 and #2185 with their owners.
 
 ## Acceptance Criteria
 
@@ -24,7 +24,7 @@ Use the existing provisioned m4 verification copy under the default checks gate,
 - Keep #2182 independent. The linux-mini owner handles 1709 and its acceptance criteria.
 
 ### Defaulted
-- Other PRs keep overlapping work unless the current patches establish disjoint edits. Report residual errors outside this scope. #2177 retains the four Live Agent hits. #568 rewrites the Model Tracks auto-review label with the remaining hint. Hold that production hunk. The separate Model Tracks badge test still verifies its exact hint. Increment 2095 covers the other web files.
+- Other PRs keep overlapping work unless the current patches establish disjoint edits. Report residual errors outside this scope. #2177 retains the four Live Agent hits. #568 rewrites the Model Tracks auto-review label with the remaining hint. Hold that production hunk. The separate Model Tracks badge test still verifies its exact hint. Increment 2095 explicitly covers test and fixture lint through #2185. Confirm separate ownership for the remaining groups.
 
 ### Open
 - The patch removes 61 of the 62 assigned errors. Keep AC-02 open for the remaining auto-review label conflict with #568. Independent review is pending.
@@ -50,3 +50,7 @@ Use the existing provisioned m4 verification copy under the default checks gate,
 
 ### T-06 Retain assistive descriptions independently of tooltip visibility
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/QuotaAlertBanner.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineColor.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandoffModeSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineRemoteControl.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectSkillAgentToggles.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/usage/alerts apps/web/src/components/settings
+
+
+### T-07 Measure merged main and identify owners for remaining errors
+- AC: AC-03 | Files: .specweave/increments/2094-web-lint-errors/reports/remaining-web-lint.md | Test: node node_modules/vite-plus/bin/vp lint --report-unused-disable-directives --threads 2 apps/web --format=json
