@@ -8,5 +8,6 @@
   "updated": "2026-12-28T03:30:12.407Z",
   "lastActivity": "2026-12-28T03:30:12.407Z",
   "title": "Persi runs natively on iPad, and a phone or iPad recovers by itself from a false Sign in again or offline machine",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
