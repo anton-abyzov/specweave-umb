@@ -1,0 +1,11 @@
+{"t":"*","e":"status","by":"antigravity@antons-macbook-m4max","at":"2026-12-26T16:29:06.209Z","status":"active"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T14:56:54.876Z","note":"review by claude-opus-5-6 (claude) at 3fbe8df38cfa: fix first · reports/reviews/review-claude-opus-5-6-1.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T15:12:05.840Z","note":"review by claude-opus-5-6 (claude) at 7ab2bc4864fa: ship · reports/reviews/review-claude-opus-5-6-2.md","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T15:34:10.292Z"}
+{"t":"T-01","e":"done","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T15:34:10.293Z","evidence":"PR #2176 commits 3fbe8df38cfa, c2d594e61da2, 7ab2bc4864fa; threadCommands.test.ts 25/25 passed; client-runtime typecheck 0 errors; PR CI 33/33 green\nHEAD 3eb2cc1b78","link":"https://github.com/anton-abyzov/persi/pull/2176"}
+{"t":"T-02","e":"claim","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T15:34:11.471Z"}
+{"t":"T-02","e":"done","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T15:34:11.472Z","evidence":"PR #2176 commits 3fbe8df38cfa, c2d594e61da2; threadMove.logic.test.ts 25/25 passed; PR CI 33/33 green\nHEAD 3eb2cc1b78","link":"https://github.com/anton-abyzov/persi/pull/2176"}
+{"t":"T-03","e":"claim","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T15:34:12.659Z"}
+{"t":"T-03","e":"done","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T15:34:12.659Z","evidence":"PR #2176 commits 3fbe8df38cfa, c2d594e61da2, 7ab2bc4864fa; ThreadMoveDialog.test.tsx 12/12, all 6 web guard suites 28/28, web typecheck & build 0 errors; review-claude-opus-5-6-2.md verdict ship; PR CI 33/33 green\nHEAD 3eb2cc1b78","link":"https://github.com/anton-abyzov/persi/pull/2176"}
+{"t":"T-04","e":"claim","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T15:34:13.865Z"}
+{"t":"T-04","e":"done","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T15:34:13.866Z","evidence":"Headless Playwright 5/5 scenarios passed on isolated scratch state dir with 6 before/after screenshots; reports/verification.md\nHEAD 3eb2cc1b78","link":".specweave/increments/2071-move-to-project-picker-polish/reports/verification.md"}
