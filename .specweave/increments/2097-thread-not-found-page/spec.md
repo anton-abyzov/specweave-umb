@@ -50,6 +50,8 @@ Rejected: merging the archived list into the route (archived subagents are left 
 ### Defaulted (change any before sw-do)
 - D-01 An archived thread opens as it does in the project pane, with no extra banner
 - D-02 A thread found on another machine opens there without asking
+- D-03 The closing review is round 3 (ship, on `7f8b53dc97`) recorded again after verification, not a new review: the ledger and `reports/reviews/review-gemini-4-neon-4.md` name umbrella commit `6fa63db20eb4`, which is not app code, and an attempt to start round 4 was refused. PR #2195 moves the new request's handler out of the core group so the server typecheck passes; it changes no behaviour and was not reviewed by another model family
+- D-04 `reports/verify.md` passes its two app commands (`verify:pr`, `test:server:sharded`) through a receipt for `96341de146`, the base of #2191, so it says nothing about this increment's code. The proof for the code is: the task tests recorded in T-01 to T-04; CI on #2191 (head `7f8b53dc97`), where all 8 web, 12 server and 3 package jobs passed and only `PR Gate (typecheck)` and the overall `PR Gate` failed; and CI on #2195 (head `dfb40e3f2a`, which contains #2191), where typecheck, all 12 server jobs and `PR Gate` passed and the web jobs were skipped because it changes only `apps/server/src/ws.ts`
 ### Open
 - none
 
