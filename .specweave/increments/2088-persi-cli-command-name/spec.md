@@ -53,5 +53,5 @@ Risk: `persi update` and `persi uninstall` find the launcher through the same va
 - AC: AC-02, AC-03, AC-04, AC-05, AC-06 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/, repositories/anton-abyzov/specwithcode/apps/desktop/src/, repositories/anton-abyzov/specwithcode/apps/web/src/, repositories/anton-abyzov/specwithcode/packages/, repositories/anton-abyzov/specwithcode/docs/, repositories/anton-abyzov/specwithcode/.github/triage/PLAYBOOK.md] | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/cli/cliName.test.ts apps/server/src/cli/cliNameText.test.ts packages/shared/src/installedCli.test.ts
 
 ### T-02 Check the built npm package
-- AC: AC-01, AC-02 | Files: [.specweave/increments/2087-persi-cli-command-name/reports/] | Test: test -s .specweave/increments/2087-persi-cli-command-name/reports/npm-package-check.md
+- AC: AC-01, AC-02 | Files: [.specweave/increments/2088-persi-cli-command-name/reports/] | Test: test -s .specweave/increments/2088-persi-cli-command-name/reports/npm-package-check.md
 - Depends: T-01
