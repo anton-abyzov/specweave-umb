@@ -1,5 +1,7 @@
 # A fair GitHub star prompt
 
+**Status (December 28, 2026):** superseded by [1592](../1592-github-stars-creator-outreach/spec.md), not verified complete. Main ships the owner-approved show-once star notice (1592 AC-13, D-07). PR `anton-abyzov/persi#953` was closed unmerged; branch `github-star-prompt` is kept at `ae9c2e80ac`.
+
 ## Problem
 
 SpecWithCode is a public MIT repository, and stars are how other developers find it. Today the app asks only in two places a person has to go looking for: a dismissable link on the first-run screen and a button in Settings > About. People who use the app every day are never asked.

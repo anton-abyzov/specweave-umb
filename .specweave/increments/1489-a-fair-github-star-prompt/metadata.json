@@ -1,12 +1,15 @@
 {
   "id": "1489-a-fair-github-star-prompt",
   "uuid": "669f96f3-baa0-4643-b9dc-b9b1f8435aa3",
-  "status": "active",
+  "status": "abandoned",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-25T15:33:38.235Z",
-  "updated": "2026-11-25T16:22:58.131Z",
-  "lastActivity": "2026-11-25T16:22:58.131Z",
+  "updated": "2026-12-28T14:38:41.495Z",
+  "lastActivity": "2026-12-28T14:38:41.495Z",
   "title": "A fair GitHub star prompt",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "abandonedReason": "Superseded by increment 1592 (owner-approved show-once star notice on main, D-07 December 3, 2026). Not verified complete. PR anton-abyzov/persi#953 closed unmerged December 28, 2026; branch github-star-prompt kept at ae9c2e80ac.",
+  "abandonedAt": "2026-12-28T14:38:41.495Z"
 }
