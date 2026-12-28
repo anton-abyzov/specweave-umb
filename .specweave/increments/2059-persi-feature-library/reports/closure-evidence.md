@@ -12,7 +12,7 @@ December 28, 2026. This follows [the reconciliation](reconciliation.md), which r
 
 The site's `src/content/docs/docs.json` records `sourceCommit` `96341de146c5300d2c8adebfe111ddac6dd3e4a8`. Eleven guides and the feature catalogue differ from the earlier live import of `7afa1796cf`: add-a-machine, command-line, computer-use, install, outside-agents, phone, provision-a-machine, remote-access, shared-desktop, sharing and welcome-wizard.
 
-`specweave verify 2059` passed all nine commands on the candidate at 22:46 UTC, with CI proof for the site, SpecWeave and the app.
+`specweave verify 2059` passed all nine commands twice: at 22:46 UTC on the candidate (site `853d4508e6`), and again at 23:09 UTC after the merge on site `main` `b4826650cd`, with CI proof for the site, SpecWeave and the app. The committed [verify.json](verify.json) is the second run. Its 8/8 count comes from the checkboxes in the spec; see Limits.
 
 ## Independent review
 
@@ -42,6 +42,8 @@ Captured from the live page `https://persi.dev/docs/shared-desktop/` after the d
 | [ac-07/shared-desktop-390-light.png](ac-07/shared-desktop-390-light.png) | 390 x 2200 | `c663128d659798efe52f6137206bf17231c48ab2f45b09388d3e456d911f9180` |
 | [ac-07/shared-desktop-390-dark.png](ac-07/shared-desktop-390-dark.png) | 390 x 2200 | `9b5c8f455cbe4a00977a9db17e589274da5d2a4129e7ec05ae084876f2f83cdb` |
 
+The four files above show the top 2200 px. Four more show the whole page down to the footer: `ac-07/shared-desktop-1440-light-full.png`, `ac-07/shared-desktop-1440-dark-full.png` (1440 x 9000), `ac-07/shared-desktop-390-light-full.png` and `ac-07/shared-desktop-390-dark-full.png` (390 x 15000).
+
 - Alt text: the page has 12 images. The 8 guide pictures each have alt text. The other 4 are the header and footer wordmarks, decorative, with an empty `alt`.
 - Links: every internal link on the page answered 200. Site CI also ran `check-links.mjs` on the built site.
 - "Not public until Anton accepts it": the library went public on December 26 with site #78. That part of the criterion describes the earlier private preview in site #77 and is history, not something the live page can show.
@@ -49,3 +51,17 @@ Captured from the live page `https://persi.dev/docs/shared-desktop/` after the d
 ## Limits
 
 The original inventory, capture rig, film drafts and review files of AC-01 to AC-06 and AC-08 were never committed and are not on linux-mini. Their state is the ledger's record from December 26. Nothing here re-runs them.
+
+## Closure review, December 28
+
+Gemini 4 Neon on Antigravity reviewed umbrella `b6144ac546b31aafa1084eb672a65517910c9368`. Verdict: **do not close**. It confirmed the merge commit, the equal trees, the three CI runs, the deployment id on the live page, the new text, the alt-text count and the links.
+
+| Finding | State |
+| --- | --- |
+| High. The files behind AC-01, AC-02, AC-03 (13 exceptions), AC-04, the capture rig of AC-05, AC-06 and AC-08 were never committed. The ledger checks for AC-04 (`test -s`) and AC-06 (`ffprobe`) do not prove what those criteria ask. | **Open.** They were made on M5, which was unreachable. Recover them from M5 or get Anton's waiver. |
+| High. AC-08 names GPT-6.3 Astra. Its six review files are missing, its ship covered app `625c350656ed` only, and the December 28 reviews were not in the ledger. | **Partly settled.** Both December 28 reviews are now ledger notes. A GPT-6.3 Astra pass on the final revision, or Anton's waiver of the named reviewer, is open. |
+| Medium. The verify time and revision in this file did not match `verify.json`. | Fixed above. |
+| Medium. The captures stopped at 2200 px. | Fixed: four full-page captures added. |
+| Low. Stale `metadata.json` and pull request text. | Fixed in the same commit and in #584. |
+
+2059 stays open. `specweave complete` was not run.
