@@ -16,12 +16,12 @@ Out: package names, the release archive and its executable, data paths, systemd 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `persi --help`, `persi service status` and an error path, run from the built npm package, name `persi` and never `specweave-studio <command>`, with `STUDIO_CLI_NAME` unset and with it inherited as `specweave-studio`.
-- [ ] AC-02: `specwithcode` and `specweave-studio` still work and print their own name, through an npm link and through a launcher that runs `bin.mjs`.
-- [ ] AC-03: A server started by the background service, and the agents it starts, are given a command that is installed on that machine.
-- [ ] AC-04: The uninstall text names the npm package that is really installed.
-- [ ] AC-05: A test fails when text in the server, desktop, web or shared code hard-codes `specweave-studio <command>`.
-- [ ] AC-06: `crossMachineCliName` behaves as before.
+- [x] AC-01: `persi --help`, `persi service status` and an error path, run from the built npm package, name `persi` and never `specweave-studio <command>`, with `STUDIO_CLI_NAME` unset and with it inherited as `specweave-studio`.
+- [x] AC-02: `specwithcode` and `specweave-studio` still work and print their own name, through an npm link and through a launcher that runs `bin.mjs`.
+- [x] AC-03: A server started by the background service, and the agents it starts, are given a command that is installed on that machine.
+- [x] AC-04: The uninstall text names the npm package that is really installed.
+- [x] AC-05: A test fails when text in the server, desktop, web or shared code hard-codes `specweave-studio <command>`.
+- [x] AC-06: `crossMachineCliName` behaves as before.
 
 ## Approach
 
