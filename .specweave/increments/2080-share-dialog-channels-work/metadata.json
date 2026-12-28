@@ -8,5 +8,9 @@
   "updated": "2026-12-28T00:36:30.563Z",
   "lastActivity": "2026-12-28T00:36:30.563Z",
   "title": "Share files dialog: links and Share with a person work or say how to turn them on",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
