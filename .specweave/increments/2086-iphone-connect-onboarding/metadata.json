@@ -1,0 +1,15 @@
+{
+  "id": "2086-iphone-connect-onboarding",
+  "uuid": "af516e70-c0d9-4d5a-832f-5044d1449941",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-28T03:41:49.441Z",
+  "updated": "2026-12-28T03:41:49.441Z",
+  "lastActivity": "2026-12-28T03:41:49.441Z",
+  "title": "Connect an iPhone to your computers: guided first run, several computers, clear names",
+  "project": "specweave-umb",
+  "previousIds": [
+    "2085-iphone-connect-onboarding"
+  ]
+}
