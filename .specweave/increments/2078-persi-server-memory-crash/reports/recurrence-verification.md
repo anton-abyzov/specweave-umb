@@ -1,6 +1,8 @@
 # Verification of the December 27, 2026 recovery change
 
-**The baseline and integrated server builds passed on the same budget. Keep the merge on hold.** The base changed just after verification. Both the pull request and its reviewed patch are unchanged. The latest combination still needs verification.
+**The current integration passed locally. Keep the merge on hold for the owner.** The [fourth backend failure](recurrence.md) strengthens the case for an urgent release after authorization. The patch reduces the measured cost of the observed reads. There is no proof it prevents every heap failure. This supersedes the pre-recurrence release control and the earlier build stop.
+
+[PR #2134](https://github.com/anton-abyzov/persi/pull/2134) was open with automatic merging disabled at 7:09:53 PM EST on December 27, 2026. Checks on the current base passed locally. GitHub's green gate tested an earlier integration of the same PR. [Exact target](#next-base-change-and-release-identity) · [Release and rollback](#release-control)
 
 ## Isolated comparison
 
@@ -83,23 +85,52 @@ At 6:56 PM the GitHub merge ref still pointed to `d88e13902b99c066022fc03864622a
 
 The server startup change provides the project-mods service. The WebSocket change connects it to the project list and follows project events using a service-scoped subscription. The new filtering is for project events. It does not change the thread snapshot, provider startup, handoff or history calls. The new references to `getThreadRecords` in the mods diff are test doubles. Based on this boundary and the byte-identical patch, the original independent reviews still apply. There is no new interaction requiring another review of #2134.
 
+## Next base change and release identity
+
+At 7:05:18 PM EST on December 27, 2026, [release backmerge #2141](https://github.com/anton-abyzov/persi/commit/30f8d48f7752624b9208b60a0a58021063f93560) landed on main. At 7:05:35 PM the reference guard detected the changed SHA and exited 1. This stopped the queued check before copying or running tests on `1c170c410d`. The only differences were four version numbers from 1.3.44 to 1.3.45, in the desktop, server, web and contracts manifests. The dependency lockfile is unchanged.
+
+| Control | Exact target |
+| --- | --- |
+| Pull request | [#2134](https://github.com/anton-abyzov/persi/pull/2134) at `dfc937c476bfe9a3845339556be620fa1eaefd35` |
+| Destination | `anton-abyzov/persi:main` at `30f8d48f7752624b9208b60a0a58021063f93560` |
+| Calculated and checked out locally | Tree `d1abbf1d1a7f69b5caa1a63aa9f058e46383f2e5` |
+| GitHub CI checkout | `d88e13902b99c066022fc03864622aedac0fe5f4` on the earlier main |
+
+The new local integration's parents are the destination and PR head in that order. The full binary diff against the new main is identical to the reviewed patch. It merges without conflict. No PR branch update was needed. Local checks on the calculated tree supply integration evidence. GitHub's required checks remain a separate condition on the unchanged PR. They do not certify the new tree.
+
+### Verification on the release backmerge
+
+The managed copy used the exact local tree above and the unchanged lockfile. The gate rechecked the remote refs at admission, between commands and after completion. The base and head still matched at 7:09:53 PM EST on December 27, 2026. All three gate commands exited 0. The copy was clean afterward.
+
+| Local check | Result | Gate duration |
+| --- | --- | ---: |
+| Focused integration | 254 passed in 12 files, one worker | 140.767 s |
+| Server typecheck gate | 78 existing diagnostics, zero new | 42.008 s |
+| Server build | 3,072 MiB of Node old space, exit 0 | 8.604 s |
+
+The compiler returned 1 for baseline diagnostics. The repository's baseline comparison passed. The last command released the gate at 7:09:45 PM EST. The gate was free with nobody waiting a second later. These 254 tests are a rerun of the same set on the new base.
+
+GitHub reported [PR Gate](https://github.com/anton-abyzov/persi/actions/runs/52187407216/job/161381351865) successful, 23 checks passed, 14 skipped, none pending or failed. The PR had zero GitHub reviews. The two independent reviews below apply to the byte-identical patch. The new base contains no change that requires another review of this patch. The test merge ref still had the earlier parents. Local evidence on the exact new integration complements the unchanged PR's required CI.
+
 ## Release control
 
-Keep [PR #2134](https://github.com/anton-abyzov/persi/pull/2134) open. Before any merge, recheck the live base and PR head, reproduce the clean merge, match its tree and diff, and repeat the 12 focused files, server typecheck gate and 3,072 MiB server build on that exact integration. Confirm required PR checks still pass and identify which tree CI actually tested. A new head or substantive conflict resolution requires renewed verification and review. Stop on drift or failures. The owner retains the merge and release decision.
+**Keep the PR open and automatic merging disabled.** The decision under review is a squash of this exact PR head into the destination above. Before acting, check both live refs, the resulting tree, the review and required checks again. The head guard alone does not pin main. Stop on drift or a failed check. No merge, deployment, release request, manual promotion, update or restart is authorized here.
 
-The fourth backend failure makes an [urgent request](https://github.com/anton-abyzov/persi/blob/0b61d92beb8aaaa7b43bfc1fca7a82284c6e2137/docs/studio/release-train.md#L217-L222) worth considering once authorized, verified and coordinated with active sessions. The safer operational window is after the affected machine's live sessions have quiesced and its coordinator confirms the slot. An urgent release also selects other changes then on main. No release request, deployment, promotion, restart or updater change was made.
+**Recommendation after authorization.** Four heap aborts in one day warrant the [urgent release path](https://github.com/anton-abyzov/persi/blob/30f8d48f7752624b9208b60a0a58021063f93560/docs/studio/release-train.md#L217-L222) if the team can protect active work. Coordinate with the machine owner before setting any time. An urgent request needs its own authorization. It selects eligible changes then on main and does not reserve a version. If an earlier slot cannot be protected, use the regular schedule. No release is requested in this investigation.
 
-The next [automatic window](https://github.com/anton-abyzov/persi/blob/0b61d92beb8aaaa7b43bfc1fca7a82284c6e2137/.github/workflows/release-daily.yml#L20-L23) is December 28, 2026 at 12:07 AM EST. Only changes on `main` at source selection are eligible. Staying open excludes this PR. macOS publication can trigger promotion while other platforms are pending.
+**Automatic effect.** The [scheduler](https://github.com/anton-abyzov/persi/blob/30f8d48f7752624b9208b60a0a58021063f93560/.github/workflows/release-daily.yml#L20-L23) runs every six hours. The next slot is December 28, 2026 at 12:07 AM EST, followed by 6:07 AM EST. A merge does not dispatch a release by itself. Only a squash on main when the version bump fetches its source can be included. An open PR misses that cut. A queued run can start later. macOS publication can lead to promotion within minutes while other platforms are pending. The desktop updater may act independently. Do not assume a manual installation window.
 
-Before merge no rollback is necessary. If a regression appears after a later merge, use a reviewed revert of the squash or a correction with green required checks. If already selected, a revert cannot change the build. For an unpromoted prerelease the release owner can hold the affected build and verify its status because promotion can race the hold. After promotion, ship a correction in a higher release. Preserve the database and histories. [Release hold and recall limits](https://github.com/anton-abyzov/persi/blob/0b61d92beb8aaaa7b43bfc1fca7a82284c6e2137/docs/studio/release-train.md#L231-L250).
+**Verification after an authorized release.** Record the squash SHA, use the release helper's `--released` check with that SHA, and confirm the tag, promotion, platform manifest and installed backend version. Observe normal recovery and reconnection for heap pressure, correct messages and retries, duplicates, missing entries and branch selection. Never exercise the old unbounded query directly on a live history.
+
+**Rollback.** Before merge, leave the PR open. Before source selection, a reviewed, green revert of only the squash can remove it. A source revert cannot change a selected build. If still a prerelease, the release owner can place a hold and immediately recheck status because promotion can race the hold. After promotion there is no recall or automatic downgrade. Ship a reviewed, green correction or revert in a higher release. Prefer a correction if possible because reverting brings back the expensive reads. No database rollback is needed. Preserve histories. [Release hold and recall limits](https://github.com/anton-abyzov/persi/blob/30f8d48f7752624b9208b60a0a58021063f93560/docs/studio/release-train.md#L231-L250).
 
 ## Independent review
 
 The [second independent review](reviews/review-gemini-4-neon-2.md) covered the four files changed between `247c6eb76fa39210a00a7edcd548c7b2f2e2609a` and `dfc937c476bfe9a3845339556be620fa1eaefd35`. The [first review](reviews/review-gemini-4-neon-1.md) covered the earlier handoff selection change. The second reviewer recommended shipping, with one low-priority test gap. This was a static review, separate from GitHub approval and CI.
 
-I compared the second review against the diff, the failed-run and legacy refusal predicates, the SQLite and memory filters, the three history call sites and the regression tests. The SQLite filter does fetch one thread record first. It avoids reading unrelated item bodies. The new service test covers full-session fallback with no previous failed runs. The nonempty failed-run case still lacks a committed service-level test. Retry and compact targeting now have direct assertions. Changed-session and fresh-branch behavior still have limited direct service coverage.
+I compared the second review against the diff, the failed-run and legacy refusal predicates, the SQLite and memory filters, the three history call sites and the regression tests. The SQLite filter does fetch one thread record first. It avoids reading unrelated item bodies. The new service test covers full-session fallback with no previous failed runs. The nonempty failed-run case still lacks a committed service-level test. Retry and compact targeting now have direct assertions. Changed-session and fresh-branch behavior still have limited direct service coverage. These are accepted low-priority gaps given the predicate review, the additional scratch checks and the store tests.
 
-## GitHub checks and integration identity
+## GitHub checks on the earlier integration
 
 At 6:30 PM EST on December 27, 2026, [PR #2134](https://github.com/anton-abyzov/persi/pull/2134) was open, mergeable and marked clean with auto-merge disabled. There were no GitHub reviews or comments. The [required gate](https://github.com/anton-abyzov/persi/actions/runs/52187407216/job/161381351865) passed at 6:28:27 PM EST. The rollup had 23 successful checks and 14 skipped, with zero failed or pending. The 23 include 12 server shards and the typecheck.
 
@@ -107,7 +138,7 @@ At 6:30 PM EST on December 27, 2026, [PR #2134](https://github.com/anton-abyzov/
 | --- | --- |
 | PR head | `dfc937c476bfe9a3845339556be620fa1eaefd35` |
 | Reported PR base and branch fork point | `936311364cc1e07bea01fcf7e1d6570048d5d519` |
-| Live `main` at verification | `0b61d92beb8aaaa7b43bfc1fca7a82284c6e2137` |
+| Main when CI checked out the PR | `0b61d92beb8aaaa7b43bfc1fca7a82284c6e2137` |
 | GitHub test merge | `d88e13902b99c066022fc03864622aedac0fe5f4` |
 | Test merge tree and staged integration tree | `508b84a5d81a3f746c536555d5b5b765cedc3a62` |
 
@@ -115,4 +146,8 @@ The PR metadata and workflow event list the older base. The test merge's actual 
 
 ## Evening source selection
 
-The December 27, 2026 6:07 PM EST [scheduled workflow](https://github.com/anton-abyzov/persi/actions/runs/52186238025) led to the [macOS workflow](https://github.com/anton-abyzov/persi/actions/runs/52186258937) at 6:11:34 PM EST. Its [release commit](https://github.com/anton-abyzov/persi/commit/f77cb2bebc0639c68ee2ee3ad1c5278b24065b39) was created at 6:12:10 PM EST with parent `0b61d92beb8aaaa7b43bfc1fca7a82284c6e2137`. That source cut for `1.3.45` excludes both revisions of #2134. It happened after the 6:09:39 PM EST crash in `1.3.44`.
+The December 27, 2026 6:07 PM EST [scheduled workflow](https://github.com/anton-abyzov/persi/actions/runs/52186238025) led to the [macOS workflow](https://github.com/anton-abyzov/persi/actions/runs/52186258937) at 6:11:34 PM EST. Its [release commit](https://github.com/anton-abyzov/persi/commit/f77cb2bebc0639c68ee2ee3ad1c5278b24065b39) was created at 6:12:10 PM EST with parent `0b61d92beb8aaaa7b43bfc1fca7a82284c6e2137`. That source cut for `1.3.45` excludes both revisions of #2134. It happened after the 6:09:39 PM EST crash in `1.3.44`. The [published tag](https://github.com/anton-abyzov/persi/releases/tag/v1.3.45) points to that same release commit. The macOS workflow succeeded at 7:05:49 PM EST. GitHub reported 1.3.45 as Latest at 7:07 PM EST. This establishes publication, not local installation.
+
+## Repository notes
+
+The increment remains active at the owner’s release hold. The unrelated duplicate number warning for `2034` was left untouched. The umbrella pre-commit hook emitted `umb pre-commit: no malware scanner at ~/.git-hooks/pre-commit; commit not scanned`. No tool was installed and no security setting changed.
