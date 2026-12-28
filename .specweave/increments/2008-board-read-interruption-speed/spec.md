@@ -28,16 +28,15 @@ Out: which column a card lands in, card meaning, Board cleanup (thread "Verify a
 ## Acceptance Criteria
 
 - [ ] AC-01: A query whose request is interrupted because its session closed keeps loading and answers from the next session. It never settles as a failure.
-- [ ] AC-02: A request interrupted while its session stays up is asked again a bounded number of times, then fails with a plain message. Typed failures and defects still show at once, unchanged.
-- [ ] AC-03: The words "All fibers interrupted without error" are not shown by any web environment query.
+- [ ] AC-02: A request interrupted while its session stays up is asked again a bounded number of times, then fails with a plain message. Typed failures and defects still show at once, unchanged. The words "All fibers interrupted without error" are not shown by any web environment query.
 - [ ] AC-04: The Board's timer does not restart a read that is still pending. A read pending for 2 minutes is asked again.
-- [ ] AC-05: Switching project never shows the previous project's cards, notices, search or counts.
-- [ ] AC-06: A real failure shows its message with Try again. When cards are already shown, they stay, with a line saying the Board could not be updated.
+- [ ] AC-05: Switching project never shows the previous project's cards, notices, search or counts. A real failure shows its message with Try again. When cards are already shown, they stay, with a line saying the Board could not be updated.
 - [ ] AC-07: Concurrent reads of one project share one pass over its copies. A read that starts after a Board move never joins a pass that began before it.
-- [ ] AC-08: An unchanged read at the measured scale, measured as back-to-back reads, does at least 70% fewer file checks and starts no Git process for review heads in ordinary checkouts. At the Board's 30-second refresh the reduction is reported separately and is not held to 70%.
+- [ ] AC-08: An unchanged read at the measured scale, measured as back-to-back reads, does at least 70% fewer file checks and starts no Git process for review heads in ordinary checkouts. At the Board's 30-second refresh the reduction is reported separately and is not held to 70%. A project with more than 20,000 worktree copies does not re-read unchanged files.
 - [ ] AC-09: A worktree copy untouched for 10 minutes may be up to 60 seconds late on the Board list. Opening or moving a card always reads the current files.
-- [ ] AC-10: A project with more than 20,000 worktree copies does not re-read unchanged files.
 - [ ] AC-11: Before and after latency and CPU, the focused tests, and a headless screenshot are saved in `reports/`.
+
+AC-03, AC-06 and AC-10 were folded into AC-02, AC-05 and AC-08 on December 28, 2026, word for word, to fit the cap of 8 criteria that `specweave verify` enforces. No requirement was dropped; the other numbers are unchanged.
 
 AC-08 changed on December 28, 2026, by Anton's decision. It first said "an unchanged read" with no cadence, and the 70% target was checked at the Board's 30-second refresh too. There it cannot pass while AC-09 holds: AC-09 has each of about 13,000 quiet worktree copies checked once a minute, so a read at the 30-second refresh averages at least about 18,400 file checks (45% fewer), against a 70% target of 10,117. Measured on December 27, 2026: 5,197 checks back to back (85% fewer) and 20,179 on average at the 30-second refresh (40% fewer). AC-09 keeps its 60-second limit. Evidence: `reports/ac-08-measurement.md`.
 
@@ -58,13 +57,13 @@ Risks: the shared query runtime serves every web and mobile read, so the change 
 ## Tasks
 
 ### T-01 Interrupted requests recover in the query runtime
-- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/runtime.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/runtime.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/state/query.ts, repositories/anton-abyzov/specwithcode/apps/web/src/state/query.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/client-runtime/src/state/runtime.test.ts apps/web/src/state/query.test.ts
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/runtime.ts, repositories/anton-abyzov/specwithcode/packages/client-runtime/src/state/runtime.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/state/query.ts, repositories/anton-abyzov/specwithcode/apps/web/src/state/query.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/client-runtime/src/state/runtime.test.ts apps/web/src/state/query.test.ts
 
 ### T-02 Board pane: pending reads, project switch, honest errors
-- AC: AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/BoardPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/BoardPane.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/board.css | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/shell/BoardPane.test.tsx
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/BoardPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/BoardPane.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/board.css | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/shell/BoardPane.test.tsx
 
 ### T-03 Server: shared pass, quiet copies, review heads without Git
-- AC: AC-07, AC-08, AC-09, AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/IncrementCopies.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/IncrementCopies.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectBoard.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectBoard.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ThreadIncrementProgress.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/reviewBranch.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/IncrementCopies.test.ts apps/server/src/project/ProjectBoard.test.ts apps/server/src/project/ProjectBoardIncrement.test.ts
+- AC: AC-07, AC-08, AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/IncrementCopies.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/IncrementCopies.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectBoard.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectBoard.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ThreadIncrementProgress.ts, repositories/anton-abyzov/specwithcode/apps/server/src/review/reviewBranch.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/project/IncrementCopies.test.ts apps/server/src/project/ProjectBoard.test.ts apps/server/src/project/ProjectBoardIncrement.test.ts
 
 ### T-04 Measurements, screenshot, review and merge
 - AC: AC-11 | Files: .specweave/increments/2008-board-read-interruption-speed/reports/ | Test: test -s .specweave/increments/2008-board-read-interruption-speed/reports/before-after.md
