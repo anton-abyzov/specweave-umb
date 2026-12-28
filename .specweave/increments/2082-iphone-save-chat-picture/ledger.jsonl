@@ -2,3 +2,5 @@
 {"t":"*","e":"session","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:24.871Z","note":"session 35c4d62a-73fc-4173-83d2-e173b2ec3ce3","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:24.873Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:24.875Z","evidence":"app 9381f81cb; before run red: 'Touch and hold on a reply picture offers no Save to Photos' (build/sim-first/20261227-224915); reports/before\nHEAD 1eb62bb378","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:26.979Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:26.981Z","evidence":"app 9381f81cb; swift test --filter PictureExportTests: 11 tests passed\nHEAD 1eb62bb378","model":"claude-fable-5-2[1m]"}
