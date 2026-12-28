@@ -10,9 +10,9 @@ Repair scheduled verification and prepare dormant minor support. Preserve attemp
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A regression test covers the upgrade failure and the scheduled candidate passes verification without bypasses.
-- [ ] AC-02: An approved minor is selected once with no manual number. Normal windows remain patches and retries respect pending work.
-- [ ] AC-03: Board confirmation precedes activation. Report scheduled SHA, stable assets and updater evidence.
+- [x] AC-01: A regression test covers the upgrade failure and the scheduled candidate passes verification without bypasses.
+- [x] AC-02: An approved minor is selected once with no manual number. Normal windows remain patches and retries respect pending work.
+- [x] AC-03: Board confirmation precedes activation. Report scheduled SHA, stable assets and updater evidence.
 
 ## Approach
 
