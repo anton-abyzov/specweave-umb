@@ -34,10 +34,12 @@ Out: which column a card lands in, card meaning, Board cleanup (thread "Verify a
 - [ ] AC-05: Switching project never shows the previous project's cards, notices, search or counts.
 - [ ] AC-06: A real failure shows its message with Try again. When cards are already shown, they stay, with a line saying the Board could not be updated.
 - [ ] AC-07: Concurrent reads of one project share one pass over its copies. A read that starts after a Board move never joins a pass that began before it.
-- [ ] AC-08: An unchanged read at the measured scale does at least 70% fewer file checks and starts no Git process for review heads in ordinary checkouts.
+- [ ] AC-08: An unchanged read at the measured scale, measured as back-to-back reads, does at least 70% fewer file checks and starts no Git process for review heads in ordinary checkouts. At the Board's 30-second refresh the reduction is reported separately and is not held to 70%.
 - [ ] AC-09: A worktree copy untouched for 10 minutes may be up to 60 seconds late on the Board list. Opening or moving a card always reads the current files.
 - [ ] AC-10: A project with more than 20,000 worktree copies does not re-read unchanged files.
 - [ ] AC-11: Before and after latency and CPU, the focused tests, and a headless screenshot are saved in `reports/`.
+
+AC-08 changed on December 28, 2026, by Anton's decision. It first said "an unchanged read" with no cadence, and the 70% target was checked at the Board's 30-second refresh too. There it cannot pass while AC-09 holds: AC-09 has each of about 13,000 quiet worktree copies checked once a minute, so a read at the 30-second refresh averages at least about 18,400 file checks (45% fewer), against a 70% target of 10,117. Measured on December 27, 2026: 5,197 checks back to back (85% fewer) and 20,179 on average at the 30-second refresh (40% fewer). AC-09 keeps its 60-second limit. Evidence: `reports/ac-08-measurement.md`.
 
 ## Approach
 
