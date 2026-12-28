@@ -2,3 +2,8 @@
 {"t":"*","e":"session","by":"web-lint-d2981e4b","at":"2026-12-28T17:02:25.947Z","note":"session 01a2bd97-ef40-7832-9f06-4dd0d3358a4f"}
 {"t":"T-01","e":"claim","by":"web-lint-d2981e4b","at":"2026-12-28T17:02:25.947Z","line":"Measuring full web lint on pinned main in the m4 checks copy"}
 {"t":"*","e":"note","by":"web-lint-d2981e4b","at":"2026-12-28T17:08:13.491Z","note":"renumbered from 2093-web-lint-errors to 2094-web-lint-errors"}
+{"t":"T-02","e":"claim","by":"web-lint-d2981e4b","at":"2026-12-28T17:39:46.602Z","line":"Preserving keyboard help on settings controls and alert actions"}
+{"t":"T-04","e":"claim","by":"web-lint-d2981e4b","at":"2026-12-28T17:57:10.238Z","line":"Checking individual control changes against PRs 1947 and 1309"}
+{"t":"T-05","e":"claim","by":"web-lint-d2981e4b","at":"2026-12-28T18:09:32.295Z","line":"Using supported settings variants and tokens on unshared files"}
+{"t":"T-03","e":"claim","by":"web-lint-d2981e4b","at":"2026-12-28T18:09:33.385Z","line":"Verifying both pinned commits and accounting for all remaining web diagnostics"}
+{"t":"T-01","e":"done","by":"web-lint-d2981e4b","at":"2026-12-28T18:12:52.198Z","evidence":"ace1810cb4cda3f7ed52afe5b3dbdb3ef79cd05d full web lint completed at exit 1, 4967 files, 924 errors in 194 files, 1334 warnings. Scoped 66 in 25, each matched.\nHEAD bc0591fff4","link":"/Users/antonabyzov/Projects/github/specweave-umb/.specweave/increments/2094-web-lint-errors/reports/baseline.md"}

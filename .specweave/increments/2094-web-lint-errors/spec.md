@@ -10,13 +10,13 @@ In scope are web lint errors in settings and usage alerts outside other owners' 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A complete lint run identifies the pinned main commit, file count, warnings, errors and exit status. The scoped count can be reproduced separately.
+- [x] AC-01: A complete lint run identifies the pinned main commit, file count, warnings, errors and exit status. The scoped count can be reproduced separately.
 - [ ] AC-02: The owned usage alerts and settings files have zero lint errors with existing rules. Actions, accessible names, focus, translated text and alert semantics survive.
 - [ ] AC-03: The same full web check at the patch commit accounts for every remaining error. Web typecheck, focused, settings and guided tour tests show whether the patch regresses the pinned baseline.
 
 ## Approach
 
-Use the existing provisioned m4 verification copy under the default checks gate, after verifying memory and lockfile identity. Pin main at `96693581b4a7444ef4c05e64fe2c0ac08bb17307`. Compare error paths with all open PRs and active claims. List individual files in T-02 before claiming it. Start with unshared files, reuse the shared Tooltip and supported variants, retain keyboard labels and theme semantics, and compare any overlapping hunks before editing. Record full results for both commits and request an independent review.
+Use the existing provisioned m4 verification copy under the default checks gate, after verifying memory and lockfile identity. Pin main at `ace1810cb4cda3f7ed52afe5b3dbdb3ef79cd05d`. Compare error paths with all open PRs and active claims. T-02 covers the first tooltip updates, T-04 covers disjoint shared controls and T-05 covers unshared settings variants. Start with unshared files, reuse the shared Tooltip and supported variants, retain keyboard labels and theme semantics, and compare any overlapping hunks before editing. Record full results for both commits and request an independent review.
 
 ## Decisions
 
@@ -24,7 +24,7 @@ Use the existing provisioned m4 verification copy under the default checks gate,
 - Keep #2182 independent. The linux-mini owner handles 1709 and its acceptance criteria.
 
 ### Defaulted
-- Other PRs keep overlapping work unless the current patches establish disjoint edits. Report residual errors outside this scope.
+- Other PRs keep overlapping work unless the current patches establish disjoint edits. Report residual errors outside this scope. #2177 retains the four Live Agent hits. #568 rewrites the Model Tracks auto-review label with the remaining hint. Hold that production hunk. The separate Model Tracks badge test still verifies its exact hint. Increment 2095 covers the other web files.
 
 ### Open
 - none
@@ -32,10 +32,16 @@ Use the existing provisioned m4 verification copy under the default checks gate,
 ## Tasks
 
 ### T-01 Pin and inventory all web diagnostics
-- AC: AC-01 | Files: .specweave/increments/2094-web-lint-errors/reports/baseline.md | Test: node node_modules/vite-plus/bin/vp lint --report-unused-disable-directives apps/web --format=json
+- AC: AC-01 | Files: .specweave/increments/2094-web-lint-errors/reports/baseline.md | Test: node node_modules/vite-plus/bin/vp lint --report-unused-disable-directives --threads 2 apps/web --format=json
 
-### T-02 Fix confirmed settings and usage alert errors
-- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/QuotaAlertBanner.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/usage/alerts apps/web/src/components/settings apps/web/src/components/studio/guidedTour
+### T-02 Replace native help and fix related settings and usage alert controls
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/QuotaAlertBanner.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineColor.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectOverrides.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectOverrides.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineRemoteControl.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandoffModeSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/FallbackOrderList.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelLanesSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectSkillAgentToggles.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/usage/alerts apps/web/src/components/settings apps/web/src/components/studio/guidedTour
 
 ### T-03 Verify the patch and reconcile remaining owners
-- AC: AC-03 | Files: .specweave/increments/2094-web-lint-errors/reports/verification.md | Test: node node_modules/vite-plus/bin/vp lint --report-unused-disable-directives apps/web --format=json
+- AC: AC-03 | Files: .specweave/increments/2094-web-lint-errors/reports/verification.md | Test: node node_modules/vite-plus/bin/vp lint --report-unused-disable-directives --threads 2 apps/web --format=json
+
+### T-04 Fix only disjoint controls in shared settings files
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AskPersiPlan.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ConnectBothWays.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings
+
+### T-05 Use supported settings control variants and theme colors
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AcpRegistrySearchStep.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AppearanceSettingsPanel.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AskPersiAccess.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsArtwork.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelTracksSettings.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/PrivacySettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectSecretFilesSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectSkillsSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProviderDirectory.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ScheduledTasksSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SettingHelp.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SettingsSidebarNav.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings
