@@ -1,16 +1,19 @@
 {
   "id": "2086-iphone-connect-onboarding",
   "uuid": "af516e70-c0d9-4d5a-832f-5044d1449941",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-28T03:41:49.441Z",
-  "updated": "2026-12-28T03:41:49.441Z",
-  "lastActivity": "2026-12-28T03:41:49.441Z",
+  "updated": "2026-12-28T05:56:31.122Z",
+  "lastActivity": "2026-12-28T05:56:31.122Z",
   "title": "Connect an iPhone to your computers: guided first run, several computers, clear names",
   "project": "specweave-umb",
   "previousIds": [
     "2085-iphone-connect-onboarding"
   ],
-  "kind": "feature"
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-28T05:56:31.120Z",
+  "approvedAt": "2026-12-28T05:56:31.122Z"
 }

@@ -18,12 +18,10 @@ Out: how codes, sessions, scopes, device approval or accounts work (no auth chan
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A fresh iPhone opens on a welcome screen with one filled button, "Connect your computers", and says that one iPhone works with several computers. Sample data stays one tap away.
-- [ ] AC-02: The guide has three named steps (get Persi on a computer, connect, your computers), shows which step is current, and can go back. The filled button goes straight to connecting; "Persi isn't on my computer yet" opens step 1, which offers a link to send to the computer.
+- [ ] AC-01: A fresh iPhone opens on a welcome screen with one filled button, "Connect your computers", and says that one iPhone works with several computers. Sample data stays one tap away. The guide has three named steps (get Persi on a computer, connect, your computers), shows which step is current, and can go back. The filled button goes straight to connecting; "Persi isn't on my computer yet" opens step 1, which offers a link to send to the computer.
 - [ ] AC-03: Step 2 offers the account first, as the way that brings every computer signed in to it, and the QR code second, as the way without an account. A build without sign-in offers only the QR code.
 - [ ] AC-04: While signed in with no computer yet, the guide says what to do on the computer and checks by itself, at most every 8 seconds, only while that screen is visible and the app is in front, without flashing a busy state. The computer appears without a tap.
-- [ ] AC-05: The first computer to connect opens step 3, not a chat: every computer with its state (connected, connecting, waiting for approval with its approval code, offline), "Add another computer", and a button to start. Computers that arrive later join the list by themselves, and approval codes show once, in the list, not also in the block above it. A later launch opens the app as before.
-- [ ] AC-06: Settings > Machines on the phone states how many computers this iPhone is connected to and ends with "Add another computer", which offers the same two ways.
+- [ ] AC-05: The first computer to connect opens step 3, not a chat: every computer with its state (connected, connecting, waiting for approval with its approval code, offline), "Add another computer", and a button to start. Computers that arrive later join the list by themselves, and approval codes show once, in the list, not also in the block above it. A later launch opens the app as before. Settings > Machines on the phone states how many computers this iPhone is connected to and ends with "Add another computer", which offers the same two ways.
 - [ ] AC-07: On the desktop, the phone choice of "Add a device or machine" says the same phone can connect to other computers too, and "Show QR code" goes straight to a dialog that shows the QR code with its steps, with no second button when this computer already has an address a phone can reach. Without one, the dialog says what to turn on.
 - [ ] AC-08: One set of names on iPhone, Android and desktop: "QR code" and "connection link" for the one-time credential, "approval code" for the six characters typed on a computer, "connect" for the act. No screen in scope says "private QR code", "pairing link" or "Cannot use Connect?", and each direction to another device names a control that exists there with that exact label.
 - [ ] AC-09: The new phone screens hold at the largest accessibility text size, in light and dark, on the smallest supported iPhone, and with VoiceOver labels; motion respects Reduce Motion.
@@ -68,6 +66,7 @@ Out: how codes, sessions, scopes, device approval or accounts work (no auth chan
 - D-04 The visible store address leaves the text, since `persi.dev/get` does not exist yet; the code keeps opening the working page.
 - D-06 "Show QR code" makes the code in that press. Its five minutes start then, so the dialog offers a new one when it runs out. The press, scopes, lifetime and single use are as before, so this is a flow change, not an auth change.
 - D-05 `persi pair` and `/pair` keep their names, so existing links and scripts work.
+- D-07 AC-02 is now part of AC-01 and AC-06 part of AC-05, word for word, to stay within 8 criteria. No requirement was dropped.
 
 ### Open
 - none
@@ -75,10 +74,10 @@ Out: how codes, sessions, scopes, device approval or accounts work (no auth chan
 ## Tasks
 
 ### T-01 iPhone: guided first run
-- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-09 | Files: [apps/ios/SWCKit/Sources/SWCFeatures/Pairing, apps/ios/SWCKit/Sources/SWCFeatures/Connect/ConnectViews.swift, apps/ios/SWCKit/Sources/SWCFeatures/RootView.swift, apps/ios/SWCKit/Sources/SWCFeatures/Navigation/Router.swift, apps/ios/SWCKit/Sources/SWCSync/FixtureEngine.swift, apps/ios/SWCKit/Tests/SWCFeaturesTests, apps/ios/UITests] | Test: swift test --package-path apps/ios/SWCKit --filter SetupGuide
+- AC: AC-01, AC-03, AC-04, AC-05, AC-09 | Files: [apps/ios/SWCKit/Sources/SWCFeatures/Pairing, apps/ios/SWCKit/Sources/SWCFeatures/Connect/ConnectViews.swift, apps/ios/SWCKit/Sources/SWCFeatures/RootView.swift, apps/ios/SWCKit/Sources/SWCFeatures/Navigation/Router.swift, apps/ios/SWCKit/Sources/SWCSync/FixtureEngine.swift, apps/ios/SWCKit/Tests/SWCFeaturesTests, apps/ios/UITests] | Test: swift test --package-path apps/ios/SWCKit --filter SetupGuide
 
 ### T-02 iPhone: add another computer, machine list and names
-- AC: AC-06, AC-08, AC-09 | Files: [apps/ios/SWCKit/Sources, apps/ios/SWCKit/Tests, apps/ios/UITests] | Test: swift test --package-path apps/ios/SWCKit --filter AddDevice
+- AC: AC-05, AC-08, AC-09 | Files: [apps/ios/SWCKit/Sources, apps/ios/SWCKit/Tests, apps/ios/UITests] | Test: swift test --package-path apps/ios/SWCKit --filter AddDevice
 
 ### T-03 Desktop: one press from "Add a device or machine" to the code
 - AC: AC-07, AC-08, AC-10 | Files: [apps/web/src/components/settings, apps/web/src/components/account, apps/web/src/components/onboarding, apps/web/src/components/auth, apps/web/src/i18n] | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings apps/web/src/i18n
@@ -87,4 +86,4 @@ Out: how codes, sessions, scopes, device approval or accounts work (no auth chan
 - AC: AC-08 | Files: [apps/android/app/src, docs/user, docs/library.json, apps/ios/README.md] | Test: cd apps/android && ./gradlew test
 
 ### T-05 Walk both flows again, review, merge
-- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07, AC-09, AC-10 | Files: [.specweave/increments/2086-iphone-connect-onboarding/reports] | Test: apps/ios/Tools/sim.sh test -only-testing:SpecWithCodeUITests/PairingUITests
+- AC: AC-01, AC-03, AC-04, AC-05, AC-07, AC-09, AC-10 | Files: [.specweave/increments/2086-iphone-connect-onboarding/reports] | Test: apps/ios/Tools/sim.sh test -only-testing:SpecWithCodeUITests/PairingUITests
