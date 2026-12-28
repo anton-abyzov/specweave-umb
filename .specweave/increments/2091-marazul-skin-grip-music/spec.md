@@ -46,3 +46,7 @@ This increment was planned as 2072 on December 26, 2026 and renumbered to 2091 o
 
 ### T-03 Music
 - AC: AC-03 | Files: [src/audio/music.ts, src/audio/index.ts, src/audio/mixer.ts, vite.config.ts, tests/audio.check.ts, docs/lanes/audio.md] | Test: `npm run check:audio`, a headless run with `TB_MUSIC_DIR`
+
+## Scope change, December 28, 2026
+
+The owner stopped further realism work. Kept: the eight game commits on branch `look/2091-skin-grip-music`, joined with `lane/safari` at `4fb9163d68`. Dropped: more skin tuning and the 1920x1080 renders for AC-01, the frame-time comparison for AC-04, music cues for the film. Still needed before a close: `check:people`, one headless music run for AC-03, a review and `specweave verify`. The handoff note is `docs/lanes/2091-handoff.md` on that branch.
