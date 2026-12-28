@@ -15,3 +15,7 @@
 {"t":"T-07","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:27:01.313Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-08","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:27:03.009Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-10","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:27:04.625Z","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T06:35:35.847Z","note":"review by gemini-4-neon (google) at 7ef7d619f45c: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T06:43:13.633Z","note":"review by gemini-4-neon (google) at da93e0d3a8f9: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T06:46:04.142Z","note":"review by gemini-4-neon (google) at 104cc65acce8: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:49:17.465Z","evidence":"749041a7: correct-history ran on main, 4 records labelled, 47 tests pass\nHEAD 626523828d","line":"Corrected the December record and migrated the old ids","link":"https://github.com/anton-abyzov/specweave-status/pull/7","model":"claude-fable-5-2[1m]"}
