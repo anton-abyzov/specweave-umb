@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-28T17:20:02.781Z",
-  "updated": "2026-12-28T17:40:33.041Z",
-  "lastActivity": "2026-12-28T17:40:33.041Z",
+  "updated": "2026-12-28T17:43:25.964Z",
+  "lastActivity": "2026-12-28T17:43:25.964Z",
   "title": "Clear web test import and Effect lint errors",
   "project": "specweave-umb",
   "repositories": [
