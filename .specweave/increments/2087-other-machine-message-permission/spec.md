@@ -16,7 +16,7 @@ Out: turning it on for any machine; any other change to such a thread (archive, 
 
 - [ ] AC-01: Without the owner's choice nothing changes: a send or interrupt is refused as before, for new, existing and legacy grants. The refusal names the setting and the machine it is on.
 - [ ] AC-02: With it on, a send or interrupt that the other machine makes itself reaches this machine's own threads. Project, sign-in, access level, revoke, time limit and coordinator epoch checks still apply.
-- [ ] AC-03: Every other change, the coordinator thread, and calls from work another machine started here stay refused.
+- [ ] AC-03: Every other change, the coordinator thread, a thread a third machine started here, and calls from work another machine started here stay refused. A message sent through this choice cannot close the thread's open questions (`answersRequestIds`) or release a queue that is held.
 - [ ] AC-04: Another person's machine never has it, and marking a machine as another person's turns it off for good.
 - [ ] AC-05: The switch shows only when the machine reports the choice and is the owner's own, needs Manage access, and has every phrase in all eight catalogs. `docs/user/add-a-machine.md` describes it.
 
@@ -41,7 +41,7 @@ Risk: a messaged thread keeps its own access level and has no origin record, so 
 ## Tasks
 
 ### T-01 Grant field and server check
-- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/studioFleet.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/ | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/fleet/WorkGrants apps/server/src/mcp/workGrant
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/studioFleet.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/fleet/WorkGrants apps/server/src/mcp/workGrant apps/server/src/orchestration-v2/HeldQueueRelease
 
 ### T-02 Settings switch, phrases and docs
 - AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/, repositories/anton-abyzov/specwithcode/docs/user/add-a-machine.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/MachineWorkGrants apps/web/src/i18n
