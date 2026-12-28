@@ -5,8 +5,11 @@
   "type": "bug",
   "priority": "P2",
   "created": "2026-12-28T17:02:32.102Z",
-  "updated": "2026-12-28T17:02:32.102Z",
-  "lastActivity": "2026-12-28T17:02:32.102Z",
+  "updated": "2026-12-28T17:39:42.963Z",
+  "lastActivity": "2026-12-28T17:39:42.963Z",
   "title": "Harden process ledger locking and Windows CLI classification",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
