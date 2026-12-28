@@ -17,3 +17,7 @@
 {"t":"T-06","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T08:44:38.063Z","evidence":"app 53f50058b: SpecWithCodeTests 57/57 on SWC-2083-iPad incl. AdaptiveSplitTests, RotationSettleTests, IPadLayoutTests; IPadLayoutRulesTests pass; screenshots in reports/after\nHEAD 8ff4135fca","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T09:14:39.611Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-07","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T09:14:40.258Z","evidence":"PR 2163: iOS Device Layout green on app 53f50058b incl. the iPad step (27 checks green); reports/ holds 4 before and 13 after screenshots, coverage.md and the validation plan; docs and README describe the Universal app\nHEAD 8ff4135fca","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T10:36:28.501Z","note":"review by gemini-4-neon (google) at 3de3ee53f172: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T10:53:28.786Z","note":"review by gemini-4-neon (google) at 3de3ee53f172: ship · reports/reviews/review-gemini-4-neon-5.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T10:53:29.363Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T10:53:29.366Z","status":"completed","model":"claude-fable-5-2[1m]"}
