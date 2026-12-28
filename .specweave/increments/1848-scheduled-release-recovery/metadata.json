@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-13T07:25:09.454Z",
-  "updated": "2026-12-14T03:32:13.921Z",
-  "lastActivity": "2026-12-14T03:32:13.921Z",
+  "updated": "2026-12-28T14:50:18.493Z",
+  "lastActivity": "2026-12-28T14:50:18.493Z",
   "title": "Recover scheduled releases and support a board-approved minor",
   "project": "specweave-umb",
   "repositories": [
