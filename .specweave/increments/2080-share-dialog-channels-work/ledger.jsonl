@@ -2,3 +2,5 @@
 {"t":"*","e":"session","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T00:55:02.274Z","note":"session e7715563-8cf5-42a2-aabf-84ad94d2027e","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T00:55:02.274Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T00:55:02.275Z","evidence":"fixture commit 8dcfbfc57; on main components 9 of 10 scenes fail (reports/logs/before-verify.log)\nHEAD 0c79cd1f03","link":"https://github.com/anton-abyzov/persi/pull/2144","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T00:55:03.821Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T00:55:03.822Z","evidence":"commit eb1ef5b6e; shareBundles and i18n tests 626 pass; fixture scenes links-off, not-linked, signed-out, no-access, offline, refused pass\nHEAD 0c79cd1f03","link":"https://github.com/anton-abyzov/persi/pull/2144","model":"claude-fable-5-2[1m]"}
