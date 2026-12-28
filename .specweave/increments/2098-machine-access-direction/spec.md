@@ -64,3 +64,6 @@ Use the existing two grant records and app connection state. Separate app openin
 
 ### T-07 Guard approval from an already connected machine
 - AC: AC-01, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ApproveFromFleetMachine.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ApproveFromFleetMachine.test.tsx | Test: node node_modules/vite-plus/bin/vp test run ApproveFromFleetMachine.test.tsx ConnectDeviceViews.test.tsx
+
+### T-08 Describe the new controls in the release notes and contributor guide
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md | Test: git diff --check
