@@ -12,3 +12,5 @@
 {"t":"T-04","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-28T14:44:57.318Z","evidence":"PR 1516 merged 099df1757; live approve 06:09:33 UTC Dec 11 in reports/live.md\nHEAD 5fcd1c5f0","model":"claude-opus-5-5[1m]"}
 {"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-28T14:45:14.682Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-28T14:45:14.688Z","evidence":"reports/live.md through 096f50b2e: M5 and m4 threads OK, owner decision applied\nHEAD 5fcd1c5f0","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-28T14:51:42.039Z","note":"review by gemini-4-neon (google) at 86eb6f3238b5: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-28T14:51:53.587Z","note":"review by gemini-4-neon (google) at 377464c15cdd: ship · reports/reviews/review-gemini-4-neon-6.md"}
