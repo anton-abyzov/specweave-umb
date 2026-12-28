@@ -1,12 +1,17 @@
 {
   "id": "2097-thread-not-found-page",
   "uuid": "65bb8fb5-ee04-4ecb-ba03-292a2aa4afbb",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-28T21:41:06.025Z",
-  "updated": "2026-12-28T21:41:06.025Z",
-  "lastActivity": "2026-12-28T21:41:06.025Z",
+  "updated": "2026-12-28T22:40:17.166Z",
+  "lastActivity": "2026-12-28T22:40:17.166Z",
   "title": "Open existing threads instead of Thread not found, and improve the page for threads that are truly missing",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
