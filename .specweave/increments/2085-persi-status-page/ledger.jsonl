@@ -2,3 +2,5 @@
 {"t":"*","e":"session","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:04:11.887Z","note":"session 1cd8aa9b-91e6-456e-a7f3-375529556109","model":"claude-fable-5-2[1m]"}
 {"t":"T-09","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:04:11.888Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-09","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:04:11.889Z","evidence":"Owner answered yes on December 28, 2026; recorded in reports/setup.md\nHEAD 626523828d","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:12:37.639Z","note":"session 4de719fb-05f0-4893-a667-de951ef3df7d","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:12:37.641Z","line":"Pointing Persi checks at today's addresses","model":"claude-fable-5-2[1m]"}
