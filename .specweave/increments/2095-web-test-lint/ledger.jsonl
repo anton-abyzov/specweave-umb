@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"web-fixture-2095","at":"2026-12-28T17:20:45.868Z","note":"session 01a2bd90-73fc-7470-8494-7b67b46f0774"}
 {"t":"T-01","e":"claim","by":"web-fixture-2095","at":"2026-12-28T17:20:45.868Z","line":"Converting fixture imports"}
 {"t":"T-02","e":"claim","by":"web-fleet-2095","at":"2026-12-28T17:20:47.930Z","line":"Using the test runtime for fleet and capacity"}
+{"t":"T-03","e":"claim","by":"web-bootstrap-2095","at":"2026-12-28T17:20:55.322Z","line":"Updating bootstrap, branch and credit tests"}
