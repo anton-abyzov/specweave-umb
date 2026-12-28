@@ -13,7 +13,7 @@ Identify the process and the strongest supported allocation path. Bound that pat
 - [x] AC-01: Correlate both crashes with child GC and restart evidence. Distinguish prior incidents and document limits on attribution.
 - [x] AC-02: Show a failure before the change and a pass after on the same headless scratch workload. Preserve normal results.
 - [x] AC-03: Record focused checks, independent review, pull request checks and remaining risks. Leave the pull request unmerged.
-- [ ] AC-04: Correlate the evening recurrence with the backend, recovery and game timing. Separate the observed allocation from the most likely caller and establish the coverage of the original patch.
+- [x] AC-04: Correlate the evening recurrence with the backend, recovery and game timing. Separate the observed allocation from the most likely caller and establish the coverage of the original patch.
 - [ ] AC-05: Reduce the additional startup history reads while preserving failure checks, recoverable receipts and stored data. Compare synthetic startup before and after, check the current main integration, review the exact revision and verify CI. Pause before merge or promotion.
 
 ## Approach
