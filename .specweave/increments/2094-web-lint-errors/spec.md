@@ -28,7 +28,8 @@ Use the existing provisioned m4 verification copy under the default checks gate,
 
 ### Open
 - The patch removes 61 of the 62 assigned errors. Keep AC-02 open for the remaining auto-review label conflict with #568. Independent review is pending.
-- At `ea29720152f55efecdd0a68d3236b84e397f6255`, full web lint returned 863 errors, 1,334 warnings, exit 1. The separate audit returned 5 errors. None came from a changed file. Typecheck, web build, 55 focused tests, 2,395 settings and tour tests passed. [Draft PR #2187](https://github.com/anton-abyzov/persi/pull/2187) remains unmerged.
+- At `1cb4351bd00fad038aa42f52ead2f193e39846a2`, full web lint returned 863 errors, 1,334 warnings, exit 1. The separate audit returned 5 errors. None came from a changed file. Typecheck, web build, 55 focused tests, 2,395 settings and tour tests passed. [Draft PR #2187](https://github.com/anton-abyzov/persi/pull/2187) remains unmerged.
+- Main after #2177 at `8a4f48067332d482d1a09fcb54e8e9b14374671c` measured 920 errors in 193 files and 1,333 warnings. The 62 remaining audited errors include the 61 fixed on this branch. The four Live Agent errors are gone on that main snapshot.
 
 ## Tasks
 
@@ -46,3 +47,6 @@ Use the existing provisioned m4 verification copy under the default checks gate,
 
 ### T-05 Use supported settings control variants and theme colors
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AcpRegistrySearchStep.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AppearanceSettingsPanel.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AskPersiAccess.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsArtwork.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelTracksSettings.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/PrivacySettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectSecretFilesSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectSkillsSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProviderDirectory.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ScheduledTasksSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SettingHelp.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SettingsSidebarNav.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings
+
+### T-06 Retain assistive descriptions independently of tooltip visibility
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/QuotaAlertBanner.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineColor.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandoffModeSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineRemoteControl.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectSkillAgentToggles.tsx | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/usage/alerts apps/web/src/components/settings
