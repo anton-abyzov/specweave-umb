@@ -6,7 +6,7 @@ Two backend processes aborted on December 27, 2026. The second exhausted its Jav
 
 ## Scope
 
-Identify the process and the strongest supported allocation path. Bound that path and test it with synthetic data. Keep diagnostics private. Leave the app running and the reviewed change unmerged. No deployment, installation, credentials or security changes.
+Identify the process and the strongest supported allocation path. Bound that path and test it with synthetic data. Keep diagnostics private. Leave the app running. No manual publication, deployment, installation, credentials or security changes.
 
 ## Acceptance Criteria
 
@@ -16,6 +16,9 @@ Identify the process and the strongest supported allocation path. Bound that pat
 - [x] AC-04: Correlate the evening recurrence with the backend, recovery and game timing. Separate the observed allocation from the most likely caller and establish the coverage of the original patch.
 - [x] AC-05: Reduce the additional startup history reads while preserving failure checks, recoverable receipts and stored data. Compare synthetic startup before and after, check the current main integration, review the exact revision and verify CI. Pause before merge or promotion.
 
+- [ ] AC-06: Reproduce a coordinator send through SQLite. Exclude handoff and transcript bodies from routine metadata reads while retaining wake, delivery, reconnect and recovery semantics. Sample the server heap on the existing timer.
+- [ ] AC-07: Check the patch independently and in CI. Distinguish builds with the startup change alone from those that also narrow message reads in the installed-build comparison.
+
 ## Approach
 
 Match process and GC timestamps locally, compare the last operations of both server lifetimes with the release code and current code, then isolate the suspected workload. Fix its memory use at the source and test the relevant boundary. Report only aggregate numbers and sanitized findings.
@@ -24,7 +27,7 @@ Match process and GC timestamps locally, compare the last operations of both ser
 
 ### Asked
 
-- The owner asked for no merge or deployment.
+- The owner lifted the original merge hold for #2134. The coordinator requested a separate reviewed merge for routine message reads. Leave the publication decision and release schedule untouched.
 
 ### Defaulted
 
@@ -55,3 +58,11 @@ Match process and GC timestamps locally, compare the last operations of both ser
 ### T-05 Verify the evening fix and release boundary
 
 - AC: AC-05 | Files: .specweave/increments/2078-persi-server-memory-crash/reports/recurrence-verification.md | Test: Confirm isolated integration with current main, focused tests, server build, independent review and PR checks. Verify the release source without merging or requesting a release.
+
+### T-06 Bound coordinator and recovery reads and measure heap use
+
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/project/CoordinatorMessageOutbox.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/CoordinatorMessageReceiver.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/CoordinatorMessageReceiver.testkit.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/CoordinatorMessageReceiver.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectLink.ts, repositories/anton-abyzov/specwithcode/apps/server/src/project/ProjectLink.testkit.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/coordinatorMessage/liveOutbox.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.testkit.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/LimitHandoffAdapter.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadManagementService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/observability/EventLoopMonitor.ts, repositories/anton-abyzov/specwithcode/apps/server/src/observability/EventLoopMonitor.test.ts | Test: Exercise the outbox through the SQLite projection store before and after. Run scoped messaging, recovery and telemetry checks in the isolated verification copy.
+
+### T-07 Verify the follow-up and separate installed-build cohorts
+
+- AC: AC-07 | Files: .specweave/increments/2078-persi-server-memory-crash/reports/coordinator-verification.md | Test: Verify the server build, independent review, CI, merge identity, and synthetic installed-build classification. Keep machine-specific monitor receipts and diagnostics local.
