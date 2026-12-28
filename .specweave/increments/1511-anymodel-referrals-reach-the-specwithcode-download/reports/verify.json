@@ -3,7 +3,7 @@
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2026-12-28T17:16:13.893Z",
+  "ranAt": "2026-12-28T17:25:17.553Z",
   "increment": "1511-anymodel-referrals-reach-the-specwithcode-download",
   "commands": [
     {
@@ -45,11 +45,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "377464c15cdd897068a0b975e0db917a8a79701b",
+        "sha": "0c5a32ebda3d04b2fcea78a1a32ba00fabc28b43",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232",
-        "checksPassed": 47,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@377464c15cdd (47 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52344932012/job/161903317443",
+        "checksPassed": 46,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@0c5a32ebda3d (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52344932012/job/161903317443"
       }
     },
     {
@@ -59,11 +59,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "377464c15cdd897068a0b975e0db917a8a79701b",
+        "sha": "0c5a32ebda3d04b2fcea78a1a32ba00fabc28b43",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232",
-        "checksPassed": 47,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@377464c15cdd (47 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52344932012/job/161903317443",
+        "checksPassed": 46,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@0c5a32ebda3d (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52344932012/job/161903317443"
       }
     }
   ],
@@ -102,7 +102,7 @@
       {
         "id": "AC-03",
         "done": true,
-        "via": "checkbox",
+        "via": "ledger",
         "tasks": [
           {
             "id": "T-02",
