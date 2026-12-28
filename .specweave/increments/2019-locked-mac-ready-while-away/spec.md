@@ -32,7 +32,7 @@ Research, design and adversarial review: `~/.specwithcode/m4/scratch/2026-12-24-
 **Out:**
 - FileVault pre-boot, the login window and other users (D-19.6 in 1958). These stay impossible by design.
 - Opening Persi at sign-in after a restart (increment 2009).
-- Sign-in through macOS's own Screen Sharing (increment 1960).
+- Sign-in through macOS's own Screen Sharing (planned in increment 1960, not carried over; see "Folded in from 1960").
 - A Linux host (increment 2018).
 - An app watchdog after a crash, lock-screen capture hardening and an updater that waits forever on a stuck run. All three are recorded as follow-ups in `reports/follow-ups.md`.
 - SpecWeave's live-proof gate (increment 2020).
@@ -60,6 +60,15 @@ Research, design and adversarial review: `~/.specwithcode/m4/scratch/2026-12-24-
   - refusals skip their audit write;
   - every save is refused except an authenticated "sharing on";
   - a later successful read restores the grants.
+
+## Folded in from 1960
+
+Increment 1960 (`1960-away-access-locked-machines`, away access to locked machines through the system's own sign-in) is folded into this increment and 2018. The owner approved this on December 28, 2026. 1960 was never on `main`. Its last plan is commit `fa3769505` on branch `away-remote-access`, with 0 of 15 tasks done.
+
+- **Already covered here:** reaching, unlocking and re-locking a Mac (AC-01), grant end dates in the viewer (AC-04), the Mac readiness card and travel docs (AC-05).
+- **Added to 2018, not here:** the real session end time in the viewer (2018 AC-15) and the rest of the travel docs (2018 AC-16). This increment has shipped, so no criterion or task is added and AC-01's 14-day proof is unchanged.
+- **Replaced by D-02:** 1960 planned a fixed end date that use never extends. The owner chose renewal on every view.
+- **Not carried over:** a relayed connection to Apple Screen Sharing.
 
 ## Approach
 
