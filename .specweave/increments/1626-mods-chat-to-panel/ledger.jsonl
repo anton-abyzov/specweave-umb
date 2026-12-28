@@ -27,3 +27,6 @@
 {"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-28T06:40:54.571Z","note":"review by gemini-4-neon (google) at 1de48e42ef38: ship · reports/reviews/review-gemini-4-neon-15.md"}
 {"t":"T-06","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-28T14:01:17.088Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-06","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-28T14:01:17.092Z","evidence":"PR #2158 merged as 377464c15 at head df8b5e880; Gemini 4 Neon ship at 1de48e42e, review fixes read by the owner thread; verify.mjs 34 checks and verify-live.mjs pass on the head; seven weakened builds each fail at their probe\nHEAD d05e0aced","line":"PR #2158 merged as 377464c15; Neon ship; verifier passes, 7 weakened builds fail","link":"https://github.com/anton-abyzov/persi/pull/2158","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-28T14:15:19.411Z","note":"review by gemini-4-neon (google) at 1de48e42ef38: ship · reports/reviews/review-gemini-4-neon-16.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-28T14:15:40.747Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-28T14:15:40.749Z","status":"completed","model":"claude-fable-5-2[1m]"}
