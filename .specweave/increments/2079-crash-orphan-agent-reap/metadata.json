@@ -6,8 +6,11 @@
   "kind": "fix",
   "priority": "P1",
   "created": "2026-12-27T23:36:42.690Z",
-  "updated": "2026-12-27T23:36:42.690Z",
-  "lastActivity": "2026-12-27T23:36:42.690Z",
+  "updated": "2026-12-28T01:01:42.224Z",
+  "lastActivity": "2026-12-28T01:01:42.224Z",
   "title": "Stop surviving agent processes before resuming threads after a server crash",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
