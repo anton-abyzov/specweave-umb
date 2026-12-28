@@ -33,3 +33,7 @@ The accepted SpecWeave unit job includes only `tests/unit/**/*.test.ts`. It does
 Recheck target Persi `0c5a32ebda3d04b2fcea78a1a32ba00fabc28b43`, SpecWeave unchanged. All T-01 files match app main `ace1810cb4cda3f7ed52afe5b3dbdb3ef79cd05d`. Umbrella main `99b8abc6c77dc4806d7e81d2e9d7aac42d7d23ae` has no upstream changes to 1511, verification config, scripts or tests since the original base.
 
 The [recheck receipt](verify.json) at `f3b5d1d96` passed 5/5 and 3/3. It still counts unchecked AC-03 as met via the ledger because T-02 was completed historically. There are no waivers. Gemini 4 Neon reviewed the correction at `a43fb9cecc24f5ea12b02d8836f557e7e7aaddbe` and the receipt. Verdict **ship the evidence, fix first for live closure**. The owner still needs to determine whether historical delivery suffices for the retired route.
+
+## Owner disposition, December 28, 2026
+
+The owner settled the open question above as "measured, requirement retired". The statements above that AC-03 is unchecked or pending disposition are superseded: AC-03 is checked in `spec.md` as delivered on November 28, 2026, with nothing claimed about the live route today. Measured for December 5 to 12, 2026: 1 `referral_landing` and 0 `download_click` with source `anymodel`, plus one `chrome_extension_click` with that source on December 10, which is not a download click under D-02. Gemini 4 Neon reviewed this record at `0561fab181d7b74f4aebd770ef4e9bf2f62073e1`: ship, 1 medium and 2 low findings, all three fixed in the next commit.
