@@ -9,3 +9,5 @@
 {"t":"T-03","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-27T18:39:16.787Z","evidence":"PR 2134 at 247c6eb76f. Independent ship verdict, one low finding. PR Gate successful, 23 passed and 14 skipped. Open, auto-merge off. See reports/verification.md.\nHEAD c094895e4"}
 {"t":"T-04","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-27T23:17:28.248Z"}
 {"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-27T23:25:01.418Z","note":"review by gemini-4-neon (google) at dfc937c476bf: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-04","e":"done","by":"codex@anton-m5max-proled","at":"2026-12-27T23:37:57.046Z","evidence":"dfc937c476. The SQLite probe measured 16997183 bytes on 1.3.44, 8603348 on 247c6eb76f and 1549446 on the new head and current main integration. Replay and full receipts preserved. Three service probes and 106 focused tests passed. See reports/recurrence.md.\nHEAD 93f091ead"}
+{"t":"T-05","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-27T23:37:57.743Z"}

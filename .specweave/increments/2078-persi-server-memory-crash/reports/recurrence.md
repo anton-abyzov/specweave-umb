@@ -62,3 +62,39 @@ The coordinator assigned crash-time process ownership separately. A synthetic te
 The earlier [`247c6eb76f`](https://github.com/anton-abyzov/persi/commit/247c6eb76fa39210a00a7edcd548c7b2f2e2609a) narrows which handoff bodies turn start loads and skips them entirely for control rechecks. It still requests a full transcript for failure detection and again for fallback. The [updated service](https://github.com/anton-abyzov/persi/blob/dfc937c476bfe9a3845339556be620fa1eaefd35/apps/server/src/orchestration-v2/ProviderTurnStartService.ts) selects only errors and assistant messages from failed runs for the first check. With no native session or failed runs it skips that check's item read. The [updated store](https://github.com/anton-abyzov/persi/blob/dfc937c476bfe9a3845339556be620fa1eaefd35/apps/server/src/orchestration-v2/ProjectionStore.ts) omits tool input and output from the history view inside SQLite, before strings cross into V8. It preserves receipt references, commands, replay text and complete canonical records. The memory store presents the same view.
 
 This leaves large command text, failed-run replies, current-session receipts, eligible retries, synchronous JSON parsing, repeated stored omission lists and [other full reads](findings.md) as possible sources of pressure. There is no storage migration, heap-limit change, forced failure, production replay or change to the running app. The diagnostic report stayed local and unsent.
+
+## Fourth abort at 6:46:31 PM EST
+
+**The same desktop lost the backend that had replaced the 6:09 PM process.** The operating system, backend child log, final garbage collections and desktop trace agree on the process. The desktop started its backend operation at 6:09:39.674 PM EST on December 27, 2026. The OS recorded launch at 6:09:39.756 PM, then SIGABRT on thread 0 at 6:46:31.423 PM. The desktop recorded failure at 6:46:31.284 PM, scheduled a restart at .365 and started a new backend at .880. The failed operation lasted 2,211.610 seconds. The diagnostic stayed local and unsent.
+
+The last two scavenges in the child log left 3,855.2 and 3,865.7 MB in use. V8 reported `young object promotion failed Allocation failed - JavaScript heap out of memory`. The failing stack includes `node::OOMErrorHandler`, `v8::String::MakeExternal` and `node::ParseEncoding`. No SQLite frame appears in its 51 frames. Only the last two GC samples survived. They establish heap exhaustion but cannot distinguish accumulated retention from an allocation spike. The isolated build failure six minutes earlier occurred in a different process.
+
+### What the server was doing
+
+A full provider session on a **different long thread** is the leading explanation. The warning's run identifier joins to a project coordinator. It does not identify the game worker or the earlier 6:09 PM history. Seven full-session warnings in the retained tail tie back to that coordinator. The final warnings and three slow reads share one execution fiber. The first transaction, history read and provider preparation also share a parent span. The final turn and its last transaction have no recorded completion.
+
+| December 27, 2026, EST | Observation |
+| --- | --- |
+| 6:46:24.242 to 6:46:25.001 PM | The unfiltered handoff statement quoted above returned in 759 ms. Its transaction finished at 6:46:26.544 PM. |
+| 6:46:26.755 to 6:46:27.108 PM | A thread history statement selected eligible item types in 353 ms. Only one such read crossed the slow logging threshold in this sequence. |
+| 6:46:27.524 PM | The native session was full. A new summary for the run is timestamped one millisecond later. |
+| 6:46:27.963 to 6:46:28.430 PM | Handoff preparation and then provider preparation completed. |
+| 6:46:28.709 to 6:46:29.552 PM | The same unfiltered handoff query returned in 843 ms. The backend failed 1.732 seconds later. |
+
+Of 22 slow handoff statements from 6:40 PM to the failure, 18 belong to nine completed provider starts, two to window snapshots and two to the incomplete sequence above. The two snapshot queries have a different predicate. On the nine earlier second reads, the enclosing transaction continued for 1.070 to 2.687 seconds after the query finished. The fatal interval fits that pattern. The [released store](https://github.com/anton-abyzov/persi/blob/b30034c929eee9bd9cbb69acb46d99c6103ddf1f/apps/server/src/orchestration-v2/ProjectionStore.ts#L5403) decodes all the returned handoffs before finishing the transaction. This supports memory pressure during startup or recheck. It does not identify a particular string operation as fatal.
+
+Search and other requests also ran in this interval. No completed slow handoff query in this sample mapped to a separate canonical read by the usage recovery worker. The [slow log](https://github.com/anton-abyzov/persi/blob/b30034c929eee9bd9cbb69acb46d99c6103ddf1f/packages/shared/src/nodeSqliteClient.ts#L121-L163) records completed operations at or over 250 ms, without bound values. There was no in-flight statement report. The final transaction, intervening work, shorter statements and other objects in the heap cannot be fully reconstructed.
+
+### Which rows matter
+
+The database CLI supplied only aggregates, classifications and timings. A cutoff on last update identified 969 earlier handoffs totaling 542,230,392 bytes and one new record of 1,608,023 bytes with 16,226 omitted identifiers. The two reads together could therefore have returned over 1.08 GB of serialized text across the pair. This estimate counts shared rows twice. It is neither a heap size nor proof that these exact rows were bound. The 16,250 eligible history items totaled 94,257,613 bytes, of which 9,511 dynamic tools accounted for 81,006,278 bytes.
+
+Using the most recent completed native session as a proxy, two of the 969 earlier records matched that session, totaling 3,229,382 bytes. There were 447 without a session in the same provider and 520 others. Twenty additional older records were updated after the crash. Their current versions target five failed and fifteen interrupted runs and total 28,160,329 bytes. These are potential retries. The pre-crash contents and the exact native binding cannot be recovered from this later projection. They are excluded from the 969, and their current sizes must not be added as if measured at failure.
+
+### Coverage and remaining risks
+
+[PR #2134](https://github.com/anton-abyzov/persi/pull/2134) changes every observed slow handoff query shape in this window. It selects applicable bodies on startup, skips them on the recheck, and omits history, delivery and summary bodies inside SQLite for window snapshots. It narrows the failure scan and omits dynamic tool bodies when building fallback history. There is no evidence of another distinct unprotected caller in the final sequence. The patch preserves retry content and native session receipts instead of imposing a blanket row cutoff. The [verification](recurrence-verification.md) measures these paths with synthetic data.
+
+The repeated reads are a strong candidate for a major contributor. Prevention of this particular abort remains unproven. Full canonical reads elsewhere, growth of repeated omission lists, legitimately large retry sets, synchronous SQLite JSON processing, other provider history and long-lived allocations remain risks. No change to the data model or the heap limit was made.
+
+Application metadata shows the affected game work was cancelled at 6:46:42.929 PM and a later run started at 6:46:59.023 PM, after the restart. That timing supports a recovery consequence. It cannot establish the reported survival of the older agent process. Process supervision remains a separate investigation.
