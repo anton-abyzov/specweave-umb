@@ -5,8 +5,11 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-28T13:33:37.294Z",
-  "updated": "2026-12-28T13:33:37.294Z",
-  "lastActivity": "2026-12-28T13:33:37.294Z",
+  "updated": "2026-12-28T17:11:40.849Z",
+  "lastActivity": "2026-12-28T17:11:40.849Z",
   "title": "Screen share slot priority and honest busy notices",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
