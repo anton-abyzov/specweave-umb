@@ -1,0 +1,12 @@
+{
+  "id": "2098-machine-access-direction",
+  "uuid": "1356f483-1e2b-488f-9334-b36f7c305dd8",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-28T21:47:25.655Z",
+  "updated": "2026-12-28T21:47:25.655Z",
+  "lastActivity": "2026-12-28T21:47:25.655Z",
+  "title": "Make the direction of machine access clear",
+  "project": "specweave-umb"
+}
