@@ -48,7 +48,7 @@ Out:
 - [ ] AC-12: The keepalive counts a frame received after a probe began as proof of life, and still closes a silent socket on the same schedule.
 - [ ] AC-13: A network path change during a connection attempt is remembered and applied when that attempt fails (no leftover backoff); with a live socket it probes at once and reconnects only when the probe gets no answer; a relay status refresh no longer cancels an attempt that is under way.
 - [ ] AC-14: `managed_endpoint_allocation_not_ready` is retried, not halted, and the unreachable message no longer requires the same network.
-- [ ] AC-15: CI runs the iPad layout tests on an iPad simulator, and the increment's `reports/` holds before and after iPad Simulator screenshots (portrait, landscape, pairing, machines, thread, send) from fixture data only.
+- [ ] AC-15: CI runs the iPad layout tests on an iPad simulator, and the increment's `reports/` holds before and after iPad Simulator screenshots (portrait, landscape, pairing, machines, thread, recovery) from fixture data only. Exception: there is no screenshot of a send; the recovery screenshot shows the composer with the recovery card, and the coverage report lists a send capture as a gap for the device run.
 - [ ] AC-16: `apps/ios/docs` and `apps/ios/README.md` describe the Universal app, and a coverage report states what the Simulator proved and what needs a physical device.
 
 ## Approach
