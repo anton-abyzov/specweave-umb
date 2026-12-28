@@ -8,5 +8,9 @@
   "updated": "2026-12-28T21:47:25.655Z",
   "lastActivity": "2026-12-28T21:47:25.655Z",
   "title": "Make the direction of machine access clear",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

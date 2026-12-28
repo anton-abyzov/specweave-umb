@@ -1,37 +1,47 @@
-# Make the direction of machine access clear
+# 2098 Make the direction of machine access clear
 
 ## Problem
 
-Make the direction of machine access clear
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+A working grant from one machine to another appears beside a setup prompt for the opposite direction. The folded card can lead with an unexplained expiry. The December 28 screenshot has two Connect actions. In the current app, 2081 already picks one of the two, but either label can appear. They open a machine in this app, via a saved or account route or scoped pairing. They do not authorize agent work. A device code can approve app access, which is separate from the permission to start work. A management key can give more access than the level chosen for agent work.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Cover the Machines card, connection, device code, account join in Settings and first run, incoming request and confirmation, change and renewal, and the result on both sides. Preserve 1606's direct confirmation and 2089's ask and expiry paths. Use the existing access model. No grant, pairing protocol, credential, authorization, default access, migration or live account changes. Project sync and the separate personal assistant sharing feature are outside this change.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: Opening a machine and approving a device identify app access and its destination separately from agent work. The card offers one app connection action. A reverse app link is optional.
+- [ ] AC-02: The join choice and approval name the sender and destination, explain the work limit, management access, project and sign-in effects, and distinguish the device code. Granting work leaves reverse work unchanged.
+- [ ] AC-03: An ask gives no access. The receiving notice and confirmation identify the requested direction. A confirmed result names both machines, the returned level and renewal or end when known. A refused or unconfirmed change never announces success.
+- [ ] AC-04: A card with one active direction presents that grant as complete, in either orientation. The other direction is a separate optional choice. The folded summary identifies active grants and attributes expirations or stops to the right direction. Unavailable data never proves a direction is off.
+- [ ] AC-05: Both directions remain independently manageable. The active level is distinct from a draft. Stops, time limits, requests, extension, renewal failures and restrictions remain visible and actionable for the corresponding direction.
+- [ ] AC-06: Machine labels and translated explanations remain legible in the supported languages and at compact widths. The machine guide matches the screens.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Use the existing two grant records and app connection state. Separate app opening from work in the card header. Group current grants ahead of an optional unused direction, preserving the direct repair paths for access that ended. Preserve controls, focus, locks and confirmation dispatch. Share result text based on the workers reply. Exercise the real views in a headless fixture with invented machines, and check the changed branches with focused tests and the web build. Record before and after images and the action trace. Verify and close 2098.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+
+- None.
+
+### Defaulted
+
+- D-01 Describe direction specifically for agent work. An app or management session can exist independently.
+- D-02 Leave an intentional one-way result quiet. Keep a dated expiry, stopped access, a pending request or a refusal visible.
+- D-03 Use the current card as the comparison baseline and preserve the original screenshot as historical context.
+
 ### Open
-- none
+
+- None.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Show app and work permissions throughout the connection flow
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineRow.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machinesSettings.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machinesSettings.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machineDirections.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machineDirections.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineCardDirections.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineSetupAndRepair.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ConnectBothWays.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/IncomingWorkerSetup.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/IncomingWorkerSetup.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AccountJoinCard.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AccountJoinCard.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StudioFleetConnections.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StudioFleetConnections.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/fleetMachineParts.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machineAccessCopy.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/MachineAccessNotice.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/MachineAccessNotice.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceViews.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceViews.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/onboarding/SignInFirstStep.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/onboarding/SignInFirstStep.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/machines-card | Test: node node_modules/vite-plus/bin/vp test run --project unit MachinesSettings.test.tsx machineDirections.logic.test.ts IncomingWorkerSetup.test.tsx AccountJoinCard.test.tsx MachineAccessNotice.test.tsx SignInFirstStep.test.tsx ConnectDeviceViews.test.tsx
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Localize and document the separate permissions
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/machineAccess, repositories/anton-abyzov/specwithcode/docs/user/add-a-machine.md | Test: node node_modules/vite-plus/bin/vp test run --project unit apps/web/src/i18n
+
