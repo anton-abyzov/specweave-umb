@@ -27,9 +27,11 @@ Use the existing provisioned m4 verification copy under the default checks gate,
 - Other PRs keep overlapping work unless the current patches establish disjoint edits. Report residual errors outside this scope. #2177 retains the four Live Agent hits. #568 rewrites the Model Tracks auto-review label with the remaining hint. Hold that production hunk. The separate Model Tracks badge test still verifies its exact hint. Increment 2095 explicitly covers test and fixture lint through #2185. Confirm separate ownership for the remaining groups.
 
 ### Open
-- The patch removes 61 of the 62 assigned errors. Keep AC-02 open for the remaining auto-review label conflict with #568. Independent review is pending.
-- At `1cb4351bd00fad038aa42f52ead2f193e39846a2`, full web lint returned 863 errors, 1,334 warnings, exit 1. The separate audit returned 5 errors. None came from a changed file. Typecheck, web build, 55 focused tests, 2,395 settings and tour tests passed. [Draft PR #2187](https://github.com/anton-abyzov/persi/pull/2187) remains unmerged.
+- The patch removes 61 of the 62 assigned errors. Keep AC-02 open for the remaining auto-review label conflict with #568. The first review requested changes on `ea2972015`. The integrated patch addresses its five findings. Review of the final head is pending.
+- At `1cb4351bd00fad038aa42f52ead2f193e39846a2`, full web lint returned 863 errors, 1,334 warnings, exit 1. The separate audit returned 5 errors. None came from a changed file. Typecheck, web build, 55 focused tests, 2,395 settings and tour tests passed. [PR #2187](https://github.com/anton-abyzov/persi/pull/2187) remains unmerged.
 - Main after #2177 at `8a4f48067332d482d1a09fcb54e8e9b14374671c` measured 920 errors in 193 files and 1,333 warnings. The 62 remaining audited errors include the 61 fixed on this branch. The four Live Agent errors are gone on that main snapshot.
+
+- [PR #2187](https://github.com/anton-abyzov/persi/pull/2187) at `8773b793accff930c89467f5960b8e5c67584bdc` includes main through `8a4f48067332d482d1a09fcb54e8e9b14374671c`. Web lint measured 859 errors with 1,333 warnings, exit 1. All 61 removed errors came from the audit and no diagnostics were added. All 25 patch paths have zero errors. The audit still has one error on the #568 line. All 56 focused and 2,408 settings and guided tour tests passed, along with web typecheck, build and headless controls. The masked account test distinguishes visible and assistive text from a pre-existing subscription data attribute. See the [integration report](reports/integration.md) on m4.
 
 ## Tasks
 
@@ -54,3 +56,6 @@ Use the existing provisioned m4 verification copy under the default checks gate,
 
 ### T-07 Measure merged main and identify owners for remaining errors
 - AC: AC-03 | Files: .specweave/increments/2094-web-lint-errors/reports/remaining-web-lint.md | Test: node node_modules/vite-plus/bin/vp lint --report-unused-disable-directives --threads 2 apps/web --format=json
+
+### T-08 Preserve accessible account hints and separate enabled actions from disabled hints
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/QuotaAlertBanner.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/QuotaAlertBanner.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectOverrides.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ProjectOverrides.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AppearanceSettingsPanel.tsx, .specweave/increments/2094-web-lint-errors/reports/integration.md | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/usage/alerts/QuotaAlertBanner.test.tsx apps/web/src/components/settings/ProjectOverrides.test.tsx
