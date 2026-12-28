@@ -37,8 +37,8 @@ Out:
 - [ ] AC-04: Signed out of Connect, without settings write access, and with the machine offline each show their own sentence, and the buttons are disabled only in those cases, while the preview is loading, or when the selection is empty or has a name conflict.
 - [ ] AC-05: **Share with a person** opens a form titled so, with access preset to **Allow copies**, that sends `channel: "private-link"`, `permission: "copy"`. The form states that anyone with the link and passcode can open it and that sending to a named Persi account is not available yet. The receipt lists the recipient's steps (Open in Persi, or Receive from a link).
 - [ ] AC-06: Each Problem 6 defect that reproduces in the fixture is fixed: disabled labels are not selectable; leaving out the last page offers **Restore selection**; Include and Leave out work after a failed preview; the Excluded list keeps the state the person chose; an interrupted Create link shows a message; the footer keeps the four actions in one group with the hint below.
-- [ ] AC-07: `apps/web/tests/share-dialog/verify.mjs` drives the real dialog headless with real clicks through AC-01 to AC-06, fails on the `origin/main` components, passes on the branch, and writes before and after screenshots. `docs/operations/checks.md` lists it.
-- [ ] AC-08: `docs/user/sharing.md` describes the new behaviour; every new phrase is in the eight catalogs and no stale phrase remains; the web typecheck, the web build and the touched test files pass.
+- [x] AC-07: `apps/web/tests/share-dialog/verify.mjs` drives the real dialog headless with real clicks through AC-01 to AC-06, fails on the `origin/main` components, passes on the branch, and writes before and after screenshots. `docs/operations/checks.md` lists it.
+- [x] AC-08: `docs/user/sharing.md` describes the new behaviour; every new phrase is in the eight catalogs and no stale phrase remains; the web typecheck, the web build and the touched test files pass.
 
 ## Approach
 

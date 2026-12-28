@@ -15,3 +15,7 @@
 {"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T01:32:25.489Z","note":"review by gemini-4-neon (google) at 3ac435204115: ship · reports/reviews/review-gemini-4-neon-3.md"}
 {"t":"T-06","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T01:33:03.127Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-06","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T01:33:03.129Z","evidence":"PR merged as 75abf7f8e; CI 33 checks green on 3ac435204; review round 3 ship on that head; fixture 10 scenes; 667 tests; tsc 0\nHEAD 0c79cd1f03","link":"https://github.com/anton-abyzov/persi/pull/2144","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T02:14:42.621Z","note":"review by gemini-4-neon (google) at 3ac435204115: ship · reports/reviews/review-gemini-4-neon-4.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T03:25:34.859Z","note":"review by gemini-4-neon (google) at 3ac435204115: ship · reports/reviews/review-gemini-4-neon-4.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T03:25:35.869Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T03:25:35.871Z","status":"completed","model":"claude-fable-5-2[1m]"}
