@@ -76,3 +76,6 @@ Use the existing two grant records and app connection state. Separate app openin
 
 ### T-11 Invalidate a typed code immediately when the waiting devices change
 - AC: AC-01, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceViews.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceViews.test.tsx, .specweave/increments/2098-machine-access-direction/reports | Test: node node_modules/vite-plus/bin/vp test run ConnectDeviceViews.test.tsx ConnectDeviceHosts.test.tsx ConnectDevicesSection.test.tsx
+
+### T-12 Keep an Allow error visible through a refresh of who can work here
+- AC: AC-03, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AccountJoinCard.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/AccountJoinCard.test.tsx, .specweave/increments/2098-machine-access-direction/reports | Test: node node_modules/vite-plus/bin/vp test run AccountJoinCard.test.tsx IncomingWorkerSetup.test.tsx
