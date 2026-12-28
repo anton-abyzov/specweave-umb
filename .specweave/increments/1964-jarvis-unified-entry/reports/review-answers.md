@@ -57,3 +57,10 @@ Test for the first two: "1964: answers who it is on this Mac with mixed closing 
 2. Done: finding 1 is increment [2100](../../2100-jarvis2-local-answers/spec.md), planned, and 1964's scope now names Jarvis 2 as out.
 3. The dialog images of finding 4.
 4. `specweave verify 1964` on the merged revision, then a new independent review.
+
+## Status, December 28, 2026 (after the merge)
+
+1. Done. Persi #2198 merged as `4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1`. Two independent rounds by Gemini 4 Neon: `f80cbcd4f` ship with 2 medium and 2 low; `74a57e1c8` ship with 0 medium and 2 low. All 16 PR checks passed on `74a57e1c8`, and the full Checks run 52411416248 passed on the merge commit. Left as follow-ups: a sentence finished in three parts can still be answered on this Mac after its first part was spoken for, and four tests are not written (round 2 report in this folder).
+2. Done, as above.
+3. Not in this repository. Five headless captures (a to e) exist on m3 at `/Users/antonabyzov/.specwithcode/m3/evidence/1964-dialog-2026-12-28/`, taken from the server bundled in Persi 1.3.49. This thread may not move files off m3, and M5, which may, is unreachable. Limits: opened from the project composer glyph, not File > Ask Persi in Project; no model reply in the project thread; driven by the worker's own `capture.mjs`.
+4. `specweave verify 1964` passed on app `4d1c746ea` (receipt `verify.json` in this folder, CI proof for both app commands). The new independent review is the closure review that follows this note.
