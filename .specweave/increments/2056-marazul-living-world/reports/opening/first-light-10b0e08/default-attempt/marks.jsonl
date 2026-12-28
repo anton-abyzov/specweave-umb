@@ -1,0 +1,12 @@
+{"type":"phase","key":"tb:entry"}
+{"type":"phase","key":"tb:webgpu"}
+{"type":"init","step":"render"}
+{"type":"init","step":"net"}
+{"type":"init","step":"input"}
+{"type":"init","step":"world"}
+{"type":"phase","key":"tb:init:render"}
+{"type":"phase","key":"tb:init:net"}
+{"type":"phase","key":"tb:init:input"}
+{"type":"phase","key":"tb:init:world"}
+{"type":"phase","key":"tb:world:streets"}
+{"type":"phase","key":"tb:world:props"}

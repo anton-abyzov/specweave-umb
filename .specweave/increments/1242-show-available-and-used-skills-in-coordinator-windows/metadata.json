@@ -1,15 +1,17 @@
 {
   "id": "1242-show-available-and-used-skills-in-coordinator-windows",
   "uuid": "d6848b40-4b5c-448d-91a4-292b7e95d6da",
-  "status": "backlog",
+  "status": "abandoned",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-05T22:54:02.131Z",
-  "updated": "2026-12-01T17:11:43.015Z",
-  "lastActivity": "2026-12-01T17:11:43.015Z",
+  "updated": "2026-12-04T17:25:56.889Z",
+  "lastActivity": "2026-12-04T17:25:56.889Z",
   "title": "Show available and used skills in coordinator windows",
   "project": "specweave",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "abandonedReason": "Superseded by completed 1208 and 1540 (Clearer skills management in Settings and composer popover)",
+  "abandonedAt": "2026-12-04T17:25:56.889Z"
 }

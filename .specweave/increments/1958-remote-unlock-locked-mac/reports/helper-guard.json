@@ -1,0 +1,9 @@
+{
+  "gate": 3,
+  "lockScreen": false,
+  "lockClicks": false,
+  "denial": "not_lock_screen",
+  "stderr_bytes": 0,
+  "marker_found": false,
+  "exit": 0
+}

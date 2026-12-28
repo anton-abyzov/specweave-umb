@@ -1,0 +1,46 @@
+apps/web/src/components/settings/OtherAccountJoinFold.test.tsx	Another account, or no Connect	starts closed with its one line and a Show control, and keeps what is inside mounted	1	delete	copy-style	Asserts the exact summary string and closed default; no behaviour a user depends on	
+apps/web/src/components/settings/OtherAccountJoinFold.test.tsx	Another account, or no Connect	opens with Show and folds again with Hide	1	delete	trivial	Toggles a native details element and checks Show/Hide label	
+apps/web/src/components/settings/OtherAccountJoinFold.test.tsx	Another account, or no Connect	stays open after its reason ends, so the page does not jump	1	delete	copy-style	Page-jump polish: fold stays open after its reason ends	
+apps/web/src/components/settings/OtherAccountJoinFold.test.tsx	Another account, or no Connect	does not scroll when it opens for a typed line or an open dialog	1	delete	copy-style	Scroll polish; asserts a mock was not called	
+apps/web/src/components/settings/PairPhone.logic.test.ts	describePhoneNetworkHint	points a same Wi-Fi pairing to SpecWithCode Connect for reaching it from anywhere	1	delete	copy-style	Asserts hint wording	
+apps/web/src/components/settings/PhoneConnect.logic.test.ts	phoneCardSteps	is always three steps: this machine, the app, the sign-in on the phone	1	delete	type-redundant	The return type is a three-tuple	
+apps/web/src/components/settings/PhoneConnect.logic.test.ts	phoneCardSteps	starts with the sign-in while signed out, and keeps the store code for later	1	delete	copy-style	Asserts exact step titles and bodies	
+apps/web/src/components/settings/PhoneConnect.logic.test.ts	phoneCardSteps	asks to turn Connect on once signed in, naming the account	1	delete	copy-style	Asserts exact step wording	
+apps/web/src/components/settings/PhoneConnect.logic.test.ts	phoneCardSteps	names the machine and the account once it is on, and shows the store code	1	delete	copy-style	Asserts exact step wording and store code flags	
+apps/web/src/components/settings/PhoneConnect.logic.test.ts	phoneCardSteps	leaves the account out when this window does not know it	1	delete	copy-style	Asserts wording variants	
+apps/web/src/components/settings/PhoneConnect.logic.test.ts	phoneCardSteps	says so while checking and when the check fails	1	delete	copy-style	Asserts wording of loading and failed steps	
+apps/web/src/components/settings/PhoneConnect.logic.test.ts	phoneCardSteps	says phone and both stores, never one kind of phone alone	1	delete	copy-style	Greps rendered copy for words	
+apps/web/src/components/settings/PhoneConnectSettings.test.tsx	Your phone	is one card of three steps with Sign in as its only button while signed out	1	delete	mock-mirror	Asserts the card state and that signIn mock was called when pressed; the gate cases are kept	
+apps/web/src/components/settings/PhoneConnectSettings.test.tsx	Your phone	offers Turn on once signed in	1	delete	mock-mirror	Press calls the turnOn mock the test passed in; copy assertion	
+apps/web/src/components/settings/PhoneConnectSettings.test.tsx	Your phone	waits for the phone with the store code and no primary button once Connect is on	1	delete	copy-style	Asserts step text, store code size and button list	
+apps/web/src/components/settings/PhoneConnectSettings.test.tsx	Your phone	drops the highlight after Not now and keeps the steps left and the code	1	delete	copy-style	Asserts card class state and absent text	
+apps/web/src/components/settings/PhoneConnectSettings.test.tsx	Your phone	is only the list of phones once every step is done	1	delete	copy-style	Asserts section title and hidden steps	
+apps/web/src/components/settings/PhoneConnectSettings.test.tsx	Your phone	offers Try again, and nothing else, when the link cannot be read	1	delete	mock-mirror	Press calls the retry mock the test passed in	
+apps/web/src/components/settings/PhoneConnectSettings.test.tsx	Your phone	draws the pairing row last and quiet, never as the only way	1	delete	copy-style	Asserts button order	
+apps/web/src/components/settings/PhoneConnectSettings.test.tsx	Your phone	reads its own setup when the page hands none in	1	delete	trivial	Pass-through of a mocked setup hook	
+apps/web/src/components/settings/PhoneDevices.logic.test.ts	lastSeenLabel	names recent activity in plain units	1	delete	copy-style	Asserts relative-time wording	
+apps/web/src/components/settings/PhoneDevices.logic.test.ts	lastSeenLabel	shows a date for older activity and survives bad input	1	delete	copy-style	Asserts relative-time wording and fallback	
+apps/web/src/components/settings/PhoneDevices.logic.test.ts	phoneDetail	pairs the model with when it was last seen	1	delete	copy-style	Asserts a joined detail string	
+apps/web/src/components/settings/PhoneDevices.logic.test.ts	phoneDetail	says when the app did not report a model	1	delete	copy-style	Asserts a detail string	
+apps/web/src/components/settings/PhoneDevices.logic.test.ts	sortPhones	lists the current phone first, then the most recently seen	1	delete	copy-style	Display order of a phone list	
+apps/web/src/components/settings/PhoneDevices.logic.test.ts	phone identity	names a phone by its model when it can only report iPhone	1	delete	copy-style	Asserts display naming	
+apps/web/src/components/settings/PhoneDevices.logic.test.ts	phone identity	keeps a chosen name and shows the model beside it	1	delete	copy-style	Asserts display naming	
+apps/web/src/components/settings/PhoneDevices.logic.test.ts	phone identity	says when an older entry has no exact model yet	1	delete	copy-style	Asserts display naming	
+apps/web/src/components/settings/PhoneDevices.logic.test.ts	phone identity	marks a dev build	1	delete	copy-style	Asserts a label suffix	
+apps/web/src/components/settings/PhoneDevices.logic.test.ts	copy	says what removing does and how to undo it	1	delete	copy-style	Asserts dialog wording	
+apps/web/src/components/settings/PhoneDevices.logic.test.ts	copy	confirms the removal, or that the phone was already gone	1	delete	copy-style	Asserts toast titles	
+apps/web/src/components/settings/PhoneSetupDialog.test.tsx		opens straight at the pairing steps, with no screen about Connect first	1	delete	copy-style	Asserts dialog text and button list	
+apps/web/src/components/settings/PhoneSetupDialog.test.tsx		says phone, never one kind of phone, a browser's name or tailnet	1	delete	copy-style	Greps rendered copy for banned words	
+apps/web/src/components/settings/PhoneSetupDialog.test.tsx		names what to turn on and offers the button that does it	1	delete	mock-mirror	Asserts copy and that two mocks were called when pressed	
+apps/web/src/components/settings/PhoneSetupDialog.test.tsx		shows where the switches are when it cannot turn one on itself	1	delete	copy-style	Asserts a button label	
+apps/web/src/components/settings/PhoneSetupDialog.test.tsx		says where to go in a window that has no such switches	1	delete	copy-style	Asserts copy	
+apps/web/src/components/settings/PhoneSetupDialog.test.tsx		shows the code to scan once one is made, and offers its link	1	delete	mock-mirror	Asserts copy and that the copy mock was called	
+apps/web/src/components/settings/PhoneSetupDialog.test.tsx		asks for a new code when the old one ran out or the address changed	1	delete	copy-style	Asserts wording; the expiry state itself is tested in PairPhone.logic	
+apps/web/src/components/settings/ProjectDefaultsSettings.test.tsx	web workspace default presentation	lists the projects that have Use worktrees on when projects differ	1	delete	copy-style	Asserts a summary sentence listing project names	
+apps/web/src/components/settings/ProjectDefaultsSettings.test.tsx	web workspace default presentation	puts every new-thread override on the Project page	1	delete	copy-style	Asserts which section titles are present	
+apps/web/src/components/settings/ProjectDefaultsSettings.test.tsx	web workspace default presentation	points a category page to the Project page while a project is picked	1	delete	copy-style	Asserts section titles on a category page	
+apps/web/src/components/settings/ProjectDefaultsSettings.test.tsx	Use worktrees recommendation	says nothing before the folder is checked	1	delete	copy-style	Asserts absence of a hint string	
+apps/web/src/components/settings/ProjectDefaultsSettings.test.tsx	default model options	names no missing options for a model the provider has not listed	1	delete	copy-style	Asserts absence of a display line	
+apps/web/src/components/settings/ProjectFaviconPickerDialog.test.tsx	ProjectFaviconPickerDialog	selects an image from the native file picker	1	delete	mock-mirror	Asserts onSelect gets the path the test's own onPickExternal mock returned	
+apps/web/src/components/settings/ProjectFaviconPickerDialog.test.tsx	ProjectFaviconPickerDialog	keeps the dialog open when the native picker fails	1	delete	copy-style	Asserts toast wording and mocks not called on a failed picker	
+apps/web/src/components/settings/PercySharedSetting.test.tsx	PercySharedSetting	lists each machine's state in plain words, the routine runner and when each machine was last checked	1	trim	copy-style	Drop the states label map, the Runs shared routines, Last checked, (this machine) and Memory in step text assertions; keep the turn-on flow and set calls	

@@ -1,0 +1,86 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <app worktree>
+
+ ❯ apps/web/src/components/screenShare/screenShareClient.test.ts (26 tests | 1 failed) 248ms
+   ❯ lock-screen requests over the sealed viewer channel (6)
+     × reports connection loss if an established socket refuses the request 10ms
+ ❯ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts (8 tests | 2 failed) 53ms
+   ❯ lock-screen negotiation and input (7)
+     × clears cancelled progress on either control exit without shortening the retry delay 2ms
+   × keeps login input outside the remote keyboard area and clears the field on submit and loss of control 45ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/src/components/screenShare/screenShareClient.test.ts > lock-screen requests over the sealed viewer channel > reports connection loss if an established socket refuses the request
+AssertionError: expected { kind: 'ended', …(1) } to deeply equal { kind: 'ended', …(1) }
+
+- Expected
++ Received
+
+  {
+    "end": {
+-     "kind": "connection_lost",
++     "kind": "handshake",
+    },
+    "kind": "ended",
+  }
+
+ ❯ apps/web/src/components/screenShare/screenShareClient.test.ts:846:35
+    844|     expect(r.state.closed).toBe(true);
+    845|     expect(r.state.ticks).toBeNull();
+    846|     expect(r.session.model.phase).toEqual({ kind: "ended", end: { kind…
+       |                                   ^
+    847|   });
+    848|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > lock-screen negotiation and input > clears cancelled progress on either control exit without shortening the retry delay
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts:207:37
+    205|       const stopped = step(sent, exit).model;
+    206|       expect(stopped.control.mode).toBe("viewing");
+    207|       expect(stopped.unlockPending).toBe(false);
+       |                                     ^
+    208|       const resumed = control(stopped);
+    209|       expect(screenViewerLockWords(resumed, now)?.status).toBe("Wait a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > keeps login input outside the remote keyboard area and clears the field on submit and loss of control
+AssertionError: expected <p role="alert" …(1)></p> to be null
+
+- Expected:
+null
+
++ Received:
+<p
+  class="mt-1 text-xs text-error-foreground"
+  role="alert"
+>
+  Enter a password.
+</p>
+
+ ❯ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts:332:50
+    330|     render(viewing);
+    331|     render(controlling);
+    332|     expect(host.querySelector('[role="alert"]')).toBeNull();
+       |                                                  ^
+    333|     expect(host.querySelector("input")?.getAttribute("aria-invalid")).…
+    334|     render(controlling, false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  3 failed | 42 passed (45)
+   Start at  01:03:15
+   Duration  1.48s (import 40%, tests 27%, transform 21%, environment 11%, setup 1%)

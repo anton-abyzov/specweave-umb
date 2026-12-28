@@ -1,0 +1,1 @@
+apps/web/src/components/pullRequest/pullRequestList.logic.test.ts	remembered pull request list controls	keeps an explicit recency sort	1	delete	duplicate	Same stored-sort branch as the default-omit test; preferences persist to localStorage.	omits the default sort from storage

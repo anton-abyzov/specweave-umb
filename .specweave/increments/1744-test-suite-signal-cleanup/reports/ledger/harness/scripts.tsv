@@ -1,0 +1,93 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+scripts/perf/trace-rates.py		*	1	delete	proof-harness	One-off verifier (PR lookups start half as many git processes, 2026-12-02); no workflow, package script or documented command runs it	
+scripts/studio-copilot/probe.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-folder-transfer/fingerprint.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.61, 2026-10-20); no workflow, package script or documented command runs it	
+scripts/studio-folder-transfer/m3-live-check.md		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.61, 2026-10-20); no workflow, package script or documented command runs it	
+scripts/studio-folder-transfer/ministorm-verify.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.69, 2026-10-22); no workflow, package script or documented command runs it	
+scripts/studio-folder-transfer/remote-fixture.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.69, 2026-10-22); no workflow, package script or documented command runs it	
+scripts/studio-limit-handoff/verify.mjs		*	1	delete	proof-harness	Headless run failed December 9, 2026 with a server transport error; no workflow runs it	
+scripts/studio-logical-projects/check.mjs		*	1	delete	proof-harness	Needs @vitest/coverage-v8, not in the lockfile; failed December 9, 2026; no workflow runs it	
+scripts/studio-logical-projects/link-existing.mjs		*	1	delete	proof-harness	Headless run failed December 9, 2026 on a covered dialog click; no workflow runs it	
+scripts/studio-logical-projects/link-launch-agent.mjs		*	1	delete	proof-harness	Helper of the deleted logical-project and limit-handoff verifiers	
+scripts/studio-logical-projects/two-orchestrators.mjs		*	1	delete	proof-harness	Headless run failed December 9, 2026 (projectLink.prepare needs_update); no workflow runs it	
+scripts/studio-logical-projects/verify.mjs		*	1	delete	proof-harness	Headless run failed December 9, 2026 waiting for a stale locator; no workflow runs it	
+scripts/studio-projects/coordinator-quality.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.8, 2026-10-13); no workflow, package script or documented command runs it	
+scripts/studio-projects/coordinator-quality.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.8, 2026-10-13); no workflow, package script or documented command runs it	
+scripts/studio-projects/first-feature.mjs		*	1	delete	proof-harness	One-off verifier (1398: first feature end to end with the fake agent, 2026-11-18); no workflow, package script or documented command runs it	
+scripts/studio-projects/first-feature.test.mjs		*	1	delete	proof-harness	One-off verifier (1398: first feature end to end with the fake agent, 2026-11-18); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-acceptance.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-acceptance.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-approval-review.md		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-approval.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-approval.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-canonical-output.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-completion.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-initial-publication.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-read-output.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-readonly-wait.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-rpc.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-tool-detail.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-tool-detail.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-wire/native-completion-cohort.jsonl		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-wire/native-completion-wire.jsonl		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-wire/native-initial-publication.jsonl		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-wire/native-read-output.jsonl		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/native-wire/native-readonly-wait.jsonl		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-projects/specweave-on-demand.mjs		*	1	delete	proof-harness	One-off verifier (1396: end-to-end SpecWeave on demand test, docs and changelog, 2026-11-18); no workflow, package script or documented command runs it	
+scripts/studio-projects/specweave-on-demand.test.mjs		*	1	delete	proof-harness	One-off verifier (1396: end-to-end SpecWeave on demand test, docs and changelog, 2026-11-18); no workflow, package script or documented command runs it	
+scripts/studio-provision/.gitignore		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.64, 2026-10-20); no workflow, package script or documented command runs it	
+scripts/studio-provision/bundle.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.64, 2026-10-20); no workflow, package script or documented command runs it	
+scripts/studio-provision/entry.ts		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.64, 2026-10-20); no workflow, package script or documented command runs it	
+scripts/studio-provision/vm-run.sh		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.64, 2026-10-20); no workflow, package script or documented command runs it	
+scripts/studio-updates/verify-result-ui.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.19, 2026-10-14); no workflow, package script or documented command runs it	
+scripts/studio-verify/activity-diffs-acceptance.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.107, 2026-10-28); no workflow, package script or documented command runs it	
+scripts/studio-verify/activity-diffs-acceptance.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.107, 2026-10-28); no workflow, package script or documented command runs it	
+scripts/studio-verify/activity-diffs-capture.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.80, 2026-10-25); no workflow, package script or documented command runs it	
+scripts/studio-verify/activity-diffs-capture.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.80, 2026-10-25); no workflow, package script or documented command runs it	
+scripts/studio-verify/activity-diffs-verify.sh		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.80, 2026-10-25); no workflow, package script or documented command runs it	
+scripts/studio-verify/aide-chat-separation.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.78, 2026-10-25); no workflow, package script or documented command runs it	
+scripts/studio-verify/approval-proof.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/approval-proof.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/claude-workflows.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/connections-folder-only-installed.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.86, 2026-10-25); no workflow, package script or documented command runs it	
+scripts/studio-verify/connections-folder-only.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.65, 2026-10-21); no workflow, package script or documented command runs it	
+scripts/studio-verify/connections-library.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.19, 2026-10-14); no workflow, package script or documented command runs it	
+scripts/studio-verify/coordinator-privacy.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.13, 2026-10-14); no workflow, package script or documented command runs it	
+scripts/studio-verify/coordinator-routing.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.8, 2026-10-13); no workflow, package script or documented command runs it	
+scripts/studio-verify/copilot-coordinator-native.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.13, 2026-10-14); no workflow, package script or documented command runs it	
+scripts/studio-verify/copilot-coordinator-native.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.13, 2026-10-14); no workflow, package script or documented command runs it	
+scripts/studio-verify/coverage-provider.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/coverage-provider.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/design-boards-slides.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.77, 2026-10-25); no workflow, package script or documented command runs it	
+scripts/studio-verify/dpop-proof.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/dpop-proof.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/durable-drafts-installed.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.87, 2026-10-26); no workflow, package script or documented command runs it	
+scripts/studio-verify/elevated-run-spike.sh		*	1	delete	proof-harness	One-off verifier (Run on a code block can ask for the administrator password with the Ma, 2026-11-21); no workflow, package script or documented command runs i	
+scripts/studio-verify/guided-tour.mjs		*	1	delete	proof-harness	One-off verifier (Guided tour of skills, machines, model tracks and settings, 2026-11-25); no workflow, package script or documented command runs it	
+scripts/studio-verify/headless-workflow.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/https-browser-diagnosis.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/lifecycle-controls.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/lifecycle-controls.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/managed-agents-workflows.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/muse-picker.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.19, 2026-10-14); no workflow, package script or documented command runs it	
+scripts/studio-verify/output-formatting.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.9, 2026-10-13); no workflow, package script or documented command runs it	
+scripts/studio-verify/outside-document.mjs		*	1	delete	proof-harness	One-off verifier (1320: reports stay in SpecWithCode, no provider artifact links, 2026-11-13); no workflow, package script or documented command runs it	
+scripts/studio-verify/plan-progress.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.35, 2026-10-16); no workflow, package script or documented command runs it	
+scripts/studio-verify/provider-usability.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.8, 2026-10-13); no workflow, package script or documented command runs it	
+scripts/studio-verify/question-cards.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.35, 2026-10-16); no workflow, package script or documented command runs it	
+scripts/studio-verify/resume-workflow.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/settings-design.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.76, 2026-10-24); no workflow, package script or documented command runs it	
+scripts/studio-verify/settings-presentation.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.19, 2026-10-14); no workflow, package script or documented command runs it	
+scripts/studio-verify/shell-code-run.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.45, 2026-10-18); no workflow, package script or documented command runs it	
+scripts/studio-verify/source-checks.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/status-page.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.35, 2026-10-16); no workflow, package script or documented command runs it	
+scripts/studio-verify/theme-contrast-scan.js		*	1	delete	proof-harness	Helper of theme-contrast.mjs, deleted with it; its headless run failed on a stale selector	
+scripts/studio-verify/theme-contrast.mjs		*	1	delete	proof-harness	Headless run failed December 9, 2026 on a stale selector (contrast-fixture); no workflow runs it, nobody noticed	
+scripts/studio-verify/thread-move.mjs		*	1	delete	proof-harness	Headless run failed December 9, 2026: button "Move to another project…" no longer exists; no workflow runs it	
+scripts/studio-verify/ui-acceptance.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/usage-limit-recovery.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-verify/workflow-candidate.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-workspaces/verify-installed.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-workspaces/verify-installed.test.mjs		*	1	delete	proof-harness	One-off verifier (SpecWithCode 1.0.5, 2026-10-12); no workflow, package script or documented command runs it	
+scripts/studio-workspaces/verify.mjs		*	1	delete	proof-harness	Headless run failed December 9, 2026: Default workspace combobox never appears; no workflow runs it	
+scripts/verify-handoff-mode/run.mjs		*	1	delete	proof-harness	Wrapper over vp test run src/handoff, which unit tests already run; one test timed out in the headless run	

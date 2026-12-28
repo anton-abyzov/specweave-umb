@@ -1,0 +1,18 @@
+{
+  "id": "2001-aeo-weekly-tracker",
+  "uuid": "125f1d40-316f-4426-a926-d3ab2c46ed5d",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-23T18:57:11.548Z",
+  "updated": "2026-12-23T19:30:54.834Z",
+  "lastActivity": "2026-12-23T19:30:54.834Z",
+  "title": "Weekly AEO tracker: what AI assistants say about Persi, SpecWeave and Verified Skill",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-23T19:30:54.832Z",
+  "approvedAt": "2026-12-23T19:30:54.834Z",
+  "previousIds": [
+    "1999-aeo-weekly-tracker"
+  ]
+}

@@ -1,0 +1,1 @@
+apps/web/src/lib/sendIdentity.test.ts	the ids of a send	keeps a bounded number of unanswered sends	1	delete	trivial	eviction of the oldest entry in a small map; no user-visible effect	sendIdentity.test.ts > the ids of a send > stay the same when a send that got no answer is pressed again 1

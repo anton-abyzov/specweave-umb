@@ -1,0 +1,12 @@
+{
+  "id": "1634-form-1515-followups",
+  "uuid": "8aeed56b-aeca-4507-8f14-e88b7f313845",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P2",
+  "created": "2026-12-04T17:41:18.850Z",
+  "updated": "2026-12-04T17:41:18.850Z",
+  "lastActivity": "2026-12-04T17:41:18.850Z",
+  "title": "Form artifact cross-platform proof moved out of 1515",
+  "project": "specweave-umb"
+}

@@ -1,15 +1,17 @@
 {
   "id": "1273-iphone-model-control-off-the-composer-and-artifacts-in-the-side-menu",
   "uuid": "91924b07-b25c-465b-8cad-6e760e19d8cd",
-  "status": "backlog",
+  "status": "abandoned",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-10T20:03:23.004Z",
-  "updated": "2026-12-01T17:13:16.274Z",
-  "lastActivity": "2026-12-01T17:13:16.274Z",
+  "updated": "2026-12-04T17:25:59.676Z",
+  "lastActivity": "2026-12-04T17:25:59.676Z",
   "title": "iPhone model control off the composer and Artifacts in the side menu",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "abandonedReason": "Pre-tracks Nov 10 iPhone composer mockup superseded by model-tracks and calm model picker redesigns (mockups preserved on disk)",
+  "abandonedAt": "2026-12-04T17:25:59.676Z"
 }

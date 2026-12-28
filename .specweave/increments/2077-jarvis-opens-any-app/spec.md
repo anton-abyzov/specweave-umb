@@ -1,0 +1,60 @@
+# Jarvis opens any installed app
+
+## Problem
+
+On December 27, 2026, at 12:43 PM EST, Anton asked Persi Jarvis by voice to find and open an app that is installed. Jarvis refused, and did not use Spotlight either.
+
+The timing log of the installed app (1.3.44) holds 13 spoken requests from 12:42 to 12:44 PM EST. Four of them found an app by its exact name and were then refused with `denied_app`. One looked up a name no app has. One opened a web page. The rest ended with talk or were replaced.
+
+So the search worked. A fixed safety rule refused to open Persi, any terminal, System Settings and password apps. The planner text also said "never use Spotlight", so Jarvis answered that it can't. The log does not keep spoken words, so which of those apps Anton named is not proven. Persi is the most likely one.
+
+The Chrome extension was not the cause: Persi never opens the extension's popup page as a tab.
+
+## Scope
+
+In: on a Mac, Jarvis finds and opens every installed app the way Spotlight does, protected apps included; requests that name Spotlight or Launchpad; app names the index missed.
+
+Out: clicking or typing in a protected app (still refused); what Jarvis may look at (unchanged: never Persi, System Settings or a password app, while a terminal can be seen by a later request); Windows (unchanged); Jarvis settings and model choice.
+
+## Acceptance Criteria
+
+- [ ] AC-01: "Open Persi", "open Terminal", "open System Settings" and "open Passwords" bring that app to the front on a Mac. The launch takes no picture, and the request ends there.
+- [ ] AC-02: Clicking and typing in a protected app are still refused. A planner line alone never opens one: the person's own words must name the app, and must not refuse it. In a longer request it opens only as the last step.
+- [ ] AC-03: "Search Spotlight for X and open it", "use Spotlight to open X" and "open X from Launchpad" open X. "Open Spotlight" opens the search field.
+- [ ] AC-04: With the real app list of a Mac, "Persi", "Percy", "Keychain Access", "Launchpad" and "Codex" each resolve to the right app.
+- [ ] AC-05: The planner writes an `open` line for a request that names Spotlight, on GPT-6.1 Terra and GPT-6.2 Sol, and does not answer that it can't.
+- [ ] AC-06: In the installed app on M5, one protected app and one ordinary app open, and "open Spotlight" shows the search field.
+
+## Approach
+
+A protected app may open only as a launch bound to its bundle id (`facts` with `openBundle`, then `act open`). This path takes no picture and ends the request. The helper itself confirms that the app is in front, so the desktop never has to look at it. The system's own password prompt (`com.apple.SecurityAgent`) never opens. TypeScript and Swift keep the same rule.
+
+The app index already used Spotlight's data. It now also covers `/System/Library/CoreServices/Applications`, skips helper apps inside other apps, and has aliases for how "Persi" is heard.
+
+Risk: a request can now bring a terminal or a password app forward. It changes nothing in that app, and the person could do the same with Spotlight.
+
+## Decisions
+
+### Asked
+- none
+
+### Defaulted (change any before sw-do)
+- D-01 Which protected apps may open → all of them, password apps included, because Spotlight opens them too and nothing is read or typed there (reversible).
+- D-02 A request with two apps, one protected → Jarvis asks for one app at a time.
+- D-04 Text on the screen could make the model write an `open` line → a protected app opens only when the person's own words name it. Found in review.
+- D-03 Windows → unchanged, because this report is about a Mac.
+
+### Open
+- none
+
+## Tasks
+
+### T-01 Open protected apps by themselves
+- AC: AC-01, AC-02 | Files: [packages/shared/src/liveAgent/safetyRules.ts, packages/shared/src/liveAgent/progress.ts, apps/desktop/src/liveAgent/liveAgentLoop.ts, apps/desktop/src/liveAgent/liveAgentOpen.ts, native/live-control/LiveAgent.swift, native/live-control/LiveCapture.swift, native/live-control/LiveInput.swift] | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/liveAgent/liveAgent.test.ts
+
+### T-02 Understand Spotlight and Launchpad requests
+- AC: AC-03, AC-04, AC-05 | Files: [packages/shared/src/liveAgent/openRequests.ts, packages/shared/src/liveAgent/instantCommands.ts, packages/shared/src/liveAgent/appNames.ts, apps/server/src/liveAgent/LiveAgentModels.ts] | Test: node node_modules/vite-plus/bin/vp test run packages/shared/src/liveAgent/openApps.test.ts
+
+### T-03 Check it in the installed app
+- AC: AC-06 | Files: [.specweave/increments/2077-jarvis-opens-any-app/reports/] | Test: live check on M5 in a screen slot from the coordinator
+- Depends: T-01, T-02

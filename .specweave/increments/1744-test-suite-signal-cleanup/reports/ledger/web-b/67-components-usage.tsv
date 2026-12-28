@@ -1,0 +1,3 @@
+apps/web/src/components/usage/usageScope.test.ts	drivers	labels drivers Cost knows with Cost's names	1	delete	copy-style	Display label mapping; no branch worth guarding	
+apps/web/src/components/usage/usageScope.test.ts	drivers	sorts Cost's providers first	1	delete	copy-style	Display ordering of provider list	
+apps/web/src/components/usage/usageScope.test.ts	notAppliedNotes	names model search on Limits and Machines	1	delete	copy-style	Wording of a notice; same branch family as the project-note test	notAppliedNotes > names a project filter Cost cannot apply, with the reason

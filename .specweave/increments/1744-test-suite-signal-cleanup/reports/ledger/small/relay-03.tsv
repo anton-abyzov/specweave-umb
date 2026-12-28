@@ -1,0 +1,3 @@
+infra/relay/src/clientConfig.test.ts	reconcileEnvFile	recognises every assignment form parseEnv accepts	1	delete	exotic-edge	Odd export/space forms of dev env file; same replace branch as the duplicate-collapse case	collapses duplicate assignments to one, since parseEnv lets the last win
+infra/relay/src/clientConfig.test.ts	reconcileEnvFile	keeps later lines when a quoted value never closes	1	delete	exotic-edge	Malformed unclosed quote in a local dev env file; rare input, harmless result	replaces a quoted multi-line value whole
+infra/relay/src/deploymentConfig.test.ts	relayPublicDomainForStage	reports the stage and derived DNS label when the label is too long	1	trim	copy-style	Drop the exact error.message string assertion; keep the toMatchObject fields	-

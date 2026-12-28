@@ -1,0 +1,7 @@
+ok  prefetch covers 52 models across 14 drivable cars
+ok  primed motion uses the original asset buffer without a second read
+ok  shared WebP uses one decode. Distinct UVs, colour spaces and mutable URLs stay independent
+ok  before title 26 unique car files, deferred 26 with serial fallback
+ok  decode records completion and errors without query or embedded content
+ok  both tyre ribs fit the original near wheel and share the rotating part
+ok  all 36 prop groups switch on the first frame of a cut and recover after a free-camera capture

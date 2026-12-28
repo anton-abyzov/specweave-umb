@@ -1,0 +1,5 @@
+heist old exit 0
+heist new exit 0
+story old exit 0
+story new exit 0
+story current exit 1

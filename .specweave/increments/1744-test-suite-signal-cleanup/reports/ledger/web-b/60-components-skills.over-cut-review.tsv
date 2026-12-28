@@ -1,0 +1,1 @@
+apps/web/src/components/skills/SkillsManagementSlot.test.tsx	skills management slot	sends installs and updates to the thread's folder when the page has one	1	delete	mock-mirror	Only checks cwd and threadId reach a mocked child; install destination is covered by SkillSearch and SkillUpdatePanel tests	

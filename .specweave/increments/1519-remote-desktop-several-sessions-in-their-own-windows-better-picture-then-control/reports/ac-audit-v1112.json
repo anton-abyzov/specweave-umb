@@ -1,0 +1,449 @@
+{
+ "audit": {
+  "1519 AC-32": {
+   "ac": "1519 AC-32",
+   "status": "shipped_untested",
+   "evidence": "D-17 is in spec.md:150 (Decisions), and AC-13/AC-30 carry the superseded notes at spec.md:66 and :89. Umbrella commit 31232a2edc (\"1519: D-17 (D-04 removed), keyboard and apps design, ACs 32-54\", November 30, 2026 11:18 -0500, branch remote-desktop-sessions-and-control, pushed to origin) comes before the first gate change in the app, c1c636001 \"Screen control: every key and click reaches the controlled Mac (#1097)\" (November 30, 2026 12:44 -0500). That PR touches native/screen-control/Gate.swift, GateTests.swift and main.swift. `git log v1.1.12 -- native/screen-control/Gate.swift` shows no earlier D-17 change: 1059e3a1c (#1095, 03:52) still ran D-04.",
+   "gap": "This is a process AC, and no test can cover it. The commit order is the proof. D-17 is recorded only on the increment branch, not yet on umbrella main."
+  },
+  "1519 AC-33": {
+   "ac": "1519 AC-33",
+   "status": "shipped_tested",
+   "evidence": "The decision is in native/screen-control/Gate.swift:64-69. screenBlock returns \"locked\" or nil, and secure input, prompts and browsers are never read. gateDecision (Gate.swift:102-120) blocks only on \"locked\". The real reader passes secureInput:false, promptWindows:[] at native/screen-control/main.swift:127-131. Tests in GateTests.swift: Chrome, Safari, Firefox and Arc block nothing, with and without secure input (:83-88); secure input alone (:89); a SecurityAgent prompt in front (:90-92); a Touch ID prompt (:93); an admin prompt from a real session dictionary (:117-119). Every legacy block value (\"secure_input\", \"system_prompt\", \"browser\") lets keyDown, buttonDown, gestureStep, drag and move through (:36, :141-147). End to end from screen facts through the gate to a key (:153-156). Text (:235-239). CI: .github/workflows/screen-control-macos.yml:24-36 runs `bash native/screen-control/test.sh` on macos-15 for PRs that touch native/screen-control/**. test.sh:8-10 builds the shipping helper and runs the gate tests. On the host side, ScreenControlHelper.ts:34-36 passes on only \"locked\" from a gate-2 helper, tested at ScreenControlHelper.test.ts:149-165 with a fake child process, which leaves the host mapping real.",
+   "gap": "That a CGEvent posted into a real password field, secure-input app or system prompt arrives needs a check on a real Mac (owner_proof). docs/studio/screen-sharing.md:386-389 lists it as not verified yet. The real screenFacts() (main.swift:127-131) is not unit-tested, and the CI workflow has a paths filter, so it runs only when native/screen-control or the helper script changes."
+  },
+  "1519 AC-34": {
+   "ac": "1519 AC-34",
+   "status": "shipped_tested",
+   "evidence": "Gate.swift:64-67 allows input only on positive evidence: sessionReadable, screenLocked == false, onConsole, loginDone, and a readable front app that is neither loginwindow nor a ScreenSaver (lockScreenApp, :51-53). Otherwise it returns \"locked\". screenFactsFrom (:32-45) reads a missing session as unreadable, a missing console or login-done key as false, and a lock key that is not a number as unknown. Tests in GateTests.swift: unreadable session (:109, :120 `read(nil)`); another user switched in (:110, :126 kCGSSessionOnConsoleKey 0, :125 key absent); login window in front with no prompt (:111-113); login window with a prompt over it (:97-99, :136-138, the transition with no lock key yet); unreadable front app (:100, :128); lock value not a number (:101, :124); still logging in (:102, :127); screen saver (:103-105, :129-131); lock key set as a number or a Boolean (:121-122). main.swift:127-131 reads the session last, so a lock that lands mid-read is seen. block() at main.swift:139-156 returns \"locked\" for a host with gate below 2.",
+   "gate": "",
+   "gap": "The decision logic is tested on stubbed facts and dictionaries. Whether CGSessionCopyCurrentDictionary and NSWorkspace give these values on a real lock, fast user switch or login window (main.swift:127-131) needs owner proof on a real Mac. Comments cite macOS 27 measurements, and no recorded run exists in this audit's scope. The AC says \"login window with no system prompt\". The code is stricter and counts the login window as locked with or without a prompt."
+  },
+  "1519 AC-35": {
+   "ac": "1519 AC-35",
+   "status": "superseded",
+   "evidence": "spec.md:97 marks AC-35 \"Superseded by D-17 (it was the keep-D-04 option)\". D-17 (spec.md:150) removed D-04. The code at v1.1.12 follows D-17 (Gate.swift:4-7, :64-69).",
+   "gap": ""
+  },
+  "1519 AC-36": {
+   "ac": "1519 AC-36",
+   "status": "shipped_tested",
+   "evidence": "In Gate.swift:102-120, keyDown, text, buttonDown, gestureStep and drag read the lock fresh and are refused on \"locked\". Plain moves are refused too. Only keyUp/buttonUp of something the helper holds and gestureEnd pass (:104-107). main.swift:483-553 routes every key, text, button, scroll, zoom and move through allows(). The push follow-up moves re-read the lock (main.swift:210), and so do chords (main.swift:637). Every named action is gated as a key press (main.swift:662-665: runAction calls gateDecision(.keyDown)) and the lock is re-read before a launch or activate (:680, :695, :697). The app list is withheld while locked (:735). The `release` command (main.swift:598-610) is not gated. Tests in GateTests.swift: presses, drags, steps and moves blocked only when \"locked\" (:141-147); a key does not reach a locked Mac (:157-158); text (:235-239); held key and button let go, and gestures end, whatever the block, even when stale (:162-172); un-held key-ups dropped (:175-176); a \"Type text\" command cut by a lock (:260-298). Host side, screenShareSession.logic.ts:1272-1280 runs `release_keys` while locked and answers other actions ok:false, tested at screenShareActions.session.test.ts:94-111. Input is dropped while locked at screenShareSession.logic.ts:1237-1240, tested at screenShareControl.session.test.ts:386-396.",
+   "gap": "The helper's own action gating (runAction, main.swift:661-700) and postChord's per-key re-read have no executable test. test.sh:8 only compiles main.swift, and the host tests use a fake helper. The host's action path checks only session.showingLocked (screenShareSession.logic.ts:1278), not control.blocked === \"locked\" as the input path does (:1240). The helper still blocks, so this is a nit, not a hole."
+  },
+  "1519 AC-53": {
+   "ac": "1519 AC-53",
+   "status": "shipped_untested",
+   "evidence": "Docs match D-17: docs/studio/screen-sharing.md:153-157 (every key and click, browsers, password fields, secure input and system prompts included; only a lock stops input; older Macs say to update), :343-347 (the gate reads only the lock), :365-368 (passwords typed from the viewing device). The consent text \"It can type anywhere, password fields included.\" is in apps/desktop/src/screenShare/screenShareWindows.logic.ts:144. Viewer notes in apps/web/src/components/screenShare/screenViewer.logic.ts:1014-1024 word the old blocks as coming only from an older SpecWithCode, with \"Update SpecWithCode on {machine} to type anywhere\". They are tested at screenViewer.logic.test.ts:551-592. Code comments: Gate.swift:4-7, :24-26, :55-63; main.swift:12-15, :123-131; ScreenControlHelper.ts:34-46; screenControl.logic.ts:7-8; packages/contracts/src/screenShare.ts:569-576 (older machines only). A grep for D-04, browser-list and secure-input-block wording finds no leftover that describes current behaviour, and ScreenControlHelper.test.ts:149 asserts that no browser list is sent.",
+   "gap": "No test asserts the consent sentence. screenShareWindows.logic.test.ts:161-169 checks only the title and buttons, and no test anywhere contains \"password fields included\". Two minor comments still say \"typing is off\" for what is now only a lock that also stops clicks: main.swift:867 and screenViewer.logic.ts:181. ScreenShareSettings.tsx:391 does not repeat \"type anywhere\". D-17 does not require it there."
+  },
+  "AC-46: When the machine's input source differs from the viewing Mac's, the bar names both.": {
+   "ac": "AC-46: When the machine's input source differs from the viewing Mac's, the bar names both.",
+   "status": "partial",
+   "evidence": "Helper reads the Mac's source name with TISCopyCurrentKeyboardInputSource and 16 sampled layout keys (native/screen-control/main.swift:403-442, re-read every second, main.swift:869). The report is built in native/screen-control/Gate.swift:225-233 and tested in GateTests.swift:304-311. The host forwards it in screenShareSession.logic.ts:1338-1343. The viewer reads its own layout with navigator.keyboard.getLayoutMap() (apps/web/src/components/screenShare/screenViewerText.logic.ts:57-68), and screenViewerLayoutHint (screenViewerText.logic.ts:89-110) compares the keys. The bar renders \"{machine} types with {name}: these keys type {theirs} there and {ours} here.\" (ScreenViewerActions.tsx:197-223). Tests: screenViewerText.logic.test.ts:70-116; fixture apps/web/tests/screen-share/verify.mjs:683-691 (differs) and :912-921 (own layout unreadable).",
+   "gap": "Only the machine's input source is named. The viewing Mac's side appears only as the characters its keys type (\"\u0439\u0446\u0443\u043a\u0435\u043d here\"), never by name like \"this Mac uses Russian\" (keyboard-and-apps-design.md:80). When getLayoutMap is missing or empty, only the machine is named (screenViewerText.logic.ts:97-98). The hint shows only in keys mode and only on a host with `text` (ScreenViewerActions.tsx:62-73). The comparison uses key characters, not source names. docs/studio/screen-sharing.md:392 lists reading the source after a layout switch during control as unverified."
+  },
+  "AC-47: \"Dock\" shows the machine's auto-hidden Dock, and its auto-hide setting is unchanged after it.": {
+   "ac": "AC-47: \"Dock\" shows the machine's auto-hidden Dock, and its auto-hide setting is unchanged after it.",
+   "status": "owner_proof",
+   "evidence": "The Dock button is the first key button (apps/web/src/components/screenShare/screenViewer.logic.ts:1045-1046). The helper presses Control+F3 (native/screen-control/Actions.swift:9) through postChord (main.swift:622-653, run at :672-673). F3=0x63 and the other chord keys are in keyCodes (main.swift:57-76). No code reads or writes com.apple.dock autohide: a grep for `autohide|com.apple.dock` in native/ and apps/desktop/src/screenShare finds nothing. Tests: GateTests.swift:226 checks the chord is [ControlLeft, F3]; fixture verify.mjs:583-598 checks the button sends `show_dock` against a fake machine; screenShareActions.session.test.ts:65-91 checks the host passes it to a fake helper.",
+   "gap": "No agent can show that Control+F3 reveals an auto-hidden Dock on a real Mac, or that `defaults read com.apple.dock autohide` is unchanged afterwards. The design called for \"Ctrl-F3, then edge push\" (keyboard-and-apps-design.md:88), but only Ctrl-F3 ships. Ctrl-F3 moves keyboard focus to the Dock, and whether that shows an auto-hidden Dock is unproven. postChord has no Swift test. docs/studio/screen-sharing.md:302-308 states the behaviour and does not list it under \"Not verified yet\" (:384-402)."
+  },
+  "AC-48: Moving the pointer off the picture's bottom sends a move on the machine's last row; a continued push sends moves with a positive deltaY.": {
+   "ac": "AC-48: Moving the pointer off the picture's bottom sends a move on the machine's last row; a continued push sends moves with a positive deltaY.",
+   "status": "shipped_untested",
+   "evidence": "Viewer: a pointer leaving the picture sends a clamped move (useScreenControlInput.ts:163-166). Below the picture anywhere in the window, a move with y=EDGE_PUSH_Y (1.05) goes at most every 250 ms (useScreenControlInput.ts:167-179, screenControlInput.logic.ts:39-43), only when the host announced `actions` (ScreenViewerRun.tsx:385). Host: y>1 becomes the display's last row (toDisplayPoint, screenControl.logic.ts:231-239) with push:true (:249). Helper: postPush posts 3 moves 50 ms apart, each with mouseEventDeltaY=+8 (main.swift:198-214, 175-196, Actions.swift:38-40; dispatched at main.swift:488). Tests: verify.mjs:634-645 (fixture move has 1<y<=1.05); screenShareActions.session.test.ts:157-165 (y 1.05 reaches the fake helper as last row y=981 with push:true); screenControl.logic.test.ts:128-132; screenControlInput.logic.test.ts:389-393; ScreenControlHelper.test.ts:186-205.",
+   "gap": "The positive deltaY and the three repeated moves exist only in Swift (main.swift:192-193, 203-214), and no test covers them. GateTests.swift does not check pushDelta or postPush. Whether a synthetic push reveals the Dock on a real Mac is an owner check (keyboard-and-apps-design.md:200 notes reports that it may not). The push fires only on window moves below the canvas, so it needs room under the picture in the real layout. The fixture had that room (verify.mjs:637-638), and the real window was not checked."
+  },
+  "AC-49: The Apps strip lists the machine's regular apps with icons, updates within 1 s of a launch or quit, and a click brings the app forward or says it did not.": {
+   "ac": "AC-49: The Apps strip lists the machine's regular apps with icons, updates within 1 s of a launch or quit, and a click brings the app forward or says it did not.",
+   "status": "shipped_untested",
+   "evidence": "Helper: regularApps filters runningApplications to .regular (main.swift:715-717). tellApps sends at most 40 apps with a 32 px PNG icon once per app (main.swift:719-756). A 1 s DispatchSource timer re-reads them (main.swift:878-882). activate runs unhide()+activate(), then after 0.4 s checks frontmostApplication and replies ok true/false (main.swift:688-707). Host: screenShareSession.logic.ts:1151-1153, 1287-1292. Viewer: asks `apps` once control starts (screenViewer.logic.ts:373-379); the strip with icons and the front-app dot is at ScreenViewerActions.tsx:151-190; the note \"{app} did not come forward on {machine}.\" is at screenViewer.logic.ts:1067-1074. Tests: screenViewer.logic.test.ts:739, :768-816; screenShareActions.session.test.ts:39-91 (fake helper); fixture verify.mjs:599-613 (fake apps and a fake failed result).",
+   "gap": "Every test fakes the machine side: the app list, icons, timing and the activation result. The Swift code for the .regular filter, icon encoding, change detection and activation chain has no test. Updates come from a 1 s poll, not the launch/terminate notifications the design specified (keyboard-and-apps-design.md:127). A change can take up to 1 s to be seen, plus IPC and the sealed send, so the worst case exceeds the AC's 1 s. The activation chain is only unhide+activate; the design's AXPress on the Dock item and openApplication steps are missing (design :129). Success says nothing; only failure shows a note. Real activation on macOS 14+ is an owner check."
+  },
+  "AC-50: Each named action runs only from the allow-list, releases every modifier it pressed, and an unknown name is ignored without ending the session.": {
+   "ac": "AC-50: Each named action runs only from the allow-list, releases every modifier it pressed, and an unknown name is ignored without ending the session.",
+   "status": "shipped_untested",
+   "evidence": "Allow-list on both sides: contracts SCREEN_SHARE_ACTION_NAMES (packages/contracts/src/screenShare.ts:456-472); host parseAction/isUnknownActionName (apps/desktop/src/screenShare/screenShareActions.logic.ts:26-63); host handler ignores unknown names (screenShareSession.logic.ts:1263-1285, :1267); helper guard actionNames.contains (main.swift:593, Actions.swift:32-36). Chords and apps are fixed tables (Actions.swift:7-29). postChord lets go of each key it pressed in reverse order, clearing each modifier flag, and stops when a fresh lock read shows the Mac locked (main.swift:618-653). Actions are gated like a key-down, only the lock stops them (main.swift:661-665). Tests: screenShareActions.session.test.ts:22-37 (allow-list parse), :121-130 (malformed ends the session), :132-142 (unknown `show_widgets` ignored, no close, nothing passed on), :94-111 (locked); GateTests.swift:218-231 (table shape, modifiers then key, unknown name has no chord or app).",
+   "gap": "No test covers modifier release. postChord's reverse key-up and flag handling (main.swift:645-651) is Swift-only and untested; GateTests checks only the chord tables. No test checks that the Swift actionNames set matches the contracts list. An unknown name with any field besides name/bundleId is malformed and ends the session with protocol_error (screenShareActions.logic.ts:36, test :121-125), which is narrower than \"ignored without ending the session\". The design's \"counted\" is not implemented (the AC does not require it)."
+  },
+  "AC-51: A display connected to the machine during a session appears in the display picker within 2 s.": {
+   "ac": "AC-51: A display connected to the machine during a session appears in the display picker within 2 s.",
+   "status": "shipped_untested",
+   "evidence": "Each frame-loop tick (at most every 330 ms, screenSharePicture.logic.ts:103-112, contracts screenShare.ts:35) calls checkDisplays (screenShareSession.logic.ts:792-804). That re-reads deps.capture.displays() every DISPLAYS_CHECK_MS=1000 (screenShareActions.logic.ts:20) and sends a new live state when the list changed by id, label or primary (screenShareSession.logic.ts:1295-1310, sameDisplays at screenShareActions.logic.ts:112-122). The real source is Electron.screen.getAllDisplays() (ScreenCapture.ts:198-205). The viewer copies state.displays into the phase (screenViewer.logic.ts:483) and the picker renders when there is more than one (ScreenViewer.tsx:348-355). Test: screenShareActions.session.test.ts:176-231 (three displays reach the viewer after 1.5 s; a removed display moves the view; changes made while locked arrive on unlock).",
+   "gap": "The session test swaps the display source (screenShareSession.testkit.ts:221) and the clock, so the hot-plug itself is faked. ScreenCapture.ts:198-205 has no test. No web test sends a second live state with a changed list to check that the picker re-renders (fixture verify.mjs:162 uses a fixed two-display list). Owner check: connect a display to the machine during a session and time when it appears in the picker. The design's display-added/display-removed events were replaced by polling."
+  },
+  "AC-52: The machine's banner names the viewing machine when the link succeeds; otherwise it shows the approved name plus the claimed name; the announce outcome is logged with its failed step.": {
+   "ac": "AC-52: The machine's banner names the viewing machine when the link succeeds; otherwise it shows the approved name plus the claimed name; the announce outcome is logged with its failed step.",
+   "status": "partial",
+   "evidence": "Linked: the server puts the linked machine on the open frame (apps/server/src/screenShare/ScreenShareHttp.ts:364-375), the host forwards it (ScreenShareHost.ts:77-85), and viewerHtml prints the machine name, detail, ID and colour (screenShareWindows.logic.ts:32-46). Unlinked stand-in: bannerView adds claimedLabel only when standIn && !machine (screenShareSession.logic.ts:1013-1022), rendered as `A Mac, calls itself \"M5\" (ID VEE7)` (screenShareWindows.logic.ts:35-40, :162). standIn and claimedLabel come from the server (apps/server/src/auth/personDevice.ts:125-126, 147). Announce: announceViewerMachine returns {outcome, step} for linked/unlinked/skipped/failed/timed_out (apps/web/src/components/screenShare/viewerVouch.logic.ts:44-77). The VIEWER_VOUCH_TIMEOUT_MS is 6 s (:6). The result goes to console.info (screenShareBrowser.ts:289) and to the view receipt in logs/screen-share-sessions.ndjson (ScreenViewerRun.tsx:219-220, screenViewerMeasure.logic.ts:149, contracts screenShare.ts:1108-1123). Tests: screenShareViewerName.session.test.ts:104-148; screenShareWindows.logic.test.ts:74-87, :191-232; apps/server/src/auth/personDevice.test.ts:84-87; viewerVouch.logic.test.ts:46-152 (each failed step, timeout during sign); screenShareReceipt.test.ts:16-36 (receipt keeps announce {failed, sign}).",
+   "gap": "The \"otherwise\" branch covers only an approved stand-in. A device approved under a real name that is not linked gets only the approved name on the banner, with no claimed name, and screenShareViewerName.session.test.ts:138-147 asserts that. The design (keyboard-and-apps-design.md:139) narrows it this way, the AC does not. The outcome is logged only on the viewing machine; the banner's machine logs nothing. No test checks that measure.announce reaches the receipt. The real M5-to-m1 link that caused \"A Mac (ID VEE7)\" is an owner check; the desktop tests inject the linked machine by hand."
+  },
+  "1519 AC-54": {
+   "ac": "1519 AC-54",
+   "status": "partial",
+   "evidence": "PR 5 and on merged six PRs. All reviewed heads equal the merged heads (gh pr view, December 1, 2026). (1) #1097 (c1c636001, D-17 gate): GPT-6.2 Sol, rounds 1 to 3 (reports/reviews/review-pr1097-1..3.md). Ship at 6b1527cc2 with 3 mediums left as follow-ups (review-pr1097-3.md:41-45). (2) #1098 (c8231fdde): Sol, rounds 1 to 5. Ship at e41e9ee6d. Round 4's two [high]s (review-pr1098-4.md:8, :14) were not fixed: the PR author accepted them as documented limits (review-pr1098-4.md:50-53), and Sol round 5 accepted that disposition because the brief asked it to (review-pr1098-5.md:20-22). (3) #1099 (daab97f1a): Sol, rounds 1 to 6. Ship at 8bd1aa9c with one medium follow-up (review-pr1099-6-head-8bd1aa9c.md). (4) #1107 (54046c0d9, carries closed #1103): Sol, rounds 1 to 7. Each round's high was fixed and confirmed the next round (review-pr1107-4.md:11-12, review-pr1107-7.md:9). Round 7 covers only a two-file delta, and the last whole-diff round is round 3 (36 files). (5) #1101 (6a453ed0e, capture tap): Claude Opus 5.5 in rounds 1 to 3 (review-pr1101-1..3.md). Ship at b092572e0 with one low. (6) #1100 (55e1fc5e6, banner names viewer, AC-52): Claude Opus 5.5 in rounds 1 and 2 (review-pr1100-1..2.md). Ship at a3d87a4b8. #1100 is missing from the spec's 'Shipped PRs (keyboard and apps)' table (spec.md Review). The spec's Review section records Neon unavailable and the fallback to Sol, which is second on the order.",
+   "gap": "The literal '(not Claude)' is met for #1097, #1098, #1099 and #1107/#1103 (Sol, on the order as fallback). It is not met for #1101 or #1100, which only Claude reviewed. For #1101, the Astra authorship rests on the review bodies and the spec only: the generated headers in review-claude-opus-5-5-3..6.md say author=claude. review-pr1101-3.md:3 itself calls its review of the round-2 fixes (bfe81eb1f, Claude's code) same-family. Every Sol header says depth=standard; only #1097 round 1's body says 'Deep security review'. The two #1098 highs were waived by the author and the reviewer, not by an owner decision. The spec's 'Documented limits (accepted, not findings)' and 'bounded loop' lines carry no owner attribution. 'Before merge' cannot be met after the fact. To close: (a) run a GPT-6.2 Sol (or Neon) security review of the merged #1101 diff (ScreenCaptureKeys.ts, Capture.swift, CaptureGate.swift, the capture IPC in ipc/methods/screenShare.ts, useScreenControlInput.ts) and of the #1100 diff (viewerVouch.logic.ts, personDevice.ts, screenShareWindows.logic.ts) at v1.1.12 or later, with no open critical or high. If Sol's cyber filter refuses, as it did on #1103, ask the owner. (b) Get an owner decision that accepts the after-merge timing, the Claude-on-Astra substitution, and the #1098 limits as waivers."
+  },
+  "1519 AC-16": {
+   "ac": "1519 AC-16",
+   "status": "partial",
+   "evidence": "Unchanged since v1.1.2 for PR 2 (#1028). It was reviewed by Muse (muse-wonder-full-1.0) in recorded rounds 4 and 5 (reports/reviews/review-muse-wonder-full-1.0-1.md, -2.md), and the spec records only 'Ran instead (November 28, 2026)' (spec.md Review). Since then, the v1.1.2 re-review is Muse again (review-muse-wonder-1.0-v112-{server,desktop,web}.md, muse-v112-findings-verified.md). PR 2's gate was replaced by #1097, which GPT-6.2 Sol reviewed to ship (review-pr1097-1..3.md), but that covers only the gate rewrite (native/screen-control/Gate.swift, main.swift), not the grant, the prompt, or the helper lifecycle and session control path from PR 2.",
+   "gap": "'(not Claude)' is literally met: Muse is not Claude. 'On the project's reviewer order' is not met: the order is gemini-4-neon, then GPT-6.2 Sol, and no decision records Muse as an accepted substitute. Rounds 1 to 3 of #1028 are still unrecorded, and round 5 says depth=standard where the spec requires deep for PR 2. To close: a Sol (or Neon) deep security review of the control path at v1.1.12 with no open critical or high. Scope: screenShareSession.logic.ts control and input handling (:1181-1215), ScreenControlHelper.ts, screenShareWindows.logic.ts consent, ScreenControlDeps.ts, and main.swift. Alternatively, an owner decision in spec Decisions that accepts the Muse review for PR 2."
+  },
+  "1519 AC-01": {
+   "ac": "1519 AC-01",
+   "status": "shipped_untested",
+   "evidence": "No commit in v1.1.2..v1.1.12 touches ScreenViewerWindows.ts, screenViewerWindows.logic(.test).ts, ViewScreenButton.tsx or routes/screen.$environmentId.tsx. At v1.1.12, apps/desktop/src/screenShare/ScreenViewerWindows.ts has: open() :116-137 (brings forward a live window at :118-121, an in-window view through ownerOf at :124-125, limit 8 at :31/:131); title kept :208-209; bounds saved on resize, move and close :210-221; navigation guard and window-open deny :222-238. Pure-logic tests: screenViewerWindows.logic.test.ts:15 (viewer route), :21 (title), :28 and :36 (follows no other address), :46 (bounds per machine), :66.",
+   "gap": "The ScreenViewerWindows class (bring forward, one window per machine, two windows with two sessions) still has no test, and no fixture opens it. The two-window screenshot is still not done (reports/proof-status.md:30)."
+  },
+  "1519 AC-07": {
+   "ac": "1519 AC-07",
+   "status": "owner_proof",
+   "evidence": "Low bandwidth: ScreenViewer.tsx:333 button; screenSharePicture.logic.test.ts:37 'caps low bandwidth at 1,280 px and quality 50'; screenViewer.logic.test.ts:438-453 (the viewer sends picture:'low'). Stats: ScreenViewer.tsx:336-343 toggle; screenViewer.logic.ts:977-1004 screenViewerStatsLine, with confirm time at :991. New since v1.1.2: #1095 (1059e3a1c) added apps/web/src/components/screenShare/screenViewerStats.logic.test.ts:8-40, covering fps, KB, input and route. Machine side: screenShareSession.logic.test.ts:953 (stats.confirmMs).",
+   "gap": "reports/picture-measurements.md still does not exist. The before and after measurements over Connect from M5 to m1 need the owner (proof-status.md:33, D-16). No test asserts the capture-to-confirm 'N ms' segment of the line: the new stats tests pass no header. The Low bandwidth button has no UI or fixture check."
+  },
+  "1519 AC-09": {
+   "ac": "1519 AC-09",
+   "status": "partial",
+   "evidence": "reports/control-spike.md is unchanged since November 28. Section 1 used an ad-hoc-signed scratch probe started through app > claude > zsh. Section 3 was measured only while M5 was locked. D-17 (#1097, c1c636001) means the helper no longer reads secure input or prompt windows: main.swift:127-131 passes secureInput:false and promptWindows:[], and Gate.swift:64-69 blocks only on a lock. So the detection half of this AC now matters only for the lock. A response note claims 'Measured on M5 (macOS 27.2): an unlocked session has no CGSSessionScreenIsLocked key; an administrator prompt on an unlocked desktop puts com.apple.SecurityAgent in front' (reviews/review-pr1097-1.md:38). Gate.swift:62 and GateTests.swift:94-96 repeat that claim. The shipped helper runs under the app's grant in practice, per the owner quote in speed-and-keyboard.md.",
+   "gap": "The spike report still documents a scratch binary, not the signed Resources/screen-control helper inside the installed bundle. The macOS 27 lock facts that the D-17 gate depends on are an agent's note in a review response, with no recorded output. To close: add to control-spike.md a run of the bundled helper under the installed signed app, showing trusted:true, the session dictionary unlocked versus locked, and loginwindow in front when locked. The secure-input and Touch ID detection items are moot under D-17 and could be marked superseded."
+  },
+  "1519 AC-13": {
+   "ac": "1519 AC-13",
+   "status": "shipped_tested",
+   "evidence": "Rewritten by D-17. What remains: forwarding only while live and in control, mapping, and only a lock stops input. Host side: screenShareSession.logic.ts:1181-1215 (protocol_error if control was never requested at :1184; dropped unless control.mode is 'on' at :1190; dropped while locked or for another display at :1196; mapping by toHelperEvents at :1202). Tests: screenShareControl.session.test.ts:178 (input without control ends the session), :364 (maps frame fractions to global points), :386 (another display and locked are dropped), :409 (the viewer is told about the lock and when it clears); screenViewer.logic.test.ts:504 (input only while controlling), :527 (no input while locked). Helper gate, changed by #1095, #1097 and #1107: Gate.swift:64-69 screenBlock (locked unless there is positive evidence of an unlocked desktop) and :102-120 gateDecision, used by main.swift:470 (input) and :663 (actions). GateTests.swift:80-113 cover a browser, secure input, SecurityAgent and coreautha blocking nothing, and lock cases. :115-138 parse the session dictionary, :140-158 run every event against every block value, and the file exits non-zero on any failure (:314). native/screen-control/test.sh:8-10 builds the helper and runs these tests. .github/workflows/screen-control-macos.yml:24-36 runs them on macos-15. Runs passed on the merged heads 96f2fea64, b092572e0, 8bd1aa9c7 and e41e9ee6d (gh run list). The viewer says why: screenViewer.logic.ts:1010-1024, tested at screenViewer.logic.test.ts:551-565 and :583-586.",
+   "gap": "No test executes main.swift's own wiring: screenFacts() reading CGSessionCopyCurrentDictionary and NSWorkspace (:127-131), block(fresh:) including the 'hostGate < 2 means locked' branch (:138-156), and handleInput (:466-478). test.sh compiles main.swift but runs only gate-tests. Real lock behaviour on a Mac is owner proof. #1097 round 3's medium is still in the code: a plain move reuses the reading within one command (main.swift:139-141). Presses read fresh, so the status holds."
+  },
+  "1519 AC-21": {
+   "ac": "1519 AC-21",
+   "status": "partial",
+   "evidence": "No change in v1.1.2..v1.1.12 to ScreenShareSettings.tsx, MacComputerUse.ts or MachinesSettings.tsx. ScreenShareSettings.tsx has 'Not allowed in macOS' at :161/:277, 'Open System Settings' at :226/:301, 'Quit and reopen' at :311, and the 5 s re-read with focus and visibilitychange at :616-627. The fixture covers the rows: apps/web/tests/screen-share/verify.mjs:91-101 (recording row, open-screen-recording, relaunch), :206-216 (control row, open-accessibility), :298 (pending row).",
+   "gap": "Unchanged. The first press for Screen Recording does not show macOS's prompt: the branch at apps/desktop/src/computerUse/MacComputerUse.ts:152 needs getMediaAccessStatus('screen') === 'not-determined', which Chromium never reports (machine-readiness.md Proof limits; reviews/review-pr1090-1.md:13). The 5 s and focus re-read has no test. Grant, then quit and reopen, was never shown on a signed Mac."
+  },
+  "1519 AC-27": {
+   "ac": "1519 AC-27",
+   "status": "shipped_untested",
+   "evidence": "Code: ScreenCapture.ts:82 prepMs; screenCapture.logic.ts:88, :134 pass it through; screenShareSession.logic.ts:827 (inputSeen at look start), :869-873 (grabMs, prepMs, encodeMs, input in the header), :1209 and :1250 (lastInput = record.n); screenControl.logic.ts:215 (n kept only if a safe integer > 0); packages/contracts/src/screenShare.ts:556 (n optional). Tests: screenShareSpeed.session.test.ts:110-127 (stats.input === 7), :134-146 (a bad n is not echoed); screenControl.logic.test.ts:108; screenViewerMeasure.logic.test.ts:16 (viewer side only). Since v1.1.2, #1107 moved the grab type to screenShareSession.deps.ts:34 and added no test.",
+   "gap": "Unchanged. No desktop test or testkit grab supplies prepMs: a grep of apps/desktop and apps/web/tests at v1.1.12 finds prepMs only in source. So nothing checks that the prepare time reaches the frame header. 'An older machine ignores the number' follows from its schema and has no test."
+  },
+  "1519 AC-28": {
+   "ac": "1519 AC-28",
+   "status": "shipped_untested",
+   "evidence": "New since v1.1.2: #1095 (1059e3a1c) added screenViewerStats.logic.test.ts. Its :34-40 asserts '1.0 fps \u00b7 200 KB \u00b7 input 40/121 ms \u00b7 lan', so the input p50/p95 and route segments of the line are now tested. Input timing: screenViewerMeasure.logic.test.ts:29 (press to the first frame whose look read it); screenControlInput.logic.test.ts:144 (pressedAt is the first press, so waiting to send counts). Wiring: ScreenViewerRun.tsx:254-256, :386-387. Line: screenViewer.logic.ts:977-1004, with prepare at :995. Route: screenShareBrowser.ts:153-171.",
+   "gap": "The prepare segment ('prepare N ms') is not asserted: no stats-line test passes a header with machine stats. The route classification (screenShareRouteOf and routeOfPrepared at screenShareBrowser.ts:153-171: relay, loopback, tailnet, lan, public) has no test, and screenShareBrowser.test.ts has no route case. The line only prints a route string it is given."
+  },
+  "1519 AC-30": {
+   "ac": "1519 AC-30",
+   "status": "superseded",
+   "evidence": "Superseded by D-17 through #1097 (c1c636001). The helper no longer looks up the holder: main.swift:127-131, and a grep at v1.1.12 finds no kCGSSessionSecureInputPID in native/screen-control. The host drops a holder from the helper: screenControl.logic.test.ts:209-213. The surviving clause, where the viewer still words an older machine's block and says to update it, is in screenViewer.logic.ts:552-554 (holder kept only with secure_input, capped at 80) and :1013-1020 (each old block ends with 'Update SpecWithCode on {machine}'). It is tested at screenViewer.logic.test.ts:551-565 (browser block with the update line) and :567-592 (older host's holder kept only with secure_input, no 'password field' claim, dropped with other blocks).",
+   "gap": "None for the surviving clause. The words for an older machine's system_prompt block (screenViewer.logic.ts:1018) are not asserted by text."
+  },
+  "1490 AC-10": {
+   "ac": "1490 AC-10",
+   "status": "superseded",
+   "evidence": "View-only was replaced by 1519 D-05 and D-09 (control inside a view session). The surviving rules are enforced and tested: screenShareSession.logic.ts:674 routes input, and :1184 ends the session with protocol_error when control was never requested, tested at screenShareControl.session.test.ts:42 and :178.",
+   "gap": "Unchanged since v1.1.2. The clause 'the host code imports nothing from computerUse' still does not hold and no decision lifts it: apps/desktop/src/screenShare/ScreenControlDeps.ts:17 and apps/desktop/src/ipc/methods/screenShare.ts:45 import currentPermissions from computerUse/MacComputerUse.ts. To close, record a decision in the 1519 spec that lifts it."
+  },
+  "1490 AC-17": {
+   "ac": "1490 AC-17",
+   "status": "shipped_untested",
+   "evidence": "No relevant change in v1.1.2..v1.1.12. #1095 touched ScreenShareRelay.ts only for the setup notice. Code: apps/server/src/environment/ServerEnvironment.ts:332 (screenShare: hostPlatform === 'darwin'); ViewScreenButton.tsx:72 (no button unless capabilities.screenShare is true). Tested parts: ScreenShareRelay.test.ts:110 and :116 (a Mac not running or not yet reporting is refused); ScreenShareRelay.readiness.test.ts:45 (not_running, connecting); screenShareReadiness.logic.test.ts:120-127 (a Windows or Linux card reads 'unsupported').",
+   "gap": "No test checks that the server reports the capability on darwin only (ServerEnvironment.ts:332). No test checks that ViewScreenButton renders nothing without the capability (:72), or that a Windows or Linux card shows no View screen or switch. The readiness test covers only the card's readiness word."
+  },
+  "1519 AC-37": {
+   "ac": "1519 AC-37",
+   "status": "owner_proof",
+   "evidence": "The tap is in the helper's viewer mode. `--capture` dispatch is at main.swift:852. Capture.swift:72-80 installs a cgSessionEventTap at headInsert with the default option, for keyDown, keyUp and flagsChanged. Capture.swift:39-64 swallows every mapped key (return nil) while captureAllowed holds (CaptureGate.swift:4-6: the front app is the parent app, no local secure input, lease not expired). AXIsProcessTrusted is checked at Capture.swift:87. The main process grants the lease only to a focused viewer window that holds the view and has its menu shortcuts aside (ipc/methods/screenShare.ts:283-354). The renderer starts it when the picture gets focus (useScreenControlInput.ts:245-252). The default keys mode is keys (screenViewerText.logic.ts:26-33), so the tap arms by default. Tests: captureAllowed in GateTests.swift:69-74, which CI runs on macOS (.github/workflows/screen-control-macos.yml:36). useScreenControlInput.test.tsx:10-94 forwards Tab and Space only from the armed, current focus, but through a fake bridge with fake tap messages. reports/capture-spike.md:7 shows a scratch, unsigned tap consuming synthetic Cmd+Tab and Cmd+Space.",
+   "gap": "No test or recorded run puts real keys through the shipped signed tap. The spike covered only Cmd+Tab and Cmd+Space, on a scratch executable with tagged synthetic events. Nothing covers Cmd+Shift+Tab, Cmd+`, Ctrl+arrows, Cmd+Opt+Esc (Force Quit may be handled below a session tap), Cmd+Q/W/H/M through the tap, or the result acting on the machine. The fixture tests/main.swift subscribes to null events only. Owner check on the viewing Mac with Accessibility on: each listed chord acts on the machine and not locally. Also note captureAllowed refuses while secure input is on at the viewing Mac (CaptureGate.swift:5), so a password field there disarms capture."
+  },
+  "1519 AC-38": {
+   "ac": "1519 AC-38",
+   "status": "shipped_untested",
+   "evidence": "Disarm paths. (1) Renderer blur, window blur or hidden page: stopCapture sends on:false (useScreenControlInput.ts:253-264, 397-404, 420). The main process then calls endCapture, which SIGKILLs the child (ipc/methods/screenShare.ts:279-282, 302-304; ScreenCaptureKeys.ts:100-108). (2) Losing key status: win.once('blur') (ipc/methods/screenShare.ts:342-343), and the 25 ms tick re-checks win.isFocused() and screenViewing.holds() through deadline() (ipc/methods/screenShare.ts:308-331; ScreenCaptureKeys.ts:79, 82-85). (3) Stop or End: the hook's enabled flag drops (ScreenViewerRun.tsx:378) and cleanup calls stopCapture (useScreenControlInput.ts:448). (4) Control+Option+Escape: Capture.swift:43-54 swallows it, says escape and exits. The renderer blurs (useScreenControlInput.ts:275), with a DOM fallback at :297-301. (5) Heartbeat: the renderer pulses every 250 ms (:294), the lease is the heartbeat plus 1000 (screenCaptureKeys.logic.ts:8-11; ipc/methods/screenShare.ts:329), and the helper's own 25 ms timer exits once `until` passes (Capture.swift:95-99). The watchdog kills a stalled helper (screenCaptureKeys.logic.ts:23-39). Tests: canCaptureKeys (screenCaptureKeys.logic.test.ts:17-26); watchdog rounds (:49-90); child exit under 200 ms (:94-193); captureAllowed (GateTests.swift:69-74); escape leads to blur and on:false (useScreenControlInput.test.tsx:76-78); DOM Ctrl+Opt+Esc in the fixture (verify.mjs:443-459).",
+   "gap": "The child-exit test runs a Node fake child in CI (screenCaptureKeys.logic.test.ts:112-121). Its 'blur', 'stop' and 'end' cases all just call helper.stop() (:169), so no test drives a real blur, key-window loss or End into the IPC handler, and ipc/methods/screenShare.ts:283-354 has no test. The real-Quartz null-tap fixture and the escape case run only when SCREEN_CAPTURE_NULL_FIXTURE is set (:102, :106). No CI sets it (checks.yml and screen-control-macos.yml do not), and that fixture taps null events, not keys. reports/capture-spike.md:12 says the OS's own fallback for a hung tap took 1,048 ms, so the 200 ms budget rests on the external watchdog, which is tested only against a fake. 'The viewing Mac's own shortcuts then work' needs an owner check."
+  },
+  "1519 AC-39": {
+   "ac": "1519 AC-39",
+   "status": "shipped_untested",
+   "evidence": "Chip: ScreenViewer.tsx:380-398 shows 'Mac system shortcuts stay on this Mac' unless the tap is armed. When the helper reports needsAccess (Capture.swift:87 \u2192 ScreenCaptureKeys.ts:51-52 \u2192 useScreenControlInput.ts:281-284), ScreenViewer.tsx:400-415 adds 'Allow SpecWithCode in Accessibility to send Mac shortcuts'. Cmd+Q: while control is wanted, keysToMachine(true) (ScreenViewerRun.tsx:321-341) calls setIgnoreMenuShortcuts (ipc/methods/screenShare.ts:355-388; screenViewerKeys.logic.ts:41-55), and the app window's quit-hold handler is skipped while keys are away (DesktopWindow.ts:1025). Control shows as started only once that is done (ScreenViewerRun.tsx:378, 424). Option+Tab: chordKey turns it into Command+Tab when not captured (screenControlInput.logic.ts:439-486, 500-502). Tests: Option+Tab in screenControlInput.logic.test.ts:168-192, 194-345, and in the browser fixture through the real hook (verify.mjs:615-633). The menu-shortcut bookkeeping is tested with fake WebContents (screenViewerKeys.logic.test.ts:28-101).",
+   "gap": "No test or fixture asserts the chip text or the Accessibility link: data-screen-mac-shortcuts appears only in ScreenViewer.tsx, and the fixture passes no macShortcuts (main.tsx:392-397). DesktopWindow.ts:1025 has no test. That Electron's setIgnoreMenuShortcuts actually stops Cmd+Q from quitting on macOS needs an owner check. Hole: if keysToMachine fails, shortcuts become 'failed' but input is still enabled (ScreenViewerRun.tsx:332-335, 378). keysAway is then false, so Cmd+Q acts locally; the viewer does say so (:425). That Command+Tab actually switches apps on the machine needs an owner check."
+  },
+  "1519 AC-40": {
+   "ac": "1519 AC-40",
+   "status": "shipped_tested",
+   "evidence": "Viewer: ControlInput.key notes keys pressed under Command and, when the last Command goes up, queues their key-ups before Command's own key-up (screenControlInput.logic.ts:395-410, 425-429). screenControlInput.logic.test.ts:82-100 ('(AC-40)') checks that one take() holds KeyC up before MetaLeft up, for keys2 off and on, and that only ShiftLeft stays held. Helper: postKey records underCommandKeys (main.swift:366-374) and, on a Command key-up, posts the key-ups from keysLetGoWithCommand (main.swift:381-386; Gate.swift:187). The pure function is tested in GateTests.swift:196-216, which CI runs on macOS. The desktop mirror is tested at screenControl.logic.test.ts:178-193.",
+   "gap": "main.swift is not compiled into gate-tests (test.sh:9), so the helper's postKey wiring and its underCommandKeys bookkeeping are untested; only the pure Gate.swift function is. The desktop HeldInput keeps KeyC as a rescue target after Command goes up, by design (screenControl.logic.ts:268 onward; test :191-192). That is neither the viewer's nor the helper's set, but the 'neither set' claim is shown only for the viewer. 'Within one input record' rests on take() and the 20-event split (screenControlInput.logic.test.ts:124-130); no test covers a Command key-up that lands at a record boundary."
+  },
+  "1519 AC-41": {
+   "ac": "1519 AC-41",
+   "status": "shipped_untested",
+   "evidence": "Viewer: while anything is held and nothing is pending, the hook sends an empty record every KEEP_HELD_MS (2,000 ms) (useScreenControlInput.ts:119-131; screenControlInput.logic.ts:82). Machine session: an empty record renews the helper through link.keep() and resets the 5 s held-silence timer (screenShareSession.logic.ts:1205-1221; SCREEN_SHARE_HELD_SILENCE_MS = 5_000 at screenShare.ts:228). The helper link writes {t:'keep'} (ScreenControlHelper.ts:135), and the helper treats any line as activity against its 120 s silence exit (main.swift:53, 561, 595-596, 865-866). Tests: screenShareControl.session.test.ts:463-488 ('(AC-41)') holds ShiftLeft and two letters for 10 s with hand-sent pings and checks nothing is released, with 5 keeps. ScreenControlHelper.test.ts:206-218 checks the keep line is written.",
+   "gap": "The session test plays the viewer by hand, sending the pings itself. Nothing exercises the hook's own ping at useScreenControlInput.ts:122-131, and that ping is what keeps a modifier held with no other input. Without it the session releases after 5 s. The helper side is a fake in the session test, and its keep and silence handling in main.swift is untested. Whether macOS keeps a synthetic modifier down for 10 s needs an owner check."
+  },
+  "1519 AC-42": {
+   "ac": "1519 AC-42",
+   "status": "shipped_untested",
+   "evidence": "Viewer: each key carries caps from getModifierState('CapsLock') (useScreenControlInput.ts:368) or from the tap's maskAlphaShift (Capture.swift:62). On a keys2 machine Caps Lock itself goes as a press and release (screenControlInput.logic.ts:382-393). Desktop passes caps through (screenControl.logic.ts:171-185, 245). Helper: capsOn is set from each key (main.swift:542), and flags() adds maskAlphaShift to every posted event (main.swift:101-102, 160-165, 378). Tests: the caps field is sent only to keys2 machines and Caps Lock goes as a pair (screenControlInput.logic.test.ts:44-80, 301-317). The desktop parser keeps caps (screenControl.logic.test.ts:158-176).",
+   "gap": "The step that makes letters upper or lower case, capsOn into maskAlphaShift into the posted event, lives in main.swift, which no test compiles (test.sh:9). That macOS turns maskAlphaShift on a synthetic key into an upper-case letter in apps needs an owner check. On a pre-keys2 machine caps is not sent, and Caps Lock goes as a plain key. In 'characters' mode letters go as text with the viewer's own casing (useScreenControlInput.ts:323-346), not through AlphaShift."
+  },
+  "1519 AC-43": {
+   "ac": "1519 AC-43",
+   "status": "shipped_untested",
+   "evidence": "Viewer: event.repeat is passed (useScreenControlInput.ts:367), the tap reads keyboardEventAutorepeat (Capture.swift:63), and repeat:true goes only to keys2 machines and only on a key-down (screenControlInput.logic.ts:382-384). Contracts: repeat is an optional literal true (screenShare.ts:419-420). Desktop passes it through (screenControl.logic.ts:176, 184). Helper: postKey sets keyboardEventAutorepeat to 1 when repeating (main.swift:379, 543). Tests: screenControlInput.logic.test.ts:44-66 (repeat sent only to keys2, dropped from a key-up); screenControl.logic.test.ts:158-172 (parse, and repeat:false refused).",
+   "gap": "Setting the autorepeat field on the posted event is in main.swift, which no test compiles. Whether a held key arrives on the machine as one press followed by autorepeat events needs an owner check. In 'characters' mode a held letter goes as repeated text events with no autorepeat field (useScreenControlInput.ts:323-346; main.swift:389-399)."
+  },
+  "1519 AC-44": {
+   "ac": "1519 AC-44",
+   "status": "shipped_untested",
+   "evidence": "main.swift:158 defines ownKeyFlags as maskNumericPad, maskSecondaryFn and maskNonCoalesced. postKey keeps only those bits of the fresh event and adds the held modifiers (main.swift:375-378), and named actions do the same (:640, :649). modifierFlags gives each modifier its family flag plus its left or right device bit: Shift 0x02/0x04, Control 0x01/0x2000, Option 0x20/0x40, Command 0x08/0x10 (main.swift:84-95). flags() unions them over the held keys (:160-165). On the capture side, heldModifierCodes reads the side bits back after a tap reset (CaptureGate.swift:10-25), tested in GateTests.swift:75-79.",
+   "gap": "Neither the modifierFlags table, flags() nor the ownKeyFlags intersection has a test: they live in main.swift, which gate-tests do not compile (test.sh:9), and the GateTests side-bit checks cover only the capture-side reader. The design's table-parity test compares key codes only (screenControl.logic.test.ts:28-37), not flags. Whether CGEvent(keyboardEventSource: nil) sets numeric-pad or Fn bits on arrow and F keys, and whether apps read Left from Right, needs an owner check."
+  },
+  "1519 AC-45": {
+   "ac": "1519 AC-45",
+   "status": "shipped_tested",
+   "evidence": "The new codes (NumpadClear, Help, F20, IntlYen, IntlRo, Lang1, Lang2, ContextMenu) are in SCREEN_SHARE_KEY_CODES_2 (packages/contracts/src/screenShare.ts:292-302) and in the helper's keyCodes (main.swift:79-81). CONTROL_KEY_CODES is that set (screenControl.logic.ts:28). screenControl.logic.test.ts:28-37 parses main.swift's keyCodes and checks it equals CONTROL_KEY_CODES. Gating: keys2 is read from live.features (ScreenViewerRun.tsx:384), and isControlKey and ControlInput drop new codes, repeat and caps for a machine without keys2 (screenControlInput.logic.ts:78-79, 380-385, 509). The edge push follows actions (ScreenViewerRun.tsx:385) and text follows text (:343-344; screenViewer.logic.ts:346, 355). Skew tests: screenControlInput.logic.test.ts:44-66 (old machine: no ContextMenu, repeat or caps); :585 (old machine: pixels, no pinch); screenViewer.logic.test.ts:745-766 (no action record without actions); :966-1000 (no text to an older machine or helper). The fixture runs the hook without keys2 and ContextMenu is not sent (main.tsx:392-400; verify.mjs:460-467). Machine side: the features announced (screenShareControl.session.test.ts:50-133) and the keys2 parse (screenControl.logic.test.ts:158-176).",
+   "gap": "No test feeds a new viewer's records into a frozen pre-keys2 machine parser (1.1.x); the earlier AC-15 audit found frozen decoding only for slice 1. The keys2 derivation in ScreenViewerRun.tsx:384 is not exercised in a component test. verify.mjs is not run in CI (checks.yml runs other fixtures only)."
+  }
+ },
+ "verdict": [
+  {
+   "ac": "1519 AC-32",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "Holds. Umbrella commit 31232a2edc (spec.md D-17 at :150, ACs 32-54) was pushed to origin/remote-desktop-sessions-and-control at 11:18:37 -0500 on November 30, 2026 (origin reflog). The first gate change, PR #1097 (c1c636001), merged at 17:44:43Z = 12:44 -0500, and 1059e3a1c:native/screen-control/Gate.swift:4,54,57 still blocked on secure_input/system_prompt/browser. One footnote: PR #1097 was opened at 16:17:40Z (11:17:40 -0500), 57 seconds before the spec push. 'Ships' means merge, so the AC holds. This is a process AC, and only commit order can prove it. D-17 is on the increment branch only, not on umbrella main."
+  },
+  {
+   "ac": "1519 AC-33",
+   "auditorStatus": "shipped_tested",
+   "finalStatus": "shipped_tested",
+   "refuted": false,
+   "reason": "Holds. At v1.1.12, Gate.swift:64-69 screenBlock returns only \"locked\" or nil. gateDecision (:102-120) refuses only on \"locked\". The tests call the real decision functions with no fake: GateTests.swift:83-88 (Chrome, Safari, Firefox and Arc in front, with and without secure input), :89-93 (secure input, SecurityAgent in front, coreautha), :117-119 (SecurityAgent from a session dictionary), :141-147 (keyDown, buttonDown, gestureStep and drag pass for every legacy block value) and :153-156 (facts to gate to key). CI runs it on macOS: .github/workflows/screen-control-macos.yml:24-36 runs test.sh:8-10, and the macos-15 job passed on PR #1097. One caveat: the real reader always passes secureInput:false, promptWindows:[] (main.swift:127-131), so the secure:true and prompt cases test inputs the helper never supplies. The test that carries weight is the front-app case (browser or SecurityAgent bundle id), and it is covered. A real CGEvent reaching a password field or prompt is still unverified (docs/studio/screen-sharing.md:386-389), but the AC scopes its proof to the helper's own decision in CI."
+  },
+  {
+   "ac": "1519 AC-34",
+   "auditorStatus": "shipped_tested",
+   "finalStatus": "shipped_tested",
+   "refuted": false,
+   "reason": "Holds. The guard at Gate.swift:64-67 requires sessionReadable, screenLocked==false, onConsole, loginDone and a front app that is not loginwindow or a ScreenSaver (:51-53). screenFactsFrom (:32-45) treats missing keys as false and a lock value that is not a number as unknown. The tests run real code with stubbed OS facts, which is not a fake of the behaviour under test: GateTests.swift:109 and :120 (unreadable session), :110, :125 and :126 (another user, or no console key), :111-113 (login window with no prompt), :97-99 and :136-138 (login window with a prompt, a lock in transition), :100-105 and :127-131. main.swift:143 also returns \"locked\" for a host below gate 2. One part is real-machine only: whether CGSessionCopyCurrentDictionary and NSWorkspace report these values on a real lock or user switch. The code counts the login window as locked whether or not a prompt is up, which is stricter than the AC."
+  },
+  {
+   "ac": "1519 AC-35",
+   "auditorStatus": "superseded",
+   "finalStatus": "superseded",
+   "refuted": false,
+   "reason": "spec.md:97 reads \"AC-35: Superseded by D-17 (it was the keep-D-04 option)\". D-17 at spec.md:150 removes D-04, and Gate.swift:4-7 and :64-69 at v1.1.12 follow D-17."
+  },
+  {
+   "ac": "1519 AC-36",
+   "auditorStatus": "shipped_tested",
+   "finalStatus": "shipped_tested",
+   "refuted": false,
+   "reason": "Holds, with one citation fix. Helper side: gateDecision (Gate.swift:113-116) refuses keyDown, text, buttonDown, gestureStep and moves on \"locked\". Only held key-ups and button-ups and gestureEnd pass (:104-107). Tested at GateTests.swift:141-147, :157-158, :162-176 and :235-239. Named actions: runAction gates through gateDecision(.keyDown) (main.swift:663) and re-reads the lock (:680, :695, :697). postChord re-reads per key (:637). release (:598-610) is not gated. No test runs runAction or postChord directly. The named-action rule is still exercised by real host logic, not a fake: screenShareSession.logic.ts:1276-1279 runs release_keys while locked and answers other actions ok:false, tested at screenShareActions.session.test.ts:94-111, which drives a locked grab through the real session. Citation fix: screenShareSession.logic.ts:1237-1240 is the Type text path. Ordinary input is dropped while locked at :1196, and screenShareControl.session.test.ts:386-396 tests that path."
+  },
+  {
+   "ac": "1519 AC-53",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "Holds. The content matches D-17 in four places. Docs: screen-sharing.md:153-157, :343-347 and :365-368. Consent: screenShareWindows.logic.ts:144 \"It can type anywhere, password fields included.\" Viewer notes: screenViewer.logic.ts:1014-1024, which word the old blocks as an older SpecWithCode's and say \"Update SpecWithCode on {machine} to type anywhere\". Comments: Gate.swift:4-7, main.swift:12-15, ScreenControlHelper.ts:34-46, contracts screenShare.ts:569-576. The viewer notes are tested (screenViewer.logic.test.ts:551-592). The consent sentence is not: screenShareWindows.logic.test.ts:161-169 checks only the title and buttons, and no test in apps/ contains \"type anywhere, password fields included\". Two stale comments remain: main.swift:867 (\"why typing is off\") and screenViewer.logic.ts:181. Both are cosmetic. Because the key new consent text has no assertion, shipped_untested is right."
+  },
+  {
+   "ac": "AC-46: When the machine's input source differs from the viewing Mac's, the bar names both.",
+   "auditorStatus": "partial",
+   "finalStatus": "partial",
+   "refuted": false,
+   "reason": "The cited code holds at v1.1.12. The helper reads the source with TISCopyCurrentKeyboardInputSource plus 16 UCKeyTranslate samples (native/screen-control/main.swift:403-432). It tells the app every second (main.swift:436-444, 869). inputSourceReport is at Gate.swift:227-233 and tested at GateTests.swift:304-311. The viewer's screenViewerLayoutHint (apps/web/src/components/screenShare/screenViewerText.logic.ts:89-110) names only `source.name`, the machine's. The viewing Mac's side shows only as characters (`ours`) in the bar text at ScreenViewerActions.tsx:204-211. When getLayoutMap is missing, only the machine is named (screenViewerText.logic.ts:97-98, tested at screenViewerText.logic.test.ts:97-106). The hint appears only when the host announced `text` (ScreenViewerActions.tsx:62-73). Tests: screenViewerText.logic.test.ts:70-116 and verify.mjs:681-691 cover the comparison against a fake machine. The AC's 'names both' is not met, so partial stands."
+  },
+  {
+   "ac": "AC-47: \"Dock\" shows the machine's auto-hidden Dock, and its auto-hide setting is unchanged after it.",
+   "auditorStatus": "owner_proof",
+   "finalStatus": "owner_proof",
+   "refuted": false,
+   "reason": "Confirmed. The show_dock action is Control+F3 only (native/screen-control/Actions.swift:9), posted through postChord (main.swift:622-653, run at 672-673). Running `git grep -i 'autohide|com.apple.dock'` over native/ and apps/desktop/src/screenShare finds only an unrelated `autoHideMenuBar` (ScreenViewerWindows.ts:162), so no code changes the Dock setting. GateTests.swift:226 checks only the table entry. verify.mjs:583-598 checks only that the button sends `show_dock` to a fake machine. No agent can show that a synthetic Ctrl-F3 reveals an auto-hidden Dock or that `defaults read com.apple.dock autohide` is unchanged on a real Mac. That needs the owner."
+  },
+  {
+   "ac": "AC-48: Moving the pointer off the picture's bottom sends a move on the machine's last row; a continued push sends moves with a positive deltaY.",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "The cited code holds. On the viewer, a pointer leaving the picture sends a clamped move (apps/web/src/components/screenShare/useScreenControlInput.ts:163-166). A move below the canvas sends y=EDGE_PUSH_Y=1.05 at most every 250 ms (useScreenControlInput.ts:167-179, screenControlInput.logic.ts:39-43), gated on `actions` (ScreenViewerRun.tsx:385). The host maps that to the last row with push:true (tested at apps/desktop/src/screenShare/screenShareActions.session.test.ts:157-165, y 1.05 to 981 push:true, against a fake helper). The positive deltaY exists only in Swift: postPush posts pushSteps=3 moves with pushDelta=+8 (native/screen-control/main.swift:203-214, 192-193; Actions.swift:39-40). `git grep pushDelta|postPush` finds no test that uses them, and GateTests does not check them. The key second half is untested, so shipped_untested stands. Whether the push reveals the Dock on a real Mac is a separate owner check."
+  },
+  {
+   "ac": "AC-49: The Apps strip lists the machine's regular apps with icons, updates within 1 s of a launch or quit, and a click brings the app forward or says it did not.",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "The cited code holds. regularApps filters to .regular (native/screen-control/main.swift:715-717). tellApps sends up to 40 apps, each icon once as a 32 px PNG (main.swift:734-756). A 1 s DispatchSource poll re-reads them (main.swift:878-882). activate runs unhide+activate and checks frontmostApplication after 0.4 s (main.swift:688-707). The viewer asks `apps` once (screenViewer.logic.ts:373-379), renders the strip (ScreenViewerActions.tsx:151-190), and shows the failure note (screenViewer.logic.ts:1067-1075). Every test fakes the machine side: screenShareActions.session.test.ts:39-91 and verify.mjs:599-613 use fake apps and a fake failed result. The Swift listing, icons, change detection and activation are untested. The 1 s poll plus IPC and the sealed send can take slightly over the AC's 1 s worst case. That is a real-machine timing question, not missing code."
+  },
+  {
+   "ac": "AC-50: Each named action runs only from the allow-list, releases every modifier it pressed, and an unknown name is ignored without ending the session.",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "The allow-list and unknown-name handling are tested on the host: parseAction and isUnknownActionName (screenShareActions.session.test.ts:22-37), the unknown `show_widgets` is ignored with no close (:132-142), and a malformed action ends the session (:121-130). The helper guard is at main.swift:593 and Actions.swift:32-36, and the table shape is checked at GateTests.swift:218-231. The key 'releases every modifier it pressed' behaviour is postChord's reverse key-up with flags cleared step by step (native/screen-control/main.swift:645-651), and no test covers it. GateTests checks only the chord tables, and no test compares the Swift actionNames set with SCREEN_SHARE_ACTION_NAMES. An unknown name with extra fields ends the session (test :124-125), which is narrower than the AC. shipped_untested stands."
+  },
+  {
+   "ac": "AC-51: A display connected to the machine during a session appears in the display picker within 2 s.",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "The cited code holds. tick calls checkDisplays every turn (apps/desktop/src/screenShare/screenShareSession.logic.ts:803-804). A turn comes at most every SCREEN_SHARE_FRAME_MIN_MS=330 even when idle (screenSharePicture.logic.ts:103-112, contracts screenShare.ts:35). checkDisplays reads the list every DISPLAYS_CHECK_MS and sends live state on a change (screenShareSession.logic.ts:1295-1310). The real source is Electron.screen.getAllDisplays (ScreenCapture.ts:197-205). The viewer copies the list (screenViewer.logic.ts:483) and shows the picker for more than one display (ScreenViewer.tsx:348-355). screenShareActions.session.test.ts:176-231 tests the polling with a swapped display list and a fake clock, so the hot-plug itself is faked. ScreenCapture.displays has no test, and no web test re-renders the picker on a changed list. shipped_untested stands, and real-display timing needs an owner check."
+  },
+  {
+   "ac": "AC-52: The machine's banner names the viewing machine when the link succeeds; otherwise it shows the approved name plus the claimed name; the announce outcome is logged with its failed step.",
+   "auditorStatus": "partial",
+   "finalStatus": "partial",
+   "refuted": false,
+   "reason": "Confirmed partial. bannerView adds claimedLabel only when `standIn && !machine` (apps/desktop/src/screenShare/screenShareSession.logic.ts:1013-1022). The server sets claimedLabel whenever the claim differs from the approved label (apps/server/src/auth/personDevice.ts:118-127). An unlinked device approved under a real name therefore shows only the approved name, and screenShareViewerName.session.test.ts:138-147 asserts exactly that (standIn false gives claimedLabel undefined). That contradicts 'otherwise ... plus the claimed name'. The linked path is tested at screenShareViewerName.session.test.ts:104-136, with the machine injected. announceViewerMachine returns {outcome, step} (apps/web/src/components/screenShare/viewerVouch.logic.ts:44-77). It is logged through console.info (screenShareBrowser.ts:289) and measure.announce (ScreenViewerRun.tsx:219-220), on the viewing side only. No test shows measure.announce reaching the written receipt."
+  },
+  {
+   "ac": "1519 AC-37",
+   "auditorStatus": "owner_proof",
+   "finalStatus": "owner_proof",
+   "refuted": false,
+   "reason": "Citations hold at v1.1.12. Capture.swift:72-80 installs a cgSessionEventTap/headInsert/defaultTap for keyDown, keyUp and flagsChanged. Capture.swift:39-64 swallows each mapped key while captureAllowed holds (CaptureGate.swift:4-6). Capture.swift:87 checks AXIsProcessTrusted. main.swift:852 dispatches --capture. The tap arms only with sendShortcuts (default true, ScreenViewerRun.tsx:289-295) and keys mode (default keys, screenViewerText.logic.ts:26-33; useScreenControlInput.ts:248). Every chord key is in keyCodes (Tab, Backquote, Space, arrows, Escape, Q/W/H/M; main.swift:57-78). Cmd+Opt+Esc is not taken for the escape chord, which needs Control+Option (Capture.swift:43). The only automated test, useScreenControlInput.test.tsx:10-94, uses a stubbed desktopBridge with hand-fed tap messages (:16-27, :57). GateTests.swift:69-74 tests only the pure captureAllowed. Whether a session tap swallows Dock and loginwindow hotkeys (Cmd+Tab, Ctrl+arrows, Cmd+Opt+Esc) and the chord then acts on the machine can only be shown on a real Mac with Accessibility on. Agents have no path to that. Gap: captureAllowed refuses while the viewing Mac has secure input on (CaptureGate.swift:5). That concerns the viewing Mac, not D-17's controlled Mac."
+  },
+  {
+   "ac": "1519 AC-38",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "All the disarm paths exist. Renderer blur, window blur and a hidden page call stopCapture with on:false (useScreenControlInput.ts:253-264, 397-404, 420). Main-process endCapture SIGKILLs the child (ipc/methods/screenShare.ts:279-282, 302-304; ScreenCaptureKeys.ts:100-108). win.once('blur') stops the helper (ipc/methods/screenShare.ts:342-343). The 25 ms tick re-checks key window, holds() and keysAway through deadline() (ipc/methods/screenShare.ts:308-331; ScreenCaptureKeys.ts:79, 82-85). Stop and End drop enabled (ScreenViewerRun.tsx:378), and cleanup calls stopCapture (useScreenControlInput.ts:448). The Ctrl+Opt+Esc swallow-and-exit is at Capture.swift:43-54. The helper's own lease timer is at Capture.swift:95-99, with lease = heartbeat+1000 (canCaptureKeys, screenCaptureKeys.logic.ts:8-11). The tests drive no real trigger. The 200 ms child-exit test runs a Node fake child (screenCaptureKeys.logic.test.ts:112-121), and its blur, stop and end cases all just call helper.stop() (:169). The real Quartz null fixture and the escape case need SCREEN_CAPTURE_NULL_FIXTURE (:102, :106), which no workflow sets: screen-control-macos.yml:35-36 runs only test.sh, and checks.yml has no screen-share step. The IPC handler ipc/methods/screenShare.ts:283-354 has no test. The hook test uses a stubbed bridge (useScreenControlInput.test.tsx:16-27, 76-78). 'The viewing Mac's own shortcuts then work' also needs an owner check."
+  },
+  {
+   "ac": "1519 AC-39",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "The chip text is at ScreenViewer.tsx:380-398 and the Accessibility link at :400-415. Menu shortcuts are set aside through keysToMachine (ScreenViewerRun.tsx:321-341; ipc/methods/screenShare.ts:355-388; screenViewerKeys.logic.ts:41-55). The app window's quit-hold handler is skipped while keys are away (window/DesktopWindow.ts:1022-1026). Of all this, only Option+Tab to Command+Tab is tested, at the logic level in screenControlInput.logic.test.ts:168-192, plus verify.mjs:615-633, which no CI workflow runs. Nothing outside ScreenViewer.tsx/ScreenViewerRun.tsx references data-screen-mac-shortcuts or macShortcuts, so the chip and the link have no test. The fixture passes sendShortcuts:false and no macShortcuts (tests/screen-share/main.tsx:392-397). DesktopWindow.ts:1025 is untested. ViewerMenuShortcuts is tested only with fake WebContents, so Electron's real setIgnoreMenuShortcuts blocking Cmd+Q needs an owner check. Hole: when keysToMachine fails, input stays enabled (ScreenViewerRun.tsx:332-335, 378) with keysAway false, so Cmd+Q acts locally. The viewer does say so (:425)."
+  },
+  {
+   "ac": "1519 AC-40",
+   "auditorStatus": "shipped_tested",
+   "finalStatus": "shipped_untested",
+   "refuted": true,
+   "reason": "Only the viewer half is tested. ControlInput.key queues the under-Command key-ups before Command's own (screenControlInput.logic.ts:395-410, 425-429). screenControlInput.logic.test.ts:82-100 checks take() and that releaseAll leaves only ShiftLeft, so KeyC is out of the viewer set. The AC also names the helper's held set. That is heldKeys/underCommandKeys in main.swift:98-100 and 364-386, and test.sh:9 does not compile main.swift into gate-tests. With a new viewer the record carries an explicit KeyC up, so the helper empties its set at main.swift:372-373, never reaching keysLetGoWithCommand. That wiring has no test. For an old viewer, the set depends on the underCommandKeys insert condition (main.swift:367-368), which is also untested. GateTests.swift:196-216 tests only the pure keysLetGoWithCommand (Gate.swift:187-191), not the helper's held set. The desktop mirror at screenControl.logic.test.ts:178-193 is HeldInput, which keeps KeyC by design (:191-192). No test covers a KeyC up and Command up split across a 64-event record boundary."
+  },
+  {
+   "ac": "1519 AC-41",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "The code holds. The hook sends an empty record every KEEP_HELD_MS while something is held (useScreenControlInput.ts:119-131). The session renews the helper with link.keep() and re-arms the 5 s held-silence timer (screenShareSession.logic.ts:1205-1208, 1218-1221; SCREEN_SHARE_HELD_SILENCE_MS at contracts screenShare.ts:228). The helper treats any line as activity (main.swift:561, 595-597, 865-866). Old machines (v1.1.5 parseInputRecord) accept empty records, so the ping is skew-safe. The '(AC-41)' session test, screenShareControl.session.test.ts:463-488, sends the pings by hand (:475-478) against the testkit's fake control link. No test exercises the hook's own ping (useScreenControlInput.ts:122-131), and nothing under apps/web tests KEEP_HELD. The helper's keep and silence handling in main.swift is uncompiled in tests. Whether macOS keeps a synthetic modifier down for 10 s needs an owner check."
+  },
+  {
+   "ac": "1519 AC-42",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "caps comes from getModifierState('CapsLock') (useScreenControlInput.ts:368) or from the tap's maskAlphaShift (Capture.swift:62). It is gated to keys2 (screenControlInput.logic.ts:384), parsed on the machine (screenControl.logic.ts:177, 185) and applied in the helper: capsOn (main.swift:542), flags() adds maskAlphaShift (main.swift:160-165), postKey uses flags() (main.swift:378). Tests cover transport only: screenControlInput.logic.test.ts:44-80 and screenControl.logic.test.ts:158-176. The step that cases letters, capsOn into maskAlphaShift on the posted event, is in main.swift, which test.sh:9 does not compile into tests. Whether macOS turns AlphaShift on a synthetic event into upper case needs an owner check. In characters mode letters go as text with the viewer's own casing (useScreenControlInput.ts:323-346; main.swift:392-399)."
+  },
+  {
+   "ac": "1519 AC-43",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "event.repeat is passed (useScreenControlInput.ts:367) and the tap reads autorepeat (Capture.swift:63). repeat goes only to keys2 and only on a key-down (screenControlInput.logic.ts:383), as an optional literal true (contracts screenShare.ts:419-420), and is parsed on the machine (screenControl.logic.ts:176, 184). The helper sets keyboardEventAutorepeat=1 (main.swift:379, 543). Tests cover only the wire: screenControlInput.logic.test.ts:44-66 and screenControl.logic.test.ts:158-172. The posted-event field is set in main.swift, which no test compiles (test.sh:9). Whether a held key arrives as one press followed by autorepeat events needs an owner check. Characters mode sends repeated text with no autorepeat field (main.swift:392-399)."
+  },
+  {
+   "ac": "1519 AC-44",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "ownKeyFlags is at main.swift:158 and the left/right device-bit table at main.swift:86-95. flags() unions them (:160-165). postKey keeps only the own bits and adds the held modifiers (:378), and named actions do the same (:640, :649). None of this is compiled into tests (test.sh:9). GateTests.swift:75-79 covers only the capture-side heldModifierCodes reader (CaptureGate.swift:10-25). The table-parity test, screenControl.logic.test.ts:28-37, slices the source between 'let keyCodes' and 'let modifierFlags' and compares key names only, not flags. Whether CGEvent sets numeric-pad or Fn bits on fresh arrow and F-key events, and whether apps read Left from Right, needs an owner check."
+  },
+  {
+   "ac": "1519 AC-45",
+   "auditorStatus": "shipped_tested",
+   "finalStatus": "shipped_tested",
+   "refuted": false,
+   "reason": "The new codes are in SCREEN_SHARE_KEY_CODES_2 (contracts screenShare.ts:292-302) and in main.swift keyCodes (:79-81). CONTROL_KEY_CODES is that set (screenControl.logic.ts:28). screenControl.logic.test.ts:28-37 reads main.swift and asserts the two tables are equal, using no fakes. The skew tests use the real ControlInput and viewer reducer. A non-keys2 viewer drops ContextMenu, repeat and caps (screenControlInput.logic.test.ts:44-66). Without actions no action record is sent (screenViewer.logic.test.ts:745-766). No text goes to an older machine or helper (screenViewer.logic.test.ts:966-1000). The new machine accepts keys2 fields and refuses bad ones (screenControl.logic.test.ts:158-176). Pings are safe on old machines: v1.1.5 parseInputRecord accepts an empty events array. Minor gaps that do not break the claim: no frozen old-machine parser is fed new-viewer records; the one-line features.includes keys2 derivation (ScreenViewerRun.tsx:384) is not component-tested; verify.mjs:460-467 is not in CI."
+  },
+  {
+   "ac": "1519 AC-54",
+   "auditorStatus": "partial",
+   "finalStatus": "partial",
+   "refuted": false,
+   "reason": "Holds. reviews/review-pr1101-3.md:3 says the reviewer was Claude Opus 5.5 and calls its review of bfe81eb1f same-family. reviews/review-pr1100-2.md:3 says Claude Opus 5.5 reviewed #1100. So '(not Claude)' fails for #1101 and #1100. reviews/review-pr1098-4.md:8 and :14 are two [high]s, and :50-53 shows the PR author accepting them as documented limits. reviews/review-pr1098-5.md:20-22 says the round-5 brief asked for that disposition, so no owner waiver exists. Two corrections to the auditor's evidence: the spec's Review section says #1101 was reviewed by Claude in rounds 2 and 3, not 1 to 3. The spec's 'Shipped PRs (keyboard and apps)' table lists only #1099, #1101 and #1107, so it omits #1097 and #1098 as well as #1100. 'Before merge' cannot be met after the fact. The Sol reviews of #1097, #1098, #1099 and #1107 meet the reviewer order through the recorded fallback."
+  },
+  {
+   "ac": "1519 AC-16",
+   "auditorStatus": "partial",
+   "finalStatus": "partial",
+   "refuted": false,
+   "reason": "Holds. The spec's Review section names gemini-4-neon with a GPT-6.2 Sol fallback, and its 'Ran instead (November 28, 2026)' line records Muse (muse-wonder-full-1.0) as an availability substitute, not an owner decision. The same section says 'Depth: deep for PR 2 (security)'. The PR 2 control path is still at v1.1.12: screenShareSession.logic.ts:1181-1215 (input) and :1228-1255 (typed). The only Sol review of it, #1097 (reviews/review-pr1097-1..3.md), covers the gate rewrite (native/screen-control/Gate.swift:64-69, :102-120). It does not cover the grant and consent path. No owner decision accepting Muse is recorded in the spec Decisions."
+  },
+  {
+   "ac": "1519 AC-01",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "Confirmed at v1.1.12. apps/desktop/src/screenShare/ScreenViewerWindows.ts:116-138 opens or brings forward a window (:118-121 the existing window, :124-125 an in-window owner, :31 and :131 the limit of 8). :209 keeps the title, :210-220 save the bounds, and :221-238 hold the navigation guard and window-open deny. The only test is screenViewerWindows.logic.test.ts (:15, :21, :28, :36, :46, :57, :66), which covers pure helpers only. A grep for ScreenViewerWindows in test files and apps/web/tests finds nothing, so bring-forward, one window per machine and two windows with two sessions are untested. The two-window screenshot is not in the reports."
+  },
+  {
+   "ac": "1519 AC-07",
+   "auditorStatus": "owner_proof",
+   "finalStatus": "owner_proof",
+   "refuted": false,
+   "reason": "Holds. Code: the ScreenViewer.tsx:328-334 Low bandwidth button and the :336-345 stats toggle. screenSharePicture.logic.test.ts:37-42 caps low at 1,280 px and quality 50. screenViewer.logic.test.ts:446-450 sends picture 'low'. screenShareSession.logic.test.ts:953 checks the machine-clock confirmMs in the next frame's header. The remaining agent-closable gap: screenViewerStats.logic.test.ts:34-40 passes no header, so the confirm 'N ms' segment at screenViewer.logic.ts:993 is never asserted. No fixture clicks data-screen-low-bandwidth (grep of apps/web/tests finds it only in ScreenViewer.tsx:331). The owner-only remainder is reports/picture-measurements.md, which does not exist and needs real Connect sessions from M5 to m1."
+  },
+  {
+   "ac": "1519 AC-09",
+   "auditorStatus": "partial",
+   "finalStatus": "partial",
+   "refuted": false,
+   "reason": "Holds. reports/control-spike.md:11 describes an ad-hoc-signed scratch probe started through SpecWithCode, claude and zsh, not the signed helper in Resources. :39 and :47 show section 3 was measured only while M5 was locked, and :52-56 list what was not measured. The D-17 gate depends only on lock detection: native/screen-control/main.swift:127-131 passes secureInput:false and promptWindows:[], and Gate.swift:64-69 returns 'locked' unless an unlocked desktop is positively evidenced. The macOS 27 lock facts (Gate.swift:62, GateTests.swift:94-96, :116-119) rest on an unrecorded agent note. An agent on M5 can close this, as the original spike was agent-run, by running the bundled helper under the installed app and recording trusted:true plus the session dictionary unlocked and locked. So it is partial, not owner_proof."
+  },
+  {
+   "ac": "1519 AC-13",
+   "auditorStatus": "shipped_tested",
+   "finalStatus": "shipped_tested",
+   "refuted": false,
+   "reason": "Holds. Host side: screenShareSession.logic.ts:1184 ends the session on input without a control request, tested at screenShareControl.session.test.ts:178-184. :1190 drops input unless control.mode is 'on'. :1196 drops a locked or other-display record, tested at :386-396, where the lock enters through the real grab path ({kind:'locked'} at :390), not a set flag. :1202 maps through toHelperEvents, and :364-384 assert the global points actually posted (only the helper sink is faked). The 'Type text' branch (:1191-1194) returns before :1196, but typed() has its own lock and display check at :1239-1241, tested at screenShareText.session.test.ts:64 and screenShareTyping.session.test.ts:73. The viewer gates input at screenViewer.logic.test.ts:504-525 and :527-539 and gives the lock words at :583-586. Helper: the real Gate.swift screenBlock and gateDecision are exercised by GateTests.swift:80-158, run by native/screen-control/test.sh and .github/workflows/screen-control-macos.yml:35-36. The real lock reading is owner proof. Not covered: main.swift:127-156 wiring (screenFacts and the hostGate<2 branch). test.sh compiles main.swift but does not run it."
+  },
+  {
+   "ac": "1519 AC-21",
+   "auditorStatus": "partial",
+   "finalStatus": "partial",
+   "refuted": false,
+   "reason": "Holds. apps/desktop/src/computerUse/MacComputerUse.ts:152 shows the first-time prompt only on getMediaAccessStatus('screen') === 'not-determined'. reviews/review-pr1090-1.md:12-13 reran the handler and found the prompt skipped, citing Electron and Chromium sources. machine-readiness.md:50 records the same limit. So 'shows macOS's own prompt the first time' is not met for Screen Recording. Rows and buttons are in ScreenShareSettings.tsx:161, :226, :277, :301 and :311, covered by apps/web/tests/screen-share/verify.mjs:91-101 and :206-216. The 5 s and focus re-read (ScreenShareSettings.tsx:614-622) has no test, and grant then relaunch on a signed Mac was never shown (machine-readiness.md:49)."
+  },
+  {
+   "ac": "1519 AC-27",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "Holds. prepMs is produced at ScreenCapture.ts:82, passed at screenCapture.logic.ts:134, and put in the header at screenShareSession.logic.ts:870. A grep at v1.1.12 finds prepMs in no desktop test. The only test hit, screenViewerMeasure.logic.test.ts:16, is a viewer-side header fixture. So the prepare-time half of the AC is untested on the machine side. The input number half is tested: screenShareSpeed.session.test.ts:110-132 (stats.input 7) and :134-147 (n -3 is not echoed), and screenControl.logic.test.ts:108 with screenControl.logic.ts:215. 'An older machine ignores the number' rests only on the schema (packages/contracts/src/screenShare.ts:556)."
+  },
+  {
+   "ac": "1519 AC-28",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "Holds. screenViewerStats.logic.test.ts:34-40 asserts 'input 40/121 ms \u00b7 lan' but passes no header, so the 'prepare N ms' segment (screenViewer.logic.ts:998) is never asserted. Route classification at screenShareBrowser.ts:153-172 (routeOfPrepared: relay, loopback, tailnet, lan, public) has no test: screenShareBrowser.test.ts has no route, tailnet or loopback case. Input timing from the press is tested at screenViewerMeasure.logic.test.ts:29-43. Two of the line's three named items lack tests."
+  },
+  {
+   "ac": "1519 AC-30",
+   "auditorStatus": "superseded",
+   "finalStatus": "superseded",
+   "refuted": false,
+   "reason": "Holds. The AC text itself is marked superseded by D-17 (spec.md AC-30 line, D-17). At v1.1.12 a grep finds no SecureInputPID in native or apps. screenControl.logic.test.ts:209-213 drops a helper's holder. The surviving clause (an older machine's block is worded, with an update line) is in screenViewer.logic.ts:552-554 and :1017-1022, tested at screenViewer.logic.test.ts:551-559 and :567-592. The system_prompt wording at :1020 is not asserted by text."
+  },
+  {
+   "ac": "1490 AC-10",
+   "auditorStatus": "superseded",
+   "finalStatus": "partial",
+   "refuted": true,
+   "reason": "'Superseded' does not hold for the whole AC. Only the view-only clause is replaced, by 1519 D-05 and D-09 (1519 spec.md:149, :157), with control routed at screenShareSession.logic.ts:672-675. Two clauses remain. First, 'The host code imports nothing from computerUse' is still violated: apps/desktop/src/screenShare/ScreenControlDeps.ts:17 and apps/desktop/src/ipc/methods/screenShare.ts:45 import currentPermissions from computerUse/MacComputerUse.ts. A grep of the 1519 spec finds no decision lifting that rule. Second, the handshake rules (no sealed record before the proof, single-use starts) are not superseded. Only screenShareSession.logic.test.ts:88-95 (the next handshake message only) and :478-496 (other records end the session) were seen. The single-use start and the pre-live reads were not verified here. An unmet clause with no lifting decision makes this partial."
+  },
+  {
+   "ac": "1490 AC-17",
+   "auditorStatus": "shipped_untested",
+   "finalStatus": "shipped_untested",
+   "refuted": false,
+   "reason": "Holds. apps/server/src/environment/ServerEnvironment.ts:332 sets screenShare to hostPlatform === 'darwin', and no server test mentions the capability (a grep of apps/server test files outside screenShare/ finds nothing). apps/web/src/components/screenShare/ViewScreenButton.tsx:72 returns null without the capability. ViewScreenButton appears in no test or fixture (grep finds it only in ScreenViewer.tsx, ViewScreenButton.tsx and MachinesSettings.tsx), and apps/web/tests has no 'View screen' assertion. Only screenShareReadiness.logic.test.ts:124 (readiness word) and the relay refusal tests touch this AC."
+  }
+ ]
+}

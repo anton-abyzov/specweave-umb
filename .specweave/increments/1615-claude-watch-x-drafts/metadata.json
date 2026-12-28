@@ -1,0 +1,15 @@
+{
+  "id": "1615-claude-watch-x-drafts",
+  "uuid": "20c985f6-e4ce-4715-a791-76058eed6429",
+  "status": "abandoned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-03T21:09:32.739Z",
+  "updated": "2026-12-27T17:40:48.841Z",
+  "lastActivity": "2026-12-27T17:40:48.841Z",
+  "title": "Claude on Apple Watch: media analysis and X publication drafts for @aabyzov",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "abandonedReason": "Anton's decision, December 27, 2026",
+  "abandonedAt": "2026-12-27T17:40:48.841Z"
+}

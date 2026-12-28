@@ -1,31 +1,34 @@
 <!doctype html><meta charset=utf-8><style>
-/* ?part=glow&r=48  fills its source, frame inset 40px    ?part=caption&align=left|center|right */
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:transparent}
-#g{position:absolute;inset:40px;border-radius:var(--r);opacity:0;transition:opacity .25s;border:7px solid #ff8a4c;
-box-shadow:0 0 26px 6px rgba(255,112,48,.75),inset 0 0 16px rgba(255,112,48,.45)}
-#g.full{inset:0;border-radius:0;box-shadow:inset 0 0 70px rgba(255,112,48,.7)}
-#g.on{opacity:1;animation:p 1.5s ease-in-out infinite}#g.soft{opacity:.55}
-@keyframes p{50%{opacity:.68}}
+/* part=glow&x&y&w&h&r   frame rectangle inside this source, corner radius (0 is square)
+   part=caption&align=left|center|right   demo=1 sample text   only=Scene: show only when that scene is live
+   Colours: SpecWithCode iris tokens, light #a88cf6, dark #6d4fb5, ink #1b1328. Sizes are canvas pixels, so every scene has the same weight. */
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:transparent}body.hide{visibility:hidden}
+#g{position:absolute;opacity:0;transition:opacity .25s;border:14px solid #a88cf6;outline:4px solid #6d4fb5;outline-offset:-18px;
+box-shadow:0 0 0 4px #6d4fb5,0 0 38px 12px rgba(109,79,181,.9)}
+#g.on{opacity:1;animation:p 1.5s ease-in-out infinite}#g.soft{opacity:.55}@keyframes p{50%{opacity:.75}}
 #c{position:absolute;inset:0;display:flex;align-items:flex-end;padding:20px}
-#b{max-width:100%;background:rgba(232,104,52,.94);color:#fff;font:700 60px/1.25 -apple-system,"Helvetica Neue",sans-serif;
-padding:16px 30px;border-radius:22px;opacity:0;transition:opacity .25s;text-shadow:0 2px 5px rgba(90,25,0,.45);overflow-wrap:anywhere}
-#b.on{opacity:1}#b span{opacity:.82}#b span:last-child{opacity:1}
-</style><div id=r></div><script>
-const p=new URLSearchParams(location.search),r=document.getElementById('r'),cap=p.get('part')==='caption';
-if(cap){const a={left:'flex-start',center:'center',right:'flex-end'}[p.get('align')]||'center';
- r.innerHTML=`<div id=c style="justify-content:${a}"><div id=b></div></div>`}
-else{r.innerHTML='<div id=g></div>';g.style.setProperty('--r',(+p.get('r')||48)+'px');if(p.get('full'))g.classList.add('full')}
-let hide;
-function show(t){const w=t.trim().split(/\s+/).filter(Boolean).slice(-9);
+#b{max-width:100%;white-space:nowrap;background:#1b1328;color:#fff;font:700 84px/1.2 -apple-system,"Helvetica Neue",sans-serif;
+padding:14px 24px;border-radius:26px;border:5px solid #a88cf6;box-shadow:0 0 0 3px #1b1328,0 6px 14px rgba(0,0,0,.4);opacity:0;transition:opacity .2s}
+#b.on{opacity:1}#b span{padding:4px 12px;border-radius:16px;display:inline-block}#b span:last-child{background:#a88cf6;color:#1b1328}
+</style><div id=c><div id=b></div></div><div id=g></div><script>
+const p=new URLSearchParams(location.search),cap=p.get('part')==='caption';
+const num=(k,d)=>p.has(k)?Number(p.get(k)):d;
+if(cap){g.remove();c.style.justifyContent={left:'flex-start',center:'center',right:'flex-end'}[p.get('align')]||'center'}
+else{c.remove();Object.assign(g.style,{left:num('x',0)+'px',top:num('y',0)+'px',width:num('w',0)+'px',height:num('h',0)+'px',borderRadius:num('r',0)+'px'})}
+let hide,last='';
+function show(t){const w=t.trim().split(/\s+/).filter(Boolean).slice(-7);
  if(!w.length){b.classList.remove('on');return}
- b.replaceChildren(...w.map((x,i)=>{const s=document.createElement('span');s.textContent=(i?' ':'')+x;return s}));
+ b.replaceChildren(...w.map(x=>{const s=document.createElement('span');s.textContent=x;return s}));
+ while(b.children.length>1&&b.scrollWidth>b.clientWidth)b.firstChild.remove();
  b.classList.add('on');clearTimeout(hide);hide=setTimeout(()=>b.classList.remove('on'),2500)}
-let last='';
 function apply(s){
  if(!cap){g.classList.toggle('on',s.dictating);g.classList.toggle('soft',!s.dictating&&s.speaking);return}
  if(s.mode==='off'||s.mode==='glow'){last='';b.classList.remove('on');b.replaceChildren();return}
  if(s.text!==last){last=s.text;show(s.text)}}
-function blank(){apply({mode:'off',dictating:false,speaking:false,text:''})}
-if(p.get('demo')){apply({mode:'always',dictating:true,speaking:true,text:'This is what your live caption will look like'});clearTimeout(hide)}
-else{const e=new EventSource('/events?overlay');e.onmessage=m=>apply(JSON.parse(m.data));e.onerror=blank}
+const only=p.get('only');
+if(only&&window.obsstudio){const f=n=>document.body.classList.toggle('hide',n!==only);
+ obsstudio.getCurrentScene(s=>f(s.name));addEventListener('obsSceneChanged',e=>f(e.detail.name))}
+if(p.get('demo')){apply({mode:'always',dictating:true,speaking:true,text:'this is your live caption'});clearTimeout(hide)}
+else{const e=new EventSource('/events?overlay');e.onmessage=m=>apply(JSON.parse(m.data));
+ e.onerror=()=>apply({mode:'off',dictating:false,speaking:false,text:''})}
 </script>

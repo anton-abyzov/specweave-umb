@@ -1,0 +1,21 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-07T20:12:26.561Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-07T20:12:26.563Z","note":"session 01a24e26-8534-7380-b20b-57c99f7ff9b0"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T20:12:26.564Z"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-07T20:19:33.242Z","note":"review by gpt-6.2-sol (openai) at 1befb97150ab: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"T-01","e":"release","by":"codex@antonm5axproled","at":"2026-12-07T20:21:30.816Z"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T20:21:31.407Z"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-07T20:26:35.002Z","note":"review by claude-opus-5-5 (claude) at 4941226a8b16: fix first · reports/reviews/review-claude-opus-5-5-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"release","by":"codex@antonm5axproled","at":"2026-12-07T21:07:13.738Z"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T21:07:14.598Z"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T21:07:38.130Z"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-07T21:10:22.166Z","note":"review by claude-opus-5-5 (claude) at a756af66b734: ship · reports/reviews/review-claude-opus-5-5-2.md","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-07T21:11:06.996Z","evidence":"a756af66b; 77 service-update tests passed across the four affected suites\nHEAD 57f3fead2f","link":"https://github.com/anton-abyzov/specwithcode/pull/1400"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-07T21:11:07.747Z","evidence":"a756af66b; 84 web and 77 server tests passed; Claude Opus 5.5 independently reviewed this exact commit and returned ship\nHEAD 57f3fead2f","link":"https://github.com/anton-abyzov/specwithcode/pull/1400"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T21:49:58.874Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-07T21:49:58.879Z","evidence":"PR #1400 merged as 89e35b827; a756af66b green CI and cross-family ship; rollout.md records installed builds and the published site\nHEAD 41b91a25a1","link":"https://github.com/anton-abyzov/specwithcode/pull/1400"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-07T21:50:00.591Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-07T21:50:00.596Z","evidence":"254 focused web tests passed, including stored-title preservation on topic deletion; PR #1400 merged with 29 completed checks\nHEAD 41b91a25a1","link":"https://github.com/anton-abyzov/specwithcode/pull/1400"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-07T21:52:43.657Z","note":"review by claude-opus-5-5 (claude) at a756af66b734: ship · reports/reviews/review-claude-opus-5-5-3.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-07T21:52:49.045Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-07T21:52:49.049Z","status":"completed"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-07T21:53:13.179Z","note":"review by claude-opus-5-5 (claude) at a756af66b734: ship · reports/reviews/review-claude-opus-5-5-4.md"}

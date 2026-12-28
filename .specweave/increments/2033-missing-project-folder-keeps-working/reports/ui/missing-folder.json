@@ -1,0 +1,18 @@
+[
+  {
+    "state": "link",
+    "notice": "Project folder /Users/example/Projects/release-notes is missing on studio-host. It is a link to /Volumes/Example Drive/release-notes, and the drive \"Example Drive\" is not connected. Threads run in the app folder /Users/example/Persi/Projects/release-notes until it is back.\n\nRelink…\nTry again",
+    "card": [
+      "Try again",
+      "Relink…"
+    ]
+  },
+  {
+    "state": "deleted",
+    "notice": "Project folder /Users/example/Projects/release-notes is missing on studio-host. Threads run in the app folder /Users/example/Persi/Projects/release-notes until it is back.\n\nRelink…\nTry again\nClone again",
+    "card": [
+      "Try again",
+      "Relink…"
+    ]
+  }
+]

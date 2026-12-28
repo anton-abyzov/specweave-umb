@@ -1,0 +1,16 @@
+{
+  "id": "2008-board-read-interruption-speed",
+  "uuid": "7da6fe0a-ddf1-4b99-8bf7-15545bc45108",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-24T03:56:25.572Z",
+  "updated": "2026-12-24T03:56:25.572Z",
+  "lastActivity": "2026-12-24T03:56:25.572Z",
+  "title": "Persi Board loads reliably and quickly, without a fiber interruption error",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

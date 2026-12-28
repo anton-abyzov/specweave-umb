@@ -1,0 +1,19 @@
+{
+  "id": "2085-persi-status-page",
+  "uuid": "92c9cfe6-1fce-4e19-859c-b24c63c3f84f",
+  "status": "active",
+  "type": "feature",
+  "priority": "P2",
+  "created": "2026-12-28T03:57:47.233Z",
+  "updated": "2026-12-28T14:10:12.563Z",
+  "lastActivity": "2026-12-28T14:10:12.563Z",
+  "title": "Persi status page at status.persi.dev",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site",
+    "repositories/anton-abyzov/persi-status",
+    "repositories/anton-abyzov/specweave-status",
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

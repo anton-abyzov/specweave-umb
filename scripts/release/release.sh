@@ -1418,6 +1418,13 @@ ship_track() {
     state_set "$track" done "" "" "dry run ok in ${seconds}s"
     return 0
   fi
+  # A track released on a schedule (studio) starts nothing on a plain request: nothing was
+  # shipped, so there is nothing to verify or clean up, and no "shipped" to report.
+  if grep -q '^No release was started' "$log_file" 2>/dev/null; then
+    state_set "$track" done "" "" "nothing shipped: released on its schedule"
+    log "[$track] nothing shipped: it is released on its schedule (see the log above). For an urgent fix: release.sh ship $track -- --by NAME --urgent REASON --wait"
+    return 0
+  fi
   state_set "$track" verify
   verify_track "$track" "" 0 >"$WORK/ship-verify-$track.json"
   print_verify_table "$WORK/ship-verify-$track.json" 2>&1 | tee -a "$log_file" >&2

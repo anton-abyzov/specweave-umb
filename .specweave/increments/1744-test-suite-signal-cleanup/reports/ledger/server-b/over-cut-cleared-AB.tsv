@@ -1,0 +1,286 @@
+file	describe_path	title	occurrence
+apps/server/src/project/AgentSessionJson.test.ts	transcript JSON projection	matches JSON.parse across %i-character boundaries	1/row5
+apps/server/src/project/AgentSessionScanner.test.ts	parseAgentSessionTranscript	handles the exact record limit and an interior blank overflow=%s	1
+apps/server/src/project/AgentSessionScanner.test.ts	parseAgentSessionTranscript	keeps context markup quoted inside visible Codex user text	1
+apps/server/src/project/AgentSessionScanner.test.ts	parseAgentSessionTranscript	keeps the first prompt when later assistant output exceeds the message limit	1
+apps/server/src/project/AgentSessionScanner.test.ts	parseAgentSessionTranscript	preserves a Codex request heading in a canonical event	1
+apps/server/src/project/AgentSessionScanner.test.ts	parseAgentSessionTranscript	titles a Claude slash command by the command and what was typed after it	1
+apps/server/src/project/CoordinatorStandbyWatch.test.ts	clockJumped	flags a forward step over two ticks and any step backwards	1
+apps/server/src/project/CoordinatorStandbyWatch.test.ts	clockJumped	flags a sleep, where the wall clock ran on and the monotonic clock stopped	1
+apps/server/src/project/CoordinatorStandbyWatch.test.ts	clockJumped	trusts ordinary ticks, including some scheduling delay	1
+apps/server/src/project/CoordinatorStandbyWatch.test.ts	makeStandbyWatch	starts every watch again at process start and after a sleep	1
+apps/server/src/project/CoordinatorStandbyWatch.test.ts	makeStandbyWatch	starts the watch again when the wall clock steps backwards	1
+apps/server/src/project/CoordinatorStandbyWatch.test.ts	shouldTakeOver	starts again after a restart, and needs a new lease to fire	1
+apps/server/src/project/IncrementCopies.test.ts	the newest copy of an increment	counts how far behind a project folder on a branch named with a plus sign is	1
+apps/server/src/project/IncrementCopies.test.ts	the newest copy of an increment	honors a newer %s status over a longer stale ledger and honors a later restart	1/row2
+apps/server/src/project/IncrementCopies.test.ts	the newest copy of an increment	shows the project folder's reviews once a linked reports folder becomes a real one	1
+apps/server/src/project/LooseFileGrants.test.ts	the grant table	lives in memory only: a new server knows no grant	1
+apps/server/src/project/ManagedProjectFolders.test.ts		says every folder name was taken after 100 tries	1
+apps/server/src/project/ManagedProjectFolders.test.ts		says the parent folder is missing, naming it	1
+apps/server/src/project/PersonalAssistantDefaultName.test.ts		does nothing on a machine without an assistant	1
+apps/server/src/project/PersonalAssistantDefaultName.test.ts		matches only personal projects titled exactly an old default	1
+apps/server/src/project/PersonalAssistantMigration.test.ts	PersonalAssistantMigration	is idempotent on retry when participating seats are already linked	1
+apps/server/src/project/PersonalAssistantMigration.test.ts	PersonalAssistantMigration	previews same-name file clashes, excludes localOnly and secretDetected, and flags copied userdata and stale extras	1
+apps/server/src/project/PersonalAssistantMigration.test.ts	PersonalAssistantMigration	refuses migration without explicit owner approval	1
+apps/server/src/project/PersonalAssistantMigration.test.ts	PersonalAssistantMigration	refuses mixed-version peers lacking personalLink	1
+apps/server/src/project/PersonalAssistantMigration.test.ts	PersonalAssistantMigration	refuses unresolved same-name file clashes (no silent overwrite)	1
+apps/server/src/project/PersonalAssistantMigration.test.ts	PersonalAssistantMigration	takes pre-merge DB snapshots on every participating machine before linking and aborts if any snapshot fails	1
+apps/server/src/project/PersonalPeerSync.test.ts	computePersonalRemovalPatch	does nothing when the peer removed only machines this seat does not list	1
+apps/server/src/project/PersonalPeerSync.test.ts	computePersonalSettingsPatch	ignores an icon kind this version does not know	1
+apps/server/src/project/ProjectActionRequests.test.ts		a folder change card counts threads rebound to the same checkout	1
+apps/server/src/project/ProjectActionRequests.test.ts		an add_folder card on a personal project says the assistant can route there	1
+apps/server/src/project/ProjectBoard.test.ts	readProjectBoard	carries at most three blockers but counts every blocked task	1
+apps/server/src/project/ProjectBoardIncrement.test.ts	readProjectBoardIncrement	cuts a long problem at a word boundary and strips markdown	1
+apps/server/src/project/ProjectCloneTracker.integration.test.ts		cancel alone keeps the emptied destination it created so Retry works	1
+apps/server/src/project/ProjectCloneTracker.test.ts	ProjectCloneTracker	cancel interrupts the clone and removes the partial checkout	1
+apps/server/src/project/ProjectCloneTracker.test.ts	ProjectCloneTracker	creates the project first and reports the clone through the stream	1
+apps/server/src/project/ProjectCloneTracker.test.ts	ProjectCloneTracker	discard forgets a project's clone when the project is deleted	1
+apps/server/src/project/ProjectCloneTracker.test.ts	ProjectCloneTracker	does not create a project when the clone cannot be prepared	1
+apps/server/src/project/ProjectCloneTracker.test.ts	ProjectCloneTracker	releases the claim when project creation fails	1
+apps/server/src/project/ProjectCloneTracker.test.ts	parseGitCloneProgressLine	parses git's transfer counters and ignores other output	1
+apps/server/src/project/ProjectContextDelivery.test.ts		never calls a section that was always empty removed	1
+apps/server/src/project/ProjectFaviconResolver.test.ts	ProjectFaviconResolverLive > resolvePath	continues to later sources after an outside-root icon href	1
+apps/server/src/project/ProjectLink.folderless.test.ts	ProjectLink with no folder (1647)	advertises optionalProjectFolder to other machines	1
+apps/server/src/project/ProjectLink.test.ts	ProjectLink	gives a joining copy with no icon the icon the kept copy saved	1
+apps/server/src/project/ProjectLink.test.ts	ProjectLink	links without an icon when the saved icon path is not an image	1
+apps/server/src/project/ProjectLink.test.ts	ProjectLink	replaces an automatic favicon on the joining copy with the saved icon	1
+apps/server/src/project/ProjectLinkMembers.test.ts	member lists follow the coordinator	starts from the reported state: B lists only A and itself, A and C list all three	1
+apps/server/src/project/ProjectRepositoryNote.test.ts	the repositories note	reads back the list it was written with	1
+apps/server/src/project/ProjectRepositorySync.test.ts		syncs a run once across prepare, start and retries	1
+apps/server/src/project/ProjectRuntimeRoot.test.ts	ProjectRuntimeRoot	returns the attached folder as it is, and null with no data folder known	1
+apps/server/src/project/ProjectService.test.ts		persists explicit personal kind and defaults old creation to code	1
+apps/server/src/project/ProjectService.test.ts	ProjectService	rejects active workspace collisions	1
+apps/server/src/project/ProjectSkillsActions.test.ts	vskill argv and output	runs a fixed argv for every action	1
+apps/server/src/project/ProjectSkillsFleet.github.test.ts	Also add on from a connected GitHub repo	keeps the reasons the panel disables a machine for, word for word	1
+apps/server/src/project/ProjectSkillsFleet.test.ts	pushSkillToFleet	maps outcomes it does not know as failures	1
+apps/server/src/project/ProjectSkillsService.test.ts		allowedSkillsCwd keeps the stored spelling of the folder it matches	1
+apps/server/src/project/ProjectStarterSuggestions.test.ts		tells source someone wrote from tests, generated files and odd paths	1
+apps/server/src/project/ProjectStarterSuggestions.test.ts		treats only active increments as open	1
+apps/server/src/project/ProjectWorkspaceFailure.test.ts	findUpdateRefusal	follows nested causes and stops at plain values	1
+apps/server/src/project/RepositoryIdentityResolver.test.ts	RepositoryIdentityResolverLive	accepts only complete partial-clone remote annotations: $suffix	1/row2
+apps/server/src/project/RepositoryIdentityResolver.test.ts	RepositoryIdentityResolverLive	accepts only complete partial-clone remote annotations: $suffix	1/row3
+apps/server/src/project/RepositoryIdentityResolver.test.ts	RepositoryIdentityResolverLive	accepts only complete partial-clone remote annotations: $suffix	1/row6
+apps/server/src/project/RepositoryIdentityResolver.test.ts	RepositoryIdentityResolverLive	refreshes the primary upstream after %s before cache expiry	1/row2
+apps/server/src/project/SkillCatalogNote.test.ts	the generated Skills catalog note	lists each skill with its source, version, agents and machines, under the marker	1
+apps/server/src/project/SkillPublishingAdapter.test.ts	publishing external boundaries	refuses a dangling link at %s before preview	1/row2
+apps/server/src/project/SkillPublishingService.test.ts	preserved skill frontmatter	rejects unsafe YAML before external calls: %s	1/row2
+apps/server/src/project/SkillPublishingService.test.ts	preserved skill frontmatter	rejects unsafe YAML before external calls: %s	1/row8
+apps/server/src/project/SpecweaveSetupRequests.test.ts	SpecweaveSetupRequests (1396 AC-05, AC-07)	stores the decline until a successful setup clears it	1
+apps/server/src/project/StudioProjectFileLoader.test.ts	StudioProjectFileLoader > load	returns none for schema-invalid files without failing	1
+apps/server/src/project/TaskRouting.test.ts		starts a routed worker at its track entry's saved effort, over the baseline's	1
+apps/server/src/project/ThreadIncrementProgress.state.test.ts	specweaveState (1396 AC-01)	counts an unfinished folder's increments and names the first three, newest first	1
+apps/server/src/project/WorktreeSetupTracker.test.ts	WorktreeSetupTracker	logs per-stage and total durations once when the setup finishes	1
+apps/server/src/project/WorktreeSetupTracker.test.ts	WorktreeSetupTracker	stream never steps back behind the snapshot it started from	1
+apps/server/src/project/WorktreeSetupTracker.test.ts	WorktreeSetupTracker	summarizes durations from the snapshot timestamps	1
+apps/server/src/project/assistantAccess.test.ts	assistant access switch	tells the assistant who controls it	1
+apps/server/src/project/connections/ClaudeAccountConnectors.test.ts	parseAccountConnectors	calls a server that is not connected anything but connected	1
+apps/server/src/project/currentTimeLine.test.ts		follows daylight saving and half-hour zones	1
+apps/server/src/project/firstFeatureSample.test.ts	firstFeatureGuideAfterMark	keeps a finished guide finished	1
+apps/server/src/project/firstFeatureSample.test.ts	firstFeatureGuideAfterMark	starts a left guide again with a new start and no end	1
+apps/server/src/project/knowledge/knowledgeRanking.test.ts	knowledge ranking	puts a standing preference above a decision above a reference	1
+apps/server/src/project/knowledge/knowledgeRanking.test.ts	knowledge ranking	puts the memory file read more often here first	1
+apps/server/src/project/knowledge/knowledgeRanking.test.ts	knowledge ranking	puts the more recently changed of two equal matches first	1
+apps/server/src/project/launchIncrement.test.ts	resolveLaunchIncrement	tells a worker with no increment to plan one before work grows past a small fix	1
+apps/server/src/project/launchIncrement.test.ts	resolveLaunchIncrement > each SpecWeave state against new, NNNN, none and omitted (1396 AC-03)	on: nothing changes	1
+apps/server/src/project/memorySecretScan.test.ts	localOnlyMemorySet	contains each listed memory file once	1
+apps/server/src/project/memorySecretScan.test.ts	localOnlyMemorySet	matches names exactly (case-sensitive, no path normalisation)	1
+apps/server/src/project/memorySecretScan.test.ts	localOnlyMemorySet	returns an empty set for missing settings	1
+apps/server/src/project/nodeToolDirs.test.ts	dropNvmFallbacks	leaves the versions after %s to the end	1/row3
+apps/server/src/project/personalLinkId.test.ts	the account's Persi link id (1448 D-11)	does not carry the user id	1
+apps/server/src/project/personalLinkId.test.ts	the account's Persi link id (1448 D-11)	is the same on every machine of one account and differs between accounts	1
+apps/server/src/project/personalLinkSnapshot.test.ts	makePersonalLinkSnapshotter	waits a minute after a failure, doubling, at most an hour	1
+apps/server/src/project/personalShareDecision.test.ts	waitDetailText	names the starter command, and notes an ignored start flag	1
+apps/server/src/provider/AntigravityProvider.test.ts	Antigravity provider snapshots	publishes the configured sign-in method before any account is checked	1
+apps/server/src/provider/ClaudeModelCatalog.test.ts	Claude model catalog	names the cost of fast mode on every bundled model that offers it	1
+apps/server/src/provider/ClaudePromptCache.test.ts	claudePromptCacheTtlMs	returns the lifetime in milliseconds for each TTL mode	1
+apps/server/src/provider/ClaudeProvider.test.ts	native Claude authorization metadata	does not authorize a claimed Max plan with %s	1/row2
+apps/server/src/provider/ClaudeProvider.test.ts	native Claude authorization metadata	does not authorize a claimed Max plan with %s	1/row3
+apps/server/src/provider/ClaudeProvider.test.ts	native Claude authorization metadata	names the renamed Ultra plan that Claude Code 2.1.302 reports	1
+apps/server/src/provider/ClaudeProvider.test.ts	native subscription status corroboration	explains a Console sign-in without a claude.ai login behind it	1
+apps/server/src/provider/ClaudeProvider.test.ts	native subscription status corroboration	keeps %s unverified	1/row2
+apps/server/src/provider/ClaudeProvider.test.ts	native subscription status corroboration	keeps %s unverified	1/row4
+apps/server/src/provider/ClaudeProvider.test.ts	native subscription status corroboration	keeps %s without a plan unverified	1/row2
+apps/server/src/provider/ClaudeProvider.test.ts	native subscription status corroboration	preserves explicit source %s on %s without native fallback	1/row4
+apps/server/src/provider/ClaudeProvider.test.ts	native subscription status corroboration	reads token source %s with key source %s and plan %s as %s	1/row3
+apps/server/src/provider/ClaudeProvider.test.ts	native subscription status corroboration	reads token source %s with key source %s and plan %s as %s	1/row4
+apps/server/src/provider/ClaudeProvider.test.ts	native subscription status corroboration	reads token source %s with key source %s and plan %s as %s	1/row7
+apps/server/src/provider/ClaudeWorkflowPolicy.test.ts	Claude human origin	does not promote delivered text to human origin: %j	1/row2
+apps/server/src/provider/ClaudeWorkflowPolicy.test.ts	Claude human origin	does not promote delivered text to human origin: %j	1/row4
+apps/server/src/provider/ClaudeWorkflowPolicy.test.ts	Claude human origin	does not promote delivered text to human origin: %j	1/row5
+apps/server/src/provider/CodexChatGptAuth.test.ts		includes accounts from other Codex instances in the environment	1
+apps/server/src/provider/CodexChatGptAuth.test.ts		reports connections without an email separately from identifiable accounts	1
+apps/server/src/provider/CodexDeveloperInstructions.test.ts	Studio browser developer instructions	prefers the product-native preview tools in both collaboration modes	1
+apps/server/src/provider/CodexDeveloperInstructions.test.ts	buildCodexDeveloperInstructions	describes Markdown media support in the runtime context in both modes	1
+apps/server/src/provider/CodexDeveloperInstructions.test.ts	buildCodexDeveloperInstructions	flattens multiline metadata into single-line runtime info	1
+apps/server/src/provider/CodexDeveloperInstructions.test.ts	buildCodexDeveloperInstructions	varies with the model and effort of each turn	1
+apps/server/src/provider/CodexInstallation.test.ts		downloads the pinned release when the local CLI is unsupported or broken: %j	1/row2
+apps/server/src/provider/CodexInstallation.test.ts		downloads the pinned release when the local CLI is unsupported or broken: %j	1/row4
+apps/server/src/provider/CodexInstallation.test.ts		reuses installed Codex %s without downloading or taking ownership of it	1/row2
+apps/server/src/provider/CodexInstallation.test.ts		reuses installed Codex %s without downloading or taking ownership of it	1/row3
+apps/server/src/provider/Drivers/AcpRegistryDriver.test.ts	acpRegistrySnapshotReadiness for a missing command	answers a local command that is not found as not installed and failed	1
+apps/server/src/provider/Drivers/AntigravitySkills.test.ts	discoverAntigravitySkills	returns no skills when the native roots are missing	1
+apps/server/src/provider/Drivers/AntigravitySkills.test.ts	discoverAntigravitySkills	uses native URI order within a root and skips an invalid higher root	1
+apps/server/src/provider/Drivers/ClaudeExecutable.test.ts	resolveClaudeSdkExecutablePath	returns the configured path when command resolution finds nothing	1
+apps/server/src/provider/Drivers/ClaudeHome.test.ts	ClaudeHome > Claude home resolution	points the signed-out hint at the configured Claude home	1
+apps/server/src/provider/Drivers/ClaudeHome.test.ts	ClaudeHome > Claude home resolution	says which other sign-ins do not count, wherever Claude is signed out	1
+apps/server/src/provider/Drivers/ClaudeSkillDispatch.test.ts	planClaudeSkillDispatch	dispatches currency-prefixed mentions and preserves their source boundaries	1
+apps/server/src/provider/Drivers/ClaudeSkillDispatch.test.ts	planClaudeSkillDispatch	ignores currency amounts and compact monetary expressions	1
+apps/server/src/provider/Drivers/ClaudeSkills.test.ts	discoverClaudeSkills	prefers user skills over project skills on name collisions	1
+apps/server/src/provider/Drivers/ClaudeSkills.test.ts	discoverClaudeSkills	records a skill Claude Code keeps out of its own slash commands	1
+apps/server/src/provider/Drivers/ClaudeSkills.test.ts	discoverClaudeSkills	returns an empty list when no skill roots exist	1
+apps/server/src/provider/Drivers/ClaudeSkills.test.ts	discoverClaudeSkills	switches a skill off by its directory name	1
+apps/server/src/provider/Drivers/CodexHomeLayout.test.ts	CodexHomeLayout > materializeCodexShadowHome	preserves filesystem operation, paths, and cause	1
+apps/server/src/provider/EventNdjsonLogger.test.ts	EventNdjsonLogger	contains hostile event accessors inside guarded serialization	1
+apps/server/src/provider/GrokProvider.test.ts	buildGrokModelCapabilities	keeps non-reasoning Grok models free of reasoning controls	1
+apps/server/src/provider/GrokProvider.test.ts	buildGrokModelsFromSessionModelState	preserves an advertised Grok 4.7 id and account-specific reasoning choices	1
+apps/server/src/provider/GrokProvider.test.ts	parseGrokModelsCliOutput	discovers Grok 4.7 only when the native CLI advertises it	1
+apps/server/src/provider/McpToolPresentation.test.ts	mcpToolPresentation	ignores an invalid logo %s	1/row2
+apps/server/src/provider/McpToolPresentation.test.ts	mcpToolPresentation	ignores source metadata without a valid logo: %j	1/row2
+apps/server/src/provider/McpToolPresentation.test.ts	mcpToolPresentation product name	shows this app's own server as SpecWithCode, not its protocol name	1
+apps/server/src/provider/ModelManifest.test.ts	ModelManifest service	prefers a fetched manifest over the bundle and caches it to disk	1
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	classifies loopback $provider with $label as api	1/row10
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	classifies loopback $provider with $label as api	1/row3
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	classifies loopback $provider with $label as api	1/row4
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	classifies loopback $provider with $label as api	1/row5
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	classifies loopback $provider with $label as api	1/row7
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	classifies loopback $provider with $label as api	1/row8
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	classifies loopback $provider with $label as api	1/row9
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	preserves $provider at $baseUrl with $cost as $billing	1/row12
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	preserves $provider at $baseUrl with $cost as $billing	1/row2
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	preserves $provider at $baseUrl with $cost as $billing	1/row3
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	preserves $provider at $baseUrl with $cost as $billing	1/row4
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	preserves $provider at $baseUrl with $cost as $billing	1/row6
+apps/server/src/provider/PiProvider.test.ts	PiProvider > inventory billing precedence	preserves $provider at $baseUrl with $cost as $billing	1/row9
+apps/server/src/provider/ProviderAuthService.test.ts	ProviderAuthService	handles only a standalone logout command %#	1/row2
+apps/server/src/provider/ProviderAuthService.test.ts	ProviderAuthService	handles only a standalone logout command %#	1/row4
+apps/server/src/provider/ProviderAuthService.test.ts	ProviderAuthService	handles only a standalone logout command %#	1/row5
+apps/server/src/provider/ProviderAuthService.test.ts	ProviderAuthService	handles only a standalone logout command %#	1/row6
+apps/server/src/provider/ProviderInstanceRegistryHydration.teamRules.test.ts	withTeamRules	changes nothing with no rules	1
+apps/server/src/provider/ProviderRegistry.test.ts	ProviderRegistry > ProviderRegistry.layer	drops custom models the refreshed snapshot no longer carries	1
+apps/server/src/provider/ProviderRegistry.test.ts	ProviderRegistry > ProviderRegistry.layer	drops stale OpenCode models missing from a successful refresh	1
+apps/server/src/provider/ProviderRegistry.test.ts	ProviderRegistry > ProviderRegistry.layer	persists merged provider snapshots for the providers that were refreshed	1
+apps/server/src/provider/ProviderRegistry.test.ts	ProviderRegistry > checkClaudeProviderStatus	does not duplicate Claude in full subscription labels	1
+apps/server/src/provider/ProviderRegistry.test.ts	ProviderRegistry > checkCodexProviderStatus	passes configured launch args to the Codex provider probe	1
+apps/server/src/provider/RuntimeInstructions.test.ts		carries the goal owner's closure protocol in studio_thread_record_delivery	1
+apps/server/src/provider/RuntimeInstructions.test.ts		keeps the closeout rule a worker acts on in both response styles	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	asks every harness for one embedded image or video and paths for the rest	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	asks for plain, specific prose without compressing it	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	asks only for the pull requests the server cannot detect	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	does not police the product name: the text agents read already says SpecWithCode	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	follows its own punctuation rules in %s mode	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	includes common formatting once for every harness in %s mode	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	includes the writing rules once for every harness in %s mode	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	keeps reports in SpecWithCode for every provider in %s mode	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	never caps errors, security warnings or confirmations	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	omits unresolved model %s	1/row2
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	presents results in the form quickest to grasp in %s mode	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	requires readable dates without guessing or changing literal data	1
+apps/server/src/provider/RuntimeInstructions.test.ts	buildRuntimeInstructions	states the headless rule once and sets what an environment variable can	1
+apps/server/src/provider/StudioOrchestrationInstructions.test.ts	SpecWithCode orchestration provider instructions	asks for absolute file paths and a one-path-per-line list for manual picks	1
+apps/server/src/provider/StudioOrchestrationInstructions.test.ts	SpecWithCode orchestration provider instructions	asks for an increment on launches in a SpecWeave project and a link to its spec	1
+apps/server/src/provider/StudioOrchestrationInstructions.test.ts	SpecWithCode orchestration provider instructions	asks for app and device access before computer or device use	1
+apps/server/src/provider/StudioOrchestrationInstructions.test.ts	SpecWithCode orchestration provider instructions	asks for thread titles that name the lasting goal and follow a scope change	1
+apps/server/src/provider/StudioOrchestrationInstructions.test.ts	SpecWithCode orchestration provider instructions	puts the paired Chrome ahead of a skill's browser on every provider	1
+apps/server/src/provider/StudioOrchestrationInstructions.test.ts	SpecWithCode orchestration provider instructions	routes computer use, and skills that name other computer-use tools, to computer_*	1
+apps/server/src/provider/StudioOrchestrationInstructions.test.ts	SpecWithCode orchestration provider instructions	separates launching on a machine from moving an existing thread	1
+apps/server/src/provider/StudioOrchestrationInstructions.test.ts	SpecWithCode orchestration provider instructions	tells an agent on Linux or Windows how to get a Mac build done	1
+apps/server/src/provider/StudioOrchestrationInstructions.test.ts	SpecWithCode orchestration provider instructions	tells coordinators to state that simulator and Xcode work needs a Mac	1
+apps/server/src/provider/acp/AcpEffortFallback.test.ts	withAcpEffortFallback	gives Effort when discovery reported no options at all	1
+apps/server/src/provider/acp/AcpJsonRpcConnection.test.ts	AcpSessionRuntime	emits low-level ACP protocol logs for raw and decoded messages	1
+apps/server/src/provider/acp/AcpModelSelection.test.ts	ACP model selection	explains a refusal through the model option of a real catalog	1
+apps/server/src/provider/acp/AcpNativeLogging.test.ts	ACP native logging	filters transient entries from mixed decoded batches	1
+apps/server/src/provider/acp/AcpNativeLogging.test.ts	ACP native logging	keeps mixed and incomplete raw diagnostics	1
+apps/server/src/provider/acp/AcpRegistryAuth.test.ts		starts Copilot device sign-in for the version line Copilot CLI 1.0.114 prints	1
+apps/server/src/provider/acp/AcpRegistryProbe.test.ts	ACP Registry probe	falls back to model-category configuration options	1
+apps/server/src/provider/acp/AcpRuntimeModel.test.ts	AcpRuntimeModel	builds a synthetic load response with initialize mode state	1
+apps/server/src/provider/acp/AcpSessionConfig.test.ts	acpProviderOptionDescriptors	yields no fast descriptor for Gemini CLI, whose session has no config options	1
+apps/server/src/provider/acp/AcpStderr.test.ts	AcpStderr	keeps a bounded tail of stderr chunks	1
+apps/server/src/provider/acp/AntigravityAcpSupport.test.ts	applyAntigravityAcpModelSelection	rejects unavailable or non-native model ID %s without selecting a fallback	1/row3
+apps/server/src/provider/acp/AntigravityAcpSupport.test.ts	applyAntigravityAcpModelSelection	uses the native default for %s without sending an internal model ID	1/row2
+apps/server/src/provider/acp/AntigravityProtocol.test.ts	Antigravity permissions and questions	keeps the question open for an unsupported answer: %j	1/row2
+apps/server/src/provider/acp/AntigravityProtocol.test.ts	Antigravity permissions and questions	keeps the question open for an unsupported answer: %j	1/row3
+apps/server/src/provider/acp/AntigravityProtocol.test.ts	Antigravity permissions and questions	keeps the question open for an unsupported answer: %j	1/row7
+apps/server/src/provider/acp/AntigravityProtocol.test.ts	Antigravity permissions and questions	keeps the question open for an unsupported answer: %j	1/row8
+apps/server/src/provider/acp/CopilotDeviceAuthentication.test.ts	Copilot sign-in failure messages name the cause and the fix	never uses the old catch-all text	1
+apps/server/src/provider/acp/CopilotDeviceAuthentication.test.ts	Copilot sign-in failure messages name the cause and the fix	points a missing CLI at Install / update agent	1
+apps/server/src/provider/acp/CopilotDeviceAuthentication.test.ts	Copilot sign-in failure messages name the cause and the fix	says the CLI did not answer, with the timeout or exit code, and to retry	1
+apps/server/src/provider/acp/CursorTransportFailure.test.ts	CursorTransportFailure	preserves prose, code and non-transport errors: %s	1/row10
+apps/server/src/provider/acp/CursorTransportFailure.test.ts	CursorTransportFailure	preserves prose, code and non-transport errors: %s	1/row13
+apps/server/src/provider/acp/CursorTransportFailure.test.ts	CursorTransportFailure	preserves prose, code and non-transport errors: %s	1/row3
+apps/server/src/provider/acp/CursorTransportFailure.test.ts	CursorTransportFailure	preserves prose, code and non-transport errors: %s	1/row4
+apps/server/src/provider/acp/CursorTransportFailure.test.ts	CursorTransportFailure	preserves prose, code and non-transport errors: %s	1/row7
+apps/server/src/provider/acp/GeminiApiModelCatalog.test.ts	parseGeminiApiModels	reads nothing from a malformed body	1
+apps/server/src/provider/acp/GrokAcpCliProbe.test.ts	Grok ACP CLI probe	completes a prompt on the agent's default model	1
+apps/server/src/provider/acp/GrokAcpCliProbe.test.ts	Grok ACP CLI probe	finishes a real Grok turn and streams its answer	1
+apps/server/src/provider/acp/GrokAcpCliProbe.test.ts	Grok ACP CLI probe	initialize and authenticate against real grok agent stdio	1
+apps/server/src/provider/acp/GrokAcpCliProbe.test.ts	Grok ACP CLI probe	session/set_model accepts advertised reasoning effort metadata	1
+apps/server/src/provider/acp/XAiAcpExtension.test.ts	XAiAcpExtension	keeps structured Monitor start ACKs running and extracts taskId	1
+apps/server/src/provider/acp/XAiAcpExtension.test.ts	XAiAcpExtension	orders accepted answers by the original xAI question order	1
+apps/server/src/provider/acp/XAiBackgroundTasks.test.ts	Grok background tasks	does not attribute old tasks to a later turn: %s	1/row1
+apps/server/src/provider/acp/XAiBackgroundTasks.test.ts	Grok background tasks	ignores malformed or unrelated outputs: %j	1/row2
+apps/server/src/provider/acp/XAiBackgroundTasks.test.ts	Grok background tasks	ignores malformed or unrelated outputs: %j	1/row3
+apps/server/src/provider/acp/XAiBackgroundTasks.test.ts	Grok background tasks	maps poll status %s / exit %s	1/row4
+apps/server/src/provider/acp/XAiBackgroundTasks.test.ts	Grok background tasks	maps poll status %s / exit %s	1/row5
+apps/server/src/provider/acp/XAiBackgroundTasks.test.ts	Grok background tasks	maps poll status %s / exit %s	1/row7
+apps/server/src/provider/acp/copilotExistingSignIns.test.ts	VS Code Copilot extension	checks stable and Insiders extension folders under HOME or USERPROFILE	1
+apps/server/src/provider/claudeLimitReset.test.ts	isClaudePlanLimitText	does not read %j as a plan limit	1/row2
+apps/server/src/provider/claudeLimitReset.test.ts	isClaudePlanLimitText	does not read %j as a plan limit	1/row3
+apps/server/src/provider/claudeLimitReset.test.ts	isClaudePlanLimitText	does not read %j as a plan limit	1/row5
+apps/server/src/provider/claudeLimitReset.test.ts	isClaudePlanLimitText	reads %j as a plan limit	1/row2
+apps/server/src/provider/claudeLimitReset.test.ts	parseClaudeLimitReset	reads %s	1/row6
+apps/server/src/provider/claudeLimitReset.test.ts	parseClaudeLimitReset	returns null for %s	1/row2
+apps/server/src/provider/claudeUsageLimits.test.ts	a Claude account without a 5-hour limit	draws only the weekly row, as a valid read, when five_hour %s	1/row2
+apps/server/src/provider/claudeUsageLimits.test.ts	claudeRateLimitEventToUpdate	does not hide a supplied invalid reset %s	1/row2
+apps/server/src/provider/claudeUsageLimits.test.ts	claudeRateLimitEventToUpdate	does not hide a supplied invalid reset %s	1/row4
+apps/server/src/provider/claudeUsageLimits.test.ts	claudeRateLimitEventToUpdate	ignores invalid utilization %s instead of normalizing it	1/row4
+apps/server/src/provider/codexLaunchArgs.test.ts	codexAppServerArgs	returns the app-server command for empty launch args	1
+apps/server/src/provider/codexLaunchArgs.test.ts	resolveCodexLaunchArgs	ignores whitespace-only environment values	1
+apps/server/src/provider/codexUsageLimits.test.ts	codexRateLimitsFailureMessage	phrases a dead process differently from a bad answer	1
+apps/server/src/provider/codexUsageLimits.test.ts	codexRateLimitsToLimits	does not invent a period for a duration-less primary on %s	1/row2
+apps/server/src/provider/codexUsageLimits.test.ts	codexRateLimitsToLimits	does not invent a period for a duration-less primary on %s	1/row3
+apps/server/src/provider/codexUsageLimits.test.ts	codexRateLimitsToLimits	does not invent a period for a duration-less primary on %s	1/row4
+apps/server/src/provider/codexUsageLimits.test.ts	codexRateLimitsToLimits	preserves an explicit full-read credit withdrawal from %j	1/row2
+apps/server/src/provider/codexUsageLimits.test.ts	codexRateLimitsToLimits	preserves an explicit full-read credit withdrawal from %j	1/row3
+apps/server/src/provider/codexUsageLimits.test.ts	codexRateLimitsToLimits	preserves an explicit full-read credit withdrawal from %j	1/row4
+apps/server/src/provider/codexUsageLimits.test.ts	codexRateLimitsToLimits	supports legacy reads with no bucket map: %j	1/row2
+apps/server/src/provider/codexUsageLimits.test.ts	codexRateLimitsToLimits	supports legacy reads with no bucket map: %j	1/row3
+apps/server/src/provider/codexUsageLimits.test.ts	codexUsageLimitMessage	names no window when credits run out without one	1
+apps/server/src/provider/codexUsageLimits.test.ts	codexUsageLimitMessage	says only what it knows without a snapshot	1
+apps/server/src/provider/codexUsageLimits.test.ts	sparse main native credit withdrawal	does not infer zero credit from unknown, positive or malformed balance %j	1/row10
+apps/server/src/provider/codexUsageLimits.test.ts	sparse main native credit withdrawal	does not infer zero credit from unknown, positive or malformed balance %j	1/row2
+apps/server/src/provider/codexUsageLimits.test.ts	sparse main native credit withdrawal	does not infer zero credit from unknown, positive or malformed balance %j	1/row3
+apps/server/src/provider/codexUsageLimits.test.ts	sparse main native credit withdrawal	does not infer zero credit from unknown, positive or malformed balance %j	1/row5
+apps/server/src/provider/codexUsageLimits.test.ts	sparse main native credit withdrawal	does not infer zero credit from unknown, positive or malformed balance %j	1/row6
+apps/server/src/provider/codexUsageLimits.test.ts	sparse main native credit withdrawal	does not infer zero credit from unknown, positive or malformed balance %j	1/row8
+apps/server/src/provider/codexUsageLimits.test.ts	sparse main native credit withdrawal	does not infer zero credit from unknown, positive or malformed balance %j	1/row9
+apps/server/src/provider/copilotUsageLimits.test.ts	readCopilotUsageLimits	does not list gh accounts when the Copilot CLI has no stored sign-in	1
+apps/server/src/provider/copilotUsageLimits.test.ts	readCopilotUsageLimits	words the gh sign-in hint by the accounts gh already holds	1
+apps/server/src/provider/cursorSdk.test.ts	Cursor shell spawn guard	still exits on unrelated unhandled rejections	1
+apps/server/src/provider/localModelServer.test.ts	isLocalModelSlug	matches only the local provider's models	1
+apps/server/src/provider/makeManagedServerProvider.installProbe.test.ts	an agent that is not installed	is found in an installer folder the shell's PATH never named	1
+apps/server/src/provider/makeManagedServerProvider.test.ts	makeManagedServerProvider	retains Claude malformed-response evidence through an unsupported refresh	1
+apps/server/src/provider/makeManagedServerProvider.test.ts	makeManagedServerProvider > a check that cannot read the sign-in	has nothing to remember before the first answer	1
+apps/server/src/provider/managedAgents/ManagedAgents.test.ts	Managed Agents beta service	sends the configured response style to the lead and every worker	1
+apps/server/src/provider/muse/MuseAccount.test.ts	museCatalogDownloadArgs	asks for a model no account has, so no turn runs	1
+apps/server/src/provider/opencode2/OpenCode2Server.test.ts	OpenCode2Server.verifyServer	rejects a server that answers with the web UI's HTML	1
+apps/server/src/provider/opencode2/OpenCode2Server.test.ts	OpenCode2Server.verifyServer	reports a server error as a server error, not as unreachable	1
+apps/server/src/provider/opencode2/OpenCode2Server.test.ts	OpenCode2Server.verifyServer	reports an empty-body 401 as a rejected password	1
+apps/server/src/provider/opencode2/OpenCode2Server.test.ts	OpenCode2Server.verifyServer	reports an unreachable server as unreachable	1
+apps/server/src/provider/opencode2/OpenCode2Server.test.ts	OpenCode2Server.verifyServer	returns the version of an authenticated OpenCode 2 server	1
+apps/server/src/provider/opencodeRuntime.cliParsers.test.ts	parseAgentListCliOutput	handles empty input	1
+apps/server/src/provider/opencodeRuntime.cliParsers.test.ts	parseAgentListCliOutput	handles real-world permission blocks with nested paths	1
+apps/server/src/provider/opencodeRuntime.cliParsers.test.ts	parseAgentListCliOutput	parses a single agent	1
+apps/server/src/provider/opencodeRuntime.cliParsers.test.ts	parseModelsCliOutput	handles empty input	1
+apps/server/src/provider/opencodeRuntime.cliParsers.test.ts	parseModelsCliOutput	handles model JSON with variants and nested fields	1
+apps/server/src/provider/opencodeRuntime.cliParsers.test.ts	parseModelsCliOutput	parses a single model from a single provider	1
+apps/server/src/provider/opencodeRuntime.environment.test.ts	resolveOpenCodeConfigContent	falls back to the inherited environment and then an empty config	1
+apps/server/src/provider/opencodeRuntime.environment.test.ts	resolveOpenCodeServerPassword	uses the settings password for a local server	1
+apps/server/src/provider/opencodeRuntime.spawn.test.ts	OpenCode Windows process ownership	`preserves command resolution on ${platform}`	1
+apps/server/src/provider/providerCompatibility.test.ts	provider compatibility	supports every driver without inventing policies for uncovered adapters	1
+apps/server/src/provider/providerMaintenance.test.ts	providerMaintenance	reads the stable formula version from brew info	1
+apps/server/src/provider/providerMaintenanceRunner.test.ts		maintenanceCommandError marks only ProviderInUseError as in use	1
+apps/server/src/provider/providerMaintenanceRunner.test.ts	providerMaintenanceRunner	accepts arbitrary driver-provided update lock keys	1
+apps/server/src/provider/providerMaintenanceRunner.test.ts	providerMaintenanceRunner	runs update commands through Effect ChildProcess when no test runner is injected	1
+apps/server/src/provider/providerSpawnSites.test.ts	provider spawn sites	apply the headless browser environment at every listed spawn site	1
+apps/server/src/provider/providerSpawnSites.test.ts	provider spawn sites	no longer spread the constant by hand, so the override order cannot drift	1
+apps/server/src/provider/providerSpawnSites.test.ts	provider spawn sites	reach a listed spawn site from every provider adapter	1

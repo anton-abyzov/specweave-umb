@@ -1,0 +1,76 @@
+test_or_file	runs_failed	rerun_passed_same_sha	next_commit_passed_untouched	next_commit_passed_touched	guard_tripped_by_pr	rerun_failed_again	non_test_or_no_later_pass	distinct_tests	jobs	top_error
+non-test: PR Gate (typecheck)	12	0	0	0	0	0	12	1	PR Gate (typecheck)	##[error]Process completed with exit code 1.
+src/handoff/HandoffTransferRunner.test.ts	11	8	3	0	0	1	0	3	PR Gate (server 1);PR Gate (server 1/3);PR Gate (server 3);PR Gate (server 3/3)	Error: ENOTEMPTY: directory not empty, rmdir '/tmp/sws6-uknZvw/vt-KJernj/swc-handoff-transfer-yTWfJo/b-repo/.git'
+src/components/screenShare/screenShareClient.test.ts	10	3	5	0	0	2	0	1	PR Gate (web 2/2)	
+src/orchestration-v2/ProjectionStore.slowQueries.test.ts	7	1	0	1	0	8	3	1	PR Gate (server 1);PR Gate (server 3/3)	AssertionError: expected 87.53106700000353 to be below 50
+fleet/test-idle-agents.py	6	3	3	1	0	1	0	1	PR Gate (fleet)	
+fleet/test-rehearse-update.py	6	0	1	5	0	0	0	1	PR Gate (fleet)	
+scripts (package): on SIGTERM stops every child group and removes its temporary folders	6	3	1	2	0	0	0	1	PR Gate (packages)	error: 'Missing expected exception.'
+fleet/test-page-continuity.py	6	0	0	6	0	0	0	1	PR Gate (fleet)	
+src/retiredIcons.guard.test.ts	6	0	0	0	5	0	1	1	PR Gate (web 1/1);PR Gate (web 1/2)	
+fleet/test-update-migration-coverage.py	4	0	0	4	0	0	0	1	PR Gate (fleet)	
+src/i18n/i18n.test.ts	4	0	0	4	0	0	0	1	PR Gate (web 1/1);PR Gate (web 1/2)	
+src/quietLabelledButtons.guard.test.ts	4	0	0	0	4	0	0	1	PR Gate (web 2/2)	
+fleet/test-fleet-desktop-app-stops.py	4	4	0	1	0	0	0	1	PR Gate (fleet)	
+fleet/test-protected-tables-after-restart.py	3	0	3	0	0	0	0	1	PR Gate (fleet)	
+src/orchestration-v2/testkit/OrchestratorReplayFixtures.integration.test.ts	3	2	1	0	0	0	0	4	PR Gate (server 1/3)	AssertionError: expected [ { taskId: 'bt3kw2qpn', …(2) } ] to deeply equal []
+src/persistence/Migrations/055_OrchestrationV2.test.ts	3	0	0	3	0	0	0	2	PR Gate (server 2/3);PR Gate (server 3/3)	AssertionError: expected [ Array(78) ] to deeply equal [ Array(77) ]
+non-test: PR Gate (Google)	2	0	0	0	0	0	2	1	PR Gate (Google)	##[error]Process completed with exit code 1.
+src/designTokens.guard.test.ts	2	0	0	0	2	0	0	1	PR Gate (web 2/2)	
+src/persistence/reconcileV2PreviewMigration.test.ts	2	0	0	2	0	0	0	2	PR Gate (server 1/3)	AssertionError: expected [ …(25) ] to deeply equal [ …(24) ]
+src/components/settings/ProviderSetupSection.test.tsx	2	0	0	2	0	0	0	12	PR Gate (web 2/2)	
+scripts (package): goes from the offer to a sample, through the three steps, to a Done ca	1	0	1	0	0	0	0	1	PR Gate (packages)	error: 'server exited 1'
+src/serverBoot.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 2)	AssertionError: expected '[01:04:01.230] ERROR (#15): Error: Se…' to be '' // Object.is equality
+src/mcp/toolkits/core.test.ts	1	0	1	0	0	0	0	1	PR Gate (server 3)	AssertionError: studio_route_reach_propose: expected null not to be null
+packages/client-runtime (package): server state projection > throttles server configuration writes and fl	1	0	0	1	0	0	0	1	PR Gate (packages)	Error: Test timed out in 5000ms.
+non-test: PR Gate (packages)	1	0	0	0	0	0	1	1	PR Gate (packages)	##[error]Process completed with exit code 1.
+src/provider/acp/AcpRegistrySupport.test.ts	1	0	0	0	0	1	0	1	PR Gate (server 2/3)	AssertionError: expected { status: 'unprepared', …(3) } to match object { status: 'ready', agentId: 'gemini' }
+non-test: No assistant attribution	1	0	0	0	0	0	1	1	No assistant attribution	##[error]Process completed with exit code 1.
+packages/shared (package): sources the person ranked > do not apply when none is ranked or the li	1	0	0	1	0	0	0	1	PR Gate (packages)	AssertionError: expected { instanceId: 'claude-work', …(1) } to deeply equal { instanceId: 'codex', …(1) }
+src/handoff/handoffReviewLock.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 3)	AssertionError: expected { type: 'switch', command: { …(11) } } to match object { command: { …(1) } }
+src/screenShare/noAgentPath.test.ts	1	0	1	0	0	0	0	1	PR Gate (server 1)	AssertionError: expected [ 'auth/personDevice.ts', …(3) ] to deeply equal [ 'auth/personDevice.ts', …(2) ]
+src/provider/providerSpawnSites.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 2/3)	AssertionError: expected [ 'cli/checks.ts' ] to deeply equal []
+src/cli/heavyCheckLock.test.ts	1	0	1	0	0	1	0	2	PR Gate (server 1)	AssertionError: expected 'checks: waiting for the heavy-check g…' to include 'still waiting after'
+src/mcp/toolkits/chrome/handlers.test.ts	1	0	0	1	0	0	0	2	PR Gate (server 2)	AssertionError: expected '{"_id":"Exit","_tag":"Failure","cause…' to contain 'Waiting for approval'
+non-test: PR Gate (web 1/2)	1	0	0	0	0	0	1	1	PR Gate (web 1/2)	##[error]Error: [vitest] No "layerObserver" export is defined on the "../lib/backgroundActivityReporter" mock. Did you f
+src/orchestration-v2/limitHandoffTrack.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 2)	AssertionError: expected [ 'handoff.v2', 'handoff.plan', …(4) ] to deeply equal [ 'handoff.v2', 'handoff.plan', …(3) ]
+src/app/CodexAuthCallback.test.ts	1	0	0	0	0	1	0	1	PR Gate (packages)	
+contrast (package): theme contrast classes > keeps text classes readable in light and dark	1	0	0	1	0	0	0	1	PR Gate (packages)	AssertionError: expected [ Array(1) ] to deeply equal []
+src/themeContrastClasses.test.ts	1	0	0	1	0	0	0	1	PR Gate (web 1/2)	
+src/orchestration-v2/ProviderTurnStartService.memory.test.ts	1	0	0	1	0	1	0	4	PR Gate (server 3)	AssertionError: expected [ { runs: 2, retained: 2 }, …(1) ] to deeply equal [ { runs: 2, retained: +0 }, …(1) ]
+src/orchestration-v2/runtimeLayer.test.ts	1	0	0	1	0	0	0	45	PR Gate (server 3/3)	ProjectStoreV2Error: Project store operation 'apply' failed.
+src/fleet/folderTransfer/twoServer.lan.test.ts	1	0	0	0	0	1	0	1	PR Gate (server 3)	AssertionError: expected [ 'network_changed' ] to include 'retired'
+src/orchestration-v2/runtimeLayer.queueRecovery.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 3/3)	AssertionError: issue was released before tick ended: expected -1 to be above 5
+scripts (package): loads packaged Cursor catalog chunks without credentials or checkout d	1	0	0	1	0	0	0	1	PR Gate (packages)	Error: Build failed with 1 error:
+src/project/ProjectBoard.test.ts	1	0	0	0	0	1	0	1	PR Gate (server 1)	AssertionError: expected 426.4446870000029 to be less than 375
+src/pullRequest/mergeMessage.test.ts	1	0	0	0	0	1	0	1	PR Gate (server 1)	AssertionError: expected false to be true // Object.is equality
+packages/shared (package): projectThreadModel > keeps the project's saved model after the install	1	0	0	1	0	0	0	1	PR Gate (packages)	AssertionError: expected null to deeply equal { instanceId: 'codex', …(1) }
+src/fleet/MachineHandoff.largeProject.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 2/3)	AssertionError: expected [ 'goal', 'instructions', …(4) ] to deeply equal [ 'goal', 'instructions', …(3) ]
+src/orchestration-v2/MachineLimitHandoff.test.ts	1	0	0	1	0	0	0	23	PR Gate (server 2/3)	AssertionError: expected [] to have a length of 1 but got +0
+src/orchestration-v2/ProviderFallbackProjectCompatibility.test.ts	1	0	0	1	0	0	0	3	PR Gate (server 2/3)	AssertionError: expected [] to match object [ …(2) ]
+src/orchestration-v2/ProviderFallbackWorker.limitReply.test.ts	1	0	0	1	0	0	0	2	PR Gate (server 2/3)	AssertionError: expected { type: 'message.dispatch', …(10) } to match object { type: 'message.dispatch', …(3) }
+src/orchestration-v2/MachineLimitHandoff.track.test.ts	1	0	0	1	0	0	0	4	PR Gate (server 2/3)	AssertionError: expected [] to have a length of 1 but got +0
+src/orchestration-v2/ProviderFallbackWorker.preswitchReturn.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 2/3)	AssertionError: expected [] to deeply equal [ Array(1) ]
+src/mcp/OrchestratorMcpService.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 1/3)	AssertionError: expected 'antigravity' to equal 'codex'
+src/orchestration-v2/ProviderFallbackWorker.idlePreswitch.test.ts	1	0	0	1	0	0	0	17	PR Gate (server 1/3)	AssertionError: expected [] to deeply equal [ Array(1) ]
+src/project/WorkerLaunchRoom.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 1/3)	AssertionError: expected { selection: { …(2) }, …(1) } to deeply equal { selection: { …(2) }, …(1) }
+src/project/ProjectCoordinatorService.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 1/3)	AssertionError: expected { instanceId: 'claude', …(1) } to deeply equal { instanceId: 'codex', …(1) }
+src/components/settings/scheduledTasksSettings.logic.test.ts	1	0	0	1	0	0	0	1	PR Gate (web 2/2)	
+src/handoff/handoffPlan.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 3/3)	AssertionError: expected [] to deeply equal [ { check: 'model', …(1) } ]
+src/orchestration-v2/ProviderFallbackWorker.unopenable.test.ts	1	0	0	1	0	0	0	13	PR Gate (server 3/3)	AssertionError: expected [] to deeply equal [ [ 'provider-fallback:t1:r2', …(1) ] ]
+src/provider/providerDiscovery.test.ts	1	0	1	0	0	0	0	1	PR Gate (server 3/3)	AssertionError: expected [ 'grok' ] to deeply equal []
+src/orchestration-v2/ProviderFallbackWorker.test.ts	1	0	0	1	0	0	0	6	PR Gate (server 3/3)	AssertionError: expected [] to have a length of 1 but got +0
+src/mcp/toolkits/project/handlers.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 3/3)	AssertionError: expected { instanceId: 'claude', …(1) } to deeply equal { instanceId: 'claude', …(1) }
+scripts (package): actual empty and web-only matrices preserve scoped reachability	1	0	1	0	0	0	0	1	PR Gate (packages)	error: |-
+src/orchestration-v2/Adapters/AcpAdapterV2.test.ts	1	1	0	0	0	0	0	1	PR Gate (server 3/3)	AssertionError: detached fixture must publish all process IDs: expected false to be true
+src/orchestration-v2/UserFacingErrors.test.ts	1	0	0	1	0	0	0	1	PR Gate (server 1/3)	AssertionError: expected 'Grok Build cannot rewind its conversa…' to equal 'Grok cannot rewind its conversation, …'
+src/components/ProviderUpdateLaunchNotification.logic.test.ts	1	0	0	1	0	0	0	5	PR Gate (web 1/2)	
+fleet/test-preflight-disk.py	1	0	0	1	0	0	0	1	PR Gate (fleet)	
+fleet/test-room-before-stop.py	1	0	0	1	0	0	0	1	PR Gate (fleet)	
+fleet/test-update-admission.py	1	0	0	1	0	0	0	1	PR Gate (fleet)	
+fleet/test-update-page-mode.py	1	0	0	1	0	0	0	1	PR Gate (fleet)	
+fleet/test-update-read-speed.py	1	0	0	1	0	0	0	1	PR Gate (fleet)	
+src/channels/TelegramChannel.test.ts	1	1	0	0	0	0	0	1	PR Gate (server 1/3)	AssertionError: expected +0 to be at least 1
+non-test: PR Gate (server 1)	1	1	0	0	0	0	0	1	PR Gate (server 1)	##[error]Process completed with exit code 1.
+non-test: PR Gate (server 2/3)	1	1	0	0	0	0	0	1	PR Gate (server 2/3)	##[error]Process completed with exit code 100.
+src/components/settings/MachinesSettings.test.tsx	1	0	0	1	0	0	0	35	PR Gate (web 2/2)	

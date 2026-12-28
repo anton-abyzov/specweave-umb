@@ -1,0 +1,18 @@
+{
+  "id": "1631-review-rounds-risk-tiers",
+  "uuid": "8c92c77d-afd9-4a44-a9b2-c39b62ff3977",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T15:59:26.186Z",
+  "updated": "2026-12-04T16:45:24.912Z",
+  "lastActivity": "2026-12-04T16:45:24.912Z",
+  "title": "Review rounds count per PR with risk-tiered caps and a reviewer pick that keeps Gemini 4 Neon first",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-04T16:45:24.911Z",
+  "approvedAt": "2026-12-04T16:45:24.912Z"
+}

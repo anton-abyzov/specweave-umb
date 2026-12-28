@@ -1,0 +1,112 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-13T08:01:40.170Z",
+  "increment": "1845-persi-ambient-appearance",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "95ecbc60457862692185b4425d4ee9b3eeafc9d5",
+        "repo": "anton-abyzov/specwithcode",
+        "url": "https://github.com/anton-abyzov/specwithcode/actions/runs/49082982939/job/150986599116",
+        "checksPassed": 17,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@95ecbc604578 (17 passing checks): https://github.com/anton-abyzov/specwithcode/actions/runs/49082982939/job/150986599116"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out \"$(mktemp -d)\"",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "95ecbc60457862692185b4425d4ee9b3eeafc9d5",
+        "repo": "anton-abyzov/specwithcode",
+        "url": "https://github.com/anton-abyzov/specwithcode/actions/runs/49082982939/job/150986599116",
+        "checksPassed": 17,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@95ecbc604578 (17 passing checks): https://github.com/anton-abyzov/specwithcode/actions/runs/49082982939/job/150986599116"
+      }
+    }
+  ],
+  "acs": {
+    "total": 3,
+    "done": 3,
+    "skippedAccepted": 0,
+    "mixed": 0,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      }
+    ]
+  },
+  "tasks": {
+    "total": 1,
+    "done": 1,
+    "skipped": 0,
+    "open": 0
+  },
+  "skipped": [],
+  "acceptedSkips": [],
+  "ledgerMalformed": 0
+}

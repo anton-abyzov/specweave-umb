@@ -1,0 +1,17 @@
+{
+  "id": "1823-watch-live-vocabulary",
+  "uuid": "cdbb6849-04c2-4707-ba01-c96192faf58f",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T09:14:10.316Z",
+  "updated": "2026-12-12T09:35:10.644Z",
+  "lastActivity": "2026-12-12T09:35:10.644Z",
+  "title": "Apple Watch live voice and personal vocabulary",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

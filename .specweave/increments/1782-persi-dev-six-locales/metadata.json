@@ -1,0 +1,19 @@
+{
+  "id": "1782-persi-dev-six-locales",
+  "uuid": "0a10a66e-751b-4c80-a32b-8fbb9f427028",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-11T04:43:43.023Z",
+  "updated": "2026-12-11T07:51:36.945Z",
+  "lastActivity": "2026-12-11T07:51:36.945Z",
+  "title": "persi.dev full localization for six non-English locales",
+  "project": "specweave-umb",
+  "parent": "1765-persi-dev-home-owner-review",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-11T07:51:36.941Z",
+  "approvedAt": "2026-12-11T07:51:36.945Z"
+}

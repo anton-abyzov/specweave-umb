@@ -1,0 +1,5 @@
+apps/web/src/hooks/useLocalStorage.test.ts	local storage errors	preserves decode failure context for %j	1/row1	delete	each-row	Empty string fails JSON decode in the same catch as not-json	1/row2
+apps/web/src/hooks/useLocalStorage.test.ts	local storage errors	preserves removal failure context	1	delete	duplicate	Same wrap-and-rethrow as the write failure case	preserves write failure context
+apps/web/src/hooks/useNewProject.test.tsx		keeps any other refusal in the server's words	1	delete	trivial	Pass-through of the error message; no branch beyond the Persi case	
+apps/web/src/hooks/useNewProject.test.tsx		names the machine on success and the existing project's own title	1	delete	copy-style	Toast titles and descriptions only	
+apps/web/src/hooks/useNewProject.test.tsx		says the project exists and how to open it when the app cannot open it	1	delete	duplicate	Same onNotOpened toast as the no-folder case	creates a project with no folder: noFolder only, no parent, publish or SpecWeave

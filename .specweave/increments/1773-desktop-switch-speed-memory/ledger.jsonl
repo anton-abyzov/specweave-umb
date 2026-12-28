@@ -1,0 +1,13 @@
+{"t":"*","e":"status","by":"gemini@antonm5axproled","at":"2026-12-10T21:38:10.020Z","status":"active"}
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-12T23:09:43.293Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-12T23:09:43.294Z","evidence":"PR #1627 merged 1c294506a; ProjectReports.test.ts 8/8 passed; 10.6s SQLite scan eliminated\nHEAD 5163905ad","link":"https://github.com/anton-abyzov/specwithcode/pull/1627"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-12T23:09:43.730Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-12T23:09:43.731Z","evidence":"PR #1627 merged 1c294506a; ws.ts enrichProjectShells removed; threadSubagents.test.ts 35/35 passed\nHEAD 5163905ad","link":"https://github.com/anton-abyzov/specwithcode/pull/1627"}
+{"t":"T-03","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-12T23:09:44.158Z"}
+{"t":"T-03","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-12T23:09:44.160Z","evidence":"PR #1627 merged 1c294506a; ChatView.tsx subagentParentRef gated by isProviderSubagent; typecheck:gate 15/15 passed\nHEAD 5163905ad","link":"https://github.com/anton-abyzov/specwithcode/pull/1627"}
+{"t":"T-04","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-12T23:09:44.612Z"}
+{"t":"T-04","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-12T23:09:44.614Z","evidence":"PR #1627 merged 1c294506a; workspaceProviderRefreshCache.test.ts 3/3 + projectAttention.test.ts 70/70 passed\nHEAD 5163905ad","link":"https://github.com/anton-abyzov/specwithcode/pull/1627"}
+{"t":"T-05","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-12T23:09:45.055Z"}
+{"t":"T-05","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-12T23:09:45.056Z","evidence":"M5 after-v2 benchmark saved in reports/after-results-m5.md; Claude Opus 5.5 review verdict ship; PR #1627 merged 1c294506a; urgent release run 49038388752\nHEAD 5163905ad","link":"https://github.com/anton-abyzov/specwithcode/pull/1627"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-12T23:10:33.398Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-12T23:10:33.401Z","status":"completed"}

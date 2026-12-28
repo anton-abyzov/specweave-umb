@@ -1,0 +1,7 @@
+apps/web/src/components/chat/MessagesTimeline.mcp.test.ts		*	1	delete	duplicate	Pass-through to the shared resolver; its cases live in the shared test	packages/shared/src/studioMcpToolPresentation.test.ts
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	restores the composer after closing $toolLifecycleStatus tool output only at the end: $isAtEnd	1	delete	copy-style	Composer resting-layout and scroll polish across 4 rows	
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	does not render markdown title attributes in user messages	1	delete	copy-style	Asserts title attributes absent in static markup	
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	renders a file download button without creating its URL in advance	1	delete	copy-style	Aria labels and absence of an anchor tag in static markup	
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	renders SpecWithCode MCP dynamic tools with the product logo and pretty name	1	delete	duplicate	Logo and name branding; mapping is tested in the shared resolver test	packages/shared/src/studioMcpToolPresentation.test.ts
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	renders a muted failure marker for failed tool lifecycle entries	1	delete	copy-style	Icon and class names for muted failure	
+apps/web/src/components/chat/MessagesTimeline.test.tsx	MessagesTimeline	keeps the red treatment for severe orchestration failures	1	delete	copy-style	Icon and class names for severe failure	

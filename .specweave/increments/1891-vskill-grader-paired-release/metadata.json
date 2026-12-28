@@ -1,0 +1,22 @@
+{
+  "id": "1891-vskill-grader-paired-release",
+  "uuid": "eac1723b-33c7-45c4-ae21-a3ddd5e7bf0c",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-16T06:13:29.230Z",
+  "updated": "2026-12-16T06:57:08.107Z",
+  "lastActivity": "2026-12-16T06:57:08.107Z",
+  "title": "Ship the vskill grader and update fleet installs",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode",
+    "repositories/anton-abyzov/vskill"
+  ],
+  "previousIds": [
+    "1890-vskill-grader-paired-release"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-16T06:57:08.105Z",
+  "approvedAt": "2026-12-16T06:57:08.107Z"
+}

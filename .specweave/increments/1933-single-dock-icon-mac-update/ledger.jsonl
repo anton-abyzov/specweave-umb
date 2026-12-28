@@ -1,0 +1,11 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T05:45:12.405Z","note":"review by gemini-4-neon (google) at c367f19717fc: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T06:03:16.966Z","note":"review by gemini-4-neon (google) at 3f1bc97c2e05: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-18T06:14:32.759Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-18T06:14:32.764Z","note":"session cfff52b4-47f1-4611-877a-788b58f04dde","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T06:14:32.765Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T06:14:32.768Z","evidence":"PR #1795 merged as aa7786bcb1; CI 26/26 green on 3f1bc97c2e; review Verdict: ship (reports/reviews/review-gemini-4-neon-2.md)\nHEAD fbc60daf6","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T06:14:40.154Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T06:14:40.160Z","evidence":"PR #1795 merged as aa7786bcb1; CI 26/26 green on 3f1bc97c2e; review Verdict: ship (reports/reviews/review-gemini-4-neon-2.md)\nHEAD fbc60daf6","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-18T09:14:03.952Z","note":"review by gemini-4-neon (google) at 3f1bc97c2e05: ship · reports/reviews/review-gemini-4-neon-3.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-18T09:14:04.895Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-18T09:14:04.896Z","status":"completed","model":"claude-opus-5-5[1m]"}

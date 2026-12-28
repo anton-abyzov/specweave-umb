@@ -1,0 +1,15 @@
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T07:39:02.991Z","note":"review by gemini-4-neon (google) at 99c6be663dd5: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T08:27:01.922Z","note":"review by gemini-4-neon (google) at a0fa29a7e551: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-09T09:07:17.079Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-09T09:07:17.081Z","note":"session ba68d2b7-015f-4ad1-b38a-72439681897c","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:07:17.082Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:07:18.716Z","evidence":"PR 1433 merged as 11fcac53f; 24 of 24 CI checks green on b0069ecac; handoff and orchestration tests 337 files, 5223 passed; Gemini 4 Neon review round 2: ship\nHEAD ad67e29f79","link":"https://github.com/anton-abyzov/specwithcode/pull/1433","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:07:20.021Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:07:21.486Z","evidence":"PR 1433 merged as 11fcac53f; 24 of 24 CI checks green on b0069ecac; handoff and orchestration tests 337 files, 5223 passed; Gemini 4 Neon review round 2: ship\nHEAD ad67e29f79","link":"https://github.com/anton-abyzov/specwithcode/pull/1433","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:07:23.044Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:07:24.675Z","evidence":"PR 1433 merged as 11fcac53f; 24 of 24 CI checks green on b0069ecac; handoff and orchestration tests 337 files, 5223 passed; Gemini 4 Neon review round 2: ship\nHEAD ad67e29f79","link":"https://github.com/anton-abyzov/specwithcode/pull/1433","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-09T09:07:28.072Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T09:07:29.785Z","evidence":"PR 1433 merged as 11fcac53f; 24 of 24 CI checks green on b0069ecac; handoff and orchestration tests 337 files, 5223 passed; Gemini 4 Neon review round 2: ship\nHEAD ad67e29f79","link":"https://github.com/anton-abyzov/specwithcode/pull/1433","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T09:11:53.695Z","note":"review by gemini-4-neon (google) at b0069ecac2d3: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-09T09:12:13.056Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-09T09:12:13.059Z","status":"completed","model":"claude-fable-5-2[1m]"}

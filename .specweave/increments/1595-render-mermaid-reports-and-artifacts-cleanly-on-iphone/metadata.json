@@ -1,0 +1,15 @@
+{
+  "id": "1595-render-mermaid-reports-and-artifacts-cleanly-on-iphone",
+  "uuid": "ea382807-904d-4a44-9ae8-8d79c454f8bc",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-27T06:19:26.807Z",
+  "updated": "2026-11-27T08:21:44.899Z",
+  "lastActivity": "2026-11-27T08:21:44.899Z",
+  "title": "Render Mermaid, reports and artifacts cleanly on iPhone",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-27T08:21:43.901Z",
+  "approvedAt": "2026-11-27T08:21:44.899Z"
+}

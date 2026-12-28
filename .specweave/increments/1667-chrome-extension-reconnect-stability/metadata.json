@@ -1,0 +1,18 @@
+{
+  "id": "1667-chrome-extension-reconnect-stability",
+  "uuid": "be819c0a-2c76-42d9-8f6c-8186ce191e81",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-05T21:28:17.900Z",
+  "updated": "2026-12-06T07:18:25.867Z",
+  "lastActivity": "2026-12-06T07:18:25.867Z",
+  "title": "Chrome extension reconnect stability",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-06T07:18:25.862Z",
+  "approvedAt": "2026-12-06T07:18:25.867Z"
+}

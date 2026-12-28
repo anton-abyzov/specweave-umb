@@ -1,0 +1,18 @@
+{
+  "id": "1688-instruction-file-editor",
+  "uuid": "92599426-dfd5-4417-a208-02d579bb2ff6",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-06T07:34:11.331Z",
+  "updated": "2026-12-27T20:13:25.058Z",
+  "lastActivity": "2026-12-27T20:13:25.058Z",
+  "title": "Edit and draft the project's AGENTS.md in the app",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-27T20:13:25.056Z",
+  "approvedAt": "2026-12-27T20:13:25.058Z"
+}

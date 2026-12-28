@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/responseStyleDelivery.test.ts		*	1	delete	source-grep	Every case greps adapter source text; each adapter's own test asserts the reply style reaches its instructions	apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts and the other adapter tests
+apps/server/src/orchestration-v2/PullRequestSyncReactor.test.ts	PullRequestSyncReactor	reads no host until an update install's gate is cleared	1	fix		Proves no read with a real 20 ms sleep (TestClock.withLive), so it can pass vacuously; wait on a deterministic signal instead	

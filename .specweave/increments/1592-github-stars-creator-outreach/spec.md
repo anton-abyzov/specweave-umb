@@ -22,19 +22,16 @@ Out: paying anyone; posting on HN, Reddit or Product Hunt (owner posts); posts o
 
 Added December 1, 2026 (D-05): a list of 100 or more YouTube videos and X posts with link, audience and comment fit; public replies from the owner's YouTube channel and X @aabyzov, each specific to its post, disclosing that he makes SpecWithCode, at 10 to 20 a day per platform, stopping if a platform limits the account; a ranked paid shortlist for the engagement phase.
 
+AC-05, AC-07, AC-09, AC-10, AC-12 moved to [1635](../1635-stars-1592-followups/spec.md) on December 4, 2026 (Board triage, owner: acceptance criteria were too many to close under the 8-AC cap). These outreach-execution criteria were logged in 1592 reports, which stay on M5 only (gitignored); each needs a fresh check of its log against the public links.
+
 ## Acceptance Criteria
 
 - [ ] AC-01: `reports/diagnosis.md` states stars per day, traffic, referrers and what the November 24 plan did and did not execute, each with its source command.
 - [ ] AC-02: `reports/creators.md` lists 30 or more creators with audience, a real recent relevant piece, a public contact route or "none found", and a rate marked published or estimate.
 - [ ] AC-03: `reports/venues-and-comparables.md` covers how 4 or more comparable repos grew and 10 or more new awesome-list targets with their rules.
 - [ ] AC-04: A README PR in `anton-abyzov/specwithcode` removes the flagged wording and puts install in the first screen; it is merged when green.
-- [ ] AC-05: Awesome-list submissions without a star gate are filed, each with its URL in `reports/outreach-log.md`.
 - [ ] AC-06: Launch drafts for Show HN, two subreddits, dev.to and Product Hunt exist in `reports/launch-drafts.md`, each following the verified venue rules and the value-first positioning.
-- [ ] AC-07: A personalised message exists for each creator with a public business contact; every message sent is logged in `reports/outreach-log.md` with date, recipient route and status; unsent drafts are marked as drafts with the reason.
-- [ ] AC-09: `reports/engagement-targets.md` lists 100 or more YouTube videos and X posts, each with link, audience and a comment-fit mark.
-- [ ] AC-10: Every public reply is logged in `reports/outreach-log.md` with its target, its own link and visibility status; `reports/report.md` states counts, account warnings and a ranked paid shortlist.
 - [ ] AC-11: `reports/strategy-100-stars.md` matches every star burst to dated events, separates likely from proven causes, and gives each bet a date, an owner and a star estimate with checkpoints.
-- [ ] AC-12: The steps that need no approval are started and logged in `reports/outreach-log.md`; the held items are finished in `reports/launch/` and put to the owner in one question card.
 - [ ] AC-13: After a person's first finished task the app shows one quiet message with a Star on GitHub button and Not now; either choice hides it for good, it never shows on an error, a limit or a waiting question, and it has focused tests.
 - [ ] AC-08: `reports/report.md` gives the diagnosis, what shipped and what was sent, and a paid shortlist with prices and a recommended budget for the owner's decision.
 
@@ -79,28 +76,28 @@ Risks: list maintainers closing self-submissions (one closed already, Engineerin
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/README.md | Test: test -z "$(git -C repositories/anton-abyzov/specwithcode show origin/main:README.md | grep -E 'Never stuck on a limit|free ChatGPT account')"
 
 ### T-05 Awesome-list submissions
-- AC: AC-05 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md | Test: grep -c "github.com/.*/pull/" .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md
+- AC: none (moved to 1635) | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md | Test: grep -c "github.com/.*/pull/" .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md
 
 ### T-06 Launch drafts
 - AC: AC-06 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/launch-drafts.md | Test: grep -c "^## " .specweave/increments/1592-github-stars-creator-outreach/reports/launch-drafts.md
 
 ### T-07 Creator outreach
-- AC: AC-07 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-messages.md, .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md | Test: test -s .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-messages.md
+- AC: none (moved to 1635) | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-messages.md, .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md | Test: test -s .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-messages.md
 
 ### T-08 Report and paid shortlist
 - AC: AC-08 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/report.md | Test: grep -n "Recommended budget" .specweave/increments/1592-github-stars-creator-outreach/reports/report.md
 
 ### T-09 Engagement targets
-- AC: AC-09 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/engagement-targets.md | Test: test $(grep -cE '^\| \[' .specweave/increments/1592-github-stars-creator-outreach/reports/engagement-targets.md) -ge 100
+- AC: none (moved to 1635) | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/engagement-targets.md | Test: test $(grep -cE '^\| \[' .specweave/increments/1592-github-stars-creator-outreach/reports/engagement-targets.md) -ge 100
 
 ### T-10 Public replies, log and engagement report
-- AC: AC-10 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md, .specweave/increments/1592-github-stars-creator-outreach/reports/report.md | Test: grep -c "x.com/aabyzov/status/" .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md
+- AC: none (moved to 1635) | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md, .specweave/increments/1592-github-stars-creator-outreach/reports/report.md | Test: grep -c "x.com/aabyzov/status/" .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md
 
 ### T-11 Strategy to 100 stars
 - AC: AC-11 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/strategy-100-stars.md | Test: grep -c "Expected stars" .specweave/increments/1592-github-stars-creator-outreach/reports/strategy-100-stars.md
 
 ### T-12 Start the unpaid steps and prepare the held ones
-- AC: AC-12 | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md, .specweave/increments/1592-github-stars-creator-outreach/reports/launch/posts.md, repositories/anton-abyzov/specwithcode/README.zh-CN.md | Test: grep -c "ruanyf/weekly/issues/14227" .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md
+- AC: none (moved to 1635) | Files: .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md, .specweave/increments/1592-github-stars-creator-outreach/reports/launch/posts.md, repositories/anton-abyzov/specwithcode/README.zh-CN.md | Test: grep -c "ruanyf/weekly/issues/14227" .specweave/increments/1592-github-stars-creator-outreach/reports/outreach-log.md
 
 ### T-13 Star message in the app
 - AC: AC-13 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/github/StarOnGitHub.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/github/StarOnGitHub.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ChatView.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/messages/ru.ts | Test: git -C repositories/anton-abyzov/specwithcode grep -q "Not now" origin/main -- apps/web/src/components/github

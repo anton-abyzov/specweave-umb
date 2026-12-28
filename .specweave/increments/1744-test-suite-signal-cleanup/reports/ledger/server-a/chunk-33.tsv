@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/ProviderFailure.test.ts		does not split a surrogate pair at the truncation boundary	1	delete	exotic-edge	Surrogate-pair split at the 4096-char truncation of a failure message; worst case is one replacement char at the end of a message	

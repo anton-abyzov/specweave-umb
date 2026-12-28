@@ -1,0 +1,75 @@
+  0 me 100 ground -125.0,195.0 hold 80 d12.0 ground at -125.0,207.0 | hold 80 d13.9 ground at -120.0,208.0 
+  1 me 100 ground -125.0,195.0 fight* 80 d11.1 ground at -124.9,206.1 | fight* 80 d13.2 ground at -120.2,207.3 
+  2 me 100 ground -125.0,195.0 fight* 80 d8.1 ground at -124.8,203.1 | fight* 80 d9.2 ground at -121.1,203.3 
+  3 me 100 ground -125.0,195.0 fight* 80 d5.1 ground at -124.9,200.1 | fight* 80 d4.9 ground at -120.8,197.6 
+  4 me 100 ground -125.0,195.0 fight* 80 d1.7 ground at -124.9,196.7 | fight* 80 d3.6 ground at -121.9,193.2 
+  5 me 100 ground -125.0,194.3 fight* 80 d1.3 ground at -124.7,195.6 | fight* 80 d1.0 ground at -124.1,194.0 
+  6 me 100 ground -125.4,194.0 fight* 80 d2.0 ground at -124.8,195.9 | fight* 80 d0.7 ground at -124.7,194.1 
+  7 me 100 ground -125.5,193.8 fight* 80 d0.9 ground at -125.0,194.5 | fight* 80 d2.6 ground at -122.9,194.0 
+  8 me 100 ground -125.8,193.0 flee 80 d3.5 ground at -124.1,196.1 | flee 80 d4.2 ground at -121.7,193.9 Hand: We were never here.
+  9 me 100 ground -125.8,193.0 flee 80 d7.3 ground at -123.3,199.9 | flee 80 d5.4 ground at -121.9,196.8 Hand: We were never here.
+ 10 me 100 ground -125.8,193.0 flee 80 d11.9 ground at -118.9,202.7 | flee 80 d10.0 ground at -120.9,201.7 Hand: We were never here.
+ 11 me 100 ground -125.8,193.0 flee 80 d17.3 ground at -113.7,205.4 | flee 80 d15.1 ground at -121.0,207.3 Hand: We were never here.
+ 12 me 100 ground -125.8,193.0 flee 80 d22.9 ground at -109.0,208.5 | flee 80 d20.4 ground at -120.1,212.6 Hand: We were never here.
+ 13 me 100 ground -125.8,193.0 flee 80 d28.6 ground at -104.4,212.0 | flee 80 d23.4 ground at -115.5,214.0 Hand: We were never here.
+ 14 me 100 ground -125.8,193.0 flee 80 d34.2 ground at -100.2,215.7 | flee 80 d27.0 ground at -109.8,214.8 Hand: We were never here.
+ 15 me 100 ground -125.8,193.0 flee 80 d37.9 ground at -95.2,215.4 | flee 80 d30.8 ground at -104.3,215.0 Hand: We were never here.
+ 16 me 100 ground -125.8,193.0 flee 80 d42.4 ground at -89.5,214.9 | flee 80 d34.8 ground at -98.5,214.7 Hand: We were never here.
+ 17 me 100 ground -125.6,193.2 flee 80 d47.0 ground at -83.8,214.7 | flee 80 d39.1 ground at -92.9,214.8 Hand: We were never here.
+ 18 me 100 ground -122.8,195.2 flee 80 d48.7 ground at -78.3,215.0 | flee 80 d40.7 ground at -87.2,215.0 Hand: We were never here.
+ 19 me 100 ground -118.3,198.4 flee 80 d48.6 ground at -72.6,215.0 | flee 80 d40.2 ground at -81.7,215.0 Hand: We were never here.
+ 20 me 100 ground -115.0,201.0 flee 80 d49.9 ground at -67.1,214.9 | flee 80 d41.5 ground at -76.0,215.0 Hand: We were never here.
+ 21 me 100 ground -114.7,202.0 flee 80 d54.7 ground at -61.6,214.9 | flee 80 d46.1 ground at -70.5,214.9 Hand: We were never here.
+ 22 me 100 ground -114.7,202.2 flee 80 d58.5 ground at -58.3,217.7 | flee 80 d51.5 ground at -64.9,215.1 Hand: We were never here.
+ 23 me 100 ground -114.7,202.2 flee 80 d60.1 ground at -58.3,222.9 | flee 80 d56.7 ground at -59.6,215.5 Hand: We were never here.
+ 24 me 100 ground -114.7,202.3 flee 80 d62.2 ground at -58.2,228.4 | flee 80 d59.2 ground at -58.2,219.8 Hand: We were never here.
+ 25 me 100 ground -114.3,202.9 flee 80 d64.2 ground at -58.2,233.9 | surrender 80 d60.3 ground at -58.4,225.1 Hand: No more. I yield.
+ 26 me 100 ground -110.7,203.9 flee 80 d63.4 ground at -58.0,239.2 | surrender 80 d57.4 ground at -58.2,227.3 Hand: No more. I yield.
+ 27 me 100 ground -105.4,205.6 flee 80 d61.2 ground at -58.3,244.7 | surrender 80 d52.0 ground at -58.2,227.4 Hand: No more. I yield.
+ 28 me 100 ground -99.9,207.9 flee 80 d59.0 ground at -58.1,249.5 | surrender 80 d46.1 ground at -58.2,227.4 Hand: No more. I yield.
+ 29 me 100 ground -94.6,210.4 flee 80 d55.9 ground at -58.1,252.8 | surrender 80 d40.2 ground at -58.2,227.4 Hand: No more. I yield.
+ 30 me 100 ground -89.5,213.3 flee 80 d52.8 ground at -58.2,255.9 | surrender 80 d34.3 ground at -58.2,227.4 Hand: No more. I yield.
+ 31 me 100 ground -85.1,217.0 flee 80 d50.2 ground at -58.1,259.4 | surrender 80 d28.8 ground at -58.2,227.4 Hand: No more. I yield.
+ 32 me 100 ground -80.9,221.0 flee 80 d46.8 ground at -58.8,262.3 | surrender 80 d23.6 ground at -58.2,227.4 Hand: No more. I yield.
+ 33 me 100 ground -77.4,225.7 flee 80 d41.3 ground at -61.4,263.8 | surrender 80 d19.3 ground at -58.2,227.4 Hand: No more. I yield.
+ 34 me 100 ground -74.3,229.8 flee 80 d38.5 ground at -62.9,266.5 | surrender 80 d16.3 ground at -58.2,227.4 Hand: No more. I yield.
+ 35 me 100 ground -71.8,233.7 surrender 80 d35.8 ground at -63.2,268.4 | surrender 80 d15.0 ground at -58.2,227.4 Hand: No more. I yield.
+ 36 me 100 ground -70.1,239.1 surrender 80 d30.3 ground at -63.3,268.6 | surrender 80 d16.7 ground at -58.2,227.4 Hand: No more. I yield.
+ 37 me 100 ground -68.5,244.5 surrender 80 d24.7 ground at -63.3,268.6 | surrender 80 d20.0 ground at -58.2,227.4 Hand: No more. I yield.
+ 38 me 100 ground -68.1,246.2 gone | gone Hand: No more. I yield.
+ 39 me 100 ground -67.9,246.7 gone | gone Hand: No more. I yield.
+ 40 me 100 ground -67.9,246.7 gone | gone Hand: No more. I yield.
+ 41 me 100 ground -67.9,246.7 gone | gone Hand: No more. I yield.
+ 42 me 100 ground -67.9,246.7 gone | gone Hand: No more. I yield.
+ 43 me 100 ground -67.9,246.7 gone | gone Hand: No more. I yield.
+ 44 me 100 ground -67.9,246.7 gone | gone Hand: No more. I yield.
+ 45 me 100 ground -67.9,246.7 gone | gone Hand: No more. I yield.
+ 46 me 100 ground -67.9,246.7 gone | gone Hand: No more. I yield.
+ 47 me 100 ground -125.0,195.0 hold 80 d9.5 ground at -128.0,204.0 | hold 80 d9.5 ground at -122.0,204.0 Hand: No more. I yield.
+ 48 me 100 ground -125.0,195.0 flee 80 d9.8 ground at -127.0,204.6 | flee 80 d10.4 ground at -121.1,204.6 Hand: We were never here.
+ 49 me 100 ground -125.0,195.0 flee 80 d10.1 ground at -123.7,205.1 | flee 80 d12.0 ground at -119.0,205.4 Hand: We were never here.
+ 50 me 100 ground -125.0,195.0 flee 80 d14.1 ground at -119.4,208.0 | flee 80 d14.8 ground at -117.0,207.4 Hand: We were never here.
+ 51 me 100 ground -125.0,195.0 flee 80 d19.4 ground at -114.8,211.5 | flee 80 d20.1 ground at -113.1,211.2 Hand: We were never here.
+ 52 me 100 ground -125.0,195.0 flee 80 d24.8 ground at -110.2,214.9 | flee 80 d25.8 ground at -108.9,215.2 Hand: We were never here.
+ 53 me 100 ground -125.0,195.2 flee 80 d27.8 ground at -105.4,214.9 | flee 80 d29.4 ground at -103.7,215.4 Hand: We were never here.
+ 54 me 100 ground -125.0,195.2 flee 80 d31.5 ground at -100.0,214.5 | flee 80 d33.7 ground at -97.9,215.1 Hand: We were never here.
+ 55 me 100 ground -124.9,195.2 flee 80 d36.1 ground at -94.5,214.5 | flee 80 d38.4 ground at -92.0,214.8 Hand: We were never here.
+ 56 me 100 ground -125.0,195.2 flee 80 d40.9 ground at -89.2,215.0 | flee 80 d43.4 ground at -86.3,215.0 Hand: We were never here.
+ 57 me 100 ground -124.9,195.3 flee 80 d45.7 ground at -83.6,215.0 | flee 80 d48.7 ground at -80.5,215.2 Hand: We were never here.
+ 58 me 100 ground -124.9,195.4 flee 80 d50.2 ground at -78.4,214.3 | flee 80 d53.9 ground at -74.8,215.1 Hand: We were never here.
+ 59 me 100 ground -124.9,195.4 flee 80 d55.4 ground at -72.8,214.3 | flee 80 d59.3 ground at -69.0,215.1 Hand: We were never here.
+ 60 me 100 ground -124.9,195.4 flee 80 d60.6 ground at -67.5,214.7 | flee 80 d64.6 ground at -63.4,215.0 Hand: We were never here.
+ 61 me 100 ground -124.9,195.4 flee 80 d65.8 ground at -62.2,215.2 | flee 80 d69.4 ground at -58.7,216.3 Hand: We were never here.
+ 62 me 100 ground -124.9,195.4 flee 80 d70.2 ground at -58.2,217.1 | flee 80 d71.6 ground at -58.2,221.2 Hand: We were never here.
+FAILED police.both: they go for both sides, 16 s for the crew and 0 s for the hands
+AssertionError [ERR_ASSERTION]: they go for both sides, 16 s for the crew and 0 s for the hands
+    at Object.police.both (/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lanes/first-visit/tests/rivals.check.ts:634:218)
+    at async <anonymous> (/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lanes/first-visit/tests/rivals.check.ts:817:33) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+rivals: FAILED in police.both

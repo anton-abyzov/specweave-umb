@@ -1,0 +1,8 @@
+{"t":"*","e":"note","by":"codex@macbookpro","at":"2026-11-29T01:40:29.221Z","note":"review by gpt-6.2-sol (openai) at 3e294ec05a0d: ship · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@macbookpro","at":"2026-11-29T01:52:50.244Z","note":"review by gpt-6.2-sol (openai) at f9c818280735: ship · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"*","e":"note","by":"cli@MacBookPro-94.lan","at":"2026-12-19T19:41:05.085Z","note":"renumbered from 1566-iphone-model-picker-remembered-labels-and-search-punctuation to 1979-iphone-model-picker-remembered-labels-and-search-punctuation (lost to 1566-release-specwithcode-1-1-0)"}
+{"t":"T-01","e":"claim","by":"antigravity@macbookpro-94","at":"2026-12-19T19:42:05.688Z"}
+{"t":"T-01","e":"done","by":"antigravity@macbookpro-94","at":"2026-12-19T19:42:24.700Z","evidence":"PR anton-abyzov/persi#1067 merged Dec 5 2026 as 528398e99af59162cad069b0485023b7b0b67c10 (head f9c818280); 14/14 CI checks passed; GPT-6.2 Sol round-2 SHIP (reports/review-2.md); swift test 301/301 passed; simulator UI tests 5 passed/0 failed/1 skipped; shipped desktop v1.1.44..v1.3.14 and iOS App Store 1.0.0(64)..1.0.4(74)\nHEAD 7752737b8"}
+{"t":"*","e":"note","by":"antigravity@macbookpro-94","at":"2026-12-19T19:46:36.404Z","note":"review by gpt-6.2-sol (openai) at f9c818280735: ship · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"status","by":"antigravity@macbookpro-94","at":"2026-12-19T19:46:38.403Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"antigravity@macbookpro-94","at":"2026-12-19T19:46:38.406Z","status":"completed"}

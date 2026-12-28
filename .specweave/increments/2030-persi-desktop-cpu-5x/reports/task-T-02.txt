@@ -1,0 +1,13 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run packages/client-runtime/src/rpc packages/shared/src/providerStatusPatch.test.ts
+# exit 0 — 2026-12-25T02:41:24.037Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-00cb22c6/repositories/anton-abyzov/specwithcode
+
+
+ Test Files  3 passed (3)
+      Tests  56 passed (56)
+   Start at  21:41:22
+   Duration  1.98s (import 49%, transform 33%, tests 17%, setup 1%)
+

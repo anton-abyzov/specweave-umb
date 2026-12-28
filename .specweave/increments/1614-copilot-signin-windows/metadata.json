@@ -1,0 +1,12 @@
+{
+  "id": "1614-copilot-signin-windows",
+  "uuid": "759d93a5-1f41-48dc-b740-f73db7f69a7e",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-03T20:44:27.179Z",
+  "updated": "2026-12-05T18:22:02.000Z",
+  "lastActivity": "2026-12-05T18:22:02.000Z",
+  "title": "Copilot sign-in, status and models on Windows",
+  "project": "specweave-umb"
+}

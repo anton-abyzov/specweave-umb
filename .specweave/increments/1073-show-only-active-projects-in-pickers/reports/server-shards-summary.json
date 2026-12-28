@@ -1,0 +1,83 @@
+{
+  "revision": "7fb339ae80a819e32dca3f040755b4c596b45e38",
+  "source": "/Users/antonabyzov/.specwithcode/checks-receipts/7fb339ae80a819e32dca3f040755b4c596b45e38.json",
+  "serverCommand": {
+    "command": "npm run test:server:sharded -- --shards 6 --out /Users/antonabyzov/.specwithcode/m4/scratch/2026-12-13-1073-mobile/server.7SeNAf",
+    "argv": [
+      "npm",
+      "run",
+      "test:server:sharded",
+      "--",
+      "--shards",
+      "6",
+      "--out",
+      "/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-13-1073-mobile/server.7SeNAf"
+    ],
+    "runCwd": ".",
+    "ok": true,
+    "exitCode": 0,
+    "finishedAt": "2026-12-13T09:34:19.839Z"
+  },
+  "totals": {
+    "files": 1716,
+    "passed": 22351,
+    "skipped": 70,
+    "failed": 0
+  },
+  "shards": [
+    {
+      "shard": 1,
+      "files": 274,
+      "passed": 3155,
+      "skipped": 9,
+      "failed": 0,
+      "report": "/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-13-1073-mobile/server.7SeNAf/server-1.json",
+      "sha256": "62afe66b823771b9a6c4a86b271cfbeae36592f2f097ca13cdbd7e72e301fe73"
+    },
+    {
+      "shard": 2,
+      "files": 287,
+      "passed": 4109,
+      "skipped": 30,
+      "failed": 0,
+      "report": "/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-13-1073-mobile/server.7SeNAf/server-2.json",
+      "sha256": "24580b76e7049fdeb0559261fca6da730550d9e95a7e07552e2bfc65e6ecc641"
+    },
+    {
+      "shard": 3,
+      "files": 288,
+      "passed": 3640,
+      "skipped": 1,
+      "failed": 0,
+      "report": "/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-13-1073-mobile/server.7SeNAf/server-3.json",
+      "sha256": "8c7d606c1d1b92619db2e0f29cb07f105e85188a966d744b55f834c85837be43"
+    },
+    {
+      "shard": 4,
+      "files": 288,
+      "passed": 3975,
+      "skipped": 6,
+      "failed": 0,
+      "report": "/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-13-1073-mobile/server.7SeNAf/server-4.json",
+      "sha256": "b9a62a231fbc222669901e82e61992913b54fb94f6bc8d8bf75198c01b94a31a"
+    },
+    {
+      "shard": 5,
+      "files": 289,
+      "passed": 3732,
+      "skipped": 21,
+      "failed": 0,
+      "report": "/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-13-1073-mobile/server.7SeNAf/server-5.json",
+      "sha256": "409e64b87a3c1de66d6ca859bdb2d60e907e8deda056919aba61679b2db503ec"
+    },
+    {
+      "shard": 6,
+      "files": 290,
+      "passed": 3740,
+      "skipped": 3,
+      "failed": 0,
+      "report": "/Users/antonabyzov/.specwithcode/m4/scratch/2026-12-13-1073-mobile/server.7SeNAf/server-6.json",
+      "sha256": "c9fbbc29bbfb4679f05be11404e79a26fdb63a4e6319e702d40d14e59cd07186"
+    }
+  ]
+}

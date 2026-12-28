@@ -1,0 +1,7 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+packages/shared/src/semver.test.ts	semver helpers	preserves hyphenated prerelease identifiers in normalization and parsing	1	delete	exotic-edge	Hyphen inside a prerelease identifier plus build metadata	orders prerelease identifiers by ASCII and exact numeric magnitude
+packages/shared/src/semver.test.ts	semver helpers	ignores build metadata in precedence and runtime range checks	1	delete	exotic-edge	Build metadata ignored in precedence; no version we compare carries it	
+packages/shared/src/semver.test.ts	semver helpers	normalizes versions with a missing patch segment	1	delete	duplicate	Missing patch segment; the major-only case walks the same padding	normalizes and parses shorthand major-only versions
+packages/shared/src/semver.test.ts	semver helpers	still rejects non-numeric shorthand and keeps empty input empty	1	delete	trivial	Non-numeric input returns null and empty stays empty	
+packages/shared/src/semver.test.ts	semver helpers	compares prerelease versions before stable versions	1	delete	duplicate	Prerelease sorts before stable; the ordering list already ends with it	orders prerelease identifiers by ASCII and exact numeric magnitude
+packages/shared/src/semver.test.ts	semver helpers	falls back to lexical comparison for malformed numeric segments	1	delete	exotic-edge	Lexical fallback for a malformed numeric segment	

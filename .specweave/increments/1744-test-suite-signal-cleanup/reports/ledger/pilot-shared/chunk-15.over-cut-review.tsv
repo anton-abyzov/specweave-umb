@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+packages/shared/src/usageMerge.test.ts	mergeUsage	still collapses two servers reading the same directory	1	delete	duplicate	Same directory read by two servers counted once; cost totals, so held	counts a shared transcript directory once

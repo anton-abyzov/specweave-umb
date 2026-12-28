@@ -1,10 +1,10 @@
 # OBS voice overlay (M5)
 
-An orange glow around the face while Wispr Flow is dictating, and optional live captions. Speech is recognized on this Mac by Apple's English model. Nothing is saved or sent out.
+An iris glow around the face while Wispr Flow is dictating, and optional live captions. Speech is recognized on this Mac by Apple's English model. Nothing is saved or sent out.
 
-Use it: in OBS, open the "Voice overlay" dock (Docks menu) and press Off, Glow only, Captions while dictating or Captions always. It starts on Glow only, and goes back to it when OBS quits.
+Use it: in OBS, open the "Voice overlay" dock (Docks menu) and press Off, Glow, Text in dictation or Text always. It starts on Glow, and goes back to it when OBS quits.
 
-Captions listen to the Shure directly, so muting OBS does not stop them. Press Off or Glow only. Viewers see everything you say while captions are on.
+Captions listen to the Shure directly, so muting OBS does not stop them. Press Off or Glow. Viewers see everything you say while captions are on.
 
 - Install or update: `bash install.sh` (macOS may ask for the microphone again after an update)
 - Test without the microphone: `bash install.sh --self-test`

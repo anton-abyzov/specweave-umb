@@ -1,0 +1,11 @@
+apps/web/src/components/ui/character-count.test.tsx	CharacterCount	shows used and maximum characters with grouping	1	delete	trivial	Number formatting via toLocaleString; Input showCount tests cover the count text	Input showCount > counts a controlled value
+apps/web/src/components/ui/character-count.test.tsx	CharacterCount	warns as the field nears its limit	1	delete	copy-style	Asserts a CSS class name only	
+apps/web/src/components/ui/character-count.test.tsx	CharacterCount linked by id	hides itself from the tree so a label's name stays stable	1	delete	duplicate	aria-hidden is already asserted through Input showCount	Input showCount > reads as the field's description, never as part of its label
+apps/web/src/components/ui/qr-code.test.tsx	QRCodeSvg	supports custom foreground and background colors	1	delete	trivial	Prop pass-through to the SVG fill, no branch	
+apps/web/src/components/ui/switch.mixed.test.tsx	Switch mixed state	is a plain switch when the targets agree	1	delete	trivial	Asserts a class name is absent	
+apps/web/src/components/ui/switch.mixed.test.tsx	Switch mixed state	says Differs when the caller cannot name the targets	1	delete	copy-style	Fallback wording only	
+apps/web/src/components/ui/switch.test.tsx	Switch accessibility	exposes $before before activation and $after after activation	1/row2	delete	each-row	checked to unchecked toggle takes the same branch as row1	1/row1
+apps/web/src/components/ui/toast.logic.test.ts	shouldHideCollapsedToastContent	keeps a single visible toast readable	1	delete	duplicate	Same index-0 branch as the front-most case	shouldHideCollapsedToastContent > keeps the front-most toast readable in a visible stack
+apps/web/src/components/ui/toast.logic.test.ts	buildVisibleToastLayout	treats missing heights as zero	1	delete	trivial	Optional height defaulting to 0, no real branch	
+apps/web/src/components/ui/toastHelpers.test.ts	hiddenToastActionProps	is a defined update payload so Base UI can replace a previous action	1	delete	trivial	Asserts a constant and a pass-through	
+apps/web/src/components/ui/pagePopups.test.tsx	page %s	does not report a close on initial mount and completes ordinary closes once	1	fix		fixed 40ms setTimeout sleeps; wait on the complete callback instead	

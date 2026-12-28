@@ -1,16 +1,17 @@
 {
   "id": "1539-fix-m5-settings-skills-installation-and-packaged-vskill-availability",
   "uuid": "8f104d30-d262-43fd-a995-1dfe825fe1da",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-19T23:04:20.728Z",
-  "updated": "2026-11-20T00:25:38.828Z",
-  "lastActivity": "2026-11-20T00:25:38.828Z",
+  "updated": "2026-12-05T18:24:14.000Z",
+  "lastActivity": "2026-12-05T18:24:14.000Z",
   "title": "Fix M5 Settings Skills installation and packaged vskill availability",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "pauseReason": "Closing review FIX FIRST (implementation missing on main per Dec 1 sweep) \u2014 needs follow-up fix PR."
 }

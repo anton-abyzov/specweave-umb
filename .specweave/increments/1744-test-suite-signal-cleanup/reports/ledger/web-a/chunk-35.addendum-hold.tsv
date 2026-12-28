@@ -1,0 +1,4 @@
+apps/web/src/components/studio/HandoffFolderCopy.test.tsx		folds long worktree lists, names dirty worktrees and the root instead of a dot	1	delete	copy-style	Worktree list folding, Show names summary and root-instead-of-dot wording; display polish with no write path	
+apps/web/src/components/studio/HandoffFolderCopy.test.tsx		keeps Details closed for the Download from GitHub default and opens it for another way	1	delete	copy-style	Details accordion initial state and helper sentence; UI polish	
+apps/web/src/components/studio/HandoffFolderCopy.sourceChanges.test.tsx		names a repository whose only change is its refs or Git settings	1	delete	copy-style	Asserts one sentence for refs or settings only changes; wording of a row label	
+apps/web/src/components/studio/HandoffFolderCopy.sourceChanges.test.tsx		says and more when the source cut the list short	1	delete	copy-style	Asserts the and N more truncation text and a button count label	

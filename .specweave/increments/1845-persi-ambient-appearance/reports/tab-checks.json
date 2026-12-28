@@ -1,0 +1,194 @@
+[
+  {
+    "t": "light",
+    "px": 12,
+    "match": true,
+    "header": 30,
+    "toggle": 30,
+    "text": "12px",
+    "selector": 24,
+    "reset": 24,
+    "icon": 24,
+    "margin": "8px 8px 8px 4px",
+    "warning": "oklch(0.555 0.163 48.998)",
+    "quickMargin": "0px",
+    "quickGradient": false,
+    "pill": 24,
+    "buttons": [
+      [
+        24,
+        24,
+        true
+      ],
+      [
+        24,
+        24,
+        true
+      ]
+    ],
+    "project": 24,
+    "body": "rgb(252, 252, 251)",
+    "main": "rgba(0, 0, 0, 0)",
+    "tint": true
+  },
+  {
+    "t": "light",
+    "px": 16,
+    "match": true,
+    "header": 30,
+    "toggle": 30,
+    "text": "16px",
+    "selector": 32,
+    "reset": 24,
+    "icon": 24,
+    "margin": "8px 8px 8px 4px",
+    "warning": "oklch(0.555 0.163 48.998)",
+    "quickMargin": "0px",
+    "quickGradient": false,
+    "pill": 24,
+    "buttons": [
+      [
+        24,
+        24,
+        true
+      ],
+      [
+        24,
+        24,
+        true
+      ]
+    ],
+    "project": 24,
+    "body": "rgb(252, 252, 251)",
+    "main": "rgba(0, 0, 0, 0)",
+    "tint": true
+  },
+  {
+    "t": "light",
+    "px": 20,
+    "match": true,
+    "header": 30,
+    "toggle": 30,
+    "text": "20px",
+    "selector": 40,
+    "reset": 25,
+    "icon": 30,
+    "margin": "8px 8px 8px 4px",
+    "warning": "oklch(0.555 0.163 48.998)",
+    "quickMargin": "0px",
+    "quickGradient": false,
+    "pill": 30,
+    "buttons": [
+      [
+        24,
+        24,
+        true
+      ],
+      [
+        24,
+        24,
+        true
+      ]
+    ],
+    "project": 24,
+    "body": "rgb(252, 252, 251)",
+    "main": "rgba(0, 0, 0, 0)",
+    "tint": true
+  },
+  {
+    "t": "dark",
+    "px": 12,
+    "match": true,
+    "header": 30,
+    "toggle": 30,
+    "text": "12px",
+    "selector": 24,
+    "reset": 24,
+    "icon": 24,
+    "margin": "8px 8px 8px 4px",
+    "warning": "oklch(0.828 0.189 84.429)",
+    "quickMargin": "0px",
+    "quickGradient": false,
+    "pill": 24,
+    "buttons": [
+      [
+        24,
+        24,
+        true
+      ],
+      [
+        24,
+        24,
+        true
+      ]
+    ],
+    "project": 24,
+    "body": "rgb(38, 38, 36)",
+    "main": "rgba(0, 0, 0, 0)",
+    "tint": true
+  },
+  {
+    "t": "dark",
+    "px": 16,
+    "match": true,
+    "header": 30,
+    "toggle": 30,
+    "text": "16px",
+    "selector": 32,
+    "reset": 24,
+    "icon": 24,
+    "margin": "8px 8px 8px 4px",
+    "warning": "oklch(0.828 0.189 84.429)",
+    "quickMargin": "0px",
+    "quickGradient": false,
+    "pill": 24,
+    "buttons": [
+      [
+        24,
+        24,
+        true
+      ],
+      [
+        24,
+        24,
+        true
+      ]
+    ],
+    "project": 24,
+    "body": "rgb(38, 38, 36)",
+    "main": "rgba(0, 0, 0, 0)",
+    "tint": true
+  },
+  {
+    "t": "dark",
+    "px": 20,
+    "match": true,
+    "header": 30,
+    "toggle": 30,
+    "text": "20px",
+    "selector": 40,
+    "reset": 25,
+    "icon": 30,
+    "margin": "8px 8px 8px 4px",
+    "warning": "oklch(0.828 0.189 84.429)",
+    "quickMargin": "0px",
+    "quickGradient": false,
+    "pill": 30,
+    "buttons": [
+      [
+        24,
+        24,
+        true
+      ],
+      [
+        24,
+        24,
+        true
+      ]
+    ],
+    "project": 24,
+    "body": "rgb(38, 38, 36)",
+    "main": "rgba(0, 0, 0, 0)",
+    "tint": true
+  }
+]

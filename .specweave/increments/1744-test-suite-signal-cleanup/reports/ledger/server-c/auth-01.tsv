@@ -1,0 +1,7 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/auth/DpopReplayStore.test.ts		serializes concurrent recovery finalizers so a waiting finalizer preserves the healthy replacement DB	1	fix		Waits a real 40 ms setTimeout hoping the fiber reaches the OS lock; replace with a deterministic signal that it is blocked	
+apps/server/src/auth/DpopReplayStore.recovery.test.ts		serializes cached-handle operations against a cross-process exclusive recovery lock	1	fix		Child holds the lock for a real 150 ms timer; if the forked record has not reached the lock by then the guard is not exercised	
+apps/server/src/auth/DeviceSignInRequests.test.ts	DeviceSignInRequests	gives pending requests distinct codes	1	keep-unsure		Collision among 50 codes is too rare to test the dedupe loop; only guard that codes are not constant	
+apps/server/src/auth/EnvironmentAuth.test.ts	EnvironmentAuth.layer	keeps user-issued administrative pairing links manageable	1	keep-unsure		Thin, but the only check that admin-scoped user links stay listed and revocable	
+apps/server/src/auth/DpopReplayStore.recovery.test.ts		does not scan secretsDir during steady-state base operations or generation-switch detection	1	keep-unsure		Performance guard against readdir on a large secrets folder; not documented as a budget	
+apps/server/src/auth/PairingGrantStore.test.ts	PairingGrantStore.layer	identifies consume-available failures and preserves their cause	1	keep-unsure		Error tag decides 500 vs 401 for database failures at pairing; possibly covered higher up	

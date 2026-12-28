@@ -1,0 +1,491 @@
+{
+ "what": "Window benchmark: 1.3.29 as shipped (A) beside the finished work (B: main at 42b1a3a8a3, all 16 pull requests) with the app's heap settings on the command line of Chromium. Headless Chromium, no Electron. Both measured servers start with an app's rank, so both windows receive the same updates. 60 s of agents working, then 30 s of switching threads. Every click held the mouse button for 80 ms; opening and going back are timed from letting go.",
+ "pairs": 5,
+ "seedThreads": 5122,
+ "loadAtStart": [
+  27,
+  35,
+  82,
+  47,
+  45
+ ],
+ "figures": {
+  "whole window process while agents work, ms per s": {
+   "1.3.29": 360.6,
+   "now": 55.6,
+   "ratioOfMedians": 6.49,
+   "perPair": {
+    "1.3.29": [
+     360.6,
+     400.3,
+     352.0,
+     352.1,
+     390.8
+    ],
+    "now": [
+     55.6,
+     57.7,
+     54.5,
+     54.1,
+     57.0
+    ],
+    "ratio": [
+     6.49,
+     6.94,
+     6.45,
+     6.51,
+     6.85
+    ]
+   }
+  },
+  "its main thread, ms per s": {
+   "1.3.29": 297.4,
+   "now": 35.5,
+   "ratioOfMedians": 8.37,
+   "perPair": {
+    "1.3.29": [
+     297.4,
+     329.1,
+     289.8,
+     289.2,
+     320.3
+    ],
+    "now": [
+     35.5,
+     36.5,
+     35.1,
+     34.5,
+     36.8
+    ],
+    "ratio": [
+     8.37,
+     9.03,
+     8.26,
+     8.39,
+     8.7
+    ]
+   }
+  },
+  "blocks over 50 ms a minute": {
+   "1.3.29": 152.0,
+   "now": 0,
+   "ratioOfMedians": null,
+   "perPair": {
+    "1.3.29": [
+     152.0,
+     150.9,
+     148.0,
+     153.0,
+     152.0
+    ],
+    "now": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "ratio": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "longest block while agents work, ms": {
+   "1.3.29": 269,
+   "now": 0,
+   "ratioOfMedians": null,
+   "perPair": {
+    "1.3.29": [
+     269,
+     298,
+     254,
+     264,
+     275
+    ],
+    "now": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "ratio": [
+     null,
+     null,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  "whole window process while switching, ms per s": {
+   "1.3.29": 1025.1,
+   "now": 309.3,
+   "ratioOfMedians": 3.31,
+   "perPair": {
+    "1.3.29": [
+     1031.9,
+     1046.1,
+     987.5,
+     1025.1,
+     1013.7
+    ],
+    "now": [
+     312.2,
+     313.4,
+     302.8,
+     297.8,
+     309.3
+    ],
+    "ratio": [
+     3.31,
+     3.34,
+     3.26,
+     3.44,
+     3.28
+    ]
+   }
+  },
+  "main thread while switching, ms per s": {
+   "1.3.29": 698.2,
+   "now": 193.6,
+   "ratioOfMedians": 3.61,
+   "perPair": {
+    "1.3.29": [
+     709.1,
+     705.1,
+     671.7,
+     694.4,
+     698.2
+    ],
+    "now": [
+     199.1,
+     193.6,
+     190.3,
+     189.1,
+     197.9
+    ],
+    "ratio": [
+     3.56,
+     3.64,
+     3.53,
+     3.67,
+     3.53
+    ]
+   }
+  },
+  "longest block while switching, ms": {
+   "1.3.29": 377,
+   "now": 290,
+   "ratioOfMedians": 1.3,
+   "perPair": {
+    "1.3.29": [
+     396,
+     377,
+     354,
+     369,
+     398
+    ],
+    "now": [
+     311,
+     284,
+     287,
+     290,
+     305
+    ],
+    "ratio": [
+     1.27,
+     1.33,
+     1.23,
+     1.27,
+     1.3
+    ]
+   }
+  },
+  "open a thread p50, ms": {
+   "1.3.29": 677.1,
+   "now": 171.3,
+   "ratioOfMedians": 3.95,
+   "perPair": {
+    "1.3.29": [
+     675.5,
+     645.1,
+     677.1,
+     689.7,
+     691.2
+    ],
+    "now": [
+     174.5,
+     168.3,
+     171.3,
+     162.2,
+     175.8
+    ],
+    "ratio": [
+     3.87,
+     3.83,
+     3.95,
+     4.25,
+     3.93
+    ]
+   }
+  },
+  "open a thread p95, ms": {
+   "1.3.29": 846.1,
+   "now": 259.7,
+   "ratioOfMedians": 3.26,
+   "perPair": {
+    "1.3.29": [
+     846.1,
+     845.9,
+     821.0,
+     1022.2,
+     905.8
+    ],
+    "now": [
+     261.7,
+     241.2,
+     261.8,
+     250.6,
+     259.7
+    ],
+    "ratio": [
+     3.23,
+     3.51,
+     3.14,
+     4.08,
+     3.49
+    ]
+   }
+  },
+  "back to the list p50, ms": {
+   "1.3.29": 231.4,
+   "now": 85.8,
+   "ratioOfMedians": 2.7,
+   "perPair": {
+    "1.3.29": [
+     240.3,
+     226.1,
+     222.2,
+     231.4,
+     250.2
+    ],
+    "now": [
+     89.4,
+     85.8,
+     84.4,
+     82.4,
+     86.9
+    ],
+    "ratio": [
+     2.69,
+     2.64,
+     2.63,
+     2.81,
+     2.88
+    ]
+   }
+  },
+  "JavaScript heap after a collection, MB": {
+   "1.3.29": 169.6,
+   "now": 127.3,
+   "ratioOfMedians": 1.33,
+   "perPair": {
+    "1.3.29": [
+     188.3,
+     169.0,
+     169.6,
+     175.9,
+     167.5
+    ],
+    "now": [
+     127.5,
+     126.7,
+     127.2,
+     127.3,
+     127.6
+    ],
+    "ratio": [
+     1.48,
+     1.33,
+     1.33,
+     1.38,
+     1.31
+    ]
+   }
+  },
+  "server while agents work, ms per s": {
+   "1.3.29": 249.4,
+   "now": 134.1,
+   "ratioOfMedians": 1.86,
+   "perPair": {
+    "1.3.29": [
+     234.4,
+     264.1,
+     249.4,
+     218.6,
+     254.8
+    ],
+    "now": [
+     129.1,
+     126.6,
+     134.1,
+     146.6,
+     153.1
+    ],
+    "ratio": [
+     1.82,
+     2.09,
+     1.86,
+     1.49,
+     1.66
+    ]
+   }
+  },
+  "connections per machine": {
+   "1.3.29": 2,
+   "now": 1,
+   "ratioOfMedians": 2.0,
+   "perPair": {
+    "1.3.29": [
+     2,
+     2,
+     2,
+     2,
+     2
+    ],
+    "now": [
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "ratio": [
+     2.0,
+     2.0,
+     2.0,
+     2.0,
+     2.0
+    ]
+   }
+  },
+  "process memory (RSS), MB": {
+   "1.3.29": 1242,
+   "now": 616,
+   "ratioOfMedians": 2.02,
+   "perPair": {
+    "1.3.29": [
+     1283,
+     1151,
+     1242,
+     1282,
+     1184
+    ],
+    "now": [
+     620,
+     627,
+     587,
+     616,
+     614
+    ],
+    "ratio": [
+     2.07,
+     1.84,
+     2.12,
+     2.08,
+     1.93
+    ]
+   }
+  },
+  "updates received per second, each counted once": {
+   "1.3.29": 2.2,
+   "now": 2.3,
+   "ratioOfMedians": 0.99,
+   "perPair": {
+    "1.3.29": [
+     2.2,
+     2.2,
+     2.2,
+     2.3,
+     2.2
+    ],
+    "now": [
+     2.3,
+     2.3,
+     2.3,
+     2.3,
+     2.2
+    ],
+    "ratio": [
+     0.97,
+     0.99,
+     0.97,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  "traffic to the window, MB a minute": {
+   "1.3.29": 25.8,
+   "now": 1.8,
+   "ratioOfMedians": 14.69,
+   "perPair": {
+    "1.3.29": [
+     25.8,
+     25.8,
+     24.2,
+     24.2,
+     25.8
+    ],
+    "now": [
+     1.8,
+     1.8,
+     1.8,
+     1.8,
+     1.7
+    ],
+    "ratio": [
+     14.67,
+     14.72,
+     13.79,
+     13.77,
+     14.72
+    ]
+   }
+  },
+  "provider status part of it, KB a minute": {
+   "1.3.29": 24162.5,
+   "now": 25.6,
+   "ratioOfMedians": 944.07,
+   "perPair": {
+    "1.3.29": [
+     24165.2,
+     24162.5,
+     22545.8,
+     22546.0,
+     24166.1
+    ],
+    "now": [
+     25.6,
+     25.6,
+     25.6,
+     25.6,
+     25.6
+    ],
+    "ratio": [
+     944.11,
+     944.1,
+     880.88,
+     880.91,
+     944.21
+    ]
+   }
+  }
+ },
+ "problems": {}
+}

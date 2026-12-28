@@ -1,0 +1,6 @@
+packages/client-runtime/src/state/projectPicker.test.ts	shared web/mobile project choices	rechecks changed classification without changing the catalog	1	delete	trivial	recomputation of a pure classifier, covered by classify rows	1
+packages/client-runtime/src/state/providerInstanceDisplay.test.ts	providerInstanceInitials	ignores words past the first two	1	delete	duplicate	same branch as twin case	takes the first character of each of the first two words
+packages/client-runtime/src/state/providerInstanceDisplay.test.ts	normalizeProviderAccentColor	accepts an uppercase hex color	1	delete	duplicate	same branch as twin case	accepts a lowercase hex color
+packages/client-runtime/src/state/providerInstanceDisplay.test.ts	normalizeProviderAccentColor	rejects a short hex value	1	delete	duplicate	same branch as twin case	rejects a non-hex value
+packages/client-runtime/src/state/providerInstanceDisplay.test.ts	shouldShowInstanceBadge	shows the badge when the entry has an accent color	1	delete	duplicate	same branch as twin case	keeps an explicit accent on a single ACP agent
+packages/client-runtime/src/state/providerInstanceDisplay.test.ts	providerInstanceInitials	keeps an emoji whole instead of splitting its surrogate pair	1	delete	exotic-edge	surrogate pair edge in a cosmetic initials helper	takes the first two characters of a single word

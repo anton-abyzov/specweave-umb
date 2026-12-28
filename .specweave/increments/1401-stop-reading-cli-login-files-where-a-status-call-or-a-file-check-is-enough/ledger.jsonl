@@ -1,0 +1,14 @@
+{"t":"*","e":"status","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T17:47:39.142Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T17:47:39.144Z","line":"Probing Claude and Codex sign-in without reading login files"}
+{"t":"T-01","e":"done","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T17:50:52.572Z","evidence":"commit 4b19ff549; vp fmt/lint 0 errors; probe.test.ts (9/9) and runner.test.ts (39/39) passed\nHEAD 2b40b3f0a","line":"Probed Claude and Codex sign-in via CLI status calls and fileSize stat fallback"}
+{"t":"T-02","e":"claim","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T17:50:54.469Z"}
+{"t":"T-02","e":"done","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T17:51:05.904Z","evidence":"already satisfied on main by 4c518cd89/bd3b86240 (increment 1476); Identify.test.ts passed (4/4)\nHEAD 2b40b3f0a","line":"Verified Identify.ts no longer reads auth.json or .claude.json"}
+{"t":"T-03","e":"claim","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T17:51:07.870Z"}
+{"t":"T-03","e":"done","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T17:57:03.725Z","evidence":"commit a9d93500f; vp fmt/lint 0 errors; loginWatch.test.ts (15/15) and CodexDriver.test.ts (16/16) passed\nHEAD 2b40b3f0a","line":"Switched Codex signInProbe and login watcher to stat-only loginFileStatMark"}
+{"t":"T-04","e":"claim","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T17:57:05.836Z"}
+{"t":"T-04","e":"done","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T18:01:38.173Z","evidence":"commits fc2dc6a90 + 469bb6a0e; loginFileReads.guard.test.ts (4/4) + 7 related test files (191 passed, 1 skipped) + vp fmt/lint 0 errors\nHEAD 2b40b3f0a","line":"Added AST guard test blocking login-file reads and OS credential store calls outside exact allowlis…"}
+{"t":"*","e":"note","by":"claude@macbookpro-6#c2850732e1b1","at":"2026-12-27T18:13:55.305Z","note":"review by claude-opus-5-6 (claude) at 683e37572ae1: fix first · reports/reviews/review-claude-opus-5-6-1.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@macbookpro-6#96158b360558","at":"2026-12-27T19:11:21.438Z","note":"review by claude-opus-5-6 (claude) at 699eb1eb9ede: ship · reports/reviews/review-claude-opus-5-6-2.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T19:13:32.866Z","note":"review by claude-opus-5-6 (claude) at 699eb1eb9ede: ship · reports/reviews/review-claude-opus-5-6-3.md"}
+{"t":"*","e":"status","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T19:13:33.637Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"antigravity@macbookpro-6#cad4500ffa31","at":"2026-12-27T19:13:33.640Z","status":"completed"}

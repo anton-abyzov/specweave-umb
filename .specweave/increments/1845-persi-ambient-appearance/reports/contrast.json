@@ -1,0 +1,402 @@
+[
+  {
+    "sample": "m1280darkoff",
+    "textRuns": 34,
+    "lowestRatio": 5.947,
+    "foreground": [
+      176,
+      174,
+      165
+    ],
+    "background": [
+      48,
+      48,
+      46
+    ],
+    "fontPx": 12,
+    "answer": 9.302,
+    "placeholder": 6.119,
+    "projectName": 6.818
+  },
+  {
+    "sample": "m1280darkrich",
+    "textRuns": 31,
+    "lowestRatio": 5.947,
+    "foreground": [
+      176,
+      174,
+      165
+    ],
+    "background": [
+      48,
+      48,
+      46
+    ],
+    "fontPx": 12,
+    "answer": 14.507,
+    "placeholder": 5.947,
+    "projectName": 8.828
+  },
+  {
+    "sample": "m1280darksubtle",
+    "textRuns": 31,
+    "lowestRatio": 5.947,
+    "foreground": [
+      176,
+      174,
+      165
+    ],
+    "background": [
+      48,
+      48,
+      46
+    ],
+    "fontPx": 12,
+    "answer": 14.507,
+    "placeholder": 5.947,
+    "projectName": 9.684
+  },
+  {
+    "sample": "m1280lightoff",
+    "textRuns": 34,
+    "lowestRatio": 6.446,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      249,
+      249,
+      248
+    ],
+    "fontPx": 13,
+    "answer": 8.473,
+    "placeholder": 6.733,
+    "projectName": 6.615
+  },
+  {
+    "sample": "m1280lightrich",
+    "textRuns": 31,
+    "lowestRatio": 5.727,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      238,
+      234,
+      244
+    ],
+    "fontPx": 13,
+    "answer": 15.821,
+    "placeholder": 6.791,
+    "projectName": 9.136
+  },
+  {
+    "sample": "m1280lightsubtle",
+    "textRuns": 31,
+    "lowestRatio": 6.055,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      243,
+      241,
+      246
+    ],
+    "fontPx": 13,
+    "answer": 15.821,
+    "placeholder": 6.791,
+    "projectName": 9.615
+  },
+  {
+    "sample": "m900darkoff",
+    "textRuns": 31,
+    "lowestRatio": 6.233,
+    "foreground": [
+      176,
+      174,
+      165
+    ],
+    "background": [
+      37,
+      45,
+      58
+    ],
+    "fontPx": 14,
+    "answer": 9.302,
+    "placeholder": 6.818,
+    "projectName": 6.233
+  },
+  {
+    "sample": "m900darkrich",
+    "textRuns": 28,
+    "lowestRatio": 5.885,
+    "foreground": [
+      162,
+      188,
+      228
+    ],
+    "background": [
+      63,
+      55,
+      69
+    ],
+    "fontPx": 12,
+    "answer": 14.403,
+    "placeholder": 7.137,
+    "projectName": 6.75
+  },
+  {
+    "sample": "m900darksubtle",
+    "textRuns": 28,
+    "lowestRatio": 6.498,
+    "foreground": [
+      176,
+      174,
+      165
+    ],
+    "background": [
+      44,
+      40,
+      48
+    ],
+    "fontPx": 12,
+    "answer": 14.403,
+    "placeholder": 7.137,
+    "projectName": 7.76
+  },
+  {
+    "sample": "m900lightoff",
+    "textRuns": 31,
+    "lowestRatio": 5.396,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      221,
+      230,
+      243
+    ],
+    "fontPx": 14,
+    "answer": 8.473,
+    "placeholder": 6.615,
+    "projectName": 5.396
+  },
+  {
+    "sample": "m900lightrich",
+    "textRuns": 28,
+    "lowestRatio": 5.432,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      232,
+      228,
+      241
+    ],
+    "fontPx": 13,
+    "answer": 15.919,
+    "placeholder": 6.558,
+    "projectName": 6.928
+  },
+  {
+    "sample": "m900lightsubtle",
+    "textRuns": 28,
+    "lowestRatio": 5.865,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      240,
+      237,
+      245
+    ],
+    "fontPx": 13,
+    "answer": 15.919,
+    "placeholder": 6.558,
+    "projectName": 7.589
+  },
+  {
+    "sample": "overviewdark",
+    "textRuns": 68,
+    "lowestRatio": 5.399,
+    "foreground": [
+      176,
+      174,
+      165
+    ],
+    "background": [
+      41,
+      58,
+      52
+    ],
+    "fontPx": 13
+  },
+  {
+    "sample": "overviewlight",
+    "textRuns": 68,
+    "lowestRatio": 5.967,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      242,
+      239,
+      246
+    ],
+    "fontPx": 13
+  },
+  {
+    "sample": "panelDark",
+    "textRuns": 46,
+    "lowestRatio": 6.292,
+    "foreground": [
+      176,
+      174,
+      165
+    ],
+    "background": [
+      44,
+      44,
+      42
+    ],
+    "fontPx": 12
+  },
+  {
+    "sample": "panelLight",
+    "textRuns": 46,
+    "lowestRatio": 6.554,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      251,
+      251,
+      249
+    ],
+    "fontPx": 14
+  },
+  {
+    "sample": "sideDark",
+    "textRuns": 40,
+    "lowestRatio": 5.947,
+    "foreground": [
+      176,
+      174,
+      165
+    ],
+    "background": [
+      48,
+      48,
+      46
+    ],
+    "fontPx": 12,
+    "answer": 14.403,
+    "placeholder": 5.947,
+    "projectName": 8.839,
+    "inactive": 6.818
+  },
+  {
+    "sample": "sideLight",
+    "textRuns": 40,
+    "lowestRatio": 5.675,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      237,
+      233,
+      243
+    ],
+    "fontPx": 13,
+    "answer": 15.909,
+    "placeholder": 6.791,
+    "projectName": 9.136,
+    "inactive": 6.615
+  },
+  {
+    "sample": "usagedark",
+    "textRuns": 20,
+    "lowestRatio": 5.365,
+    "foreground": [
+      176,
+      174,
+      165
+    ],
+    "background": [
+      55,
+      55,
+      53
+    ],
+    "fontPx": 14
+  },
+  {
+    "sample": "usagelight",
+    "textRuns": 20,
+    "lowestRatio": 5.849,
+    "foreground": [
+      92,
+      91,
+      88
+    ],
+    "background": [
+      238,
+      238,
+      237
+    ],
+    "fontPx": 14
+  },
+  {
+    "sample": "workspacedark",
+    "textRuns": 47,
+    "lowestRatio": 5.593,
+    "foreground": [
+      168,
+      140,
+      246
+    ],
+    "background": [
+      38,
+      38,
+      36
+    ],
+    "fontPx": 13,
+    "projectName": 10.268,
+    "suggestion": 5.947
+  },
+  {
+    "sample": "workspacelight",
+    "textRuns": 47,
+    "lowestRatio": 5.954,
+    "foreground": [
+      109,
+      79,
+      181
+    ],
+    "background": [
+      252,
+      252,
+      251
+    ],
+    "fontPx": 13,
+    "projectName": 13.952,
+    "suggestion": 6.791
+  }
+]

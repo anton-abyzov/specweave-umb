@@ -1,0 +1,8 @@
+apps/desktop/src/electron/ElectronShell.test.ts	ElectronShell	copies text to the system clipboard	1	delete	mock-mirror	Asserts writeText mock got the string the test passed; rejection case stays.	does not fail when the clipboard write rejects
+apps/desktop/src/electron/ElectronShell.test.ts	ElectronShell	opens the Full Disk Access settings anchor	1	delete	mock-mirror	Asserts openExternal got a constant from the shared table.	
+apps/desktop/src/electron/ElectronShell.test.ts	ElectronShell	does not open non-remote editor URLs	1	delete	duplicate	Host check for vscode is the same branch as the vscode://ssh case.	does not open editor URLs that mix up link shapes
+apps/desktop/src/electron/ElectronProtocol.test.ts	ElectronProtocol	preserves protocol registration failures	1	delete	trivial	Error field plumbing on a wrapper.	
+apps/desktop/src/electron/ElectronProtocol.test.ts	ElectronProtocol	preserves protocol unregistration failures	1	delete	trivial	Error field plumbing on a wrapper.	
+apps/desktop/src/electron/ElectronUpdater.test.ts	ElectronUpdater	scopes updater event listeners	1	delete	mock-mirror	Asserts on/removeListener mock calls with the listener the test passed.	
+apps/desktop/src/electron/ElectronUpdater.test.ts	ElectronUpdater	preserves the execution-time channel on download failures	1	delete	duplicate	Same error-wrapping path as the check-for-updates failure case.	wraps rejected update checks in the method-specific typed error
+apps/desktop/src/electron/ElectronUpdater.test.ts	ElectronUpdater	sets full changelog mode	1	delete	mock-mirror	Asserts a property set on the mock updater.	

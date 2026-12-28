@@ -1,0 +1,19 @@
+{
+  "id": "1995-coordinator-model-popover-running",
+  "uuid": "29ca57f2-6201-4319-8b9f-3775b6592b6d",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-23T13:36:18.637Z",
+  "updated": "2026-12-23T14:40:58.539Z",
+  "lastActivity": "2026-12-23T14:40:58.539Z",
+  "title": "Coordinator Models popover names the model that runs now beside the saved pick",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-23T14:40:58.537Z",
+  "approvedAt": "2026-12-23T14:40:58.539Z"
+}

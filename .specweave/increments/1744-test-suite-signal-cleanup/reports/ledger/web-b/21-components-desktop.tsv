@@ -1,0 +1,2 @@
+apps/web/src/components/desktop/ComputerUseHost.test.ts		connects on %s with its platform so agents hear computer use is unsupported	1/row2	delete	each-row	linux row takes the same branch as the win32 row	1/row1
+apps/web/src/components/desktop/keepAwake.logic.test.ts	keepAwakeBatteryNotice	names the machine and the count when the hold lets go on battery	1	trim	copy-style	drop the description wording assertion; keep kind and title count/machine	

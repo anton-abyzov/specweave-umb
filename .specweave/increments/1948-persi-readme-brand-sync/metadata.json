@@ -1,0 +1,18 @@
+{
+  "id": "1948-persi-readme-brand-sync",
+  "uuid": "022addd3-ec8b-487f-a40a-cb90b1f01cd2",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T15:32:41.294Z",
+  "updated": "2026-12-18T19:43:58.509Z",
+  "lastActivity": "2026-12-18T19:43:58.509Z",
+  "title": "Refresh Persi README artwork and installer links",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T19:43:58.508Z",
+  "approvedAt": "2026-12-18T19:43:58.509Z"
+}

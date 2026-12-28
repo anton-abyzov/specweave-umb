@@ -1,15 +1,17 @@
 {
   "id": "1152-40-minute-specwithcode-demo-video",
   "uuid": "8f93a799-8ad8-4a4f-90c7-28ab72dec990",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-10-31T06:55:34.474Z",
-  "updated": "2026-11-16T14:33:37.414Z",
-  "lastActivity": "2026-11-16T14:33:37.414Z",
+  "updated": "2026-12-04T17:16:43.841Z",
+  "lastActivity": "2026-12-04T17:16:43.841Z",
   "title": "40-minute SpecWithCode demo video",
   "project": "specweave",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "pausedReason": "Long-horizon: 40-minute demo video, 2 of 7 tasks, idle since November 16; newer marketing videos (1618, 1620, 1621) took priority",
+  "pausedAt": "2026-12-04T17:16:43.841Z"
 }

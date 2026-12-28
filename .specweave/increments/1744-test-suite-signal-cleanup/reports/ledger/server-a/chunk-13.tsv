@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts		names the machine to sign in to Codex again on	1	delete	copy-style	Asserts sign-in-expired wording only; the fallback check equals a constant defined as the same call; no code compares the text	
+apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts	CodexAdapterV2 post-settle continuation	normalizes subagent %s without losing its lifecycle	1	keep-unsure	each-row	notFound and errored rows both hit the failed value of one lookup table; kept since each row pins a distinct table entry that ends runs	1/row6

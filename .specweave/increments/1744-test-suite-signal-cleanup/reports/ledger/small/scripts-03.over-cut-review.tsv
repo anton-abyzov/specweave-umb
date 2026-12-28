@@ -1,0 +1,1 @@
+scripts/merge-update-manifests.test.ts	merge-update-manifests	merges arm64 and x64 Windows update manifests into one multi-arch manifest	1	delete	duplicate	same merge code as the macOS case; platform only changes a label	merges arm64 and x64 macOS update manifests into one multi-arch manifest

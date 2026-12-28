@@ -1,0 +1,12 @@
+{
+  "id": "1643-optional-folder-environments",
+  "uuid": "d1a422be-0ac7-4789-8bd5-305c9783abdf",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T02:12:31.607Z",
+  "updated": "2026-12-05T02:12:31.607Z",
+  "lastActivity": "2026-12-05T02:12:31.607Z",
+  "title": "Projects without a mandatory folder, with computer environments",
+  "project": "specweave-umb"
+}

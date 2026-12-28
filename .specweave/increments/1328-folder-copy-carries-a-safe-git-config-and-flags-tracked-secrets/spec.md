@@ -48,6 +48,11 @@ Why a hint and not a gate for tracked secrets: the file is in the Git objects an
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/folderTransfer/sourceSummary.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/folderTransfer/classify.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/HandoffSecretsStep.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/server && npx vp test run src/fleet/folderTransfer
 - Review findings: tracked files matching only the project's Secret files patterns get no hint (`sourceSummary.ts:22-28`); the preview heads those Git rows "Not copied" although they travel with history (`HandoffSecretsStep.tsx:209-223`).
 
+### T-06 Resolve the November 30 closing findings
+
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/folderTransfer/safeGitConfig.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/folderTransfer/safeGitConfig.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/folderTransfer/manifest.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/folderTransfer/sourceSummary.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/folderTransfer/sourceService.measure.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/folderTransfer/sourceDrift.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/folderTransfer/sourceDrift.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/server && npx vp test run src/fleet/folderTransfer
+- Exclude included Git configuration from the snapshot, warn about matching tracked paths absent on disk, and compare empty optional configuration with missing configuration in either direction.
+
 ### T-03 Verify and close 1328
 - AC: AC-01, AC-02 | Files: .specweave/increments/1328-folder-copy-carries-a-safe-git-config-and-flags-tracked-secrets/ | Test: specweave verify 1328
 

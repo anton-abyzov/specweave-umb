@@ -1,0 +1,43 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <app worktree>
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts (21 tests | 3 failed) 208ms
+   ❯ lock-screen control (21)
+     × discards a frame overtaken by unlock and can send the next frame 9ms
+     × discards a frame overtaken by lock and can send the next frame 8ms
+     × discards a frame overtaken by control exit and can send the next frame 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > discards a frame overtaken by unlock and can send the next frame
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > discards a frame overtaken by lock and can send the next frame
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > discards a frame overtaken by control exit and can send the next frame
+AssertionError: expected [ { …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "reason": "banner_lost",
++     "sid": "0f1e2d3c-4b5a-4978-8695-a4b3c2d1e0f9",
++   },
++ ]
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts:136:24
+    134|       await advancing;
+    135|       await v.drain();
+    136|       expect(r.closes).toEqual([]);
+       |                        ^
+    137|       expect(v.frames).toHaveLength(0);
+    138|       expect(r.control.relocks).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  3 failed | 136 passed (139)
+   Start at  01:33:14
+   Duration  1.94s (tests 54%, import 28%, transform 17%)

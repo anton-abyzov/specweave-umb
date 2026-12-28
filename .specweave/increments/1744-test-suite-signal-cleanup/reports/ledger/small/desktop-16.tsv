@@ -1,0 +1,15 @@
+apps/desktop/src/snapShot/snapShot.test.ts	window capture errors	keeps %s failures user-facing	1	delete	copy-style	Asserts fixed user-facing error wording per operation; no branch	
+apps/desktop/src/snapShot/snapShot.test.ts	findAccessibleWindow	ignores a leading Wayland title spinner frame %s	1/row2	delete	each-row	Another spinner glyph through the same strip-prefix branch	1/row1
+apps/desktop/src/snapShot/snapShot.test.ts	findAccessibleWindow	ignores a leading Wayland title spinner frame %s	1/row3	delete	each-row	Another spinner glyph through the same strip-prefix branch	1/row1
+apps/desktop/src/snapShot/snapShot.test.ts	findAccessibleWindow	ignores a leading Wayland title spinner frame %s	1/row4	delete	each-row	Another spinner glyph through the same strip-prefix branch	1/row1
+apps/desktop/src/snapShot/snapShot.test.ts	findAccessibleWindow	ignores a leading Wayland title spinner frame %s	1/row5	delete	each-row	Another spinner glyph through the same strip-prefix branch	1/row1
+apps/desktop/src/snapShot/snapShot.test.ts	findAccessibleWindow	ignores a leading Wayland title spinner frame %s	1/row6	delete	each-row	Another spinner glyph through the same strip-prefix branch	1/row1
+apps/desktop/src/snapShot/snapShot.test.ts	findAccessibleWindow	ignores a leading Wayland title spinner frame %s	1/row7	delete	each-row	Another spinner glyph through the same strip-prefix branch	1/row1
+apps/desktop/src/snapShot/snapShot.test.ts	findAccessibleWindow	ignores a leading Wayland title spinner frame %s	1/row8	delete	each-row	Another spinner glyph through the same strip-prefix branch	1/row1
+apps/desktop/src/snapShot/snapShot.test.ts	findAccessibleWindow	ignores a leading Wayland title spinner frame %s	1/row9	delete	each-row	Another spinner glyph through the same strip-prefix branch	1/row1
+apps/desktop/src/snapShot/snapShot.test.ts	findAccessibleWindow	ignores a leading Wayland title spinner frame %s	1/row10	delete	each-row	Another spinner glyph through the same strip-prefix branch	1/row1
+apps/desktop/src/snapShot/snapShot.test.ts	snapShotShortcutRegistrationFailureMessage	distinguishes a modifier listener failure from a reserved key chord	1	delete	copy-style	Matches regex on shortcut registration failure wording	
+apps/desktop/src/telemetry/RendererHeapProfile.test.ts	heap profile files	names a file by its UTC time and process	1	delete	trivial	Format string for a diagnostic file name; disk tests use it	
+apps/desktop/src/telemetry/RendererHeapProfile.test.ts	heap profile files	is on unless the environment turns it off	1	delete	trivial	Env flag parse for a diagnostic profiler; no user impact	
+apps/desktop/src/telemetry/RendererHeapProfile.test.ts	heap profile files on disk	pruning a folder that is missing does nothing	1	delete	trivial	No assertion; only checks no throw on missing folder	
+apps/desktop/src/telemetry/RendererHeapProfile.test.ts	heap profile files on disk	keeps the newest six profiles and every other file	1	delete	duplicate	Same prune-to-six result as the default writer test	the default writer saves the profile and prunes older ones

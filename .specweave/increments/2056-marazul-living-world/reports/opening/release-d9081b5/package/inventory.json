@@ -1,0 +1,82 @@
+{
+  "candidate": "d9081b56961c8c06b2d94bef437dcf9a7508bac2",
+  "package": "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696",
+  "evidence": "/Users/anton/.specwithcode/m4/evidence/tidebreak-scenes-d9081b5696",
+  "receipts": {
+    "hosted.sha256": {
+      "files": 674,
+      "sha256": "b8a737861b6e0751b465cb533f678f48947d3553df84917cc559aef555c2b8dc"
+    },
+    "hosted-a.sha256": {
+      "files": 696,
+      "sha256": "867b022a34fe843f0cd65f5699f2832d1f6e5015400ce897ec75e6b896c054ca"
+    },
+    "hosted-b.sha256": {
+      "files": 696,
+      "sha256": "8409282a6f8465e85a43edf3896fd7b0b26ded87e3db20fd3313062e6ffe7acd"
+    },
+    "workers.sha256": {
+      "files": 6,
+      "sha256": "8d20c59fa020d65a7b10424e0fa45b2b31984281609d1efd173ebb3cbda2ee1f"
+    },
+    "media.sha256": {
+      "files": 10,
+      "sha256": "0389f9116e724513dab215f7078dfcab93665166abf8d773cf7acdd6e6b83609"
+    }
+  },
+  "history": {
+    "b750f7d1675ca2c3b07492fdee32a06e5874f057": "2038: supply velocity in the bank door tests and check an abandoned approach",
+    "bf1956e84f616e646b0a29458f516e3a72116461": "2038: the network tests wait as long as their own line may take, and the socket clock starts after the first step",
+    "a39a90e7a4263ff1d9192f52fe377d9bc96ee17b": "Distinguish the corrected driving pose and verify bus door timing",
+    "7475b39383148c040853656153841bf4a6c44cb5": "Route the accelerator arms and SUV trim clear of the seated drivers",
+    "b8a9483cea1f5904305f1f2ce310db4417359008": "Let the bus driver window break independently while following the door",
+    "286b39d5b40d7f7cddf35aa573e3de8fe31d7f11": "2037: men in a car look at the road, and the seat check measures where a driver's face points",
+    "c4c10af06f6cb85b393bb239913dc03d59dc1747": "2037: the inertia of a car no longer follows the size of its model",
+    "239aec959bd150369ae1f702aa8205556bc13875": "2037: people sit on the published hip point, with the foot on the pad and the head under the lining",
+    "3005175bfbe2bd783443f012ffa6dc93601b4de5": "2037: a braking driver's right knee goes clear of the wheel, and the seat check drives and stops the cars",
+    "eaa6787acecd426caf1ff8197f249561c3f506ac": "2037: the right foot stays on the pad it presses, and the seat check measures shoe, pad and toe board",
+    "183fbecb3e1442ff41e9127af7716ff6d356f0c2": "2038: people duck their heads on the way into and out of a car, checked at every seat of nine cars",
+    "c7ce835354a879ed9abaa7aa3db3f08228cc1ed0": "2037: the driver's shoe follows the pedal the model publishes, checked to 3 mm in every car",
+    "7cd9b14eac27cb669fecb7d5208f68f398289f71": "2056: carry ambulance road film over the sill and moving doors",
+    "5bf2a1aa2bc05202bf678ba85f42e16df3ea6a62": "2056: reshape the Breakwater rear glass, quarters and lifting boot",
+    "91b7e17f370d51432701df78dab9e2e81c519ab3": "2056: light tail and brake lenses from the bulb through pressed rings",
+    "11f16e3130d46ca215ec984fe19fc36277e78ade": "Keep Rio’s original body tangent in the freshly baked close model",
+    "befbbd84768be7851a56729bbe5e7720b6844ec3": "Separate Ines’s ringlets under the kerchief and soften the crease beside her mouth",
+    "f600f89d8a191304dc8471581964ab585224be02": "Describe the warm rim on Ines’s outer curls under the face lamp",
+    "aaf13f2ac6b5cfdc6720fd425e66bcc0ff21e484": "Use ordered smoothstep edges for smoke and mirages on WebGL2",
+    "122f2b6c165cd070269231c3d2344799baf61e63": "2057 T-04: keep the fish below the tide and flash its flank once over the road marking",
+    "b07f2a023c71dec36cc7cdf9bf1a933799ee0cc2": "2037: The lane notes give the measured time of the push test",
+    "ffda70919a18fb44f0020a093695554ed7b49177": "Use ascending smoothstep edges for relief, joint shade and puddles on WebGL2",
+    "296985b738ef05912ee6384175e94f22c87a410e": "2038: Mara takes the wheel over and drives on: no point of the way home lies off to the side any more",
+    "5340e018b44bf8724640549fe9c30c6122bbdd79": "2056: clear the local walker against a moving remote pose and cover all eight approach directions",
+    "d97a7961d6bfe1ebc42454e6082e42b0a455474e": "2056: retire the walking hand target when the seat takes over both arms",
+    "1ad8e7bc4887538c042b6d59e66f96da356d1cb0": "2056: carry limb speed across the car door at the passenger’s actual pose rate",
+    "0b7624efd58812c26d8c4a6f18410f5c7148f7df": "2056: settle the arms at the end of a standing exit before blending to walk",
+    "d2227667fd112718416d23e78a771c6ead5674f2": "2056: guard the first two steps after the driver and passengers step out",
+    "5957493e866e024cb09719fcb591d21aaec1ad74": "2056: include the reviewed waterline correction for the Quay Road insert"
+  },
+  "models": {
+    "people": {
+      "commit": "f600f89d8a191304dc8471581964ab585224be02",
+      "source git tree": "2344a6a8aa2e207690ea0bffd88312f98cce4958",
+      "glb files": 114
+    },
+    "vehicles": {
+      "commit": "7cd9b14eac27cb669fecb7d5208f68f398289f71",
+      "source git tree": "8bea3d94e2c6ce79493274c7b672c02097e7d052",
+      "glb files": 88
+    }
+  },
+  "status": "Local build only. Hold.",
+  "retained scripts": 22,
+  "checked source blobs": 1173,
+  "vehicle build": "Shared 47 vehicle textures across 205 references. Verified exact image and geometry bytes.",
+  "surface samples": {
+    "models/props/rock_a.glb": "91025a29753753d0283cc6fc8fdadfaaad41f07d74e2e109d112913caa6c0eb7",
+    "models/foliage/leaf_color.ktx2": "9e19b3b41617dd8776ee1fca5d7716516270087b3927373defe3554860cd6a3d",
+    "models/foliage/leaf_normal.ktx2": "968db90923b3bee28aea22e1808ff022914fb091e4ee03a6a5fe0af5a13cdae0",
+    "textures/asphalt_worn/color.ktx2": "bd54c25a79ba836abfaf058c2d4fc487a1183b64ec0534f382edbf79952cea19",
+    "textures/asphalt_worn/normal.ktx2": "920cabe94fe38fb64d7a10bdf50c69dce57d8f881336d99496ec7c0017daf5bf",
+    "textures/asphalt_worn/arm.ktx2": "59b2a88e3415e8bfac0469bde0e04f04fff26f45243231685d16625086e133ff"
+  }
+}

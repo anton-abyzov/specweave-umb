@@ -1,15 +1,17 @@
 {
   "id": "1283-automatic-crash-reports-daily-download-stats-and-download-click-counts",
   "uuid": "939aac68-831f-4dc2-99d1-e9acc0d2ac05",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-10T22:19:59.969Z",
-  "updated": "2026-11-11T04:15:04.812Z",
-  "lastActivity": "2026-11-11T04:15:04.812Z",
+  "updated": "2026-12-04T17:16:44.849Z",
+  "lastActivity": "2026-12-04T17:16:44.849Z",
   "title": "Automatic crash reports, daily download stats and download click counts",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "pausedReason": "Long-horizon: crash reports and download stats shipped in PR 128 (T-01, T-02); T-03 to T-05 idle since November 11",
+  "pausedAt": "2026-12-04T17:16:44.849Z"
 }

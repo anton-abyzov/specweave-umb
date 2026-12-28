@@ -1,12 +1,18 @@
 {
   "id": "1441-ultracode-on-model-track-rows-so-threads-started-on-a-track-run-with-it",
   "uuid": "81f7037d-30b9-4d98-bcaa-71935304d7d5",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T05:41:29.899Z",
-  "updated": "2026-11-24T19:35:22.953Z",
-  "lastActivity": "2026-11-24T19:35:22.953Z",
+  "updated": "2026-12-13T08:40:26.926Z",
+  "lastActivity": "2026-12-13T08:40:26.926Z",
   "title": "Ultracode on model track rows, so threads started on a track run with it",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-13T08:40:26.920Z",
+  "approvedAt": "2026-12-13T08:40:26.926Z"
 }

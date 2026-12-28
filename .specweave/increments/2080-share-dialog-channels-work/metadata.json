@@ -1,0 +1,19 @@
+{
+  "id": "2080-share-dialog-channels-work",
+  "uuid": "1459d71c-edff-443c-bd24-cd91b9416bca",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-28T00:36:30.563Z",
+  "updated": "2026-12-28T03:25:35.871Z",
+  "lastActivity": "2026-12-28T03:25:35.871Z",
+  "title": "Share files dialog: links and Share with a person work or say how to turn them on",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-28T03:25:35.869Z",
+  "approvedAt": "2026-12-28T03:25:35.871Z"
+}

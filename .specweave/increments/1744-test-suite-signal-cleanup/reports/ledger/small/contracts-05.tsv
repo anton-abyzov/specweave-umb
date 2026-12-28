@@ -1,0 +1,42 @@
+packages/contracts/src/screenShareControlList.test.ts	screen control list name (1519)	names each list, and both for a machine that did not say	1	delete	copy-style		
+packages/contracts/src/settings.test.ts	ClientSettings notifications	round-trips in-app notifications set to %s	1	delete	type-redundant		requires opt-in when existing settings omit notification preferences
+packages/contracts/src/settings.test.ts	ClientSettings notifications	rejects an invalid in-app notification preference %s	1	delete	type-redundant		requires opt-in when existing settings omit notification preferences
+packages/contracts/src/settings.test.ts	ClientSettings notifications	round-trips the %s mode	1	delete	type-redundant		requires opt-in when existing settings omit notification preferences
+packages/contracts/src/settings.test.ts	ClientSettings notifications	rejects unsupported notification mode %s	1	delete	type-redundant		requires opt-in when existing settings omit notification preferences
+packages/contracts/src/settings.test.ts	ClientSettings default diff file state	keeps files collapsed when existing settings omit the preference	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ClientSettings default diff file state	preserves a saved collapsed preference of %s	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings diff colors	keeps red and green for existing settings without a saved palette	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ClientSettings diff colors	round-trips the %s palette	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings diff colors	rejects unsupported palettes	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings chat width	keeps the comfortable width for existing settings without a saved width	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ClientSettings chat width	round-trips the %s width	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings chat width	rejects unsupported widths	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings timeline detail	keeps today's timeline for settings without a saved level	1	delete	trivial		rejects unsupported levels
+packages/contracts/src/settings.test.ts	ClientSettings timeline detail	round-trips the %s level	1	delete	type-redundant		rejects unsupported levels
+packages/contracts/src/settings.test.ts	ClientSettings load balancing	preserves a saved choice of %s	1	delete	type-redundant		requires opt-in when settings are new or omit load balancing
+packages/contracts/src/settings.test.ts	ClientSettings composer context strip	defaults to draft-only and accepts a persistent strip preference	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ClientSettings word wrap	defaults word wrap on	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ClientSettings window capture	rejects unknown capture sounds	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings quit confirmation	defaults to hold	1	delete	trivial		migrates the legacy %s value to %s
+packages/contracts/src/settings.test.ts	ClientSettings quit confirmation	accepts the %s mode	1	delete	type-redundant		migrates the legacy %s value to %s
+packages/contracts/src/settings.test.ts	ClientSettings browser recording frame rate	defaults to 30 fps	1	delete	trivial		rejects an unsupported frame rate: %s
+packages/contracts/src/settings.test.ts	ClientSettings browser recording frame rate	accepts a supported frame rate: %s	1	delete	type-redundant		rejects an unsupported frame rate: %s
+packages/contracts/src/settings.test.ts	ClientSettings glass opacity	defaults to a readable translucent surface	1	delete	trivial		rejects an invalid glass opacity: %s
+packages/contracts/src/settings.test.ts	ClientSettings glass opacity	accepts a glass opacity within the supported range: %s	1	delete	type-redundant		rejects an invalid glass opacity: %s
+packages/contracts/src/settings.test.ts	ClientSettings appearance contrast	defaults to the theme's original contrast	1	delete	trivial		rejects an invalid appearance contrast: %s
+packages/contracts/src/settings.test.ts	ClientSettings appearance contrast	accepts an appearance contrast in range: %s	1	delete	type-redundant		rejects an invalid appearance contrast: %s
+packages/contracts/src/settings.test.ts	ClientSettings panel animations	defaults to instant changes	1	delete	trivial		rejects an invalid panel animation duration: %s
+packages/contracts/src/settings.test.ts	ClientSettings panel animations	accepts a panel animation duration: %s	1	delete	type-redundant		rejects an invalid panel animation duration: %s
+packages/contracts/src/settings.test.ts	ClientSettings environment identification	defaults to artwork and accepts each presentation mode	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings environment identification	rejects unsupported presentation modes	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings sidebar	defaults to the current sidebar	1	delete	trivial		drops the retired sidebar v2 beta keys, resetting everyone to the default
+packages/contracts/src/settings.test.ts	ClientSettings sidebar	preserves an explicit legacy sidebar opt-in	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings sidebar	keeps the inbox sidebar off until someone opts in	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings sidebar	keeps unpin confirmation opt-in and patchable	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings context window meter	defaults on and preserves an explicit opt-out	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ClientSettings send shortcut	defaults to Enter and validates the supported choices	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings follow-up behavior	defaults to queue and accepts either behavior	1	delete	type-redundant		
+packages/contracts/src/settings.test.ts	ClientSettings composer collapse	collapses on scroll by default and accepts opting out	1	delete	trivial		
+packages/contracts/src/settings.test.ts	ClientSettings rich text composer	enables rich text for new and existing settings without a saved preference	1	delete	trivial		preserves an explicit opt-out through patches and persistence
+packages/contracts/src/settings.test.ts	ClientSettings pull request merge methods	defaults to no project overrides and accepts supported methods	1	delete	type-redundant		rejects unsupported project merge methods
+packages/contracts/src/settings.test.ts	ClientSettings external browser target	defaults to the OS browser when the key is missing	1	delete	wrong-title		

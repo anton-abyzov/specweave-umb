@@ -1,0 +1,192 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/web/tests/access-request		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.191, 2026-11-04); no workflow, script or doc runs it	
+apps/web/tests/access-waiting		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.191, 2026-11-04); no workflow, script or doc runs it	
+apps/web/tests/account-identity		*	1	delete	proof-harness	One-off headless proof (1713: usage alerts name the account, masked, 2026-12-08); no workflow, script or doc runs it	
+apps/web/tests/account-menu		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.149, 2026-11-02); no workflow, script or doc runs it	
+apps/web/tests/active-model		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.73, 2026-10-22); no workflow, script or doc runs it	
+apps/web/tests/active-project-pickers		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.81, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/activity-diffs		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.80, 2026-10-25); checks.md row only, no workflow runs it	
+apps/web/tests/add-folder		*	1	delete	proof-harness	Capture over fictional data for a finished change (Add folder: type a path and press Enter, 2026-11-11); checks.md row only, no workflow runs it	
+apps/web/tests/add-provider-dialog		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.133, 2026-10-30); no workflow, script or doc runs it	
+apps/web/tests/advisor		*	1	delete	proof-harness	Capture over fictional data for a finished change (1371: advisor fixture and docs, 2026-11-16); checks.md row only, no workflow runs it	
+apps/web/tests/agent-messages		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.80, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/approval-card		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.43, 2026-10-18); no workflow, script or doc runs it	
+apps/web/tests/assistant-identity		*	1	delete	proof-harness	One-off headless proof (Personal data permission per machine and distinct assistant icons, 2026-11-13); no workflow, script or doc runs it	
+apps/web/tests/away-mode		*	1	delete	proof-harness	One-off headless proof (Away mode: hand a machine's work to an always-on machine, 2026-11-09); no workflow, script or doc runs it	
+apps/web/tests/blocked-thread		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.36, 2026-10-16); no workflow, script or doc runs it	
+apps/web/tests/browser-live		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.75, 2026-10-23); no workflow, script or doc runs it	
+apps/web/tests/chat-density		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.43, 2026-10-18); no workflow, script or doc runs it	
+apps/web/tests/chat-settings		*	1	delete	proof-harness	One-off headless proof (Chats without a project get Chat settings, not Project settings, 2026-11-19); no workflow, script or doc runs it	
+apps/web/tests/chats-new-chat		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.78, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/claude-ship		*	1	delete	proof-harness	Capture over fictional data for a finished change (1458: /ship and /steward in a Claude thread open a Claude Co, 2026-11-24); checks.md row only, no workflow r	
+apps/web/tests/codex-speed		*	1	delete	proof-harness	One-off headless proof (Codex Ultrafast, Speed on managed sign-ins, and recovery for threads s, 2026-11-30); no workflow, script or doc runs it	
+apps/web/tests/compact-stack		*	1	delete	proof-harness	Capture over fictional data for a finished change (Compact question card and queue on small screens, 2026-11-18); checks.md row only, no workflow runs it	
+apps/web/tests/composer-controls		*	1	delete	proof-harness	One-off headless proof (Unify composer machine selection and voice controls, 2026-11-12); no workflow, script or doc runs it	
+apps/web/tests/composer-foot		*	1	delete	proof-harness	One-off headless proof (Composer foot keeps machine and model readable; icons for the rest, 2026-11-13); no workflow, script or doc runs it	
+apps/web/tests/composer-host-status		*	1	delete	proof-harness	One-off headless proof (one short status line when a coordinator's machine is offline, 2026-11-13); no workflow, script or doc runs it	
+apps/web/tests/composer-model-intent		*	1	delete	proof-harness	One-off headless proof (1432: explain pending composer model choices, 2026-11-20); no workflow, script or doc runs it	
+apps/web/tests/composer-stack		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.77, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/computer-use-permissions		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.44, 2026-10-18); no workflow, script or doc runs it	
+apps/web/tests/connect-account-page		*	1	delete	proof-harness	One-off headless proof (Account machines page: calmer buttons, this machine first, names wrap, 2026-11-12); no workflow, script or doc runs it	
+apps/web/tests/connect-admin-filters		*	1	delete	proof-harness	One-off headless proof (1708: filter, sort and count Connect admin accounts, 2026-12-08); no workflow, script or doc runs it	
+apps/web/tests/connect-admin-usage		*	1	delete	proof-harness	One-off headless proof (usage numbers on the Connect admin page, 2026-11-12); no workflow, script or doc runs it	
+apps/web/tests/connect-sign-in-notice		*	1	delete	proof-harness	Capture over fictional data for a finished change (1366: Headless fixture shoots the three sign-in notices, 2026-11-16); checks.md row only, no workflow runs i	
+apps/web/tests/connect-signed-out		*	1	delete	proof-harness	Capture over fictional data for a finished change (Say why a machine is out of reach when signed out of Connect, 2026-11-18); checks.md row only, no workflow r	
+apps/web/tests/connection-clarity		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.169, 2026-11-03); no workflow, script or doc runs it	
+apps/web/tests/connections-library		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.19, 2026-10-14); checks.md row only, no workflow runs it	
+apps/web/tests/coordinator-call-readiness		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.76, 2026-10-24); no workflow, script or doc runs it	
+apps/web/tests/coordinator-menu		*	1	delete	proof-harness	One-off headless proof (One coordinator action per machine in the project menu, 2026-11-14); no workflow, script or doc runs it	
+apps/web/tests/coordinator-pick-back		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.77, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/coordinator-review		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.13, 2026-10-14); no workflow, script or doc runs it	
+apps/web/tests/coordinator-source-links		*	1	delete	proof-harness	One-off headless proof (Open source SpecWithCode under MIT, 2026-11-06); no workflow, script or doc runs it	
+apps/web/tests/core-recovery		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.77, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/cursor-usage-warning		*	1	delete	proof-harness	Capture over fictional data for a finished change (1339: Cursor usage behind one switch on every OS, with a war, 2026-11-20); checks.md row only, no workflow r	
+apps/web/tests/decision-card-reply		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.65, 2026-10-21); no workflow, script or doc runs it	
+apps/web/tests/deck-preview		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.102, 2026-10-27); no workflow, script or doc runs it	
+apps/web/tests/default-model		*	1	delete	proof-harness	One-off headless proof (1263: default model keeps options across providers, names gaps, 2026-11-08); no workflow, script or doc runs it	
+apps/web/tests/design-canvas		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.69, 2026-10-22); no workflow, script or doc runs it	
+apps/web/tests/design-create		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.77, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/design-systems		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.69, 2026-10-22); no workflow, script or doc runs it	
+apps/web/tests/design-workspace		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.69, 2026-10-22); no workflow, script or doc runs it	
+apps/web/tests/design-workspace-1046		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.77, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/device-approval		*	1	delete	proof-harness	One-off headless proof (1327: Connect devices need approval before using a machine, 2026-11-17); no workflow, script or doc runs it	
+apps/web/tests/dialog-chrome		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.98, 2026-10-27); no workflow, script or doc runs it	
+apps/web/tests/dictation-shortcut		*	1	delete	proof-harness	One-off headless proof (Dictation shortcut in every composer, with app-wide language and mode, 2026-11-08); no workflow, script or doc runs it	
+apps/web/tests/effectiveness-index		*	1	delete	proof-harness	Capture over fictional data for a finished change (Used-before-reset index in the usage ring, backfilled resets, 2026-11-17); checks.md row only, no workflow r	
+apps/web/tests/environment-repositories		*	1	delete	proof-harness	One-off headless proof (1276: umbrella projects give threads worktrees of only the repositorie, 2026-11-12); no workflow, script or doc runs it	
+apps/web/tests/fallback-composer		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.77, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/fallback-options		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.84, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/featured-providers		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.5, 2026-10-12); no workflow, script or doc runs it	
+apps/web/tests/file-links		*	1	delete	proof-harness	One-off headless proof (1583: HTML file pages load media from their reports tree and open file, 2026-11-30); no workflow, script or doc runs it	
+apps/web/tests/first-feature		*	1	delete	proof-harness	One-off headless proof (Add the first feature fixture and format the guide, 2026-11-18); no workflow, script or doc runs it	
+apps/web/tests/first-run		*	1	delete	proof-harness	One-off headless proof (1297: first-run fixture, and why each step exists, 2026-11-12); no workflow, script or doc runs it	
+apps/web/tests/floating-preview		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.44, 2026-10-18); no workflow, script or doc runs it	
+apps/web/tests/folder-copy		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.69, 2026-10-22); no workflow, script or doc runs it	
+apps/web/tests/ghost-suggestion		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.176, 2026-11-03); no workflow, script or doc runs it	
+apps/web/tests/google-send-approval		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.181, 2026-11-04); no workflow, script or doc runs it	
+apps/web/tests/guided-add		*	1	delete	proof-harness	One-off headless proof (1472: Guided add for MCP servers across tools and machines, 2026-11-28); no workflow, script or doc runs it	
+apps/web/tests/handoff-mode		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.65, 2026-10-21); no workflow, script or doc runs it	
+apps/web/tests/harness-description		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.75, 2026-10-23); no workflow, script or doc runs it	
+apps/web/tests/idle-cpu		*	1	delete	proof-harness	One-off headless proof (Cut idle CPU, trace volume and overlapping check runs, 2026-11-12); no workflow, script or doc runs it	
+apps/web/tests/incoming-worker-access		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.172, 2026-11-03); no workflow, script or doc runs it	
+apps/web/tests/increment-traceability		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.68, 2026-10-21); no workflow, script or doc runs it	
+apps/web/tests/inline-media		*	1	delete	proof-harness	One-off headless proof (Inline media preview in messages on every device, 2026-11-11); no workflow, script or doc runs it	
+apps/web/tests/installed-follow		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.90, 2026-10-26); no workflow, script or doc runs it	
+apps/web/tests/integrations-layout		*	1	delete	proof-harness	Capture over fictional data for a finished change (1472: Layout gate for Settings > Integrations, 2026-11-28); checks.md row only, no workflow runs it	
+apps/web/tests/integrations-tabs		*	1	delete	proof-harness	Capture over fictional data for a finished change (1402: Integrations settings in four tabs, 2026-11-18); checks.md row only, no workflow runs it	
+apps/web/tests/join-code-popup		*	1	delete	proof-harness	One-off headless proof (Let the join code pop-up close and find it again, 2026-11-19); no workflow, script or doc runs it	
+apps/web/tests/lifecycle-delivery		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.93, 2026-10-26); checks.md row only, no workflow runs it	
+apps/web/tests/link-dialog		*	1	delete	proof-harness	One-off headless proof (Link dialog lists only copies of this project, 2026-11-17); no workflow, script or doc runs it	
+apps/web/tests/live-activity		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.56, 2026-10-20); checks.md row only, no workflow runs it	
+apps/web/tests/machine-account-grid		*	1	delete	proof-harness	One-off headless proof (Usage > Machines opens with the account each machine is signed in to, , 2026-11-30); no workflow, script or doc runs it	
+apps/web/tests/machine-basics		*	1	delete	proof-harness	One-off headless proof (Machine basics in first-run setup: Git, Node.js and GitHub CLI, 2026-11-13); no workflow, script or doc runs it	
+apps/web/tests/machine-folders		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.18, 2026-10-14); no workflow, script or doc runs it	
+apps/web/tests/machine-handoff		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.13, 2026-10-14); no workflow, script or doc runs it	
+apps/web/tests/machine-nicknames		*	1	delete	proof-harness	One-off headless proof (Show machine nicknames instead of host names everywhere, 2026-11-07); no workflow, script or doc runs it	
+apps/web/tests/machines-page		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.156, 2026-11-02); no workflow, script or doc runs it	
+apps/web/tests/mod-status		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.153, 2026-11-02); no workflow, script or doc runs it	
+apps/web/tests/model-lanes		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.74, 2026-10-23); no workflow, script or doc runs it	
+apps/web/tests/model-search		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.136, 2026-10-30); no workflow, script or doc runs it	
+apps/web/tests/model-tracks		*	1	delete	proof-harness	One-off headless proof (One Models page: tracks, sources, drag reorder, 2026-11-14); no workflow, script or doc runs it	
+apps/web/tests/needs-you-filter		*	1	delete	proof-harness	One-off headless proof (1578: Needs you count matches its list; usage-limit stops need you, 2026-12-01); no workflow, script or doc runs it	
+apps/web/tests/notifications		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.77, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/office-document		*	1	delete	proof-harness	One-off headless proof (1451: document editor fixture; keep block kinds inside quotes, 2026-11-24); no workflow, script or doc runs it	
+apps/web/tests/office-form		*	1	delete	proof-harness	One-off headless proof (1515: headless form fixture; clear a question's error once it is answe, 2026-11-28); no workflow, script or doc runs it	
+apps/web/tests/office-sheets		*	1	delete	proof-harness	Capture over fictional data for a finished change (Sheets: chart motion, financial formulas, Office preview fix, 2026-11-22); checks.md row only, no workflow r	
+apps/web/tests/office-whiteboard		*	1	delete	proof-harness	One-off headless proof (1451: headless whiteboard fixture, 2026-11-24); no workflow, script or doc runs it	
+apps/web/tests/old-app-versions		*	1	delete	proof-harness	One-off headless proof (Remove old app versions automatically and show them in Storage, 2026-11-13); no workflow, script or doc runs it	
+apps/web/tests/one-percy		*	1	delete	proof-harness	One-off headless proof (One Percy per Connect account, 2026-11-24); no workflow, script or doc runs it	
+apps/web/tests/open-host-file		*	1	delete	proof-harness	One-off headless proof (Open whiteboards from Finder in the project that owns them, 2026-12-09); no workflow, script or doc runs it	
+apps/web/tests/output-formatting		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.9, 2026-10-13); no workflow, script or doc runs it	
+apps/web/tests/output-highlighting		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.78, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/outside-agent		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.116, 2026-10-29); no workflow, script or doc runs it	
+apps/web/tests/outside-document		*	1	delete	proof-harness	One-off headless proof (1320: reports stay in SpecWithCode, no provider artifact links, 2026-11-13); no workflow, script or doc runs it	
+apps/web/tests/overview-1249		*	1	delete	proof-harness	One-off headless proof (Overview leads with what needs you, 2026-11-07); no workflow, script or doc runs it	
+apps/web/tests/paths-everywhere		*	1	delete	proof-harness	One-off headless proof (1583: paths in chat open from any machine, and say why when they canno, 2026-11-30); no workflow, script or doc runs it	
+apps/web/tests/phone-setup		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.75, 2026-10-23); no workflow, script or doc runs it	
+apps/web/tests/picker-calm		*	1	delete	proof-harness	One-off headless proof (Calm model picker, Models popover and machine colors, 2026-11-12); no workflow, script or doc runs it	
+apps/web/tests/picker-open-model		*	1	delete	proof-harness	One-off headless proof (1513: open-model routes with your own key or a local runtime, 2026-11-28); no workflow, script or doc runs it	
+apps/web/tests/picker-usage		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.67, 2026-10-21); checks.md row only, no workflow runs it	
+apps/web/tests/pinned-page		*	1	delete	proof-harness	One-off headless proof (1626: pin an html_render page to the side panel, 2026-12-04); no workflow, script or doc runs it	
+apps/web/tests/plan-progress		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.35, 2026-10-16); no workflow, script or doc runs it	
+apps/web/tests/popup-presentation		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.183, 2026-11-04); no workflow, script or doc runs it	
+apps/web/tests/popup-standard		*	1	delete	proof-harness	One-off headless proof (1403: popup inventory script and popup-standard fixture, 2026-11-18); no workflow, script or doc runs it	
+apps/web/tests/project-artifacts		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.144, 2026-10-31); checks.md row only, no workflow runs it	
+apps/web/tests/project-board		*	1	delete	proof-harness	One-off headless proof (Board tab: SpecWeave increments as a Kanban view in the project panel, 2026-11-15); no workflow, script or doc runs it	
+apps/web/tests/project-folder-choice		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.18, 2026-10-14); no workflow, script or doc runs it	
+apps/web/tests/project-models		*	1	delete	proof-harness	Capture over fictional data for a finished change (1733: Overrides list by model part, translations, docs and h, 2026-12-09); checks.md row only, no workflow r	
+apps/web/tests/project-settings-shortcut		*	1	delete	proof-harness	One-off headless proof (Open project settings over the current thread, 2026-11-07); no workflow, script or doc runs it	
+apps/web/tests/project-sync		*	1	delete	proof-harness	One-off headless proof (Sync dialog and Add to another machine (1390 Phase 2), 2026-11-19); no workflow, script or doc runs it	
+apps/web/tests/provider-auto-enable		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.67, 2026-10-21); no workflow, script or doc runs it	
+apps/web/tests/provider-device-auth		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.16, 2026-10-14); no workflow, script or doc runs it	
+apps/web/tests/provider-errors		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.73, 2026-10-22); no workflow, script or doc runs it	
+apps/web/tests/provider-install-step		*	1	delete	proof-harness	Capture over fictional data for a finished change (Pick up an installed or signed-in provider CLI with no resta, 2026-11-16); checks.md row only, no workflow r	
+apps/web/tests/provider-probe-repair		*	1	delete	proof-harness	One-off headless proof (Show why an agent check failed and how to fix it, 2026-11-19); no workflow, script or doc runs it	
+apps/web/tests/provider-updates		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.75, 2026-10-23); checks.md row only, no workflow runs it	
+apps/web/tests/provider-updates-dialog		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.136, 2026-10-30); no workflow, script or doc runs it	
+apps/web/tests/provider-usability		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.8, 2026-10-13); checks.md row only, no workflow runs it	
+apps/web/tests/provision-machine		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.64, 2026-10-20); no workflow, script or doc runs it	
+apps/web/tests/question-cards		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.35, 2026-10-16); checks.md row only, no workflow runs it	
+apps/web/tests/question-reply		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.77, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/question-step		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.72, 2026-10-22); no workflow, script or doc runs it	
+apps/web/tests/releases-view		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.192, 2026-11-04); no workflow, script or doc runs it	
+apps/web/tests/remote-worker-row		*	1	delete	proof-harness	One-off headless proof (Remote worker rows show one clear message and settle unconfirmed start, 2026-11-18); no workflow, script or doc runs it	
+apps/web/tests/replace-model		*	1	delete	proof-harness	One-off headless proof (1564: Replace a model on every track and machine in one step, 2026-11-29); no workflow, script or doc runs it	
+apps/web/tests/reply-chip		*	1	delete	proof-harness	One-off headless proof (Header replies chip shows only the reply style, 2026-11-19); no workflow, script or doc runs it	
+apps/web/tests/report-experience		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.76, 2026-10-24); checks.md row only, no workflow runs it	
+apps/web/tests/report-links		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.63, 2026-10-20); no workflow, script or doc runs it	
+apps/web/tests/report-readability		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.67, 2026-10-21); no workflow, script or doc runs it	
+apps/web/tests/reset-banner		*	1	delete	proof-harness	One-off headless proof (Usage: one row per expiring full reset, with time, zone, countdown and, 2026-11-30); no workflow, script or doc runs it	
+apps/web/tests/restart-work-list		*	1	delete	proof-harness	One-off headless proof (Restart dialogs list running threads live, Wait until quiet default, 2026-11-13); no workflow, script or doc runs it	
+apps/web/tests/reviewer-order		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.188, 2026-11-04); no workflow, script or doc runs it	
+apps/web/tests/roomier-volume		*	1	delete	proof-harness	One-off headless proof (Suggest a roomier Linux volume for the app folder, 2026-11-13); no workflow, script or doc runs it	
+apps/web/tests/routine-list		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.133, 2026-10-30); no workflow, script or doc runs it	
+apps/web/tests/run-on-machines		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.64, 2026-10-20); no workflow, script or doc runs it	
+apps/web/tests/runs-on-chip		*	1	delete	proof-harness	One-off headless proof (Give the plain Runs on chip the menu chip's rounded shape, 2026-11-18); no workflow, script or doc runs it	
+apps/web/tests/screen-share		*	1	delete	proof-harness	Capture over fictional data for a finished change (Screen sharing: view one of your Macs from another of your d, 2026-11-25); checks.md row only, no workflow r	
+apps/web/tests/settings-design		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.76, 2026-10-24); no workflow, script or doc runs it	
+apps/web/tests/settings-presentation		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.19, 2026-10-14); no workflow, script or doc runs it	
+apps/web/tests/settings-scope		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.35, 2026-10-16); no workflow, script or doc runs it	
+apps/web/tests/setup-checks		*	1	delete	proof-harness	One-off headless proof (Setup says which agents can run and never dead-ends, 2026-11-07); no workflow, script or doc runs it	
+apps/web/tests/shared-setup		*	1	delete	proof-harness	One-off headless proof (1711: one model setup shared across paired machines, 2026-12-08); no workflow, script or doc runs it	
+apps/web/tests/shell-code-run		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.45, 2026-10-18); checks.md row only, no workflow runs it	
+apps/web/tests/sidebar-stable-order		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.56, 2026-10-20); checks.md row only, no workflow runs it	
+apps/web/tests/skill-authoring		*	1	delete	proof-harness	One-off headless proof (Open source SpecWithCode under MIT, 2026-11-06); no workflow, script or doc runs it	
+apps/web/tests/skill-commands		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.102, 2026-10-27); no workflow, script or doc runs it	
+apps/web/tests/skill-install-scope		*	1	delete	proof-harness	Capture over fictional data for a finished change (1440: choose User or This project when installing a skill, 2026-11-28); checks.md row only, no workflow runs	
+apps/web/tests/skill-management		*	1	delete	proof-harness	One-off headless proof (Add skill details, copy reconciliation and fleet installation, 2026-11-07); no workflow, script or doc runs it	
+apps/web/tests/skill-repos		*	1	delete	proof-harness	One-off headless proof (Add skill repos fixture and helper tests, 2026-11-18); no workflow, script or doc runs it	
+apps/web/tests/skill-rollout		*	1	delete	proof-harness	One-off headless proof (Skills: headless fixture for Also add on, Adopt and scan gaps, 2026-11-18); no workflow, script or doc runs it	
+apps/web/tests/skills-and-logos		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.43, 2026-10-18); no workflow, script or doc runs it	
+apps/web/tests/skills-clarity		*	1	delete	proof-harness	One-off headless proof (1361: headless skills clarity fixture, unreported cells say so, 2026-11-20); no workflow, script or doc runs it	
+apps/web/tests/skills-counts		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.172, 2026-11-03); no workflow, script or doc runs it	
+apps/web/tests/skills-machines		*	1	delete	proof-harness	One-off headless proof (Add headless fixture for the Skills page per machine, 2026-11-18); no workflow, script or doc runs it	
+apps/web/tests/status-page		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.35, 2026-10-16); checks.md row only, no workflow runs it	
+apps/web/tests/subagent-handoff-continuity		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.79, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/subscription-resets		*	1	delete	proof-harness	One-off headless proof (Subscriptions view, reset ledger and used-vs-lost report, 2026-11-14); no workflow, script or doc runs it	
+apps/web/tests/team-rules		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.155, 2026-11-02); no workflow, script or doc runs it	
+apps/web/tests/thread-header-chip		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.95, 2026-10-26); no workflow, script or doc runs it	
+apps/web/tests/thread-machine		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.97, 2026-10-26); no workflow, script or doc runs it	
+apps/web/tests/thread-resize		*	1	delete	proof-harness	One-off headless proof (Keep a scrolled-up reader in place when the window resizes, 2026-11-08); no workflow, script or doc runs it	
+apps/web/tests/thread-row-meta		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.77, 2026-10-25); no workflow, script or doc runs it	
+apps/web/tests/timeline-detail		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.5, 2026-10-12); no workflow, script or doc runs it	
+apps/web/tests/ultracode-toggle		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.111, 2026-10-28); no workflow, script or doc runs it	
+apps/web/tests/umbrella-worktrees		*	1	delete	proof-harness	One-off headless proof (1276: umbrella projects give threads worktrees of only the repositorie, 2026-11-12); no workflow, script or doc runs it	
+apps/web/tests/unified-permissions		*	1	delete	proof-harness	Capture over fictional data for a finished change (SpecWithCode 1.0.19, 2026-10-14); checks.md row only, no workflow runs it	
+apps/web/tests/update-surface		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.35, 2026-10-16); no workflow, script or doc runs it	
+apps/web/tests/usage-by-machine		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.43, 2026-10-18); no workflow, script or doc runs it	
+apps/web/tests/usage-dashboard		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.75, 2026-10-23); no workflow, script or doc runs it	
+apps/web/tests/usage-identity		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.24, 2026-10-15); no workflow, script or doc runs it	
+apps/web/tests/usage-limit-recovery		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.5, 2026-10-12); no workflow, script or doc runs it	
+apps/web/tests/usage-limits		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.116, 2026-10-29); no workflow, script or doc runs it	
+apps/web/tests/usage-machine-share		*	1	delete	proof-harness	Capture over fictional data for a finished change (which machine used which subscription, with an estimate of u, 2026-11-20); checks.md row only, no workflow r	
+apps/web/tests/usage-remaining		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.35, 2026-10-16); no workflow, script or doc runs it	
+apps/web/tests/usage-ring		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.204, 2026-11-06); no workflow, script or doc runs it	
+apps/web/tests/viewer-links		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.57, 2026-10-20); no workflow, script or doc runs it	
+apps/web/tests/viewer-video		*	1	delete	proof-harness	One-off headless proof (Fit portrait video on the viewer stage from container units, 2026-11-16); no workflow, script or doc runs it	
+apps/web/tests/voice-finder-search		*	1	delete	proof-harness	One-off headless proof (1702: find threads and projects by voice, 2026-12-07); no workflow, script or doc runs it	
+apps/web/tests/voice-vocabulary		*	1	delete	proof-harness	One-off headless proof (Voice on Linux: speech detector, pinned language, product vocabulary, 2026-11-12); no workflow, script or doc runs it	
+apps/web/tests/what-you-can-do		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.157, 2026-11-02); no workflow, script or doc runs it	
+apps/web/tests/workflow-settings		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.5, 2026-10-12); no workflow, script or doc runs it	
+apps/web/tests/workspace-handoff		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.112, 2026-10-28); no workflow, script or doc runs it	
+apps/web/tests/workspace-lifecycle		*	1	delete	proof-harness	One-off headless proof (SpecWithCode 1.0.112, 2026-10-28); no workflow, script or doc runs it	

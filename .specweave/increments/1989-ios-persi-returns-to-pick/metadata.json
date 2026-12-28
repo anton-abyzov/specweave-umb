@@ -1,0 +1,16 @@
+{
+  "id": "1989-ios-persi-returns-to-pick",
+  "uuid": "7f21fecc-bcc4-440e-af2f-66350e6a7def",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-21T16:19:25.406Z",
+  "updated": "2026-12-21T17:36:14.415Z",
+  "lastActivity": "2026-12-21T17:36:14.415Z",
+  "title": "iPhone Persi returns to the picked machine",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

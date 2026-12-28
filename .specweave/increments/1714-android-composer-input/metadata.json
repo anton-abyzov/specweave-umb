@@ -1,0 +1,15 @@
+{
+  "id": "1714-android-composer-input",
+  "uuid": "949bf733-290d-4a24-ab6b-881bb7ad84d1",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-29T01:24:57.807Z",
+  "updated": "2026-11-29T04:17:57.268Z",
+  "lastActivity": "2026-11-29T04:17:57.268Z",
+  "title": "Android composer photo attachments and voice dictation",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-29T04:17:57.267Z",
+  "approvedAt": "2026-11-29T04:17:57.268Z"
+}

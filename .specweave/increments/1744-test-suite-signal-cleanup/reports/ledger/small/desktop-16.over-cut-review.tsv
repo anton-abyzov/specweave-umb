@@ -1,0 +1,2 @@
+apps/desktop/src/ssh/DesktopSshEnvironment.test.ts	sshEnvironment	keeps prompt presentation diagnostics distinct from the legacy wrapper message	1	delete	copy-style	Asserts two fixed message strings in the SSH prompt error mapping	
+apps/desktop/src/telemetry/DesktopCrashReporter.test.ts	DesktopCrashReporter	sends a self test report when asked	1	delete	tooling	Diagnostic self-test switch for crash reports; the send path is covered by the enabled test	
