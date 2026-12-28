@@ -3,7 +3,7 @@
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2026-12-28T16:52:15.578Z",
+  "ranAt": "2026-12-28T23:55:23.443Z",
   "increment": "1964-jarvis-unified-entry",
   "commands": [
     {
@@ -31,11 +31,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "377464c15cdd897068a0b975e0db917a8a79701b",
+        "sha": "4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232",
-        "checksPassed": 47,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@377464c15cdd (47 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568"
       }
     },
     {
@@ -45,11 +45,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "377464c15cdd897068a0b975e0db917a8a79701b",
+        "sha": "4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232",
-        "checksPassed": 47,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@377464c15cdd (47 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568"
       }
     }
   ],
