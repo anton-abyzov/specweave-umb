@@ -61,3 +61,6 @@ Use the existing two grant records and app connection state. Separate app openin
 
 ### T-06 Retire superseded translations in the base catalogs
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/de.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/es.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/fr.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ja.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ko.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/pt.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ru.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/zh.ts | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/i18n
+
+### T-07 Guard approval from an already connected machine
+- AC: AC-01, AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ApproveFromFleetMachine.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ApproveFromFleetMachine.test.tsx | Test: node node_modules/vite-plus/bin/vp test run ApproveFromFleetMachine.test.tsx ConnectDeviceViews.test.tsx
