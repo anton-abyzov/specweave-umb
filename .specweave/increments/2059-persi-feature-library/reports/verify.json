@@ -1,9 +1,9 @@
 {
-  "ok": false,
+  "ok": true,
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2026-12-28T16:50:49.521Z",
+  "ranAt": "2026-12-28T23:09:45.377Z",
   "increment": "2059-persi-feature-library",
   "commands": [
     {
@@ -26,21 +26,45 @@
     },
     {
       "cmd": "npm test",
-      "exit": 127,
+      "exit": 0,
       "cwd": "repositories/anton-abyzov/persi-site",
-      "source": "config testing.ownerCommands"
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "b4826650cdac5371ea497a1c0872925f93f672ca",
+        "repo": "anton-abyzov/persi-site",
+        "url": "https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531",
+        "checksPassed": 1,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi-site@b4826650cdac (1 passing check): https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531"
+      }
     },
     {
       "cmd": "npm run lint",
-      "exit": 127,
+      "exit": 0,
       "cwd": "repositories/anton-abyzov/persi-site",
-      "source": "config testing.ownerCommands"
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "b4826650cdac5371ea497a1c0872925f93f672ca",
+        "repo": "anton-abyzov/persi-site",
+        "url": "https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531",
+        "checksPassed": 1,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi-site@b4826650cdac (1 passing check): https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531"
+      }
     },
     {
       "cmd": "npm run build",
-      "exit": 127,
+      "exit": 0,
       "cwd": "repositories/anton-abyzov/persi-site",
-      "source": "config testing.ownerCommands"
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "b4826650cdac5371ea497a1c0872925f93f672ca",
+        "repo": "anton-abyzov/persi-site",
+        "url": "https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531",
+        "checksPassed": 1,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi-site@b4826650cdac (1 passing check): https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531"
+      }
     },
     {
       "cmd": "npm run test:unit:fast",
@@ -51,9 +75,9 @@
         "kind": "ci-proof",
         "sha": "b02b47c838893e7671f1d6ab59d4fa6a9938ab09",
         "repo": "anton-abyzov/specweave",
-        "url": "https://github.com/anton-abyzov/specweave/actions/runs/52337881586/job/161873311041",
-        "checksPassed": 11,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specweave@b02b47c83889 (11 passing checks): https://github.com/anton-abyzov/specweave/actions/runs/52337881586/job/161873311041"
+        "url": "https://github.com/anton-abyzov/specweave/actions/runs/52404923603/job/162102395319",
+        "checksPassed": 25,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specweave@b02b47c83889 (25 passing checks): https://github.com/anton-abyzov/specweave/actions/runs/52404923603/job/162102395319"
       }
     },
     {
@@ -63,11 +87,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "377464c15cdd897068a0b975e0db917a8a79701b",
+        "sha": "96341de146c5300d2c8adebfe111ddac6dd3e4a8",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232",
-        "checksPassed": 47,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@377464c15cdd (47 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52398682790/job/162091787517",
+        "checksPassed": 46,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@96341de146c5 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52398682790/job/162091787517"
       }
     },
     {
@@ -77,11 +101,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "377464c15cdd897068a0b975e0db917a8a79701b",
+        "sha": "96341de146c5300d2c8adebfe111ddac6dd3e4a8",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232",
-        "checksPassed": 47,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@377464c15cdd (47 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52398682790/job/162091787517",
+        "checksPassed": 46,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@96341de146c5 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52398682790/job/162091787517"
       }
     }
   ],
