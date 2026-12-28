@@ -1,0 +1,11 @@
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-28T04:35:11.511Z","note":"review by gemini-4-neon (google) at ed0074317887: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-28T04:55:41.166Z","note":"review by gemini-4-neon (google) at c204e4eeb7ab: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-28T05:01:15.666Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-6"}
+{"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-28T05:01:15.668Z","note":"session 26e69bc4-af61-4394-aa8f-3dd1a6a22b4f","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-28T05:01:15.669Z","model":"claude-opus-5-6"}
+{"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-28T05:01:15.670Z","evidence":"PR #2152 merged as d2b0e31328; CI 35/35 green at c204e4eeb7; server mcp, fleet, away, studioFleet, orchestration-v2: 8885 tests passed\nHEAD 5b220b250","link":"https://github.com/anton-abyzov/persi/pull/2152","model":"claude-opus-5-6"}
+{"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-28T05:01:16.198Z","model":"claude-opus-5-6"}
+{"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-28T05:01:16.201Z","evidence":"PR #2152 merged as d2b0e31328; CI 35/35 green at c204e4eeb7; web settings, phrases, contracts, shared: 10008 tests passed\nHEAD 5b220b250","link":"https://github.com/anton-abyzov/persi/pull/2152","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-28T05:01:34.640Z","note":"review by gemini-4-neon (google) at c204e4eeb7ab: ship · reports/reviews/review-gemini-4-neon-3.md","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-28T05:01:35.490Z","status":"ready_for_review","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-28T05:01:35.493Z","status":"completed","model":"claude-opus-5-6"}
