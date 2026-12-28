@@ -4,7 +4,7 @@ The review is in [post-verify-review.md](post-verify-review.md): fix first, five
 
 | # | Finding | Answer |
 | --- | --- | --- |
-| 1 | High. The new Persi Jarvis (Jarvis 2), the macOS default since #2168, has no local answers. | **Open, not fixed here.** See below. |
+| 1 | High. The new Persi Jarvis (Jarvis 2), the macOS default since #2168, has no local answers. | **Moved to increment 2100** on the owner's go-ahead of December 28. See below. |
 | 2 | High. A carried speech prefix switches off the local answers. | **Fixed in #2198** for final words. One limit stays, see below. |
 | 3 | Medium. A bare "make it bigger" is refused before the focus check. | **Fixed in #2198.** |
 | 4 | Medium. No saved headless images. | **Open.** See below. |
@@ -54,6 +54,6 @@ Test for the first two: "1964: answers who it is on this Mac with mixed closing 
 ## What closing still needs
 
 1. #2198 green in CI, reviewed and merged.
-2. A decision on finding 1: a Jarvis 2 increment, or a written narrowing of 1964's criteria to classic Persi Jarvis.
+2. Done: finding 1 is increment [2100](../../2100-jarvis2-local-answers/spec.md), planned, and 1964's scope now names Jarvis 2 as out.
 3. The dialog images of finding 4.
 4. `specweave verify 1964` on the merged revision, then a new independent review.
