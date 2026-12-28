@@ -20,3 +20,5 @@
 {"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-28T22:28:47.454Z","note":"review by gemini-4-neon (google) at 7610a3b43843: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"session","by":"direction-79aa535d","at":"2026-12-28T22:31:17.081Z","note":"session 01a2bec5-b09d-7992-b1dd-761b9e3e0080"}
 {"t":"T-09","e":"claim","by":"direction-79aa535d","at":"2026-12-28T22:31:17.082Z","line":"Checking slow cancellation, shared approval controls and prior access limits"}
+{"t":"T-09","e":"done","by":"direction-79aa535d","at":"2026-12-28T22:34:55.695Z","evidence":"9a73b6b530e40c9187fbc61317ddc61362af3488 748 focused tests passed across 19 files. Reproduced all five review findings first and checked the confirmation, shared busy state, owner change, and failed renewal.\nHEAD 11ab5e3dd","line":"Fixed cancellation, device approvals, shared controls, renewal warnings and owner consent.","link":"https://github.com/anton-abyzov/persi/pull/2190"}
+{"t":"T-10","e":"claim","by":"direction-79aa535d","at":"2026-12-28T22:34:58.747Z","line":"Reviewing prior permissions before creating management keys"}
