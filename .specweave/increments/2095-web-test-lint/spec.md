@@ -28,6 +28,7 @@ Use namespace imports and preserve bindings at each reference. Use the test-prov
 ### Defaulted
 
 - Keep fixture and test changes separate from UI and permission boundary work so reviewers can compare assertions directly.
+- GitHub reports no branch-required jobs for #2185. Check the full rollup, the aggregate PR Gate and all configured package, web and typecheck jobs on the reviewed commit.
 
 ### Open
 
@@ -45,4 +46,4 @@ Use namespace imports and preserve bindings at each reference. Use the test-prov
 - AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/authBootstrap.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/cloud/sshBootstrap.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/BranchToolbarBranchSelector.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/explicitCreditSend.test.ts | Test: cd apps/web && node ../../node_modules/vite-plus/bin/vp test run --project unit src/authBootstrap.test.ts src/cloud/sshBootstrap.logic.test.ts src/components/BranchToolbarBranchSelector.test.tsx src/components/chat/explicitCreditSend.test.ts
 
 ### T-04 Compare the full web run, typecheck and verify the reviewed PR
-- AC: AC-04 | Files: .specweave/increments/2095-web-test-lint/reports/verification.md | Test: gh pr checks 2185 --repo anton-abyzov/persi --required
+- AC: AC-04 | Files: .specweave/increments/2095-web-test-lint/reports/verification.md | Test: gh pr checks 2185 --repo anton-abyzov/persi

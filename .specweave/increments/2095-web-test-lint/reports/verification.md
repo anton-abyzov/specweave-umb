@@ -36,4 +36,33 @@ Call log:
   - waiting for getByRole('button', { name: /^Open thread Review the landing page, / })
 ```
 
-The mock and server were unchanged. Track fixture repair separately from import changes. Independent review and required checks on #2185 remain the integration gates.
+The mock and server were unchanged. Track fixture repair separately from import changes.
+
+## Pull request checks
+
+On `f6e2e83ac84edcc5e84e050335887cd50cce361f`, the [aggregate PR Gate](https://github.com/anton-abyzov/persi/actions/runs/52346795154/job/161907688069) passed. The successful jobs include all 12 configured checks for the web and package suite, covering typecheck, three package shards and eight web shards. The server matrix was skipped. This PR has no full web lint job. The full lint result above comes from the local checks gate.
+
+```chart
+stack | GitHub checks on f6e2e83ac | jobs
+Passed | 19
+Skipped | 14
+```
+
+`gh pr checks 2185 --repo anton-abyzov/persi --required` exited 1 with `no required checks reported on the 'fix/web-lint-followups-1709' branch`. The full command without `--required` exited 0. We checked the names and conclusions against the configured checks using `gh pr view 2185 --repo anton-abyzov/persi --json headRefOid,statusCheckRollup`.
+
+Skipped jobs, as reported by GitHub:
+
+- `Collect PR targets`
+- `Label PR ${{ matrix.target.number }}`
+- `Web transform cache`
+- `PR Gate (first run)`
+- `PR Gate (server ${{ matrix.job }})`
+- `PR Gate (feature library)`
+- `Security / Dependency vulnerabilities (osv-scanner)`
+- `Security / Workflow security (zizmor)`
+- `PR Gate (Google)`
+- `PR Gate (Slack)`
+- `PR Gate (release)`
+- `PR Gate (fleet ${{ matrix.shard }}/3)`
+- `PR Gate (Linux worker rollout)`
+- `PR Gate (mobile native)`
