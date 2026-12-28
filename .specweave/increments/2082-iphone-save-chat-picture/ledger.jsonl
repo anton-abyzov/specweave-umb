@@ -1,0 +1,15 @@
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:24.869Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:24.871Z","note":"session 35c4d62a-73fc-4173-83d2-e173b2ec3ce3","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:24.873Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:24.875Z","evidence":"app 9381f81cb; before run red: 'Touch and hold on a reply picture offers no Save to Photos' (build/sim-first/20261227-224915); reports/before\nHEAD 1eb62bb378","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:26.979Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:26.981Z","evidence":"app 9381f81cb; swift test --filter PictureExportTests: 11 tests passed\nHEAD 1eb62bb378","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:28.985Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T04:02:28.987Z","evidence":"app 9381f81cb; make sim-test ONLY=SpecWithCodeUITests/PictureSaveUITests: 1 passed (build/sim-first/20261227-225621); four saved PNGs in the simulator library match the fixture md5; reports/after\nHEAD 1eb62bb378","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T04:11:35.144Z","note":"review by gemini-4-neon (google) at 9381f81cb87d: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T04:48:22.962Z","note":"review by gemini-4-neon (google) at 122382a3c87d: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T05:05:41.430Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T05:05:41.432Z","evidence":"PR https://github.com/anton-abyzov/persi/pull/2149 merged as e56d04305e07; 27 checks green on 122382a3c; simulator PictureSaveUITests 2 passed and ArtifactRenderingUITests passed on 122382a3c; review round 2 verdict ship\nHEAD dadf817cdd","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:09:36.119Z","note":"review by gemini-4-neon (google) at 122382a3c87d: ship · reports/reviews/review-gemini-4-neon-3.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:09:36.816Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:09:36.818Z","status":"completed","model":"claude-fable-5-2[1m]"}
