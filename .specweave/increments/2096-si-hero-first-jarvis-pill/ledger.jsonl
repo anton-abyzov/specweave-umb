@@ -5,3 +5,6 @@
 {"t":"T-01","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:47:06.172Z","evidence":"gh pr checks 90 --repo anton-abyzov/persi-site → exit 0\nlog: .specweave/increments/2096-si-hero-first-jarvis-pill/reports/task-T-01.txt\nbuild\tpass\t1m59s\thttps://github.com/anton-abyzov/persi-site/actions/runs/52359868798/job/161948740161\nHEAD 315ff5ae25","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:47:08.933Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-02","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:47:08.934Z","evidence":"curl -s https://persi.dev/ | grep -c 'class=\"hero-jarvis\"' → exit 0\nlog: .specweave/increments/2096-si-hero-first-jarvis-pill/reports/task-T-02.txt\n1\nHEAD 315ff5ae25","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T18:53:06.847Z","note":"review by gemini-4-neon (google) at 55b477b2e7ff: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:53:44.403Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:53:44.405Z","status":"completed","model":"claude-fable-5-2[1m]"}
