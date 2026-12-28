@@ -44,6 +44,7 @@ Added on December 26 after live tests on the real Mac: per-minute model limits, 
 
 ### Asked
 - D-04 AC-10, December 27, 2026: Anton chose "Accept the result" on a decision card. The tasks finished with GPT-6.1 Terra selected, but GPT-6.2 Sol gave 49 of the 51 answers because Terra was over its per-minute limit. This covers AC-10 only. AC-06 (Persi full screen), typed AC-08 and spoken AC-08 stay open until proven in the installed app.
+- D-05 AC-08 spoken, December 28, 2026: Anton answered "just release, skip this test!". The spoken part of AC-08 is skipped on his decision, not passed. Typed AC-08 and AC-06 stay open until checked in the installed app.
 
 ### Defaulted (change any before sw-do)
 - D-01 GPT-Live chosen but Speak replies off: this Mac's own recognition hears, no paid session opens (reversible)
