@@ -2,6 +2,14 @@
 
 This note says which review evidence counts for 1558 and what is still unproven. It changes no criterion and does not change the increment's status.
 
+## Decision: accepted with limits
+
+On December 28, 2026, Anton accepted 1558 with the limits below, relayed in the closing thread. It stays `completed`. This accepts the gaps. It does not prove them.
+
+- **Real iPhone alert delivery is unverified.** No test has shown Apple's push service accepting a real alert, or an iPhone showing one.
+- **The live Usage page is unverified.** The banner and its hint were checked by code reading and automated tests, not on the running page.
+- **The fresh review stays on record as a summary only.** Its full report was not moved to this machine and is not recorded with `specweave review --record`.
+
 ## Superseded: the copied review
 
 `reports/reviews/review-gemini-4-neon-1.md` is superseded and should not be used as evidence. Its text was copied from a folder that the closing session was not allowed to read. The file stays in place so the history is complete. This note was written without opening it.
@@ -19,7 +27,7 @@ This note says which review evidence counts for 1558 and what is still unproven.
 
 Limits of this record:
 
-- It is a summary relayed by the audit thread on M5. The full report has not reached this repository, and the closing session cannot open the M5 thread. It has therefore not been recorded with `specweave review --record`.
+- It is a summary relayed by the audit thread on M5. The full report has not reached this repository, and the closing session cannot open the M5 thread. It has not been recorded with `specweave review --record`.
 - It covers `0c5a32ebd` only, not PR #2187 (merge `96341de14`).
 
 ## AC-04: partly proven
@@ -43,7 +51,7 @@ The relay deployment of this code succeeded (run 52344812252). That shows it was
 
 `reports/verify.md` lists AC-04 as met because its tasks are done. That is not proof of a live alert.
 
-**To decide (Anton):** the criterion says the relay "sends" an alert. It does not say whether a live send or a delivery to an iPhone must be shown. If it must, AC-04 is not met yet.
+**Decided:** accepted with this limit, see above. The criterion says the relay "sends" an alert, and a live send has not been shown.
 
 ## Findings
 
@@ -51,4 +59,4 @@ All three were confirmed in the code at `0c5a32ebd` and are routed to increment 
 
 - **Medium, `resetExpiry.ts:66`:** desktop reminders can use an older reset balance when several machines share an account. 2099 AC-01.
 - **Low, `resetExpiry.ts:175`:** the desktop reminder text starts with a lowercase "it expires". 2099 AC-03.
-- **Low, `resetBanner.logic.ts:123-124`:** with no weekly reading, the Usage banner still gives advice, while AC-02 says the hint says nothing. A test expects this advice, so it looks deliberate. Open decision D-02 in 2099.
+- **Low, `resetBanner.logic.ts:123-124`:** with no weekly reading, the Usage banner still gives advice, while AC-02 says the hint says nothing. Fixed after the closure by PR #2192 (merge `32524f0cb`), 2099 AC-04.
