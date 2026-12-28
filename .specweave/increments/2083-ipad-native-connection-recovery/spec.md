@@ -38,7 +38,7 @@ Out:
 - [ ] AC-02: On iPad sizes 744x1133, 820x1180, 834x1210, 1032x1376 and their landscape forms the project list sits beside the chat; at window widths 320, 507 and 678 navigation is the modal drawer; the draft survives every resize; the composer stays within the 720 point readable column.
 - [ ] AC-03: On a wide window the pairing form, add-device screen, welcome buttons, machines list, machine detail and the recovery card stay within a readable width and are centred; with no machine paired the empty list column is hidden; sheets open at form size.
 - [ ] AC-04: On an iPad the pairing exchange and the socket send device type `tablet`, the device label names the iPad model (identifier for an unknown one), and the fallback label is "iPad". On an iPhone the values are unchanged.
-- [ ] AC-05: Copy and symbols that name this device say iPad on an iPad and iPhone on an iPhone; watch and CarPlay copy keeps saying iPhone; permission prompts say "this device".
+- [ ] AC-05: Copy and symbols that name this device say iPad on an iPad and iPhone on an iPhone; watch and CarPlay copy keeps saying iPhone; permission prompts say "this device". Exception: the wording of the pairing, connect and add-computer screens is owned by the onboarding work on another branch and is adapted after it merges.
 - [ ] AC-06: A relay 401 becomes `signedOut` only for an `invalid_bearer` or `missing_bearer` reason; any other 401 is a retried relay error. A token provider that is not loaded yet, or has a session without a token, gives a retried error, never `signedOut`.
 - [ ] AC-07: A machine shows "Sign in again" only when the app holds no signed-in user. While a user is signed in, a relay refusal shows a retrying state with Reconnect.
 - [ ] AC-08: After a sign-in, and after a refresh that finds a live session, the user is shown as signed in and every machine halted on `signedOut` reconnects, whatever the relay status check answers. A network change also restarts such a machine.
@@ -72,7 +72,9 @@ Risks: adding iPad support cannot be removed once a store version has it, so the
 ### Defaulted (change any before sw-do)
 - D-01 Universal app with the existing bundle id, not a separate iPad app (reversible until the first App Store version with iPad support).
 - D-02 Sidebar breakpoint 760 to 744 points so iPad mini portrait gets the list beside the chat.
-- D-03 Send wait 45 s; automatic resend after a failure is out of scope.
+- D-03 Send wait 45 s; automatic resend after a failure is out of scope. The wait has a 180 s cap and a message older than 600 s is never sent later. Watch and spoken sends keep the 10 s wait.
+- D-06 A send whose answer was lost says the message may have been sent, and a repeat within 10 minutes reuses its ids so the machine runs it once.
+- D-07 Pairing, connect and add-computer wording stays as it is here; that work owns it.
 - D-04 The list of this account's devices keeps its "Your phones" title on the desktop.
 - D-05 No upload to TestFlight or the App Store from this increment.
 
