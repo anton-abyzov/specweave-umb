@@ -11,3 +11,4 @@
 {"t":"T-03","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:16:40.264Z","evidence":"specweave-status 32518921: dry-run reports a level for each AC-03 check and 10 providers; v1.3.46 files showed Pending release live\nHEAD 626523828d","line":"Added Windows, Linux, npm, sign-in, store and provider checks","model":"claude-fable-5-2[1m]"}
 {"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:16:41.905Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-05","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:26:58.058Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:26:59.690Z","model":"claude-fable-5-2[1m]"}
