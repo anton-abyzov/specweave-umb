@@ -24,14 +24,16 @@ Use the existing provisioned m4 verification copy under the default checks gate,
 - Keep #2182 independent. The linux-mini owner handles 1709 and its acceptance criteria.
 
 ### Defaulted
-- Other PRs keep overlapping work unless the current patches establish disjoint edits. Report residual errors outside this scope. #2177 retains the four Live Agent hits. #568 rewrites the Model Tracks auto-review label with the remaining hint. Hold that production hunk. The separate Model Tracks badge test still verifies its exact hint. Increment 2095 explicitly covers test and fixture lint through #2185. Confirm separate ownership for the remaining groups.
+- Other PRs keep overlapping work unless the current patches establish disjoint edits. Report residual errors outside this scope. #2177 retains the four Live Agent hits. The #568 stack inherits the native title. It already conflicts with main at the coverage note. Preserve the hunk boundary for #2187. The separate Model Tracks badge test still verifies its exact hint. Increment 2095 explicitly covers test and fixture lint through #2185. Confirm separate ownership for the remaining groups.
 
 ### Open
 
-- 2094 AC-02 remains open for the auto-review tooltip at line 1398 of `apps/web/src/components/settings/ModelTracksSettings.tsx`. The conflict with #568 at `55b05b106` includes the title text itself. Leave the shared line with its owner until the patches can be reconciled.
+- 2094 AC-02 remains open for the auto-review tooltip at line 1398 of `apps/web/src/components/settings/ModelTracksSettings.tsx`. The T-09 note overstated the overlap. #568 targets `1339-fallback-regular-track` and inherits the label unchanged. Both sides still use a native title. The 17 conflict blocks against main, including this label, predate #2187. Keep this task with 2094 and coordinate a separate fix with 1339.
 - The [second review](reports/reviews/review-gemini-4-neon-2.md) at `8773b793accff930c89467f5960b8e5c67584bdc` cleared the five first-round findings. [Checks](https://github.com/anton-abyzov/persi/actions/runs/52382849205) passed. [PR #2187](https://github.com/anton-abyzov/persi/pull/2187) merged at `96341de146c5300d2c8adebfe111ddac6dd3e4a8` on December 28, 2026. The merged tree matches the reviewed tree. No release requested.
 - The [integrated checks](reports/integration.md) passed 56 focused tests and 2,408 settings and guided tour tests, web typecheck, build and headless checks. The masked account test distinguishes visible and assistive text from a pre-existing subscription data attribute.
 - The [merged-main inventory](reports/remaining-web-lint.md) on m4 records 859 errors in 170 files and 1,333 warnings across 4,980 files, exit 1. The parent measured 920 errors. All 61 removed errors came from the audit. No added errors or warnings. All 25 changed files have zero errors. The 1,048-file audit has the one #568 conflict. The full lint result still blocks 1709 AC-11, owned separately.
+
+The 368 errors without an identified lint owner include 242 without an exact task, PR or CSS path match, 34 with only completed or skipped tasks, 41 named by other unfinished tasks and 51 sharing a CSS path, PR or recorded claim. The [merged inventory](reports/remaining-web-lint.md) separates those groups. The reports are local to m4 and ignored by Git.
 
 ## Tasks
 
