@@ -1,0 +1,14 @@
+$ pnpm --dir repositories/anton-abyzov/specwithcode/packages/shared exec vp test run src/sharedModelSetup.test.ts
+# exit 0 — 2026-12-11T22:09:20.863Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-853afbc0/repositories/anton-abyzov/specwithcode/packages/shared
+
+ ✓ src/sharedModelSetup.test.ts (25 tests) 25ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  17:09:19
+   Duration  845ms (import 67%, transform 30%, tests 3%)
+
