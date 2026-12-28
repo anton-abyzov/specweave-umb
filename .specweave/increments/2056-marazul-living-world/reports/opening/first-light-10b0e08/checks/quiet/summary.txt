@@ -1,0 +1,3 @@
+cloth exit 0
+people/crowd exit 0
+paired exit 0

@@ -77,3 +77,6 @@ Use stable `npx -y specweave@3.1.10` (installed 3.1.4). Browser verification: ex
 
 ### T-05 Verify and close 1073
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05 | Files: .specweave/increments/1073-show-only-active-projects-in-pickers/ledger.jsonl | Test: actual installed headless Code Review dropdown readback after the coordinated release, npx -y specweave@3.1.10 verify 1073-show-only-active-projects-in-pickers, fresh-context review, then npx -y specweave@3.1.10 complete 1073-show-only-active-projects-in-pickers
+
+### T-11 Reopen saved mobile drafts without a live project
+- AC: AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/mobile/src/features/threads/new-task-flow-provider.tsx, repositories/anton-abyzov/specwithcode/apps/mobile/src/features/threads/new-task-project-selection.ts, repositories/anton-abyzov/specwithcode/apps/mobile/src/features/threads/new-task-project-selection.test.ts, repositories/anton-abyzov/specwithcode/apps/mobile/src/features/threads/NewTaskDraftScreen.tsx | Test: focused mobile tests for empty and partial catalogs, late arrival, missing identity, blocked submission and explicit recovery

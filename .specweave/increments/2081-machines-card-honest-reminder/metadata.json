@@ -1,0 +1,16 @@
+{
+  "id": "2081-machines-card-honest-reminder",
+  "uuid": "fcbc62b6-a3ec-4cbe-9512-6cbe6841d50d",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-28T01:25:29.091Z",
+  "updated": "2026-12-28T06:06:45.870Z",
+  "lastActivity": "2026-12-28T06:06:45.870Z",
+  "title": "Machines card: honest screen-sharing reminder and a simpler card",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "2043-gate-render-lane-timing",
+  "uuid": "365af29b-7533-4492-aace-b6ef3844ac90",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-25T18:55:40.248Z",
+  "updated": "2026-12-25T20:17:20.361Z",
+  "lastActivity": "2026-12-25T20:17:20.361Z",
+  "title": "Queue renders in their own gate lane and time every gated run",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-25T20:17:20.354Z",
+  "approvedAt": "2026-12-25T20:17:20.361Z"
+}

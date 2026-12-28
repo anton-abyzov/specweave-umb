@@ -1,0 +1,37 @@
+{"assets":"installed"}
+{"text":"Ask Percy, what is running right now","file":"en-US-00-clean.wav","seconds":0.50747299194335938,"error":""}
+{"text":"Ask Percy, what is running right now","file":"en-US-00-snr10.wav","seconds":0.43198692798614502,"error":""}
+{"file":"en-US-00-snr3.wav","seconds":0.49938404560089111,"text":"Ask Percy, what is running right now","error":""}
+{"file":"en-US-01-clean.wav","seconds":0.34325695037841797,"text":"Tell the coordinator to open a pool request for the watch branch","error":""}
+{"text":"Tell the coordinator to open the pool request for the watch branch","seconds":0.4295499324798584,"file":"en-US-01-snr10.wav","error":""}
+{"text":"Tell the coordinator to open a full request for the watch branch","seconds":0.58423507213592529,"file":"en-US-01-snr3.wav","error":""}
+{"text":"Start a new increment inspect weed for the login bog","seconds":0.43966293334960938,"file":"en-US-02-clean.wav","error":""}
+{"text":"Start a new increment spec weed for the login Bob","seconds":0.51094603538513184,"file":"en-US-02-snr10.wav","error":""}
+{"text":"Start a new increment for the love God","seconds":1.2859889268875122,"file":"en-US-02-snr3.wav","error":""}
+{"text":"Ask SpecWithCode to hand off this thread to the other machine","seconds":0.36939597129821777,"file":"en-US-03-clean.wav","error":""}
+{"text":"Ask SpecWithCode to hand off this thread to the other machine","seconds":0.33589804172515869,"file":"en-US-03-snr10.wav","error":""}
+{"text":"SpecWithCode to hand off this thread to the other machine","seconds":0.59244799613952637,"file":"en-US-03-snr3.wav","error":""}
+{"text":"Run the test in the worktree and tell me what failed","seconds":0.38279402256011963,"file":"en-US-04-clean.wav","error":""}
+{"text":"Run the test in the worktree and tell me what failed","seconds":0.38951396942138672,"file":"en-US-04-snr10.wav","error":""}
+{"error":"","seconds":0.63084495067596436,"file":"en-US-04-snr3.wav","text":"The test in the worktree and tell me what failed"}
+{"text":"Approve the command and publish the next tag","seconds":0.36970007419586182,"file":"en-US-05-clean.wav","error":""}
+{"text":"Approve the command and publish the next tag","seconds":0.35583698749542236,"file":"en-US-05-snr10.wav","error":""}
+{"text":"Approve the command and publish the next tab","seconds":0.79321897029876709,"file":"en-US-05-snr3.wav","error":""}
+{"text":"Ask Codex to review the gift before we merge","seconds":0.4916149377822876,"file":"en-US-06-clean.wav","error":""}
+{"text":"Pass code to review the dip before we merge","seconds":0.56190800666809082,"file":"en-US-06-snr10.wav","error":""}
+{"text":"Ask to review the date before we merge","seconds":0.72916197776794434,"file":"en-US-06-snr3.wav","error":""}
+{"text":"Switch this thread to Claude Code and continue","seconds":0.34051096439361572,"file":"en-US-07-clean.wav","error":""}
+{"text":"Switch this thread to Claude Code and continue","seconds":0.29675102233886719,"file":"en-US-07-snr10.wav","error":""}
+{"text":"Switch this magical code and continue","seconds":0.70036804676055908,"file":"en-US-07-snr3.wav","error":""}
+{"text":"Installed of skilled plug-in and refresh the marketplace","seconds":0.3326190710067749,"file":"en-US-08-clean.wav","error":""}
+{"text":"Install the skilled clock in and refresh the marketplace","seconds":0.88411498069763184,"file":"en-US-08-snr10.wav","error":""}
+{"text":"Install the steel clock in and refresh the marketplace","seconds":0.43741798400878906,"file":"en-US-08-snr3.wav","error":""}
+{"text":"Check out for failing checks on the main branch","seconds":0.43038690090179443,"file":"en-US-09-clean.wav","error":""}
+{"text":"Check it out for failing checks on the main branch","seconds":0.3810039758682251,"file":"en-US-09-snr10.wav","error":""}
+{"text":"Check up for payment checks on the main branch","seconds":1.6058329343795776,"file":"en-US-09-snr3.wav","error":""}
+{"text":"Tell Percy to move my meeting with Stuart to Friday afternoon","seconds":0.44438207149505615,"file":"en-US-10-clean.wav","error":""}
+{"text":"Tell Percy to move my meeting with Stuart to Friday afternoon","seconds":0.37411201000213623,"file":"en-US-10-snr10.wav","error":""}
+{"text":"Tell Percy to move my meeting with Stuart to Friday afternoon","seconds":0.37731504440307617,"file":"en-US-10-snr3.wav","error":""}
+{"text":"Stop the release and roll back the last deployed","seconds":0.29804098606109619,"file":"en-US-11-clean.wav","error":""}
+{"text":"Stop the release and roll back the last deployed","seconds":0.32570302486419678,"file":"en-US-11-snr10.wav","error":""}
+{"text":"Stop the release and roll back the last call","seconds":0.49217402935028076,"file":"en-US-11-snr3.wav","error":""}

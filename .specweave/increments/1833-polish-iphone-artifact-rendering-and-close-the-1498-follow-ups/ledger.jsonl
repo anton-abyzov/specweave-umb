@@ -1,0 +1,19 @@
+{"t":"*","e":"note","by":"muse@antons-macbook-m4max","at":"2026-11-28T13:47:23.199Z","note":"review by muse-wonder-full-1.0 (meta) at 69c29f84c921: fix first · reports/reviews/review-muse-wonder-full-1.0-1.md"}
+{"t":"*","e":"note","by":"muse@antons-macbook-m4max","at":"2026-11-28T14:08:20.647Z","note":"review by muse-wonder-full-1.0 (meta) at 5c0ba06bc1cb: ship · reports/reviews/review-muse-wonder-full-1.0-3.md"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:16.218Z","note":"session ad12f345-37da-4d67-8cae-d1cbd3d05eec","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:16.220Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:16.220Z","evidence":"swift test ArtifactParsingTests 29 pass; UI walk 2/2; merged in 3aebe4d32 (PR #1033)\nHEAD 54005874d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:17.113Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:17.114Z","evidence":"code review rounds 1 and 2 (ship); crash path not executed, proof limit; merged in 3aebe4d32 (PR #1033)\nHEAD 54005874d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:18.022Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:18.023Z","evidence":"MarkdownDocumentTests and reportDocument.test.ts 39 pass; merged in 3aebe4d32 (PR #1033)\nHEAD 54005874d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:18.927Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:18.928Z","evidence":"ReportMarkdownLinks.test.tsx pass, web typecheck pass; merged in 3aebe4d32 (PR #1033)\nHEAD 54005874d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:19.887Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:19.888Z","evidence":"viewerFolder test pass; simulator shots in .specweave/increments/1519-polish-iphone-artifact-rendering-and-close-the-1498-follow-ups/reports/evidence/iphone-after; merged in 3aebe4d32 (PR #1033)\nHEAD 54005874d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:20.782Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:35:20.783Z","evidence":"30 screenshots light and dark at iPhone Duo width in .specweave/increments/1519-polish-iphone-artifact-rendering-and-close-the-1498-follow-ups/reports/evidence/iphone-after\nHEAD 54005874d0","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:39:17.794Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-28T14:39:17.795Z","evidence":"asc: 0.1.9 (59) VALID, build id 29c6696d-954e-4d54-8de8-d980a4e06e9f, Internal TestFlight group; App Store 0.1.9 still WAITING_FOR_REVIEW on build 56\nHEAD 54005874d0","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"muse@antons-macbook-m4max","at":"2026-11-28T14:42:00.457Z","note":"review by muse-wonder-full-1.0 (meta) at 3aebe4d3231d: ship · reports/reviews/review-muse-wonder-full-1.0-4.md"}
+{"t":"*","e":"note","by":"codex@preview-84c09ed6","at":"2026-12-12T18:31:49.155Z","note":"renumbered from 1519-polish-iphone-artifact-rendering-and-close-the-1498-follow-ups to 1833-polish-iphone-artifact-rendering-and-close-the-1498-follow-ups (lost to 1519-remote-desktop-several-sessions-in-their-own-windows-better-picture-then-control)"}

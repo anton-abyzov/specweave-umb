@@ -8,3 +8,5 @@
 {"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-09T20:58:57.271Z","evidence":"vskill PR #267 commit e48156d4; lint:skills-spec OK (68 files); skills-frontmatter.test.ts 8/8\nHEAD f1283a1765","model":"claude-opus-5-5[1m]"}
 {"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-09T21:53:51.854Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
 {"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-09T21:53:51.856Z","status":"completed","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T21:04:14.436Z","note":"review by gemini-4-neon (google) at 14ee3359b59a: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"gemini@antonm5axproled","at":"2026-12-09T21:11:27.545Z","note":"review by gemini-4-neon (google) at 14ee3359b59a: ship · reports/reviews/review-gemini-4-neon-2.md"}

@@ -1,0 +1,20 @@
+{
+  "id": "1935-persi-first-install-mcp",
+  "uuid": "72e618b6-5fcc-4a1a-bf1c-9a4d6dc3125a",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-18T04:43:19.703Z",
+  "updated": "2026-12-18T05:39:18.439Z",
+  "lastActivity": "2026-12-18T05:39:18.439Z",
+  "title": "Critical Persi first-install regression",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "previousIds": [
+    "1931-persi-first-install-mcp",
+    "1932-persi-first-install-mcp"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T05:39:18.437Z",
+  "approvedAt": "2026-12-18T05:39:18.439Z"
+}

@@ -1,0 +1,21 @@
+  host: 666 shared bytes, 7 of 7 officers taken over after 0.4 s, duties and targets restored, patrol restored true, heat 3.0 to 3.4, largest step 0.16 m
+host ok in 15.6 s
+  crowd: 25 people doing 5 things (lean, phone, photo, talk, walk), longest in a lane 0.0 s, 0.00 pairs too close at a time
+  call: somebody rang the police, heat 0 until the call was over after 12.6 s, then 0.45. Reactions: call, film, flee, startle
+  partner across the street: player at 547, -62, 1.2 m away at the end, never more than 7.3 m
+  partner up the fire stair: 17.1 m up, 2.8 m away
+  partner into the boat: seated after 9.3 s
+city ok in 13.7 s
+  wall: seen 0.00, last known place moved 0.00 m while the player walked 1.6 m
+  hide: last known place moved 0.00 m, search over after 32 s
+  surrender: arrested after 7.4 s
+  fight: from directions 113 degrees apart, widest way out never below 247 degrees, at most 3 fire at once, longest pause 3.5 s, first shot after 1.7 s
+  bank: 3 guards, 1 alarm, heat 2.4, staff and customers calm, freeze, lie, run, button
+  roadblock: 251 m ahead of the car, 1 cars and 1 officers, on its way: true
+  oncoming patrol: 399 steps in turn, resumed pursuit true after 6.7 s, state pursue
+police ok in 6.0 s
+  cost: at least 60 walkers, 40 driven cars, 12 officers together: median 0.65 ms, p95 1.02 ms CPU, 1.05 ms wall
+cost ok in 4.3 s
+  traffic: 54 cars drove 19.1 km, 94 passed a signal, 0 at red (0 of them careful), longest standstill 22 s, 0 hard knocks, off the road 0 times
+traffic ok in 33.3 s
+ai ok in 40.3 s

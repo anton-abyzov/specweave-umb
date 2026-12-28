@@ -1,0 +1,22 @@
+{
+  "id": "2065-bug-guardrails-hillclimb",
+  "uuid": "f7653069-2dbd-44ec-a931-2b61986576c0",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-26T03:39:07.981Z",
+  "updated": "2026-12-26T16:22:15.867Z",
+  "lastActivity": "2026-12-26T16:22:15.867Z",
+  "title": "Hill-climb CI guardrails that would have prevented past Persi bugs",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "previousIds": [
+    "2058-bug-guardrails-hillclimb"
+  ],
+  "readyForReviewAt": "2026-12-26T16:22:15.862Z",
+  "approvedAt": "2026-12-26T16:22:15.867Z"
+}

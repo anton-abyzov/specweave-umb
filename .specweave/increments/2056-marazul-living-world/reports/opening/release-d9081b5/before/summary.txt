@@ -1,0 +1,5 @@
+typecheck exit 0
+seat exit 0
+push/pressure exit 1
+contact/cars1 exit 0
+contact/cars2 exit 0

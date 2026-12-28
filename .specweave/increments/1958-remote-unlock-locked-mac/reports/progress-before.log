@@ -1,0 +1,34 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <app worktree>
+
+ ❯ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts (9 tests | 1 failed) 43ms
+   ❯ lock-screen negotiation and input (8)
+     × retains progress when the last rejection is repeated during a retry 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/src/components/screenShare/screenViewerLock.logic.test.ts > lock-screen negotiation and input > retains progress when the last rejection is repeated during a retry
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ apps/web/src/components/screenShare/screenViewerLock.logic.test.ts:202:36
+    200|     expect(retry.effects).toEqual([{ t: "send_unlock" }]);
+    201|     const repeated = step(retry.model, state(lock(true, "still_locked"…
+    202|     expect(repeated.unlockPending).toBe(true);
+       |                                    ^
+    203|     expect(screenViewerLockWords(repeated, now)?.status).toBe("Unlocki…
+    204|     expect(step(repeated, input(key)).effects).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 38 passed (39)
+   Start at  01:37:45
+   Duration  1.18s (tests 42%, import 30%, environment 15%, transform 11%, setup 1%)

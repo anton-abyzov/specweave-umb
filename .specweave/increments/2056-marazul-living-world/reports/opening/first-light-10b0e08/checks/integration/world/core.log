@@ -1,0 +1,5 @@
+ok  40 loading frames, no room, story, sound or clock advance
+ok  76.1 s take after 9.233 s stall at 8 Hz, elapsed 76.125
+ok   mesh ground: 39 hits, furthest 0.71 m from the box
+ok   box ground: 39 hits, furthest 0.71 m from the box
+core ok

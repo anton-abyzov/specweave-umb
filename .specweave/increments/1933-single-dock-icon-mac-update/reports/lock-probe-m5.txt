@@ -1,0 +1,18 @@
+M5, Fri Dec 18 00:39:09 EST 2026, macOS 27.3, Electron 44.10.1 (Persi's version), scratch bundle dev.persi.scratch.lockprobe with LSUIElement=true so it never enters the Dock; launched with a clean environment
+### With the single-instance lock (as in PR 1795)
+main processes alive after two 'open -n' launches: 1
+Launch Services entries: 1
+2026-12-18T05:39:09.964Z pid=23217 lock held: primary
+2026-12-18T05:39:10.060Z pid=23217 ready
+2026-12-18T05:39:14.017Z pid=23217 second-instance received from a new launch
+2026-12-18T05:39:14.017Z pid=24716 lock refused: secondary quits
+2026-12-18T05:39:21.969Z pid=23217 exiting after 12 s
+### Control: no lock (as Persi 1.3.3 on macOS)
+main processes alive after two 'open -n' launches: 2
+Launch Services entries: 2
+2026-12-18T05:39:26.260Z pid=29838 started without lock (control)
+2026-12-18T05:39:26.312Z pid=29838 ready
+2026-12-18T05:39:30.319Z pid=31700 started without lock (control)
+2026-12-18T05:39:30.374Z pid=31700 ready
+2026-12-18T05:39:38.262Z pid=29838 exiting after 12 s
+2026-12-18T05:39:42.322Z pid=31700 exiting after 12 s

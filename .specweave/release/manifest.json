@@ -96,7 +96,7 @@
     {
       "name": "specweave-studio",
       "display": "SpecWithCode",
-      "slug": "anton-abyzov/specwithcode",
+      "slug": "anton-abyzov/persi",
       "path": "repositories/anton-abyzov/specwithcode",
       "default_branch": "main",
       "visibility": "public",
@@ -220,16 +220,17 @@
         "requirement_from": "expectedRequirement() in scripts/studio-projects/mac-signature.mjs of the studio repo; the desktop stage and the worker app update check the same"
       },
       "verify": [
-        { "name": "GitHub release", "kind": "gh_release", "repo": "anton-abyzov/specwithcode", "tag": "v{version}", "assets": ["studio-update.json", "SHA256SUMS", "*.dmg"] },
+        { "name": "GitHub release", "kind": "gh_release", "repo": "anton-abyzov/persi", "tag": "v{version}", "assets": ["studio-update.json", "SHA256SUMS", "*.dmg"] },
         { "name": "M4 service", "kind": "fleet_endpoint", "url": "http://127.0.0.1:8319/.well-known/studio/environment", "state_file": "~/.specwithcode/m4/updates/state.json" },
         { "name": "M1 service", "kind": "fleet_connect", "machine": "m1" },
         { "name": "M3 service", "kind": "fleet_connect", "machine": "m3" },
         { "name": "M4 app", "kind": "desktop_app", "host": "local" },
         { "name": "M1 app", "kind": "desktop_app", "host": "m1" },
         { "name": "M3 app", "kind": "desktop_app", "host": "m3" },
-        { "name": "latest download link", "kind": "download_latest", "url": "https://github.com/anton-abyzov/specwithcode/releases/latest/download/SpecWithCode-arm64.dmg", "repo": "anton-abyzov/specwithcode", "asset": "SpecWithCode-arm64.dmg" },
-        { "name": "website Mac button", "kind": "site_latest_link", "urls": ["https://spec-weave.com/", "https://spec-weave.com/code/", "https://spec-weave.com/code/download/"], "repo": "anton-abyzov/specwithcode", "asset": "SpecWithCode-arm64.dmg" },
-        { "name": "website pages rebuilt", "kind": "site_release", "blocking": false, "urls": ["https://spec-weave.com/code/", "https://spec-weave.com/code/download/"], "repo": "anton-abyzov/specwithcode", "grace_minutes": 30, "desktop_grace_minutes": 90 }
+        { "name": "latest download link", "kind": "download_latest", "url": "https://github.com/anton-abyzov/persi/releases/latest/download/SpecWithCode-arm64.dmg", "repo": "anton-abyzov/persi", "asset": "SpecWithCode-arm64.dmg" },
+        { "name": "website Mac button", "kind": "site_latest_link", "urls": ["https://persi.dev/", "https://persi.dev/download/"], "repo": "anton-abyzov/persi", "asset": "Persi-arm64.dmg" },
+        { "name": "SpecWeave site Mac button", "kind": "site_latest_link", "urls": ["https://spec-weave.com/"], "repo": "anton-abyzov/persi", "asset": "SpecWithCode-arm64.dmg" },
+        { "name": "website pages rebuilt", "kind": "site_release", "blocking": false, "urls": ["https://spec-weave.com/code/", "https://spec-weave.com/code/download/"], "repo": "anton-abyzov/persi", "grace_minutes": 30, "desktop_grace_minutes": 90 }
       ]
     }
   }

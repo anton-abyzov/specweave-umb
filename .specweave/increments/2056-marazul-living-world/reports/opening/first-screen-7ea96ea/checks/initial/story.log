@@ -1,0 +1,85 @@
+whole: over the wreck after 12 s, log and diver aboard 32 s later, ashore and paid 96 s after that. The launch had them in sight for 22 s, came as near as 44 m, 16 m/s at most, the second one 3 and 3 m, tender at 0.92
+whole ok in 26.6 s
+rash: throttle open at once, over 110 ms and 3 percent loss, nobody overboard, ashore 97 s later
+rash ok in 44.3 s
+chase: the host went at full speed, the launch hunted on for 23 s, ashore 122 s later, 43 s of it from the pier to the sand, the last film played
+chase ok in 18.7 s
+alone: over the wreck after 12 s, aboard with the log 38 s later, then as Mara home and ashore in 96 s, as Rio into the city 9 s later
+alone ok in 18.3 s
+patience: over the wreck by herself in 11.0 s, 8 and 9 m off at most in 75 s of waiting, and 25 m off the rocks for somebody who stands there
+patience ok in 16.2 s
+purse: the pay outlives a reload, a line that is down and a guest who was away, and who comes half a minute before the end gets what the panel says
+purse ok in 50.5 s
+ride: Rio alone, 126 s, 43 s of it to land; 126 s, 43 s of it to land
+ride ok in 29.3 s
+ride: Rio alone, 125 s, 42 s of it to land; 130 s, 46 s of it to land
+ride2 ok in 29.7 s
+fork: mara inside 71 s, 23 s behind the rocks, nobody nearer than 68 m, hull 1.00; rio inside 83 s, 27 s behind the rocks, nobody nearer than 55 m, hull 1.00
+fork ok in 21.5 s
+beach: on the sand 126 m from the pier's head after 8 s, both ashore 8 s later. On the wrong beach the try ended after 35 s
+beach ok in 8.9 s
+fork2: mara outside 42 s, 8 s side by side, 7 m at the nearest, 5 shots, hull 0.97; rio outside 56 s, 4 s side by side, 13 m at the nearest, 5 shots, hull 1.00
+fork2 ok in 18.3 s
+wheel: three more tries with a guest at the helm, one tender every time, none left in the city, and the rain stopped
+wheel ok in 16.4 s
+home: 1.2 km and ashore in 90 s, 1500 CR for each: False Light 1500. In the city again after 6 s on foot
+home ok in 23.8 s
+reload: twice alone in a room, over the wreck and at full speed. Everybody kept their seat, the launch hunted on, and it was still 21:50 in the rain
+reload ok in 15.2 s
+shallows: ashore from 0.97 m 0.0 s, 1.03 m 0.5 s, 1.2 m 3.4 s, 1.1 m 2.2 s, 1.35 m 9.4 s, 1.05 m 2.1 s, 1.6 m 11.3 s
+shallows ok in 10.5 s
+lamp: out with the boat, back with the boat. A launch that is back is a task again
+lamp ok in 14.1 s
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Rio is aboard with the log within 90 s. Beat dark, {"aboard":{"done":false,"part":0}}
+89.3 rio to the boat, 19 m
+91.8 rio to the boat, 20 m
+94.1 rio to the boat, 19 m
+95.2 rio to the boat, 18 m
+99.0 rio to the boat, 19 m
+99.8 rio to the boat, 18 m
+102.1 rio to the boat, 17 m
+103.0 rio to the boat, 18 m
+108.4 rio to the boat, 19 m
+112.6 rio to the boat, 18 m
+114.7 rio to the boat, 19 m
+116.2 rio to the boat, 18 m
+    at playOn (/Users/anton/.specwithcode/verify/game/tests/story.check.ts:120:3)
+    at async Object.gone (/Users/anton/.specwithcode/verify/game/tests/story.check.ts:415:13)
+    at async <anonymous> (/Users/anton/.specwithcode/verify/game/tests/story.check.ts:678:75) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v22.20.0
+retry: "Out of air. Surface before the gauge is empty." after 52 s, then the same dive from the start
+retry ok in 21.2 s
+away: the partner sat in the boat with the log after 26 s, the guest had Rio back 0.3 s after the line
+away ok in 14.5 s
+back: line back after 1.4 s, page loaded again, Rio aboard with the log 41 s later
+back ok in 19.9 s
+left: the host went behind the film, play began 0.7 s later, over the wreck after 13 s
+left ok in 7.8 s
+after: a guest who was away at the end led the way into the city in 6 s, somebody on the floor stood there after 2.4 s, the next job started from the pay
+after ok in 9.6 s
+joined: the host had gone, and the friend had the city 4.5 s after turning away, no body was left over, the seat was free again, and somebody on the floor had a way out after 2.8 s
+joined ok in 12.1 s
+end: the first picture of the scene stood before its first frame, play began 0.7 s after the last one was done, 3.8 and 3.7 m walked 1.8 s later, the new host in the city after 5 s
+end ok in 8.1 s
+late: traded at a run, the body left behind stood after 2.0 m, and who joined later saw the same person
+late ok in 7.8 s
+start: play began 0.4 s after the last one was done, both in control within 2 s
+saved: a reload keeps everything, broken data falls back
+start,saved ok in 7.4 s
+tools: a photograph from 9.0 m in 1.1 s, not through a wall and not behind the back; each lead reads their own list; vests of 60 and 40
+tools ok in 7.1 s
+hung: a browser that never answers cost 4.4 s more than the film
+hung ok in 7.3 s
+story: FAILED in gone

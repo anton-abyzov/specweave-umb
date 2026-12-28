@@ -1,0 +1,17 @@
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-23T20:28:28.668Z","status":"active","model":"claude-opus-5-6"}
+{"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-23T20:29:04.066Z","note":"session d2ec1548-a21a-4c31-9632-6c020b712a6e","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-23T20:29:04.069Z","model":"claude-opus-5-6"}
+{"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-23T20:29:15.827Z","evidence":"a489c8d907: openAtLogin.test.ts 6/6 passed; desktop app, ipc, settings suites passed\nHEAD 5cbb82fe6","link":"https://github.com/anton-abyzov/persi/pull/1968","model":"claude-opus-5-6"}
+{"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-23T20:29:24.508Z","model":"claude-opus-5-6"}
+{"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-23T20:29:32.728Z","evidence":"a489c8d907: DesktopLocalService and localServiceAttach tests passed\nHEAD 5cbb82fe6","link":"https://github.com/anton-abyzov/persi/pull/1968","model":"claude-opus-5-6"}
+{"t":"T-03","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-23T20:29:43.206Z","model":"claude-opus-5-6"}
+{"t":"T-03","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-23T20:29:54.654Z","evidence":"a489c8d907: web settings, i18n, contracts, shared 2244 passed; typechecks clean; row checked headless in 6 states\nHEAD 5cbb82fe6","link":"https://github.com/anton-abyzov/persi/pull/1968","model":"claude-opus-5-6"}
+{"t":"T-04","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-23T20:30:10.437Z","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-23T20:38:09.292Z","note":"review by gemini-4-neon (google) at a489c8d9075f: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T03:19:14.220Z","note":"review by gemini-4-neon (google) at 56e8eeac26fb: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-04","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-24T04:04:43.437Z","model":"claude-opus-5-6"}
+{"t":"T-04","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-24T04:04:43.441Z","evidence":"549db41411 merged; hosted packaged run 51498414035 14/14; review round 2 ship; 22 checks green\nHEAD 24d36d0ab","link":"https://github.com/anton-abyzov/persi/pull/1968","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-24T04:12:32.118Z","note":"review by gemini-4-neon (google) at 564d3ce68dd6: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-24T04:17:18.917Z","status":"ready_for_review","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-24T04:17:18.926Z","status":"completed","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"cli@Anton-M5MAX-PROLED.local","at":"2026-12-24T04:19:57.761Z","note":"renumbered from 2004-open-at-sign-in to 2009-open-at-sign-in"}

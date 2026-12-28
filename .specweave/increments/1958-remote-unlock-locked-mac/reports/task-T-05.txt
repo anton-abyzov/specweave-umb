@@ -1,0 +1,12 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/ScreenControlHelper.test.ts apps/desktop/src/screenShare/screenControl.logic.test.ts
+# exit 0 — 2026-12-19T05:21:43.040Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 repositories/anton-abyzov/specwithcode
+
+
+ Test Files  2 passed (2)
+      Tests  58 passed (58)
+   Start at  00:21:41
+   Duration  1.07s (import 50%, transform 31%, tests 18%, setup 1%)

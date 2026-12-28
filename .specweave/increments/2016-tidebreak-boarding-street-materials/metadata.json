@@ -1,0 +1,19 @@
+{
+  "id": "2016-tidebreak-boarding-street-materials",
+  "uuid": "3a99dbaa-fbeb-43ac-ae41-7465a83ef1d8",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T18:56:02.097Z",
+  "updated": "2026-12-12T19:33:01.920Z",
+  "lastActivity": "2026-12-12T19:33:01.920Z",
+  "title": "Tidebreak Run vehicle boarding and street materials",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T19:33:01.916Z",
+  "approvedAt": "2026-12-12T19:33:01.920Z",
+  "previousIds": [
+    "1833-tidebreak-boarding-street-materials"
+  ]
+}

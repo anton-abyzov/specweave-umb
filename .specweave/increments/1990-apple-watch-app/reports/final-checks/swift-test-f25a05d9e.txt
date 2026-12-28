@@ -1,0 +1,2695 @@
+Building for debugging...
+[Computing dependencies]
+[1 / 5]
+[2 / 6] SWCWatchCore
+[3 / 7] SWCWatchCore
+[8 / 12] SWCWatchCore
+[10 / 13] SWCWatchCore
+[11 / 15] SWCWatchCoreTests-product
+[14 / 18] SWCWatchCoreTests-product
+[19 / 21] SWCWatchCoreTests-product
+[22 / 23] SWCWatchCoreTests-product
+[22 / 61] Weave
+[27 / 30] SWCSync-product
+[27 / 30] SWCSyncTests-product
+[31 / 34] SWCSyncTests-product
+Build complete! (5,53 sec)
+Test Suite 'All tests' started at 2026-12-04 00:19:13.539.
+Test Suite 'All tests' passed at 2026-12-04 00:19:13.550.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.012) seconds
+Test Suite 'All tests' started at 2026-12-04 00:19:13.677.
+Test Suite 'All tests' passed at 2026-12-04 00:19:13.684.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.008) seconds
+Test Suite 'All tests' started at 2026-12-04 00:19:13.910.
+Test Suite 'All tests' passed at 2026-12-04 00:19:13.920.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.010) seconds
+Test Suite 'All tests' started at 2026-12-04 00:19:14.318.
+Test Suite 'All tests' passed at 2026-12-04 00:19:14.325.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.008) seconds
+Test Suite 'All tests' started at 2026-12-04 00:19:14.844.
+Test Suite 'All tests' passed at 2026-12-04 00:19:14.851.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.008) seconds
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Device state" started.
+◇ Suite "Command encoding" started.
+◇ Suite "SecretRequest wire" started.
+◇ Suite "Tolerance" started.
+◇ Suite "AccessRequest wire" started.
+◇ Suite "Card answer provenance decoding" started.
+◇ Suite ReplyStyleWireTests started.
+◇ Suite ProjectWorkspaceErrorTextTests started.
+◇ Suite "Fixture decoding" started.
+◇ Suite "Captured frames" started.
+◇ Suite "Access request copy" started.
+◇ Suite ProjectOriginTests started.
+◇ Test missingFieldsFallBackRatherThanFail() started.
+◇ Test secretRequestDecodes() started.
+◇ Suite "PromptSuggestion wire" started.
+◇ Test secretRequestIsAKnownType() started.
+◇ Test decodesAServerStateAndIgnoresFieldsItDoesNotRead() started.
+◇ Test runtimeRequestUpdatedDecodesWithAnsweredBy() started.
+◇ Test secretRequestRoundTrips() started.
+◇ Test unknownShellKind() started.
+◇ Test skipsEntriesItCannotReadAndDefaultsMissingLists() started.
+◇ Test unknownProjectIcon() started.
+◇ Test unknownCapabilityAndStrategy() started.
+◇ Test projectionTurnItemsDecodeWithAndWithoutAnsweredBy() started.
+◇ Test providerStatusesCarryTheRules() started.
+◇ Test methodNames() started.
+◇ Test nullOptionals() started.
+◇ Test thePatchRoundTrips() started.
+◇ Test accessRequestRpcFrame() started.
+◇ Test decodesTheMachinesStyleAndEachProjectsOwn() started.
+◇ Test requestFrames() started.
+◇ Test encodesAPerKeyProjectChange() started.
+◇ Test turnItemUpdatedDecodesWithAnsweredBy() started.
+◇ Test accessRequestIsAKnownType() started.
+◇ Test accessRequestAnswerEncodesAsTheContract() started.
+◇ Test accessRequestDecodesFromTheFixture() started.
+◇ Test unknownThreadStreamItems() started.
+◇ Test extraKeys() started.
+◇ Test aServerWithoutDetailStillGetsASentence() started.
+◇ Test fixtureCarriesTheField() started.
+◇ Test datesRoundTripWithMilliseconds() started.
+◇ Test accessRequestToleratesABrokenIconAndAnUnknownKind() started.
+◇ Test payloadsDecodeBack() started.
+◇ Test accessRequestErrorsReadAsTheServerMeansThem() started.
+◇ Test commandsFixture() started.
+◇ Test unknownTurnItemType() started.
+◇ Test anOlderServerOrAnUnknownValueLeavesItUnknown() started.
+◇ Test dispatchModes() started.
+◇ Test patchesOmitNilKeys() started.
+◇ Test unknownTurnItemInProjection() started.
+◇ Test showsTheReasonTheServerSent() started.
+◇ Test accessRequestRoundTripsThroughTheCache() started.
+◇ Test aSnapshotKeepsTheThreadsItCanRead() started.
+◇ Test accessRequestAnsweredStatesDecode() started.
+◇ Test teamRulesAreOptional() started.
+◇ Test visitWithDate() started.
+◇ Test legacyModelSelection() started.
+◇ Test advisorFields() started.
+◇ Test rpcPayloadsFixture() started.
+◇ Test forwardCompatibleArrays() started.
+◇ Test unknownStatuses() started.
+◇ Test waitingSentenceTrimsThePurpose() started.
+◇ Test aTeamRulesRefusalIsReadable() started.
+◇ Test extrasSession() started.
+◇ Test knownTurnItemMustDecodeInFull() started.
+◇ Test unknownBackgroundAndNotificationKinds() started.
+◇ Test narrowTokenSession() started.
+◇ Test routineOwnerOnACoordinatorBinding() started.
+◇ Test shellStreamSnapshot() started.
+◇ Test demoFoldersAreAutomatedLikeTheWeb() started.
+◇ Test aMalformedAccessSummaryKeepsTheRequest() started.
+◇ Test threadShellMin() started.
+◇ Test headlineNamesTheAgentAndWhatItUses() started.
+◇ Test otherPermissionRequestsAreNotAccessRequests() started.
+◇ Test cacheRoundTrip() started.
+◇ Test threadStreamSnapshot() started.
+◇ Test aideEnabledDecodesAndDefaultsToOff() started.
+◇ Test waitingSubtitleByKind() started.
+◇ Test tagIsAll() started.
+◇ Test pendingAccessSummaryIsOptional() started.
+◇ Test headlineFallsBackWithoutAnAgentOrSubjects() started.
+◇ Test threadEvents() started.
+◇ Test turnItems() started.
+◇ Test noteSaysWhatAllowLetsTheAgentDo() started.
+◇ Test turnItemPayloads() started.
+◇ Test serverSettingsDefault() started.
+◇ Test threadProjection() started.
+◇ Test shellItems() started.
+◇ Test projectShell() started.
+◇ Test rpcPayloadResults() started.
+◇ Test mainSession() started.
+◇ Test promptSuggestedEvent() started.
+◇ Test runWithSuggestion() started.
+◇ Test runWithoutSuggestion() started.
+◇ Test malformedPromptSuggestedEventFails() started.
+◇ Test malformedSuggestionKeepsTheRun() started.
+✔ Test secretRequestIsAKnownType() passed after 0.019 seconds.
+✔ Test decodesAServerStateAndIgnoresFieldsItDoesNotRead() passed after 0.020 seconds.
+✔ Test skipsEntriesItCannotReadAndDefaultsMissingLists() passed after 0.020 seconds.
+✔ Test unknownShellKind() passed after 0.020 seconds.
+✔ Test methodNames() passed after 0.020 seconds.
+✔ Test unknownProjectIcon() passed after 0.020 seconds.
+✔ Test accessRequestIsAKnownType() passed after 0.020 seconds.
+✔ Test providerStatusesCarryTheRules() passed after 0.021 seconds.
+✔ Test accessRequestRpcFrame() passed after 0.021 seconds.
+✔ Test decodesTheMachinesStyleAndEachProjectsOwn() passed after 0.021 seconds.
+✔ Test encodesAPerKeyProjectChange() passed after 0.022 seconds.
+✔ Test thePatchRoundTrips() passed after 0.022 seconds.
+✔ Test unknownCapabilityAndStrategy() passed after 0.026 seconds.
+✔ Test requestFrames() passed after 0.026 seconds.
+✔ Test missingFieldsFallBackRatherThanFail() passed after 0.026 seconds.
+✔ Test secretRequestDecodes() passed after 0.026 seconds.
+✔ Test aServerWithoutDetailStillGetsASentence() passed after 0.026 seconds.
+✔ Test nullOptionals() passed after 0.026 seconds.
+✔ Test secretRequestRoundTrips() passed after 0.026 seconds.
+✔ Test accessRequestToleratesABrokenIconAndAnUnknownKind() passed after 0.026 seconds.
+✔ Test extraKeys() passed after 0.026 seconds.
+✔ Test accessRequestErrorsReadAsTheServerMeansThem() passed after 0.026 seconds.
+✔ Test accessRequestAnswerEncodesAsTheContract() passed after 0.026 seconds.
+✔ Test datesRoundTripWithMilliseconds() passed after 0.026 seconds.
+✔ Test dispatchModes() passed after 0.026 seconds.
+✔ Test anOlderServerOrAnUnknownValueLeavesItUnknown() passed after 0.026 seconds.
+✔ Test unknownTurnItemType() passed after 0.026 seconds.
+✔ Test unknownThreadStreamItems() passed after 0.026 seconds.
+✔ Test showsTheReasonTheServerSent() passed after 0.026 seconds.
+✔ Test patchesOmitNilKeys() passed after 0.026 seconds.
+✔ Test aSnapshotKeepsTheThreadsItCanRead() passed after 0.026 seconds.
+✔ Test commandsFixture() passed after 0.026 seconds.
+✔ Test payloadsDecodeBack() passed after 0.026 seconds.
+✔ Test fixtureCarriesTheField() passed after 0.038 seconds.
+✔ Test teamRulesAreOptional() passed after 0.041 seconds.
+✔ Test legacyModelSelection() passed after 0.041 seconds.
+✔ Test unknownStatuses() passed after 0.041 seconds.
+✔ Test rpcPayloadsFixture() passed after 0.041 seconds.
+✔ Test waitingSentenceTrimsThePurpose() passed after 0.041 seconds.
+✔ Test aTeamRulesRefusalIsReadable() passed after 0.041 seconds.
+✔ Test visitWithDate() passed after 0.041 seconds.
+✔ Test accessRequestAnsweredStatesDecode() passed after 0.041 seconds.
+✔ Test forwardCompatibleArrays() passed after 0.041 seconds.
+✔ Test advisorFields() passed after 0.041 seconds.
+✔ Test routineOwnerOnACoordinatorBinding() passed after 0.041 seconds.
+✔ Test unknownBackgroundAndNotificationKinds() passed after 0.041 seconds.
+✔ Test unknownTurnItemInProjection() passed after 0.041 seconds.
+✔ Test knownTurnItemMustDecodeInFull() passed after 0.041 seconds.
+✔ Test headlineNamesTheAgentAndWhatItUses() passed after 0.040 seconds.
+✔ Test aMalformedAccessSummaryKeepsTheRequest() passed after 0.041 seconds.
+✔ Test shellStreamSnapshot() passed after 0.041 seconds.
+✔ Test narrowTokenSession() passed after 0.041 seconds.
+✔ Test demoFoldersAreAutomatedLikeTheWeb() passed after 0.041 seconds.
+✔ Test extrasSession() passed after 0.041 seconds.
+✔ Test waitingSubtitleByKind() passed after 0.040 seconds.
+✔ Test tagIsAll() passed after 0.040 seconds.
+✔ Test aideEnabledDecodesAndDefaultsToOff() passed after 0.040 seconds.
+✔ Test headlineFallsBackWithoutAnAgentOrSubjects() passed after 0.040 seconds.
+✔ Test otherPermissionRequestsAreNotAccessRequests() passed after 0.041 seconds.
+✔ Test pendingAccessSummaryIsOptional() passed after 0.040 seconds.
+✔ Test threadShellMin() passed after 0.041 seconds.
+✔ Test noteSaysWhatAllowLetsTheAgentDo() passed after 0.039 seconds.
+✔ Test turnItemUpdatedDecodesWithAnsweredBy() passed after 0.041 seconds.
+✔ Test serverSettingsDefault() passed after 0.029 seconds.
+✔ Test threadStreamSnapshot() passed after 0.041 seconds.
+✔ Test runtimeRequestUpdatedDecodesWithAnsweredBy() passed after 0.041 seconds.
+✔ Test projectShell() passed after 0.029 seconds.
+✔ Test threadProjection() passed after 0.029 seconds.
+✔ Test promptSuggestedEvent() passed after 0.029 seconds.
+✔ Test rpcPayloadResults() passed after 0.029 seconds.
+✔ Test runWithSuggestion() passed after 0.029 seconds.
+✔ Test runWithoutSuggestion() passed after 0.029 seconds.
+✔ Test malformedPromptSuggestedEventFails() passed after 0.029 seconds.
+✔ Test shellItems() passed after 0.029 seconds.
+✔ Test accessRequestDecodesFromTheFixture() passed after 0.041 seconds.
+✔ Test malformedSuggestionKeepsTheRun() passed after 0.029 seconds.
+✔ Suite "SecretRequest wire" passed after 0.042 seconds.
+✔ Suite "Device state" passed after 0.042 seconds.
+✔ Suite "Tolerance" passed after 0.042 seconds.
+✔ Suite ReplyStyleWireTests passed after 0.042 seconds.
+✔ Suite "Command encoding" passed after 0.042 seconds.
+✔ Suite ProjectWorkspaceErrorTextTests passed after 0.042 seconds.
+✔ Suite ProjectOriginTests passed after 0.042 seconds.
+✔ Suite "Access request copy" passed after 0.042 seconds.
+✔ Suite "PromptSuggestion wire" passed after 0.042 seconds.
+✔ Test accessRequestRoundTripsThroughTheCache() passed after 0.042 seconds.
+✔ Suite "AccessRequest wire" passed after 0.043 seconds.
+✔ Test projectionTurnItemsDecodeWithAndWithoutAnsweredBy() passed after 0.043 seconds.
+✔ Suite "Card answer provenance decoding" passed after 0.043 seconds.
+✔ Test threadEvents() passed after 0.042 seconds.
+✔ Test turnItemPayloads() passed after 0.044 seconds.
+✔ Test turnItems() passed after 0.050 seconds.
+✔ Test cacheRoundTrip() passed after 0.065 seconds.
+✔ Suite "Fixture decoding" passed after 0.066 seconds.
+✔ Test mainSession() passed after 0.096 seconds.
+✔ Suite "Captured frames" passed after 0.109 seconds.
+✔ Test run with 83 tests in 13 suites passed after 0.109 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite WatchWireTests started.
+◇ Suite SessionPhaseTests started.
+◇ Suite VoiceTextTests started.
+◇ Test speakingAgainInterruptsSpeech() started.
+◇ Test bracketsThatAreNotLinksDoNotStopLinkFlattening() started.
+◇ Test anUnloadedChatDoesNotSetTheBaseline() started.
+◇ Test aReplyThatCameWithARequestIsReadOnceTheRequestIsAnswered() started.
+◇ Test aSayFromAnOlderWatchWithoutAnIdStillDecodes() started.
+◇ Test hearingStopsSpeechAndAnApprovalStillWins() started.
+◇ Test aReplyThatArrivesAfterAProblemClearsIt() started.
+◇ Test capMarksTheCut() started.
+◇ Test listeningStopsSpeechAndEndsInHeardOrReady() started.
+◇ Test plainTextDropsMarkdown() started.
+◇ Test anOfflineComputerIsItsOwnState() started.
+◇ Test commandsSurviveCoding() started.
+◇ Test garbageDecodesToNil() started.
+◇ Test aRequestClosesListening() started.
+◇ Test givingUpLeavesThinkingUntilTheChatMovesAgain() started.
+◇ Test firstLineSkipsBlankLines() started.
+◇ Test russianNamesAreSpelledAsTheAppSpellsThem() started.
+◇ Test noReplyIsReadTwice() started.
+◇ Test heardWordsCanBeDropped() started.
+◇ Test aReplyThatComesWithAnApprovalIsNotSpoken() started.
+◇ Test emptyReasonSaysWhy() started.
+◇ Test sendThinkThenSpeakOnce() started.
+◇ Test aPictureThatArrivesLateChangesNothing() started.
+◇ Test snapshotKeepsDatesToTheSecond() started.
+◇ Test oneEndlessSentenceIsCutAtAWord() started.
+◇ Test aFastReplyWithoutARunningUpdateStillLands() started.
+◇ Test heardWordsWaitUntilSent() started.
+◇ Test plainTextKeepsBracketsThatAreNotLinks() started.
+◇ Test russianPassesThroughWithProductWordsFixed() started.
+◇ Test aLinkInARussianReplyIsNamedInRussian() started.
+◇ Test aRefusalShowsAndReturnsToReady() started.
+◇ Test tappingTheMarkStopsSpeech() started.
+◇ Test namesWithRegexCharactersAreSafe() started.
+◇ Test ordinaryWordsAreLeftAlone() started.
+◇ Test silentWhenSpokenRepliesAreOff() started.
+◇ Test codeTablesAndNamesDoNotMakeARussianReplyEnglish() started.
+◇ Test theFirstLoadedPictureIsNeverTheAnswer() started.
+◇ Test anApprovalTakesTheScreenAndStopsSpeech() started.
+◇ Test anOldReplyIsNeverSpoken() started.
+◇ Test whatThePersonSpelledWithHyphensOrDotsIsLeftAlone() started.
+◇ Test aShortReplyIsReadWhole() started.
+◇ Test aLongReplyStopsAtASentence() started.
+◇ Test tableRowsAreNotReadOut() started.
+◇ Test productWordsAreSpelledRight() started.
+◇ Test codeAndLinksAreNotReadOut() started.
+◇ Test aRussianReplyEndsInRussian() started.
+◇ Test projectNamesTakeTheAppsSpelling() started.
+✔ Test speakingAgainInterruptsSpeech() passed after 0.002 seconds.
+✔ Test anUnloadedChatDoesNotSetTheBaseline() passed after 0.002 seconds.
+✔ Test aReplyThatCameWithARequestIsReadOnceTheRequestIsAnswered() passed after 0.002 seconds.
+✔ Test listeningStopsSpeechAndEndsInHeardOrReady() passed after 0.002 seconds.
+✔ Test aReplyThatArrivesAfterAProblemClearsIt() passed after 0.002 seconds.
+✔ Test aRequestClosesListening() passed after 0.002 seconds.
+✔ Test capMarksTheCut() passed after 0.002 seconds.
+✔ Test hearingStopsSpeechAndAnApprovalStillWins() passed after 0.002 seconds.
+✔ Test givingUpLeavesThinkingUntilTheChatMovesAgain() passed after 0.002 seconds.
+✔ Test plainTextDropsMarkdown() passed after 0.002 seconds.
+✔ Test heardWordsCanBeDropped() passed after 0.002 seconds.
+✔ Test garbageDecodesToNil() passed after 0.002 seconds.
+✔ Test noReplyIsReadTwice() passed after 0.002 seconds.
+✔ Test aReplyThatComesWithAnApprovalIsNotSpoken() passed after 0.002 seconds.
+✔ Test emptyReasonSaysWhy() passed after 0.002 seconds.
+✔ Test aPictureThatArrivesLateChangesNothing() passed after 0.002 seconds.
+✔ Test firstLineSkipsBlankLines() passed after 0.002 seconds.
+✔ Test aFastReplyWithoutARunningUpdateStillLands() passed after 0.002 seconds.
+✔ Test plainTextKeepsBracketsThatAreNotLinks() passed after 0.002 seconds.
+✔ Test sendThinkThenSpeakOnce() passed after 0.002 seconds.
+✔ Test heardWordsWaitUntilSent() passed after 0.002 seconds.
+✔ Test aRefusalShowsAndReturnsToReady() passed after 0.002 seconds.
+✔ Test anOfflineComputerIsItsOwnState() passed after 0.002 seconds.
+✔ Test tappingTheMarkStopsSpeech() passed after 0.002 seconds.
+✔ Test bracketsThatAreNotLinksDoNotStopLinkFlattening() passed after 0.003 seconds.
+✔ Test aSayFromAnOlderWatchWithoutAnIdStillDecodes() passed after 0.003 seconds.
+✔ Test silentWhenSpokenRepliesAreOff() passed after 0.002 seconds.
+✔ Test theFirstLoadedPictureIsNeverTheAnswer() passed after 0.002 seconds.
+✔ Test anApprovalTakesTheScreenAndStopsSpeech() passed after 0.002 seconds.
+✔ Test commandsSurviveCoding() passed after 0.002 seconds.
+✔ Test anOldReplyIsNeverSpoken() passed after 0.002 seconds.
+✔ Test snapshotKeepsDatesToTheSecond() passed after 0.002 seconds.
+✔ Test aLinkInARussianReplyIsNamedInRussian() passed after 0.002 seconds.
+✔ Test aShortReplyIsReadWhole() passed after 0.002 seconds.
+✔ Test codeAndLinksAreNotReadOut() passed after 0.002 seconds.
+✔ Test codeTablesAndNamesDoNotMakeARussianReplyEnglish() passed after 0.002 seconds.
+✔ Test aRussianReplyEndsInRussian() passed after 0.002 seconds.
+✔ Test oneEndlessSentenceIsCutAtAWord() passed after 0.003 seconds.
+✔ Test aLongReplyStopsAtASentence() passed after 0.002 seconds.
+✔ Suite WatchWireTests passed after 0.003 seconds.
+✔ Suite SessionPhaseTests passed after 0.003 seconds.
+✔ Test tableRowsAreNotReadOut() passed after 0.002 seconds.
+✔ Test russianPassesThroughWithProductWordsFixed() passed after 0.023 seconds.
+✔ Test russianNamesAreSpelledAsTheAppSpellsThem() passed after 0.026 seconds.
+✔ Test namesWithRegexCharactersAreSafe() passed after 0.046 seconds.
+✔ Test ordinaryWordsAreLeftAlone() passed after 0.047 seconds.
+✔ Test whatThePersonSpelledWithHyphensOrDotsIsLeftAlone() passed after 0.062 seconds.
+✔ Test projectNamesTakeTheAppsSpelling() passed after 0.065 seconds.
+✔ Test productWordsAreSpelledRight() passed after 0.067 seconds.
+✔ Suite VoiceTextTests passed after 0.067 seconds.
+✔ Test run with 47 tests in 3 suites passed after 0.067 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite DeviceShortIDTests started.
+◇ Suite RpcSocketTests started.
+◇ Suite MachineRegistryTests started.
+◇ Suite RelayClientTests started.
+◇ Suite CredentialTests started.
+◇ Suite PhoneUserAgentTests started.
+◇ Suite ConnectConfigTests started.
+◇ Suite MachineHTTPTests started.
+◇ Suite ConnectDevicesHTTPTests started.
+◇ Suite PairingLinkTests started.
+◇ Suite LearnedRouteTests started.
+◇ Suite ConnectPriorityTests started.
+◇ Suite RouteKindTests started.
+◇ Suite DpopTests started.
+◇ Suite MachinePairingTests started.
+◇ Suite ConnectAuthorizerTests started.
+◇ Suite MachineRegistryRecoveryTests started.
+◇ Suite PhoneRemovalTests started.
+◇ Suite MachineConnectionTests started.
+◇ Test textWhoseFirstSixCharactersAreNotAllBase64urlGetsNothing() started.
+◇ Test aRealKeyGetsFourCodeCharactersAndKeepsThem() started.
+◇ Test textThatIsNoThumbprintGetsNothing() started.
+◇ Test givesTheSharedVectors() started.
+◇ Test ackGoesOutOnlyWhenTheConsumerAcks() started.
+◇ Test idsCountFromOneAndAnswersFindTheirCall() started.
+◇ Test endingAStreamEarlySendsInterrupt() started.
+◇ Test defectsAndUnknownFramesKeepTheSocket() started.
+◇ Test typedFailuresDecode() started.
+◇ Test droppedConnectionClosesTheSocket() started.
+◇ Test closeFailsPendingWork() started.
+◇ Test streamFailsWithTypedError() started.
+◇ Test missedPongsCloseTheSocket() started.
+◇ Test unansweredCallTimesOut() started.
+◇ Test waitingForCloseCanBeCancelled() started.
+◇ Test cancellingACallSendsInterrupt() started.
+◇ Test pongsKeepTheSocketOpen() started.
+◇ Test writesTheDocumentedShape() started.
+◇ Test unreadableFileIsAnEmptyList() started.
+◇ Test persistsAtomicallyAndReloads() started.
+◇ Test a401WithAFreshTokenMeansSignedOut() started.
+◇ Test a401RefreshesTheClerkTokenOnce() started.
+◇ Test refusesACredentialForAnotherMachine() started.
+◇ Test aProofRefusedBearerCallIsNotASignOut() started.
+◇ Test expiredRelayTokenIsRenewed() started.
+◇ Test signedOutStopsBeforeTheNetwork() started.
+◇ Test deletesTheAccountWithTheClerkBearer() started.
+◇ Test tokenExchangeBodyMatchesTheRelayGrant() started.
+◇ Test connectExchangesThenAsksForADpopBoundCredential() started.
+◇ Test accountDeletionStopsRetryingAfterTheLastDelay() started.
+◇ Test registersTheDeviceWithRelayFieldNames() started.
+◇ Test accountDeletionRefreshesAnExpiredClerkToken() started.
+◇ Test accountDeletionDoesNotRetryOtherFailures() started.
+◇ Test rejectedRelayTokenIsExchangedAgainWithAFreshSession() started.
+◇ Test aResourceRefusalAfterAFreshExchangeIsNotASignOut() started.
+◇ Test accountDeletionRetriesWhileUpstreamIsUnavailable() started.
+◇ Test aProofRefusedExchangeIsNotASignOut() started.
+◇ Test decodesStatusesAndMarksTimeoutsAsOffline() started.
+◇ Test legacyTokenIsAdoptedUnderAnIssuer() started.
+◇ Test keychainAccountsBindTheIssuer() started.
+◇ Test countsDaysLeft() started.
+◇ Test bestCredentialFollowsRouteRank() started.
+◇ Test aRefusedExchangeWithAFreshTokenMeansSignedOut() started.
+◇ Test encodesTokenExpiryAndPermissions() started.
+◇ Test leavesOutAVersionItCannotVouchFor() started.
+◇ Test theWebSocketHandshakeCarriesIt() started.
+◇ Test aRequestThatNamesItsOwnAgentKeepsIt() started.
+◇ Test namesTheVersionAndBuildTheServerReads() started.
+◇ Test inMemoryStoreKeepsOneTokenPerIssuer() started.
+◇ Test everyMachineRequestCarriesIt() started.
+◇ Test readsTheBuildSettings() started.
+◇ Test aBuildWithoutSettingsUsesTheHostedService() started.
+◇ Test encodesLikeTheCapturedProbe() started.
+◇ Test listsEnvironmentsWithTheClerkBearer() started.
+◇ Test absentOrUnexpandedSettingsTurnConnectOff() started.
+◇ Test missingVersionMeansProtocolOneAndAnOldServer() started.
+◇ Test mapsNetworkFailures() started.
+◇ Test readsTheSession() started.
+◇ Test theSessionCreatingRequestsCarryIt() started.
+◇ Test newerServerMeansTheAppIsTooOld() started.
+◇ Test descriptorTimesOut() started.
+◇ Test checksTheEnvironmentBeforeTheVersion() started.
+◇ Test olderServerVersionIsDistinctFromNewer() started.
+◇ Test aSpentCodeIsRejectedNotARepair() started.
+◇ Test invalidCredentialNeedsRepair() started.
+◇ Test fetchesDescriptorWithAFiveSecondTimeout() started.
+◇ Test exchangesThePairingCodeFormEncoded() started.
+◇ Test aPhoneWaitingForItsCodeIsNotTeamRulesOrARepair() started.
+◇ Test otherStatusesKeepTheirCode() started.
+◇ Test approveReadsEachStatus(body:status:) started.
+◇ Test aDirectListThatCanApproveStillAnswersDuringAnOutage() started.
+◇ Test missingCredentialIsAnHTTPError() started.
+◇ Test aConnectOutageOutranksADirectListThatCannotApprove() started.
+◇ Test listIsASignedPostAndDecodesOnlyWhatItShows() started.
+◇ Test getsAWebSocketTicket() started.
+◇ Test offlineThrowsWithoutARequest() started.
+◇ Test aRequestThatMayHaveLandedIsNotReplayedOnAnotherRoute(failure:) started.
+◇ Test aConnectOutageIsNotMistakenForADirectRefusal() started.
+◇ Test aTeamRulesRefusalIsNotARepair() started.
+◇ Test fallsBackToTheActiveRoutesCredential() started.
+◇ Test aDamagedListCannotApprove() started.
+◇ Test prefersTheConnectCredentialWhileTheSocketIsDirect() started.
+◇ Test aRefusalLeavesTheConnectionAlone() started.
+◇ Test parsesManualHost(_:) started.
+◇ Test rejectsUnsupportedSchemes() started.
+◇ Test rejectsMalformedInput() started.
+◇ Test rejectsHostsNoURLCanCarryInsteadOfCrashing() started.
+◇ Test keepsEveryValidHostForm() started.
+◇ Test parsesLink(_:) started.
+◇ Test recordsWithoutAnIssuerDecodeWithTheirOwnAddress() started.
+◇ Test addsReportedAddressesAsLearnedRoutes() started.
+◇ Test pairingAnAddressMakesItSaved() started.
+◇ Test aPhoneWaitingOverConnectAsksNoOtherRoute() started.
+◇ Test dropsLearnedRoutesNoLongerReportedAndKeepsSavedOnes() started.
+◇ Test ignoresReportedHostsNoURLCanCarry() started.
+◇ Test errorsHaveUserFacingText() started.
+◇ Test connectWinsEvenWhenTailscaleAlsoAnswers() started.
+◇ Test incompatibleConnectMachineDoesNotTryToBypassTheVersionGate() started.
+◇ Test hostedLinkCarriesLabel() started.
+◇ Test a401OverConnectRefreshesTheCredentialOnce() started.
+◇ Test unwrapsQRPayloads() started.
+◇ Test routeDerivesKindAndWsBase() started.
+◇ Test ranksFastestKindFirstKeepingSavedOrder() started.
+◇ Test classifies(_:_:) started.
+◇ Test eachIssuerManagesOnlyItsOwnLearnedRoutes() started.
+◇ Test highSIsFlippedToTheLowForm() started.
+◇ Test athIsTheBase64URLSHA256OfTheAccessToken() started.
+◇ Test writesVectorsForTheRelayVerifier() started.
+◇ Test accountErrorSurvivesAnUnreachableFallback() started.
+◇ Test htuDropsQueryFragmentAndDefaultPort() started.
+◇ Test thumbprintIsRFC7638OverSortedMembers() started.
+◇ Test aValidDirectPairingStillWorksWhenConnectIsSignedOut() started.
+◇ Test reconnectReturnsToConnectAfterUsingFallback() started.
+◇ Test anAddressClaimingAKnownMachineGetsItsOwnTokenSlot() started.
+◇ Test routeUsesTheTunnelHostnames() started.
+◇ Test rejectedCredentialIsRetryableNotARepair() started.
+◇ Test automaticDiscoveryAndPairingPreserveDisconnect() started.
+◇ Test removesAPhoneByItsDeviceId() started.
+◇ Test tailscaleIsFallbackAfterConnectFailure(socketFailure:) started.
+◇ Test redeemsTheCredentialWithTheMachineAndCachesTheSession() started.
+◇ Test proofHasTheHeaderAndClaimsTheRelayChecks() started.
+◇ Test doesNotLearnAnAddressAlreadySaved() started.
+◇ Test deviceRemovedIsPermanentAndExplained() started.
+◇ Test refusedRelayTokenIsNotRenewed() started.
+◇ Test pairsAndRemembersTheMachine() started.
+◇ Test removalStatusAsksWithAProofFromThePhonesKeyAlone() started.
+◇ Test refusedTokenExchangeIsNotRetried() started.
+◇ Test distinguishesMissingInputs() started.
+◇ Test socketURLEncodesTheTicket() started.
+◇ Test refusedUpgradeWithARevokedSessionNeedsRepair() started.
+◇ Test backoffDelaysStayInRange() started.
+◇ Test aRouteWithoutItsOwnTokenIsNeverContacted() started.
+◇ Test learnedRoutesUseTheirIssuersToken() started.
+◇ Test revokedSessionFoundLaterNeedsRepair() started.
+◇ Test aPhoneWaitingForItsCodeKeepsTheCodeInTheBackground() started.
+◇ Test aPhoneWaitingForItsCodeKeepsAskingOnASteadyBeat() started.
+◇ Test rejectedTicketNeedsRepair() started.
+◇ Test shortLivedConnectionsBackOff() started.
+◇ Test aTeamRulesRefusalKeepsThePairingAndKeepsTrying() started.
+◇ Test backoffGrowsAndResetsAfterAConnection() started.
+◇ Test listsPhonesWithTheClerkBearer() started.
+◇ Test doesNotSpendTheCodeOnTheWrongMachine() started.
+◇ Test registrationSendsTheModel() started.
+◇ Test incompatibleServerIsUnsupported() started.
+◇ Test backgroundClosesAndForegroundReconnectsAtOnce() started.
+◇ Test missingOrExpiredTokenNeedsRepair() started.
+◇ Test eachRouteGetsOnlyTheTokenItsAddressIssued() started.
+◇ Test disabledMachineStaysOffline() started.
+◇ Test tokenExchangeNamesThePhone() started.
+◇ Test connectsOverTheFirstRouteThatAnswersAsTheMachine() started.
+◇ Test signatureVerifiesAndIsLowS() started.
+◇ Test removingThisPhoneDropsItsRelayTokens() started.
+◇ Test refusedUpgradeWithAValidSessionRetries() started.
+◇ Test aRefusedUpgradeUnderTeamRulesIsNotARepair() started.
+◇ Test case passing 2 arguments body → "{"status":"approved","device":{"key":"k","kind":"connect","label":"Test tablet","shortId":"K3PX","approvedAt":"2026-10-18T06:00:00.000Z","approvedBy":"x","keptByUpdate":false}}", status → .approved to approveReadsEachStatus(body:status:) started.
+◇ Test case passing 2 arguments body → "{"status":"not-found"}", status → .notFound to approveReadsEachStatus(body:status:) started.
+◇ Test case passing 2 arguments body → "{"status":"paused"}", status → .paused to approveReadsEachStatus(body:status:) started.
+◇ Test case passing 1 argument c → https://remote.example.com to parsesManualHost(_:) started.
+◇ Test case passing 1 argument c → //remote.example.com to parsesManualHost(_:) started.
+◇ Test case passing 1 argument c → //remote.example.com:3000 to parsesManualHost(_:) started.
+◇ Test case passing 1 argument c → ///example.com to parsesManualHost(_:) started.
+◇ Test case passing 1 argument c → //https://example.com to parsesManualHost(_:) started.
+◇ Test case passing 1 argument c → myserver.com:3000 to parsesManualHost(_:) started.
+◇ Test case passing 1 argument c → 192.168.1.100:8319 to parsesManualHost(_:) started.
+◇ Test case passing 1 argument c → remote.example.com to parsesManualHost(_:) started.
+◇ Test case passing 1 argument c → https://192.168.1.100:8319 to parsesManualHost(_:) started.
+◇ Test case passing 2 arguments body → "{"status":"self"}", status → .own to approveReadsEachStatus(body:status:) started.
+◇ Test case passing 1 argument c → https://remote.example.com/pair#token=pairing-token to parsesLink(_:) started.
+◇ Test case passing 1 argument c → https://remote.example.com/pair?token=pairing-token to parsesLink(_:) started.
+◇ Test case passing 1 argument c → https://app.studio.invalid/pair?host=https%3A%2F%2Fdesktop.tailnet.ts.net%3A44342%2F#token=pairing-token to parsesLink(_:) started.
+◇ Test case passing 1 argument c → https://app.studio.invalid/pair?host=%2F%2Fremote.example.com#token=pairing-token to parsesLink(_:) started.
+◇ Test case passing 1 argument c → https://app.studio.invalid/pair?host=https%3A%2F%2Fdesktop.tailnet.ts.net%2F#token=pairing-token to parsesLink(_:) started.
+◇ Test case passing 1 argument c → studio://pair?pairingUrl=https%3A%2F%2Fremote.example.com%2Fpair%23token%3Dpairing-token to parsesLink(_:) started.
+◇ Test case passing 1 argument c → studio-dev://pair?pairingUrl=http%3A%2F%2F192.168.1.20%3A8319%2Fpair%23token%3DABC234 to parsesLink(_:) started.
+◇ Test case passing 1 argument c → specwithcode://pair?pairingUrl=https%3A%2F%2Fm4.tail1234.ts.net%2F%23token%3DXYZ789 to parsesLink(_:) started.
+◇ Test case passing 1 argument c → specwithcode:pair?pairingUrl=https%3A%2F%2Fm4.tail1234.ts.net%2F%23token%3DXYZ789 to parsesLink(_:) started.
+◇ Test case passing 1 argument c → specwithcode://pair?link=https%3A%2F%2Fm4.tail1234.ts.net%2Fpair%23token%3DXYZ789 to parsesLink(_:) started.
+◇ Test case passing 1 argument c → specwithcode://pair?host=https%3A%2F%2Fm4.tail1234.ts.net&token=XYZ789 to parsesLink(_:) started.
+◇ Test case passing 1 argument c → http://192.168.1.20:8319/pair#token=ABC to parsesLink(_:) started.
+◇ Test case passing 1 argument c → https://user:secret@M4.Example.COM:443/deep/path?x=1#token=ABC to parsesLink(_:) started.
+◇ Test case passing 1 argument c → http://m4.local:80/#token=ABC to parsesLink(_:) started.
+◇ Test case passing 1 argument c → wss://m4.example.com/ws#token=ABC to parsesLink(_:) started.
+◇ Test case passing 1 argument c → http://[fd7a:115c:a1e0::1]:8319/#token=ABC to parsesLink(_:) started.
+◇ Test case passing 1 argument c → https://remote.example.com/pair?token=query-token#token=hash-token to parsesLink(_:) started.
+◇ Test case passing 1 argument c → https://remote.example.com/pair#token=%20padded%20 to parsesLink(_:) started.
+◇ Test case passing 1 argument c →   https://remote.example.com/pair#token=pairing-token   to parsesLink(_:) started.
+◇ Test case passing 1 argument c → 192.168.1.20:8319/pair#token=ABC to parsesLink(_:) started.
+◇ Test case passing 1 argument c → m4.tail1234.ts.net#token=ABC to parsesLink(_:) started.
+◇ Test case passing 1 argument failure → Code(rawValue: -1005) to aRequestThatMayHaveLandedIsNotReplayedOnAnotherRoute(failure:) started.
+◇ Test case passing 2 arguments host → "127.0.0.1", kind → .loopback to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "localhost", kind → .loopback to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "::1", kind → .loopback to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "[::1]", kind → .loopback to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "192.168.1.5", kind → .lan to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "10.0.0.2", kind → .lan to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "172.20.1.1", kind → .lan to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "m4.local", kind → .lan to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "m4", kind → .lan to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "fe80::1", kind → .lan to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "fd12::1", kind → .lan to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "::ffff:192.168.1.5", kind → .lan to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "100.101.102.103", kind → .tailnet to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "m4.tail1234.ts.net", kind → .tailnet to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "M4.TAIL1234.TS.NET.", kind → .tailnet to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "fd7a:115c:a1e0::5", kind → .tailnet to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "example.com", kind → .public to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "8.8.8.8", kind → .public to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "100.128.0.1", kind → .public to classifies(_:_:) started.
+◇ Test case passing 2 arguments host → "2001:4860::8888", kind → .public to classifies(_:_:) started.
+◇ Test case passing 1 argument failure → Code(rawValue: -1001) to aRequestThatMayHaveLandedIsNotReplayedOnAnotherRoute(failure:) started.
+◇ Test case passing 1 argument socketFailure → false to tailscaleIsFallbackAfterConnectFailure(socketFailure:) started.
+◇ Test case passing 1 argument socketFailure → true to tailscaleIsFallbackAfterConnectFailure(socketFailure:) started.
+✔ Test textWhoseFirstSixCharactersAreNotAllBase64urlGetsNothing() passed after 0.028 seconds.
+✔ Test textThatIsNoThumbprintGetsNothing() passed after 0.029 seconds.
+✔ Test givesTheSharedVectors() passed after 0.029 seconds.
+✔ Test aRealKeyGetsFourCodeCharactersAndKeepsThem() passed after 0.029 seconds.
+✔ Test signedOutStopsBeforeTheNetwork() passed after 0.029 seconds.
+✔ Test unreadableFileIsAnEmptyList() passed after 0.029 seconds.
+✔ Test writesTheDocumentedShape() passed after 0.029 seconds.
+✔ Test tokenExchangeBodyMatchesTheRelayGrant() passed after 0.029 seconds.
+✔ Test persistsAtomicallyAndReloads() passed after 0.029 seconds.
+✔ Test legacyTokenIsAdoptedUnderAnIssuer() passed after 0.029 seconds.
+✔ Test countsDaysLeft() passed after 0.029 seconds.
+✔ Test keychainAccountsBindTheIssuer() passed after 0.029 seconds.
+✔ Test bestCredentialFollowsRouteRank() passed after 0.029 seconds.
+✔ Test inMemoryStoreKeepsOneTokenPerIssuer() passed after 0.029 seconds.
+✔ Test aRequestThatNamesItsOwnAgentKeepsIt() passed after 0.029 seconds.
+✔ Test readsTheBuildSettings() passed after 0.029 seconds.
+✔ Test encodesLikeTheCapturedProbe() passed after 0.029 seconds.
+✔ Test absentOrUnexpandedSettingsTurnConnectOff() passed after 0.029 seconds.
+✔ Test leavesOutAVersionItCannotVouchFor() passed after 0.029 seconds.
+✔ Test aBuildWithoutSettingsUsesTheHostedService() passed after 0.029 seconds.
+✔ Test offlineThrowsWithoutARequest() passed after 0.029 seconds.
+✔ Test parsesManualHost(_:) with 9 test cases passed after 0.029 seconds.
+✔ Test namesTheVersionAndBuildTheServerReads() passed after 0.030 seconds.
+✔ Test keepsEveryValidHostForm() passed after 0.029 seconds.
+✔ Test recordsWithoutAnIssuerDecodeWithTheirOwnAddress() passed after 0.029 seconds.
+✔ Test parsesLink(_:) with 21 test cases passed after 0.029 seconds.
+✔ Test rejectsMalformedInput() passed after 0.029 seconds.
+✔ Test addsReportedAddressesAsLearnedRoutes() passed after 0.029 seconds.
+✔ Test pairingAnAddressMakesItSaved() passed after 0.029 seconds.
+✔ Test ignoresReportedHostsNoURLCanCarry() passed after 0.029 seconds.
+✔ Test errorsHaveUserFacingText() passed after 0.029 seconds.
+✔ Test dropsLearnedRoutesNoLongerReportedAndKeepsSavedOnes() passed after 0.029 seconds.
+✔ Test hostedLinkCarriesLabel() passed after 0.029 seconds.
+✔ Test unwrapsQRPayloads() passed after 0.029 seconds.
+✔ Test routeDerivesKindAndWsBase() passed after 0.029 seconds.
+✔ Test ranksFastestKindFirstKeepingSavedOrder() passed after 0.029 seconds.
+✔ Test classifies(_:_:) with 20 test cases passed after 0.029 seconds.
+✔ Test eachIssuerManagesOnlyItsOwnLearnedRoutes() passed after 0.029 seconds.
+✔ Test highSIsFlippedToTheLowForm() passed after 0.029 seconds.
+✔ Test athIsTheBase64URLSHA256OfTheAccessToken() passed after 0.029 seconds.
+✔ Test encodesTokenExpiryAndPermissions() passed after 0.030 seconds.
+✔ Test writesVectorsForTheRelayVerifier() passed after 0.029 seconds.
+✔ Test thumbprintIsRFC7638OverSortedMembers() passed after 0.029 seconds.
+✔ Test htuDropsQueryFragmentAndDefaultPort() passed after 0.029 seconds.
+✔ Test rejectsHostsNoURLCanCarryInsteadOfCrashing() passed after 0.029 seconds.
+✔ Test routeUsesTheTunnelHostnames() passed after 0.029 seconds.
+✔ Test doesNotLearnAnAddressAlreadySaved() passed after 0.029 seconds.
+✔ Test proofHasTheHeaderAndClaimsTheRelayChecks() passed after 0.029 seconds.
+✔ Test socketURLEncodesTheTicket() passed after 0.028 seconds.
+✔ Test backoffDelaysStayInRange() passed after 0.028 seconds.
+✔ Test deviceRemovedIsPermanentAndExplained() passed after 0.029 seconds.
+✔ Test distinguishesMissingInputs() passed after 0.029 seconds.
+✔ Test rejectsUnsupportedSchemes() passed after 0.029 seconds.
+✔ Suite DeviceShortIDTests passed after 0.033 seconds.
+✔ Suite MachineRegistryTests passed after 0.033 seconds.
+✔ Test streamFailsWithTypedError() passed after 0.032 seconds.
+✔ Suite CredentialTests passed after 0.033 seconds.
+✔ Suite ConnectConfigTests passed after 0.033 seconds.
+✔ Suite LearnedRouteTests passed after 0.033 seconds.
+✔ Suite RouteKindTests passed after 0.033 seconds.
+✔ Test missingOrExpiredTokenNeedsRepair() passed after 0.030 seconds.
+✔ Suite PairingLinkTests passed after 0.037 seconds.
+✔ Test deletesTheAccountWithTheClerkBearer() passed after 0.037 seconds.
+✔ Test droppedConnectionClosesTheSocket() passed after 0.037 seconds.
+✔ Test newerServerMeansTheAppIsTooOld() passed after 0.036 seconds.
+✔ Test aSpentCodeIsRejectedNotARepair() passed after 0.036 seconds.
+✔ Test fetchesDescriptorWithAFiveSecondTimeout() passed after 0.036 seconds.
+✔ Test theWebSocketHandshakeCarriesIt() passed after 0.037 seconds.
+✔ Test aPhoneWaitingForItsCodeIsNotTeamRulesOrARepair() passed after 0.036 seconds.
+✔ Test approveReadsEachStatus(body:status:) with 4 test cases passed after 0.036 seconds.
+✔ Test getsAWebSocketTicket() passed after 0.036 seconds.
+✔ Test olderServerVersionIsDistinctFromNewer() passed after 0.037 seconds.
+✔ Test aDamagedListCannotApprove() passed after 0.037 seconds.
+✔ Test checksTheEnvironmentBeforeTheVersion() passed after 0.037 seconds.
+✔ Test removesAPhoneByItsDeviceId() passed after 0.038 seconds.
+✔ Test missingVersionMeansProtocolOneAndAnOldServer() passed after 0.039 seconds.
+✔ Test refusedTokenExchangeIsNotRetried() passed after 0.038 seconds.
+✔ Test listsPhonesWithTheClerkBearer() passed after 0.038 seconds.
+✔ Test missingCredentialIsAnHTTPError() passed after 0.039 seconds.
+✔ Test otherStatusesKeepTheirCode() passed after 0.039 seconds.
+✔ Test exchangesThePairingCodeFormEncoded() passed after 0.040 seconds.
+✔ Test listsEnvironmentsWithTheClerkBearer() passed after 0.040 seconds.
+✔ Test accountDeletionDoesNotRetryOtherFailures() passed after 0.040 seconds.
+✔ Test listIsASignedPostAndDecodesOnlyWhatItShows() passed after 0.039 seconds.
+✔ Test waitingForCloseCanBeCancelled() passed after 0.041 seconds.
+✔ Test doesNotSpendTheCodeOnTheWrongMachine() passed after 0.039 seconds.
+✔ Test closeFailsPendingWork() passed after 0.041 seconds.
+✔ Test incompatibleConnectMachineDoesNotTryToBypassTheVersionGate() passed after 0.040 seconds.
+✔ Test endingAStreamEarlySendsInterrupt() passed after 0.043 seconds.
+✔ Test accountDeletionRefreshesAnExpiredClerkToken() passed after 0.042 seconds.
+✔ Test refusesACredentialForAnotherMachine() passed after 0.043 seconds.
+✔ Test a401WithAFreshTokenMeansSignedOut() passed after 0.043 seconds.
+✔ Test automaticDiscoveryAndPairingPreserveDisconnect() passed after 0.041 seconds.
+✔ Test readsTheSession() passed after 0.042 seconds.
+✔ Test invalidCredentialNeedsRepair() passed after 0.042 seconds.
+✔ Test aRefusedExchangeWithAFreshTokenMeansSignedOut() passed after 0.043 seconds.
+✔ Test aTeamRulesRefusalIsNotARepair() passed after 0.042 seconds.
+✔ Test a401RefreshesTheClerkTokenOnce() passed after 0.043 seconds.
+✔ Test aProofRefusedExchangeIsNotASignOut() passed after 0.043 seconds.
+✔ Test theSessionCreatingRequestsCarryIt() passed after 0.043 seconds.
+✔ Test aProofRefusedBearerCallIsNotASignOut() passed after 0.043 seconds.
+✔ Test refusedRelayTokenIsNotRenewed() passed after 0.042 seconds.
+✔ Test mapsNetworkFailures() passed after 0.043 seconds.
+✔ Test pairsAndRemembersTheMachine() passed after 0.042 seconds.
+✔ Suite MachineRegistryRecoveryTests passed after 0.044 seconds.
+✔ Test accountDeletionStopsRetryingAfterTheLastDelay() passed after 0.044 seconds.
+✔ Test cancellingACallSendsInterrupt() passed after 0.044 seconds.
+✔ Test defectsAndUnknownFramesKeepTheSocket() passed after 0.044 seconds.
+✔ Test connectExchangesThenAsksForADpopBoundCredential() passed after 0.045 seconds.
+✔ Test registersTheDeviceWithRelayFieldNames() passed after 0.045 seconds.
+✔ Test registrationSendsTheModel() passed after 0.043 seconds.
+✔ Test removalStatusAsksWithAProofFromThePhonesKeyAlone() passed after 0.043 seconds.
+✔ Test signatureVerifiesAndIsLowS() passed after 0.043 seconds.
+✔ Test rejectedCredentialIsRetryableNotARepair() passed after 0.044 seconds.
+✔ Suite DpopTests passed after 0.047 seconds.
+✔ Test everyMachineRequestCarriesIt() passed after 0.046 seconds.
+✔ Test aResourceRefusalAfterAFreshExchangeIsNotASignOut() passed after 0.046 seconds.
+✔ Test rejectedRelayTokenIsExchangedAgainWithAFreshSession() passed after 0.046 seconds.
+✔ Test accountDeletionRetriesWhileUpstreamIsUnavailable() passed after 0.046 seconds.
+✔ Test expiredRelayTokenIsRenewed() passed after 0.046 seconds.
+✔ Test tokenExchangeNamesThePhone() passed after 0.044 seconds.
+✔ Suite PhoneUserAgentTests passed after 0.047 seconds.
+✔ Test connectWinsEvenWhenTailscaleAlsoAnswers() passed after 0.045 seconds.
+✔ Test accountErrorSurvivesAnUnreachableFallback() passed after 0.045 seconds.
+✔ Test aValidDirectPairingStillWorksWhenConnectIsSignedOut() passed after 0.045 seconds.
+✔ Test incompatibleServerIsUnsupported() passed after 0.045 seconds.
+✔ Test learnedRoutesUseTheirIssuersToken() passed after 0.045 seconds.
+✔ Test removingThisPhoneDropsItsRelayTokens() passed after 0.044 seconds.
+✔ Test aRouteWithoutItsOwnTokenIsNeverContacted() passed after 0.045 seconds.
+✔ Test aPhoneWaitingForItsCodeKeepsTheCodeInTheBackground() passed after 0.045 seconds.
+✔ Suite PhoneRemovalTests passed after 0.048 seconds.
+✔ Test decodesStatusesAndMarksTimeoutsAsOffline() passed after 0.047 seconds.
+✔ Test redeemsTheCredentialWithTheMachineAndCachesTheSession() passed after 0.045 seconds.
+✔ Test aPhoneWaitingOverConnectAsksNoOtherRoute() passed after 0.046 seconds.
+✔ Suite ConnectAuthorizerTests passed after 0.048 seconds.
+✔ Suite RelayClientTests passed after 0.048 seconds.
+✔ Test aRequestThatMayHaveLandedIsNotReplayedOnAnotherRoute(failure:) with 2 test cases passed after 0.047 seconds.
+✔ Test aRefusalLeavesTheConnectionAlone() passed after 0.047 seconds.
+✔ Test a401OverConnectRefreshesTheCredentialOnce() passed after 0.046 seconds.
+✔ Test backoffGrowsAndResetsAfterAConnection() passed after 0.046 seconds.
+✔ Test anAddressClaimingAKnownMachineGetsItsOwnTokenSlot() passed after 0.047 seconds.
+✔ Test prefersTheConnectCredentialWhileTheSocketIsDirect() passed after 0.047 seconds.
+✔ Suite MachinePairingTests passed after 0.049 seconds.
+✔ Test aConnectOutageOutranksADirectListThatCannotApprove() passed after 0.048 seconds.
+✔ Test aTeamRulesRefusalKeepsThePairingAndKeepsTrying() passed after 0.047 seconds.
+✔ Test idsCountFromOneAndAnswersFindTheirCall() passed after 0.049 seconds.
+✔ Test typedFailuresDecode() passed after 0.051 seconds.
+✔ Test refusedUpgradeWithARevokedSessionNeedsRepair() passed after 0.050 seconds.
+✔ Test aRefusedUpgradeUnderTeamRulesIsNotARepair() passed after 0.048 seconds.
+✔ Test fallsBackToTheActiveRoutesCredential() passed after 0.051 seconds.
+✔ Test tailscaleIsFallbackAfterConnectFailure(socketFailure:) with 2 test cases passed after 0.050 seconds.
+✔ Test aDirectListThatCanApproveStillAnswersDuringAnOutage() passed after 0.051 seconds.
+✔ Test aConnectOutageIsNotMistakenForADirectRefusal() passed after 0.051 seconds.
+✔ Test refusedUpgradeWithAValidSessionRetries() passed after 0.049 seconds.
+✔ Suite ConnectDevicesHTTPTests passed after 0.053 seconds.
+✔ Test aPhoneWaitingForItsCodeKeepsAskingOnASteadyBeat() passed after 0.051 seconds.
+✔ Test shortLivedConnectionsBackOff() passed after 0.055 seconds.
+✔ Test reconnectReturnsToConnectAfterUsingFallback() passed after 0.056 seconds.
+✔ Test backgroundClosesAndForegroundReconnectsAtOnce() passed after 0.055 seconds.
+✔ Suite ConnectPriorityTests passed after 0.059 seconds.
+✔ Test connectsOverTheFirstRouteThatAnswersAsTheMachine() passed after 0.055 seconds.
+✔ Test revokedSessionFoundLaterNeedsRepair() passed after 0.058 seconds.
+✔ Test eachRouteGetsOnlyTheTokenItsAddressIssued() passed after 0.062 seconds.
+✔ Test descriptorTimesOut() passed after 0.080 seconds.
+✔ Suite MachineHTTPTests passed after 0.082 seconds.
+✔ Test unansweredCallTimesOut() passed after 0.081 seconds.
+✔ Test disabledMachineStaysOffline() passed after 0.084 seconds.
+✔ Test rejectedTicketNeedsRepair() passed after 0.095 seconds.
+✔ Suite MachineConnectionTests passed after 0.098 seconds.
+✔ Test missedPongsCloseTheSocket() passed after 0.113 seconds.
+✔ Test pongsKeepTheSocketOpen() passed after 0.166 seconds.
+✔ Test ackGoesOutOnlyWhenTheConsumerAcks() passed after 0.209 seconds.
+✔ Suite RpcSocketTests passed after 0.210 seconds.
+✔ Test run with 154 tests in 19 suites passed after 0.210 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite LiveEngineTests started.
+◇ Suite ConnectStateTests started.
+◇ Suite ApprovalBlockTests started.
+◇ Suite ShellStateTests started.
+◇ Suite AllowDeviceEngineTests started.
+◇ Suite OfflineRecoveryTests started.
+◇ Suite "Routed message display" started.
+◇ Suite ModelChoicesTests started.
+◇ Suite PromptSuggestionSyncTests started.
+◇ Suite FleetSummariesTests started.
+◇ Suite PhotoAttachmentTests started.
+◇ Suite PhoneHandoffTests started.
+◇ Suite ModelTraitsTests started.
+◇ Suite AideSettingTests started.
+◇ Suite PublishReuseTests started.
+◇ Suite AccessWaitingStateTests started.
+◇ Suite ThreadReducerTests started.
+◇ Suite TranscriptMapperTests started.
+◇ Suite "Device sessions" started.
+◇ Suite ActivityTests started.
+◇ Suite ThreadLinkResolverTests started.
+◇ Suite RetiredPhrasesTests started.
+◇ Suite ShellReducerTests started.
+◇ Suite "Coordinator workers" started.
+◇ Suite IncrementProgressTests started.
+◇ Suite ConnectingGraceTests started.
+◇ Suite LayoutClassTests started.
+◇ Suite PublishHotPathTests started.
+◇ Suite LinkedProjectResolverTests started.
+◇ Suite TranscriptFoldingTests started.
+◇ Suite MachineNicknameTests started.
+◇ Suite LiveEngineDeviceTests started.
+◇ Suite AllowDeviceCodeTests started.
+◇ Suite PhoneRemovalEngineTests started.
+◇ Suite TranscriptDetailCasesTests started.
+◇ Suite ConnectEngineTests started.
+◇ Suite FleetEngineTests started.
+◇ Suite AllowDeviceOutcomeTests started.
+◇ Suite SecretRequestMappingTests started.
+◇ Suite OnePercyTests started.
+◇ Suite ThreadDetailStoreTests started.
+◇ Suite ModelPickerTests started.
+◇ Suite ReplyStyleTests started.
+◇ Suite ShellSummariesTests started.
+◇ Suite WatchBridgeTests started.
+◇ Suite CoordinatorRoutingTests started.
+◇ Suite TeamRulesInfoTests started.
+◇ Suite ThreadIdentityTests started.
+◇ Suite ThreadExecutionWireTests started.
+◇ Suite AccessRequestMappingTests started.
+◇ Test threadThatNeverLoadsSaysSoAndLoadsAgain() started.
+◇ Test readOnlyPairingBlocksTheComposer() started.
+◇ Test startFillsTheModelFromTheShell() started.
+◇ Test rulesFollowProviderStatuses() started.
+◇ Test threadFailureSubscribesAgainOnTheSameSocket() started.
+◇ Test setUpAideWaitsForSettingsInsteadOfRefusing() started.
+◇ Test setUpAideWaitsForEveryMachinesProjects() started.
+◇ Test openThreadStreamsRowsAndSends() started.
+◇ Test threadStreamThatEndsSubscribesAgainOnTheSameSocket() started.
+◇ Test reopeningAChatCatchesItUp() started.
+◇ Test projectChatFollowsANewCoordinatorThread() started.
+◇ Test threadActionsDispatchCommands() started.
+◇ Test projectChatKeepsTheThreadASendStartedBeforeTheProjectNamesIt() started.
+◇ Test aRefusedSettingShowsTheMachinesWords() started.
+◇ Test noRulesShowNothing() started.
+◇ Test missingCoordinatorIsSubscribedAgainOnceTheShellListsIt() started.
+◇ Test answerAccessRequestCallsTheAccessRpc() started.
+◇ Test chatSessionPromptSuggestionFollowsTheLatestRun() started.
+◇ Test deletedThreadBlocksTheComposer() started.
+◇ Test renamesShowWithoutReconnecting() started.
+◇ Test setUpAideRefusesWhenTheMachinesSettingTurnsItOff() started.
+◇ Test machineSettingsAndAide() started.
+◇ Test projectSettingsRoundTripAndConflict() started.
+◇ Test reopeningAChatResumesInsteadOfRefetching() started.
+◇ Test coordinatorChatUsesTheProjectsThread() started.
+◇ Test shellAuthorizationFailureIsNotRetried() started.
+◇ Test lateProbeStatusDoesNotOverwriteServerName() started.
+◇ Test removingAMachineForgetsIt() started.
+◇ Test shellFailureSubscribesAgainOnTheSameSocket() started.
+◇ Test machineRowOffersSignInOnlyWhenSignedOut() started.
+◇ Test chatTrailingTheThreadListSubscribesAgainOnce() started.
+◇ Test serverErrorsAreReadable() started.
+◇ Test onlyANewMachineOrThirtyDaysOpenItAgain() started.
+◇ Test theListHoldsEveryMachineStillWaiting() started.
+◇ Test hidingAgainNeverStretchesAnEarlierMachinesThirtyDays() started.
+◇ Test foregroundCatchesUpLiveStreams() started.
+◇ Test theHideIsKeptPerPhoneAndHoldsNoCode() started.
+◇ Test titleNamesOneMachineOrCountsSeveral() started.
+◇ Test theApprovalFixtureKeepsOneMachineAllowed() started.
+◇ Test threadTheShellNoLongerListsIsNotRetried() started.
+◇ Test ignoresDeltasBeforeTheFirstSnapshot() started.
+◇ Test appliesSnapshotDeltasAndMarker() started.
+◇ Test aRefusalMidSessionTakesTheCardAway() started.
+◇ Test answerAccessRequestShowsTheServersReason() started.
+◇ Test aNetworkFailureRenewingAccessIsNotALostRight() started.
+◇ Test aWrongCodeWithTheDeviceStillListedSaysWrong() started.
+◇ Test aMachineThisPhoneWaitsOnAsksNothing() started.
+◇ Test machineRowNamesTheSignedInAccount() started.
+◇ Test aSessionThatCannotApproveShowsNothing() started.
+◇ Test aServerWithoutTheListShowsNothingAndStaysConnected() started.
+◇ Test aPhoneWaitingOverConnectStopsAsking() started.
+◇ Test syncActorDecodesChunkValues() started.
+◇ Test disconnectRetainsCredentialsAndConversationThenReconnects() started.
+◇ Test fleetDiscoveryUsesLiveSocketBeforeStatusIsPublished() started.
+◇ Test recoveryDistinguishesNetworkPairingAccountAndLocalPause() started.
+◇ Test routedRequestShowsOnlyTheWordsWhenTheSenderMatches() started.
+◇ Test ignoresTextWithoutTheHeaderIncludingAQuote() started.
+◇ Test threadReplyHidesAnUnnamedMachineId() started.
+◇ Test queuedRowsShowTheWords() started.
+◇ Test roundTripsTheUsersWordsUnchanged() started.
+◇ Test cannotBeBrokenByQuotesInTheAssistantsName() started.
+◇ Test listsWaitingDevices() started.
+◇ Test workerFollowUpShowsTheWords() started.
+◇ Test matchesByAlias() started.
+◇ Test threadReplyShowsTitleAndMachineName() started.
+◇ Test listsEveryReadyProvidersModelsAcrossProviders() started.
+◇ Test matchesAContextWindowVariantOfTheSameModel() started.
+◇ Test twoInstancesOfOneHarnessAreToldApart() started.
+◇ Test keepsTheAssistantsNoteOnOneBoundedLine() started.
+◇ Test aPickStartsFromThatModelsOwnOptions() started.
+◇ Test threadSummaryCarriesItsChoicesAndModel() started.
+◇ Test theSettingHidesSuggestionsItExcludes() started.
+◇ Test promptSuggestedSetsTheRun() started.
+◇ Test aFailedRequestReportsUnreachable() started.
+◇ Test visitSendsTheServerClockNotThePhones() started.
+◇ Test runUpdatedKeepsTheSuggestion() started.
+◇ Test settingsDecodePromptSuggestions() started.
+◇ Test onlyAChatAskedForStartsAMissingCoordinator() started.
+◇ Test noSuggestionWhileTheLatestRunWorks() started.
+◇ Test workersOnlyCopyFollowsItsCoordinatorAlongLaterMoves() started.
+◇ Test linkedProjectIsOneRowWithEveryMachinesThreads() started.
+◇ Test threadIsUnknownWhenTheMachineRunningItIsUnreachable() started.
+◇ Test opensByItselfUntilHidden() started.
+◇ Test executionMachineNameComesFromTheRosterOrTheServer() started.
+◇ Test unreachableMachineThreadsStayListedAsUnknown() started.
+◇ Test rowOpensTheNewestActiveCoordinatorNotTheFirstListedCopy() started.
+◇ Test rowShowsWhereTheThreadLivesAndRuns() started.
+◇ Test mapperRewritesUserRowsButNotTheStoredText() started.
+◇ Test connectDiscoveryKeepsLocalDisconnect(directlyPaired:) started.
+◇ Test nicknamesNameEveryMachineIncludingRosterOnlyOnes() started.
+◇ Test rowCarriesTheLinkedProjectsOtherMachinesWithOneMachinePaired() started.
+◇ Test handedOffCopyIsHiddenOnlyWhileItsContinuationIsListed() started.
+◇ Test notAPictureSaysSo() started.
+◇ Test linksReadTheMachinesOwnThreadList() started.
+◇ Test keepsTheThreadsOwnModelWhenItsProviderIsNotReady() started.
+◇ Test threadReplyParses() started.
+◇ Test aThreadMessageUploadsThenSendsThePendingId() started.
+◇ Test blankSuggestionIsNotOffered() started.
+◇ Test heicBecomesASmallUprightJpegWithoutLocation() started.
+◇ Test completedTurnPreflightSaysMoveWithoutRestart() started.
+◇ Test savedReplicaUsesDestinationAndPreservesLeaseRefusal() started.
+◇ Test uncertaintySurvivesJournalRecreation() started.
+◇ Test returnedDestinationWithoutSourceConfirmationIsNotSuccess() started.
+◇ Test preflightFailureNeverMoves() started.
+◇ Test fixtureContinuationExistsAndSourceCannotSend() started.
+◇ Test unreachableMoveRemainsInDoubtAndRefreshNeverRetries() started.
+◇ Test openingHandoffOnlyReadsSnapshot() started.
+◇ Test unlinkedAndOfflineMachinesExplainUnavailableChoices() started.
+◇ Test successfulMoveUsesExactContractAndReturnedThread() started.
+◇ Test fencedCopyBlocksComposerAndDispatch() started.
+◇ Test choosingOneOptionKeepsTheMachinesValuesForTheRest() started.
+◇ Test summaryReadsAsTheDesktopChip() started.
+◇ Test unsetOptionsFallBackToTheDefaults() started.
+◇ Test choosingAnOptionKeepsTheOthers() started.
+◇ Test decodesTheModelsOptionsAndSkipsUnknownKinds() started.
+◇ Test targetNamesTheMachineThatRefuses() started.
+◇ Test targetNeedsAnOperablePairingWithAideOn() started.
+◇ Test targetSkipsAMachineWhoseOwnSettingIsOff() started.
+◇ Test coldStartUsesTheSavedSettingThenKeepsThePreviousAnswer() started.
+◇ Test anyMachineWithAideOnShowsIt() started.
+◇ Test withoutAnActiveCoordinatorTheRowOpensAReachableMachine() started.
+◇ Test targetPrefersTheLowestIdWhenItHasAideOn() started.
+◇ Test aChangeOnOneMachineLeavesTheOthersRowsAlone() started.
+◇ Test agentNameDropsTheToolSuffix() started.
+◇ Test accessWaitWithoutSummaryUsesTheGenericSubtitle() started.
+◇ Test accessWaitWithSummaryNamesTheKind() started.
+◇ Test anApprovalIsNotAnAccessWait() started.
+◇ Test snapshotIsCurrentButResumedEventsWaitForTheMarker() started.
+◇ Test completeBoundedSnapshotAppliesItemsBelowItsWatermark() started.
+◇ Test eventsBeforeTheSnapshotAreIgnored() started.
+◇ Test syncActorStartsOverForAnotherThread() started.
+◇ Test knownUnreachedMemberAppearsOnceUntilItsSnapshotLoads() started.
+◇ Test visitDoesNotBumpUpdatedAt() started.
+◇ Test oldSequencesAreIgnored() started.
+◇ Test unknownEventAdvancesTheSequence() started.
+◇ Test otherThreadsEventsAreIgnored() started.
+◇ Test eventsFromTheFixtureApplyInOrder() started.
+◇ Test newItemIsOrderedByOrdinal() started.
+◇ Test snapshotReplacesState() started.
+◇ Test boundedSnapshotDropsItemsOlderThanItsWindow() started.
+◇ Test subagentErrorAndNotices() started.
+◇ Test attachmentURLUsesTheSocketRouteEvenWhenPublishedStatusLags() started.
+◇ Test tools() started.
+◇ Test approvalWithoutPromptGetsOne() started.
+◇ Test messagesAndReasoning() started.
+◇ Test aFailedUploadSendsNothing() started.
+◇ Test requestsFollowTheItemWithoutRuntimeRequests() started.
+◇ Test unknownItemsAreSkipped() started.
+◇ Test severalFileChanges() started.
+◇ Test composerStateFromTheProjection() started.
+◇ Test settledThoughtCarriesItsDuration() started.
+◇ Test plans() started.
+◇ Test queuedMessagesFollowTheTimelineInQueueOrder() started.
+◇ Test rowsFollowVisibleOrder() started.
+◇ Test commandOutputAndExitCode() started.
+◇ Test technicalToolNamesAndFailures() started.
+◇ Test aSubagentRunsWhileItsItemIsInFlight() started.
+◇ Test aCoordinatorMessageCarriesThePendingId() started.
+◇ Test listsTheDevicesOfOneThread() started.
+◇ Test encodesAccessAsTheStreamTransportReadsIt() started.
+◇ Test saysWhenDeviceSupportIsOff() started.
+◇ Test groupsSessionsByHostAndDevice() started.
+◇ Test selectsByKeyAndFallsBackToTheFirst() started.
+◇ Test activityRunStatusCountsAsWorking() started.
+◇ Test suggestionForAnUnknownRunIsIgnored() started.
+◇ Test idleByDefault() started.
+◇ Test aLastMessageAskNeedsAReplyAndAWaitDoesNot() started.
+◇ Test previewFollowsActivity() started.
+◇ Test countsAreSaidOneWay() started.
+◇ Test unreadWhenTheLatestRunFinishedAfterTheVisit() started.
+◇ Test onlyAnExplicitDependencyIsAWait() started.
+◇ Test workingStatuses(_:) started.
+◇ Test pendingRequestNeedsYou() started.
+◇ Test failedStatus() started.
+◇ Test settledOverrideWinsOverSettledAt() started.
+◇ Test summaryCarriesTheDerivedFlags() started.
+◇ Test bareLinkFindsAWorkerOnAnotherMachine() started.
+◇ Test anArchivedThreadOnAHealthyMachineOutranksAMachineStillLoading() started.
+◇ Test accessRowCopyUsesThePort() started.
+◇ Test firstLookupWaitsForAnArchiveWhenTheBareOriginIsUnloaded() started.
+◇ Test aLabelTitleIsTheLastResort() started.
+◇ Test namedMachineOpensThere() started.
+◇ Test aSlashTitleNeverFallsBackToItsLastSegment() started.
+◇ Test offlineCoordinatorStaysTheRowsMachine() started.
+◇ Test rolledBackRunHidesItsItems() started.
+◇ Test everyFixtureItemMaps() started.
+◇ Test aBareLinkWaitsForEveryMachine() started.
+◇ Test aUniqueTitleOpens() started.
+◇ Test anExactRemoteTombstoneOutranksALocalTitle() started.
+◇ Test anArchivedExactIdOutranksALiveTitleInAppModel() started.
+◇ Test theIdAsWrittenStillMatches() started.
+◇ Test aMachineThatHasNotAnsweredOpensTheChatInstead() started.
+◇ Test aTitleWithASlashIsNotAMachine() started.
+◇ Test bareLinkOpensAWorkerTheDrawerHides() started.
+◇ Test buildsHubAccessOnTheRouteOrigin() started.
+◇ Test theSourcesAreRead() started.
+◇ Test noSourceFileHoldsARetiredString() started.
+◇ Test clientAheadSurvivesMarkedEnrichmentThenResetsOnAuthoritative() started.
+◇ Test dropsPriorIdentityAfterWorkspaceRootMove() started.
+◇ Test takesIdentityFromLowerEnrichmentWithoutRevertingThreads() started.
+◇ Test keepsThreadListWhenUpdateChangesNothing() started.
+◇ Test unrelatedUnresolvedRootsRetainIdentity() started.
+◇ Test removesThread() started.
+◇ Test lowerEnrichmentCannotResurrectEmptyState() started.
+◇ Test aTitleTwoThreadsShareDoesNot() started.
+◇ Test aSelectTakesTheMachinesCurrentValue() started.
+◇ Test requestsResolveFromRuntimeRequests() started.
+◇ Test namedMachineIsNeverLeft() started.
+◇ Test appliesProjectUpdatesAndRemovals() started.
+◇ Test ignoresStaleProjectUpdates() started.
+◇ Test updatesThreadInPlaceWithoutMovingSiblings() started.
+◇ Test clearsIdentityForSeveralResolvedRoots() started.
+◇ Test mergesFullSnapshotKeepingKnownIdentity() started.
+◇ Test everyRetiredStringIsLongEnoughToMeanOneThing() started.
+◇ Test authoritativeLowerSequenceResetReplacesClientAheadState() started.
+◇ Test aThreadsOwnSubagentIsNot() started.
+◇ Test higherSequenceCompactEnrichmentIsMetadataOnly() started.
+◇ Test archivedThreadsOpenAfterTheSecondRead() started.
+◇ Test aCoordinatorsWorkerIsListed() started.
+◇ Test deniedReadDoesNotBecomeUnbound() started.
+◇ Test readsActualProjectAndThreadWithoutMutation() started.
+◇ Test threadLinksKeepExplicitMachineIdentityAndAllowEncodedIDs() started.
+◇ Test aConnectionInsideTheGraceNeverShowsOffline() started.
+◇ Test linkedUnreadableLedgerIsNotAnEmptyPlan() started.
+◇ Test graceExpiryPublishesWithoutAnotherEvent() started.
+◇ Test ledgerAndProviderChecklistRemainDistinct() started.
+◇ Test resolvedNullClearsIdentityOnlyForMarkedRoot() started.
+◇ Test aLaterDisconnectStillShowsOffline() started.
+◇ Test leavesUnknownEventsUnchanged() started.
+◇ Test keepsLiveIdentityAgainstUnmarkedLowerEnrichment() started.
+◇ Test launchReadsConnectingUntilTheGracePasses() started.
+◇ Test aFailedAttemptShowsOfflineAtOnce() started.
+◇ Test deletedAndUnpairedSaySo() started.
+◇ Test aProjectChatOpenAtLaunchSaysOfflineWhenTheGraceRunsOut() started.
+◇ Test aRelayBlipKeepsTheCodeButASignOutOrRemovalDropsIt() started.
+◇ Test aLinkedProjectIsNotUnreachableInsideTheGraceAfterReturning() started.
+◇ Test wideStartsAtTheSidebarBreakpoint() started.
+◇ Test aCoordinatorsAdvisorIsNot() started.
+◇ Test storedPatternsMatchTheirLiterals(_:) started.
+➜ Test timesABuildOverTwoThousandThreads() skipped.
+◇ Test everyPhoneWidthGetsOneClass() started.
+◇ Test anOfflinePeersLastSeenRebuildsTheRowsThatShowIt() started.
+◇ Test reusesAMachinesRowsUntilItsInputsChange() started.
+◇ Test eachThreadsReportIsReadAtMostTwicePerBuild() started.
+◇ Test anOnlinePeersHeartbeatLeavesTheOthersRowsAlone() started.
+◇ Test withoutABindingNoCopyCoordinates() started.
+◇ Test theActiveCopyWithTheHighestEpochOpensWhateverIsListedFirst() started.
+◇ Test aCopyTakenOverFromIsSupersededEvenWhileStillActive() started.
+◇ Test rearmStatusMirrorsTheDesktopWording() started.
+◇ Test aCopyAnOldPeerClaimsToHaveTakenOverFromKeepsItsOwnRow() started.
+◇ Test aMachineNeverSeenStartsTheClockWhenFirstFoundGone() started.
+◇ Test disarmSendsAnExplicitNullStandby() started.
+◇ Test keepsArchiveDeltasOutOfTheShell() started.
+◇ Test anActiveCopyBeatsAHandoffInProgress() started.
+◇ Test syncStatusDecodesRearmRunAndToleratesOlderServers() started.
+◇ Test settingsOfAnUnreachableCopyOpenAReachableCopyThatCanTakeOver() started.
+◇ Test switchedOffPromptListsEachMachineOnceAndAsksOnce() started.
+◇ Test takeoverGoesAboveTheHighestEpochAndNamesThePredecessor() started.
+◇ Test aSameEpochSuccessorIsContested() started.
+◇ Test unreachableLabelNamesTheMachineAndLastSync() started.
+◇ Test theProjectRowOpensTheNewestOfSeveralActiveCoordinators() started.
+◇ Test rowsListEveryMachineAsAnEqualWithNoTakeover() started.
+◇ Test switchedOffPromptReadsForOneOrSeveral() started.
+◇ Test personsOwnRegardingLineIsLeftAlone() started.
+◇ Test coordinatorReadUsesExistingThreadWithoutStartingOne() started.
+◇ Test standbyShowsTheArmedMachineAndWait() started.
+◇ Test turningAMachineBackOnReadsConnecting() started.
+◇ Test aPhoneWaitingForItsCodeNeverFlashesConnecting() started.
+◇ Test bindingDecodesStandbyAndTakeoverFields() started.
+◇ Test settingsOpenTheOpenedCopyWhileItsMachineAnswers() started.
+◇ Test aTurnWaitingOnAnApprovalStaysOpen() started.
+◇ Test openingAFoldShowsTheStepsUnderIt() started.
+◇ Test foldedStepsShowsAFailureOnItsOwnOnlyWhileItIsTheLatestRow() started.
+◇ Test foldedStepsKeepsNotesAndFoldsFailuresTheTurnMovedPast() started.
+◇ Test stepsBeforeAnyMessageOpenedWhileRunningAreClosedOnceSettled() started.
+◇ Test foldedStepsFoldsTheRunningTurnsStepsIntoOneLiveRow() started.
+◇ Test earlierTurnsFoldWhileTheLastOneRuns() started.
+◇ Test aJustSentMessageFoldsTheEarlierTurn() started.
+◇ Test storedLevelReadsThisDevicesChoice() started.
+◇ Test foldedStepsFoldsAFinishedTurnBehindOneRow() started.
+◇ Test aDroppedConnectionReadsConnectingWhileItReconnects() started.
+◇ Test anAgentStillAtWorkStaysVisibleAtEveryLevel() started.
+◇ Test aTranscriptCachedMidRunShowsAsSettled() started.
+◇ Test returningToTheFrontStartsTheGraceAgain() started.
+◇ Test aFoldOpenedWhileRunningIsClosedOnceTheTurnSettles() started.
+◇ Test settingsCarryColorsAndSkipUnknownOnes() started.
+◇ Test refusedDeviceStateSaysWhyAndBlocksTheViewer() started.
+◇ Test everythingShowsEveryRow() started.
+◇ Test theNewestChosenColorWinsInAnyOrder() started.
+◇ Test colorsMatchTheDesktopsAssignment() started.
+◇ Test nicknamesFollowTheWebRules() started.
+◇ Test nicknameWinsThenShortName() started.
+◇ Test followsDeviceStateAndMintsHubAccessOnTheRoute() started.
+◇ Test attentionMatchesTheSeparateRules() started.
+◇ Test lastSyncedIsTheNewestReplicaPassWithTheCoordinator() started.
+◇ Test rowsCarryTheColorOfEachMachineTheyName() started.
+◇ Test configStreamCarriesSettingsUpdates() started.
+◇ Test mergingByMachineFirstGivesTheSameAnswer() started.
+◇ Test mergeNeverDropsAChosenColor() started.
+◇ Test unknownLabelNamesTheMissingMachineOnlyWhenNeeded() started.
+◇ Test automaticTakeoverSaysWhoTookOver() started.
+◇ Test normalizes(typed:expected:) started.
+◇ Test aRemovalRefusalAfterAPlainSessionEndStillCounts() started.
+◇ Test everyCaseHolds() started.
+◇ Test sessionEndedForAnotherReasonIsPlainlySignedOut() started.
+◇ Test removingThisPhoneSignsItOutWithoutUnregistering() started.
+◇ Test aRejectedSessionShowsSignedOutEverywhere() started.
+◇ Test removingAnotherPhoneKeepsThisOneSignedIn() started.
+◇ Test signingOutHereWhileRunningNeverAsksOrSaysRemoved() started.
+◇ Test refusedTokenExchangeSignsOutFromTheStatusCheck() started.
+◇ Test takeoverWaitsTenMinutesFromWhenTheMachineWasLastSeen() started.
+◇ Test signingOutHereNeverAsks() started.
+◇ Test clerkSigningOutWhileRunningForAnotherReasonIsPlainlySignedOut() started.
+◇ Test resultsOnlyShowsTheLatestReplyAndOneLiveRowWhileRunning() started.
+◇ Test unreachableRelayLeavesItSignedOutAndAsksNextTime() started.
+◇ Test refusedConnectSignsOutAndSaysWhy() started.
+◇ Test sessionEndedElsewhereAsksTheRelayAndSaysTheRemovalWithTheKeyAlone() started.
+◇ Test theRemovedNoticeOutlivesARelaunchAndAFreshSignInClearsIt() started.
+◇ Test turnsWithoutStepsNeverFold() started.
+◇ Test signingOutDuringARefusalCheckStaysAPlainSignOut() started.
+◇ Test aStaleRefusalDoesNotEndANewerSignIn() started.
+◇ Test stepsBeforeAnyMessageFoldToo() started.
+◇ Test refusedRegistrationSignsOut() started.
+◇ Test aRemovalRefusalAfterClerkDroppedTheSessionStillCountsOnce() started.
+◇ Test clerkSigningOutWhileRunningAsksOnceWhenTheAppReturns() started.
+◇ Test tokenExchangeCarriesThisPhonesDeviceId() started.
+◇ Test registersForNotificationsAfterSignInAndRemovesOnSignOut() started.
+◇ Test failedDeletionKeepsTheAccountSignedIn() started.
+◇ Test aBuildWithoutTheEntitlementOffersGoogleOnly() started.
+◇ Test settingsCarryNicknamesAndSkipBadEntries() started.
+◇ Test thePhoneLineCarriesTheShortIDOfItsKey() started.
+◇ Test buildWithoutPushEntitlementRegistersWithoutAToken() started.
+◇ Test signedOutPhoneShowsSignInAndDialsNothing() started.
+◇ Test aRefusalClerkDoesNotConfirmKeepsThePhoneSignedIn() started.
+◇ Test signedInPhoneListsAndConnectsToTheAccountsMac() started.
+◇ Test signOutKeepsADirectPairing() started.
+◇ Test unnamedToolsReadFromTheirOwnName() started.
+◇ Test theMachinesAideSettingIsSavedForTheNextLaunch() started.
+◇ Test coldStartKeepsTheSavedAideSettingUntilTheMachineAnswers() started.
+◇ Test phonesListThisPhoneFirstByItsDeviceId() started.
+◇ Test aComputerRefusedForAKeptSessionRetriesWithoutLooping() started.
+◇ Test aReconnectOrColdStartKeepsTheColorAColorlessRenameLeft() started.
+◇ Test registersWithoutAPushTokenAndAgainWhenOneArrives() started.
+◇ Test aLateConfigReplyNeverReplacesNewerMachineNames() started.
+◇ Test removingAMachineDismissesIt() started.
+◇ Test machineOffMidSessionThenBackLeavesNoDuplicates() started.
+◇ Test neverRelinksAMachineThePersonRemoved() started.
+◇ Test unreachableMachineKeepsItsSavedThreadsAsUnknown() started.
+◇ Test machineNamesKeepTheNewestInAnyDeliveryOrder() started.
+◇ Test mergeKeepsTheNewestRenameAndBreaksTiesByName() started.
+◇ Test onlyAHomeHubsRosterAddsHomeMachines() started.
+◇ Test anInstallFromBeforeHomeMachinesStartsFromTheMachinePairedByHand() started.
+◇ Test theMachineServingTheRosterIsHomeAndListsTheProjects() started.
+◇ Test linksTheRestOfTheFleetThroughOneMachine() started.
+◇ Test sessionEndingWhileRunningAsksOnRefresh() started.
+◇ Test signOutRemovesConnectOnlyMacs() started.
+◇ Test offlineMacIsListedAsOfflineNotAsAnError() started.
+◇ Test notFoundWithAnUnknownListDoesNotClaimExpiry() started.
+◇ Test notFoundWithADeviceStillListedIsAWrongCode() started.
+◇ Test approvedNamesTheDevice() started.
+◇ Test unlabelledSecretStillReads() started.
+◇ Test answeredSecretSaysHowInPlainWords() started.
+◇ Test withTheRunnerOfflineThePhoneTalksToTheFirstOnlineSeat() started.
+◇ Test linkedSeatsAreOneRowNamedByTheLink() started.
+◇ Test anOfflineSeatShowsOneQuietLineInsteadOfItsChats() started.
+◇ Test theLinkedPercyListsEverySeatsChatsNewestFirstWithItsMachine() started.
+◇ Test wordingSaysWhatAChatDoes() started.
+◇ Test theLinkedRowSumsItsSeatsCounts() started.
+◇ Test firstPairedByHandSkipsLearnedAndConnectOnlyMachines() started.
+◇ Test withEverySeatOfflineTheRowStaysAndNothingIsSetUp() started.
+◇ Test aLinkedSeatWhoseMachineNeverSentItsProjectsIsNamedAsAway() started.
+◇ Test theModelResolvesEachChatByTheThreadItShows() started.
+◇ Test aSeatSavedBeforeItJoinedBelongsToTheLinkWhileItsMachineIsAway() started.
+◇ Test choosingUnderEveryThreadSetsTheDefaultAndTheThreadFollows() started.
+◇ Test aThreadFollowsThePhoneDefaultUntilItHasItsOwn() started.
+◇ Test atMostThreeHundredThreadsAreRememberedOldestDroppedFirst() started.
+◇ Test theStoreSurvivesARelaunchAndSkipsUnknownLevels() started.
+◇ Test aThreadKeepsItsOwnLevelKeyedByMachineAndThread() started.
+◇ Test aLargeFamilyLeadsWithAFewAndKeepsTheRestUnderProviders() started.
+◇ Test switchingToEveryThreadDropsTheOwnLevelAndThisThreadPinsTheShownOne() started.
+◇ Test capabilityWordsFilterInsteadOfMatchingText() started.
+◇ Test editDistanceCountsATranspositionOnce() started.
+◇ Test highlightsCoverEveryMatchedPart() started.
+◇ Test recentPicksSkipTheFamilyAndUnknownModels() started.
+◇ Test thePickedModelsFamilyComesFirstThenItsProvider() started.
+◇ Test anotherMakersModelOfTheSameNameIsAnotherFamily() started.
+◇ Test coldStartKeepsTheSavedMachineNameAndColor() started.
+◇ Test aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test oddNamesNeverCrashAndAVersionWithATrailingZeroIsTheSameRelease() started.
+◇ Test aModelsFamilyIgnoresVendorVersionAndVariantWords() started.
+◇ Test familyHoldsAcrossHowProvidersNameAModel() started.
+◇ Test aFamilySpansProvidersNewestFirst() started.
+◇ Test unlistedRowsNameWhatSendUsesAndWhatDroppingThePickGoesBackTo() started.
+◇ Test searchFindsNamesSlugsProvidersAndVendors() started.
+◇ Test aTypoInTheStartOfANameStillFindsIt() started.
+◇ Test aModelAloneInItsFamilyIsJustTheCurrentModel() started.
+◇ Test aProjectsOwnStyleWinsOverTheMachines() started.
+◇ Test thePatchSetsOnlyThisProjectsStyle() started.
+◇ Test anUnknownValueShowsNothing() started.
+◇ Test theLiveEngineSendsAPerKeyChangeAndShowsTheSavedValue() started.
+◇ Test theLiveEngineRefusesAPhoneWithoutPermissionToOperate() started.
+◇ Test theLiveEngineRefusesAServerWithoutPerKeyChanges() started.
+◇ Test aChatFollowsTheProjectItBelongsTo() started.
+◇ Test pinMatchingFollowsTheWebKeys() started.
+◇ Test ranksMatchPinnedMembers() started.
+◇ Test theValueIsReadOnlyWithoutTheCapabilityOrPermission() started.
+◇ Test secondRegistrationOfALinkedFolderDoesNotPullInTheRepository() started.
+◇ Test sameRepositoryOnSeveralMachinesIsOneRow() started.
+◇ Test aReadOnlyRunnerYieldsToAnOnlineWritableSeat() started.
+◇ Test recentKeepsThirtyByStableActivityRatherThanPinnedOrStreamTime() started.
+◇ Test repositoryOriginDecodes() started.
+◇ Test machinesGoByTheNicknamesInTheirSettings() started.
+◇ Test withNoLinkedSeatsEveryMachineKeepsItsRowAsBefore() started.
+◇ Test projectsFollowTheDesktopsSavedOrder() started.
+◇ Test anArchivedSeatLeavesTheRowToTheLiveOnes() started.
+◇ Test aCachedOfflineSeatHasOnlyOnePlaceInTheDrawer() started.
+◇ Test thePhoneTalksToTheRoutineRunnerWhileItIsOnline() started.
+◇ Test machinesWithoutAShellContributeNothing() started.
+◇ Test aDepartedSeatCannotClaimTheLinkedConversation() started.
+◇ Test aLinkedProjectIsPlacedByItsLogicalKeyOnly() started.
+◇ Test activeAideBeatsAnArchivedOneOnALowerEnvironment() started.
+◇ Test aLinkedSeatOnAMachineTheDesktopDoesNotListJoinsTheRow() started.
+◇ Test archiveStateUsesEveryRealMemberIncludingCachedCopies() started.
+◇ Test anOpenChatStaysOnItsSeatWhileThatMachineIsReachable() started.
+◇ Test anAssistantThatDidNotJoinKeepsItsRowAndSaysSo() started.
+◇ Test projectCountsWorkAndUnread() started.
+◇ Test duplicatesFixtureListsEachProjectOnce() started.
+◇ Test archivedCopyNeverLeadsALiveRow() started.
+◇ Test checkCopiesOfARepositoryStayUnderAutomated() started.
+◇ Test mergedRowIsNamedAsOnDesktop() started.
+◇ Test subfolderKeysUseTheOriginKeyToo() started.
+◇ Test aideComesFromTheLowestEnvironmentId() started.
+◇ Test duplicatesFixtureMergesThreadsOfBothCopies() started.
+◇ Test linkedCopyStaysLinkedBesideAnUnlinkedCopy() started.
+◇ Test foldersOfOneRepositoryShareARowAsOnDesktop() started.
+◇ Test normalizesPaths() started.
+◇ Test differentRepositoriesWithOneNameStaySeparate() started.
+◇ Test withNoRunnerThePhoneTalksToTheFirstOnlineSeatByEnvironmentId() started.
+◇ Test searchPutsThePickedModelsProviderFirstAmongEquals() started.
+◇ Test aideOnAMachineTheDesktopDoesNotListIsStillFound() started.
+◇ Test otherMachinesOwnProjectsStayOutAsOnTheDesktop() started.
+◇ Test sameFolderTwiceOnOneMachineIsOneRow() started.
+◇ Test theFirstHomeMachinesOrderWins() started.
+◇ Test aTypoFallsBackToLabelledClosestMatches() started.
+◇ Test everyListedMachinesPercyIsASeat() started.
+◇ Test aMergedProjectTakesItsPlaceFromAnyMember() started.
+◇ Test checkProjectsAreAutomatedAndUserProjectsAreNot() started.
+◇ Test forkStaysApartFromTheRepositoryItForked() started.
+◇ Test aideTurnedOffHidesAideAndItsChats() started.
+◇ Test listsOnlyTopLevelThreads() started.
+◇ Test pinsComeFromTheSameOrderAsThePlaces() started.
+◇ Test scratchProjectIsNotARowButItsChatsAreRecent() started.
+◇ Test offlineLinkedCopyStillLeadsOverAnUnlinkedOne() started.
+◇ Test unknownTargetsAreRefused() started.
+◇ Test aChatThePhoneStoppedOfferingIsDroppedAndTheWatchIsTold() started.
+◇ Test aRequestTooLongToReadOnTheWatchIsAnsweredOnTheIPhone() started.
+◇ Test theUtteranceIdBecomesTheMachinesCommandAndMessageIds() started.
+◇ Test anApprovalIsShownAndAnswered() started.
+◇ Test pendingSecretPointsToTheComputer() started.
+◇ Test aCommandWithListedChoicesIsAnsweredOnTheWatch() started.
+◇ Test emptyPhoneSaysToAddAComputer() started.
+◇ Test aRequestWithNoKnownChoiceIsAnsweredOnTheIPhone() started.
+◇ Test theSameUtteranceDeliveredTwiceRunsOnce() started.
+◇ Test aCardWithNoChoicesOnTheWatchCannotBeAnsweredFromIt() started.
+◇ Test sayingSomethingBringsAReply() started.
+◇ Test aRecordingGoesToTheRecognizerWithThePersonsOwnNames() started.
+◇ Test snapshotListsCoordinatorsAndThreads() started.
+◇ Test aFormOnlyAPersonFillsCannotBeDeclinedFromTheWatch() started.
+◇ Test payloadsStaySmall() started.
+◇ Test emptyWordsAreRefused() started.
+◇ Test pinnedProjectsComeFirst() started.
+◇ Test usesTheStoredThread() started.
+◇ Test rowLeadsWithALinkedCopyOverANewerUnlinkedOne() started.
+◇ Test fallsBackToTheDefaultIdAndAsksForAStart() started.
+◇ Test notFoundWithNothingLeftIsExpired() started.
+◇ Test withinTheLimitNoNotice() started.
+◇ Test catalogNamesAndCrossVendorModel() started.
+◇ Test registryMarksRequireOfficialIdentity() started.
+◇ Test aCarriedCeilingAppliesWithNoRulesHere() started.
+◇ Test uncataloguedAndCustomIdsRemainVisible() started.
+◇ Test readsAnUncataloguedModelAsTheDesktopDoes() started.
+◇ Test namesTheHarnessAndDropsTheRepeatedMaker() started.
+◇ Test olderOrNewerValuesDoNotBreakTheThread() started.
+◇ Test decodesWhereAThreadRuns() started.
+◇ Test accessRequestAnswerGoesToTheItemsThread() started.
+◇ Test accessRequestKeepsItsTurnOpenUntilAnswered() started.
+◇ Test accessCardCountsTheRequestsWaiting() started.
+◇ Test theFixtureHoldsNoCodeAndShowsEachState() started.
+◇ Test ownCodeAndPausedSpeakPlainly() started.
+◇ Test inheritedAccessRequestWaitsInTheOriginalThread() started.
+◇ Test accessRequestMapsTheFixtureItem() started.
+◇ Test authoritativeCurrentSelectionWins() started.
+◇ Test closingStopsFollowingTheChat() started.
+◇ Test aboveTheLimitOffersTheWayDown() started.
+◇ Test aPhoneWaitingForItsCodeSaysWhereToTypeIt() started.
+◇ Test fullAccessAsACeilingLimitsNothing() started.
+◇ Test aHoldSaysWhyAndOffersNoSwitch() started.
+◇ Test aCeilingNarrowsThePicker() started.
+◇ Test aHoldNamesNoLimits() started.
+◇ Test everyWaitingMachineGetsARowUntilItLetsThePhoneIn() started.
+◇ Test authoritativeNullRetainsIdentityThenEnrichmentClearsIt() started.
+◇ Test noRulesNoNotice() started.
+◇ Test theStricterOfOwnAndCarriedWins() started.
+◇ Test thePhoneLineMatchesTheMachinesList() started.
+◇ Test aRefusalReadsAsRulesNotAnExpiredPairing() started.
+◇ Test rowsListOnlyWhatTheRulesLimit() started.
+◇ Test anUnknownModeFromANewerServerLocksNothingHere() started.
+◇ Test keepsPriorIdentityWhenDeltaHasNone() started.
+◇ Test theApprovalWaitSaysOneThingEverywhere() started.
+◇ Test accessRequestOutcomesMap() started.
+◇ Test accessRequestCardOutcomeText() started.
+◇ Test accessRequestCardPicksAGlyphPerKind() started.
+◇ Test wordsSaidAgainAfterALostAnswerRunOnceOnTheMachine() started.
+◇ Test linkedProjectIsAutomatedOnlyWhenEveryCopyIs() started.
+◇ Test percyTurnedOffHidesTheLinkedRowToo() started.
+◇ Test machinesALinkedProjectNamesAreListedLikeTheDesktopCatalog() started.
+◇ Test aHandoffToAnUnlistedWorkerKeepsTheSourceCopyListed() started.
+◇ Test case passing 1 argument directlyPaired → false to connectDiscoveryKeepsLocalDisconnect(directlyPaired:) started.
+◇ Test case passing 1 argument directlyPaired → true to connectDiscoveryKeepsLocalDisconnect(directlyPaired:) started.
+◇ Test case passing 1 argument status → ThreadStatus(rawValue: "preparing") to workingStatuses(_:) started.
+◇ Test case passing 1 argument status → ThreadStatus(rawValue: "queued") to workingStatuses(_:) started.
+◇ Test case passing 1 argument status → ThreadStatus(rawValue: "starting") to workingStatuses(_:) started.
+◇ Test case passing 1 argument status → ThreadStatus(rawValue: "running") to workingStatuses(_:) started.
+◇ Test case passing 1 argument status → ThreadStatus(rawValue: "waiting") to workingStatuses(_:) started.
+◇ Test case passing 1 argument text → "```
+Waiting for CI
+```" to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Done.
+```
+log
+```
+Waiting for CI." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "```a``` Waiting for review ```b```" to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for CI.
+ 	
+Pick a logo." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Pick a logo.
+
+Waiting for CI." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for CI.
+
+" to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "
+
+" to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for your approval." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for Anton." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Blocked by a missing license." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for sign-in." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for signin." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for credentials." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "> Waiting for CI." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for CI?" to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "**Waiting for** _CI_." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "`Waiting on` the build." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Blockers: waiting on CI." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Blocked: now waiting for the tests." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Merged. Blocked on the reviewer." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Shipped! Wait for the build." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Ready, waiting for CI." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Blocked by review." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "BLOCKED ON CHECKS" to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "waiting for" to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for checks to pass." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for builds." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for the test run." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for testing." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for CIs." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for a fresh review." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for the reviewer." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for reviews." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for reviewing." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for PRs." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for the pull request." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for a pull requests sweep." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for the merge." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for merges." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for #123 to be merged." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for #12." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for my workers." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for the agent." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for subagents." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for agentic things." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Waiting for the deploy." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "" to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 1 argument text → "Pick a logo." to storedPatternsMatchTheirLiterals(_:) started.
+◇ Test case passing 2 arguments typed → "abc234", expected → "ABC234" to normalizes(typed:expected:) started.
+◇ Test case passing 2 arguments typed → "ab-c2 34", expected → "ABC234" to normalizes(typed:expected:) started.
+◇ Test case passing 2 arguments typed → "  a b c 2 3 4 5 6", expected → "ABC234" to normalizes(typed:expected:) started.
+◇ Test case passing 2 arguments typed → "ab!c", expected → "ABC" to normalizes(typed:expected:) started.
+◇ Test case passing 2 arguments typed → "é1", expected → "1" to normalizes(typed:expected:) started.
+◇ Test case passing 2 arguments typed → "", expected → "" to normalizes(typed:expected:) started.
+◇ Test case passing 2 arguments error → .http(status: 403, code: nil), listing → .unavailable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .http(status: 404, code: nil), listing → .unavailable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .invalidResponse("bad"), listing → .unavailable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .needsRepair, listing → .unavailable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .awaitingApproval(code: "", message: "waiting"), listing → .waitingHere to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .connect(SWCTransport.ConnectError.signedOut), listing → .unavailable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .connect(SWCTransport.ConnectError.relay(status: 403, code: Optional("environment_connect_not_authorized"), reason: nil)), listing → .unavailable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .connect(SWCTransport.ConnectError.unreachable("down")), listing → .unreachable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .connect(SWCTransport.ConnectError.relay(status: 502, code: nil, reason: nil)), listing → .unreachable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .connect(SWCTransport.ConnectError.relay(status: 429, code: nil, reason: nil)), listing → .unreachable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .teamRules(message: "off"), listing → .unavailable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .unreachable("down"), listing → .unreachable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .timedOut, listing → .unreachable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .closed, listing → .unreachable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .http(status: 503, code: nil), listing → .unreachable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+◇ Test case passing 2 arguments error → .http(status: 429, code: nil), listing → .unreachable to aFailedRequestOnlyChangesTheCard(error:listing:) started.
+✔ Test onlyANewMachineOrThirtyDaysOpenItAgain() passed after 0.471 seconds.
+✔ Test hidingAgainNeverStretchesAnEarlierMachinesThirtyDays() passed after 0.471 seconds.
+✔ Test ignoresDeltasBeforeTheFirstSnapshot() passed after 0.471 seconds.
+✔ Test titleNamesOneMachineOrCountsSeveral() passed after 0.471 seconds.
+✔ Test routedRequestShowsOnlyTheWordsWhenTheSenderMatches() passed after 0.471 seconds.
+✔ Test roundTripsTheUsersWordsUnchanged() passed after 0.471 seconds.
+✔ Test threadReplyHidesAnUnnamedMachineId() passed after 0.471 seconds.
+✔ Test cannotBeBrokenByQuotesInTheAssistantsName() passed after 0.471 seconds.
+✔ Test ignoresTextWithoutTheHeaderIncludingAQuote() passed after 0.471 seconds.
+✔ Test workerFollowUpShowsTheWords() passed after 0.473 seconds.
+✔ Test keepsTheAssistantsNoteOnOneBoundedLine() passed after 0.473 seconds.
+✔ Test matchesByAlias() passed after 0.473 seconds.
+✔ Test twoInstancesOfOneHarnessAreToldApart() passed after 0.473 seconds.
+✔ Test aPickStartsFromThatModelsOwnOptions() passed after 0.473 seconds.
+✔ Test matchesAContextWindowVariantOfTheSameModel() passed after 0.473 seconds.
+✔ Test settingsDecodePromptSuggestions() passed after 0.473 seconds.
+✔ Test threadReplyShowsTitleAndMachineName() passed after 0.474 seconds.
+✔ Test listsEveryReadyProvidersModelsAcrossProviders() passed after 0.474 seconds.
+✔ Test appliesSnapshotDeltasAndMarker() passed after 0.475 seconds.
+✔ Test workersOnlyCopyFollowsItsCoordinatorAlongLaterMoves() passed after 0.475 seconds.
+✔ Test opensByItselfUntilHidden() passed after 0.475 seconds.
+✔ Test threadSummaryCarriesItsChoicesAndModel() passed after 0.475 seconds.
+✔ Test queuedRowsShowTheWords() passed after 0.476 seconds.
+✔ Test unreachableMachineThreadsStayListedAsUnknown() passed after 0.477 seconds.
+✔ Test threadIsUnknownWhenTheMachineRunningItIsUnreachable() passed after 0.478 seconds.
+✔ Test mapperRewritesUserRowsButNotTheStoredText() passed after 0.477 seconds.
+✔ Test executionMachineNameComesFromTheRosterOrTheServer() passed after 0.478 seconds.
+✔ Test rowCarriesTheLinkedProjectsOtherMachinesWithOneMachinePaired() passed after 0.478 seconds.
+✔ Test syncActorDecodesChunkValues() passed after 0.479 seconds.
+✔ Test keepsTheThreadsOwnModelWhenItsProviderIsNotReady() passed after 0.478 seconds.
+✔ Test threadReplyParses() passed after 0.478 seconds.
+✔ Test nicknamesNameEveryMachineIncludingRosterOnlyOnes() passed after 0.479 seconds.
+✔ Test summaryReadsAsTheDesktopChip() passed after 0.478 seconds.
+✔ Test choosingOneOptionKeepsTheMachinesValuesForTheRest() passed after 0.478 seconds.
+✔ Test unsetOptionsFallBackToTheDefaults() passed after 0.478 seconds.
+✔ Test choosingAnOptionKeepsTheOthers() passed after 0.478 seconds.
+✔ Test decodesTheModelsOptionsAndSkipsUnknownKinds() passed after 0.478 seconds.
+✔ Test targetNamesTheMachineThatRefuses() passed after 0.478 seconds.
+✔ Test targetNeedsAnOperablePairingWithAideOn() passed after 0.478 seconds.
+✔ Test targetSkipsAMachineWhoseOwnSettingIsOff() passed after 0.478 seconds.
+✔ Test coldStartUsesTheSavedSettingThenKeepsThePreviousAnswer() passed after 0.478 seconds.
+✔ Test withoutAnActiveCoordinatorTheRowOpensAReachableMachine() passed after 0.478 seconds.
+✔ Test anyMachineWithAideOnShowsIt() passed after 0.478 seconds.
+✔ Test targetPrefersTheLowestIdWhenItHasAideOn() passed after 0.478 seconds.
+✔ Test agentNameDropsTheToolSuffix() passed after 0.478 seconds.
+✔ Test linkedProjectIsOneRowWithEveryMachinesThreads() passed after 0.479 seconds.
+✔ Test handedOffCopyIsHiddenOnlyWhileItsContinuationIsListed() passed after 0.479 seconds.
+✔ Test rowShowsWhereTheThreadLivesAndRuns() passed after 0.479 seconds.
+✔ Test rowOpensTheNewestActiveCoordinatorNotTheFirstListedCopy() passed after 0.479 seconds.
+✔ Test accessWaitWithSummaryNamesTheKind() passed after 0.479 seconds.
+✔ Test accessWaitWithoutSummaryUsesTheGenericSubtitle() passed after 0.479 seconds.
+✔ Test anApprovalIsNotAnAccessWait() passed after 0.479 seconds.
+✔ Test knownUnreachedMemberAppearsOnceUntilItsSnapshotLoads() passed after 0.480 seconds.
+✔ Test promptSuggestedSetsTheRun() passed after 0.482 seconds.
+✔ Test oldSequencesAreIgnored() passed after 0.482 seconds.
+✔ Test theSettingHidesSuggestionsItExcludes() passed after 0.483 seconds.
+✔ Test syncActorStartsOverForAnotherThread() passed after 0.482 seconds.
+✔ Test runUpdatedKeepsTheSuggestion() passed after 0.483 seconds.
+✔ Test noSuggestionWhileTheLatestRunWorks() passed after 0.483 seconds.
+✔ Test eventsBeforeTheSnapshotAreIgnored() passed after 0.483 seconds.
+✔ Test snapshotIsCurrentButResumedEventsWaitForTheMarker() passed after 0.483 seconds.
+✔ Test visitDoesNotBumpUpdatedAt() passed after 0.483 seconds.
+✔ Test blankSuggestionIsNotOffered() passed after 0.483 seconds.
+✔ Test snapshotReplacesState() passed after 0.483 seconds.
+✔ Test otherThreadsEventsAreIgnored() passed after 0.483 seconds.
+✔ Test unknownEventAdvancesTheSequence() passed after 0.483 seconds.
+✔ Test eventsFromTheFixtureApplyInOrder() passed after 0.483 seconds.
+✔ Test newItemIsOrderedByOrdinal() passed after 0.483 seconds.
+✔ Test completeBoundedSnapshotAppliesItemsBelowItsWatermark() passed after 0.483 seconds.
+✔ Test boundedSnapshotDropsItemsOlderThanItsWindow() passed after 0.483 seconds.
+✔ Test composerStateFromTheProjection() passed after 0.483 seconds.
+✔ Test approvalWithoutPromptGetsOne() passed after 0.483 seconds.
+✔ Test queuedMessagesFollowTheTimelineInQueueOrder() passed after 0.483 seconds.
+✔ Test severalFileChanges() passed after 0.483 seconds.
+✔ Test unknownItemsAreSkipped() passed after 0.483 seconds.
+✔ Test settledThoughtCarriesItsDuration() passed after 0.483 seconds.
+✔ Test listsTheDevicesOfOneThread() passed after 0.483 seconds.
+✔ Test encodesAccessAsTheStreamTransportReadsIt() passed after 0.483 seconds.
+✔ Test groupsSessionsByHostAndDevice() passed after 0.483 seconds.
+✔ Test selectsByKeyAndFallsBackToTheFirst() passed after 0.483 seconds.
+✔ Test saysWhenDeviceSupportIsOff() passed after 0.483 seconds.
+✔ Test activityRunStatusCountsAsWorking() passed after 0.483 seconds.
+✔ Test suggestionForAnUnknownRunIsIgnored() passed after 0.483 seconds.
+✔ Test idleByDefault() passed after 0.483 seconds.
+✔ Test aLastMessageAskNeedsAReplyAndAWaitDoesNot() passed after 0.483 seconds.
+✔ Test previewFollowsActivity() passed after 0.483 seconds.
+✔ Test countsAreSaidOneWay() passed after 0.483 seconds.
+✔ Test onlyAnExplicitDependencyIsAWait() passed after 0.483 seconds.
+✔ Test unreadWhenTheLatestRunFinishedAfterTheVisit() passed after 0.483 seconds.
+✔ Test pendingRequestNeedsYou() passed after 0.483 seconds.
+✔ Test aSubagentRunsWhileItsItemIsInFlight() passed after 0.483 seconds.
+✔ Test failedStatus() passed after 0.483 seconds.
+✔ Test settledOverrideWinsOverSettledAt() passed after 0.483 seconds.
+✔ Test workingStatuses(_:) with 5 test cases passed after 0.483 seconds.
+✔ Test summaryCarriesTheDerivedFlags() passed after 0.483 seconds.
+✔ Test bareLinkFindsAWorkerOnAnotherMachine() passed after 0.483 seconds.
+✔ Test anArchivedThreadOnAHealthyMachineOutranksAMachineStillLoading() passed after 0.483 seconds.
+✔ Test accessRowCopyUsesThePort() passed after 0.483 seconds.
+✔ Test firstLookupWaitsForAnArchiveWhenTheBareOriginIsUnloaded() passed after 0.483 seconds.
+✔ Test namedMachineOpensThere() passed after 0.483 seconds.
+✔ Test aSlashTitleNeverFallsBackToItsLastSegment() passed after 0.483 seconds.
+✔ Test aLabelTitleIsTheLastResort() passed after 0.483 seconds.
+✔ Test messagesAndReasoning() passed after 0.483 seconds.
+✔ Test aUniqueTitleOpens() passed after 0.483 seconds.
+✔ Test offlineCoordinatorStaysTheRowsMachine() passed after 0.483 seconds.
+✔ Test anExactRemoteTombstoneOutranksALocalTitle() passed after 0.483 seconds.
+✔ Test theIdAsWrittenStillMatches() passed after 0.483 seconds.
+✔ Test aBareLinkWaitsForEveryMachine() passed after 0.483 seconds.
+✔ Test aMachineThatHasNotAnsweredOpensTheChatInstead() passed after 0.483 seconds.
+✔ Test aTitleWithASlashIsNotAMachine() passed after 0.483 seconds.
+✔ Test bareLinkOpensAWorkerTheDrawerHides() passed after 0.483 seconds.
+✔ Test buildsHubAccessOnTheRouteOrigin() passed after 0.483 seconds.
+✔ Test requestsFollowTheItemWithoutRuntimeRequests() passed after 0.483 seconds.
+✔ Test technicalToolNamesAndFailures() passed after 0.483 seconds.
+✔ Test tools() passed after 0.483 seconds.
+✔ Test theSourcesAreRead() passed after 0.483 seconds.
+✔ Test subagentErrorAndNotices() passed after 0.483 seconds.
+✔ Test keepsThreadListWhenUpdateChangesNothing() passed after 0.483 seconds.
+✔ Test unrelatedUnresolvedRootsRetainIdentity() passed after 0.483 seconds.
+✔ Test lowerEnrichmentCannotResurrectEmptyState() passed after 0.483 seconds.
+✔ Test aTitleTwoThreadsShareDoesNot() passed after 0.483 seconds.
+✔ Test aSelectTakesTheMachinesCurrentValue() passed after 0.482 seconds.
+✔ Test namedMachineIsNeverLeft() passed after 0.483 seconds.
+✔ Test removesThread() passed after 0.483 seconds.
+✔ Test appliesProjectUpdatesAndRemovals() passed after 0.482 seconds.
+✔ Test clientAheadSurvivesMarkedEnrichmentThenResetsOnAuthoritative() passed after 0.483 seconds.
+✔ Test ignoresStaleProjectUpdates() passed after 0.482 seconds.
+✔ Test updatesThreadInPlaceWithoutMovingSiblings() passed after 0.482 seconds.
+✔ Test rowsFollowVisibleOrder() passed after 0.483 seconds.
+✔ Test mergesFullSnapshotKeepingKnownIdentity() passed after 0.483 seconds.
+✔ Test everyRetiredStringIsLongEnoughToMeanOneThing() passed after 0.482 seconds.
+✔ Test clearsIdentityForSeveralResolvedRoots() passed after 0.482 seconds.
+✔ Test aThreadsOwnSubagentIsNot() passed after 0.482 seconds.
+✔ Test higherSequenceCompactEnrichmentIsMetadataOnly() passed after 0.482 seconds.
+✔ Test authoritativeLowerSequenceResetReplacesClientAheadState() passed after 0.483 seconds.
+✔ Test archivedThreadsOpenAfterTheSecondRead() passed after 0.483 seconds.
+✔ Test aCoordinatorsWorkerIsListed() passed after 0.483 seconds.
+✔ Test leavesUnknownEventsUnchanged() passed after 0.482 seconds.
+✔ Test keepsLiveIdentityAgainstUnmarkedLowerEnrichment() passed after 0.483 seconds.
+✔ Test wideStartsAtTheSidebarBreakpoint() passed after 0.483 seconds.
+✔ Test deletedAndUnpairedSaySo() passed after 0.483 seconds.
+✔ Test aCoordinatorsAdvisorIsNot() passed after 0.483 seconds.
+✔ Test everyPhoneWidthGetsOneClass() passed after 0.483 seconds.
+✔ Test plans() passed after 0.484 seconds.
+✔ Test commandOutputAndExitCode() passed after 0.484 seconds.
+✔ Test storedPatternsMatchTheirLiterals(_:) with 48 test cases passed after 0.483 seconds.
+✔ Test rolledBackRunHidesItsItems() passed after 0.483 seconds.
+✔ Test resolvedNullClearsIdentityOnlyForMarkedRoot() passed after 0.483 seconds.
+✔ Test dropsPriorIdentityAfterWorkspaceRootMove() passed after 0.484 seconds.
+✔ Test withoutABindingNoCopyCoordinates() passed after 0.483 seconds.
+✔ Test theActiveCopyWithTheHighestEpochOpensWhateverIsListedFirst() passed after 0.483 seconds.
+✔ Test aCopyTakenOverFromIsSupersededEvenWhileStillActive() passed after 0.483 seconds.
+✔ Test everyFixtureItemMaps() passed after 0.484 seconds.
+✔ Test rearmStatusMirrorsTheDesktopWording() passed after 0.483 seconds.
+✔ Test aMachineNeverSeenStartsTheClockWhenFirstFoundGone() passed after 0.483 seconds.
+✔ Test aCopyAnOldPeerClaimsToHaveTakenOverFromKeepsItsOwnRow() passed after 0.483 seconds.
+✔ Test disarmSendsAnExplicitNullStandby() passed after 0.483 seconds.
+✔ Test anActiveCopyBeatsAHandoffInProgress() passed after 0.483 seconds.
+✔ Test syncStatusDecodesRearmRunAndToleratesOlderServers() passed after 0.483 seconds.
+✔ Test takeoverGoesAboveTheHighestEpochAndNamesThePredecessor() passed after 0.483 seconds.
+✔ Test switchedOffPromptListsEachMachineOnceAndAsksOnce() passed after 0.483 seconds.
+✔ Test settingsOfAnUnreachableCopyOpenAReachableCopyThatCanTakeOver() passed after 0.483 seconds.
+✔ Test aSameEpochSuccessorIsContested() passed after 0.483 seconds.
+✔ Test theProjectRowOpensTheNewestOfSeveralActiveCoordinators() passed after 0.483 seconds.
+✔ Test rowsListEveryMachineAsAnEqualWithNoTakeover() passed after 0.483 seconds.
+✔ Test switchedOffPromptReadsForOneOrSeveral() passed after 0.483 seconds.
+✔ Test bindingDecodesStandbyAndTakeoverFields() passed after 0.483 seconds.
+✔ Test personsOwnRegardingLineIsLeftAlone() passed after 0.484 seconds.
+✔ Test standbyShowsTheArmedMachineAndWait() passed after 0.483 seconds.
+✔ Test settingsOpenTheOpenedCopyWhileItsMachineAnswers() passed after 0.483 seconds.
+✔ Test aTurnWaitingOnAnApprovalStaysOpen() passed after 0.483 seconds.
+✔ Test openingAFoldShowsTheStepsUnderIt() passed after 0.483 seconds.
+✔ Test foldedStepsShowsAFailureOnItsOwnOnlyWhileItIsTheLatestRow() passed after 0.483 seconds.
+✔ Test foldedStepsKeepsNotesAndFoldsFailuresTheTurnMovedPast() passed after 0.483 seconds.
+✔ Test stepsBeforeAnyMessageOpenedWhileRunningAreClosedOnceSettled() passed after 0.483 seconds.
+✔ Test earlierTurnsFoldWhileTheLastOneRuns() passed after 0.483 seconds.
+✔ Test aJustSentMessageFoldsTheEarlierTurn() passed after 0.483 seconds.
+✔ Test foldedStepsFoldsTheRunningTurnsStepsIntoOneLiveRow() passed after 0.483 seconds.
+✔ Test anOfflinePeersLastSeenRebuildsTheRowsThatShowIt() passed after 0.484 seconds.
+✔ Test foldedStepsFoldsAFinishedTurnBehindOneRow() passed after 0.483 seconds.
+✔ Test anAgentStillAtWorkStaysVisibleAtEveryLevel() passed after 0.483 seconds.
+✔ Test aFoldOpenedWhileRunningIsClosedOnceTheTurnSettles() passed after 0.483 seconds.
+✔ Test settingsCarryColorsAndSkipUnknownOnes() passed after 0.483 seconds.
+✔ Test everythingShowsEveryRow() passed after 0.483 seconds.
+✔ Test anOnlinePeersHeartbeatLeavesTheOthersRowsAlone() passed after 0.484 seconds.
+✔ Test colorsMatchTheDesktopsAssignment() passed after 0.483 seconds.
+✔ Test nicknamesFollowTheWebRules() passed after 0.483 seconds.
+✔ Test nicknameWinsThenShortName() passed after 0.483 seconds.
+✔ Test theNewestChosenColorWinsInAnyOrder() passed after 0.483 seconds.
+✔ Test storedLevelReadsThisDevicesChoice() passed after 0.483 seconds.
+✔ Test keepsArchiveDeltasOutOfTheShell() passed after 0.484 seconds.
+✔ Test configStreamCarriesSettingsUpdates() passed after 0.483 seconds.
+✔ Test unreachableLabelNamesTheMachineAndLastSync() passed after 0.484 seconds.
+✔ Test rowsCarryTheColorOfEachMachineTheyName() passed after 0.483 seconds.
+✔ Test lastSyncedIsTheNewestReplicaPassWithTheCoordinator() passed after 0.484 seconds.
+✔ Test takesIdentityFromLowerEnrichmentWithoutRevertingThreads() passed after 0.485 seconds.
+✔ Test mergeNeverDropsAChosenColor() passed after 0.483 seconds.
+✔ Test takeoverWaitsTenMinutesFromWhenTheMachineWasLastSeen() passed after 0.484 seconds.
+✔ Test resultsOnlyShowsTheLatestReplyAndOneLiveRowWhileRunning() passed after 0.484 seconds.
+✔ Test turnsWithoutStepsNeverFold() passed after 0.484 seconds.
+✔ Test stepsBeforeAnyMessageFoldToo() passed after 0.484 seconds.
+✔ Test settingsCarryNicknamesAndSkipBadEntries() passed after 0.483 seconds.
+✔ Test normalizes(typed:expected:) with 6 test cases passed after 0.483 seconds.
+✔ Test unnamedToolsReadFromTheirOwnName() passed after 0.483 seconds.
+✔ Test notFoundWithAnUnknownListDoesNotClaimExpiry() passed after 0.482 seconds.
+✔ Test notFoundWithADeviceStillListedIsAWrongCode() passed after 0.482 seconds.
+✔ Test everyCaseHolds() passed after 0.483 seconds.
+✔ Test approvedNamesTheDevice() passed after 0.482 seconds.
+✔ Test mergeKeepsTheNewestRenameAndBreaksTiesByName() passed after 0.483 seconds.
+✔ Test answeredSecretSaysHowInPlainWords() passed after 0.483 seconds.
+✔ Test withTheRunnerOfflineThePhoneTalksToTheFirstOnlineSeat() passed after 0.483 seconds.
+✔ Test reusesAMachinesRowsUntilItsInputsChange() passed after 0.484 seconds.
+✔ Test linkedSeatsAreOneRowNamedByTheLink() passed after 0.483 seconds.
+✔ Test wordingSaysWhatAChatDoes() passed after 0.482 seconds.
+✔ Test unlabelledSecretStillReads() passed after 0.483 seconds.
+✔ Test automaticTakeoverSaysWhoTookOver() passed after 0.483 seconds.
+✔ Test unknownLabelNamesTheMissingMachineOnlyWhenNeeded() passed after 0.483 seconds.
+✔ Test theLinkedPercyListsEverySeatsChatsNewestFirstWithItsMachine() passed after 0.483 seconds.
+✔ Test theLinkedRowSumsItsSeatsCounts() passed after 0.483 seconds.
+✔ Test choosingUnderEveryThreadSetsTheDefaultAndTheThreadFollows() passed after 0.482 seconds.
+✔ Test anOfflineSeatShowsOneQuietLineInsteadOfItsChats() passed after 0.483 seconds.
+✔ Test theStoreSurvivesARelaunchAndSkipsUnknownLevels() passed after 0.482 seconds.
+✔ Test aThreadKeepsItsOwnLevelKeyedByMachineAndThread() passed after 0.482 seconds.
+✔ Test aLargeFamilyLeadsWithAFewAndKeepsTheRestUnderProviders() passed after 0.482 seconds.
+✔ Test switchingToEveryThreadDropsTheOwnLevelAndThisThreadPinsTheShownOne() passed after 0.482 seconds.
+✔ Test aSeatSavedBeforeItJoinedBelongsToTheLinkWhileItsMachineIsAway() passed after 0.483 seconds.
+✔ Test editDistanceCountsATranspositionOnce() passed after 0.482 seconds.
+✔ Test highlightsCoverEveryMatchedPart() passed after 0.482 seconds.
+✔ Test recentPicksSkipTheFamilyAndUnknownModels() passed after 0.482 seconds.
+✔ Test thePickedModelsFamilyComesFirstThenItsProvider() passed after 0.482 seconds.
+✔ Test anotherMakersModelOfTheSameNameIsAnotherFamily() passed after 0.482 seconds.
+✔ Test atMostThreeHundredThreadsAreRememberedOldestDroppedFirst() passed after 0.483 seconds.
+✔ Test capabilityWordsFilterInsteadOfMatchingText() passed after 0.483 seconds.
+✔ Test aModelsFamilyIgnoresVendorVersionAndVariantWords() passed after 0.482 seconds.
+✔ Test aFamilySpansProvidersNewestFirst() passed after 0.482 seconds.
+✔ Test familyHoldsAcrossHowProvidersNameAModel() passed after 0.482 seconds.
+✔ Test oddNamesNeverCrashAndAVersionWithATrailingZeroIsTheSameRelease() passed after 0.482 seconds.
+✔ Test unlistedRowsNameWhatSendUsesAndWhatDroppingThePickGoesBackTo() passed after 0.482 seconds.
+✔ Test aFailedRequestOnlyChangesTheCard(error:listing:) with 16 test cases passed after 0.482 seconds.
+✔ Test aTypoInTheStartOfANameStillFindsIt() passed after 0.482 seconds.
+✔ Test aProjectsOwnStyleWinsOverTheMachines() passed after 0.482 seconds.
+✔ Test aModelAloneInItsFamilyIsJustTheCurrentModel() passed after 0.482 seconds.
+✔ Test anUnknownValueShowsNothing() passed after 0.482 seconds.
+✔ Test thePatchSetsOnlyThisProjectsStyle() passed after 0.482 seconds.
+✔ Test aThreadFollowsThePhoneDefaultUntilItHasItsOwn() passed after 0.482 seconds.
+✔ Test ranksMatchPinnedMembers() passed after 0.482 seconds.
+✔ Test pinMatchingFollowsTheWebKeys() passed after 0.482 seconds.
+✔ Test secondRegistrationOfALinkedFolderDoesNotPullInTheRepository() passed after 0.482 seconds.
+✔ Test aLinkedSeatWhoseMachineNeverSentItsProjectsIsNamedAsAway() passed after 0.483 seconds.
+✔ Test withEverySeatOfflineTheRowStaysAndNothingIsSetUp() passed after 0.483 seconds.
+✔ Test searchFindsNamesSlugsProvidersAndVendors() passed after 0.482 seconds.
+✔ Test theValueIsReadOnlyWithoutTheCapabilityOrPermission() passed after 0.482 seconds.
+✔ Test projectsFollowTheDesktopsSavedOrder() passed after 0.482 seconds.
+✔ Test sameRepositoryOnSeveralMachinesIsOneRow() passed after 0.482 seconds.
+✔ Test repositoryOriginDecodes() passed after 0.482 seconds.
+✔ Test thePhoneTalksToTheRoutineRunnerWhileItIsOnline() passed after 0.482 seconds.
+✔ Test machinesWithoutAShellContributeNothing() passed after 0.482 seconds.
+✔ Test anArchivedSeatLeavesTheRowToTheLiveOnes() passed after 0.482 seconds.
+✔ Test aLinkedProjectIsPlacedByItsLogicalKeyOnly() passed after 0.482 seconds.
+✔ Test aReadOnlyRunnerYieldsToAnOnlineWritableSeat() passed after 0.482 seconds.
+✔ Test aCachedOfflineSeatHasOnlyOnePlaceInTheDrawer() passed after 0.482 seconds.
+✔ Test archiveStateUsesEveryRealMemberIncludingCachedCopies() passed after 0.482 seconds.
+✔ Test activeAideBeatsAnArchivedOneOnALowerEnvironment() passed after 0.482 seconds.
+✔ Test aDepartedSeatCannotClaimTheLinkedConversation() passed after 0.482 seconds.
+✔ Test requestsResolveFromRuntimeRequests() passed after 0.486 seconds.
+✔ Test aLinkedSeatOnAMachineTheDesktopDoesNotListJoinsTheRow() passed after 0.483 seconds.
+✔ Test projectCountsWorkAndUnread() passed after 0.483 seconds.
+✔ Test anAssistantThatDidNotJoinKeepsItsRowAndSaysSo() passed after 0.483 seconds.
+✔ Test checkCopiesOfARepositoryStayUnderAutomated() passed after 0.483 seconds.
+✔ Test mergedRowIsNamedAsOnDesktop() passed after 0.483 seconds.
+✔ Test subfolderKeysUseTheOriginKeyToo() passed after 0.483 seconds.
+✔ Test aideComesFromTheLowestEnvironmentId() passed after 0.483 seconds.
+✔ Test withNoLinkedSeatsEveryMachineKeepsItsRowAsBefore() passed after 0.484 seconds.
+✔ Test linkedCopyStaysLinkedBesideAnUnlinkedCopy() passed after 0.484 seconds.
+✔ Test foldersOfOneRepositoryShareARowAsOnDesktop() passed after 0.484 seconds.
+✔ Test normalizesPaths() passed after 0.484 seconds.
+✔ Test duplicatesFixtureListsEachProjectOnce() passed after 0.484 seconds.
+✔ Test differentRepositoriesWithOneNameStaySeparate() passed after 0.484 seconds.
+✔ Test archivedCopyNeverLeadsALiveRow() passed after 0.484 seconds.
+✔ Test searchPutsThePickedModelsProviderFirstAmongEquals() passed after 0.484 seconds.
+✔ Test duplicatesFixtureMergesThreadsOfBothCopies() passed after 0.484 seconds.
+✔ Test sameFolderTwiceOnOneMachineIsOneRow() passed after 0.484 seconds.
+✔ Test theFirstHomeMachinesOrderWins() passed after 0.484 seconds.
+✔ Test otherMachinesOwnProjectsStayOutAsOnTheDesktop() passed after 0.484 seconds.
+✔ Test aTypoFallsBackToLabelledClosestMatches() passed after 0.484 seconds.
+✔ Test aMergedProjectTakesItsPlaceFromAnyMember() passed after 0.484 seconds.
+✔ Test checkProjectsAreAutomatedAndUserProjectsAreNot() passed after 0.484 seconds.
+✔ Test forkStaysApartFromTheRepositoryItForked() passed after 0.484 seconds.
+✔ Test aideOnAMachineTheDesktopDoesNotListIsStillFound() passed after 0.484 seconds.
+✔ Test everyListedMachinesPercyIsASeat() passed after 0.484 seconds.
+✔ Test pinsComeFromTheSameOrderAsThePlaces() passed after 0.484 seconds.
+✔ Test scratchProjectIsNotARowButItsChatsAreRecent() passed after 0.484 seconds.
+✔ Test offlineLinkedCopyStillLeadsOverAnUnlinkedOne() passed after 0.484 seconds.
+✔ Test pinnedProjectsComeFirst() passed after 0.484 seconds.
+✔ Test usesTheStoredThread() passed after 0.484 seconds.
+✔ Test pendingSecretPointsToTheComputer() passed after 0.484 seconds.
+✔ Test fallsBackToTheDefaultIdAndAsksForAStart() passed after 0.484 seconds.
+✔ Test aideTurnedOffHidesAideAndItsChats() passed after 0.484 seconds.
+✔ Test withinTheLimitNoNotice() passed after 0.484 seconds.
+✔ Test notFoundWithNothingLeftIsExpired() passed after 0.484 seconds.
+✔ Test registryMarksRequireOfficialIdentity() passed after 0.484 seconds.
+✔ Test catalogNamesAndCrossVendorModel() passed after 0.484 seconds.
+✔ Test aCarriedCeilingAppliesWithNoRulesHere() passed after 0.484 seconds.
+✔ Test readsAnUncataloguedModelAsTheDesktopDoes() passed after 0.484 seconds.
+✔ Test namesTheHarnessAndDropsTheRepeatedMaker() passed after 0.484 seconds.
+✔ Test listsOnlyTopLevelThreads() passed after 0.484 seconds.
+✔ Test accessRequestAnswerGoesToTheItemsThread() passed after 0.484 seconds.
+✔ Test olderOrNewerValuesDoNotBreakTheThread() passed after 0.484 seconds.
+✔ Test anOpenChatStaysOnItsSeatWhileThatMachineIsReachable() passed after 0.485 seconds.
+✔ Test accessCardCountsTheRequestsWaiting() passed after 0.484 seconds.
+✔ Test uncataloguedAndCustomIdsRemainVisible() passed after 0.484 seconds.
+✔ Test ownCodeAndPausedSpeakPlainly() passed after 0.484 seconds.
+✔ Test attentionMatchesTheSeparateRules() passed after 0.487 seconds.
+✔ Test aboveTheLimitOffersTheWayDown() passed after 0.483 seconds.
+✔ Test aPhoneWaitingForItsCodeSaysWhereToTypeIt() passed after 0.483 seconds.
+✔ Test accessRequestKeepsItsTurnOpenUntilAnswered() passed after 0.484 seconds.
+✔ Test inheritedAccessRequestWaitsInTheOriginalThread() passed after 0.484 seconds.
+✔ Test fullAccessAsACeilingLimitsNothing() passed after 0.483 seconds.
+✔ Test aCeilingNarrowsThePicker() passed after 0.483 seconds.
+✔ Test aHoldNamesNoLimits() passed after 0.483 seconds.
+✔ Test aHoldSaysWhyAndOffersNoSwitch() passed after 0.483 seconds.
+✔ Test decodesWhereAThreadRuns() passed after 0.484 seconds.
+✔ Test noRulesNoNotice() passed after 0.483 seconds.
+✔ Test theStricterOfOwnAndCarriedWins() passed after 0.483 seconds.
+✔ Test aRefusalReadsAsRulesNotAnExpiredPairing() passed after 0.483 seconds.
+✔ Test rowsListOnlyWhatTheRulesLimit() passed after 0.483 seconds.
+✔ Test anUnknownModeFromANewerServerLocksNothingHere() passed after 0.483 seconds.
+✔ Test authoritativeCurrentSelectionWins() passed after 0.484 seconds.
+✔ Test theApprovalWaitSaysOneThingEverywhere() passed after 0.483 seconds.
+✔ Test rowLeadsWithALinkedCopyOverANewerUnlinkedOne() passed after 0.485 seconds.
+✔ Test accessRequestCardPicksAGlyphPerKind() passed after 0.484 seconds.
+✔ Test linkedProjectIsAutomatedOnlyWhenEveryCopyIs() passed after 0.480 seconds.
+✔ Test keepsPriorIdentityWhenDeltaHasNone() passed after 0.483 seconds.
+✔ Test machinesALinkedProjectNamesAreListedLikeTheDesktopCatalog() passed after 0.485 seconds.
+✔ Test authoritativeNullRetainsIdentityThenEnrichmentClearsIt() passed after 0.484 seconds.
+✔ Test aHandoffToAnUnlistedWorkerKeepsTheSourceCopyListed() passed after 0.484 seconds.
+✔ Test theListHoldsEveryMachineStillWaiting() passed after 0.491 seconds.
+✔ Test theHideIsKeptPerPhoneAndHoldsNoCode() passed after 0.491 seconds.
+✔ Test aNetworkFailureRenewingAccessIsNotALostRight() passed after 0.491 seconds.
+✔ Test theApprovalFixtureKeepsOneMachineAllowed() passed after 0.491 seconds.
+✔ Test accessRequestOutcomesMap() passed after 0.483 seconds.
+✔ Test percyTurnedOffHidesTheLinkedRowToo() passed after 0.480 seconds.
+✔ Test ledgerAndProviderChecklistRemainDistinct() passed after 0.488 seconds.
+✔ Test aTranscriptCachedMidRunShowsAsSettled() passed after 0.488 seconds.
+✔ Test theModelResolvesEachChatByTheThreadItShows() passed after 0.486 seconds.
+✔ Test aChatFollowsTheProjectItBelongsTo() passed after 0.486 seconds.
+✔ Test unknownTargetsAreRefused() passed after 0.485 seconds.
+✔ Test aChatThePhoneStoppedOfferingIsDroppedAndTheWatchIsTold() passed after 0.485 seconds.
+✔ Suite ShellStateTests passed after 0.494 seconds.
+✔ Suite PromptSuggestionSyncTests passed after 0.494 seconds.
+✔ Suite ModelChoicesTests passed after 0.494 seconds.
+✔ Suite "Routed message display" passed after 0.494 seconds.
+✔ Suite FleetSummariesTests passed after 0.494 seconds.
+✔ Suite AideSettingTests passed after 0.494 seconds.
+✔ Test aRequestTooLongToReadOnTheWatchIsAnsweredOnTheIPhone() passed after 0.485 seconds.
+✔ Suite ModelTraitsTests passed after 0.494 seconds.
+✔ Suite AccessWaitingStateTests passed after 0.494 seconds.
+✔ Suite ThreadReducerTests passed after 0.494 seconds.
+✔ Suite TranscriptMapperTests passed after 0.494 seconds.
+✔ Suite "Device sessions" passed after 0.494 seconds.
+✔ Suite "Coordinator workers" passed after 0.493 seconds.
+✔ Suite ActivityTests passed after 0.494 seconds.
+✔ Suite LayoutClassTests passed after 0.493 seconds.
+✔ Suite AllowDeviceCodeTests passed after 0.493 seconds.
+✔ Suite TranscriptDetailCasesTests passed after 0.493 seconds.
+✔ Suite ShellReducerTests passed after 0.494 seconds.
+✔ Suite LinkedProjectResolverTests passed after 0.493 seconds.
+✔ Suite SecretRequestMappingTests passed after 0.493 seconds.
+✔ Suite AllowDeviceOutcomeTests passed after 0.493 seconds.
+✔ Suite CoordinatorRoutingTests passed after 0.493 seconds.
+✔ Suite ThreadExecutionWireTests passed after 0.493 seconds.
+✔ Suite ThreadIdentityTests passed after 0.493 seconds.
+✔ Suite ApprovalBlockTests passed after 0.494 seconds.
+✔ Suite ModelPickerTests passed after 0.493 seconds.
+✔ Suite ThreadDetailStoreTests passed after 0.493 seconds.
+✔ Suite TranscriptFoldingTests passed after 0.494 seconds.
+✔ Test withNoRunnerThePhoneTalksToTheFirstOnlineSeatByEnvironmentId() passed after 0.489 seconds.
+✔ Suite OnePercyTests passed after 0.497 seconds.
+✔ Test accessRequestMapsTheFixtureItem() passed after 0.492 seconds.
+✔ Test recentKeepsThirtyByStableActivityRatherThanPinnedOrStreamTime() passed after 0.500 seconds.
+✔ Suite ShellSummariesTests passed after 0.507 seconds.
+✔ Test mergingByMachineFirstGivesTheSameAnswer() passed after 0.524 seconds.
+✔ Suite MachineNicknameTests passed after 0.530 seconds.
+✔ Test aCommandWithListedChoicesIsAnsweredOnTheWatch() passed after 0.555 seconds.
+✔ Test emptyPhoneSaysToAddAComputer() passed after 0.556 seconds.
+✔ Test aRequestWithNoKnownChoiceIsAnsweredOnTheIPhone() passed after 0.563 seconds.
+✔ Test aCardWithNoChoicesOnTheWatchCannotBeAnsweredFromIt() passed after 0.569 seconds.
+✔ Test aRecordingGoesToTheRecognizerWithThePersonsOwnNames() passed after 0.573 seconds.
+✔ Test snapshotListsCoordinatorsAndThreads() passed after 0.574 seconds.
+✔ Test aFormOnlyAPersonFillsCannotBeDeclinedFromTheWatch() passed after 0.582 seconds.
+✔ Test payloadsStaySmall() passed after 0.589 seconds.
+✔ Test emptyWordsAreRefused() passed after 0.590 seconds.
+✔ Test closingStopsFollowingTheChat() passed after 0.591 seconds.
+✔ Test everyWaitingMachineGetsARowUntilItLetsThePhoneIn() passed after 0.591 seconds.
+✔ Test thePhoneLineMatchesTheMachinesList() passed after 0.591 seconds.
+✔ Test accessRequestCardOutcomeText() passed after 0.591 seconds.
+✔ Suite AccessRequestMappingTests passed after 0.600 seconds.
+✔ Suite TeamRulesInfoTests passed after 0.600 seconds.
+✔ Test eachThreadsReportIsReadAtMostTwicePerBuild() passed after 1.131 seconds.
+✔ Suite PublishHotPathTests passed after 1.136 seconds.
+✔ Test noSourceFileHoldsARetiredString() passed after 1.545 seconds.
+✔ Suite RetiredPhrasesTests passed after 1.549 seconds.
+✔ Test anApprovalIsShownAndAnswered() passed after 1.850 seconds.
+✔ Test machineRowOffersSignInOnlyWhenSignedOut() passed after 1.857 seconds.
+✔ Test recoveryDistinguishesNetworkPairingAccountAndLocalPause() passed after 1.857 seconds.
+✔ Test machineRowNamesTheSignedInAccount() passed after 1.857 seconds.
+✔ Suite ConnectStateTests passed after 1.860 seconds.
+✔ Test notAPictureSaysSo() passed after 1.856 seconds.
+✔ Test uncertaintySurvivesJournalRecreation() passed after 1.856 seconds.
+✔ Test heicBecomesASmallUprightJpegWithoutLocation() passed after 1.856 seconds.
+✔ Test threadLinksKeepExplicitMachineIdentityAndAllowEncodedIDs() passed after 1.855 seconds.
+✔ Test onlyAHomeHubsRosterAddsHomeMachines() passed after 1.853 seconds.
+✔ Test aBuildWithoutTheEntitlementOffersGoogleOnly() passed after 1.853 seconds.
+✔ Test fixtureContinuationExistsAndSourceCannotSend() passed after 1.857 seconds.
+✔ Test theUtteranceIdBecomesTheMachinesCommandAndMessageIds() passed after 1.851 seconds.
+✔ Test firstPairedByHandSkipsLearnedAndConnectOnlyMachines() passed after 1.853 seconds.
+✔ Test theSameUtteranceDeliveredTwiceRunsOnce() passed after 1.851 seconds.
+✔ Test wordsSaidAgainAfterALostAnswerRunOnceOnTheMachine() passed after 1.864 seconds.
+✔ Test theFixtureHoldsNoCodeAndShowsEachState() passed after 1.870 seconds.
+✔ Test thePhoneLineCarriesTheShortIDOfItsKey() passed after 1.900 seconds.
+✔ Test anInstallFromBeforeHomeMachinesStartsFromTheMachinePairedByHand() passed after 1.945 seconds.
+✔ Test aMachineThisPhoneWaitsOnAsksNothing() passed after 1.950 seconds.
+✔ Test launchReadsConnectingUntilTheGracePasses() passed after 1.947 seconds.
+✔ Test aRelayBlipKeepsTheCodeButASignOutOrRemovalDropsIt() passed after 1.999 seconds.
+✔ Test aRefusalMidSessionTakesTheCardAway() passed after 2.021 seconds.
+✔ Test aServerWithoutTheListShowsNothingAndStaysConnected() passed after 2.021 seconds.
+✔ Test listsWaitingDevices() passed after 2.021 seconds.
+✔ Test aSessionThatCannotApproveShowsNothing() passed after 2.021 seconds.
+✔ Test refusedTokenExchangeSignsOutFromTheStatusCheck() passed after 2.042 seconds.
+✔ Test aFailedAttemptShowsOfflineAtOnce() passed after 2.043 seconds.
+✔ Test linksReadTheMachinesOwnThreadList() passed after 2.045 seconds.
+✔ Test lateProbeStatusDoesNotOverwriteServerName() passed after 2.063 seconds.
+✔ Test aWrongCodeWithTheDeviceStillListedSaysWrong() passed after 2.071 seconds.
+✔ Test startFillsTheModelFromTheShell() passed after 2.099 seconds.
+✔ Test shellAuthorizationFailureIsNotRetried() passed after 2.099 seconds.
+✔ Test aPhoneWaitingOverConnectStopsAsking() passed after 2.098 seconds.
+✔ Test aFailedRequestReportsUnreachable() passed after 2.098 seconds.
+✔ Test offlineMacIsListedAsOfflineNotAsAnError() passed after 2.094 seconds.
+✔ Suite AllowDeviceEngineTests passed after 2.102 seconds.
+✔ Test serverErrorsAreReadable() passed after 2.133 seconds.
+✔ Test fencedCopyBlocksComposerAndDispatch() passed after 2.133 seconds.
+✔ Test refusedDeviceStateSaysWhyAndBlocksTheViewer() passed after 2.131 seconds.
+✔ Test followsDeviceStateAndMintsHubAccessOnTheRoute() passed after 2.134 seconds.
+✔ Test aRefusedSettingShowsTheMachinesWords() passed after 2.140 seconds.
+✔ Suite LiveEngineDeviceTests passed after 2.148 seconds.
+✔ Test setUpAideWaitsForEveryMachinesProjects() passed after 2.172 seconds.
+✔ Test completedTurnPreflightSaysMoveWithoutRestart() passed after 2.173 seconds.
+✔ Test theLiveEngineRefusesAPhoneWithoutPermissionToOperate() passed after 2.172 seconds.
+✔ Test theLiveEngineRefusesAServerWithoutPerKeyChanges() passed after 2.175 seconds.
+✔ Test removingAMachineForgetsIt() passed after 2.180 seconds.
+✔ Test aLaterDisconnectStillShowsOffline() passed after 2.182 seconds.
+✔ Test openingHandoffOnlyReadsSnapshot() passed after 2.183 seconds.
+✔ Test readsActualProjectAndThreadWithoutMutation() passed after 2.182 seconds.
+✔ Test coordinatorReadUsesExistingThreadWithoutStartingOne() passed after 2.183 seconds.
+✔ Test linkedUnreadableLedgerIsNotAnEmptyPlan() passed after 2.182 seconds.
+✔ Test answerAccessRequestShowsTheServersReason() passed after 2.187 seconds.
+✔ Test machineNamesKeepTheNewestInAnyDeliveryOrder() passed after 2.183 seconds.
+✔ Test theMachinesAideSettingIsSavedForTheNextLaunch() passed after 2.184 seconds.
+✔ Test aLinkedProjectIsNotUnreachableInsideTheGraceAfterReturning() passed after 2.187 seconds.
+✔ Test aChangeOnOneMachineLeavesTheOthersRowsAlone() passed after 2.188 seconds.
+✔ Test aDroppedConnectionReadsConnectingWhileItReconnects() passed after 2.188 seconds.
+✔ Test anArchivedExactIdOutranksALiveTitleInAppModel() passed after 2.190 seconds.
+✔ Test answerAccessRequestCallsTheAccessRpc() passed after 2.194 seconds.
+✔ Suite PublishReuseTests passed after 2.199 seconds.
+✔ Suite ThreadLinkResolverTests passed after 2.202 seconds.
+✔ Test coldStartKeepsTheSavedAideSettingUntilTheMachineAnswers() passed after 2.199 seconds.
+✔ Test tokenExchangeCarriesThisPhonesDeviceId() passed after 2.199 seconds.
+✔ Test visitSendsTheServerClockNotThePhones() passed after 2.203 seconds.
+✔ Test aProjectChatOpenAtLaunchSaysOfflineWhenTheGraceRunsOut() passed after 2.201 seconds.
+✔ Test graceExpiryPublishesWithoutAnotherEvent() passed after 2.201 seconds.
+✔ Test signedOutPhoneShowsSignInAndDialsNothing() passed after 2.200 seconds.
+✔ Test theRemovedNoticeOutlivesARelaunchAndAFreshSignInClearsIt() passed after 2.200 seconds.
+✔ Test setUpAideRefusesWhenTheMachinesSettingTurnsItOff() passed after 2.205 seconds.
+✔ Test removingAnotherPhoneKeepsThisOneSignedIn() passed after 2.203 seconds.
+✔ Test signedInPhoneListsAndConnectsToTheAccountsMac() passed after 2.203 seconds.
+✔ Test deniedReadDoesNotBecomeUnbound() passed after 2.205 seconds.
+✔ Test theLiveEngineSendsAPerKeyChangeAndShowsTheSavedValue() passed after 2.203 seconds.
+✔ Test coordinatorChatUsesTheProjectsThread() passed after 2.208 seconds.
+✔ Suite IncrementProgressTests passed after 2.210 seconds.
+✔ Suite ReplyStyleTests passed after 2.210 seconds.
+✔ Test preflightFailureNeverMoves() passed after 2.209 seconds.
+✔ Test unlinkedAndOfflineMachinesExplainUnavailableChoices() passed after 2.213 seconds.
+✔ Test threadActionsDispatchCommands() passed after 2.215 seconds.
+✔ Test failedDeletionKeepsTheAccountSignedIn() passed after 2.211 seconds.
+✔ Test attachmentURLUsesTheSocketRouteEvenWhenPublishedStatusLags() passed after 2.214 seconds.
+✔ Test registersWithoutAPushTokenAndAgainWhenOneArrives() passed after 2.211 seconds.
+✔ Test noRulesShowNothing() passed after 2.216 seconds.
+✔ Test onlyAChatAskedForStartsAMissingCoordinator() passed after 2.222 seconds.
+✔ Test coldStartKeepsTheSavedMachineNameAndColor() passed after 2.220 seconds.
+✔ Test savedReplicaUsesDestinationAndPreservesLeaseRefusal() passed after 2.225 seconds.
+✔ Test aCoordinatorMessageCarriesThePendingId() passed after 2.225 seconds.
+✔ Test aThreadMessageUploadsThenSendsThePendingId() passed after 2.225 seconds.
+✔ Test aRemovalRefusalAfterClerkDroppedTheSessionStillCountsOnce() passed after 2.223 seconds.
+✔ Test readOnlyPairingBlocksTheComposer() passed after 2.228 seconds.
+✔ Test unreachableMachineKeepsItsSavedThreadsAsUnknown() passed after 2.225 seconds.
+✔ Test aStaleRefusalDoesNotEndANewerSignIn() passed after 2.227 seconds.
+✔ Test aLateConfigReplyNeverReplacesNewerMachineNames() passed after 2.228 seconds.
+✔ Test setUpAideWaitsForSettingsInsteadOfRefusing() passed after 2.234 seconds.
+✔ Test phonesListThisPhoneFirstByItsDeviceId() passed after 2.238 seconds.
+✔ Test projectSettingsRoundTripAndConflict() passed after 2.243 seconds.
+✔ Test aRejectedSessionShowsSignedOutEverywhere() passed after 2.243 seconds.
+✔ Test removingThisPhoneSignsItOutWithoutUnregistering() passed after 2.245 seconds.
+✔ Test machinesGoByTheNicknamesInTheirSettings() passed after 2.244 seconds.
+✔ Test successfulMoveUsesExactContractAndReturnedThread() passed after 2.248 seconds.
+✔ Test reopeningAChatCatchesItUp() passed after 2.251 seconds.
+✔ Test signOutRemovesConnectOnlyMacs() passed after 2.246 seconds.
+✔ Test unreachableMoveRemainsInDoubtAndRefreshNeverRetries() passed after 2.250 seconds.
+✔ Test linksTheRestOfTheFleetThroughOneMachine() passed after 2.254 seconds.
+✔ Test projectChatFollowsANewCoordinatorThread() passed after 2.259 seconds.
+✔ Test turningAMachineBackOnReadsConnecting() passed after 2.257 seconds.
+✔ Test refusedRegistrationSignsOut() passed after 2.264 seconds.
+✔ Test returningToTheFrontStartsTheGraceAgain() passed after 2.264 seconds.
+✔ Test sessionEndedForAnotherReasonIsPlainlySignedOut() passed after 2.267 seconds.
+✔ Test unreachableRelayLeavesItSignedOutAndAsksNextTime() passed after 2.267 seconds.
+✔ Test aRemovalRefusalAfterAPlainSessionEndStillCounts() passed after 2.268 seconds.
+✔ Test theMachineServingTheRosterIsHomeAndListsTheProjects() passed after 2.267 seconds.
+✔ Test neverRelinksAMachineThePersonRemoved() passed after 2.267 seconds.
+✔ Test renamesShowWithoutReconnecting() passed after 2.272 seconds.
+✔ Test machineSettingsAndAide() passed after 2.272 seconds.
+✔ Test openThreadStreamsRowsAndSends() passed after 2.272 seconds.
+✔ Test aReconnectOrColdStartKeepsTheColorAColorlessRenameLeft() passed after 2.270 seconds.
+✔ Test foregroundCatchesUpLiveStreams() passed after 2.276 seconds.
+✔ Test sessionEndedElsewhereAsksTheRelayAndSaysTheRemovalWithTheKeyAlone() passed after 2.272 seconds.
+✔ Test clerkSigningOutWhileRunningForAnotherReasonIsPlainlySignedOut() passed after 2.272 seconds.
+✔ Test fleetDiscoveryUsesLiveSocketBeforeStatusIsPublished() passed after 2.281 seconds.
+✔ Test refusedConnectSignsOutAndSaysWhy() passed after 2.277 seconds.
+✔ Test returnedDestinationWithoutSourceConfirmationIsNotSuccess() passed after 2.280 seconds.
+✔ Suite PhoneHandoffTests passed after 2.284 seconds.
+✔ Test removingAMachineDismissesIt() passed after 2.282 seconds.
+✔ Test deletedThreadBlocksTheComposer() passed after 2.289 seconds.
+✔ Test signOutKeepsADirectPairing() passed after 2.285 seconds.
+✔ Test registersForNotificationsAfterSignInAndRemovesOnSignOut() passed after 2.287 seconds.
+✔ Test threadThatNeverLoadsSaysSoAndLoadsAgain() passed after 2.292 seconds.
+✔ Test buildWithoutPushEntitlementRegistersWithoutAToken() passed after 2.287 seconds.
+✔ Test sessionEndingWhileRunningAsksOnRefresh() passed after 2.287 seconds.
+✔ Suite ConnectEngineTests passed after 2.294 seconds.
+✔ Test machineOffMidSessionThenBackLeavesNoDuplicates() passed after 2.297 seconds.
+✔ Suite FleetEngineTests passed after 2.304 seconds.
+✔ Test aRefusalClerkDoesNotConfirmKeepsThePhoneSignedIn() passed after 2.294 seconds.
+✔ Test threadTheShellNoLongerListsIsNotRetried() passed after 2.311 seconds.
+✔ Test chatSessionPromptSuggestionFollowsTheLatestRun() passed after 2.311 seconds.
+✔ Test shellFailureSubscribesAgainOnTheSameSocket() passed after 2.311 seconds.
+✔ Test projectChatKeepsTheThreadASendStartedBeforeTheProjectNamesIt() passed after 2.312 seconds.
+✔ Test signingOutHereWhileRunningNeverAsksOrSaysRemoved() passed after 2.308 seconds.
+✔ Test connectDiscoveryKeepsLocalDisconnect(directlyPaired:) with 2 test cases passed after 2.311 seconds.
+✔ Test rulesFollowProviderStatuses() passed after 2.319 seconds.
+✔ Test disconnectRetainsCredentialsAndConversationThenReconnects() passed after 2.321 seconds.
+✔ Suite OfflineRecoveryTests passed after 2.324 seconds.
+✔ Test reopeningAChatResumesInsteadOfRefetching() passed after 2.326 seconds.
+✔ Test threadStreamThatEndsSubscribesAgainOnTheSameSocket() passed after 2.326 seconds.
+✔ Test threadFailureSubscribesAgainOnTheSameSocket() passed after 2.326 seconds.
+✔ Test signingOutHereNeverAsks() passed after 2.322 seconds.
+✔ Test clerkSigningOutWhileRunningAsksOnceWhenTheAppReturns() passed after 2.327 seconds.
+✔ Test missingCoordinatorIsSubscribedAgainOnceTheShellListsIt() passed after 2.337 seconds.
+✔ Test aConnectionInsideTheGraceNeverShowsOffline() passed after 2.352 seconds.
+✔ Test signingOutDuringARefusalCheckStaysAPlainSignOut() passed after 2.403 seconds.
+✔ Test chatTrailingTheThreadListSubscribesAgainOnce() passed after 2.488 seconds.
+✔ Suite LiveEngineTests passed after 2.491 seconds.
+✔ Test aPhoneWaitingForItsCodeNeverFlashesConnecting() passed after 2.571 seconds.
+✔ Suite ConnectingGraceTests passed after 2.576 seconds.
+✔ Test sayingSomethingBringsAReply() passed after 2.584 seconds.
+✔ Suite WatchBridgeTests passed after 2.592 seconds.
+✔ Test aComputerRefusedForAKeptSessionRetriesWithoutLooping() passed after 2.598 seconds.
+✔ Suite PhoneRemovalEngineTests passed after 2.604 seconds.
+✔ Test aFailedUploadSendsNothing() passed after 32.839 seconds.
+✔ Suite PhotoAttachmentTests passed after 32.843 seconds.
+✔ Test run with 517 tests in 50 suites passed after 32.844 seconds.
+◇ Test run started.
+↳ Testing Library Version: 2403
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Dictation" started.
+◇ Suite "Launch options" started.
+◇ Suite "Symbols" started.
+◇ Suite "Chat kind line" started.
+◇ Suite "Your phones" started.
+◇ Suite "Fixture devices" started.
+◇ Suite "Router" started.
+◇ Suite ProjectIdentityTests started.
+◇ Suite "Markdown block boundaries" started.
+◇ Suite "Design refinements" started.
+◇ Suite "Sidebar selection" started.
+◇ Suite "Add a device or machine" started.
+◇ Suite "Fleet fixture faults" started.
+◇ Suite "Notice kinds" started.
+◇ Suite RecentChatGroupsTests started.
+◇ Suite "Bootstrap" started.
+◇ Suite "Orchestrator switcher choices" started.
+◇ Suite "Overview row speech" started.
+◇ Suite "Device viewer" started.
+◇ Suite "Coordinator pick" started.
+◇ Suite "Markdown files as documents" started.
+◇ Suite "Last opened" started.
+◇ Suite "Diagrams, sheets and whiteboards" started.
+◇ Suite "Rows on an unreachable machine" started.
+◇ Suite "Fixture team rules" started.
+◇ Suite "Long lists keep their place" started.
+◇ Suite "Transcript window" started.
+◇ Suite "Markdown links" started.
+◇ Suite "One Percy" started.
+◇ Suite "Shared project badge" started.
+◇ Suite "Deep links" started.
+◇ Suite "Pictures in replies" started.
+◇ Suite "Host file links" started.
+◇ Suite "Thread subtitle" started.
+◇ Suite LinkedProjectViewTests started.
+◇ Suite "Screen model rules" started.
+◇ Suite "Message picture viewer" started.
+◇ Suite "Fixture engine" started.
+◇ Suite "Formatting and grouping" started.
+◇ Suite "Thread list, shared cases" started.
+◇ Test theCursorIsTheEndOfASelection() started.
+◇ Test aHugeLeadingTableCollapsesToText() started.
+◇ Test recordedPauseKeepsBothPhrases(onDeviceRequired:) started.
+◇ Test partialWordsReplaceThemselvesAndFinalOnesStay() started.
+◇ Suite "Access request card" started.
+◇ Test aRefusalShowsWhyAndStops() started.
+◇ Suite "Machine wake" started.
+◇ Test revisionsNeverWriteAPhraseTwice() started.
+◇ Test aRevisionIsNotARestart() started.
+◇ Test longUserMessagesCollapse() started.
+◇ Test anEditWhileListeningIsKept() started.
+◇ Test aRestartWithoutTheEndMarkKeepsTheEarlierPhrase() started.
+◇ Test aSecondPartContinuesAfterTheFirst() started.
+◇ Test quotesNestOnlySoDeep() started.
+◇ Test aStoppedSessionsLateResultIsDropped() started.
+◇ Suite CoordinatorRecoveryTests started.
+◇ Test aForgottenMicStopsAfterSilence() started.
+◇ Test aRevisedWordAfterAnEditIsNotRepeated() started.
+◇ Test aideSwitch() started.
+◇ Test noArgumentsMeansLive() started.
+◇ Test aSettledPhraseStaysWhenTheNextStartsEmpty() started.
+◇ Test aPauseNeverErasesWhatWasSaid() started.
+◇ Test fixtureScenarioAppearanceAndRoute() started.
+◇ Test theLanguageSettingPicksTheLocale() started.
+◇ Test wordsGoInAtTheCursor() started.
+◇ Test aSettledPhraseIsNotRepeatedWhenTheRecognizerRepeatsIt() started.
+◇ Test phrasesLandOneSpaceApart() started.
+◇ Test removingAnotherPhoneKeepsTheAccount() started.
+◇ Test everyMappedSymbolExists() started.
+◇ Test retiredBrainAndLockIconsDrawStandIns() started.
+◇ Test removingThisPhoneSignsOut() started.
+◇ Test aPhoneThatCanOnlySayIPhoneShowsItsModel() started.
+◇ Test drawerRoutes() started.
+◇ Test connectScenarioListsThisPhoneFirstThenTheMostRecent() started.
+◇ Test orderingKeepsTheRelayOrderForTies() started.
+◇ Test devicesScenarioOpensDevicesInThreads() started.
+◇ Test unknownValuesAreIgnored() started.
+◇ Test drawerRouteWaitsForDataAndNeedsMachines() started.
+◇ Test modelNamesForKnownAndUnknownHardware() started.
+◇ Test launchRoutes() started.
+◇ Test closingTheDrawerEndsSearch() started.
+◇ Test landingFallsBackWhenRootIsGone() started.
+◇ Test confirmationNamesThePhone() started.
+◇ Test routeRoundTripsThroughCodable() started.
+◇ Test fixtureWithoutScenarioIsDefault() started.
+◇ Test colorIgnoresCaseAndSurroundingSpace() started.
+◇ Test streamingCodeAndListContinueToRender() started.
+◇ Test refinedValues() started.
+◇ Test colorsMatchTheDesktop(name:expected:) started.
+◇ Test initialsNeverExceedTheServerLimit() started.
+◇ Test initialsMatchTheDesktop(name:expected:) started.
+◇ Test cachedParseMatchesParseAndTracksEdits() started.
+◇ Test landingPrefersAide() started.
+◇ Test subtitleShowsTheModelAndWhenOtherPhonesWereSeen() started.
+◇ Test drawerLaunchRoutes() started.
+◇ Test pendingPhotoBatchesFollowTheirDraftAcrossNavigation() started.
+◇ Test otherScenariosOpenNoDevices() started.
+◇ Test launchRouteWaitsForData() started.
+◇ Test drawerShowsMachineOnlyForSharedTitles() started.
+◇ Test machineChipKeepsProjectsOnThatMachineAndRowsListTheirMachines() started.
+◇ Test threadFilterListsTheProjectsMachinesThenAnyOtherAThreadIsOn() started.
+◇ Test newChatStaysOnTheOpenMachinesPercy() started.
+◇ Test openClearsPathAndClosesDrawer() started.
+◇ Test deepLinksNavigate() started.
+◇ Test theMachineChipFiltersUntilItsMachineIsGone() started.
+◇ Test selectionFollowsTheRouter() started.
+◇ Test theListKeepsItsScopeOnScreensWithoutAProject() started.
+◇ Test anAideThreadListsAidesThreads() started.
+◇ Test theThreadsModeLastsWhileThreadsChange() started.
+◇ Test stepsSignInWithTheSameAccount() started.
+◇ Test routeRoundTrips() started.
+◇ Test aideReadsAsAnAssistantNotNotifications() started.
+◇ Test aLinkWithNoOpenerGetsNoCoordinatorFromTheRoot() started.
+◇ Test namesTheAccountOnlyWhenSignedIn() started.
+◇ Test aThreadInNoListFollowsTheScreenItWasOpenedFrom() started.
+◇ Test besideAidesCoordinatorTheListIsAidesThreads() started.
+◇ Test tableAfterListKeepsItsColumns() started.
+◇ Test theColumnHoldsTheOpenThreadsCoordinator() started.
+◇ Test switchingTheRootForgetsTheColumnsChoice() started.
+◇ Test groupedThreadsFoldAcrossGroupsInOrder() started.
+◇ Test thePaneSwitchPicksOneOrBothPanes() started.
+◇ Test everyThreadStateHasItsOwnMark() started.
+◇ Test allProjectsEndsWhenAChatOpens() started.
+◇ Test aStatusChangeNeverMovesARow() started.
+◇ Test theColumnsSwitcherLeavesTheThreadOpen() started.
+◇ Test linksMatchTheDesktopDialog() started.
+◇ Test bothColumnsAreAlwaysAboutTheSameProject() started.
+◇ Test goingBackIntoTheOpenProjectLeavesItsChatAlone() started.
+◇ Test errorToastsStayLongerAndWrap() started.
+◇ Test everyWayIntoAChatEndsAllProjects() started.
+◇ Test aThreadInNoListKeepsTheChatItWasOpenedFrom() started.
+◇ Test defaultScenarioListsTheOfflineLaptopsThreadsAsUnknown() started.
+◇ Test theOpenThreadIsNotPushedOntoItself() started.
+◇ Test onlyAOneSidedRegionIsAStatusRail() started.
+◇ Test announcementsCarryTheKind() started.
+◇ Test fleetScenarioMergesBothMachinesIntoOneProject() started.
+◇ Test aChatOnScreenTwiceKeepsUpdatingWhenOneCopyCloses() started.
+◇ Test newChatOpensAideWithComposerFocus() started.
+◇ Test theSettingKeepsTheListAndIsRemembered() started.
+◇ Test warningsAndErrorsAreSpoken() started.
+◇ Test blipScenariosParseFromLaunchArguments() started.
+◇ Test m4OffMidSessionThenBackKeepsTheSameRows() started.
+◇ Test aWorkerThreadNamesItsProject() started.
+◇ Test activityDatesAndEmptyGroups() started.
+◇ Test coordinatorRouteOpensTheActiveCoordinator() started.
+◇ Test selectingAMachineReplacesTheStack() started.
+◇ Test activeAndHeldWorkOutrankSettlement() started.
+◇ Test aThreadWhoseMachineControlIsInTheRailNamesItsMachine() started.
+◇ Test m4CoordinatorViewedWhileM4DropsGoesOfflineAndBack() started.
+◇ Test aPersonalProjectsThreadNamesItsMachine() started.
+◇ Test liveFactoryIsUsedWithoutFixtureArgument() started.
+◇ Test aCoordinatorSaysWhoseCoordinatorItIs() started.
+◇ Test aThreadWithoutAProjectIsJustAThread() started.
+◇ Test besideTheColumnTheCoordinatorTakesFocusInPlace() started.
+◇ Test theLineGoesBackToTheThreadsCoordinator() started.
+◇ Test calendarBoundariesAndDST() started.
+◇ Test fromAllProjectsTheCoordinatorReplacesTheThread() started.
+◇ Test aideKeepsItsOwnSubtitle() started.
+◇ Test listsEachMachineOnce() started.
+◇ Test aideArgumentHidesAideInSampleData() started.
+◇ Test sameFolderTwiceOnOneMachineHasNoSwitcher() started.
+◇ Test sampleDataRunsOnItsOwnModel() started.
+◇ Test fixtureArgumentPicksScenario() started.
+◇ Test aLinkedProjectGoesBackToItsActiveCoordinatorOnAnotherMachine() started.
+◇ Test onlyAWorkerThreadShowsItsIncrement() started.
+◇ Test anotherMachineIsRepresentedByItsLinkedCopy() started.
+◇ Test separateCheckoutsOnOneMachineEachStayOpenable() started.
+◇ Test aCopyThatLeftTheProjectFallsBack() started.
+◇ Test noLabelUsesAbbreviations() started.
+◇ Test handleOpensPairing() started.
+◇ Test withoutAPickTheRowOpensTheActiveCoordinator() started.
+◇ Test thePickFollowsTheProjectWhicheverCopyLeadsTheRow() started.
+◇ Test pickingTheActiveCoordinatorAgainSticks() started.
+◇ Test projectAndThreadOnDifferentMachines() started.
+◇ Test navigatingBeforeLoadCancelsRestore() started.
+◇ Test pushThreadSavesThreadAndPopClearsIt() started.
+◇ Test thePickSurvivesARelaunch() started.
+◇ Test threadOnAMachineStillLoadingIsKeptUntilItLoads() started.
+◇ Test thePickedMachineComesBackAfterOtherChats() started.
+◇ Test closingTheRootClearsTheStore() started.
+◇ Test rowWithoutPreviewSaysWhenItChanged() started.
+◇ Test codableRoundTrip() started.
+◇ Test restoresAtOnceWhileAnotherMachineIsStillLoading() started.
+◇ Test idleRowKeepsItsPreviewInTheLabel() started.
+◇ Test aSubagentChildKeepsItsProjectAndItsWayBack() started.
+◇ Test launchRouteCancelsRestore() started.
+◇ Test deepLinkIsNotOverridden() started.
+◇ Test workingRowSpeaksTimeAndTasksInWords() started.
+◇ Test deletedThreadRootFallsBackToAideAndClears() started.
+◇ Test missingThreadRestoresProjectOnly() started.
+◇ Test missingProjectFallsBackToAideAndClearsStore() started.
+◇ Test anOpenDrawerEndsTheRestore() started.
+◇ Test threadOverTheDefaultLandingIsSavedAndRestoredOverAide() started.
+◇ Test routerWithoutStoreNeverWrites() started.
+◇ Test "A byte-order mark is not part of the first header" started.
+◇ Test theColumnBesideAThreadUsesThePick() started.
+◇ Test deepLinkOverTheDefaultLandingKeepsTheThread() started.
+◇ Test waitsForARootNotInYetWithoutShowingAide() started.
+◇ Test "A huge drawing keeps at most the point budget" started.
+◇ Test openSavesRoot() started.
+◇ Test "An Excalidraw scene keeps live shapes, points and text" started.
+◇ Test "Mermaid's settings match the web app's and theme from the palette" started.
+◇ Test "A page-filling chart is laid out phone-wide and plain boxes are rounded" started.
+◇ Test coldLaunchRestoresProjectAndThread() started.
+◇ Test "The viewer's second line is the folder, not the name again" started.
+◇ Test "CSV keeps quoted separators, doubled quotes and line breaks" started.
+◇ Test loadingEndingOpensAThreadItsMachineNeverListed() started.
+◇ Test "The diagram scrub follows the web app's forbid list" started.
+◇ Test theTeamRulesScenarioCoversLimitHoldAndRefusal() started.
+◇ Test rowNamesTheMachineOnlyWhenItTellsThreadsApart() started.
+◇ Test documentKeepsDataInsideItsScriptTag() started.
+◇ Test "Sheets and whiteboards are links the viewer opens" started.
+◇ Test "The SVG page loads nothing and runs nothing" started.
+◇ Test rowNoteShowsWhereItLivesAndRuns() started.
+◇ Test noRulesInTheDefaultScenario() started.
+◇ Test loweringAThreadClearsItsNotice() started.
+◇ Test "TSV, ragged rows and CRLF line ends" started.
+◇ Test "A closed mermaid fence is a diagram; one still streaming stays code" started.
+◇ Test "Pie slices have their own colours, none near the panel's" started.
+◇ Test switcherSaysWhichMachineAnswers() started.
+◇ Test configurationCarriesAccessDeviceAndColors() started.
+◇ Test threadsOnAnOfflineMachineGroupAsOffline() started.
+◇ Test aProjectRowKeepsItsIdentityWhenAnotherCopyLeads() started.
+◇ Test "Dark mode turns dark ink light and keeps blue blue" started.
+◇ Test theDrawerRemembersItsFoldsAndOffset() started.
+◇ Test commandsCallTheTransport() started.
+◇ Test bareLinksSurviveMessageMarkdownWithoutLinkifyingCode() started.
+◇ Test mixedLinksKeepOnlyTheSafeOnes() started.
+◇ Test "A wide diagram stays readable and scrolls; others fit as before" started.
+◇ Test aLinkedProjectRowKeepsItsIdentityWhileCopiesLoad() started.
+◇ Test minisOffWhileViewedLeavesM4Working() started.
+◇ Test otherSchemesBecomePlainText() started.
+◇ Test aShortTranscriptShowsEverything() started.
+◇ Test aLongTranscriptShowsOnlyItsNewestRows() started.
+◇ Test theDrawerListsOnePercyAndTheAssistantThatDidNotJoin() started.
+◇ Test aCollapsedReplyKeepsOnlyItsOpening() started.
+◇ Test "A huge sheet keeps its first rows and says so" started.
+◇ Test oneHugeBlockIsShortenedAtAWordBreak() started.
+◇ Test schemeCheckIgnoresCase() started.
+◇ Test percysChatsComeFromEverySeatNewestFirstWithTheirMachine() started.
+◇ Test parsesBridgeMessages() started.
+◇ Test anOfflineSeatIsOneQuietLine() started.
+◇ Test personalProjectWearsNoBadge() started.
+◇ Test webMailAndPhoneLinksStay() started.
+◇ Test aNewChatGoesToTheSeatThePhoneTalksTo() started.
+◇ Test handedOffCopyNamesWhereItsCoordinatorRuns() started.
+◇ Test aReplyWithinTheBudgetIsWhole() started.
+◇ Test theAppsOwnSchemeBecomesPlainText() started.
+◇ Test threadLinksAreNavigationOnly() started.
+◇ Test onePairedMachineStillShowsALinkedProject() started.
+◇ Test percysRowIsSelectedOnWhicheverSeatItsChatIs() started.
+◇ Test inlineCodeStillRendersAtEverySize() started.
+◇ Test fleetThreadLinksKeepMachineAndEncodedIdentifiers() started.
+◇ Test threadLinksCarryEveryIdTheyMayName() started.
+◇ Test scrollingToAnEarlierRowWidensTheWindow() started.
+◇ Test linkedProjectIsSharedFromTheRowsMachine() started.
+◇ Test turnedOffHidesEveryRow() started.
+◇ Test pairWithoutLinkStillOpensPairing() started.
+◇ Test threadLink() started.
+◇ Test pairLinkIsDecoded() started.
+◇ Test threadLinkWithEncodedParts() started.
+◇ Test aSavedSeatOpensOnTheSeatThePhoneTalksTo() started.
+◇ Test lineSuffixesAndEncodingAreDropped() started.
+◇ Test kindsFollowTheExtension() started.
+◇ Test rejectsOtherLinks() started.
+◇ Test "Frontmatter becomes the title and properties; the body stays as written" started.
+◇ Test onlyViewableAbsoluteFilesQualify() started.
+◇ Test "Values that only look like dates or IDs stay as written" started.
+◇ Test linkedAbsolutePathsOpenInTheViewer() started.
+◇ Test anOpenChatMovesOnlyWhenItsMachineGoesOffline() started.
+◇ Test internalLinksRoundTripAndRejectOtherSchemes() started.
+◇ Test "Keys read as words" started.
+◇ Test "A thread ID and its title become one link; ISO dates read as words" started.
+◇ Test "A reply that opens with frontmatter shows a title and a property card, not one big heading" started.
+◇ Test "A report's relative links open the files beside it" started.
+◇ Test backtickedAbsolutePathsBecomeLinks() started.
+◇ Test "A saved report's quoted values, lists and keys read as properties" started.
+◇ Test aideThreadNamesItsMachine() started.
+◇ Test "Frontmatter too rich for a table shows as YAML, never as a rule and a heading" started.
+◇ Test "A file with no frontmatter takes its opening heading as the page title" started.
+◇ Test doubleTapZoomsInThenBackOut() started.
+◇ Test "A title keeps its own characters and a closing hash run only after a space" started.
+◇ Test "Rules around prose and files without frontmatter come back as written" started.
+◇ Test "An indented code block that opens the body keeps its indentation" started.
+◇ Test zoomStaysInRange() started.
+◇ Test aideThreadWithoutAKnownMachineStaysPlain() started.
+◇ Test defaultScenarioHasSampleData() started.
+◇ Test aideGoesOnTheLowestEnvironmentId() started.
+◇ Test privacyPolicyLinksToTheSite() started.
+◇ Test sameRepositoryCopiesThatAreNotLinkedShowNothing() started.
+◇ Test setUpAideWaitsUntilEveryMachineIsBack() started.
+◇ Test projectThreadIsUnchanged() started.
+◇ Test "A collapsed reply counts and names its pictures" started.
+◇ Test "The opening heading names the page; one that differs from the title stays" started.
+◇ Test setupAideOnFirstOnlineMachine() started.
+◇ Test runningScenarioShowsARunWithAQueue() started.
+◇ Test aSingleLoadedCopyKeepsTheCardForItsNamedRemoteMachine() started.
+◇ Test thePromptIsRememberedPerProject() started.
+◇ Test "An image with an absolute path or a web address becomes a block of its own" started.
+◇ Test noTakeoverIsEverSent() started.
+◇ Test queuedMessagesShowTheirStateUntilTheyRun() started.
+◇ Test "Encoded, angle-bracketed, titled and linked images resolve" started.
+◇ Test pairAgainRefusesAnotherMachinesLink() started.
+◇ Test "A reply that names pictures only by path offers the first one" started.
+◇ Test sendToOfflineMachineFails() started.
+◇ Test "No fallback when the reply embeds media, names none, or only quotes code" started.
+◇ Test "What the app cannot draw stays text" started.
+◇ Test threadActionsUpdateSummaries() started.
+◇ Test stopEndsAWorkingThread() started.
+◇ Test unreachedSwitcherDetailsPreferTheApprovalCode() started.
+◇ Test machineSettingsRoundTrip() started.
+◇ Test pullToRefreshLeavesALiveConnectionAlone() started.
+◇ Test machinesLinkOfTheAwayCoordinatorOpensTheReachableCopy() started.
+◇ Test fleetSampleListsEachLinkedCopyWithTheCoordinatorArmed() started.
+◇ Test sidebarMenuIgnoresInputOrderAndSubminuteChanges() started.
+◇ Test sendWhileRunningQueues() started.
+◇ Test aideTurnedOffIsHiddenAndNeverSetUp() started.
+◇ Test removeAndReconnectMachines() started.
+◇ Test sendEchoesAndStreamsAReply() started.
+◇ Test approvalResolvesAndContinues() started.
+◇ Test case passing 1 argument onDeviceRequired → false to recordedPauseKeepsBothPhrases(onDeviceRequired:) started.
+◇ Test emptyScenarioHasNoMachines() started.
+◇ Test archivingHidesTheProject() started.
+◇ Test case passing 1 argument onDeviceRequired → true to recordedPauseKeepsBothPhrases(onDeviceRequired:) started.
+◇ Test longScenarioGivesAideALongHistoryWithLinks() started.
+◇ Test pairingRejectsBadLinksAndAddsMachines() started.
+◇ Test stopHoldsQueuedMessages() started.
+◇ Test openFillsTheRichThread() started.
+◇ Test offlineThreadIsStaleAndBlocked() started.
+◇ Test projectSettingsRoundTripWithRevisions() started.
+◇ Test emptySearchListsProjectsRecentFirstAndTypingNarrowsThem() started.
+◇ Test searchMatchesProjectsAndThreads() started.
+◇ Test groupsFilterByQuery() started.
+◇ Test elapsedLabels() started.
+◇ Test groupsByWhatTheyNeed() started.
+◇ Test case passing 2 arguments name → "Nebula", expected → "red" to colorsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "Silver Orchard", expected → "sky" to colorsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "Nebula", expected → "NA" to initialsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "specweave", expected → "fuchsia" to colorsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "Silver Orchard", expected → "SO" to initialsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "EasyChamp", expected → "violet" to colorsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "Quiet Lantern Workshop", expected → "QW" to initialsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "sketchmate", expected → "amber" to colorsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "文書", expected → "violet" to colorsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "m7forge", expected → "M7" to initialsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "M7 Forge", expected → "M7" to initialsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "X", expected → "XX" to initialsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "", expected → "fuchsia" to colorsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "1164 handoff move check", expected → "HC" to initialsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "---", expected → "PR" to initialsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "2048", expected → "20" to initialsMatchTheDesktop(name:expected:) started.
+◇ Test case passing 2 arguments name → "1164 handoff", expected → "HF" to initialsMatchTheDesktop(name:expected:) started.
+◇ Test neverPrintsHarnessMarkupAsATitle() started.
+◇ Test listsGroupsAndLabelsEachThreadAsTheDesktopDoes() started.
+◇ Test case passing 1 argument markdown → "![a](shots/a.png)" to "What the app cannot draw stays text" started.
+◇ Test case passing 1 argument markdown → "![a](ftp://example.com/a.png)" to "What the app cannot draw stays text" started.
+◇ Test case passing 1 argument markdown → "![a](/tmp/a.svg)" to "What the app cannot draw stays text" started.
+◇ Test case passing 1 argument markdown → "`![a](/tmp/a.png)`" to "What the app cannot draw stays text" started.
+◇ Test longCardStaysUnderItsCap() started.
+◇ Test waitingThreadShowsAHandAndTheSubtitle() started.
+◇ Test case passing 1 argument markdown → "![a](/tmp/a.png)
+
+Also `/tmp/b.png`." to "No fallback when the reply embeds media, names none, or only quotes code" started.
+◇ Test case passing 1 argument markdown → "![a](/tmp/notes.md)" to "What the app cannot draw stays text" started.
+➜ Test renderEvidence() skipped.
+◇ Test case passing 1 argument markdown → "![a](shots/a.png) and `/tmp/b.png`" to "No fallback when the reply embeds media, names none, or only quotes code" started.
+◇ Test case passing 1 argument markdown → "<img src="x.png"> and `/tmp/b.png`" to "No fallback when the reply embeds media, names none, or only quotes code" started.
+◇ Test case passing 1 argument markdown → "<video src="/tmp/a.mp4"></video> `/tmp/b.png`" to "No fallback when the reply embeds media, names none, or only quotes code" started.
+◇ Test case passing 1 argument markdown → "Nothing here but `/tmp/notes.md` and `relative/a.png`." to "No fallback when the reply embeds media, names none, or only quotes code" started.
+◇ Test case passing 1 argument markdown → "```
+/tmp/in-a-log.png
+```" to "No fallback when the reply embeds media, names none, or only quotes code" started.
+◇ Test case passing 1 argument markdown → "See https://example.com/a.png" to "No fallback when the reply embeds media, names none, or only quotes code" started.
+◇ Test cardButtonsAnswerWithTheirScope() started.
+◇ Test case passing 1 argument markdown → "`~/shots/a.png`" to "No fallback when the reply embeds media, names none, or only quotes code" started.
+◇ Test onlyDroppedConnectionsWake() started.
+◇ Test theContinueBannerReplacesOnlyTheSameMachinesUnreachableLine() started.
+◇ Test quotaUsesStructuredResetOrTheLegacyMessage() started.
+◇ Test settingsKeepTheProviderIdentityAndRestoreOriginalOptions() started.
+◇ Test continuePreservesBothDraftsAndReportsLastContactOnlyWhenKnown() started.
+✔ Test noArgumentsMeansLive() passed after 0.013 seconds.
+✔ Test colorsMatchTheDesktop(name:expected:) with 7 test cases passed after 0.013 seconds.
+✔ Test colorIgnoresCaseAndSurroundingSpace() passed after 0.013 seconds.
+✔ Test initialsMatchTheDesktop(name:expected:) with 10 test cases passed after 0.013 seconds.
+✔ Test drawerRoutes() passed after 0.013 seconds.
+✔ Test streamingCodeAndListContinueToRender() passed after 0.013 seconds.
+✔ Test cachedParseMatchesParseAndTracksEdits() passed after 0.013 seconds.
+✔ Test initialsNeverExceedTheServerLimit() passed after 0.013 seconds.
+✔ Test fixtureScenarioAppearanceAndRoute() passed after 0.013 seconds.
+✔ Test unknownValuesAreIgnored() passed after 0.013 seconds.
+✔ Test aideSwitch() passed after 0.013 seconds.
+✔ Test aideReadsAsAnAssistantNotNotifications() passed after 0.013 seconds.
+✔ Test errorToastsStayLongerAndWrap() passed after 0.013 seconds.
+✔ Test tableAfterListKeepsItsColumns() passed after 0.013 seconds.
+✔ Test announcementsCarryTheKind() passed after 0.013 seconds.
+✔ Test fixtureWithoutScenarioIsDefault() passed after 0.013 seconds.
+✔ Test warningsAndErrorsAreSpoken() passed after 0.013 seconds.
+✔ Test "A byte-order mark is not part of the first header" passed after 0.012 seconds.
+✔ Test "CSV keeps quoted separators, doubled quotes and line breaks" passed after 0.012 seconds.
+✔ Test calendarBoundariesAndDST() passed after 0.012 seconds.
+✔ Test "Mermaid's settings match the web app's and theme from the palette" passed after 0.012 seconds.
+✔ Test "The SVG page loads nothing and runs nothing" passed after 0.012 seconds.
+✔ Test "A page-filling chart is laid out phone-wide and plain boxes are rounded" passed after 0.012 seconds.
+✔ Test "The viewer's second line is the folder, not the name again" passed after 0.012 seconds.
+✔ Test "The diagram scrub follows the web app's forbid list" passed after 0.012 seconds.
+✔ Test "TSV, ragged rows and CRLF line ends" passed after 0.012 seconds.
+✔ Test "Sheets and whiteboards are links the viewer opens" passed after 0.012 seconds.
+✔ Test "A closed mermaid fence is a diagram; one still streaming stays code" passed after 0.012 seconds.
+✔ Test "Dark mode turns dark ink light and keeps blue blue" passed after 0.012 seconds.
+✔ Test "Pie slices have their own colours, none near the panel's" passed after 0.012 seconds.
+✔ Test "A wide diagram stays readable and scrolls; others fit as before" passed after 0.012 seconds.
+✔ Test "An Excalidraw scene keeps live shapes, points and text" passed after 0.012 seconds.
+✔ Test commandsCallTheTransport() passed after 0.012 seconds.
+✔ Test configurationCarriesAccessDeviceAndColors() passed after 0.012 seconds.
+✔ Test "A huge sheet keeps its first rows and says so" passed after 0.012 seconds.
+✔ Test aShortTranscriptShowsEverything() passed after 0.012 seconds.
+✔ Test parsesBridgeMessages() passed after 0.012 seconds.
+✔ Test aReplyWithinTheBudgetIsWhole() passed after 0.012 seconds.
+✔ Test threadLink() passed after 0.012 seconds.
+✔ Test pairWithoutLinkStillOpensPairing() passed after 0.012 seconds.
+✔ Test aCollapsedReplyKeepsOnlyItsOpening() passed after 0.012 seconds.
+✔ Test aLongTranscriptShowsOnlyItsNewestRows() passed after 0.012 seconds.
+✔ Test threadLinkWithEncodedParts() passed after 0.012 seconds.
+✔ Test "Keys read as words" passed after 0.011 seconds.
+✔ Test oneHugeBlockIsShortenedAtAWordBreak() passed after 0.012 seconds.
+✔ Test rejectsOtherLinks() passed after 0.011 seconds.
+✔ Test scrollingToAnEarlierRowWidensTheWindow() passed after 0.012 seconds.
+✔ Test pairLinkIsDecoded() passed after 0.012 seconds.
+✔ Test documentKeepsDataInsideItsScriptTag() passed after 0.012 seconds.
+✔ Test activeAndHeldWorkOutrankSettlement() passed after 0.013 seconds.
+✔ Test "Frontmatter too rich for a table shows as YAML, never as a rule and a heading" passed after 0.012 seconds.
+✔ Test "A reply that opens with frontmatter shows a title and a property card, not one big heading" passed after 0.012 seconds.
+✔ Test "A report's relative links open the files beside it" passed after 0.012 seconds.
+✔ Test "A file with no frontmatter takes its opening heading as the page title" passed after 0.011 seconds.
+✔ Test "Rules around prose and files without frontmatter come back as written" passed after 0.012 seconds.
+✔ Test "An indented code block that opens the body keeps its indentation" passed after 0.012 seconds.
+✔ Test "A collapsed reply counts and names its pictures" passed after 0.011 seconds.
+✔ Test "An image with an absolute path or a web address becomes a block of its own" passed after 0.011 seconds.
+✔ Test "A title keeps its own characters and a closing hash run only after a space" passed after 0.012 seconds.
+✔ Test "Encoded, angle-bracketed, titled and linked images resolve" passed after 0.011 seconds.
+✔ Test "The opening heading names the page; one that differs from the title stays" passed after 0.012 seconds.
+✔ Test "What the app cannot draw stays text" with 5 test cases passed after 0.011 seconds.
+✔ Test "A reply that names pictures only by path offers the first one" passed after 0.011 seconds.
+✔ Test "Frontmatter becomes the title and properties; the body stays as written" passed after 0.012 seconds.
+✔ Test activityDatesAndEmptyGroups() passed after 0.013 seconds.
+✔ Test "No fallback when the reply embeds media, names none, or only quotes code" with 8 test cases passed after 0.011 seconds.
+✔ Test "Values that only look like dates or IDs stay as written" passed after 0.012 seconds.
+✔ Test "A thread ID and its title become one link; ISO dates read as words" passed after 0.012 seconds.
+✔ Test groupsFilterByQuery() passed after 0.011 seconds.
+✔ Test elapsedLabels() passed after 0.011 seconds.
+✔ Test groupsByWhatTheyNeed() passed after 0.011 seconds.
+✔ Test searchMatchesProjectsAndThreads() passed after 0.011 seconds.
+✔ Suite "Launch options" passed after 0.015 seconds.
+✔ Suite "Markdown block boundaries" passed after 0.015 seconds.
+✔ Suite "Notice kinds" passed after 0.015 seconds.
+✔ Suite RecentChatGroupsTests passed after 0.015 seconds.
+✔ Suite "Device viewer" passed after 0.016 seconds.
+✔ Suite ProjectIdentityTests passed after 0.015 seconds.
+✔ Suite "Deep links" passed after 0.015 seconds.
+✔ Suite "Pictures in replies" passed after 0.015 seconds.
+✔ Test emptySearchListsProjectsRecentFirstAndTypingNarrowsThem() passed after 0.011 seconds.
+✔ Suite "Transcript window" passed after 0.015 seconds.
+✔ Suite "Formatting and grouping" passed after 0.015 seconds.
+✔ Test neverPrintsHarnessMarkupAsATitle() passed after 0.009 seconds.
+✔ Test retiredBrainAndLockIconsDrawStandIns() passed after 0.018 seconds.
+✔ Test "A saved report's quoted values, lists and keys read as properties" passed after 0.018 seconds.
+✔ Suite "Markdown files as documents" passed after 0.021 seconds.
+✔ Test loweringAThreadClearsItsNotice() passed after 0.024 seconds.
+✔ Test listsGroupsAndLabelsEachThreadAsTheDesktopDoes() passed after 0.022 seconds.
+✔ Suite "Thread list, shared cases" passed after 0.029 seconds.
+✔ Test stopEndsAWorkingThread() passed after 0.038 seconds.
+✔ Test fleetSampleListsEachLinkedCopyWithTheCoordinatorArmed() passed after 0.040 seconds.
+✔ Test machinesLinkOfTheAwayCoordinatorOpensTheReachableCopy() passed after 0.041 seconds.
+✔ Test sendWhileRunningQueues() passed after 0.042 seconds.
+✔ Test stopHoldsQueuedMessages() passed after 0.045 seconds.
+✔ Test partialWordsReplaceThemselvesAndFinalOnesStay() passed after 0.051 seconds.
+✔ Test aRefusalShowsWhyAndStops() passed after 0.051 seconds.
+✔ Test aRestartWithoutTheEndMarkKeepsTheEarlierPhrase() passed after 0.052 seconds.
+✔ Test aRevisedWordAfterAnEditIsNotRepeated() passed after 0.051 seconds.
+✔ Test recordedPauseKeepsBothPhrases(onDeviceRequired:) with 2 test cases passed after 0.052 seconds.
+✔ Test anEditWhileListeningIsKept() passed after 0.051 seconds.
+✔ Test aSettledPhraseStaysWhenTheNextStartsEmpty() passed after 0.051 seconds.
+✔ Test aPauseNeverErasesWhatWasSaid() passed after 0.052 seconds.
+✔ Test revisionsNeverWriteAPhraseTwice() passed after 0.052 seconds.
+✔ Test wordsGoInAtTheCursor() passed after 0.052 seconds.
+✔ Test aSettledPhraseIsNotRepeatedWhenTheRecognizerRepeatsIt() passed after 0.052 seconds.
+✔ Test removingThisPhoneSignsOut() passed after 0.052 seconds.
+✔ Test connectScenarioListsThisPhoneFirstThenTheMostRecent() passed after 0.053 seconds.
+✔ Test "A huge drawing keeps at most the point budget" passed after 0.071 seconds.
+✔ Suite "Diagrams, sheets and whiteboards" passed after 0.073 seconds.
+✔ Test sendToOfflineMachineFails() passed after 0.241 seconds.
+✔ Test theCursorIsTheEndOfASelection() passed after 0.244 seconds.
+✔ Test aHugeLeadingTableCollapsesToText() passed after 0.244 seconds.
+✔ Test everyMappedSymbolExists() passed after 0.247 seconds.
+✔ Test aideTurnedOffIsHiddenAndNeverSetUp() passed after 0.244 seconds.
+✔ Suite "Symbols" passed after 0.248 seconds.
+✔ Test longUserMessagesCollapse() passed after 0.248 seconds.
+✔ Test quotesNestOnlySoDeep() passed after 0.248 seconds.
+✔ Test phrasesLandOneSpaceApart() passed after 0.248 seconds.
+✔ Test aRevisionIsNotARestart() passed after 0.248 seconds.
+✔ Test aStoppedSessionsLateResultIsDropped() passed after 0.485 seconds.
+✔ Test aSecondPartContinuesAfterTheFirst() passed after 0.485 seconds.
+✔ Test theLanguageSettingPicksTheLocale() passed after 0.485 seconds.
+✔ Test removingAnotherPhoneKeepsTheAccount() passed after 0.485 seconds.
+✔ Test aPhoneThatCanOnlySayIPhoneShowsItsModel() passed after 0.485 seconds.
+✔ Test drawerRouteWaitsForDataAndNeedsMachines() passed after 0.485 seconds.
+✔ Test orderingKeepsTheRelayOrderForTies() passed after 0.485 seconds.
+✔ Test confirmationNamesThePhone() passed after 0.485 seconds.
+✔ Test modelNamesForKnownAndUnknownHardware() passed after 0.485 seconds.
+✔ Test routeRoundTripsThroughCodable() passed after 0.485 seconds.
+✔ Test landingPrefersAide() passed after 0.485 seconds.
+✔ Test landingFallsBackWhenRootIsGone() passed after 0.485 seconds.
+✔ Test launchRoutes() passed after 0.485 seconds.
+✔ Test pendingPhotoBatchesFollowTheirDraftAcrossNavigation() passed after 0.485 seconds.
+✔ Test otherScenariosOpenNoDevices() passed after 0.485 seconds.
+✔ Test closingTheDrawerEndsSearch() passed after 0.485 seconds.
+✔ Test machineChipKeepsProjectsOnThatMachineAndRowsListTheirMachines() passed after 0.485 seconds.
+✔ Test subtitleShowsTheModelAndWhenOtherPhonesWereSeen() passed after 0.485 seconds.
+✔ Test drawerLaunchRoutes() passed after 0.485 seconds.
+✔ Test deepLinksNavigate() passed after 0.485 seconds.
+✔ Test newChatStaysOnTheOpenMachinesPercy() passed after 0.485 seconds.
+✔ Test threadFilterListsTheProjectsMachinesThenAnyOtherAThreadIsOn() passed after 0.485 seconds.
+✔ Test theMachineChipFiltersUntilItsMachineIsGone() passed after 0.485 seconds.
+✔ Test selectionFollowsTheRouter() passed after 0.485 seconds.
+✔ Test drawerShowsMachineOnlyForSharedTitles() passed after 0.485 seconds.
+✔ Test anAideThreadListsAidesThreads() passed after 0.485 seconds.
+✔ Test refinedValues() passed after 0.485 seconds.
+✔ Test launchRouteWaitsForData() passed after 0.485 seconds.
+✔ Test routeRoundTrips() passed after 0.485 seconds.
+✔ Test namesTheAccountOnlyWhenSignedIn() passed after 0.485 seconds.
+✔ Test theThreadsModeLastsWhileThreadsChange() passed after 0.485 seconds.
+✔ Test aLinkWithNoOpenerGetsNoCoordinatorFromTheRoot() passed after 0.485 seconds.
+✔ Test besideAidesCoordinatorTheListIsAidesThreads() passed after 0.485 seconds.
+✔ Test theColumnHoldsTheOpenThreadsCoordinator() passed after 0.485 seconds.
+✔ Test everyThreadStateHasItsOwnMark() passed after 0.485 seconds.
+✔ Test switchingTheRootForgetsTheColumnsChoice() passed after 0.485 seconds.
+✔ Test stepsSignInWithTheSameAccount() passed after 0.485 seconds.
+✔ Test theListKeepsItsScopeOnScreensWithoutAProject() passed after 0.485 seconds.
+✔ Test allProjectsEndsWhenAChatOpens() passed after 0.485 seconds.
+✔ Test defaultScenarioListsTheOfflineLaptopsThreadsAsUnknown() passed after 0.485 seconds.
+✔ Test aStatusChangeNeverMovesARow() passed after 0.485 seconds.
+✔ Test openClearsPathAndClosesDrawer() passed after 0.485 seconds.
+✔ Test goingBackIntoTheOpenProjectLeavesItsChatAlone() passed after 0.485 seconds.
+✔ Test aThreadInNoListFollowsTheScreenItWasOpenedFrom() passed after 0.485 seconds.
+✔ Test aThreadInNoListKeepsTheChatItWasOpenedFrom() passed after 0.485 seconds.
+✔ Test bothColumnsAreAlwaysAboutTheSameProject() passed after 0.485 seconds.
+✔ Test linksMatchTheDesktopDialog() passed after 0.485 seconds.
+✔ Test newChatOpensAideWithComposerFocus() passed after 0.485 seconds.
+✔ Test blipScenariosParseFromLaunchArguments() passed after 0.485 seconds.
+✔ Test everyWayIntoAChatEndsAllProjects() passed after 0.485 seconds.
+✔ Test coordinatorRouteOpensTheActiveCoordinator() passed after 0.485 seconds.
+✔ Test theOpenThreadIsNotPushedOntoItself() passed after 0.485 seconds.
+✔ Test aThreadWhoseMachineControlIsInTheRailNamesItsMachine() passed after 0.485 seconds.
+✔ Test theColumnsSwitcherLeavesTheThreadOpen() passed after 0.485 seconds.
+✔ Test groupedThreadsFoldAcrossGroupsInOrder() passed after 0.485 seconds.
+✔ Test fleetScenarioMergesBothMachinesIntoOneProject() passed after 0.485 seconds.
+✔ Test onlyAOneSidedRegionIsAStatusRail() passed after 0.485 seconds.
+✔ Test aCoordinatorSaysWhoseCoordinatorItIs() passed after 0.485 seconds.
+✔ Test theLineGoesBackToTheThreadsCoordinator() passed after 0.485 seconds.
+✔ Test aThreadWithoutAProjectIsJustAThread() passed after 0.485 seconds.
+✔ Test theSettingKeepsTheListAndIsRemembered() passed after 0.485 seconds.
+✔ Test thePaneSwitchPicksOneOrBothPanes() passed after 0.485 seconds.
+✔ Test aWorkerThreadNamesItsProject() passed after 0.485 seconds.
+✔ Test besideTheColumnTheCoordinatorTakesFocusInPlace() passed after 0.485 seconds.
+✔ Test aPersonalProjectsThreadNamesItsMachine() passed after 0.485 seconds.
+✔ Test sampleDataRunsOnItsOwnModel() passed after 0.485 seconds.
+✔ Test aLinkedProjectGoesBackToItsActiveCoordinatorOnAnotherMachine() passed after 0.485 seconds.
+✔ Test liveFactoryIsUsedWithoutFixtureArgument() passed after 0.485 seconds.
+✔ Test aideKeepsItsOwnSubtitle() passed after 0.485 seconds.
+✔ Test aideArgumentHidesAideInSampleData() passed after 0.485 seconds.
+✔ Test sameFolderTwiceOnOneMachineHasNoSwitcher() passed after 0.485 seconds.
+✔ Test aCopyThatLeftTheProjectFallsBack() passed after 0.484 seconds.
+✔ Test listsEachMachineOnce() passed after 0.485 seconds.
+✔ Test anotherMachineIsRepresentedByItsLinkedCopy() passed after 0.485 seconds.
+✔ Test noLabelUsesAbbreviations() passed after 0.485 seconds.
+✔ Test pickingTheActiveCoordinatorAgainSticks() passed after 0.484 seconds.
+✔ Test thePickFollowsTheProjectWhicheverCopyLeadsTheRow() passed after 0.484 seconds.
+✔ Test separateCheckoutsOnOneMachineEachStayOpenable() passed after 0.485 seconds.
+✔ Test fixtureArgumentPicksScenario() passed after 0.485 seconds.
+✔ Test selectingAMachineReplacesTheStack() passed after 0.485 seconds.
+✔ Test withoutAPickTheRowOpensTheActiveCoordinator() passed after 0.485 seconds.
+✔ Test thePickSurvivesARelaunch() passed after 0.484 seconds.
+✔ Test projectAndThreadOnDifferentMachines() passed after 0.485 seconds.
+✔ Test closingTheRootClearsTheStore() passed after 0.484 seconds.
+✔ Test onlyAWorkerThreadShowsItsIncrement() passed after 0.485 seconds.
+✔ Test handleOpensPairing() passed after 0.485 seconds.
+✔ Test pushThreadSavesThreadAndPopClearsIt() passed after 0.485 seconds.
+✔ Test fromAllProjectsTheCoordinatorReplacesTheThread() passed after 0.485 seconds.
+✔ Test rowWithoutPreviewSaysWhenItChanged() passed after 0.485 seconds.
+✔ Test aSubagentChildKeepsItsProjectAndItsWayBack() passed after 0.485 seconds.
+✔ Test launchRouteCancelsRestore() passed after 0.485 seconds.
+✔ Suite "Your phones" passed after 0.487 seconds.
+✔ Test deepLinkIsNotOverridden() passed after 0.485 seconds.
+✔ Test navigatingBeforeLoadCancelsRestore() passed after 0.485 seconds.
+✔ Test thePickedMachineComesBackAfterOtherChats() passed after 0.485 seconds.
+✔ Test restoresAtOnceWhileAnotherMachineIsStillLoading() passed after 0.485 seconds.
+✔ Test threadOnAMachineStillLoadingIsKeptUntilItLoads() passed after 0.485 seconds.
+✔ Test idleRowKeepsItsPreviewInTheLabel() passed after 0.485 seconds.
+✔ Test missingProjectFallsBackToAideAndClearsStore() passed after 0.485 seconds.
+✔ Test deletedThreadRootFallsBackToAideAndClears() passed after 0.485 seconds.
+✔ Test openSavesRoot() passed after 0.485 seconds.
+✔ Test threadOverTheDefaultLandingIsSavedAndRestoredOverAide() passed after 0.485 seconds.
+✔ Test routerWithoutStoreNeverWrites() passed after 0.485 seconds.
+✔ Test waitsForARootNotInYetWithoutShowingAide() passed after 0.485 seconds.
+✔ Test coldLaunchRestoresProjectAndThread() passed after 0.485 seconds.
+✔ Test workingRowSpeaksTimeAndTasksInWords() passed after 0.485 seconds.
+✔ Test codableRoundTrip() passed after 0.485 seconds.
+✔ Test theTeamRulesScenarioCoversLimitHoldAndRefusal() passed after 0.484 seconds.
+✔ Test noRulesInTheDefaultScenario() passed after 0.484 seconds.
+✔ Test rowNoteShowsWhereItLivesAndRuns() passed after 0.484 seconds.
+✔ Test switcherSaysWhichMachineAnswers() passed after 0.484 seconds.
+✔ Test theColumnBesideAThreadUsesThePick() passed after 0.485 seconds.
+✔ Test aProjectRowKeepsItsIdentityWhenAnotherCopyLeads() passed after 0.484 seconds.
+✔ Test loadingEndingOpensAThreadItsMachineNeverListed() passed after 0.485 seconds.
+✔ Test aLinkedProjectRowKeepsItsIdentityWhileCopiesLoad() passed after 0.484 seconds.
+✔ Test rowNamesTheMachineOnlyWhenItTellsThreadsApart() passed after 0.485 seconds.
+✔ Test anOpenDrawerEndsTheRestore() passed after 0.485 seconds.
+✔ Test otherSchemesBecomePlainText() passed after 0.484 seconds.
+✔ Test threadsOnAnOfflineMachineGroupAsOffline() passed after 0.484 seconds.
+✔ Test theDrawerListsOnePercyAndTheAssistantThatDidNotJoin() passed after 0.484 seconds.
+✔ Test schemeCheckIgnoresCase() passed after 0.484 seconds.
+✔ Suite "Add a device or machine" passed after 0.487 seconds.
+✔ Suite "Design refinements" passed after 0.487 seconds.
+✔ Test missingThreadRestoresProjectOnly() passed after 0.485 seconds.
+✔ Test deepLinkOverTheDefaultLandingKeepsTheThread() passed after 0.485 seconds.
+✔ Suite "Bootstrap" passed after 0.487 seconds.
+✔ Suite "Chat kind line" passed after 0.487 seconds.
+✔ Suite "Orchestrator switcher choices" passed after 0.487 seconds.
+✔ Test theDrawerRemembersItsFoldsAndOffset() passed after 0.484 seconds.
+✔ Test bareLinksSurviveMessageMarkdownWithoutLinkifyingCode() passed after 0.484 seconds.
+✔ Test mixedLinksKeepOnlyTheSafeOnes() passed after 0.484 seconds.
+✔ Suite "Router" passed after 0.488 seconds.
+✔ Suite "Coordinator pick" passed after 0.488 seconds.
+✔ Test percysChatsComeFromEverySeatNewestFirstWithTheirMachine() passed after 0.486 seconds.
+✔ Test personalProjectWearsNoBadge() passed after 0.485 seconds.
+✔ Suite "Last opened" passed after 0.488 seconds.
+✔ Test anOfflineSeatIsOneQuietLine() passed after 0.486 seconds.
+✔ Test aNewChatGoesToTheSeatThePhoneTalksTo() passed after 0.485 seconds.
+✔ Test handedOffCopyNamesWhereItsCoordinatorRuns() passed after 0.485 seconds.
+✔ Test theAppsOwnSchemeBecomesPlainText() passed after 0.485 seconds.
+✔ Test webMailAndPhoneLinksStay() passed after 0.485 seconds.
+✔ Test threadLinksAreNavigationOnly() passed after 0.485 seconds.
+✔ Test percysRowIsSelectedOnWhicheverSeatItsChatIs() passed after 0.485 seconds.
+✔ Test inlineCodeStillRendersAtEverySize() passed after 0.485 seconds.
+✔ Test onePairedMachineStillShowsALinkedProject() passed after 0.485 seconds.
+✔ Test fleetThreadLinksKeepMachineAndEncodedIdentifiers() passed after 0.485 seconds.
+✔ Suite "Overview row speech" passed after 0.488 seconds.
+✔ Test threadLinksCarryEveryIdTheyMayName() passed after 0.485 seconds.
+✔ Test linkedProjectIsSharedFromTheRowsMachine() passed after 0.485 seconds.
+✔ Test lineSuffixesAndEncodingAreDropped() passed after 0.485 seconds.
+✔ Test aSavedSeatOpensOnTheSeatThePhoneTalksTo() passed after 0.485 seconds.
+✔ Test kindsFollowTheExtension() passed after 0.485 seconds.
+✔ Test onlyViewableAbsoluteFilesQualify() passed after 0.485 seconds.
+✔ Test anOpenChatMovesOnlyWhenItsMachineGoesOffline() passed after 0.485 seconds.
+✔ Test turnedOffHidesEveryRow() passed after 0.485 seconds.
+✔ Test internalLinksRoundTripAndRejectOtherSchemes() passed after 0.485 seconds.
+✔ Test backtickedAbsolutePathsBecomeLinks() passed after 0.485 seconds.
+✔ Test aideThreadNamesItsMachine() passed after 0.485 seconds.
+✔ Test doubleTapZoomsInThenBackOut() passed after 0.485 seconds.
+✔ Test zoomStaysInRange() passed after 0.485 seconds.
+✔ Test linkedAbsolutePathsOpenInTheViewer() passed after 0.485 seconds.
+✔ Test sameRepositoryCopiesThatAreNotLinkedShowNothing() passed after 0.485 seconds.
+✔ Test privacyPolicyLinksToTheSite() passed after 0.485 seconds.
+✔ Suite "Sidebar selection" passed after 0.489 seconds.
+✔ Suite "Fixture team rules" passed after 0.489 seconds.
+✔ Suite "Rows on an unreachable machine" passed after 0.489 seconds.
+✔ Test setUpAideWaitsUntilEveryMachineIsBack() passed after 0.485 seconds.
+✔ Test thePromptIsRememberedPerProject() passed after 0.485 seconds.
+✔ Test projectThreadIsUnchanged() passed after 0.485 seconds.
+✔ Suite "Long lists keep their place" passed after 0.489 seconds.
+✔ Test noTakeoverIsEverSent() passed after 0.485 seconds.
+✔ Test runningScenarioShowsARunWithAQueue() passed after 0.485 seconds.
+✔ Test defaultScenarioHasSampleData() passed after 0.485 seconds.
+✔ Test aSingleLoadedCopyKeepsTheCardForItsNamedRemoteMachine() passed after 0.485 seconds.
+✔ Test threadActionsUpdateSummaries() passed after 0.485 seconds.
+✔ Test unreachedSwitcherDetailsPreferTheApprovalCode() passed after 0.485 seconds.
+✔ Test aideThreadWithoutAKnownMachineStaysPlain() passed after 0.485 seconds.
+✔ Test emptyScenarioHasNoMachines() passed after 0.485 seconds.
+✔ Suite "Shared project badge" passed after 0.489 seconds.
+✔ Suite "Host file links" passed after 0.489 seconds.
+✔ Suite "Thread subtitle" passed after 0.489 seconds.
+✔ Suite "Markdown links" passed after 0.489 seconds.
+✔ Suite "Message picture viewer" passed after 0.489 seconds.
+✔ Suite "One Percy" passed after 0.489 seconds.
+✔ Test pullToRefreshLeavesALiveConnectionAlone() passed after 0.486 seconds.
+✔ Test archivingHidesTheProject() passed after 0.487 seconds.
+✔ Test longScenarioGivesAideALongHistoryWithLinks() passed after 0.487 seconds.
+✔ Test offlineThreadIsStaleAndBlocked() passed after 0.487 seconds.
+✔ Test sidebarMenuIgnoresInputOrderAndSubminuteChanges() passed after 0.487 seconds.
+✔ Test openFillsTheRichThread() passed after 0.487 seconds.
+✔ Suite LinkedProjectViewTests passed after 0.491 seconds.
+✔ Test longCardStaysUnderItsCap() passed after 0.478 seconds.
+✔ Test waitingThreadShowsAHandAndTheSubtitle() passed after 0.478 seconds.
+✔ Test cardButtonsAnswerWithTheirScope() passed after 0.478 seconds.
+✔ Test theContinueBannerReplacesOnlyTheSameMachinesUnreachableLine() passed after 0.477 seconds.
+✔ Test quotaUsesStructuredResetOrTheLegacyMessage() passed after 0.477 seconds.
+✔ Test continuePreservesBothDraftsAndReportsLastContactOnlyWhenKnown() passed after 0.477 seconds.
+✔ Test settingsKeepTheProviderIdentityAndRestoreOriginalOptions() passed after 0.477 seconds.
+✔ Suite "Access request card" passed after 0.491 seconds.
+✔ Test onlyDroppedConnectionsWake() passed after 0.477 seconds.
+✔ Test aideGoesOnTheLowestEnvironmentId() passed after 0.488 seconds.
+✔ Test setupAideOnFirstOnlineMachine() passed after 0.488 seconds.
+✔ Suite "Machine wake" passed after 0.491 seconds.
+✔ Suite "Screen model rules" passed after 0.491 seconds.
+✔ Suite CoordinatorRecoveryTests passed after 0.491 seconds.
+✔ Test pairAgainRefusesAnotherMachinesLink() passed after 0.488 seconds.
+✔ Test devicesScenarioOpensDevicesInThreads() passed after 0.491 seconds.
+✔ Suite "Fixture devices" passed after 0.492 seconds.
+✔ Test removeAndReconnectMachines() passed after 0.489 seconds.
+✔ Test machineSettingsRoundTrip() passed after 0.490 seconds.
+✔ Test pairingRejectsBadLinksAndAddsMachines() passed after 0.489 seconds.
+✔ Test projectSettingsRoundTripWithRevisions() passed after 0.490 seconds.
+✔ Test sendEchoesAndStreamsAReply() passed after 0.490 seconds.
+✔ Test approvalResolvesAndContinues() passed after 0.491 seconds.
+✔ Test queuedMessagesShowTheirStateUntilTheyRun() passed after 0.492 seconds.
+✔ Suite "Fixture engine" passed after 0.496 seconds.
+✔ Test m4OffMidSessionThenBackKeepsTheSameRows() passed after 0.528 seconds.
+✔ Test m4CoordinatorViewedWhileM4DropsGoesOfflineAndBack() passed after 0.533 seconds.
+✔ Test minisOffWhileViewedLeavesM4Working() passed after 0.533 seconds.
+✔ Test aChatOnScreenTwiceKeepsUpdatingWhenOneCopyCloses() passed after 0.534 seconds.
+✔ Suite "Fleet fixture faults" passed after 0.536 seconds.
+✔ Test aForgottenMicStopsAfterSilence() passed after 0.642 seconds.
+✔ Suite "Dictation" passed after 0.643 seconds.
+✔ Test run with 301 tests in 43 suites passed after 0.643 seconds.
+exit 0

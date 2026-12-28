@@ -1,0 +1,106 @@
+{
+  "inputs": {
+    "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/game/server/room.ts": "4077d1665ee5cb981ad51a9996c9884ba8c5de29bd378464f44d74efd38b8474",
+    "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/game/server/rules.ts": "2c8567b13ef1678024d89977f1446c4a6a0defa7fb4ad41240a4bc50b12d7b7d",
+    "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/game/server/worker.mjs": "993883d563a8478958a0ec256a1b22b71c558becb3a5cd5ded398ff0fd3e65f3",
+    "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/game/src/net/wire.ts": "07abd471ad253d4063059c0bbe84dea87320ed7174e9ffc75b57b685150b9a59",
+    "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/site/previous.toml": "1aa80d12082f38d7ec7f4e351785b0d6b65b56eddfaa739622652aa6b8f98245",
+    "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/site/rooms.toml": "19b1e8e8ecfc7872cd152b742ddef2e6aede4e58d00195660e3a86669e2bc28c",
+    "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/site/site-a.toml": "4e0c8394a4098e5a63a040c00a9dec27c446429ef8bc426fa5e16f1fe3e8026a",
+    "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/site/site-b.toml": "2da850241aff4015576c0933315b8ee0f4187694504e0aa9bd6143390dca9e2f",
+    "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/site/site.mjs": "2d6ffdde401801abcb8534938d7ec1cedea851979035040d20053f990e813b29",
+    "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/site/site.toml": "128202c3493fba97792c12abcf48ef700ce07740052ba8a03d9ad73efc11db40",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/engine.mjs": "c2bc2583c8c557ab52bf044d1caab07893fb5515d81d8058d788a084f6f56bac",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/bank-link.js": "9d7e69d5b59561a389d9ad26d5df5042cc275ec9df60238ec58d2338570182b7",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/challenge.js": "121f9e6930784accf99b1fced0109ea5d0e9041a9f0b74f4e9cc0a3ce6079cd0",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/citizens.js": "1dd7d7ea791f1036d3af888c092cb51505623d369fed64e32492aabc6eb14ab8",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/course.js": "78e0f1225dfce923a93ed70ad6c1c69676f2c1519f6014ed2d2674a43ffac357",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/curbs.js": "23e6a8befe7397d952b23011dfdfa8a7d85a5eddbb758341ada9e2d45b436945",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/fixture-layout.js": "f4291ab2ab0376184f79e500b1eb878767ab6c1365773472e89248819b1bb253",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/garage.js": "9bad661458b42d0d397ae97d58b93a704ced0b7985fff06acd9cb1587edf11e3",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/hands.js": "7ca7e5244484481468aa09742ccad892c6e6c9ae05c5f5f163d862d43486ab0c",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/immersion.js": "5e6e2d89161ba0b31fde7c07e3245329a3fac5c5de58ad56b4ea0f87b05b1469",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/impact.js": "2cc024eb7d6a47437e39bfc0603aab607a7648ca50b277bac92d31db64a16d24",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/patrol.js": "afa37a0e81135a1e26e35df7bf977451bdcb0fadf5fd8f08aacdad1ee09f0b58",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/relay.js": "b0b427c90e9173871ae5809ab81f3a0b592ff38365d44e0f79bac6cfd2b0593a",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/road-feel.js": "e9bda908d8b527399e2bdb6b2b6056e92488c044f4a00a320e2d5ac2a783347c",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/terrain.js": "149d33ea622d9a0b3fe39c668ccf096ecf3d2cde7f7467e20855327e12d198a7",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/traffic.js": "ea7fa83d4fc892de0cd56ee919c815120280fa59cf695c978189ff6a0c28fa04",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/transfer.js": "0e0ff4265c842077288544611c8c3ddf79494a5cd284012c33f007ebfda93a22",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/traverse.js": "11ccadf9ad2b0ac95bab6713b982d2faf8312ded73122e7e56cfbf778a3cbfb5",
+    "/Users/anton/Projects/github/specweave-umb/tidebreak-run/worker.mjs": "0a7ce741962614cd6f0c604326a66c0a01c7310f407b15f3c66d9473af58c4a8"
+  },
+  "maps": {
+    "rooms/worker.js without marker": [],
+    "rooms/worker.js.map": [
+      "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/game/server/worker.mjs",
+      "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/game/src/net/wire.ts",
+      "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/game/server/rules.ts",
+      "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/game/server/room.ts"
+    ],
+    "site-a/site.js without marker": [],
+    "site-a/site.js.map": [
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/bank-link.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/course.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/terrain.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/traffic.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/curbs.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/fixture-layout.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/traverse.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/road-feel.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/impact.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/patrol.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/citizens.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/hands.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/garage.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/challenge.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/immersion.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/transfer.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/relay.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/engine.mjs",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/worker.mjs",
+      "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/site/site.mjs"
+    ],
+    "site-b/site.js without marker": [],
+    "site-b/site.js.map": [
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/bank-link.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/course.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/terrain.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/traffic.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/curbs.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/fixture-layout.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/traverse.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/road-feel.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/impact.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/patrol.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/citizens.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/hands.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/garage.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/challenge.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/immersion.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/transfer.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/public/relay.js",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/engine.mjs",
+      "/Users/anton/Projects/github/specweave-umb/tidebreak-run/worker.mjs",
+      "/Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/release-d9081b5696/site/site.mjs"
+    ]
+  },
+  "outputs": {
+    "rooms": {
+      "README.md": "0c7ea13681acbf0bd27b6940e1dd256d8514b80fab10bc9c8c991be05f181d89",
+      "worker.js": "264f346e1b6d294b52d8e7eeb31afda9a9f04ea3504f338b7980c416b71d450e",
+      "worker.js.map": "2a4ce198041eba3f79d92f7abb349984edfc61d14a7cb9e940bdc9dbef3fb200"
+    },
+    "site-a": {
+      "README.md": "7d7a2d58e9dee7f8a565cd1cc9cc93f1abf83315953cf35a261592e7ce869b8b",
+      "site.js": "97844b4c3d998c77f7fc318ddadec1d62ecfc126a012504f20eb91c4b8f4744c",
+      "site.js.map": "38bf293894700189b8f3d6c5d6a38d2b1a9f91f51731735b94ad79a8d4504c0a"
+    },
+    "site-b": {
+      "README.md": "7d7a2d58e9dee7f8a565cd1cc9cc93f1abf83315953cf35a261592e7ce869b8b",
+      "site.js": "97844b4c3d998c77f7fc318ddadec1d62ecfc126a012504f20eb91c4b8f4744c",
+      "site.js.map": "63d3840c73e49b9213f7bc8a7af46c93dc10911ddc4b51b4a248b81448b82551"
+    }
+  },
+  "rev": "d9081b56961c8c06b2d94bef437dcf9a7508bac2"
+}

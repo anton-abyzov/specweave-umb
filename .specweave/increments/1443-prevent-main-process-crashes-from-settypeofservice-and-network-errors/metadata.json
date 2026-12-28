@@ -1,18 +1,18 @@
 {
   "id": "1443-prevent-main-process-crashes-from-settypeofservice-and-network-errors",
   "uuid": "14e903f2-b701-4aea-9273-e7593777106f",
-  "status": "paused",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T03:19:44.965Z",
-  "updated": "2026-12-04T17:23:29.312Z",
-  "lastActivity": "2026-12-04T17:23:29.312Z",
+  "updated": "2026-12-14T00:54:00.053Z",
+  "lastActivity": "2026-12-14T00:54:00.053Z",
   "title": "Prevent main-process crashes from setTypeOfService and network errors",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
   "externalLinks": {},
-  "pausedReason": "Fix first: Sol review of draft PR 1135 (DesktopProcessErrorGuard.ts:461,470); making non-network leaves fatal needs an owner decision",
-  "pausedAt": "2026-12-04T17:23:29.312Z"
+  "readyForReviewAt": "2026-12-14T00:54:00.051Z",
+  "approvedAt": "2026-12-14T00:54:00.053Z"
 }

@@ -1,0 +1,168 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Persi design directions</title><style>
+body{font:15px/1.5 var(--font-sans,system-ui,sans-serif);padding:20px;max-width:1100px;margin:0 auto}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:17px;margin:28px 0 4px}p{margin:0 0 10px;max-width:68ch}.lead{color:var(--muted-foreground)}
+.bar{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap;align-items:center}
+button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--foreground);cursor:pointer}
+button[aria-pressed=true]{background:var(--primary);color:var(--primary-foreground);border-color:transparent}button:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.mock{--bg:#fcfcfb;--panel:#fff;--side:#fbfbf9;--ink:#1f1f1f;--mut:#5c5b58;--line:#e3e3e2;--sel:#edece9;--acc:#6d4fb5;--gold:transparent;--rowh:28px;--fs:13px;--mk:18px;--sh1:none;--sh2:none;--rad:8px;
+ display:grid;grid-template-columns:230px 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);color:var(--ink);font-size:var(--fs);line-height:1.35}
+.dark .mock{--bg:#262624;--panel:#30302e;--side:#1f1e1d;--ink:#f1f0ec;--mut:#a8a69f;--line:#3a3a37;--sel:#3a3a37;--acc:#a88cf6}
+.mock:not([data-dir=today]){--bg:#f8f7f9;--panel:#fff;--side:#efedf2;--ink:#241523;--mut:#675d69;--line:#dedae5;--sel:#ece6f8}
+.dark .mock:not([data-dir=today]){--bg:#16131d;--panel:#201c29;--side:#110e17;--ink:#f3eff9;--mut:#a69fb2;--line:#322c3e;--sel:#2b2340}
+.mock[data-dir=b],.mock[data-dir=c]{--gold:#9a6200;--rowh:32px;--rad:10px;--sh1:0 1px 2px rgba(36,21,35,.06),0 1px 1px rgba(36,21,35,.04);--sh2:0 6px 18px -6px rgba(36,21,35,.18),0 2px 4px rgba(36,21,35,.06)}
+.dark .mock[data-dir=b],.dark .mock[data-dir=c]{--gold:#ffc24d;--panel:#272233;--sh1:0 1px 0 rgba(255,255,255,.04) inset,0 1px 2px rgba(0,0,0,.4);--sh2:0 1px 0 rgba(255,255,255,.05) inset,0 10px 24px -8px rgba(0,0,0,.6)}
+.mock[data-dir=c]{--rowh:36px;--fs:14px;--mk:22px;--rad:12px;grid-template-columns:250px 1fr}
+.mock aside{background:var(--side);border-right:1px solid var(--line);padding:10px 8px}
+.brand{display:flex;gap:8px;align-items:center;font-weight:600;padding:4px 8px 8px}.caret{font:600 11px var(--font-mono,ui-monospace,monospace);background:var(--acc);color:#fff;border-radius:6px;padding:3px 5px}
+.sect{font-size:11px;color:var(--mut);padding:10px 8px 4px}
+.row{position:relative;display:flex;align-items:center;gap:8px;height:var(--rowh);padding:0 8px;border-radius:7px;white-space:nowrap;overflow:hidden}
+.row span{overflow:hidden;text-overflow:ellipsis;flex:1}.row.sub{padding-left:26px;color:var(--mut)}.row.ask{color:var(--acc);font-weight:500}
+.row.sel{background:var(--sel);font-weight:500}.row.sel::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:2.5px;border-radius:2px;background:var(--gold)}
+.mk{width:var(--mk);height:var(--mk);border-radius:25%;flex:none;font-family:var(--font-sans,system-ui);background-image:linear-gradient(135deg,rgba(255,255,255,.14),rgba(0,0,0,.24))!important;background-blend-mode:normal}
+.dot{width:7px;height:7px;border-radius:50%;flex:none;display:inline-block}.working{background:#2563a8}.waiting{background:#9a4f08}.done{background:#35704a}.dark .working{background:#6ea8e8}.dark .waiting{background:#e8a85c}.dark .done{background:#74c08a}
+.mock main{padding:14px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.mock header{display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}.mock header .mk{width:calc(var(--mk) + 10px);height:calc(var(--mk) + 10px)}
+.mock small{display:block;color:var(--mut);font-size:.86em}.mock strong{font-weight:600}
+.msg{max-width:46ch}
+.card{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);padding:10px 12px;box-shadow:var(--sh1)}
+.mock[data-dir=c] .card{box-shadow:var(--sh2);padding:14px 16px}
+.chip{margin-left:auto;font-size:.82em;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:2px 8px;white-space:nowrap}
+.hand{flex-wrap:wrap}.who{display:flex;flex-direction:column;align-items:center;gap:3px}.who .mk{width:26px;height:26px}
+.line{flex:1;min-width:50px;height:2px;background:var(--line);border-radius:2px;overflow:hidden}.line i{display:block;height:100%;width:100%;background:var(--acc);transform-origin:left}
+.mock[data-dir=b] .line i,.mock[data-dir=c] .line i{background:linear-gradient(90deg,var(--acc),var(--gold))}
+.composer{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:calc(var(--rad) + 2px);padding:10px 12px;color:var(--mut);box-shadow:var(--sh2)}
+.foot{display:flex;gap:12px;align-items:center;margin-top:10px;font-size:.84em;flex-wrap:wrap}.meter{width:60px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}.meter i{display:block;width:43%;height:100%;background:var(--acc)}
+@media (prefers-reduced-motion:no-preference){
+ .mock[data-dir=a] .dot,.mock[data-dir=a] .row{transition:background-color .12s ease}
+ .play .mock:is([data-dir=b],[data-dir=c]) .tone{animation:settle .28s cubic-bezier(.2,.8,.2,1) both}
+ .play .mock:is([data-dir=b],[data-dir=c]) .worker{animation:arrive .26s cubic-bezier(.2,.8,.2,1) both}
+ .play .mock:is([data-dir=b],[data-dir=c]) .line i{animation:draw .5s .15s cubic-bezier(.2,.8,.2,1) both}
+ @keyframes settle{from{transform:scale(2.2);opacity:0}to{transform:none;opacity:1}}
+ @keyframes arrive{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+ @keyframes draw{from{transform:scaleX(0)}to{transform:none}}}
+.sb{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.sb .mock{display:block;padding:12px}.sbbar{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);margin:12px -12px -12px;padding:6px 12px;font-size:11px;color:var(--mut);background:var(--side)}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--border);padding:7px 8px;text-align:left;vertical-align:top}
+@media (max-width:640px){.mock{grid-template-columns:1fr!important}.mock aside{border-right:0;border-bottom:1px solid var(--line)}body{padding:12px}}
+</style></head><body>
+<h1>Persi design directions</h1>
+<p class="lead">Increment 1750. Three directions next to today's look. Project marks are the real generated ones from pull request 2127. Nothing here is built yet beyond the marks: pick a direction and the restyle follows it.</p>
+<div class="bar" role="group" aria-label="Preview controls"><button id="l" aria-pressed="false">Light</button><button id="d" aria-pressed="false">Dark</button><button id="p">Play the motion</button><span class="lead">Motion plays in B and C. With reduced motion on, you see the final state.</span></div>
+<h2>Today</h2><p>Warm greys, letters only, 28 px rows, no shared shadows or motion.</p>
+<div class="mock" data-dir="today">
+  <aside>
+    <div class="brand"><b class="caret">&gt;_</b> Persi</div>
+    <div class="row ask"><span>Ask Persi</span></div>
+    <div class="sect">Projects</div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">PI</text></svg><span>Persi</span></div>
+  <div class="row sel"><svg viewBox="0 0 16 16" class="mk" style="background:#4b5563"><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SU</text></svg><span>specweave-umb</span></div>
+  <div class="row sub"><i class="dot working tone"></i><span>Project marks and design preview</span></div>
+  <div class="row sub"><i class="dot waiting"></i><span>Card answers keep their source</span></div>
+  <div class="row sub"><i class="dot done"></i><span>Window survives memory pressure</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SO</text></svg><span>Silver Orchard</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#b45309"><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">TK</text></svg><span>Tidebreak</span><i class="dot working"></i></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">HN</text></svg><span>Halfturn</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">EP</text></svg><span>EasyChamp</span></div>
+  </aside>
+  <main>
+    <header><svg viewBox="0 0 16 16" class="mk" style="background:#4b5563"><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SU</text></svg><div><strong>Project marks and design preview</strong><small>specweave-umb · Fable 5.2</small></div></header>
+    <div class="msg">Phase 1 is in review. The preview is ready for your pick.</div>
+    <div class="card worker"><i class="dot working tone"></i><div><strong>Worker started</strong><small>Project marks review · Gemini 4 Neon</small></div><span class="chip">Working 22 s</span></div>
+    <div class="card hand"><div class="who"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">PI</text></svg><small>Fable 5.2</small></div><div class="line"><i></i></div><div class="who"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">HN</text></svg><small>Opus 5.5</small></div><span class="chip">Handed over at the usage limit</span></div>
+    <div class="composer"><span>Message the thread</span><div class="foot"><span>Fable 5.2 · High</span><span>M5</span><span class="meter"><i></i></span><span>43% of 5 h</span></div></div>
+  </main>
+</div><h2>A. Quiet</h2><p>Brand neutrals and iris only. Hairline borders, no shadows, no gold. Motion is a 120 ms colour change. Closest to the Weave rules; smallest change.</p>
+<div class="mock" data-dir="a">
+  <aside>
+    <div class="brand"><b class="caret">&gt;_</b> Persi</div>
+    <div class="row ask"><span>Ask Persi</span></div>
+    <div class="sect">Projects</div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><circle cx="0" cy="0" r="5.4" fill="#fff" fill-opacity="0.32"/><circle cx="0" cy="0" r="7.6" fill="none" stroke="#fff" stroke-opacity="0.42" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">PI</text></svg><span>Persi</span></div>
+  <div class="row sel"><svg viewBox="0 0 16 16" class="mk" style="background:#4b5563"><circle cx="0" cy="0" r="4.5" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="7.5" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="10.5" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.8" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SU</text></svg><span>specweave-umb</span></div>
+  <div class="row sub"><i class="dot working tone"></i><span>Project marks and design preview</span></div>
+  <div class="row sub"><i class="dot waiting"></i><span>Card answers keep their source</span></div>
+  <div class="row sub"><i class="dot done"></i><span>Window survives memory pressure</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><path d="M0 12.6C4.5 10.4 9 14.6 16 11.4L16 16L0 16Z" fill="#fff" fill-opacity="0.32"/><path d="M0 10.4C4.5 8.2 9 12.4 16 9.2" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SO</text></svg><span>Silver Orchard</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#b45309"><path d="M3 16L0 13" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="0.85" stroke-linecap="round"/><path d="M5.5 16L0 10.5" fill="none" stroke="#fff" stroke-opacity="0.43000000000000005" stroke-width="0.85" stroke-linecap="round"/><path d="M8 16L0 8" fill="none" stroke="#fff" stroke-opacity="0.31000000000000005" stroke-width="0.85" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">TK</text></svg><span>Tidebreak</span><i class="dot working"></i></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><path d="M0 12.6C4.5 10.4 9 14.6 16 11.4L16 16L0 16Z" fill="#fff" fill-opacity="0.32"/><path d="M0 10.4C4.5 8.2 9 12.4 16 9.2" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">HN</text></svg><span>Halfturn</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><path d="M13 16L16 13" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="0.85" stroke-linecap="round"/><path d="M10.5 16L16 10.5" fill="none" stroke="#fff" stroke-opacity="0.43000000000000005" stroke-width="0.85" stroke-linecap="round"/><path d="M8 16L16 8" fill="none" stroke="#fff" stroke-opacity="0.31000000000000005" stroke-width="0.85" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">EP</text></svg><span>EasyChamp</span></div>
+  </aside>
+  <main>
+    <header><svg viewBox="0 0 16 16" class="mk" style="background:#4b5563"><circle cx="0" cy="0" r="4.5" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="7.5" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="10.5" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.8" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SU</text></svg><div><strong>Project marks and design preview</strong><small>specweave-umb · Fable 5.2</small></div></header>
+    <div class="msg">Phase 1 is in review. The preview is ready for your pick.</div>
+    <div class="card worker"><i class="dot working tone"></i><div><strong>Worker started</strong><small>Project marks review · Gemini 4 Neon</small></div><span class="chip">Working 22 s</span></div>
+    <div class="card hand"><div class="who"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><circle cx="0" cy="0" r="5.4" fill="#fff" fill-opacity="0.32"/><circle cx="0" cy="0" r="7.6" fill="none" stroke="#fff" stroke-opacity="0.42" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">PI</text></svg><small>Fable 5.2</small></div><div class="line"><i></i></div><div class="who"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><path d="M0 12.6C4.5 10.4 9 14.6 16 11.4L16 16L0 16Z" fill="#fff" fill-opacity="0.32"/><path d="M0 10.4C4.5 8.2 9 12.4 16 9.2" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">HN</text></svg><small>Opus 5.5</small></div><span class="chip">Handed over at the usage limit</span></div>
+    <div class="composer"><span>Message the thread</span><div class="foot"><span>Fable 5.2 · High</span><span>M5</span><span class="meter"><i></i></span><span>43% of 5 h</span></div></div>
+  </main>
+</div><h2>B. Orbit (recommended)</h2><p>Brand neutrals, three steps of elevation, a gold bar on the active row, 32 px rows. A dot settles once on a state change, a worker card arrives once, a handover draws one line.</p>
+<div class="mock" data-dir="b">
+  <aside>
+    <div class="brand"><b class="caret">&gt;_</b> Persi</div>
+    <div class="row ask"><span>Ask Persi</span></div>
+    <div class="sect">Projects</div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><circle cx="0" cy="0" r="5.4" fill="#fff" fill-opacity="0.32"/><circle cx="0" cy="0" r="7.6" fill="none" stroke="#fff" stroke-opacity="0.42" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">PI</text></svg><span>Persi</span></div>
+  <div class="row sel"><svg viewBox="0 0 16 16" class="mk" style="background:#4b5563"><circle cx="0" cy="0" r="4.5" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="7.5" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="10.5" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.8" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SU</text></svg><span>specweave-umb</span></div>
+  <div class="row sub"><i class="dot working tone"></i><span>Project marks and design preview</span></div>
+  <div class="row sub"><i class="dot waiting"></i><span>Card answers keep their source</span></div>
+  <div class="row sub"><i class="dot done"></i><span>Window survives memory pressure</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><path d="M0 12.6C4.5 10.4 9 14.6 16 11.4L16 16L0 16Z" fill="#fff" fill-opacity="0.32"/><path d="M0 10.4C4.5 8.2 9 12.4 16 9.2" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SO</text></svg><span>Silver Orchard</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#b45309"><path d="M3 16L0 13" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="0.85" stroke-linecap="round"/><path d="M5.5 16L0 10.5" fill="none" stroke="#fff" stroke-opacity="0.43000000000000005" stroke-width="0.85" stroke-linecap="round"/><path d="M8 16L0 8" fill="none" stroke="#fff" stroke-opacity="0.31000000000000005" stroke-width="0.85" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">TK</text></svg><span>Tidebreak</span><i class="dot working"></i></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><path d="M0 12.6C4.5 10.4 9 14.6 16 11.4L16 16L0 16Z" fill="#fff" fill-opacity="0.32"/><path d="M0 10.4C4.5 8.2 9 12.4 16 9.2" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">HN</text></svg><span>Halfturn</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><path d="M13 16L16 13" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="0.85" stroke-linecap="round"/><path d="M10.5 16L16 10.5" fill="none" stroke="#fff" stroke-opacity="0.43000000000000005" stroke-width="0.85" stroke-linecap="round"/><path d="M8 16L16 8" fill="none" stroke="#fff" stroke-opacity="0.31000000000000005" stroke-width="0.85" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">EP</text></svg><span>EasyChamp</span></div>
+  </aside>
+  <main>
+    <header><svg viewBox="0 0 16 16" class="mk" style="background:#4b5563"><circle cx="0" cy="0" r="4.5" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="7.5" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="10.5" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.8" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SU</text></svg><div><strong>Project marks and design preview</strong><small>specweave-umb · Fable 5.2</small></div></header>
+    <div class="msg">Phase 1 is in review. The preview is ready for your pick.</div>
+    <div class="card worker"><i class="dot working tone"></i><div><strong>Worker started</strong><small>Project marks review · Gemini 4 Neon</small></div><span class="chip">Working 22 s</span></div>
+    <div class="card hand"><div class="who"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><circle cx="0" cy="0" r="5.4" fill="#fff" fill-opacity="0.32"/><circle cx="0" cy="0" r="7.6" fill="none" stroke="#fff" stroke-opacity="0.42" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">PI</text></svg><small>Fable 5.2</small></div><div class="line"><i></i></div><div class="who"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><path d="M0 12.6C4.5 10.4 9 14.6 16 11.4L16 16L0 16Z" fill="#fff" fill-opacity="0.32"/><path d="M0 10.4C4.5 8.2 9 12.4 16 9.2" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">HN</text></svg><small>Opus 5.5</small></div><span class="chip">Handed over at the usage limit</span></div>
+    <div class="composer"><span>Message the thread</span><div class="foot"><span>Fable 5.2 · High</span><span>M5</span><span class="meter"><i></i></span><span>43% of 5 h</span></div></div>
+  </main>
+</div><h2>C. Gallery</h2><p>Same palette as B, larger type and 22 px marks, 36 px rows, raised cards. Fewer rows fit on screen: about 20% fewer threads visible.</p>
+<div class="mock" data-dir="c">
+  <aside>
+    <div class="brand"><b class="caret">&gt;_</b> Persi</div>
+    <div class="row ask"><span>Ask Persi</span></div>
+    <div class="sect">Projects</div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><circle cx="0" cy="0" r="5.4" fill="#fff" fill-opacity="0.32"/><circle cx="0" cy="0" r="7.6" fill="none" stroke="#fff" stroke-opacity="0.42" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">PI</text></svg><span>Persi</span></div>
+  <div class="row sel"><svg viewBox="0 0 16 16" class="mk" style="background:#4b5563"><circle cx="0" cy="0" r="4.5" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="7.5" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="10.5" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.8" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SU</text></svg><span>specweave-umb</span></div>
+  <div class="row sub"><i class="dot working tone"></i><span>Project marks and design preview</span></div>
+  <div class="row sub"><i class="dot waiting"></i><span>Card answers keep their source</span></div>
+  <div class="row sub"><i class="dot done"></i><span>Window survives memory pressure</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><path d="M0 12.6C4.5 10.4 9 14.6 16 11.4L16 16L0 16Z" fill="#fff" fill-opacity="0.32"/><path d="M0 10.4C4.5 8.2 9 12.4 16 9.2" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SO</text></svg><span>Silver Orchard</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#b45309"><path d="M3 16L0 13" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="0.85" stroke-linecap="round"/><path d="M5.5 16L0 10.5" fill="none" stroke="#fff" stroke-opacity="0.43000000000000005" stroke-width="0.85" stroke-linecap="round"/><path d="M8 16L0 8" fill="none" stroke="#fff" stroke-opacity="0.31000000000000005" stroke-width="0.85" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">TK</text></svg><span>Tidebreak</span><i class="dot working"></i></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><path d="M0 12.6C4.5 10.4 9 14.6 16 11.4L16 16L0 16Z" fill="#fff" fill-opacity="0.32"/><path d="M0 10.4C4.5 8.2 9 12.4 16 9.2" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">HN</text></svg><span>Halfturn</span></div>
+  <div class="row"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><path d="M13 16L16 13" fill="none" stroke="#fff" stroke-opacity="0.55" stroke-width="0.85" stroke-linecap="round"/><path d="M10.5 16L16 10.5" fill="none" stroke="#fff" stroke-opacity="0.43000000000000005" stroke-width="0.85" stroke-linecap="round"/><path d="M8 16L16 8" fill="none" stroke="#fff" stroke-opacity="0.31000000000000005" stroke-width="0.85" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">EP</text></svg><span>EasyChamp</span></div>
+  </aside>
+  <main>
+    <header><svg viewBox="0 0 16 16" class="mk" style="background:#4b5563"><circle cx="0" cy="0" r="4.5" fill="none" stroke="#fff" stroke-opacity="0.5" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="7.5" fill="none" stroke="#fff" stroke-opacity="0.4" stroke-width="0.8" stroke-linecap="round"/><circle cx="0" cy="0" r="10.5" fill="none" stroke="#fff" stroke-opacity="0.3" stroke-width="0.8" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">SU</text></svg><div><strong>Project marks and design preview</strong><small>specweave-umb · Fable 5.2</small></div></header>
+    <div class="msg">Phase 1 is in review. The preview is ready for your pick.</div>
+    <div class="card worker"><i class="dot working tone"></i><div><strong>Worker started</strong><small>Project marks review · Gemini 4 Neon</small></div><span class="chip">Working 22 s</span></div>
+    <div class="card hand"><div class="who"><svg viewBox="0 0 16 16" class="mk" style="background:#7c3aed"><circle cx="0" cy="0" r="5.4" fill="#fff" fill-opacity="0.32"/><circle cx="0" cy="0" r="7.6" fill="none" stroke="#fff" stroke-opacity="0.42" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">PI</text></svg><small>Fable 5.2</small></div><div class="line"><i></i></div><div class="who"><svg viewBox="0 0 16 16" class="mk" style="background:#0369a1"><path d="M0 12.6C4.5 10.4 9 14.6 16 11.4L16 16L0 16Z" fill="#fff" fill-opacity="0.32"/><path d="M0 10.4C4.5 8.2 9 12.4 16 9.2" fill="none" stroke="#fff" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round"/><text x="8" y="10.75" text-anchor="middle" fill="#fff" font-size="7.6" font-weight="600" letter-spacing="-.25">HN</text></svg><small>Opus 5.5</small></div><span class="chip">Handed over at the usage limit</span></div>
+    <div class="composer"><span>Message the thread</span><div class="foot"><span>Fable 5.2 · High</span><span>M5</span><span class="meter"><i></i></span><span>43% of 5 h</span></div></div>
+  </main>
+</div>
+<h2>What "status bar" could mean</h2>
+<p>The app has no bottom bar today. Usage, machine and model sit in the composer footer.</p>
+<div class="sb">
+ <div><p><strong>1. Restyle the composer footer (recommended).</strong> No new surface. The status stays next to where you type.</p><div class="mock" data-dir="b"><div class="composer" style="margin:0"><span>Message the thread</span><div class="foot"><span>Fable 5.2 · High</span><span>M5</span><span class="meter"><i></i></span><span>43% of 5 h</span></div></div></div></div>
+ <div><p><strong>2. Add a window status bar.</strong> One thin bar for the whole window: usage per provider, machine, running workers. It updates on every usage reading, so it adds render work while the window is under load.</p><div class="mock" data-dir="b"><div class="composer" style="margin:0"><span>Message the thread</span></div><div class="sbbar"><span>Claude 43% · 3 d 5 h</span><span class="meter"><i></i></span><span>Codex 14%</span><span>M5</span><span style="margin-left:auto">3 workers</span></div></div></div>
+</div>
+<h2>Project images</h2>
+<table><tr><th>Route</th><th>Cost</th><th>State</th></tr>
+<tr><td><strong>Generated marks only (recommended)</strong></td><td>None</td><td>In review now. You can still pick an icon, emoji, letters or your own image file per project.</td></tr>
+<tr><td>Codex image generation on your ChatGPT plan</td><td>Unproven: it may draw on plan usage or on credits</td><td>Needs one test image to find out, plus a new stored-image icon kind.</td></tr>
+<tr><td>Higgsfield (Nano Banana 3)</td><td>About 0.5 to 2 credits per image</td><td>Works today from a thread. Costs credits, so not used without your approval.</td></tr></table>
+<h2>What each direction changes</h2>
+<table><tr><th></th><th>A. Quiet</th><th>B. Orbit</th><th>C. Gallery</th></tr>
+<tr><td>Palette</td><td>Brand neutrals, iris</td><td>Brand neutrals, iris, gold marker</td><td>Same as B</td></tr>
+<tr><td>Depth</td><td>Borders only</td><td>3 shadow steps</td><td>3 shadow steps, raised cards</td></tr>
+<tr><td>Sidebar row</td><td>28 px</td><td>32 px</td><td>36 px</td></tr>
+<tr><td>Motion</td><td>Colour, 120 ms</td><td>Settle, arrive, handover line</td><td>Same as B</td></tr>
+<tr><td>Risk</td><td>May still feel flat</td><td>Needs a written exception to the Weave "no card shadows" rule</td><td>Fewer threads on screen</td></tr></table>
+<script>
+const r=document.documentElement,L=document.getElementById("l"),D=document.getElementById("d");
+function lum(){const el=document.createElement("i");el.style.cssText="position:absolute;background:var(--background,#fff)";document.body.append(el);const c=getComputedStyle(el).backgroundColor.match(/[\d.]+/g)||[255,255,255];el.remove();return (0.299*c[0]+0.587*c[1]+0.114*c[2])/255}
+function set(dark){r.classList.toggle("dark",dark);L.setAttribute("aria-pressed",String(!dark));D.setAttribute("aria-pressed",String(dark))}
+const q=new URLSearchParams(location.search).get("mode");set(q?q==="dark":lum()<.5);L.onclick=()=>set(false);D.onclick=()=>set(true);
+document.getElementById("p").onclick=()=>{r.classList.remove("play");void r.offsetWidth;r.classList.add("play")};
+window.specwithcodeReady=true;
+</script></body></html>

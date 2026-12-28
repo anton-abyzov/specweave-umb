@@ -1,16 +1,21 @@
 {
   "id": "1141-full-meta-and-gemini-provider-support",
   "uuid": "8b0c2a94-acba-418d-a8f0-e31380c3e9d3",
-  "status": "paused",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-10-29T07:42:39.565Z",
-  "updated": "2026-12-05T18:24:14.000Z",
-  "lastActivity": "2026-12-05T18:24:14.000Z",
+  "updated": "2026-12-13T09:57:00.260Z",
+  "lastActivity": "2026-12-13T09:57:00.260Z",
   "title": "Full Meta and Gemini provider support",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
   "coverageTarget": 80,
-  "pauseReason": "Closing review FIX FIRST (GPT-6.2-Sol at daab97f1a) \u2014 needs follow-up fix PR."
+  "pauseReason": "Closing review FIX FIRST (GPT-6.2-Sol at daab97f1a) — needs follow-up fix PR.",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-13T09:57:00.255Z",
+  "approvedAt": "2026-12-13T09:57:00.260Z"
 }

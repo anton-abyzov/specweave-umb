@@ -1,0 +1,60 @@
+**Completeness critique of the five 1958 maps (app at `08f0d1bb18`, read only)**
+
+**Outcome:** the maps fit the code closely. The bigger problem is that they disagree with each other on wire names, the unlock line and the grace design. Section (c) settles each one. Four ACs have no code location, and six claims are wrong against the code or the spec.
+
+## (a) ACs with no concrete code location
+
+- **AC-62a (focus step).** The helper's unlock steps go: refuse, `releaseAll`, wake, poll, characters, Return. There is no Escape or focus step. Add step 4b: once `unlockGateOpen` holds, post Escape as an atomic down and up through the same re-checked `UnlockTyper` step, then type the first character.
+- **AC-80 (banner).** Only the session map mentions `unlocked: true` on `ScreenShareBannerView` (`screenShareSession.deps.ts:70-78`). No map names the text itself: `bannerHtml` at `screenShareWindows.logic.ts:186` reads `${banner.id} is ${controlling ? "controlling" : "viewing"} this screen`. That file is only in T-08's Files. Add it, and its test, to T-07 or T-10.
+- **AC-81 (docs).** `docs/studio/screen-sharing.md` exists, but no map covers it. The D-02 comments at `Gate.swift:66-74` and `main.swift:12-15,40-46` need D-19 wording. "Viewer notes" has no defined file.
+- **AC-77 (marker test).** No map defines a harness. I found no logger under desktop `screenShare/` or `ipc/methods/screenShare.ts`, so "desktop main log" needs defining. The receipts are viewer-side (web), the server log is in `apps/server`, and the test sits in desktop (`screenShareUnlock.session.test.ts`). Proposal: run the desktop test through `fakeHelper` (stdin bytes and stderr), the store file, the audit list and a spy on the main-process logger. Put the viewer receipts and telemetry in a web test, and the server log in an `apps/server` test. Then fix T-10's Files.
+- **Thin coverage:**
+  - **AC-74:** the sealer copies the plaintext at `packages/shared/src/screenShareChannel.ts:717` (`new Uint8Array(data)`). That file is in no task's Files.
+  - **AC-67:** where the test lives is unresolved (see (b)).
+  - **AC-69:** the "grace is not cut short" test has no named fake. It needs a `fakeHelper` that asserts stdin stays open and that `keep` lines arrive.
+- **Not code:** AC-55 to AC-58, AC-82 and AC-83. The spike and proof reports cover them.
+
+## (b) Claims that are wrong when checked
+
+1. **The grace conflict is not a spec miss** (helper H1, session finding 1). AC-69 already says the host "keeps the helper alive with `keep` lines and never closes its stdin". Session gap (c), the 120 s exit, is also in AC-69, and `finish()` runs from the silence timer at `main.swift:882`.
+2. **Session §8 says keeping the helper alive "is not possible".** It is possible. `opened` returns `busy` at `:445` only when the helper is in `teardowns`. `reserveController` (`window/liveControlGate.ts:132-133`) refuses only when an overlay is `active` or `held` is set, so a second remote reservation succeeds. The bridge's adoption outside `teardowns` works. The session's alternative (send `leave_unlocked`, stop, then spawn a fresh relock helper) contradicts AC-69. It can also lose the line, because `drain()` calls `finish()` once `stopping` is set (`main.swift:854`).
+3. **Session §9 passes `data.subarray(1, 1+len)` to `link.unlock`.** The bridge validates a 256-byte record with `record[0]` as the length, and the helper decodes a fixed 256-byte record. Pass the whole record.
+4. **Bridge §3 says to number the unlock line `a`.** The fixed-length line is never parsed as JSON, so it cannot carry `a`. Drop that.
+5. **Wrong paths in the spec.** T-10 names `apps/server/src/screenShare/screenShareImports.test.ts`, which does not exist. The file is `apps/desktop/src/screenShare/screenShareImports.test.ts`. T-07 lists `screenControlInput.frozenMachine.test.ts`, whose header (`:1-9`) says "Do not edit it". Put the AC-67 skew tests in new frozen files.
+6. **Minor line drift:**
+   - The bridge cites the `enqueue` scans at `main.swift:798-801`; `enqueue` starts at `:805`.
+   - The viewer map cites the sealer copy at `:714`; it is at `:717`.
+   - The viewer map cites the announce call at `:172`; it is at `:174`, and it discards its `Promise<unknown>` result. That result reaches `ScreenViewerRun.tsx:220` only as `measure.announce`, so `installedApp` needs its own parsing in the client.
+
+Confirmed as the maps state:
+- `jsonBody` runs before any type check (`screenShareSession.logic.ts:756-757`), and an unknown record type ends with `protocol_error` (`:828`).
+- `ScreenControlHelper.ts:213-225` drops unknown `blocked` values to null. So a `"lock_screen"` reaching an old host would read as unblocked. The helper must never emit it when `hostGate < 3`.
+- `tellApps` at `main.swift:751` uses `!= "locked"`.
+- The release build lists its sources by hand (`scripts/lib/mac-screen-control-helper.ts:44-50`).
+
+## (c) Contracts to agree, one proposal each
+
+| # | Contract | Proposal |
+|---|---|---|
+| 1 | Unlock line to the helper | The bridge's hex form: `{"t":"unlock","h":"` (19 bytes), then 512 lowercase hex characters, then `"}` and `\n`, 534 bytes in total. The helper matches the exact length, prefix and suffix on raw bytes before `enqueue`. Hex decodes without `String` on both sides. Send it only when `link.lockScreen` is true (`ready.gate >= 3`). |
+| 2 | `link.unlock` | `unlock(record: Uint8Array /*256*/): Promise<{ok: boolean; reason?: UnlockReason}>`. The host passes the whole record unchanged. The bridge zeroes it, and zeroes the line in the write callback. |
+| 3 | `UnlockReason` | One union for both sides: `"changed" \| "not_lock_screen" \| "busy" \| "stale" \| "timeout" \| "malformed" \| "caps_lock" \| "still_locked"`. `parseHelperLine` drops any other string. A `not_lock_screen` from a password-less saver does not count toward the AC-68 failures. |
+| 4 | Helper replies | `{"t":"unlock","ok":bool,"reason"?}`; `{"t":"relocked","ok":bool}`, where ok means the chord was posted; `{"t":"left_unlocked"}`, which the host awaits before `stop()`; `{"t":"lock_state","screenLocked":true\|false\|null,"loginwindowFront":bool}`. Drop `unlocked_here`. The gate line already reports `lock_screen` going to `null` within 1 s (silence timer, `main.swift:885`), and the host owns D-19.10. |
+| 5 | Gate-3 `config` | `{t:"config",gate:3,lockScreen:bool,lockClicks:bool,relockOnExit:bool}`. Every line is a full statement, and a missing key means false. The helper arms itself on its own `ok` unlock. A successor helper after a same-device reconnect is armed by `relockOnExit:true`. A gate-2 helper gets exactly `{t:"config",gate:2}` (test `:168`). The helper reads a `lockScreen:false` at arrival (helper H6). |
+| 6 | Re-lock chord guard | Do not reuse `postChord`'s `block()==nil` check. At a saver with `screenLocked==false`, `lockState` is `lock_screen`, so the chord would be refused and the Mac left unlocked. Allow it unless hard `"locked"`, and treat `screenLocked==true` as already done. Post it from `finish()` without `say()` (H2). |
+| 7 | Grace | The bridge's §6 design, as AC-69 requires: adopt the helper outside `teardowns`, send `keep` every 30 s, then at 45 s send `relock`, `stop()`, and check the lock 2 s later. Also send `keep` every 30 s whenever this session unlocked the Mac. Otherwise the 120 s idle exit re-locks the Mac while the viewer is still watching. A `controlEnd` or `checkControl` stop after an unlock (session gap d) also adopts the helper until the session ends, instead of re-locking at once. |
+| 8 | Removed device or grant | Both maps want an immediate re-lock, but AC-69 puts it under the grace. **Spec decision for the coordinator.** I recommend immediate for `grant_removed`, `turned_off` and `app_quit`. |
+| 9 | Wire `blocked` at the lock screen | `ScreenShareTypingBlock` stays unchanged, with no `"lock_screen"` literal. The bridge's `onBlocked` gets `"locked"` for both raw values, and the new `onGate(raw)` gives the raw one. The session sends `controlBlocked`/`blocked: "locked"` to a viewer that did not opt in. It omits `blocked` for an opted-in viewer while `lockScreen` is present, because the viewer reducer drops all input on `"locked"`. Remove the spec's "non-blocking `lock_screen` typing note" from T-03. |
+| 10 | `live.lockScreen` | `optionalKey(Struct({state: String, picture: Boolean, pausedUntil: optionalKey(Number)}))`. `state` is a String so a future state does not end a session, and the viewer maps unknown values to `locked`. It is sent only to opted-in viewers while the Mac is locked. Add `relock: optionalKey(Literals(["armed","failed"]))` for the End menu and for AC-69's "tell a connected viewer". `relock_failed` describes an unlocked Mac, so it cannot live in `lockScreen.state` (a spec inconsistency). |
+| 11 | Opt-in | Viewport body `lockScreen: true`, or the key omitted. Any other value makes `parseViewport` return null (`protocol_error`). It sticks per session and is kept in `pendingViewport`. The viewer re-sends it on a `locked` state. |
+| 12 | Unlock record | `SCREEN_SHARE_RECORD.unlock = 25`, always 256 bytes: a 1-byte length from 1 to 200, the UTF-8 password, zero padding. It is dispatched in `record()` before `jsonBody`. Without `controlAvailable` and `lock_screen` announced, it ends with `protocol_error`. The viewer sends it only while controlling (viewer H5). |
+| 13 | Features | `lock_screen` and `lock_screen_available`. Announce with a static build constant (`ScreenShareControlDeps.lockScreen`, since the bundled helper is built with the app), and check `ready.gate >= 3` at run time before any lock-screen input or Unlock. Do not use a probe spawn. |
+| 14 | Proven link | `ScreenShareViewerDevice.linked: optionalKey(Literal(true))`, set by `ScreenShareHttp` and kept in `deviceOf`. The host gates on `linked && kind === "connect"`. The viewer's `installedApp` only chooses wording and the opt-in. |
+| 15 | Capture | `ScreenShareLook.lockScreenView?: true`, the spec's name, not `lockScreen`. `ScreenShareGrab` adds `lock_frame`, `lock_same` and `locked{picture?: false}`. Set `lockScreenView` only while the helper's last raw gate is `lock_screen`. Before control there is no helper, so the picture waits for control, and the panel shows Request control, granted by the control grant without a prompt. **Unverified:** whether the banner window reports ready at the lock screen (`startControl :1321-1327`). Add that to T-13. |
+| 16 | Audit | A `lock: optionalKey(Array(Struct({event: Literals([7]), at: String})))` on the entry (the store and session maps agree), not the viewer's `unlock`. Grant changes get an entry `unlock-grant-${at}`. |
+| 17 | Grant shape | A new `ScreenShareUnlockGrant = {thumbprint, grantedAt, lastUsedAt}`, not `ScreenShareGrant`, which requires `label` and `shortId` (`contracts:1008-1013`). `ScreenShareLocalState.unlockGrants: optionalKey(Array(...))`. |
+| 18 | Re-lock check after the grace | Use the adopted helper's `lock_state` while it lives. Once it is gone, use `relockWithFreshHelper`'s own `lock_state`, not the Electron lock watch, which counts a saver as locked. |
+| 19 | "Unlocked by this session" (D-19.10) | The host marks it when an Unlock returns `ok`, or when the raw gate goes `lock_screen` to `null` while this session's config had `lockScreen:true`. This follows the spec. The helper's narrower H9 rule is dropped, and the helper arms only through its own `ok` or `relockOnExit`. |
+| 20 | Failure pause | In memory on `ScreenShareSessions`, keyed by thumbprint. Whether it survives an app restart is a **spec decision**; the store map flagged it. |
+
+**Blockers:** none for an agent. The coordinator must settle three spec points: #8 (an immediate re-lock on a removed device or grant, against AC-69's grace), #20 (whether the failure pause survives a restart), and #10 (`relock_failed` cannot be a `lockScreen.state`).

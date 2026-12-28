@@ -1,0 +1,40 @@
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 572 modules transformed.
+
+(!) outDir /Users/anton/.specwithcode/m4/scratch/2026-12-25-tidebreak-campaign/lead/first-screen/5b6b6f5/dist is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+rendering chunks...
+computing gzip size...
+../../lead/first-screen/5b6b6f5/dist/index.html                                 2.49 kB │ gzip:     1.30 kB
+../../lead/first-screen/5b6b6f5/dist/assets/worklet-CbibjFl2.js                18.65 kB
+../../lead/first-screen/5b6b6f5/dist/assets/basis_transcoder-o4Hde_L7.js       57.52 kB
+../../lead/first-screen/5b6b6f5/dist/CREDITS.txt                              408.19 kB │ gzip:    37.67 kB
+../../lead/first-screen/5b6b6f5/dist/assets/basis_transcoder-VXdx5NbI.wasm    527.33 kB │ gzip:   248.94 kB
+../../lead/first-screen/5b6b6f5/dist/assets/menu-BrC-JwGA.css                   6.58 kB │ gzip:     2.11 kB
+../../lead/first-screen/5b6b6f5/dist/assets/look-ClOsDdXX.css                  24.94 kB │ gzip:     5.47 kB
+../../lead/first-screen/5b6b6f5/dist/assets/preflight-BUJJmJDI.js               1.04 kB │ gzip:     0.65 kB
+../../lead/first-screen/5b6b6f5/dist/assets/curtain-Big07wMS.js                 1.22 kB │ gzip:     0.67 kB
+../../lead/first-screen/5b6b6f5/dist/assets/course-DfD5j5C5.js                  4.31 kB │ gzip:     2.31 kB
+../../lead/first-screen/5b6b6f5/dist/assets/spawn-BmevnkZh.js                   4.91 kB │ gzip:     2.39 kB
+../../lead/first-screen/5b6b6f5/dist/assets/draw-C_ivPDc0.js                    7.40 kB │ gzip:     3.22 kB
+../../lead/first-screen/5b6b6f5/dist/assets/chart-BlAXlnjW.js                   8.52 kB │ gzip:     3.95 kB
+../../lead/first-screen/5b6b6f5/dist/assets/draw-p4WoU0HV.js                   12.44 kB │ gzip:     5.44 kB
+../../lead/first-screen/5b6b6f5/dist/assets/mixer-D5AbOBpd.js                  13.62 kB │ gzip:     5.77 kB
+../../lead/first-screen/5b6b6f5/dist/assets/look-EZAsLvHF.js                   21.64 kB │ gzip:     9.95 kB
+../../lead/first-screen/5b6b6f5/dist/assets/menu-D-vlEq_h.js                   24.91 kB │ gzip:    10.00 kB
+../../lead/first-screen/5b6b6f5/dist/assets/view-BEZweUyE.js                   30.98 kB │ gzip:    11.75 kB
+../../lead/first-screen/5b6b6f5/dist/assets/surface-5qz8mHVE.js                33.02 kB │ gzip:    13.36 kB
+../../lead/first-screen/5b6b6f5/dist/assets/draw-BR4T4WVI.js                   41.58 kB │ gzip:    17.23 kB
+../../lead/first-screen/5b6b6f5/dist/assets/visuals-DoVW3Zoy.js                43.67 kB │ gzip:    18.54 kB
+../../lead/first-screen/5b6b6f5/dist/assets/shapes-BUR0ERtl.js                 76.86 kB │ gzip:    29.12 kB
+../../lead/first-screen/5b6b6f5/dist/assets/index-Be7krBW9.js               8,493.70 kB │ gzip: 3,131.17 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 6000 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.87s
+Shared 47 vehicle textures across 205 references. Verified exact image and geometry bytes.

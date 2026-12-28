@@ -1,0 +1,19 @@
+{
+  "id": "1918-advisor-quota-fallback",
+  "uuid": "a82453a9-0866-44da-9aba-3d50b6dbbd0c",
+  "status": "completed",
+  "type": "feature",
+  "kind": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T19:14:19.607Z",
+  "updated": "2026-12-17T20:19:58.965Z",
+  "lastActivity": "2026-12-17T20:19:58.965Z",
+  "title": "Advisor fallback for long quota waits",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-17T20:19:58.963Z",
+  "approvedAt": "2026-12-17T20:19:58.965Z"
+}

@@ -1,0 +1,23 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T18:57:46.836Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-12T18:57:46.837Z","note":"session 01a26b16-5336-7233-bbc7-8c1ab17dedc4"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T18:57:46.837Z"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T18:57:48.170Z"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T18:57:49.421Z"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T18:57:51.024Z"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T18:57:52.583Z"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T18:57:53.734Z"}
+{"t":"T-07","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T18:57:54.884Z"}
+{"t":"T-08","e":"claim","by":"codex@antonm5axproled","at":"2026-12-12T18:57:56.008Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T19:09:04.171Z","evidence":"street-host.txt and boarding-host.txt verify synchronized host timing and shared controls\nHEAD c651a9da9"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T19:09:08.526Z","evidence":"rig.log and candidate-take.mp4 cover live pose, planted feet and moving handles\nHEAD c651a9da9"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T19:09:14.538Z","evidence":"fleet.txt and candidate-take.mp4 cover deformation, fleet lamps and parked cars\nHEAD c651a9da9"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T19:09:19.979Z","evidence":"district.log, scan-sources.txt and candidate-arch.jpg verify geometry and licensed materials\nHEAD c651a9da9"}
+{"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T19:09:25.638Z","evidence":"build.txt and heist-local.txt cover the integrated lobby and approach assets\nHEAD c651a9da9"}
+{"t":"T-07","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T19:09:31.044Z","evidence":"boarding-host.txt verifies pursuit, timers, exit, mission rewards and replay\nHEAD c651a9da9"}
+{"t":"T-08","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T19:09:36.526Z","evidence":"physics.txt and boarding-host.txt cover collision, tyre grip, steering assist and suspension\nHEAD c651a9da9"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-12T19:21:07.607Z","evidence":"Local and public playtest records, matched camera captures and static file receipt\nHEAD c651a9da9"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T19:24:05.811Z","note":"review by gemini-4-neon (google) at c651a9da9777: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-12T19:32:23.156Z","note":"review by gemini-4-neon (google) at c651a9da9777: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T19:33:01.916Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-12T19:33:01.920Z","status":"completed"}
+{"t":"*","e":"note","by":"cli@Anton-M5MAX-PROLED.local","at":"2026-12-24T04:35:34.744Z","note":"renumbered from 1833-tidebreak-boarding-street-materials to 2016-tidebreak-boarding-street-materials"}

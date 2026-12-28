@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-16T20:17:10.725Z","status":"active"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-16T20:43:40.845Z","note":"session 01a2807f-0425-7421-a9fc-e770b3de02fd"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-16T20:43:40.847Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-16T20:43:40.849Z","evidence":"cd .specweave/increments/1899-tidebreak-character-studio/reports && test -s research.md && shasum -a 256 -c transcript.sha256 && tail -1 transcript.tsv → exit 0\nlog: .specweave/increments/1899-tidebreak-character-studio/reports/task-T-01.txt\ntranscript.tsv: OK\n03:02:16\t03:02:17\tBye-bye.\nHEAD 3ff97aa30"}

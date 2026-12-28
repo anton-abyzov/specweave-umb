@@ -1,0 +1,24 @@
+Local checks only. d9081b56961c8c06b2d94bef437dcf9a7508bac2
+27 of 29 named checks including nested contact. Extra stress replay. UI and WebGL units excluded.
+side 386.1 simulated seconds, 8000 CR per player
+east 415.3 simulated seconds, 8000 CR per player
+west 403.9 simulated seconds, 5000 CR per player
+checks/seat.log 120 entry/exit cycles, peak wrist displacement after release 10 mm, min clearance 7 2 3 mm
+checks/players/seat.log 60 entry/exit cycles, peak wrist displacement after release 10 mm, min clearance 23 10 10 mm
+checks/packed/seat.log 60 entry/exit cycles, peak wrist displacement after release 10 mm, min clearance 23 10 10 mm
+muscle 0 rio 403 mm on original step, 9 mm peak over two steps now
+pickup 1 mara 263 mm on original step, 6 mm peak over two steps now
+pickup 0 rio 268 mm on original step, 2 mm peak over two steps now
+11 entries followed to stable dry ground
+Physical approaches {'unconfirmed': 40, 'hit': 402, 'no free approach in the route sample': 23, 'low enough to drive over': 9, 'nothing at the height of a car': 6, 'thin roots give way, the stem in the middle stops the car': 9, 'not placed': 3, 'nets spread on the ground, up to 45 cm: wheels go over them': 3}
+Local Worker fixtures passed. Mixed Story failed in both host orders. Two current clients saw the opening.
+hosted 674 local files verified
+hosted-a 696 local files verified
+hosted-b 696 local files verified
+workers 6 local files verified
+media 10 local files verified
+bundle 3 local files verified
+rooms 3 dry-run files verified
+site-a 3 dry-run files verified
+site-b 3 dry-run files verified
+Release held. No browser, rights, performance, service migration or deployment certification.

@@ -1,0 +1,2 @@
+READY http://127.0.0.1:31581/?webgl&manual&tier=high
+{"ok":true,"reason":null,"results":["ok  107 shaders with relief, each walks once and takes its differences before it branches","ok  484 shaders, 169 materials, none reads more than 16 textures on WebGL2 (most: 16, street furniture, street natural)"]}

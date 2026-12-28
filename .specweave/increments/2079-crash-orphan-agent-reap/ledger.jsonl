@@ -1,0 +1,11 @@
+{"t":"T-01","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-27T23:38:40.131Z"}
+{"t":"T-01","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-27T23:48:04.578Z","evidence":"commit 2759268c6; vp test run src/process/ProviderProcessLedger.test.ts: 13/13 passed\nHEAD a0fb89204"}
+{"t":"T-02","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-27T23:48:06.321Z"}
+{"t":"T-02","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-27T23:50:45.261Z","evidence":"commit b1a3403fc; vp test run Supervisor+spawnSites+AcpClientTerminals+OpenCode2Server: 28/28 passed\nHEAD a0fb89204"}
+{"t":"T-03","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-27T23:50:47.049Z"}
+{"t":"T-03","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-28T00:02:41.012Z","evidence":"commit 67b80b3b5: gated ProviderRuntimeRecoveryService startup/update-resume and ProviderSessionManager.open on ProviderProcessLedger + retired pre-crash MCP bearer tokens via McpSessionRegistry.invalidateThread; 11 files / 240 tests passed including live synthetic end-to-end crash test\nHEAD a0fb89204"}
+{"t":"T-04","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-28T00:02:48.815Z"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-28T00:11:56.601Z","note":"review by claude-opus-5-6 (claude) at 67b80b3b5c04: fix first · reports/reviews/review-claude-opus-5-6-1.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-28T00:37:36.395Z","note":"review by claude-opus-5-6 (claude) at e817799a0aaf: fix first · reports/reviews/review-claude-opus-5-6-2.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-28T01:00:52.170Z","note":"review by claude-opus-5-6 (claude) at 7d7c438a5db0: ship · reports/reviews/review-claude-opus-5-6-3.md","model":"claude-opus-5-6"}
+{"t":"T-04","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-28T01:01:42.224Z","evidence":"PR #2142 (head 7d7c438a5db097cb656e621e6150742da6b16398): 25/25 CI checks green including typecheck, packages 1-3, all 12 server shards, Google, Slack; 9/9 targeted local test files (137/137 tests) + 0 vp lint errors; Review Round 3 (Claude Opus 5.6) Verdict: ship (0 critical, 0 high) at reports/reviews/review-claude-opus-5-6-3.md\nHEAD a0fb89204"}

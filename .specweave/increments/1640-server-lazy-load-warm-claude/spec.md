@@ -24,7 +24,7 @@ Out: removing any tool or feature; changes to what a coordinator thread loads; t
 
 Medians from the 1624 harness copies on the M5, interleaved with T3 Code 0.1.13, machine load under 10. "Matches" means at most 10% slower in the same run.
 
-- [ ] AC-01: Server cold start on a warm empty DB (B1b) matches or beats T3 Code, and the first use of each provider and each deferred service still works, proven by a test that starts a turn on every built-in provider adapter after a cold start.
+- [ ] AC-01: Server cold start on a warm empty DB (B1b) matches or beats T3 Code and fresh-DB cold start (B1a) improves by at least 35% against 1.1.28 (folded from 1624 AC-01 per December 14, 2026 owner decision D-06), and the first use of each provider and each deferred service still works, proven by a test that starts a turn on every built-in provider adapter after a cold start.
 - [ ] AC-02: Claude time to first token (B9) on a thread used in the last 10 minutes matches or beats T3 Code, with every studio-code tool still callable and coordinator threads still starting with their orchestration tools.
 - [ ] AC-03: A warm Claude process is never reused across a changed sign-in, model, permission mode, working folder or MCP tool set, and is stopped after its idle limit and on thread archive, delete, hand-off and server stop.
 - [ ] AC-04: Idle server memory with 20 recently used Claude threads grows by no more than 10% over the same build with warm processes off, or the number kept warm is capped so that it does.
@@ -45,7 +45,7 @@ All work is in `repositories/anton-abyzov/specwithcode`, one PR per part.
 ## Decisions
 
 ### Asked
-- none
+- D-06 (December 14, 2026, owner approved): Remaining closure of increment `1624-close-five-speed-gaps` AC-01 (server cold start `B1a`/`B1b`; quiet M5 Persi 1.1.82 measured `B1b` 711.29 vs T3 573.36 ms at +24.1% and `B1a` 795.20 vs 1619's 978.13 ms at -18.7%) and AC-04 (`B9` billed Claude TTFT and turn completion) is folded into this increment (`1640`). Remain planned until scheduled.
 ### Defaulted (change any before sw-do)
 - D-01: "Matches" is at most 10% slower than T3 Code's median in the same interleaved run, as in 1624.
 - D-02: Warm processes: 10 minutes idle, at most 8 per machine. Both are settings.

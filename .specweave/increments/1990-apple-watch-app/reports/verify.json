@@ -1,0 +1,244 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-24T16:46:06.520Z",
+  "increment": "1990-apple-watch-app",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "checks-receipt",
+        "sha": "07b820abb0e0b2f470dd669fedf998ec0006cf2b",
+        "receiptPath": "/Users/antonabyzov/.specwithcode/checks-receipts/07b820abb0e0b2f470dd669fedf998ec0006cf2b.json",
+        "summary": "Verified by checks-run receipt 07b820abb0e0b2f470dd669fedf998ec0006cf2b.json on clean HEAD 07b820abb0e0"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "checks-receipt",
+        "sha": "07b820abb0e0b2f470dd669fedf998ec0006cf2b",
+        "receiptPath": "/Users/antonabyzov/.specwithcode/checks-receipts/07b820abb0e0b2f470dd669fedf998ec0006cf2b.json",
+        "summary": "Verified by checks-run receipt 07b820abb0e0b2f470dd669fedf998ec0006cf2b.json on clean HEAD 07b820abb0e0"
+      }
+    }
+  ],
+  "acs": {
+    "total": 8,
+    "done": 7,
+    "skippedAccepted": 1,
+    "mixed": 0,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-04",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-07",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-05",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-06",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-07",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-07",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          },
+          {
+            "id": "T-02",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          },
+          {
+            "id": "T-08",
+            "status": "skipped"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-08",
+        "done": false,
+        "via": "none",
+        "tasks": [],
+        "acceptance": "skipped-accepted",
+        "waivers": [
+          {
+            "check": "real-watch run: complication on a face, EN and RU dictation, locked watch",
+            "reason": "No recorded real-watch run; the Watch app is installed on Anton's Apple Watch since December 9, 2026 (1743 AC-07) and in daily use, but these checks were never captured",
+            "acceptedBy": "Anton Abyzov",
+            "acceptedAt": "2026-12-21T14:39:00-05:00",
+            "authorization": "\"Make sure to consolidate in a smart way merchant Complete both of them clean up if needed\" (Persi thread, December 21, 2026)",
+            "by": "grok@macbookpro-6",
+            "at": "2026-12-21T22:36:53.446Z"
+          }
+        ],
+        "uncovered": true
+      }
+    ]
+  },
+  "tasks": {
+    "total": 8,
+    "done": 7,
+    "skipped": 1,
+    "open": 0
+  },
+  "skipped": [
+    {
+      "id": "T-08",
+      "by": "grok@macbookpro-6",
+      "reason": "Superseded: Gemini 4 Neon reviewed PR #1224 in round 5 and its one finding was fixed before merge; later watch increments carry their own tests."
+    }
+  ],
+  "acceptedSkips": [
+    {
+      "ac": "AC-08",
+      "check": "real-watch run: complication on a face, EN and RU dictation, locked watch",
+      "reason": "No recorded real-watch run; the Watch app is installed on Anton's Apple Watch since December 9, 2026 (1743 AC-07) and in daily use, but these checks were never captured",
+      "acceptedBy": "Anton Abyzov",
+      "acceptedAt": "2026-12-21T14:39:00-05:00",
+      "authorization": "\"Make sure to consolidate in a smart way merchant Complete both of them clean up if needed\" (Persi thread, December 21, 2026)",
+      "by": "grok@macbookpro-6",
+      "at": "2026-12-21T22:36:53.446Z"
+    }
+  ],
+  "ledgerMalformed": 0
+}

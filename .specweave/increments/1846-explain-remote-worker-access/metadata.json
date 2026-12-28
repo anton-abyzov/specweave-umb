@@ -1,17 +1,19 @@
 {
   "id": "1846-explain-remote-worker-access",
   "uuid": "74d98d6c-06f9-4374-9bf4-ecae2ec5fea9",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-13T07:03:43.095Z",
-  "updated": "2026-12-13T07:09:33.493Z",
-  "lastActivity": "2026-12-13T07:09:33.493Z",
+  "updated": "2026-12-13T07:59:51.341Z",
+  "lastActivity": "2026-12-13T07:59:51.341Z",
   "title": "Explain Supervised access for remote Persi workers",
   "project": "specweave-umb",
   "kind": "fix",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-13T07:59:51.332Z",
+  "approvedAt": "2026-12-13T07:59:51.341Z"
 }

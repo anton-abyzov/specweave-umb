@@ -1,0 +1,17 @@
+# 1724 acceptance check
+
+Reconciled on December 28, 2026, from existing records only. The cloud VM was not touched.
+
+| AC | Holds | Evidence |
+|---|---|---|
+| AC-01 design, transport, credentials, trust | Yes | `reports/findings.md` lines 1-22: diagram, Hetzner token custody on M5, one-use 30-minute enrolment code, VM identity key, Connect relay, worker grants, Claude sign-in on the worker. Headless design in `reports/headless-plan.md` and `reports/headless-research.md`. |
+| AC-02 real server, pairing, Claude thread, a receipt per controller | Yes | `reports/live.md` (last commit `096f50b2e`): server 179976255 (CX23, hel1) joined as `swc-1724-test-4gb`. EasyChamp Claude signed in on December 11. M5 thread `mcp:3dee5a47-…` replied `swc-env-b67b7f29 / swc / Linux 6.8.0-155-generic / OK`. m4 thread `mcp:54ebd80d-…` launched VM thread `mcp:d3a2f556-…`, which replied `swc-env-b67b7f29 / swc / OK`. Sleep 71 s, wake about 2 min, then check thread `mcp:006330c6-…` replied OK. |
+| AC-03 provider comparison and generic VPS | Yes | `reports/findings.md` "Next provider": Vultr recommended, DigitalOcean runner-up, with reach, API, regions and prices. "Any VPS over SSH" is evaluated with a RAM check. |
+| AC-04 Anton's keep or delete decision | Yes | Decision card answered December 11: sleep the test VM, destroy the old 1 GB environment, sign Claude out. All three were carried out (`reports/live.md`, 08:18 to 08:22 UTC). The VM sleeps with one snapshot, `467652396`. |
+| AC-05 2 GB floor, join after wake, invitation retry | Yes | PR [#1516](https://github.com/anton-abyzov/persi/pull/1516) merged as `099df1757`, shipped in v1.1.73, still on `origin/main`. `MIN_MEMORY_GB = 2` filters the catalog and refuses create. The cloud-init fleet guard is marker-based (a woken VM that never joined still joins). The invite loop retries 20×15 s and the broker curl retries 5 times. Covered by `cloudEnvironmentCore.test.ts`, `HetznerCloudProvider.test.ts` and `CloudLinkBroker.test.ts`. CI: 25 checks green on `684925ac0`. |
+| AC-06 auto-allow the creating machine's workers, retry every minute | Yes (unit and CI) | Same PR: `allowPending` runs on fleet join, and the idle sweep retries every minute while the VM keeps running. Tests cover allow once, failure then retry, and rate limit. After 10 minutes (`ALLOW_RETRY_MS`) it stops and points to Allow workers on the VM's row, a bound added after review round 1 so a later Stop is never undone. The live VM was created on the older build, so its first allow was done through the same route by hand. |
+| AC-07 managing machine's fleet key approves a device code on a headless machine | Yes (live) | Same PR: `fleet-manager` approver, approve only, only when no desktop app is set up. Test `deviceApprover.fleetManager.test.ts`. Live: `POST /api/studio/fleet/devices/approve` from M5 at 06:09:33 UTC on December 11. The relay connection came up at 06:09:34 and Claude was signed in from M5. |
+
+Reviews: Gemini 4 Neon round 1 said fix first (`reports/reviews/review-gemini-4-neon-1.md`). Rounds 2 to 4 said ship at `4b2ea71e9`. The one change after that, `684925ac0`, was a comment only.
+
+Open follow-ups, outside these ACs: the m4 Allow button that looked stuck, the unexplained "cannot connect" text, the manual invite needed for a second machine, the approval text naming the hostname instead of the label, and sleep silently leaving the older snapshot (`HetznerCloudProvider.ts` cleanup under `Effect.ignore`).

@@ -1,0 +1,19 @@
+{
+  "id": "2010-tidebreak-beachfront-vaulting",
+  "uuid": "bde2bfb9-7cdf-4232-8e10-c4bc660390c0",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-13T04:27:16.206Z",
+  "updated": "2026-12-13T04:59:55.067Z",
+  "lastActivity": "2026-12-13T04:59:55.067Z",
+  "title": "Tidebreak beachfront collision and vaulting",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-13T04:59:55.065Z",
+  "approvedAt": "2026-12-13T04:59:55.067Z",
+  "previousIds": [
+    "1842-tidebreak-beachfront-vaulting"
+  ]
+}

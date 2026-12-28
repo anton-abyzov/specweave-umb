@@ -1,0 +1,19 @@
+{
+  "id": "1986-mobile-concise-parity",
+  "uuid": "b80e8235-4529-4cbb-860f-d3aeb4a401c2",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-20T08:45:15.555Z",
+  "updated": "2026-12-21T05:31:05.314Z",
+  "lastActivity": "2026-12-21T05:31:05.314Z",
+  "title": "Hide routine mobile coordinator activity in Results only",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-21T05:31:05.312Z",
+  "approvedAt": "2026-12-21T05:31:05.314Z"
+}
