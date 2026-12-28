@@ -40,7 +40,7 @@ Risk: the hero copy is placed over the globe, so the link must fit short windows
 
 ## Review
 
-- Reviewer: project Review track (Gemini 4 Neon)
+- Reviewer: google (gemini-4-neon)
 - Depth: standard
 - Required: yes
 
