@@ -2,36 +2,95 @@
 
 ## Problem
 
-Machines card: honest screen-sharing reminder and a simpler card
+On December 27, 2026 Anton pressed "Ask M5 to set up" on m4 and nothing appeared on M5. The ask reached M5; its only effect there is one silent macOS notification (`apps/desktop/src/ipc/methods/screenShare.ts:736`), and macOS has notifications denied for Persi on M5. m4 still said "Asked. A notice is up on M5" (`apps/web/src/components/screenShare/screenShareReadiness.logic.ts:252`), because the server answers `asked: true` as soon as it writes to the socket (`apps/server/src/screenShare/ScreenShareRelay.ts:243`).
 
-[What is wrong today, for whom, and the evidence. Not the solution.]
+The M5 card around it is crowded and states things twice, and one thing it does not know. Findings, mockup and decision log: `reports/machines-rethink.html` (code read at app commit `a788aa25e`). Paths below are relative to `repositories/anton-abyzov/specwithcode`.
+
+- Nothing in the Persi window on the asked machine shows an incoming ask (`setup_request` has no hit in `apps/web`).
+- The 10-minute limit is stamped before the send (`ScreenShareRelay.ts:240`), so a lost ask locks the button.
+- A click on the notice targets the focused window (`screenShare.ts:731`); a viewer or quick-ask window has no handler.
+- View screen is offered while sharing is off and for an offline machine (`apps/web/src/components/screenShare/ViewScreenButton.tsx:73`).
+- "Most access for agents from m4" edits the field the outgoing line already shows; Change… only focuses it (`apps/web/src/components/settings/MachineCardDirections.tsx:339`). A grant that cannot renew has no way to extend at the same level (`apps/web/src/components/settings/StudioFleetConnections.tsx:278`).
+- "Its app sees this machine: No" is a fixed string (`apps/web/src/components/settings/ConnectBothWays.tsx:190`).
+- Connection details embeds the old standalone machine card whole (`apps/web/src/components/settings/MachinesSettings.tsx:351`, `StudioFleetConnections.tsx:1074`), with a second "…" menu (`MachinesSettings.tsx:1159`) and a read-only accounts list with unmasked emails (`MachinesSettings.tsx:1160`).
+- Action toasts sit over the Settings sheet's header actions (`apps/web/src/components/ui/toast.tsx:590-596`).
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+In: the ask protocol (delivery answer, limit, click target), an in-app reminder on the asked machine with "Turn on…", the other-machine card in Settings > Machines (access control on the outgoing line, Extend, removal of "Its app sees this machine" for same-account machines, "Set up and repair" fold replacing the nested box, accounts link, one header menu, state on the screen button), toast placement while Settings is open, English strings with es and de phrases, docs/studio/screen-sharing.md, a headless fixture with before and after screenshots.
+
+Out: any remote way to turn screen sharing on (1490 D-01 stands); the Linux screen service showing reminders (it answers that it cannot, AC-04); renaming Open projects; the "This machine" section and its switch; Saved connections and its pairing link; "Who can run work here"; the iPhone app; an app release (main releases by itself).
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: The asked machine's app answers each ask it receives over the host socket. The asking card shows one of: "Reminder waiting on {machine}" (delivered, banner not yet shown), "Seen on {machine}" with the time (banner shown in a Persi window), "Persi is not open on {machine}", "Update Persi on {machine} first" (an app that never answers), or "Could not reach {machine}" (network only; a refusal reads as not approved). The words "A notice is up" are gone.
+- [ ] AC-02: The per-device 10-minute limit starts only when the app acknowledged the ask. An ask that was not acknowledged within 5 seconds can be sent again at once. "Already asked" shows the minutes left.
+- [ ] AC-03: On the asked Mac, an unanswered ask shows a banner in the main Persi window: "{device} wants to view this Mac's screen", what is missing (sharing off, Screen Recording, or the control permission), and one action. When sharing is off the action is "Turn on…", which runs the same main-process system authentication as the switch and changes nothing when it fails or is cancelled. For a missing permission the action opens Settings > Machines > Screen sharing. The device name comes from the approved list. The banner survives a reload and an app restart until answered, and clears by itself when nothing is missing.
+- [ ] AC-04: "Not now" closes the banner for that ask and it stays closed across reloads, reconnects and restarts; a later ask (after the limit) shows it again. A Linux service host answers "cannot remind" and the card says to turn it on at that machine instead of claiming success.
+- [ ] AC-05: The macOS notification is still sent once per ask, its click reaches the main window whatever Persi window has focus, and its body names Settings > Machines.
+- [ ] AC-06: No HTTP route, RPC, MCP tool or socket message turns screen sharing on or grants a device. `noAgentPath.test.ts` covers the new messages, and the ask routes still refuse every caller that is not a person's approved device.
+- [ ] AC-07: The outgoing line "{here} can start work on {there}" carries the access level control itself, with an explicit confirm (and the pairing-code field when a code is needed). The separate "Most access for agents from {here}" block and the Change… button are gone. The draft clears after the answer, and the control is disabled without Manage access.
+- [ ] AC-08: A grant that cannot renew shows its end date and an "Extend" action that allows again at the same level. A renewable grant shows no date and no Extend.
+- [ ] AC-09: "Its app sees this machine" and its pairing link do not render for a machine on this window's Persi account. For a machine off the account the section stays, without the word "No".
+- [ ] AC-10: "Connection details" is replaced by one fold, "Set up and repair", closed by default, holding Check readiness, Install tools (Provision), Terminal, one "Reached through" line (transport, host with Copy; correct words for a relay port and for an unreachable machine) and an accounts line. The nested card's colour tile, name, "Connected", "Saved here" and check mark are gone in the composed card; its failure reason with retry, last seen, re-invite warning, "Address needs attention", team-rules messages, Connect and Approve again remain. Setup steps still open and focus by `data-setup-step`. The standalone roster fallback is unchanged.
+- [ ] AC-11: A card has one "…" menu, in the header: Rename, Stop {here}'s workers on {there}, Remove machine, each with its present confirmation and team-rules behaviour.
+- [ ] AC-12: On another machine's card the accounts list is one line, "{n} providers signed in" (or its present empty states), with a link to Settings > Providers for that machine. No email is printed there.
+- [ ] AC-13: The header screen button reads the machine's readiness on folded cards too. It says "View screen" when ready, "Screen is off" (opening the card's screen line, not a viewer) when sharing is off, and is disabled while the machine is not connected. An unknown or refused reading leaves "View screen" as today. Both header buttons are size `xs`.
+- [ ] AC-14: The card's screen line reads "You can't view {machine}'s screen yet" with one sentence for a single missing step (the ordered list stays for two or more) and the "Remind me on {machine}" button in place of "Ask {machine} to set up".
+- [ ] AC-15: While Settings is open, action toasts do not cover the sheet's header row or a card's header buttons at 1280x800 and 1728x1117; they keep their no-timeout behaviour and stay clickable and keyboard reachable.
+- [ ] AC-16: `MachinesSettings.tsx` and `StudioFleetConnections.tsx` each end under 1,400 lines; unused `MachineListSection` and the unused `devices` slot are removed. es and de have every new phrase. docs/studio/screen-sharing.md describes the reminder, where the switch is, and what a denied notification does.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Order: protocol and desktop (T-01, T-02), reminder UI (T-03), card (T-04 to T-07), toast (T-08), docs and proof (T-09). Each of the four build steps from the report can merge as its own pull request: T-01 to T-03, then T-04 to T-07, then T-08.
+
+- Protocol: add `setup_ack` (host to server, per ask id: `shown` | `queued` | `cannot`) and an ask id on `setup_request` in `packages/contracts/src/screenShare.ts`. `askSetup` becomes async with a 5 second wait; no ack from a host that reports readiness maps to `old_app`. `ScreenShareAskSetupResult` gains `delivery` and `retryInMs`; readiness gains the last ask's state for this device so the card can move from waiting to seen. Older clients ignore the new fields.
+- Desktop: the pending ask (device label, short id, time, state) lives in the main process and is persisted in a small plain file in the app data folder (it holds no secret; a lost file only loses a reminder). `ScreenShareLocalState` gains `pendingAsk`; the bridge gains `answerAsk("turn-on" | "not-now")`. "Turn on…" calls the existing `sessions.setEnabled(true)` path, so the authentication and the store rules are unchanged. Notification click uses `target: "main"`; the notice helper is shared with `updateNotices.ts`.
+- Reminder UI: one banner component mounted in `AppSidebarLayout`, reading `pendingAsk` through the existing screen-share bridge subscription. It reports `shown` once visible.
+- Card: split `MachinesSettings.tsx` first (row, details, directions into their own files) so the edits land in files under the line limit. Composed mode of `StudioFleetConnections` returns parts (status lines, tools, route, menu items) instead of a card.
+- Readiness for folded cards: lift the read out of `MachineScreenReadiness` into a hook shared by the card line and `ViewScreenButton`, one poll per machine, only for connected machines while the page is visible.
+- Rejected: a remote switch (D-01); hiding View screen when off (removes the place to look); computing "its app sees this machine" from device records (absence never proves no); a bottom-right toast everywhere (changes every screen for one overlap).
+- Risks: the release walkers and `tests/screen-share` fixtures read card selectors, so keep `data-screen-share-readiness`, `data-screen-share-ask-setup`, `data-setup-step` and the direction-row hooks; an old app on the other side must keep working in both directions.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
+- D-01 Build the whole proposal in the report's order? → yes, everything as recommended (Anton, December 27, 2026). This reverses 1281 AC-05 ("Its app sees this machine" on every card) and renames 1281 AC-02's "Connection details".
+- D-02 Where may screen sharing be turned on? → only at that machine (1490 D-01, Anton, November 25, 2026). Unchanged: "Turn on…" in the banner runs at that machine behind system authentication.
 ### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+- D-03 The banner's "Not now" follows the join-prompt rule of November 20, 2026: closed for the unchanged ask, back for a new one.
+- D-04 Open projects keeps its name; "View projects" is already the read-only label.
+- D-05 The pending ask is stored unencrypted: it names an approved device and a time, nothing else.
+- D-06 The Linux screen service answers "cannot remind" instead of gaining a banner.
+- D-07 Stop on the incoming line and "Who can run work here" are untouched.
 ### Open
 - none
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Ask protocol: ask id, acknowledgement, limit after delivery
+- AC: AC-01, AC-02, AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShare.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/ScreenShareRelay.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/ScreenShareHttp.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/ScreenShareRelay.readiness.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/ScreenShareHttp.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/noAgentPath.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/screenShare/
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Desktop: pending ask, answers, Turn on, notice click to the main window
+- AC: AC-01, AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareHost.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareHost.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/pendingAsk.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/pendingAsk.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/screenShare.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/linux/screenHostService.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/updates/updateNotices.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/
+
+### T-03 Reminder banner on the asked machine and honest words on the asking card
+- AC: AC-01, AC-02, AC-03, AC-04, AC-14 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ScreenShareReminder.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareReminder.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareReminder.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/AppSidebarLayout.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/MachineScreenReadiness.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareReadiness.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareReadiness.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareBrowser.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/es.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/de.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/
+
+### T-04 Split the machine card files, drop dead code
+- AC: AC-16 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineRow.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineSetupAndRepair.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StudioFleetConnections.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/fleetMachineParts.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/
+
+### T-05 Access control on the outgoing line, Extend
+- AC: AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineCardDirections.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machineDirections.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machineDirections.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineRow.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StudioFleetConnections.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/fleetWorkers.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/es.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/de.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/ apps/web/src/studio/
+
+### T-06 Set up and repair fold, one menu, accounts link, no "Its app sees this machine" on the account
+- AC: AC-09, AC-10, AC-11, AC-12 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineSetupAndRepair.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineRow.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/fleetMachineParts.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StudioFleetConnections.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ConnectBothWays.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineAccountsLine.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machinesSettings.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/machinesSettings.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/es.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/de.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/settings/
+
+### T-07 Screen button shows the state, readiness read shared with folded cards
+- AC: AC-13, AC-14 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ViewScreenButton.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/useMachineReadiness.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/MachineScreenReadiness.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareReadiness.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/screenShareReadiness.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineRemoteControl.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineRow.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/screenShare/
+
+### T-08 Action toasts clear of the Settings sheet
+- AC: AC-15 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/ui/toast.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ui/app-sheet.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ui/toast.logic.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/ui/
+
+### T-09 Headless fixture, before and after screenshots, docs
+- AC: AC-03, AC-10, AC-13, AC-15, AC-16 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/screen-share/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/screen-share/verify.mjs, repositories/anton-abyzov/specwithcode/apps/web/tests/machines-card/main.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/machines-card/verify.mjs, repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md, .specweave/increments/2081-machines-card-honest-reminder/reports/ | Test: cd repositories/anton-abyzov/specwithcode && node apps/web/tests/machines-card/verify.mjs && node apps/web/tests/screen-share/verify.mjs
