@@ -11,5 +11,6 @@
   "project": "specweave-umb",
   "previousIds": [
     "2085-iphone-connect-onboarding"
-  ]
+  ],
+  "kind": "feature"
 }
