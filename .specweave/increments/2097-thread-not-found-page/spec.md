@@ -50,6 +50,7 @@ Rejected: merging the archived list into the route (archived subagents are left 
 ### Defaulted (change any before sw-do)
 - D-01 An archived thread opens as it does in the project pane, with no extra banner
 - D-02 A thread found on another machine opens there without asking
+- D-03 The closing review is round 3 (ship, on `7f8b53dc97`) recorded again after verification. The one later change, PR #2195, moves the new request's handler out of the core group so the server typecheck passes; it changes no behaviour and was not reviewed by another model family
 ### Open
 - none
 
