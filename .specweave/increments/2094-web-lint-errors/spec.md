@@ -12,7 +12,7 @@ In scope are web lint errors in settings and usage alerts outside other owners' 
 
 - [x] AC-01: A complete lint run identifies the pinned main commit, file count, warnings, errors and exit status. The scoped count can be reproduced separately.
 - [ ] AC-02: The owned usage alerts and settings files have zero lint errors with existing rules. Actions, accessible names, focus, translated text and alert semantics survive.
-- [ ] AC-03: The same full web check at the patch commit accounts for every remaining error. Web typecheck, focused, settings and guided tour tests show whether the patch regresses the pinned baseline.
+- [x] AC-03: The same full web check at the patch commit accounts for every remaining error. Web typecheck, focused, settings and guided tour tests show whether the patch regresses the pinned baseline.
 
 ## Approach
 
@@ -27,7 +27,8 @@ Use the existing provisioned m4 verification copy under the default checks gate,
 - Other PRs keep overlapping work unless the current patches establish disjoint edits. Report residual errors outside this scope. #2177 retains the four Live Agent hits. #568 rewrites the Model Tracks auto-review label with the remaining hint. Hold that production hunk. The separate Model Tracks badge test still verifies its exact hint. Increment 2095 covers the other web files.
 
 ### Open
-- none
+- The patch removes 61 of the 62 assigned errors. Keep AC-02 open for the remaining auto-review label conflict with #568. Independent review is pending.
+- At `ea29720152f55efecdd0a68d3236b84e397f6255`, full web lint returned 863 errors, 1,334 warnings, exit 1. The separate audit returned 5 errors. None came from a changed file. Typecheck, web build, 55 focused tests, 2,395 settings and tour tests passed. [Draft PR #2187](https://github.com/anton-abyzov/persi/pull/2187) remains unmerged.
 
 ## Tasks
 
