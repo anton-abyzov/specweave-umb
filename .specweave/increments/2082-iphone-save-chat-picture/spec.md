@@ -18,13 +18,13 @@ Out: drawing HEIC pictures (it needs a check of what the machine serves); the Ex
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Touch and hold on a picture in a reply opens a menu with "Save to Photos" and "Share…". For a picture on the machine both use the full-size file, also when the reply shows a thumbnail. A web picture offers the same two actions.
-- [ ] AC-02: The file viewer's header shows Share for every picture and Save to Photos for PNG, JPEG, GIF, WebP, AVIF and HEIC (not SVG), with labels "Save to Photos" and "Share" and identifiers `hostFile.save` and `hostFile.share`. Other file kinds show neither.
-- [ ] AC-03: A message photo's full-screen view has the same two actions (`message.attachment.save`, `message.attachment.share`). They use the machine's copy when it exists, not the 320-pixel preview.
-- [ ] AC-04: Save to Photos asks for add-only access the first time, writes the original bytes (a GIF stays animated, no re-encode) and answers "Saved to Photos". When access is denied it says so and offers Open Settings. A file that is too large (over 64 MB), not a picture, or missing gets a sentence that names the reason. No state leaves a spinner behind.
-- [ ] AC-05: Share opens the system share sheet with a file named after the picture, with an extension that matches its bytes. The signed URL is never shared, and the temporary copy is removed after the sheet closes; leftovers go the next time a chat opens after launch.
-- [ ] AC-06: The built app's Info.plist has `NSPhotoLibraryAddUsageDescription` and no `NSPhotoLibraryUsageDescription`. Long press inside the file viewer's web view no longer opens WebKit's image menu.
-- [ ] AC-07: `swift test` covers naming, type detection from bytes, the size limit, HTTP status handling, fixture file URLs and Photos error mapping. A simulator UI test on the `artifacts` fixture saves the fixture picture from the reply and from the viewer and opens the share sheet, with screenshots before and after the change in `reports/`.
+- [x] AC-01: Touch and hold on a picture in a reply opens a menu with "Save to Photos" and "Share…". For a picture on the machine both use the full-size file, also when the reply shows a thumbnail. A web picture offers the same two actions.
+- [x] AC-02: The file viewer's header shows Share for every picture and Save to Photos for PNG, JPEG, GIF, WebP, AVIF and HEIC (not SVG), with labels "Save to Photos" and "Share" and identifiers `hostFile.save` and `hostFile.share`. Other file kinds show neither.
+- [x] AC-03: A message photo's full-screen view has the same two actions (`message.attachment.save`, `message.attachment.share`). They use the machine's copy when it exists, not the 320-pixel preview.
+- [x] AC-04: Save to Photos asks for add-only access the first time, writes the original bytes (a GIF stays animated, no re-encode) and answers "Saved to Photos". When access is denied it says so and offers Open Settings. A file that is too large (over 64 MB), not a picture, or missing gets a sentence that names the reason. No state leaves a spinner behind.
+- [x] AC-05: Share opens the system share sheet with a file named after the picture, with an extension that matches its bytes. The signed URL is never shared, and the temporary copy is removed after the sheet closes; leftovers go the next time a chat opens after launch.
+- [x] AC-06: The built app's Info.plist has `NSPhotoLibraryAddUsageDescription` and no `NSPhotoLibraryUsageDescription`. Long press inside the file viewer's web view no longer opens WebKit's image menu.
+- [x] AC-07: `swift test` covers naming, type detection from bytes, the size limit, HTTP status handling, fixture file URLs and Photos error mapping. A simulator UI test on the `artifacts` fixture saves the fixture picture from the reply and from the viewer and opens the share sheet, with screenshots before and after the change in `reports/`.
 
 ## Approach
 
