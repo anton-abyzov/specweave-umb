@@ -1,0 +1,19 @@
+{"t":"*","e":"note","by":"antigravity@macbookpro-10#3bad7cd158a6","at":"2026-12-28T04:44:45.531Z","note":"review by gemini-4-neon (google) at 70b3f76430a1: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:31.606Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:31.610Z","note":"session 179e2361-6d4f-4ab0-bc3e-50b863eaaada","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:31.612Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:31.613Z","evidence":"Commit 85a26c335; built bundles Persi.app, PersiVoiceActivity.appex, PersiWatch.app, PersiWatchWidgets.appex with unchanged bundle ids (reports/verify-sim.md)\nHEAD 91fc95873","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:33.849Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:33.852Z","evidence":"Commit 85a26c335; git grep for SpecWithCode.app and the old process predicate under apps/ios and .github returns nothing; sim.sh logs returned 29042 Persi lines\nHEAD 91fc95873","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:35.973Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:35.976Z","evidence":"Commits 85a26c335, cd5ea77b9; FullDiskAccess.test.tsx 7 of 7 passed\nHEAD 91fc95873","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:38.083Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:38.085Z","evidence":"Commits 85a26c335, cd5ea77b9; node --test scripts/brand/persi-rename.test.mjs 10 of 10 passed\nHEAD 91fc95873","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:40.184Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T04:49:40.186Z","evidence":"reports/verify-sim.md: process Persi.app/Persi, data kept over an old build, UI tests 4 passed, unit 47 passed with 1 failure that also fails on main\nHEAD 91fc95873","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"cli@MacBookPro-10.lan","at":"2026-12-28T05:12:05.010Z","note":"renumbered from 2087-persi-app-process-name to 2089-persi-app-process-name"}
+{"t":"T-06","e":"claim","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T05:12:25.307Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@macbookpro-10#0ee2982f56d3","at":"2026-12-28T05:12:25.309Z","evidence":"PR 2154 merged as 4edcd7e33 with 21 checks green; Gemini 4 Neon verdict ship (reports/review.md)\nHEAD 91fc95873","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@macbookpro-12#b0a1f5b39809","at":"2026-12-28T13:03:41.188Z","note":"review by gemini-4-neon (google) at 4edcd7e3363a: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@macbookpro-12#0ee2982f56d3","at":"2026-12-28T13:04:40.024Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@macbookpro-12#0ee2982f56d3","at":"2026-12-28T13:04:40.028Z","status":"completed","model":"claude-fable-5-2[1m]"}
