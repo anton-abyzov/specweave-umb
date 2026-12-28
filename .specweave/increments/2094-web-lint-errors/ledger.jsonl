@@ -1,0 +1,4 @@
+{"t":"*","e":"status","by":"web-lint-d2981e4b","at":"2026-12-28T17:02:25.946Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"web-lint-d2981e4b","at":"2026-12-28T17:02:25.947Z","note":"session 01a2bd97-ef40-7832-9f06-4dd0d3358a4f"}
+{"t":"T-01","e":"claim","by":"web-lint-d2981e4b","at":"2026-12-28T17:02:25.947Z","line":"Measuring full web lint on pinned main in the m4 checks copy"}
+{"t":"*","e":"note","by":"web-lint-d2981e4b","at":"2026-12-28T17:08:13.491Z","note":"renumbered from 2093-web-lint-errors to 2094-web-lint-errors"}

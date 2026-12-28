@@ -1,0 +1,19 @@
+{
+  "id": "2094-web-lint-errors",
+  "uuid": "c226413f-8d98-4310-918f-c5b61c52ddac",
+  "status": "active",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-28T17:02:07.422Z",
+  "updated": "2026-12-28T17:02:25.947Z",
+  "lastActivity": "2026-12-28T17:02:25.947Z",
+  "title": "Web lint errors blocking 1709",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "previousIds": [
+    "2093-web-lint-errors"
+  ]
+}
