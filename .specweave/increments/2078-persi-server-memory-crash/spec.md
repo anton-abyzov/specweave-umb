@@ -16,7 +16,7 @@ Identify the process and the strongest supported allocation path. Bound that pat
 - [x] AC-04: Correlate the evening recurrence with the backend, recovery and game timing. Separate the observed allocation from the most likely caller and establish the coverage of the original patch.
 - [x] AC-05: Reduce the additional startup history reads while preserving failure checks, recoverable receipts and stored data. Compare synthetic startup before and after, check the current main integration, review the exact revision and verify CI. Pause before merge or promotion.
 
-- [ ] AC-06: Reproduce a coordinator send through SQLite. Exclude handoff and transcript bodies from routine metadata reads while retaining wake, delivery, reconnect and recovery semantics. Sample the server heap on the existing timer.
+- [x] AC-06: Reproduce a coordinator send through SQLite. Exclude handoff and transcript bodies from routine metadata reads while retaining wake, delivery, reconnect and recovery semantics. Sample the server heap on the existing timer.
 - [ ] AC-07: Check the patch independently and in CI. Distinguish builds with the startup change alone from those that also narrow message reads in the installed-build comparison.
 
 ## Approach
