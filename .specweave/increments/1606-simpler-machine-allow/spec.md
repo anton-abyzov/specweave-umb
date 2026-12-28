@@ -51,6 +51,7 @@ Risk: the row press now leads to a grant dialog, so a stray press shows a dialog
 - D-04 (from review round 1) The grants are read again when one ends by itself and when the window comes back into view, so an open card never keeps "until" a date already passed. Reads after the first back off (5 s, 30 s, 2 min, 10 min) and stop, per grant.
 - D-05 The owner approved a fourth review round on December 3, 2026 ("Run round 4, then merge").
 ### Open
+- Superseded by increment 2081 (app commit `a0a5af81a1`, December 27, 2026): the fold is now named "Set up and repair" instead of "Connection details", and a non-renewing outgoing line shows the note "Ends {date}. {here} cannot renew it by itself." instead of the inline "until {date}" of AC-06. The close review on December 28, 2026 read the code at app commit `377464c15c` and found the criteria met in substance.
 - Follow-ups from review, low, not in this increment: English bodies inside failure toasts in other languages; a failure announced by both the inline alert and the toast; `nextGrantEndIn` is used only by its test.
 
 ## Tasks

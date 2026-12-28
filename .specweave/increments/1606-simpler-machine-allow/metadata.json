@@ -1,15 +1,18 @@
 {
   "id": "1606-simpler-machine-allow",
   "uuid": "631bc6eb-242f-4113-a2e2-cc3c8d8c968d",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-03T05:48:30.155Z",
-  "updated": "2026-12-28T14:49:11.514Z",
-  "lastActivity": "2026-12-28T14:49:11.514Z",
+  "updated": "2026-12-28T15:07:03.896Z",
+  "lastActivity": "2026-12-28T15:07:03.896Z",
   "title": "Allowing a machine to start work takes two presses and says what happened",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-28T15:07:03.890Z",
+  "approvedAt": "2026-12-28T15:07:03.896Z"
 }
