@@ -7,3 +7,4 @@
 {"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:16:33.528Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:16:35.188Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-01","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:16:36.827Z","evidence":"specweave-status 32518921: npm test 20/20; collect.mjs --dry-run all Persi checks up or pending, no anton-abyzov/specwithcode URL\nHEAD 626523828d","line":"Pointed every Persi check at today's addresses","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T06:16:38.525Z","evidence":"specweave-status 32518921: npm test 20/20 (expected URL, retry, slow, pending at 119 and 121 min, persi@ label)\nHEAD 626523828d","line":"Added collector tests, the 2-hour pending rule and the npm label","model":"claude-fable-5-2[1m]"}
