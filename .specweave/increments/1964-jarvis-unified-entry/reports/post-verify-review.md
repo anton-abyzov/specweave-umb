@@ -1,0 +1,11 @@
+# 1964 · Fix first
+
+On December 28, 2026 Gemini 4 Neon on Antigravity reviewed umbrella `18ec9b86ab650ec946a7ae6f20609ec61080f512` and Persi `377464c15cdd897068a0b975e0db917a8a79701b` after the [passing verification](verify.json). This is a checked summary of the independent reply. The earlier [criterion map](current-evidence.md) describes the classic path. Its 6 checked criteria and 5 done tasks do not establish current product acceptance.
+
+1. **High, AC-01 to AC-04 and AC-06.** #2168 defaults fresh macOS users to Jarvis 2. See `packages/shared/src/jarvis2/protocol.ts:131–150` and the local project fallback in `ProjectAgent.logic.ts`. Jarvis 2 has no shared local font handler. Its instant parser falls through to planning for window and font questions, with screen capture and a planner request in `Jarvis2TurnEngine.ts:936–965`. Classic parser probes do not prove the default path.
+2. **High, AC-06.** In `liveAgentLoop.ts:3449,3477,3622,3691,3725`, joining speech with a carried prefix disables the final-only local handlers even for a complete local question. A stable incomplete phrase may also reach speculative planning via `voiceIntent.ts:744–754` and the loop at 2943–2975. Session warming at 2867 alone does not prove a charge. No paid call was made for this check.
+3. **Medium, AC-04 and D-03.** The loop at 2907 rejects bare size commands without recent font context before the focus check at `jarvisPreferences.ts:259`. Focus alone cannot satisfy D-03.
+4. **Medium, evidence.** No saved headless images in the tracked increment. The ledger records an earlier pass. This does not establish whether external captures still exist.
+5. **Low, parser details.** Project location matching precedes the window alias “where am I”. Classic identity matching requires the Jarvis wake word for a prefixed request. The reported “Who are you!?” edge follows from stripping only trailing periods and exclamations before an optional question mark.
+
+The affected paths remain unchanged at fetched app `5e6fb66bfee7d128b47a2f43e51f64692165f928`. Source review did not establish actual billing. AC-05 retains the classic approval boundary. No implementation edits authorized. Keep open for product fixes, focused evidence, verification and a new independent review.
