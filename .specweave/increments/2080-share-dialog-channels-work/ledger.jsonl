@@ -8,3 +8,5 @@
 {"t":"T-03","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T00:55:05.270Z","evidence":"commit eb1ef5b6e; fixture links-off sends private-link with copy; person test passes\nHEAD 0c79cd1f03","link":"https://github.com/anton-abyzov/persi/pull/2144","model":"claude-fable-5-2[1m]"}
 {"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T00:55:06.731Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-04","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T00:55:06.732Z","evidence":"commits eb1ef5b6e 8a7812f66; fixture single-page, preview-error, excluded and offline selection pass\nHEAD 0c79cd1f03","link":"https://github.com/anton-abyzov/persi/pull/2144","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T00:55:08.176Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T00:55:08.177Z","evidence":"eight catalogs, docs/user/sharing.md, checks.md row; i18n tests pass in the 626\nHEAD 0c79cd1f03","link":"https://github.com/anton-abyzov/persi/pull/2144","model":"claude-fable-5-2[1m]"}
