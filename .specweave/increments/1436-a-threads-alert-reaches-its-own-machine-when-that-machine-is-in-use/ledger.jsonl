@@ -1,0 +1,9 @@
+{"t":"*","e":"status","by":"codex@anton-m5max-proled","at":"2026-12-28T22:55:36.443Z","status":"active"}
+{"t":"*","e":"session","by":"codex@anton-m5max-proled","at":"2026-12-28T22:55:38.577Z","note":"session 01a2bed8-9ee0-7a83-bb50-9e31a94f768d"}
+{"t":"T-01","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-28T22:55:38.579Z","line":"Checking existing evidence for idle time and agent input"}
+{"t":"T-10","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-28T22:56:08.387Z","line":"Verifying the rebased alert tests, contract and toast fixture"}
+{"t":"T-08","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-28T22:56:56.816Z","line":"Checking for existing post-release evidence from both Macs"}
+{"t":"T-06","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-28T22:56:58.630Z","line":"Verifying two isolated servers against the rebased branch"}
+{"t":"T-03","e":"claim","by":"codex@anton-m5max-proled","at":"2026-12-28T22:57:01.029Z","line":"Testing foreground, idle age, lock and agent input"}
+{"t":"T-01","e":"block","by":"codex@anton-m5max-proled","at":"2026-12-28T22:57:27.903Z","note":"Real-device checks are excluded and no saved platform or Universal Control idle measurements exist.","link":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1436-a-threads-alert-reaches-its-own-machine-when-that-machine-is-in-use/reports/host-idle-reading.md"}
+{"t":"T-08","e":"block","by":"codex@anton-m5max-proled","at":"2026-12-28T22:57:29.910Z","note":"The post-release check on both Macs requires real devices, which this assignment excludes.","link":"/Users/anton/Projects/github/specweave-umb/.specweave/increments/1436-a-threads-alert-reaches-its-own-machine-when-that-machine-is-in-use/reports/real-machines.md"}

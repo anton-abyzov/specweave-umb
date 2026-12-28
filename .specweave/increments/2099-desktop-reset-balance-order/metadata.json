@@ -1,0 +1,16 @@
+{
+  "id": "2099-desktop-reset-balance-order",
+  "uuid": "b2984194-22e6-4440-9e46-5480d81efd2a",
+  "status": "active",
+  "type": "bug",
+  "priority": "P2",
+  "created": "2026-12-28T22:06:39.628Z",
+  "updated": "2026-12-28T22:55:29.353Z",
+  "lastActivity": "2026-12-28T22:55:29.353Z",
+  "title": "Desktop reset reminders follow the newest balance reading",
+  "project": "specweave-umb",
+  "parent": "1558-full-reset-reminders-at-2-days-and-1-day-on-desktop-and-phone-with-a-use-it-hint",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}

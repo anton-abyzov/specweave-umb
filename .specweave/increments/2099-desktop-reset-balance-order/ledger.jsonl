@@ -1,0 +1,5 @@
+{"t":"*","e":"status","by":"claude@minisforum#c9f9bd5929db","at":"2026-12-28T22:55:08.223Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-6"}
+{"t":"*","e":"session","by":"claude@minisforum#c9f9bd5929db","at":"2026-12-28T22:55:08.226Z","note":"session af420ce7-ac9a-406e-a8da-48030eb6b4cb","model":"claude-opus-5-6"}
+{"t":"T-03","e":"claim","by":"claude@minisforum#c9f9bd5929db","at":"2026-12-28T22:55:08.226Z","line":"Hide banner advice without a weekly reading","model":"claude-opus-5-6"}
+{"t":"T-03","e":"done","by":"claude@minisforum#c9f9bd5929db","at":"2026-12-28T22:55:09.201Z","evidence":"Merged as 32524f0cb (PR #2192, head bfad9146e). 12 PR checks passed. The two focused test files pass on the merge commit: 12 tests. Live page not checked.\nHEAD f09627d26","link":"https://github.com/anton-abyzov/persi/pull/2192","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@minisforum#c9f9bd5929db","at":"2026-12-28T22:55:29.353Z","note":"review by gemini-4-neon (google) at bfad9146ea9a: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-opus-5-6"}

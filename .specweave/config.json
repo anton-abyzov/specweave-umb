@@ -83,6 +83,7 @@
           "PR Gate (server 1)"
         ]
       },
+      "repositories/anton-abyzov/persi-site": ["build"],
       "repositories/anton-abyzov/specweave": {
         "npm run test:unit:fast": [
           "unit"
