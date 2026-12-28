@@ -50,3 +50,7 @@ This increment was planned as 2072 on December 26, 2026 and renumbered to 2091 o
 ## Scope change, December 28, 2026
 
 The owner stopped further realism work. Kept: the eight game commits on branch `look/2091-skin-grip-music`, joined with `lane/safari` at `4fb9163d68`. Dropped: more skin tuning and the 1920x1080 renders for AC-01, the frame-time comparison for AC-04, music cues for the film. Still needed before a close: `check:people`, one headless music run for AC-03, a review and `specweave verify`. The handoff note is `docs/lanes/2091-handoff.md` on that branch.
+
+## State, December 28, 2026, evening
+
+Branch `look/2091-skin-grip-music` at `761e0e77`. Green through the checks gate: types, `check:grip`, `check:seat`, `check:audio` (29), `check:units`, `check:render`, `check:films`, and one headless music run for AC-03 (menu, driving, chase and sea each played a track). Red: the `helm` part of `check:people` ("mara: the hollow of the hand is 1.6 cm from the middle of the rim", limit 1.2 cm), where the newer boat seat check and the grip of this increment measure the same hand differently. Review by Gemini 4 Neon: ship, three of four findings repaired. Not closed: verify cannot be green with that part red, and settling it is fitting work the owner stopped.
