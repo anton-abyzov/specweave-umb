@@ -42,7 +42,7 @@ Audit in read-only mode, then build one self-contained app at `apps/anymodel-dev
 ## Tasks
 
 ### T-01 Research the model business, product and reusable assets
-- AC: AC-01 | Files: .specweave/increments/2111-anymodel-dev-comparison-app/reports/strategy.md, ~/.specwithcode/m4/evidence/anymodel-dev/research/ | Test: test -s .specweave/increments/2111-anymodel-dev-comparison-app/reports/strategy.md && test -s ~/.specwithcode/m4/evidence/anymodel-dev/research/observations.json
+- AC: AC-01 | Files: .specweave/increments/2112-anymodel-dev-comparison-app/reports/strategy.md, ~/.specwithcode/m4/evidence/anymodel-dev/research/ | Test: test -s .specweave/increments/2112-anymodel-dev-comparison-app/reports/strategy.md && test -s ~/.specwithcode/m4/evidence/anymodel-dev/research/observations.json
 
 ### T-02 Build the comparison workspace, identity, data and public resources
 - **Dependencies**: T-01
@@ -50,4 +50,4 @@ Audit in read-only mode, then build one self-contained app at `apps/anymodel-dev
 
 ### T-03 Prove the complete workflows and document the release boundary
 - **Dependencies**: T-02
-- AC: AC-02, AC-03, AC-04, AC-05, AC-06, AC-07 | Files: apps/anymodel-dev/, .specweave/increments/2111-anymodel-dev-comparison-app/reports/preview.md, ~/.specwithcode/m4/evidence/anymodel-dev/, README.md, CHANGELOG.md, AGENTS.md | Test: npm --prefix apps/anymodel-dev run test:e2e
+- AC: AC-02, AC-03, AC-04, AC-05, AC-06, AC-07 | Files: apps/anymodel-dev/, .specweave/increments/2112-anymodel-dev-comparison-app/reports/preview.md, ~/.specwithcode/m4/evidence/anymodel-dev/, README.md, CHANGELOG.md, AGENTS.md | Test: npm --prefix apps/anymodel-dev run test:e2e
