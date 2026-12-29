@@ -47,14 +47,14 @@ Out: an agent typing into a vendor page. Copying cookies or passwords between ma
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Starting a sign-in view opens a new tab in the named profile at the given https address, attaches the debugger, and holds the tab for a person. A thread's tab is never reused.
-- [ ] AC-02: While the hold lasts, no thread sees or acts in that tab. `chrome_tabs` leaves it out. Every `chrome_*` tool that names it, or falls back to it as the thread's last tab, is refused. Settings › Chrome › Stop does not release it. `chrome_peer` goes through the same tools on the lending machine and is covered by the same refusal.
+Grouped from ten to eight on December 29, 2026 for the closing cap. AC-06 (how a session ends) is now part of AC-01, and AC-08 (popups) is part of AC-02, word for word. Older notes and reports use the old numbers.
+
+- [ ] AC-01: Starting a sign-in view opens a new tab in the named profile at the given https address, attaches the debugger, and holds the tab for a person. A thread's tab is never reused. (Was AC-06:) The session ends on Done, after 10 minutes with no input (pulling frames does not keep it open), or when the tab closes. Ending detaches the debugger and releases the hold. Done leaves the tab open, so the signed-in session stays in the profile. Cancel closes the tab.
+- [ ] AC-02: While the hold lasts, no thread sees or acts in that tab. `chrome_tabs` leaves it out. Every `chrome_*` tool that names it, or falls back to it as the thread's last tab, is refused. Settings › Chrome › Stop does not release it. `chrome_peer` goes through the same tools on the lending machine and is covered by the same refusal. (Was AC-08:) A popup the held tab opens (OAuth) is held, viewed and ended with it.
 - [ ] AC-03: Nothing from the held tab reaches a thread, the audit list or a log. No `record` call, no frame or address in thread items, and no input text is ever stored.
 - [ ] AC-04: The view gets frames of the tab (JPEG, at most about 2 per second, and only while a viewer listens). Each frame carries the page's origin as Chrome reports it over CDP (`Page.getNavigationHistory`), never as an agent or vendor states it.
 - [ ] AC-05: The viewer sends clicks, scrolls, key presses and text. Coordinates are clamped to the frame. Text arrives sealed to the session's X25519 key and is unsealed only on the machine that owns the tab. A plain-text `text` input is refused.
-- [ ] AC-06: The session ends on Done, after 10 minutes with no input (pulling frames does not keep it open), or when the tab closes. Ending detaches the debugger and releases the hold. Done leaves the tab open, so the signed-in session stays in the profile. Cancel closes the tab.
 - [ ] AC-07: Only a person's device session may start, view or drive a sign-in view. A worker grant, an outside MCP client and an agent thread are refused (slice 2, with the new RPC). The card that offers it uses the access card pattern with a new subject kind.
-- [ ] AC-08: A popup the held tab opens (OAuth) is held, viewed and ended with it.
 - [ ] AC-10: When a page in the held tab asks for a passkey (`navigator.credentials.get` or `create` with `publicKey`), the next frame carries a notice with the kind and the site. The notice says that Chrome's passkey window is outside the view and that a phone passkey works only next to the machine, and it offers another way to sign in. The page's WebAuthn call runs unchanged. No challenge, credential, QR or hybrid data is read, relayed or proxied. The notice clears when the page navigates.
 - [ ] AC-09: Agents ask for a sign-in with one tool: `chrome_sign_in_needed {url, reason, clientRequestId, profile?}`. It raises a sign-in card in the caller's thread and waits up to 4 minutes. It returns one word (done, cancelled, timed_out, tab_closed, declined, expired or signing_in) and never the address history, frames or keys. Calling it again with the same `clientRequestId` keeps waiting without a second card. A sign-in card stores no grant. It works on the machine whose Chrome it uses (slice 2).
 
@@ -148,13 +148,39 @@ All five round 3 fixes hold. No path carries typed text or the held tab to a thr
 ### Open
 - none
 
+## State on December 29, 2026: paused, two rules not fully met
+
+The closing review said ship (1 medium, 3 low), but this is an access feature and two rules do not hold in every case. Both were confirmed in the code on `247b5f6365`:
+
+- AC-03, "nothing from the held tab reaches a log": the four sign-in calls are traced (`observability/RpcInstrumentation.ts:589`), and `signInError` in `browserExtension/BrowserExtension.ts:616` passes on up to 300 characters of Chrome's own error text, which then goes into the server's trace file. Typed text is safe, because its errors are always replaced by a fixed sentence. Nobody has seen an address in such an error; no test rules it out. Fix: turn tracing off for the four calls and use fixed error sentences.
+- AC-02, "no thread sees or acts in that tab": in `movePersonState` (`browserExtension/relayHub.ts:413`), an older extension without an install id loses its hold when a newer extension with the same store id and the same profile label connects during a sign-in. The tab is then open to agents once the older one is back. No damaged file is needed. Fix: keep the hold with the older profile.
+
+A smaller defect: an older phone app that is an approved device can still press Allow. No view opens, and the agent waits until the request ends.
+
+The other rules were checked again on app main after PR 2218. Paths are under `apps/server/src/`; line numbers are from `247b5f6365`.
+
+- Who may open, view or drive a sign-in: `auth/RpcAuthorization.ts` lets only this machine's own app and an approved device with its own key through. `browserExtension/signInAccess.integration.test.ts:19` runs every kind of session against it, and `:31` a removed device.
+- Who may Allow the card: `access/AccessRequests.test.ts:268`. It also shows that the card leaves no grant.
+- What a thread may not see or touch: `browserExtension/signInView.test.ts:115`, `:137`, `:309` and the suite at `:660`.
+- `chrome_peer` has no test of its own for a held tab. It runs the same `ChromeTools` calls as a local thread (`mcp/toolkits/chrome/handlers.ts`, `runLocal`), and the relay refuses every call into a held tab that does not come from the view itself (`signInView.test.ts:137`). A one-off test on `66effc9862` had five peer tools refused.
+- Audit: `signInView.test.ts:115` finds no address in the recent actions. Logs: the relay logs connection events only, which carry no tab address. The trace file is the open gap above.
+
+A live sign-in on another machine from a second device was not run and is not verified. It is accepted as not run under Anton's general direction; the agent chose this item. Step for a person: ask an agent on m1 to call `chrome_sign_in_needed` for a site, press Allow in the Persi app on M5, sign in through the view, press Done, and check that the site stays signed in in m1's Chrome.
+
+Known limits, besides the ones under "Proof limits" (there, the points about coordinator keys and the unknown card on iPhone were fixed by PR 2218):
+
+- The phone apps have no viewer, so their card offers only "Not now". The changed cards were not seen on a real phone. Older phone apps still show Allow; see the smaller defect above.
+- After some restarts, tabs that may belong to a sign-in are kept from agents until they close.
+- An older extension that does not name its Chrome session loses an open view when it reconnects.
+- A process that can rewrite this user's own files can defeat a local guard.
+
 ## Tasks
 
 ### T-01 Person hold in the relay hub and tab listing
-- AC: AC-02, AC-03, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/relayHub.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/chromeTools.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/browserExtension/signInView.test.ts apps/server/src/browserExtension/chromeTools.test.ts
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/relayHub.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/chromeTools.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/browserExtension/signInView.test.ts apps/server/src/browserExtension/chromeTools.test.ts
 
 ### T-02 Sign-in view session: open, frames, sealed input, end
-- AC: AC-01, AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/signInView.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/signInView.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/fakeChrome.testkit.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/browserExtension/signInView.test.ts
+- AC: AC-01, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/signInView.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/signInView.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/fakeChrome.testkit.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/browserExtension/signInView.test.ts
 
 ### T-03 Mockup of the card and the viewer
 - AC: AC-07, AC-09 | Files: .specweave/increments/1488-sign-in-on-another-machines-chrome-yourself-a-live-tab-view-agents-cannot-see/reports/mockup.html | Test: manual: the mockup screenshot exists in reports/
@@ -163,4 +189,4 @@ All five round 3 fixes hold. No path carries typed text or the held tab to a thr
 - AC: AC-10 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/signInView.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/signInView.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/browserExtension/signInView.test.ts
 
 ### T-04 RPC for person sessions, access card subject, viewer (slice 2, after D-01)
-- AC: AC-07, AC-08, AC-09 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/browserSignIn.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/signInRequests.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/BrowserExtension.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/chrome/signInTool.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/signInSeal.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/signIn/SignInViewer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/AccessRequestCard.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/browserExtension/ apps/server/src/mcp/toolkits/chrome/ apps/server/src/access/AccessRequests.test.ts apps/server/src/auth/RpcAuthorization.away.test.ts
+- AC: AC-02, AC-07, AC-09 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/browserSignIn.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/signInRequests.ts, repositories/anton-abyzov/specwithcode/apps/server/src/browserExtension/BrowserExtension.ts, repositories/anton-abyzov/specwithcode/apps/server/src/mcp/toolkits/chrome/signInTool.ts, repositories/anton-abyzov/specwithcode/packages/shared/src/signInSeal.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/signIn/SignInViewer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/AccessRequestCard.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/browserExtension/ apps/server/src/mcp/toolkits/chrome/ apps/server/src/access/AccessRequests.test.ts apps/server/src/auth/RpcAuthorization.away.test.ts
