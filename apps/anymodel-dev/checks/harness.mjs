@@ -8,8 +8,18 @@ import { resolve } from 'node:path'
 
 // Only this test harness impersonates the upstream network. The deployable
 // worker has no switch for a different issuer, test account or skip-login.
-export async function harness({ configured = true, port, serve = false, loginLimit = 12 } = {}) {
-  const origin = port ? 'http://127.0.0.1:' + port : 'https://lab.test'
+export async function harness({
+  configured = true,
+  port,
+  serve = false,
+  loginLimit = 12,
+  publicOrigin = false,
+} = {}) {
+  const origin = publicOrigin
+    ? 'https://anymodel.dev'
+    : port
+      ? 'http://127.0.0.1:' + port
+      : 'https://lab.test'
   const clientId = 'test-client.apps.googleusercontent.com'
   const secret = randomBytes(32).toString('hex')
   const { privateKey, publicKey } = await generateKeyPair('RS256')

@@ -152,6 +152,10 @@ export default {
         return secure(forbidden(), url, true, env)
       if (isApi) return secure(await handle(req, env, url), url, true, env)
       if (!['GET', 'HEAD'].includes(req.method)) return secure(method(), url, true, env)
+      // Historic links point to /bench. Only the public resource moves.
+      // Keep the destination fixed and drop all incoming query parameters.
+      if (url.pathname === '/bench' || url.pathname === '/bench/')
+        return secure(Response.redirect(env.APP_ORIGIN + '/benchmarks/', 308), url, false, env)
       if (url.pathname === '/robots.txt' && env.APP_ORIGIN !== 'https://anymodel.dev')
         return secure(new Response('User-agent: *\nDisallow: /\n'), url, false, env)
       return secure(await env.ASSETS.fetch(req), url, false, env)

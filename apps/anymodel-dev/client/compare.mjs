@@ -207,7 +207,7 @@ export function initComparison() {
       <div class="answers">${settled
         .map(
           (r, i) => `<article class="answer"><h2>${esc(nameFor(ids[i]))}</h2>
-      ${r.status === 'fulfilled' ? `<pre>${esc(r.value.text)}</pre><button class="outline" data-copy="${i}">Copy reply</button>` : `<p role="alert">${esc(r.reason.message)}</p>`}</article>`,
+      ${r.status === 'fulfilled' ? `<pre tabindex="0">${esc(r.value.text)}</pre><button class="outline" data-copy="${i}">Copy reply</button>` : `<p role="alert">${esc(r.reason.message)}</p>`}</article>`,
         )
         .join('')}</div>`)
     by('edit').onclick = () => edit()
@@ -324,7 +324,7 @@ export function initComparison() {
         confirmStep(
           'Send two billed requests?',
           `<p>Send this prompt directly to OpenRouter for ${ids.map(nameFor).join(' and ')}. Each model may generate up to 512 tokens. Your key pays for both, including any billable reasoning.</p>
-          <p>${esc(by('rates').textContent)} The rates cap the price per token. They do not cap your total spending. Use a restricted key.</p>`,
+          <p>${esc(by('rates').textContent)} The rates cap the price per token. Your total bill can vary. Use a restricted key. OpenRouter requires users to be 18 or older.</p>`,
           'Send both requests',
           () => {
             by('key').value = ''

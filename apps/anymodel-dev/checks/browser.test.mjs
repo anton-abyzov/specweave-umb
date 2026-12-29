@@ -292,7 +292,9 @@ test('static documents, measured replays, crawler boundaries and calculator', as
     assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'), address)
     assert.equal(await p.locator('h1').count(), 1)
     assert.ok(!/specwithcode/i.test(await p.locator('body').innerText()))
-    await shot(p, 'mobile' + url.pathname.replaceAll('/', '-'))
+    const name = url.pathname.split('/').filter(Boolean).join('-') || 'home'
+    await shot(p, 'mobile-' + name)
+    await audit(p, 'mobile-' + name)
   }
   await p.goto(h.origin + '/benchmarks/extract-json/?ignored=private')
   await click(p, 'Copy citation')
@@ -302,10 +304,71 @@ test('static documents, measured replays, crawler boundaries and calculator', as
   await p.getByRole('link', { name: 'Compare these answers' }).click()
   await p.locator('#choice').waitFor()
   await p.goto(h.origin + '/calculator/')
+  assert.match(await p.locator('#estimates').innerText(), /0.1575/)
+  assert.match(await p.locator('#estimates').innerText(), /0.174/)
+  await p.locator('#steps').fill('1')
+  assert.equal((await p.locator('#estimates .two b').allTextContents()).join(' '), '$0.045 $0.045')
   await p.locator('#steps').fill('3')
   await p.locator('#runs').fill('100')
   await p.locator('#success').fill('75')
   assert.ok((await p.locator('#estimates').innerText()).includes('450,000'))
   await audit(p, 'calculator')
   assert.equal((await h.send('/not-here/')).status, 404)
+})
+
+test('a legacy bench URL has one destination, with no arbitrary query or external redirect', async () => {
+  for (const url of ['/bench', '/bench/?next=https://example.org/']) {
+    const response = await h.send(url)
+    assert.equal(response.status, 308)
+    assert.equal(new URL(response.headers.get('location'), h.origin).href, h.origin + '/benchmarks/')
+  }
+  assert.equal((await h.send('/bench', { method: 'POST' })).status, 405)
+  assert.equal((await h.send('/unknown/')).status, 404)
+})
+test('production crawl policy is exercised entirely inside a Worker simulator', async (t) => {
+  const site = await harness({ serve: true, configured: false, publicOrigin: true })
+  t.after(() => site.mf.dispose())
+  const home = await site.send('/')
+  assert.equal(home.status, 200)
+  assert.equal(home.headers.get('x-robots-tag'), null)
+  assert.equal(home.headers.get('referrer-policy'), 'same-origin')
+  const policy = home.headers.get('content-security-policy')
+  assert.ok(policy.includes("frame-ancestors 'none'") && policy.includes('https://openrouter.ai'))
+  assert.ok(!policy.includes('unsafe-eval') && !policy.includes('unsafe-inline'))
+  const engine = await site.send('/engine/inference.js')
+  const csp = engine.headers.get('content-security-policy')
+  assert.ok(
+    csp.includes('wasm-unsafe-eval') && csp.includes('https://huggingface.co') && !csp.includes('openrouter'),
+  )
+  assert.equal(engine.status, 200)
+  for (const url of ['/api/session', '/auth/google/callback?code=unknown', '/?task=trace-code']) {
+    const page = await site.send(url)
+    assert.match(page.headers.get('x-robots-tag'), /noindex/)
+    if (!url.startsWith('/?')) assert.match(page.headers.get('cache-control'), /no-store/)
+  }
+  assert.match(await (await site.send('/robots.txt')).text(), /Sitemap: https:\/\/anymodel.dev\/sitemap.xml/)
+  assert.match(await (await h.send('/robots.txt')).text(), /Disallow: \/\s*$/)
+})
+test('keyboard-only comparison, including a long answer and no consent to a model download', async (t) => {
+  const p = await screen(t, 390, 844)
+  await p.goto(h.origin + '/?task=trace-code')
+  await p.locator('#saved:enabled').waitFor()
+  await p.locator('#example').focus()
+  await p.keyboard.press('Enter')
+  await p.locator('#choice').waitFor()
+  await audit(p, 'keyboard-answers')
+  await p.keyboard.press('Tab')
+  assert.equal(await p.evaluate(() => document.activeElement.tagName), 'SUMMARY')
+  await p.keyboard.press('Enter')
+  assert.equal(await p.locator('details[open]').count(), 1)
+  for (let i = 0; i < 10; i++) {
+    if (await p.evaluate(() => document.activeElement.hasAttribute('data-pick'))) break
+    await p.keyboard.press('Tab')
+  }
+  assert.equal(await p.evaluate(() => document.activeElement.dataset.pick), 'a')
+  await p.keyboard.press('Enter')
+  await p.locator('#brief').waitFor()
+  await p.locator('#save').focus()
+  await p.keyboard.press('Enter')
+  await p.getByText('Saved in this browser profile.').waitFor()
 })

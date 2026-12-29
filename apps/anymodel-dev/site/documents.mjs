@@ -41,7 +41,7 @@ export function calculator() {
     page: 'calculator',
     body: `${pageIntro(title, description)}
     <section class="paper calc" aria-label="Cost comparison"><h2>Workload</h2>
-    <div class="inputs">${field('input', 'Input tokens', 1000, 0, 10000000)}${field('output', 'Output per step', 500, 0, 1000000)}${field('steps', 'Steps per task', 1, 1, 100)}${field('runs', 'Tasks attempted', 100, 1, 10000000)}</div>
+    <div class="inputs">${field('input', 'Input tokens', 1000, 0, 10000000)}${field('output', 'Output per step', 500, 0, 1000000)}${field('steps', 'Steps per task', 3, 1, 100)}${field('runs', 'Tasks attempted', 100, 1, 10000000)}</div>
     <div class="two">${rates('a', 0)}${rates('b', 1)}</div>
     <div id="estimates" aria-live="polite"></div>${sources}</section>
     <section class="article article-tight"><h2>How the estimate works</h2>
@@ -168,7 +168,7 @@ export const information = () => [
     'EasyChamp Inc. provides AnyModel.dev as a comparison tool. You decide whether an answer is suitable for your work.',
     `
     <h2>Your inputs and accounts</h2><p>Use only content and accounts you are authorized to use. Follow applicable laws, model licenses and provider terms. Do not share credentials, circumvent provider limits or submit private third-party data without permission.</p>
-    <h2>What you pay</h2><p>There is no AnyModel.dev subscription, platform fee or credit balance. Your network or device costs are yours. If you opt into hosted inference, <a href="https://openrouter.ai/terms">OpenRouter’s terms</a> and billing apply. The <a href="/calculator/">calculator</a> is an estimate, not a quote or spending cap.</p>
+    <h2>What you pay</h2><p>There is no AnyModel.dev subscription, platform fee or credit balance. Your network or device costs are yours. To use hosted inference, you must be at least 18 and eligible under <a href="https://openrouter.ai/terms">OpenRouter’s terms</a>. Its own billing applies. The <a href="/calculator/">calculator</a> is an estimate, not a quote or spending cap.</p>
     <h2>Reliability</h2><p>Model replies may be wrong or unsafe. Check results before acting on them. Never run untrusted code without reviewing it. Timings and published trials describe a particular run. Features and model availability may change. Export important work.</p>
     <h2>Ownership</h2><p>Providers own their marks. This service is independent of them. See the <a href="/notices.txt">software and model notices</a>, our <a href="/privacy/">privacy terms</a>, or contact <a href="mailto:admin@easychamp.com">admin@easychamp.com</a>.</p>`,
   ),

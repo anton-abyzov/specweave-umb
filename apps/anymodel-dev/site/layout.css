@@ -1095,6 +1095,14 @@ dialog .cta {
   align-items: flex-start;
   flex-wrap: wrap;
 }
+.case .answer pre {
+  max-height: none;
+  overflow: visible;
+}
+.answer pre:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
 .case .answer pre,
 .case .paper pre {
   font-family: ui-monospace, monospace;

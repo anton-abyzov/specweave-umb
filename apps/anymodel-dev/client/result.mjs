@@ -35,7 +35,7 @@ function answers(r) {
       <div class="answer-head"><span class="letter">${i ? 'B' : 'A'}</span>
       <h2>${r.choice ? esc(nameFor(a.model)) : 'Answer ' + (i ? 'B' : 'A')}</h2>
       ${picked ? `<span class="badge good">${icon('ok', 14)} Your pick</span>` : ''}</div>
-      <pre>${esc(a.text)}</pre>
+      <pre tabindex="0">${esc(a.text)}</pre>
       ${
         tests.length
           ? `<div class="checks">${tests
