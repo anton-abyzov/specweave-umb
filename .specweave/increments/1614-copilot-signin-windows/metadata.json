@@ -1,15 +1,18 @@
 {
   "id": "1614-copilot-signin-windows",
   "uuid": "759d93a5-1f41-48dc-b740-f73db7f69a7e",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-03T20:44:27.179Z",
-  "updated": "2026-12-28T22:54:53.763Z",
-  "lastActivity": "2026-12-28T22:54:53.763Z",
+  "updated": "2026-12-29T02:28:45.552Z",
+  "lastActivity": "2026-12-29T02:28:45.552Z",
   "title": "Copilot sign-in, status and models on Windows",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T02:28:45.550Z",
+  "approvedAt": "2026-12-29T02:28:45.552Z"
 }
