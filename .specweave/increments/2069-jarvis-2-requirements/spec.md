@@ -343,6 +343,15 @@ Because the user requested a **from-scratch** Jarvis 2, the core architecture, t
 - [x] AC-10: Wire live planner/STT/TTS provider transports (Codex plan, OpenAI API, OpenRouter, Anthropic API, local Ollama/MLX, ElevenLabs/OpenAI TTS), Electron IPC/hotkey/Settings UI, packaging of `persi-jarvis2-control`, and a real cross-engine mutual-exclusion lock (`liveControlGate`) shared with `liveAgent` (with zero edits inside `liveAgent/` folders).
 - [ ] AC-11: Complete Gate 3 measured Skydive comparison on M5, confirm OQ-02..OQ-06 defaults if desired, undraft PR #2123 for full GitHub CI, merge, and let the 6-hour scheduled release ship and verify install.
 
+## Scope narrowed on December 29, 2026
+
+Anton asked, through the board owner, to see which criteria can be omitted or accepted as they are. The Jarvis owner chose this one.
+
+- AC-11, accepted as it is, not verified. What shipped: Jarvis 2 merged in pull request 2168 as `8f10b2a23f` on December 28, 2026 (it carries the work of draft pull request 2123, which stays open with its author), and released in v1.3.47 as the default Persi Jarvis on macOS, with classic Persi Jarvis kept as a rollback. M5 runs Persi 1.3.49. Five cross-family reviews ended in "ship" at the merged head, and all 41 required checks passed.
+- Accepted limitation: the Gate 3 measured comparison with Skydive on M5 was never run, so no latency or task numbers compare Jarvis 2 with Skydive. OQ-02 to OQ-06 keep their defaulted answers. Nobody has run Jarvis 2 on a real screen in the installed app.
+- Why it fits: the measurement sits beside the point of the increment, which was to build and ship Jarvis 2 apart from classic Persi Jarvis. Anton released it without the measurement ("don't wait for me, just release jarvis 2, replcaece current!!", December 28, 2026).
+- Where it lives now: nowhere, dropped. A later comparison can open its own increment.
+
 ---
 
 ## 8. Tasks
