@@ -1,0 +1,13 @@
+{
+  "id": "2114-watch-iphone-energy-measurement",
+  "uuid": "b937d42c-ba86-4b76-a415-65fefe17cfef",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-29T21:31:26.029Z",
+  "updated": "2026-12-29T21:31:26.029Z",
+  "lastActivity": "2026-12-29T21:31:26.039Z",
+  "title": "Measure Watch and iPhone energy use on real devices",
+  "project": "specweave-umb",
+  "parent": "1870-watch-iphone-battery-drain"
+}
