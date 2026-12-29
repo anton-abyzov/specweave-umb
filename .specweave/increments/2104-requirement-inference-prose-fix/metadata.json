@@ -6,8 +6,8 @@
   "kind": "fix",
   "priority": "P1",
   "created": "2026-12-29T05:11:56.983Z",
-  "updated": "2026-12-29T06:20:47.188Z",
-  "lastActivity": "2026-12-29T06:20:47.188Z",
+  "updated": "2026-12-29T06:21:47.718Z",
+  "lastActivity": "2026-12-29T06:21:47.718Z",
   "title": "Fix requirement inference false positives on ordinary prose and CLI examples",
   "project": "specweave-umb",
   "repositories": [
