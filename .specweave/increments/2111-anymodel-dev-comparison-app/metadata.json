@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-29T14:05:20.052Z",
-  "updated": "2026-12-29T14:49:20.215Z",
-  "lastActivity": "2026-12-29T14:49:20.215Z",
+  "updated": "2026-12-29T14:58:28.906Z",
+  "lastActivity": "2026-12-29T14:58:28.906Z",
   "title": "Build and verify a multi-model comparison app for anymodel.dev",
   "project": "specweave-umb",
   "kind": "feature"
