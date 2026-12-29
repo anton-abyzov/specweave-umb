@@ -1,12 +1,12 @@
 {
   "id": "1901-startup-coordinator-load",
   "uuid": "d42dff1a-270d-4dd6-a976-fa4335947565",
-  "status": "paused",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-17T00:05:37.033Z",
-  "updated": "2026-12-29T05:31:23.094Z",
-  "lastActivity": "2026-12-29T05:31:23.094Z",
+  "updated": "2026-12-29T15:56:29.937Z",
+  "lastActivity": "2026-12-29T15:56:29.937Z",
   "title": "Improve Persi startup and coordinator switching under realistic load",
   "project": "specweave-umb",
   "kind": "fix",
@@ -14,6 +14,6 @@
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "pausedReason": "AC-02 is unproven: the larger case (3,209 threads) has 13 failed setups and no valid measurement, because the harness ends less than 300 px from the live edge. The 405-thread case is measured. The fix itself is merged in PR 2208 and AC-01 and AC-03 are proven. Next, by an agent on a quiet machine: fix the large-case setup in restart-load.mjs, then run original against current. Or the owner drops the larger case.",
-  "pausedAt": "2026-12-29T05:31:23.094Z"
+  "readyForReviewAt": "2026-12-29T15:56:29.933Z",
+  "approvedAt": "2026-12-29T15:56:29.937Z"
 }
