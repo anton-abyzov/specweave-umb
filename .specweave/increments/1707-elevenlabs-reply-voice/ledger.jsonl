@@ -16,3 +16,6 @@
 {"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-29T06:02:35.425Z","status":"paused","note":"Both reply voice defects are fixed and merged (PR 2209). Only AC-02 is unproven: nobody has heard a Watch reply in the ElevenLabs voice, and the Watch app playback has no test. Next: an agent adds a Watch playback test, or Anton asks one question on the Watch and hears the reply.","model":"claude-opus-5-6"}
 {"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-29T06:03:53.094Z","status":"active","model":"claude-opus-5-6"}
 {"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-29T06:03:55.594Z","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-29T06:20:21.389Z","note":"review by gemini-4-neon (google) at 0083aacc68f0: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-29T06:56:27.219Z","note":"review by gemini-4-neon (google) at 24d6a3cf9eed: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"T-02","e":"block","by":"claude@anton-m5max-proled","at":"2026-12-29T07:34:12.360Z","note":"The code and its tests are merged (PR 2221), but no reply has been carried from the iPhone to a Watch and played there.","model":"claude-opus-5-6"}
