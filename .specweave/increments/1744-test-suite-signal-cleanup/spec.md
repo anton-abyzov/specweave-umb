@@ -48,7 +48,7 @@ These three criteria are not met and no longer belong to this increment. `2111-t
 | AC-02 | Built | `reports/rubric.md` |
 | AC-03 | Built | `reports/ledger/` |
 | AC-04 | Built | `scripts/studio-verify/test-audit/` in the app |
-| AC-05 | Not met as written: the reading came after the merges | All 590 high-consequence cuts that had only been sampled are now read one by one. 21 were wrong and are restored in PR 2238. The criterion asked for this before the merges. `reports/over-cut-review-2026-12-29.md` |
+| AC-05 | Not met as written: the reading came after the merges | Not complete either. 590 high-consequence cuts that had only been sampled are now read one by one. They were picked by words in file names and titles. 72 more cuts that touch permissions, sign-in or trust were outside that pick: 17 deleted check scripts or folders, and 55 tests. No reviewer from another model family had read them. A second security reading covers them and the 182 security cuts that had one reader. 21 were wrong and are restored in PR 2238. The criterion asked for this before the merges. `reports/over-cut-review-2026-12-29.md` |
 | AC-06, AC-07 | Not met, moved to 2111 | See the table above. |
 | AC-08, AC-09, AC-11 | Built | `reports/final-report.md` |
 | AC-10 | Not met, moved to 2111 | `knip:check` fails on `main`. The twelve missing runs before merge stay here as an accepted limit. |

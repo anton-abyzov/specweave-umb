@@ -16,6 +16,8 @@ A Claude session checked that the places cited in batches 2 to 4 exist. Two did 
 
 This reading came after the cuts were merged. AC-05 asked for it before.
 
+**Correction, December 29, 2026.** This reading did not cover every security cut. The 590 were picked by words in file names and titles. 72 more cuts that touch permissions, sign-in or trust were outside that pick: 17 deleted check scripts or folders, and 55 tests. No reviewer from another model family had read them. They are in a second security reading, together with the 182 security cuts that had one reader. AC-05 is not met.
+
 ## Restored
 
 - `apps/mobile/src/features/threads/PendingApprovalCard.test.tsx` · shows the command monospaced in a bounded well

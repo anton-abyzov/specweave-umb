@@ -2,7 +2,7 @@
 
 ## December 29, 2026: 21 more restored
 
-All 590 high-consequence cuts were read one by one, after the merges. 21 were wrong and came back in [PR 2238](https://github.com/anton-abyzov/persi/pull/2238). Method and limits: [second reading](over-cut-review-2026-12-29.md).
+590 high-consequence cuts were read one by one, after the merges. 72 more security cuts were missed by that pick and are being read now. 21 were wrong and came back in [PR 2238](https://github.com/anton-abyzov/persi/pull/2238). Method and limits: [second reading](over-cut-review-2026-12-29.md).
 
 - `apps/mobile/src/features/threads/PendingApprovalCard.test.tsx` · shows the command monospaced in a bounded well
 - `apps/web/src/components/chat/AccessRecommendation.test.tsx` · rings the chip and shows the callout with the shared explanation, focused on Switch

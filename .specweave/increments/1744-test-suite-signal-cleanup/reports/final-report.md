@@ -3,7 +3,7 @@
 ## Closing state, December 29, 2026
 
 - The [full run on main](https://github.com/anton-abyzov/persi/actions/runs/52552789748) at `247b5f6365` is green. It includes the last two merges, [#2235](https://github.com/anton-abyzov/persi/pull/2235) and [#2238](https://github.com/anton-abyzov/persi/pull/2238).
-- 590 deleted tests in high-consequence areas were read one by one. 21 are restored. See [the second reading](over-cut-review-2026-12-29.md).
+- 590 deleted tests in high-consequence areas were read one by one, after the merges. 21 are restored. 72 more security cuts were outside that pick and are being read now, so AC-05 is not met. See [the second reading](over-cut-review-2026-12-29.md).
 - `knip:check` still fails: 27 unused files. It is open work in 2111, with the failing `hands-welcome` layout check and four unreliable test suites.
 - Accepted as limits, not as passes: twelve cleanup branches merged without a green full run first, and 543 of the 569 "safe" verdicts rest on one reviewer. See `spec.md`, "Scope narrowed on December 29, 2026".
 
