@@ -1,0 +1,13 @@
+{
+  "id": "2105-usage-hub-balance-edge-cases",
+  "uuid": "bfdfbb41-2ff9-488e-b0dd-93341c783b82",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P2",
+  "created": "2026-12-29T05:00:10.105Z",
+  "updated": "2026-12-29T05:00:10.105Z",
+  "lastActivity": "2026-12-29T05:00:10.122Z",
+  "title": "Usage hub: two cases that still show an older reset balance",
+  "project": "specweave-umb",
+  "parent": "2099-desktop-reset-balance-order"
+}
