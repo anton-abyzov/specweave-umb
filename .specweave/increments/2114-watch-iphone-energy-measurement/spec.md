@@ -38,6 +38,8 @@ A person must do this. It needs the iPhone and the Watch in hand, both unlocked 
 5. Record 15 minutes with the app closed on both devices. This is the idle value to subtract.
 6. Active trial, 15 minutes: open Home on the Watch, open the same three conversations in the same order, and speak the same ten prompts, one each minute.
 7. Background trial, 15 minutes: start one conversation, lower the wrist and lock the iPhone. Count the updates that arrive.
+   - Voice delay: film the screen with sound during every prompt, and take the time from the last spoken word to the first word of the answer. This works for both builds.
+   - For the Watch, also save the `watch-trace` lines (subsystem `com.specwithcode.live`) from Console on the Mac after each trial. Both builds write them. The per-turn `firstAudioMs` value on the iPhone exists only in the newer build, so it cannot be used for the comparison.
 8. Do steps 6 and 7 three times for each build. Alternate the builds (before, after, after, before, before, after), so that battery level and heat do not favor one of them.
 9. Write each reading, the medians, the iPhone and Watch models, the OS versions and both commits into `reports/power.md`.
 
