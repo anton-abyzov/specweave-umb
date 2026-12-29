@@ -93,6 +93,7 @@ Risks: a second vantage with a bad network publishes false outages (AC-08's merg
 Anton asked, through the board owner, to see which criteria can be omitted or accepted as they are. The agent doing the board pass chose this one. The Approach above already allowed the cut.
 
 - Criterion omitted, not built and not verified: AC-08 (the second vantage, AC-10 before the regrouping). It is cut to "owner alert reused".
+- One clause of AC-07 falls away with it: "and the vantage merge". There is no merge code, so there is no test of it. The other named tests exist.
 - Reason: the M5 monitoring keeps its results in a private thread. Showing them on the public page needs new code and a write credential on M5 for a public repository.
 - Accepted limitation: every public check runs from one place, a GitHub Actions runner. A network fault there can show an outage after two failed rounds while the service is up.
 - Where it lives now: the M5 routines keep alerting Anton privately, every 5 minutes. The public second vantage lives nowhere, dropped.
