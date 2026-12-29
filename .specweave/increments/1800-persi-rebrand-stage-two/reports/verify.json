@@ -1,0 +1,280 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "acWarnings": [
+    {
+      "code": "process-ceremony-ac",
+      "acId": "AC-08",
+      "message": "AC-08 reads like delivery ceremony (screenshots / visual sign-off); keep ACs product-only and rely on the standard closure gate"
+    }
+  ],
+  "ranAt": "2026-12-29T14:01:24.868Z",
+  "increment": "1800-persi-rebrand-stage-two",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568"
+      }
+    }
+  ],
+  "acs": {
+    "total": 8,
+    "done": 8,
+    "skippedAccepted": 0,
+    "mixed": 3,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "privacy-grants-readback",
+            "reason": "Not read before and after. Bundle id, signing requirement and entitlements are identical in 1.1.68 and 1.3.49.",
+            "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the board agent",
+            "acceptedAt": "2026-12-29T13:43:00.516Z",
+            "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T13:43:00.521Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "windows-toast-sender",
+            "reason": "No notification was seen on a real Windows desktop. The shortcut that names it says Persi on the Windows runner.",
+            "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the board agent",
+            "acceptedAt": "2026-12-29T13:43:03.420Z",
+            "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T13:43:03.425Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-04",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-05",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-04",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-06",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-09",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-07",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-08",
+            "status": "done"
+          },
+          {
+            "id": "T-09",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-08",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-07",
+            "status": "done"
+          },
+          {
+            "id": "T-08",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "macos-windows-upgrade-screenshots",
+            "reason": "Only Linux has a screenshot. The macOS and Windows upgrades have check results.",
+            "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the board agent",
+            "acceptedAt": "2026-12-29T13:43:08.232Z",
+            "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T13:43:08.237Z"
+          },
+          {
+            "check": "full-lint-and-typecheck",
+            "reason": "It fails, and failed before this work. Moved to 2094 AC-04 (web lint) and 2106 (types and other lint).",
+            "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the board agent",
+            "acceptedAt": "2026-12-29T13:43:16.667Z",
+            "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T13:43:16.673Z"
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": {
+    "total": 9,
+    "done": 9,
+    "skipped": 0,
+    "open": 0
+  },
+  "skipped": [],
+  "acceptedSkips": [
+    {
+      "ac": "AC-01",
+      "check": "privacy-grants-readback",
+      "reason": "Not read before and after. Bundle id, signing requirement and entitlements are identical in 1.1.68 and 1.3.49.",
+      "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the board agent",
+      "acceptedAt": "2026-12-29T13:43:00.516Z",
+      "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T13:43:00.521Z"
+    },
+    {
+      "ac": "AC-02",
+      "check": "windows-toast-sender",
+      "reason": "No notification was seen on a real Windows desktop. The shortcut that names it says Persi on the Windows runner.",
+      "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the board agent",
+      "acceptedAt": "2026-12-29T13:43:03.420Z",
+      "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T13:43:03.425Z"
+    },
+    {
+      "ac": "AC-08",
+      "check": "macos-windows-upgrade-screenshots",
+      "reason": "Only Linux has a screenshot. The macOS and Windows upgrades have check results.",
+      "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the board agent",
+      "acceptedAt": "2026-12-29T13:43:08.232Z",
+      "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T13:43:08.237Z"
+    },
+    {
+      "ac": "AC-08",
+      "check": "full-lint-and-typecheck",
+      "reason": "It fails, and failed before this work. Moved to 2094 AC-04 (web lint) and 2106 (types and other lint).",
+      "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the board agent",
+      "acceptedAt": "2026-12-29T13:43:16.667Z",
+      "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T13:43:16.673Z"
+    }
+  ],
+  "ledgerMalformed": 0
+}
