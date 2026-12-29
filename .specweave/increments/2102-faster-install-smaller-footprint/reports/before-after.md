@@ -79,7 +79,7 @@ Against the targets in the spec:
 | macOS | the full zip every time, 207.8 MB | differential download is on from 1.3.51. The first update to 1.3.51 is still the full 194.3 MB zip. Between 1.3.50 and 1.3.51 the blockmaps differ in 69.5 MB (35.8 % of the zip), which is what a differential update of that pair would fetch. Not yet seen in a real update |
 | Windows x64 | differential already on; 1.3.48 to 1.3.49 changed 32.5 % | 1.3.50 to 1.3.51 changed 49.8 MB (29.9 % of the installer) |
 | Linux deb | the full file | the full file, now 159.8 MB instead of 172.8 MB |
-| Linux AppImage | not measured | the CI job fetched the update by byte ranges in 1.4 s from a local feed; the byte count was not recorded |
+| Linux AppImage | not measured | differential: 38.7 of 184.3 MB fetched (21 %) for 1.3.50 to 1.3.51, in CI |
 
 The 1.3.50 to 1.3.51 pair crosses the packaging change itself, so it overstates what a normal pair of releases differs by. The pair before it (1.3.49 to 1.3.50) differs in 30.8 %.
 
@@ -91,7 +91,9 @@ The 1.3.50 to 1.3.51 pair crosses the packaging change itself, so it overstates 
 | Linux arm64 deb, CI | download finished to new app up | not measured | 18.7 s (n=1), first measurement |
 | Windows x64, CI | silent install | 17 to 21 s (n=3) | 18.1 s (n=1) |
 | Windows x64, CI | download finished to new version in place | not measured | 19.8 s (n=1), first measurement |
-| Linux x64 AppImage, CI | download finished to new app up | not measured | failed: the job downloaded the update in 1.4 s, never saw the new version start, and was cancelled at its 30-minute limit |
+| Linux x64 AppImage, CI | download finished to new app up | not measured | 5.5 s (n=1), first measurement. The first run hung in the timing script, not in the updater; the number is from the fixed script in pull request #2225 |
+| Windows x64, CI, second run | download finished to new app up | not measured | 17.3 s (n=1) |
+| Linux arm64 deb, CI, second run | download finished to new app up | not measured | 20.8 s (n=1) |
 | macOS, on a real Mac | download | 28 to 69 s, median 56.4 s (n=5) | not measured |
 | macOS, on a real Mac | Restart to window | 47 to 57 s, median 55.5 s (n=3), of which 28 to 31 s stopping running work | not measured |
 | macOS, test clock | stopping 5 running turns and 3 terminals | 21.2 s | 8.0 s |
@@ -122,14 +124,14 @@ Scratch worktrees (2) | 6.1
 - Total 105.3 GiB by `du`, plus 0.30 GiB of old tool versions and 0.34 GiB of update downloads.
 - Real freed space, measured once on one worktree: 6.71 GiB by `du` gave back 564 MiB of free space, about 8 %.
 - Machine scratch folders: 0 removed, 19 folders (1.52 GiB) offered in Reclaim.
-- Main scratch folder: 69 old folders (2.48 GiB) all hold files of their own. With pull request #2210 they are offered, not removed. Until #2210 ships, the rule on `main` can still delete such a folder after 14 days.
+- Main scratch folder: 69 old folders (2.48 GiB) all hold files of their own. With pull request #2210 (merged December 29, 2026, after 1.3.51) they are offered, not removed. Releases up to 1.3.51 can still delete such a folder after 14 days; the fix ships in the next release.
 - Unreal caches (85.6 GiB by the baseline) are offered only, by decision D-03.
 
 ## Not measured
 
 - A real macOS update on a Mac: download bytes, download time, stop of running work and Restart to window. The Mac used here runs 1.3.49 and nothing was installed for this work. The per-update timing record first exists in 1.3.51, so its first entry appears when a Mac on 1.3.51 updates to the next release. That update is also the first differential one. The file is `runtime/update-timings.json` in the app's data folder.
 - A real Squirrel.Mac differential download. A test drives the real updater against a local server (27.8 % of the zip fetched); no shipped pair of releases has gone through it yet.
-- AppImage update time. The new CI job hangs after the download; whether the fault is in the job or in the AppImage restart is not known.
+- Whether the release starts the timing workflow by itself. Pull request #2225 adds the dispatch; its first real run is the release after it merges.
 - Real Windows and Linux updates on a person's machine, and any network effect. Every CI feed is local.
 - Disk space actually reclaimed on any machine, and the 30-day total in Settings. Both need 1.3.51 or later to run for some days.
 - Install time of the DMG and of `install.sh`.
@@ -147,4 +149,4 @@ python3.15 -I scripts/squashfs-sizes.py Persi-1.3.51-x86_64.AppImage
 python3 -I scripts/blockmap-diff.py <old.blockmap> <new.blockmap> <new size>
 ```
 
-CI runs: "Release Windows and Linux 1.3.51" `52463541559` (deb x64 update proof) and "Update timing" `52470522160` (Windows, deb arm64, deb compression; AppImage cancelled at its limit). The update timing workflow did not start by itself after the release run and was started by hand.
+CI runs: "Release Windows and Linux 1.3.51" `52463541559` (deb x64 update proof) and "Update timing" `52470522160` (Windows, deb arm64, deb compression; AppImage cancelled at its limit) and `52476522500` (the fixed script from pull request #2225: AppImage, Windows, deb arm64). The update timing workflow did not start by itself after the release run and was started by hand.
