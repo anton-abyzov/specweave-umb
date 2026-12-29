@@ -54,6 +54,7 @@ Anton asked, through the board owner, to see which criteria can be omitted or ac
 - Criterion accepted as it is, not verified: AC-06. Nobody has opened a protected app, an ordinary app and Spotlight in the installed app on M5 since the fix shipped in v1.3.45. The Jarvis timing log on M5 has no app launch after that release, so it neither proves nor disproves the fix.
 - Accepted limitation: the behaviour rests on the unit tests, the native agent checks and the shipped release. A fault that only shows on a real screen would not be known yet.
 - Where it lives now: nowhere, dropped. If Jarvis refuses an installed app again, open a new increment.
+- Not accepted: AC-02 and AC-05. The closing review found AC-02 not fully met and AC-05 without saved proof, so this increment stays open.
 
 ## Tasks
 
