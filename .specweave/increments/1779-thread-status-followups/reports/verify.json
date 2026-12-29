@@ -3,7 +3,7 @@
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2026-12-28T17:31:39.385Z",
+  "ranAt": "2026-12-29T22:44:09.952Z",
   "increment": "1779-thread-status-followups",
   "commands": [
     {
@@ -31,11 +31,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "0c5a32ebda3d04b2fcea78a1a32ba00fabc28b43",
+        "sha": "be4a92461b6cc7b6cf5b0b682047e592b90b9e87",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52344932012/job/161903317443",
-        "checksPassed": 46,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@0c5a32ebda3d (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52344932012/job/161903317443"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@be4a92461b6c (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233"
       }
     },
     {
@@ -45,11 +45,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "0c5a32ebda3d04b2fcea78a1a32ba00fabc28b43",
+        "sha": "be4a92461b6cc7b6cf5b0b682047e592b90b9e87",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52344932012/job/161903317443",
-        "checksPassed": 46,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@0c5a32ebda3d (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52344932012/job/161903317443"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@be4a92461b6c (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233"
       }
     }
   ],
