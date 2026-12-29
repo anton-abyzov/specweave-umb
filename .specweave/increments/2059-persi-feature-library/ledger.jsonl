@@ -26,3 +26,6 @@
 {"t":"*","e":"note","by":"claude@minisforum","at":"2026-12-28T23:16:16.369Z","note":"review by gemini-4-neon (google) at site 853d4508e643 / app 96341de146c5: ship, 3 non-blocking doc findings; see reports/closure-evidence.md","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"note","by":"claude@minisforum","at":"2026-12-28T23:16:17.283Z","note":"closure review by gemini-4-neon (google) at umbrella b6144ac546b3: do not close; Phase-1 files of AC-01..06 and AC-08 never committed (on M5), AC-08 names GPT-6.3 Astra; see reports/closure-evidence.md","model":"claude-fable-5-2[1m]"}
 {"t":"*","e":"note","by":"claude@minisforum","at":"2026-12-28T23:31:34.192Z","note":"December 28: owner accepted Gemini 4 Neon reviews in place of GPT-6.3 Astra for AC-08 (his words: 'And yes, accept Gemini')","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"codex@minisforum#ad586aa7f6c0","at":"2026-12-29T04:48:21.758Z","note":"review by gemini-4-neon (google) at 1c0a447a9a4b: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"codex@minisforum#ad586aa7f6c0","at":"2026-12-29T04:48:47.840Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@minisforum#ad586aa7f6c0","at":"2026-12-29T04:48:47.843Z","status":"completed"}
