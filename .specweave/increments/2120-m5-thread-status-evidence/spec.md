@@ -11,7 +11,7 @@ Preserve the outstanding evidence for 1779 AC-07 and AC-08. Recover the historic
 ## Acceptance Criteria
 
 - [ ] AC-01: Reconcile the brand parent and retention child with the two original M5 audit records and the isolated pane image. Record whether the originals substantiate the 115-thread audit, zero open nodes and items for the two named threads, and the historical “Result not read” label. Compare the original composer screenshot with the context meter if it is available. Identify missing artifacts and leave any unsupported assertion explicitly unverified.
-- [ ] AC-02: On M5, a headless capture of a released, packaged Persi build exercises the real server, RPC, workspace and Threads pane. Show a current waiting, stalled or unread result state and match it to the underlying thread state. Check the two original threads for stranded work when available. A representative thread can prove the current UI only, never the original threads' history.
+- [ ] AC-02 [live]: On M5, a headless capture of a released, packaged Persi build exercises the real server, RPC, workspace and Threads pane. Show a current waiting, stalled or unread result state and match it to the underlying thread state. Check the two original threads for stranded work when available. A representative thread can prove the current UI only, never the original threads' history.
 - [ ] AC-03: An independent reviewer can trace the version, checks, images and each claim to its source. Record unavailable or unrun items separately. Do not substitute a source reconstruction, a unit test or an isolated render for packaged evidence.
 
 ## Approach

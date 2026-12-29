@@ -34,6 +34,8 @@ AC-05 and AC-06 retain [unfinished workflow detection](https://github.com/anton-
 
 ## Checks not run or not verified
 
+The first reassessment run at `cef9726b8` passed five commands but rejected AC-07 with `error (deferred-proof-ac): AC-07 defers proof. Tag it [live] and record the observation.` The amended AC-07 describes the meter behavior established from source. The screenshot comparison stays explicitly unverified in the scope amendment. The packaged observation is a separate `[live]` criterion in 2120, which cannot be proved by a done task alone.
+
 - The reported 115-thread M5 audit, the zero-open-item result for the brand parent and retention child and the isolated “Result not read” render were **not independently verified**. The original reports and images are absent here.
 - A packaged M5 run through the real server, RPC, workspace and list was **not run**. No machine or device session was opened. The original composer screenshot comparison was **not run**.
 - The three task-level test commands were **not rerun locally**. The source checks and GitHub results above are separate from live observations.
