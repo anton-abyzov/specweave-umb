@@ -9,3 +9,7 @@
 {"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-29T05:54:48.752Z","note":"review by claude-opus-5-6 (claude) at a880d689e92b: ship · reports/reviews/review-claude-opus-5-6-5.md","model":"claude-opus-5-6"}
 {"t":"T-03","e":"claim","by":"antigravity@anton-m5max-proled","at":"2026-12-29T06:20:47.188Z"}
 {"t":"T-03","e":"done","by":"antigravity@anton-m5max-proled","at":"2026-12-29T06:21:47.718Z","evidence":"commit e75c680c74 in anton-abyzov/persi (PR #2224); vp fmt/lint clean (0 errors, 0 warnings); 10/10 test files (479/479 tests) passing; 11/11 original routine replay passing; stress inputs <=0.352ms\nHEAD 957a50cbc"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-29T06:46:27.267Z","note":"review by claude-opus-5-6 (claude) at e75c680c7429: ship · reports/reviews/review-claude-opus-5-6-6.md","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-29T08:12:15.247Z","note":"review by claude-opus-5-6 (claude) at 52b7879ea513: ship · reports/reviews/review-claude-opus-5-6-8.md","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"antigravity@anton-m5max-proled","at":"2026-12-29T08:13:49.123Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"antigravity@anton-m5max-proled","at":"2026-12-29T08:13:49.127Z","status":"completed"}
