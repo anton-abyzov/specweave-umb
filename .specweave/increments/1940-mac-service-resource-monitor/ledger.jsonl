@@ -16,3 +16,7 @@
 {"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-29T13:53:26.769Z","note":"review by gemini-4-neon (google) at 7a8c5df3392e: ship · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-29T13:55:02.003Z","note":"PR 2230 merged as 6c83a59f23: receipts now name the processes that refused. Seven of the eight refusals since December 24 come from a check that runs after the monitor is set aside; M4's 1.3.39 cannot be traced. AC-06 stays open: M1 needed three attempts at 1.3.15. See reports/refusals-2026-12-29.md","model":"claude-opus-5-6"}
 {"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-29T13:55:06.917Z","status":"paused","note":"Waits for the first refused update on M1, M3 or M4 of a release that contains app PR 2230; its receipt names the process that refused. Then decide AC-06.","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-29T21:33:17.284Z","status":"active","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-29T21:44:05.201Z","note":"review by gemini-4-neon (google) at ae5ad315cd32: ship · reports/reviews/review-gemini-4-neon-2.md","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-29T21:44:08.056Z","status":"ready_for_review","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-29T21:44:08.061Z","status":"completed","model":"claude-opus-5-6"}
