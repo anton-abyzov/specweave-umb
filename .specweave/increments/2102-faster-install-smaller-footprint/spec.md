@@ -17,7 +17,7 @@ The owner asked for a faster install and update on every OS and about half the f
 
 In: an artifact size budget in the build; smaller desktop packages and server tarballs on macOS, Windows and Linux; differential update download on macOS with one cached base; an update timing record on every OS; a shorter stop of running work before a restart; update checks in CI for Windows, AppImage and arm64 Linux; cleanup rules for rebuildable directories in idle worktrees, worktree folders without `.git`, every machine scratch root, idle checks copies and settled transfers; a record of bytes reclaimed; a before and after report per OS.
 
-Out: a download stub or pkg/MSI installers (`decision_install_path`); fetching bundled tools, fonts or models on first use; removing the legacy voice helper (D-05, owner decision); storing context handoff payloads once and compacting the 47 GiB database (a data migration that needs the owner's approval, proposed as its own increment); universal or Intel Mac builds; any rule that deletes evidence, untracked files, unpushed commits or folders bound to a thread; installs on real machines, release or version changes.
+Out: a download stub or pkg/MSI installers (`decision_install_path`); fetching bundled tools, fonts or models on first use; storing context handoff payloads once and compacting the 47 GiB database (a data migration that needs the owner's approval, proposed as its own increment); universal or Intel Mac builds; any rule that deletes evidence, untracked files, unpushed commits or folders bound to a thread; installs on real machines, release or version changes.
 
 ## Acceptance Criteria
 
@@ -61,8 +61,8 @@ Coordination: the release workflows are shared. Changes to `.github/workflows/re
 - D-02 DMG compression → ULFO, not ULMO (faster install wins over the smaller file).
 - D-03 Rebuildable directories → fixed list (`node_modules`, `dist`, `build`, `.next`, `.turbo`, `target`, `out`); Unreal `Intermediate` and `DerivedDataCache` (85.6 GiB on M5) are offered in Reclaim, not removed automatically, because a rebuild takes hours.
 - D-04 Idle time before rebuildable directories go → 3 days, the value the finished-worktree rule already uses.
+- D-05 Stop shipping the legacy `persi-live-control` helper (39.2 MB installed, 11.2 MB of download) → yes, one release after confirming nothing falls back to it (project coordinator, December 28, 2026; T-15).
 ### Open
-- D-05 Stop shipping the legacy `persi-live-control` helper now that Jarvis 2 is the default (39.2 MB installed, 11.2 MB of download). Recommended: yes, one release after confirming nothing falls back to it. Owner decision; no task depends on it.
 - D-06 Store a context handoff payload once and compact the database (about 25 GiB, estimate). A data migration: needs the owner's approval and its own increment. No task here depends on it.
 
 ## Tasks
@@ -105,6 +105,9 @@ Coordination: the release workflows are shared. Changes to `.github/workflows/re
 
 ### T-13 Record and show the bytes each cleanup pass freed
 - AC: AC-13 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanup.ts, repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanupState.ts, repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanupRpc.ts, repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanupRpc.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/storageCleanupPlan.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/storageCleanupPlan.test.ts] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- vp test run apps/server/src/storageCleanupRpc.test.ts apps/web/src/lib/storageCleanupPlan.test.ts
+
+### T-15 Stop shipping the legacy voice helper once nothing falls back to it
+- AC: AC-04 | Files: [repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.ts, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.test.ts, repositories/anton-abyzov/specwithcode/scripts/release/verify-built-app.mjs, repositories/anton-abyzov/specwithcode/scripts/artifact-size.baseline.json] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- vp test run scripts/build-desktop-artifact.test.ts
 
 ### T-14 Report before and after per OS
 - AC: AC-14 | Files: [.specweave/increments/2102-faster-install-smaller-footprint/reports/before-after.md] | Test: test -s .specweave/increments/2102-faster-install-smaller-footprint/reports/before-after.md

@@ -34,7 +34,7 @@ everything else | 56.0
 | Entry | GiB | Second level, largest parts |
 |---|---|---|
 | `m4` | 570.7 | `scratch` 551.3 (221 folders; one game campaign folder 352.4), `evidence` 21.9 |
-| `m5` | 511.0 | `<game lanes>` 280.8 (`lanes` 239.2, 65 lanes; Unreal `build`, `Intermediate`, `DerivedDataCache` 88.6), `scratch` 148.4 (113 folders), `evidence` 72.4, `tidebreak-cloth` 5.1, `tools` 3.3, `private` 1.2 |
+| `m5` | 511.0 | `<game lanes>` 280.8 (`lanes` 239.2, 65 lanes; Unreal `build`, `Intermediate`, `DerivedDataCache` 88.6), `scratch` 148.4 (113 folders), `evidence` 72.4, `<game test folder>` 5.1, `tools` 3.3, `private` 1.2 |
 | `worktrees` | 406.1 | `specweave-umb` 197 folders, `specwithcode` 22 folders, `persi-site` empty |
 | `userdata` | 96.5 | `statev2.sqlite` 47.1 (50,564,931,584 bytes; WAL 9.4 MiB), `providers` 31.5 (all `antigravity`), `transfers` 12.3, `backups` 2.3, `attachments` 1.6, `logs` 0.73, `browser-artifacts` 0.47, `knowledge` 0.37 |
 | `verify` | 59.5 | 21 copies; game copy 33.6 (its `.git` 29.9), `persi` 11.6, `farstick` 4.0 |
