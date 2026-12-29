@@ -54,7 +54,16 @@ Anton asked, through the board owner, to see which criteria can be omitted or ac
 - Criterion accepted as it is, not verified: AC-06. Nobody has opened a protected app, an ordinary app and Spotlight in the installed app on M5 since the fix shipped in v1.3.45. The Jarvis timing log on M5 has no app launch after that release, so it neither proves nor disproves the fix.
 - Accepted limitation: the behaviour rests on the unit tests, the native agent checks and the shipped release. A fault that only shows on a real screen would not be known yet.
 - Where it lives now: nowhere, dropped. If Jarvis refuses an installed app again, open a new increment.
-- Not accepted: AC-02 and AC-05. The closing review found AC-02 not fully met and AC-05 without saved proof, so this increment stays open.
+- Not accepted at first: AC-02 and AC-05. The closing review found AC-02 not fully met and AC-05 without saved proof.
+
+Later the same day, by the Jarvis owner:
+
+- Not narrowed: AC-02. It is a safety rule. Its gaps were worked on in app pull request 2232, which is still open and not merged. The guard became a positive grammar over the person's own words. Six cross-family review rounds and six adversarial probe rounds (964 phrasings) were run. The sixth and last review round allowed for that branch, at `b2d04f57`, still found five ways for a person's framed or half-retracted words to open a protected app ("Don't do it, open Terminal", "Open Terminal and close it please"). A heuristic over free speech did not converge under review, so AC-02 stays open. The proposed next step is a strict rule: a protected app opens from a planner line only when the whole request is a plain open command.
+- Criterion accepted as it is, not verified: AC-05. No reply from GPT-6.1 Terra or GPT-6.2 Sol to a request that names Spotlight was saved on the shipped planner text. Only the planner wording is tested (`apps/server/src/liveAgent/liveAgent.test.ts`, substring and hash checks).
+- Accepted limitation: if one of those models still answers "I can't use Spotlight", nothing would show it until a person hears it.
+- Why it fits: since v1.3.47 (increment 2069) Jarvis 2, with its own planner, is the default Persi Jarvis on macOS. The classic planner this criterion tests runs only after a person turns on "Use classic Persi Jarvis". A live model run is a measurement on a rollback path.
+- Where it lives now: nowhere, dropped.
+- No longer short of proof: AC-04, the real app list of M5 resolves all five names (`reports/ac04-real-app-list.md`, local on M5).
 
 ## Tasks
 
