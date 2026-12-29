@@ -27,7 +27,7 @@ Until then AC-02, AC-03, AC-04 and AC-06 hold for classic Persi Jarvis and the w
 
 ## 2. Carried prefix
 
-`liveAgentLoop.ts` computed `final` as false whenever the words finished an earlier sentence, so the joined sentence skipped the project, Jarvis and assistant answers and went to the planner. #2198 reads those three from the joined final words (`settled`). The checks that look at the new words alone still need `final`. A plan on partial speech is also parked when the partial words, joined with the sentence they finish, are a local request.
+`liveAgentLoop.ts` computed `final` as false whenever the words finished an earlier sentence, so the joined sentence skipped the project, Jarvis and assistant answers and went to the planner. #2198 reads those three from the joined final words (`settled`). The checks that look at the new words alone still need `final`. No separate check parks partial speech for the joined words: a partial over a running request is already parked, and the check first added for it was removed as dead code in `74a57e1c8`. The joined words are not answered here once the earlier words were spoken or drawn for.
 
 Test: "1964: answers a font question split by a pause on this Mac, with the joined words".
 
@@ -47,7 +47,7 @@ The ledger says a headless check of the dialog passed on December 24 and that it
 
 - "Who are you!?" went to the planner because only "." and "!" were stripped before the optional "?". Fixed: closing marks that contain a "?" count as one "?". A command with a "?" is still never a write.
 - "Persi, who are you?" needed the word Jarvis. Fixed: "Persi" alone is accepted as the name in front.
-- "Where am I" answers with the place, not the window, on the desktop. Kept: the location answer in `packages/shared/src/liveAgent/jarvisProject.ts` owns those words there and is checked first on purpose. The web dialog has no location answer and gives the window.
+- "Where am I" answers with the place, not the window, on the desktop. Kept: the location answer in `packages/shared/src/liveAgent/jarvisProject.ts` owns those words there and is checked first on purpose. The web dialog does the same: `ProjectAgent.tsx` runs `projectRequest` before the assistant parser and answers with the place.
 
 Test for the first two: "1964: answers who it is on this Mac with mixed closing marks or Persi's name in front".
 
