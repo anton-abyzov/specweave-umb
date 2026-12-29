@@ -9,3 +9,4 @@
 {"t":"*","e":"note","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:40:07.257Z","note":"review by gemini-4-neon (google) at d94c68cc7798: ship · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"T-04","e":"claim","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:45:42.492Z"}
 {"t":"T-05","e":"claim","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:45:44.193Z"}
+{"t":"T-04","e":"done","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:50:24.573Z","evidence":"Platform de4a013951d8f6d0c0eea22dc5279c3035579471. 66 focused Vitest, 8 Node tests passed. Opt-in public receipt only on create. No rollout.\nHEAD 40d03ef4c2"}
