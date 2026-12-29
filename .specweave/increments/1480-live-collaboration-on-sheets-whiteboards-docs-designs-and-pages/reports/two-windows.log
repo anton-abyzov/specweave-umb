@@ -1,0 +1,18 @@
+head 5a0c1e561353fb1259172ec4bbd74e48f628fef7; changed files:  M pnpm-lock.yaml 
+Added project aa96490e-aa62-497a-a457-733fdf40e530 (Budget project) at ~/Library/Caches/sheet-live-1480/budget-project.
+a http://127.0.0.1:4871/projects/logical-project%3Alogical%3A72c7e739-2108-4622-b05b-7a2e54f1771c
+b http://127.0.0.1:4871/projects/logical-project%3Alogical%3A72c7e739-2108-4622-b05b-7a2e54f1771c
+edit D2: seen after 15 ms
+edit D3: seen after 13 ms
+edit D4: seen after 11 ms
+edit D5: seen after 12 ms
+edit D6: seen after 11 ms
+edit D7: seen after 12 ms
+edit D8: seen after 11 ms
+edit D9: seen after 11 ms
+edit D10: seen after 12 ms
+edit D11: seen after 12 ms
+flags a [ 'A3:Window 2' ] flags b [ 'B2:Window 2' ]
+conflict banners 0 max ms 15
+file {"A1":"Item","B1":"Cost","A2":"Rent","B2":1200,"A3":"Total","B3":"=SUM(B2:B2)","D2":"v0x","D3":"v1x","D4":"v2x","D5":"v3x","D6":"v4x","D7":"v5x","D8":"v6x","D9":"v7x","D10":"v8x","D11":"v9x"}
+PASSED
