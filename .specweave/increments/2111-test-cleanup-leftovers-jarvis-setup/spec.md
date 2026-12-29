@@ -5,7 +5,7 @@
 1744 cleaned up the app's test suite. On December 29, 2026 three parts were still open, and none of them is about removing tests.
 
 - The headless check of the Persi Jarvis setup window fails. Some pages scroll by 2 to 105 px at 960 by 700, and two model pages scroll the window by 198 px at 390 by 844.
-- `knip:check` fails on `main`. It lists 27 unused files (18 on December 12). The second stage, unused exports, was not run on December 29.
+- `knip:check` fails on `main`. It lists 27 unused files (18 on December 12). The second stage, unused exports, listed 1,657 on December 12 and was not run on December 29.
 - A few tests still fail now and then.
 
 ## Scope
@@ -17,7 +17,7 @@ Out: restoring or deleting other tests, CI workflow speed (1662), Windows test f
 ## Acceptance Criteria
 
 - [ ] AC-01: `node apps/web/tests/hands-welcome/verify.mjs` exits 0 for every theme and width, by fixing the page layout and not by loosening the check.
-- [ ] AC-02: `vp run knip:check` exits 0 on `main`. Each file it lists today is removed, or named in `knip.jsonc` with the reason it is loaded another way.
+- [ ] AC-02: `vp run knip:check` exits 0 on `main`. Each file and export it lists is removed, or named in `knip.jsonc` with the reason it is loaded another way.
 - [ ] AC-03: `SendRecoveryTests.timeInTheBackgroundDoesNotCount`, `RotationSettleTests`, `TelegramChannel.test.ts` and `AcpAdapterV2.test.ts` each have a named cause and either a fix without a longer time limit or a `quarantine` line with the reason.
 
 ## Approach
