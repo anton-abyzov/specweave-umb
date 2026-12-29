@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-29T05:26:49.193Z",
-  "updated": "2026-12-29T05:29:09.526Z",
-  "lastActivity": "2026-12-29T05:29:09.526Z",
+  "updated": "2026-12-29T05:29:12.921Z",
+  "lastActivity": "2026-12-29T05:29:12.921Z",
   "title": "Correct the Persi library review findings and CI proof links",
   "project": "specweave-umb",
   "repositories": [
