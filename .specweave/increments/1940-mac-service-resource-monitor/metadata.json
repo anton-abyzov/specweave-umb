@@ -1,15 +1,18 @@
 {
   "id": "1940-mac-service-resource-monitor",
   "uuid": "ee761ab9-f42a-413d-9e59-6c053e2576bf",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-18T06:50:11.948Z",
-  "updated": "2026-12-29T04:53:58.991Z",
-  "lastActivity": "2026-12-29T04:53:58.991Z",
+  "updated": "2026-12-29T13:55:06.917Z",
+  "lastActivity": "2026-12-29T13:55:06.917Z",
   "title": "Resource monitor for the Mac service",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "pausedReason": "Waits for the first refused update on M1, M3 or M4 of a release that contains app PR 2230; its receipt names the process that refused. Then decide AC-06.",
+  "pausedAt": "2026-12-29T13:55:06.917Z"
 }
