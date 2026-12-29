@@ -18,7 +18,7 @@ This reading came after the cuts were merged. AC-05 asked for it before.
 
 ## Security cuts, read again
 
-The first pick used words in file and test names. It missed 71 security cuts: 17 deleted check scripts or folders and 54 tests. A new session of Gemini 4 Neon read those, and the 182 security cuts that had one reader. It did not see the earlier verdicts.
+The first pick used words in file and test names. It missed 71 security cuts that a second word search found: 24 deleted check scripts, folders or their files, and 47 tests. A new session of Gemini 4 Neon read those, and the 182 security cuts that had one reader. It did not see the earlier verdicts.
 
 | Group | Cuts | Safe | Restored |
 |---|---:|---:|---:|
@@ -29,7 +29,7 @@ The 17 restored checks are in [PR 2252](https://github.com/anton-abyzov/persi/pu
 
 **How far to trust it.** 20 known mistakes were hidden in the batch. The reader found 15. Both readers are sessions of the same model. A few wrong cuts may remain.
 
-**AC-05 is not met and not waived.** The order it asked for, reading before merging, did not happen. 27 deleted check scripts in other areas are unread. Both facts are in 2111.
+**AC-05 is not met and not waived.** The order it asked for, reading before merging, did not happen. The reading is not complete either: a full count on December 29, 2026 found 4,149 deleted test cases and check scripts that no other model family has read. Word searches picked the ones that were. An independent reader is now sorting all 4,149 by area and reading the security ones. Both facts are in 2111.
 
 ## Restored after the first reading
 
@@ -61,7 +61,7 @@ The 17 restored checks are in [PR 2252](https://github.com/anton-abyzov/persi/pu
 - `apps/desktop/scripts/electron-launcher.test.mjs` · declares why the macOS app needs protected access
 - `apps/mobile/src/features/threads/pendingApprovalPresentation.test.ts` · names every request kind in words
 - `apps/server/src/browserExtension/signInView.test.ts` · leaves a held tab out of the Settings tab count
-- `apps/web/src/components/chat/ThreadOriginBadge.test.tsx` · deleted check script, replaced by a unit test
+- `apps/web/src/components/chat/ThreadOriginBadge.test.tsx` · whole test file
 - `apps/web/src/components/design/systems/workspace/generatedFiles.test.ts` · starts with a comment saying it is generated
 - `apps/web/src/components/settings/CodexSetupSection.onboarding.test.tsx` · moves to the app's ChatGPT sign-in on Use another account
 - `apps/web/src/components/settings/ConnectDevicesSection.test.tsx` · shows each notice once per session when localStorage refuses to save

@@ -34,7 +34,7 @@
 - `apps/desktop/scripts/electron-launcher.test.mjs` · declares why the macOS app needs protected access
 - `apps/mobile/src/features/threads/pendingApprovalPresentation.test.ts` · names every request kind in words
 - `apps/server/src/browserExtension/signInView.test.ts` · leaves a held tab out of the Settings tab count
-- `apps/web/src/components/chat/ThreadOriginBadge.test.tsx` · deleted check script, replaced by a unit test
+- `apps/web/src/components/chat/ThreadOriginBadge.test.tsx` · whole test file
 - `apps/web/src/components/design/systems/workspace/generatedFiles.test.ts` · starts with a comment saying it is generated
 - `apps/web/src/components/settings/CodexSetupSection.onboarding.test.tsx` · moves to the app's ChatGPT sign-in on Use another account
 - `apps/web/src/components/settings/ConnectDevicesSection.test.tsx` · shows each notice once per session when localStorage refuses to save
