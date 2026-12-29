@@ -1,10 +1,32 @@
 # 1427 closing check, December 29, 2026
 
-**Result: 1427 stays paused.** AC-12 is a security criterion and one of its clauses is not met on current main. Nothing was accepted, skipped or marked as verified in this pass.
+**Result: 1427 stays paused, now on AC-14, AC-09 and AC-20.** AC-12 is met: PR 2245 merged on December 29, 2026. Nothing was accepted without proof or skipped.
+
+## Update after the merge
+
+**AC-12, met.** [PR 2245](https://github.com/anton-abyzov/persi/pull/2245), head `fdeb169107ab1b1d71b51240e51fae4bf7c137bd`, merged as `187dadcb7c033112ec51bd1eb616e2c429150183`.
+
+- After a real revoke the sender now reads "M5 no longer takes messages from linux-mini. The user can allow it on M5 in Settings > Machines." Any other failed send or report read, and the Team rules refusal, also names both machines.
+- `apps/server/src/handoff/coordinatorMessageRevoked.test.ts` runs a real revoke end to end. `RunExecutionService.test.ts` covers the deadline that passes during a retry wait.
+- 249 focused tests passed at the head. CI: 29 checks passed, 10 were skipped by path, none failed.
+- Review by Gemini 4 Neon: ship at `f288365ae5` (both medium findings fixed), then ship at the head.
+- Two low findings were left. The name check matches parts of words, so a machine called "mac" beside "mac-mini" can stay unnamed. A 403 on a report read says "takes messages", though it names both machines.
+- Proven by tests, not by a live run on two machines. The app has not been released with it yet.
+
+**AC-14, needs a design choice.** Threads and files are read with the general tools (`studio_thread_read`, `studio_file_transfer`) under the standing machine grant, and those reads carry no message id. So "only what the message named" cannot be enforced there without changing reads that AC-03 also relies on.
+
+- Option A, recommended: apply the limit to report reads, where it already works, and reword AC-14 to say so.
+- Option B: build separate message-only reads for threads and files. This adds little while the general reads stay open.
+
+**AC-09 and AC-20, not met.** The fixture that 1744 deleted (`apps/web/tests/coordinator-menu`, commit `63546add68`) has no replacement. Component tests exist, and `run-identity-check.mjs` covers 1440 px dark and light and 1000 px light. Nothing covers 1280 and 390 px in both themes.
+
+**Still partly met:** AC-01, AC-02, AC-05, AC-07, AC-15, AC-16, AC-17 and AC-19, as listed in the table. They are not settled yet.
+
+The rest of this report is the check made before the fix. Where it differs, this update is current.
 
 Checked: `anton-abyzov/persi` `origin/main` at `247b5f636545dfe7a1b5ecef451e535af3736c19`. The criteria were read against the code and tests. Paths are relative to the app repository.
 
-## What fails in AC-12
+## What failed in AC-12 before PR 2245
 
 The clause: "Each refusal names both machines ("M5 no longer takes messages from linux-mini…")."
 
@@ -40,7 +62,7 @@ The other AC-12 clauses are met in code: membership, grant coverage, revoked, ex
 | AC-09 | Not met now. Increment 1744 deleted the fixture on December 9, 2026 (`63546add68`). |
 | AC-10 | Met per the ledger: reviews, merges and v1.0.406. |
 | AC-11 | Met. |
-| AC-12 | **Not met**, see above. |
+| AC-12 | Met since PR 2245 (`187dadcb7c`). |
 | AC-13 | Met, but stored differently: the message waits in the receiver's own store, so a later revoke still reaches it. |
 | AC-14 | Partly. Report refs work. A thread ref on the sender's machine is dropped (`apps/server/src/project/CoordinatorMessageReceiver.ts`, `placeRefs`). Thread and file reads are not limited to the refs a message named. |
 | AC-15 | Partly. The sender is not told that a repeat merged; the tool returns only an id and a state. |
@@ -56,14 +78,14 @@ The live run on m4 and M5 of November 21 to 22, 2026 (T-09). The ledger says it 
 
 ## Not done, and why
 
-- **Grouping under the cap of 8:** left at 20. The gate derives criteria from finished tasks and all 9 tasks are done, so with 8 criteria it would no longer hold AC-12 back.
-- **`specweave verify`, the closing review and `specweave complete`:** not run, because AC-12 fails.
+- **Grouping under the cap of 8:** left at 20. The gate derives criteria from finished tasks and all 9 tasks are done, so with 8 criteria it would no longer hold the open criteria back.
+- **`specweave verify`, the closing review and `specweave complete`:** not run, because AC-14, AC-09 and AC-20 are open.
 - **Accept-skips:** none recorded. The closing brief does not allow accepting a criterion where evidence shows a failure.
 
 ## What closes it
 
-1. In `handoffPeers.ts`, name both machines when a coordinator message gets a 401. Do the same for the team-rules refusal. Add a test that revokes through `WorkGrants` and sends through the route, and one for the retry deadline.
-2. Fix or narrow the partly met criteria. AC-14's read limit concerns access, so it needs a fix or the owner's decision.
+1. Choose option A or B for AC-14.
+2. Restore a browser check for AC-09 and AC-20, then fix or narrow the partly met criteria.
 3. Group the criteria to 8 or fewer, then run verify, one review by another model family, and complete.
 
 Possible grouping: AC-01 to AC-04; AC-05 to AC-08; AC-09, AC-10 and AC-20; AC-11, AC-13 and AC-16; AC-12 alone; AC-14 alone; AC-15 and AC-17; AC-18 and AC-19.
