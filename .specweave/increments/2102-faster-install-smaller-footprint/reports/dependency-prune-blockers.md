@@ -78,7 +78,11 @@ One unrecorded worktree, idle since December 16, with 6 commits on no remote:
 | Free space gained (`df` before and after) | 564 MiB |
 | HEAD, unpushed commits, tracked files, status | Unchanged |
 
-The disk gained 8 % of the apparent size. pnpm installs are hard links into one shared store, so removing one worktree's `node_modules` frees little while other worktrees link the same files. The apparent total is not what the disk gets back. Space returns in full only when the last link to a store file goes, or when the store itself is pruned.
+The disk gained 8 % of the apparent size. On this Mac pnpm copies files from its store as APFS clones. A clone has its own name and link count, but shares its blocks with the store and with every other checkout that installed the same package. Removing one worktree's `node_modules` frees only the blocks nothing else shares.
+
+The dry run cannot predict this. It also counts the bytes in files with a single hard link: 142.7 of the 143.7 GiB it listed. That figure helps where a package manager hard-links from its store (pnpm on Linux), and it shows the files here are clones, not links. Only a measured run gives the real gain.
+
+So the apparent total is not what the disk gets back. Expect about a tenth of it from this rule, until the pnpm store itself is pruned (`pnpm store prune`). That is a follow-up, not part of this change. The 30-day total in Settings is the apparent size too, and says so.
 
 ## Other rules, dry run on M5
 
