@@ -96,14 +96,14 @@ All 33,106 handoff events are from December 2026: about 23 GiB in 29 days. Witho
 | Projection (`orchestration_v2_projection_context_handoffs`) | The newest state of each handoff, one row per handoff, whole payload |
 | Replay and projection rebuild | Every event in order; the last one per handoff wins |
 | Handoff resume and delivery | The projection row, not the event log |
-| Sync to another machine and the client | The event as written, whole payload |
+| Sync to another machine and the client | Nothing of the lists: the wire strips `history`, `delivery` and the summary, and project copies do not carry the event table |
 | `db reclaim`, `db compact` | Do not look at handoff events |
 
 ## What the change does to each kind of row
 
 | Rows | Plan |
 |---|---|
-| `context-handoff.updated` events | Rewritten: the large parts move to a side table keyed by their hash, and the event keeps a reference. Read back, the event is the same as before |
+| `context-handoff.updated` events | Rewritten by the copy command only: the two id lists move to a side table keyed by their hash, and the event keeps a reference. Read back, the event is the same as before, byte for byte |
 | The new side table | Added: one row per distinct large part |
 | Handoff projection rows | Retained as they are (1.85 GiB). They could use the same references later |
 | Every other event, projection, receipt and index | Retained, untouched |
