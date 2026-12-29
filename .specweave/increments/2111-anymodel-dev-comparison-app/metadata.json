@@ -1,0 +1,13 @@
+{
+  "id": "2111-anymodel-dev-comparison-app",
+  "uuid": "8461d8fa-0142-402d-a743-0dd154f96ed5",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-29T14:05:20.052Z",
+  "updated": "2026-12-29T14:05:20.052Z",
+  "lastActivity": "2026-12-29T14:05:20.052Z",
+  "title": "Build and verify a multi-model comparison app for anymodel.dev",
+  "project": "specweave-umb",
+  "kind": "feature"
+}
