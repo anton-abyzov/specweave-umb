@@ -50,7 +50,7 @@ The four files above show the top 2200 px. Four more show the whole page down to
 
 ## Limits
 
-The original inventory, capture rig, film drafts and review files of AC-01 to AC-06 and AC-08 were never committed and are not on linux-mini. Their state is the ledger's record from December 26. Nothing here re-runs them.
+The December 26 inventory, capture rig, film drafts and six review files are missing from the tracked reports and the linux-mini copies checked. The ledger records the original runs. Whether the files still exist on M5 is unknown.
 
 ## Closure review, December 28
 
@@ -58,10 +58,17 @@ Gemini 4 Neon on Antigravity reviewed umbrella `b6144ac546b31aafa1084eb672a65517
 
 | Finding | State |
 | --- | --- |
-| High. The files behind AC-01, AC-02, AC-03 (13 exceptions), AC-04, the capture rig of AC-05, AC-06 and AC-08 were never committed. The ledger checks for AC-04 (`test -s`) and AC-06 (`ffprobe`) do not prove what those criteria ask. | **Open.** They were made on M5, which was unreachable. Recover them from M5 or get Anton's waiver. |
-| High. AC-08 names GPT-6.3 Astra. Its six review files are missing, its ship covered app `625c350656ed` only, and the December 28 reviews were not in the ledger. | **Partly settled.** Both December 28 reviews are now ledger notes. A GPT-6.3 Astra pass on the final revision, or Anton's waiver of the named reviewer, is open. |
+| High. The files behind AC-01, AC-02, AC-03 (13 exceptions), AC-04, the capture rig of AC-05, AC-06 and AC-08 were absent. The ledger checks for AC-04 (`test -s`) and AC-06 (`ffprobe`) do not prove what those criteria ask. | **Open.** Recover and inspect the original evidence before another closure review. No waiver. |
+| High. The six December 26 reviews are missing. Their last verdict covered app `625c350656ed` only. | **Partly settled.** Anton accepted Gemini 4 Neon for AC-08 on December 28, as recorded in the [ledger](../ledger.jsonl). The two December 28 reports are linked below. The earlier findings and their resolution still need verification. |
 | Medium. The verify time and revision in this file did not match `verify.json`. | Fixed above. |
 | Medium. The captures stopped at 2200 px. | Fixed: four full-page captures added. |
 | Low. Stale `metadata.json` and pull request text. | Fixed in the same commit and in #584. |
 
-2059 stays open. `specweave complete` was not run.
+## Recovered review reports
+
+These are verbatim copies of the independent reports saved on linux-mini. The source and copy SHA-256 values matched for each file. Their findings describe the revisions reviewed, before [#584](https://github.com/anton-abyzov/specweave-umb/pull/584) merged as `772b63e9b88766e0f21e2af2c2a8302d3e06b418`. Local links inside the reports refer to the reviewer's checkout.
+
+- [Site and guides](reviews/2026-12-28-review-2059-persi-feature-library-a911d7-b408a1.md) **ship** on `853d4508e64371b9abd7d35af46cf10034f87892`. Source `/srv/work/github/specweave-umb/.specweave/increments/2059-persi-feature-library/reports/2026-12-28-review-2059-persi-feature-library-a911d7-b408a1.md`. SHA-256 `e44e82fb4e28522b94d30d2c0cfc0589a332dff1bad22f1a0a368dab4cc2a014`.
+- [Increment closure](reviews/2026-12-28-review-2059-persi-feature-library-5726b6-1cd5c7.md) **do not close** on `b6144ac546b31aafa1084eb672a65517910c9368`. Source `/srv/work/github/specweave-umb/.specweave/increments/2059-persi-feature-library/reports/2026-12-28-review-2059-persi-feature-library-5726b6-1cd5c7.md`. SHA-256 `5af92743d1b91622e685498401bd6f4858af44b71a8410ea8afc6d3d79279cbd`.
+
+2059 stays active. The site shipped. The closure verdict remains **do not close**.
