@@ -1,0 +1,311 @@
+import { chromium } from 'playwright'
+import { test, before, after } from 'node:test'
+import { harness } from './harness.mjs'
+import { AxeBuilder } from '@axe-core/playwright'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { resolve, join } from 'node:path'
+import assert from 'node:assert/strict'
+import { createServer } from 'node:net'
+import { models, tasks, starter } from '../src/core.mjs'
+
+const path = resolve(process.env.EVIDENCE_DIR || 'test-results')
+const problems = []
+const freePort = async () => {
+  const server = createServer()
+  await new Promise((r) => server.listen(0, '127.0.0.1', r))
+  const port = server.address().port
+  await new Promise((r) => server.close(r))
+  return port
+}
+let browser, h
+before(async () => {
+  await mkdir(path, { recursive: true })
+  browser = await chromium.launch({
+    headless: true,
+    proxy: { server: 'http://127.0.0.1:1', bypass: '127.0.0.1' },
+  })
+  h = await harness({ serve: true, port: await freePort() })
+})
+after(async () => {
+  await browser?.close()
+  await h?.mf.dispose()
+  assert.deepEqual(problems, [])
+})
+const screen = async (t, width = 1440, height = 980) => {
+  const context = await browser.newContext({
+    viewport: { width, height },
+    permissions: ['clipboard-read', 'clipboard-write'],
+    reducedMotion: 'reduce',
+    isMobile: width <= 480,
+    hasTouch: width <= 480,
+  })
+  t.after(() => context.close())
+  const page = await context.newPage()
+  page.setDefaultTimeout(6000)
+  page.on('pageerror', (e) => problems.push(e.message))
+  page.on('console', (msg) => {
+    if (/Content Security Policy|Refused to (load|apply)|violates the following/i.test(msg.text()))
+      problems.push(msg.text().slice(0, 150))
+  })
+  await page.goto(h.origin)
+  await page.locator('#run:enabled').waitFor()
+  return page
+}
+const click = (p, name) => p.getByRole('button', { name, exact: true }).click()
+const shot = async (page, name) => {
+  await page.evaluate(() => document.fonts.ready)
+  const excess = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
+  assert.ok(excess <= 1, 'overflow: ' + excess + ' on ' + name)
+  await page.screenshot({ path: join(path, name + '.png'), animations: 'disabled', fullPage: true })
+}
+const audit = async (page, name) => {
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa'])
+    .analyze()
+  const defects = results.violations.map((x) => [x.id, x.impact, x.nodes.map((n) => n.target)])
+  await writeFile(
+    join(path, name + '-accessibility.json'),
+    JSON.stringify({ passes: results.passes.length, defects }, null, 2),
+  )
+  assert.deepEqual(defects, [])
+}
+for (const width of [1440, 390, 320, 768]) {
+  test('blind recorded task on ' + width + 'px', async (t) => {
+    const p = await screen(t, width, width <= 390 ? 844 : 980)
+    const v = width === 1440 ? 'desktop' : width === 390 ? 'mobile' : 'width-' + width
+    await p.evaluate(() => document.fonts.ready)
+    assert.ok(
+      await p.locator('#prompt').evaluate((x) => x.scrollHeight <= x.clientHeight + 1),
+      'starter prompt is clipped',
+    )
+    if (width === 390)
+      assert.ok(
+        await p.locator('#example').evaluate((x) => x.getBoundingClientRect().bottom <= innerHeight),
+        'instant trial is below the fold',
+      )
+    await shot(p, v)
+    if (width === 1440 || width === 390) await audit(p, v)
+    await click(p, 'Try recorded answers')
+    await p.locator('#choice').waitFor()
+    const blind = await p.locator('main').innerText()
+    for (const m of models.local) assert.ok(!blind.includes(m.label), m.label + ' leaked before voting')
+    await shot(p, v + '-blind')
+    await click(p, 'Choose A')
+    await p.locator('#brief').waitFor()
+    assert.ok((await p.locator('#result').innerText()).includes('Qwen2.5'))
+    await shot(p, v + '-reveal')
+    if (width === 1440) await audit(p, v + '-reveal')
+    await click(p, 'Copy Persi brief')
+    const clip = await p.evaluate(() => navigator.clipboard.readText())
+    assert.ok(clip.includes('billing') && clip.includes('My blind comparison'))
+    const link = await p
+      .locator('#result a[href^="https://persi.dev/docs/open-models/"]')
+      .getAttribute('href')
+    assert.equal(new URL(link).searchParams.get('utm_source'), 'anymodel')
+    assert.ok(!link.includes('billing'))
+    await click(p, 'Save on device')
+    const downloading = p.waitForEvent('download')
+    await click(p, 'Export JSON')
+    const file = await downloading
+    const json = JSON.parse(await readFile(await file.path(), 'utf8'))
+    assert.equal(json.responses.length, 2)
+    assert.equal(json.choice, 'a')
+    await p.reload()
+    await click(p, 'Saved')
+    await p.locator('[data-open]').first().click()
+    await p.locator('#brief').waitFor()
+    await click(p, 'Run again')
+    assert.equal(await p.locator('#prompt').inputValue(), starter.prompt)
+    await click(p, 'Saved')
+    await p.locator('[data-remove]').first().click()
+    await click(p, 'Delete comparison')
+    await p.getByText('No saved comparisons yet.').waitFor()
+  })
+}
+test('paste, custom checks, HTML safety, preference, keyboard navigation', async (t) => {
+  const p = await screen(t)
+  await p.keyboard.press('Tab')
+  assert.equal(await p.evaluate(() => document.activeElement.getAttribute('href')), '#main')
+  await click(p, 'Paste answers')
+  await p.locator('#prompt').fill('Return JSON with a color')
+  await click(p, 'Add checks')
+  await p.locator('#json').check()
+  await p.locator('#term').fill('blue')
+  await p.locator('#limit').fill('8')
+  await p.locator('#paste-a').fill('{"color":"blue"}')
+  await p.locator('#paste-b').fill('<img src=x onerror=alert(1)>')
+  await p.locator('#run').click()
+  await p.locator('#choice').waitFor()
+  assert.equal(await p.locator('#result img').count(), 0)
+  assert.equal(await p.locator('#result [data-pass=true]').count(), 4)
+  await click(p, 'Neither')
+  await p.locator('#brief').waitFor()
+  await click(p, 'Run again')
+  assert.equal(await p.locator('#term').inputValue(), 'blue')
+  await p.locator('#run').click()
+  await p.locator('#choice').waitFor()
+  assert.equal(await p.locator('.previous').count(), 0)
+  await click(p, 'Tie')
+  assert.match(await p.locator('.previous').innerText(), /Neither/)
+  await click(p, 'Run again')
+  await p.locator('#prompt').fill('sk-or-v1-' + 'x'.repeat(40))
+  await p.locator('#run').click()
+  await p
+    .getByText(/Remove credentials/i)
+    .first()
+    .waitFor()
+})
+test('hosted requests stay in the browser, require consent and leave no saved key', async (t) => {
+  const p = await screen(t)
+  const marker = 'temporary-browser-only-api-marker'
+  let calls = 0
+  const leaked = []
+  p.on('request', (r) => {
+    if (
+      !r.url().startsWith('https://openrouter.ai/') &&
+      [r.url(), r.postData() || '', JSON.stringify(r.headers())].some((v) => v.includes(marker))
+    )
+      leaked.push(r.url())
+  })
+  await p.route('https://openrouter.ai/**', async (route) => {
+    const req = route.request()
+    assert.equal(req.headers().authorization, 'Bearer ' + marker)
+    assert.ok(!req.headers().cookie)
+    calls++
+    const payload = req.postDataJSON()
+    assert.equal(payload.messages[0].content, starter.prompt)
+    await route.fulfill({
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: {
+        model: payload.model,
+        choices: [{ finish_reason: 'stop', message: { content: 'Response ' + calls } }],
+        usage: { completion_tokens: 2, cost: 0.003 },
+      },
+    })
+  })
+  await click(p, 'OpenRouter')
+  await p.locator('#key').fill(marker)
+  await p.locator('#run').click()
+  await p.locator('dialog[open] #accept').waitFor()
+  assert.equal(calls, 0)
+  await p.keyboard.press('Escape')
+  assert.equal(calls, 0)
+  await p.locator('#run').click()
+  await p.locator('#accept').click()
+  await p.locator('#choice').waitFor()
+  await click(p, 'Tie')
+  assert.equal(calls, 2)
+  await click(p, 'Save on device')
+  assert.ok(
+    !(
+      await p.evaluate(() => JSON.stringify([localStorage, sessionStorage, document.body.innerHTML]))
+    ).includes(marker),
+  )
+  assert.deepEqual(leaked, [])
+})
+test('local downloads wait for a decision, cancellation and partial errors preserve the prompt', async (t) => {
+  const p = await screen(t)
+  let count = 0
+  await p.route('**/engine/inference.js', async (route) => {
+    count++
+    const text =
+      count === 1
+        ? ''
+        : count === 2
+          ? '{stage:"complete",rows:[{model:data.id,text:"Saved reply",ms:5,cost:null,tokens:null}]}'
+          : '{stage:"failed",reason:"load"}'
+    await route.fulfill({
+      contentType: 'text/javascript',
+      body: text ? 'onmessage=({data})=>postMessage(' + text + ')' : 'onmessage=()=>{}',
+    })
+  })
+  await p.locator('#run').click()
+  await p.locator('#accept').waitFor()
+  assert.equal(count, 0)
+  await p.locator('#accept').click()
+  await p.waitForResponse('**/engine/inference.js', { timeout: 1800 }).catch(() => {})
+  await click(p, 'Cancel run')
+  await p.locator('#run').click()
+  await p.locator('#accept').click()
+  await p.getByText('Saved reply').waitFor()
+  assert.equal(await p.locator('#choice:visible').count(), 0)
+  await click(p, 'Edit prompt')
+  assert.equal(await p.locator('#prompt').inputValue(), starter.prompt)
+})
+test('browser sign-in, cloud save, logout, return and removal through real Worker and D1', async (t) => {
+  const p = await screen(t)
+  // Playwright only intercepts the first request in a redirect chain. Replace
+  // the provider redirect at its source, preserving the Worker's login cookie.
+  await p.route(h.origin + '/auth/google', async (route) => {
+    const response = await route.fetch({ maxRedirects: 0 })
+    assert.equal(response.status(), 303)
+    const target = new URL(response.headers().location)
+    assert.equal(target.origin + target.pathname, 'https://accounts.google.com/o/oauth2/v2/auth')
+    await route.fulfill({
+      response,
+      headers: { ...response.headers(), location: h.issue(target.searchParams) },
+    })
+  })
+  const login = async () => {
+    await click(p, 'Sign in')
+    await shot(p, 'test-sign-in')
+    await click(p, 'Sign in with Google')
+    await p.locator('#account[data-signed]').waitFor()
+  }
+  await login()
+  await click(p, 'Try recorded answers')
+  await click(p, 'Choose B')
+  await click(p, 'Save to account')
+  await click(p, 'Save privately')
+  await p.getByText('Saved to your account.').waitFor()
+  await shot(p, 'test-account-save')
+  await p.locator('#account').click()
+  await click(p, 'Sign out')
+  await p.getByRole('button', { name: 'Sign in', exact: true }).waitFor()
+  assert.ok(!(await p.evaluate(() => JSON.stringify(localStorage))).includes('billing'))
+  await login()
+  await click(p, 'Saved')
+  await p.locator('[data-open]').first().waitFor()
+  await shot(p, 'test-account-history')
+  await p.locator('[data-open]').first().click()
+  await p.locator('#brief').waitFor()
+  await p.locator('#account').click()
+  await click(p, 'Delete account')
+  await click(p, 'Delete account data')
+  await p.getByRole('button', { name: 'Sign in', exact: true }).waitFor()
+  await login()
+  await click(p, 'Saved')
+  await p.getByText('No saved comparisons yet.').waitFor()
+})
+test('static documents, measured replays, crawler boundaries and calculator', async (t) => {
+  const p = await screen(t, 390, 844)
+  const site = await h.send('/sitemap.xml')
+  const links = [...(await site.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+  assert.ok(links.length >= 8)
+  for (const address of links) {
+    const url = new URL(address)
+    assert.equal(url.origin, 'https://anymodel.dev')
+    assert.ok(!url.search && !url.pathname.includes('api/'))
+    const result = await p.goto(h.origin + url.pathname)
+    assert.equal(result.status(), 200, address)
+    assert.ok(result.headers()['x-robots-tag'].includes('noindex'))
+    assert.equal(await p.locator('link[rel=canonical]').getAttribute('href'), address)
+    assert.equal(await p.locator('h1').count(), 1)
+    assert.ok(!/specwithcode/i.test(await p.locator('body').innerText()))
+    await shot(p, 'mobile' + url.pathname.replaceAll('/', '-'))
+  }
+  await p.goto(h.origin + '/benchmarks/extract-json/?ignored=private')
+  await click(p, 'Copy citation')
+  const citation = await p.evaluate(() => navigator.clipboard.readText())
+  assert.ok(citation.endsWith('https://anymodel.dev/benchmarks/extract-json/'))
+  assert.ok(!citation.includes('private'))
+  await p.getByRole('link', { name: 'Compare these answers' }).click()
+  await p.locator('#choice').waitFor()
+  await p.goto(h.origin + '/calculator/')
+  await p.locator('#steps').fill('3')
+  await p.locator('#runs').fill('100')
+  await p.locator('#success').fill('75')
+  assert.ok((await p.locator('#estimates').innerText()).includes('450,000'))
+  await audit(p, 'calculator')
+  assert.equal((await h.send('/not-here/')).status, 404)
+})
