@@ -2,7 +2,7 @@
 
 The closing review of December 1, 2026 said fix first. Its findings were checked again on app `main`: all but one were still real (editing outside a project was already refused, PR 1431). [PR 2250](https://github.com/anton-abyzov/persi/pull/2250) fixes them, reviewed in three rounds and merged as `a85c5a69ba` from head `5a0c1e5613`. The live-document, sheet and workspace file code is identical in both commits. Five of the new tests were run on the old source and all five fail there (`new-tests-on-old-source.log`).
 
-The local tests and the two-window check ran on `5a0c1e5613` on M5. `tests-server.log`: 158 passed. `tests-web.log`: 173 passed. The full checks ran on `a85c5a69ba` in GitHub Actions run 52627062266.
+The local tests and the two-window check ran on `5a0c1e5613` on M5. `tests-server.log`: 158 passed. `tests-web.log`: 173 passed. The full checks ran on `a85c5a69ba` in GitHub Actions run 52627062266 and passed on the third attempt. The first two attempts failed on one test that has nothing to do with sheets (`SavedVideoEdits.test.tsx`, which gives the video editor one second to load); it passed three times out of three on M5, on a later commit.
 
 | Criterion | Result | Evidence | Not run |
 |---|---|---|---|
