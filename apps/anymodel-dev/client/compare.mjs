@@ -12,7 +12,7 @@ import {
 import { esc, icon } from '../site/ui.mjs'
 import { by, confirmStep, notify, saveLabel, busy } from './account.mjs'
 import { display, showResult } from './result.mjs'
-import { requestModel } from './hosted.mjs'
+import { requestModel, isOpenRouterKey } from './hosted.mjs'
 
 function localAnswer(id, prompt, signal, onStep) {
   return new Promise((resolve, reject) => {
@@ -319,8 +319,10 @@ export function initComparison() {
         )
       } else {
         const key = by('key').value.trim()
-        if (!key || record.prompt.includes(key) || record.rule.term.includes(key))
-          return error('Enter your own OpenRouter key only in the key field.')
+        if (!isOpenRouterKey(key) || record.prompt.includes(key) || record.rule.term.includes(key))
+          return error(
+            'Enter a valid OpenRouter API key in the key field. Never enter a subscription password.',
+          )
         confirmStep(
           'Send two billed requests?',
           `<p>Send this prompt directly to OpenRouter for ${ids.map(nameFor).join(' and ')}. Each model may generate up to 512 tokens. Your key pays for both, including any billable reasoning.</p>

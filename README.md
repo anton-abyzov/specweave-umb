@@ -2,6 +2,10 @@
 
 **A SpecWeave project** - where specifications drive development.
 
+## AnyModel.dev
+
+The [comparison app](apps/anymodel-dev/README.md) runs two models in the browser, grades pasted or recorded replies and supports optional private account saves. Start the [loopback preview](http://127.0.0.1:8791/) with `npm --prefix apps/anymodel-dev ci` and `npm --prefix apps/anymodel-dev run dev`. It runs independently of the parked website and retired API. The [app guide](apps/anymodel-dev/README.md#reproducible-checks) covers the verification copy, local database, browser checks and activation boundaries.
+
 ## Project copies on another machine
 
 Use `python3 scripts/fleet-project-sync.py --help` for pinned, independent Git checkouts. Inspect a private version-1 manifest with `--inspect MANIFEST --base /absolute/home`; provision missing paths with `--apply MANIFEST --base /absolute/home --receipt NEW_RECEIPT`. Existing dirty, diverged or mismatched repositories are preserved. Offline bundles require matching SHA-256 metadata and `--bundle-dir`.

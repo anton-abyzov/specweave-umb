@@ -1,3 +1,4 @@
+import { createServer } from 'node:net'
 import { Miniflare, convertV4MiniflareOptions, Response as WorkerResponse } from 'miniflare'
 import { build } from 'esbuild'
 import { readFile } from 'node:fs/promises'
@@ -153,4 +154,12 @@ export const record = {
     tokens: null,
     cost: null,
   })),
+}
+
+export const freePort = async () => {
+  const server = createServer()
+  await new Promise((r) => server.listen(0, '127.0.0.1', r))
+  const port = server.address().port
+  await new Promise((r) => server.close(r))
+  return port
 }

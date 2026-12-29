@@ -1,19 +1,15 @@
 // A voluntary, large-download smoke test against the bundled app, production worker and CSP.
 // Only model weights use the network. Use a fresh, isolated Chromium profile and public test text.
 import { chromium } from 'playwright'
-import { harness } from './harness.mjs'
+import { harness, freePort } from './harness.mjs'
 import { resolve, join } from 'node:path'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
-import { createServer } from 'node:net'
 import assert from 'node:assert/strict'
 import { models, validRecord } from '../src/core.mjs'
 
 const out = resolve(process.env.EVIDENCE_DIR || 'test-results')
 await mkdir(out, { recursive: true })
-const listener = createServer()
-await new Promise((r) => listener.listen(0, '127.0.0.1', r))
-const port = listener.address().port
-await new Promise((r) => listener.close(r))
+const port = await freePort()
 const h = await harness({ serve: true, configured: false, port })
 let browser
 try {

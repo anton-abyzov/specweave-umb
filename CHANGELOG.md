@@ -1,5 +1,10 @@
 # Changelog
 
+## December 29, 2026
+
+- Add a local AnyModel.dev preview with blind comparisons, reproducible benchmarks, a workload calculator and explicit private saves.
+- Add optional Google sign-in and direct user-funded API requests. The preview keeps production routing, the archived package and the retired API unchanged.
+
 ## 2026-10-13
 
 - Enable normal feature-branch tracking in provisioned clones and safely repair conventional single-branch fetch mappings.

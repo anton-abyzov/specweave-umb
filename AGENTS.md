@@ -26,6 +26,8 @@ Work is planned as SpecWeave increments in `.specweave/increments/NNNN-slug/` (`
 | Build | `npm --prefix repositories/anton-abyzov/specweave run build && npm --prefix repositories/anton-abyzov/vskill run build && npm --prefix repositories/anton-abyzov/vskill-platform run build` |
 | Test | `npm --prefix repositories/anton-abyzov/specweave run test:unit:fast && npm --prefix repositories/anton-abyzov/vskill test && npm --prefix repositories/anton-abyzov/vskill-platform test` |
 | Lint | `npm --prefix repositories/anton-abyzov/specweave run lint:skills && npm --prefix repositories/anton-abyzov/specweave run lint:docs-refs && npm --prefix repositories/anton-abyzov/vskill run lint:skills-spec` |
+| AnyModel.dev local preview | `npm --prefix apps/anymodel-dev ci && npm --prefix apps/anymodel-dev run dev` |
+| AnyModel.dev offline tests | In the verification copy, `persi checks run -- npm --prefix apps/anymodel-dev test`. See the [app guide](apps/anymodel-dev/README.md#reproducible-checks) for setup and browser evidence. |
 | Fleet checkout safety | `python3 scripts/fleet-project-sync.py --self-test` |
 | Handoff verifier | `python3 -m unittest discover -s tests -p test_handoff_evidence.py` |
 | Release tooling | `python3 scripts/release/timing.py --self-test && bash scripts/release/release-self-test.sh` |

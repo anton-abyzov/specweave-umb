@@ -1,22 +1,15 @@
+import { randomBytes } from 'node:crypto'
 import { chromium } from 'playwright'
 import { test, before, after } from 'node:test'
-import { harness } from './harness.mjs'
+import { harness, freePort } from './harness.mjs'
 import { AxeBuilder } from '@axe-core/playwright'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import assert from 'node:assert/strict'
-import { createServer } from 'node:net'
-import { models, tasks, starter } from '../src/core.mjs'
+import { models, starter } from '../src/core.mjs'
 
 const path = resolve(process.env.EVIDENCE_DIR || 'test-results')
 const problems = []
-const freePort = async () => {
-  const server = createServer()
-  await new Promise((r) => server.listen(0, '127.0.0.1', r))
-  const port = server.address().port
-  await new Promise((r) => server.close(r))
-  return port
-}
 let browser, h
 before(async () => {
   await mkdir(path, { recursive: true })
@@ -157,7 +150,7 @@ test('paste, custom checks, HTML safety, preference, keyboard navigation', async
 })
 test('hosted requests stay in the browser, require consent and leave no saved key', async (t) => {
   const p = await screen(t)
-  const marker = 'temporary-browser-only-api-marker'
+  const marker = ['sk', 'or', 'v1', randomBytes(32).toString('hex')].join('-')
   let calls = 0
   const leaked = []
   p.on('request', (r) => {
@@ -169,7 +162,9 @@ test('hosted requests stay in the browser, require consent and leave no saved ke
   })
   await p.route('https://openrouter.ai/**', async (route) => {
     const req = route.request()
-    assert.equal(req.headers().authorization, 'Bearer ' + marker)
+    assert.ok(req.headers().authorization === 'Bearer ' + marker)
+    assert.ok(!req.postData().includes(marker))
+    assert.ok(!req.headers().referer)
     assert.ok(!req.headers().cookie)
     calls++
     const payload = req.postDataJSON()
@@ -184,6 +179,10 @@ test('hosted requests stay in the browser, require consent and leave no saved ke
     })
   })
   await click(p, 'OpenRouter')
+  await p.locator('#key').fill('wrong-provider')
+  await p.locator('#run').click()
+  await p.locator('#invalid').waitFor()
+  assert.equal(await p.locator('dialog[open]').count(), 0)
   await p.locator('#key').fill(marker)
   await p.locator('#run').click()
   await p.locator('dialog[open] #accept').waitFor()
@@ -194,6 +193,7 @@ test('hosted requests stay in the browser, require consent and leave no saved ke
   await p.locator('#accept').click()
   await p.locator('#choice').waitFor()
   await click(p, 'Tie')
+  assert.equal(await p.locator('#key').inputValue(), '')
   assert.equal(calls, 2)
   await click(p, 'Save on device')
   assert.ok(
@@ -259,8 +259,17 @@ test('browser sign-in, cloud save, logout, return and removal through real Worke
   await click(p, 'Save privately')
   await p.getByText('Saved to your account.').waitFor()
   await shot(p, 'test-account-save')
+  const other = await p.context().newPage()
+  await other.goto(h.origin)
+  await other.locator('#account[data-signed]').waitFor()
+  await click(other, 'Saved')
+  await other.locator('[data-open]').first().click()
+  await other.locator('#brief').waitFor()
   await p.locator('#account').click()
   await click(p, 'Sign out')
+  await other.locator('#account:enabled:not([data-signed])').waitFor()
+  assert.equal(await other.locator('#brief').count(), 0)
+  await other.close()
   await p.getByRole('button', { name: 'Sign in', exact: true }).waitFor()
   assert.ok(!(await p.evaluate(() => JSON.stringify(localStorage))).includes('billing'))
   await login()
@@ -371,4 +380,62 @@ test('keyboard-only comparison, including a long answer and no consent to a mode
   await p.locator('#save').focus()
   await p.keyboard.press('Enter')
   await p.getByText('Saved in this browser profile.').waitFor()
+})
+
+test('a partial paid response does not retry, echo an upstream failure or hide the valid answer', async (t) => {
+  const p = await screen(t, 390, 844)
+  let calls = 0
+  await p.route('https://openrouter.ai/**', async (route) => {
+    calls++
+    const model = route.request().postDataJSON().model
+    const failed = model === models.hosted[0].id
+    await route.fulfill({
+      status: failed ? 402 : 200,
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: failed
+        ? { error: { message: 'private-outbound-error' } }
+        : { model, choices: [{ finish_reason: 'stop', message: { content: 'usable answer' } }] },
+    })
+  })
+  await click(p, 'OpenRouter')
+  await p.locator('#key').fill(['sk', 'or', 'v1', randomBytes(32).toString('hex')].join('-'))
+  await p.locator('#run').click()
+  await click(p, 'Send both requests')
+  await p.getByText('usable answer').waitFor()
+  assert.match(await p.locator('#result').innerText(), /insufficient credit/)
+  assert.ok(!(await p.locator('body').innerText()).includes('private-outbound-error'))
+  assert.equal(await p.locator('#choice').count(), 0)
+  await click(p, 'Copy reply')
+  assert.equal(await p.evaluate(() => navigator.clipboard.readText()), 'usable answer')
+  await click(p, 'Edit prompt')
+  assert.equal(await p.locator('#key').inputValue(), '')
+  assert.equal(calls, 2)
+})
+test('guest history survives a trip to the calculator without putting a prompt in the address', async (t) => {
+  const p = await screen(t)
+  await click(p, 'Try recorded answers')
+  await click(p, 'Tie')
+  await click(p, 'Save on device')
+  await p.goto(h.origin + '/calculator/')
+  await click(p, 'Saved')
+  await p.locator('[data-open]').first().click()
+  await p.locator('#brief').waitFor()
+  assert.equal(p.url(), h.origin + '/')
+  assert.equal(await p.evaluate(() => sessionStorage.getItem('am-open')), null)
+  assert.equal(await p.locator('#note').inputValue(), '')
+  assert.match(await p.locator('#result').textContent(), /billing/)
+})
+test('the public guest preview has no login bypass or provider grant', async (t) => {
+  const guest = await harness({ configured: false, serve: true, port: await freePort() })
+  t.after(() => guest.mf.dispose())
+  const p = await screen(t, 390, 844)
+  await p.goto(guest.origin)
+  await click(p, 'Sign in')
+  await p.getByText(/Google sign-in is not connected/).waitFor()
+  assert.equal(await p.locator('form[action="/auth/google"]').count(), 0)
+  await click(p, 'Continue on device')
+  await click(p, 'Try recorded answers')
+  await click(p, 'Neither')
+  await p.locator('#brief').waitFor()
+  assert.equal(guest.calls(), 0)
 })

@@ -14,6 +14,7 @@
     "test:e2e": "npm run build && node --test --test-concurrency=1 checks/browser.test.mjs",
     "test:models": "npm run build && node bin/trials.mjs",
     "test": "npm run test:unit && npm run test:integration && npm run test:e2e",
+    "proof:accessibility": "npm run build && node checks/accessibility.mjs",
     "proof:device": "npm run build && node checks/device-proof.mjs",
     "proof:referral": "node checks/referral-proof.mjs"
   },

@@ -1,5 +1,9 @@
 import { models, isSensitive } from '../src/core.mjs'
 
+// Only accept the documented OpenRouter API-key format. In particular, never
+// send another vendor's credential or a general-purpose login token here.
+export const isOpenRouterKey = (value) => typeof value === 'string' && /^sk-or-v1-[a-f0-9]{64}$/.test(value)
+
 const errors = {
   401: 'OpenRouter rejected the key. Check it before trying again.',
   402: 'OpenRouter reported insufficient credit. You can compare on device for free.',
@@ -9,7 +13,7 @@ const errors = {
 }
 export async function requestModel(id, prompt, key, signal, send = fetch) {
   const item = models.hosted.find((m) => m.id === id)
-  if (!item || !key?.trim() || isSensitive(prompt) || prompt.includes(key))
+  if (!item || !isOpenRouterKey(key) || isSensitive(prompt) || prompt.includes(key))
     throw new Error('Check the model, prompt and key.')
   const start = performance.now()
   let res

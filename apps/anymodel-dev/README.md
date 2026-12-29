@@ -37,10 +37,13 @@ persi checks run --expect-ref "$head" -- sh -ec '
   npm ci
   npx --no-install playwright install chromium --only-shell
   npm test
+  npm run proof:accessibility
 '
 ```
 
 Tests use temporary D1 and a disposable signing key in the test process. The production bundle does not contain a test issuer, fake-login switch or substitute identity. The browser tests intercept the redirect at the Worker boundary and the OpenRouter calls at the network boundary. They demonstrate protocol handling, not a successful live Google grant or paid request.
+
+The accessibility check exercises the full public site and interactive states at four viewport widths. It flags automated axe violations, page errors and overflow. It is not a manual screen reader certification.
 
 Optional proofs write to `EVIDENCE_DIR`, defaulting to the ignored test output directory. Use a separate location for each run and keep `PWDEBUG=0` and `PLAYWRIGHT_HTML_OPEN=never`.
 

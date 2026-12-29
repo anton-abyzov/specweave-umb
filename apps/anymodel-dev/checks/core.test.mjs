@@ -1,3 +1,5 @@
+import { randomBytes } from 'node:crypto'
+const testKey = ['sk', 'or', 'v1', randomBytes(32).toString('hex')].join('-')
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
@@ -104,7 +106,8 @@ test('external calls are direct, bounded and free of cookies and identifying met
     assert.equal(url, 'https://openrouter.ai/api/v1/chat/completions')
     assert.equal(init.credentials, 'omit')
     assert.equal(init.redirect, 'error')
-    assert.equal(init.headers.Authorization, 'Bearer sample')
+    assert.ok(init.headers.Authorization === 'Bearer ' + testKey)
+    assert.ok(!init.body.includes(testKey))
     const body = JSON.parse(init.body)
     assert.equal(body.model, info.id)
     assert.equal(body.max_tokens, 512)
@@ -116,11 +119,14 @@ test('external calls are direct, bounded and free of cookies and identifying met
       usage: { completion_tokens: 2, cost: 0.003 },
     })
   }
-  const row = await requestModel(info.id, 'Hello', 'sample', new AbortController().signal, request)
+  const row = await requestModel(info.id, 'Hello', testKey, new AbortController().signal, request)
   assert.equal(row.cost, 0.003)
   assert.equal(row.text, 'Hi')
   assert.equal(row.tokens, 2)
-  await assert.rejects(() => requestModel('nope', 'Hello', 'sample', null, request))
+  await assert.rejects(() => requestModel('nope', 'Hello', testKey, null, request))
+  for (const key of ['foreign-key', testKey + 'x', testKey.slice(0, -1)]) {
+    await assert.rejects(() => requestModel(info.id, 'Hello', key, null, request))
+  }
   assert.equal(calls, 1)
 })
 test('external failure messages do not echo keys or response bodies and never auto-retry', async () => {
@@ -129,7 +135,7 @@ test('external failure messages do not echo keys or response bodies and never au
     let calls = 0
     await assert.rejects(
       () =>
-        requestModel(id, 'Hello', 'not-for-output', new AbortController().signal, async () => {
+        requestModel(id, 'Hello', testKey, new AbortController().signal, async () => {
           calls++
           return Response.json({ error: { message: 'not-for-output' } }, { status })
         }),
@@ -142,7 +148,7 @@ test('external failure messages do not echo keys or response bodies and never au
 test('a provider may report the official dated slug, never an unrelated or incomplete result', async () => {
   const m = models.hosted.find((x) => x.canonical)
   const send = (model, finish_reason) =>
-    requestModel(m.id, 'A public question', 'temporary', new AbortController().signal, async () =>
+    requestModel(m.id, 'A public question', testKey, new AbortController().signal, async () =>
       Response.json({ model, choices: [{ finish_reason, message: { content: 'A public reply' } }] }),
     )
   assert.equal((await send(m.canonical, 'stop')).model, m.id)
