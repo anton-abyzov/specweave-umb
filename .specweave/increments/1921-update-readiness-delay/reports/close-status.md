@@ -1,5 +1,7 @@
 # Close status, December 28, 2026
 
+Superseded on December 29, 2026: `specweave verify` passed with CI proof at app commit `4d1c746ea0`, and a review after it says ship. See `verify.md` and `closing-findings.md`. The text below is the earlier status.
+
 Not closed. All five criteria and tasks are recorded with evidence, and the review covers the merged code. `specweave verify` is not green on m4, for reasons outside this increment.
 
 ## Proven at the merge commit
