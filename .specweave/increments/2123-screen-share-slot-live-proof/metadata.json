@@ -1,0 +1,13 @@
+{
+  "id": "2123-screen-share-slot-live-proof",
+  "uuid": "6ff0b480-df42-4531-be07-7088486549ff",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P2",
+  "created": "2026-12-29T23:56:50.949Z",
+  "updated": "2026-12-29T23:56:50.949Z",
+  "lastActivity": "2026-12-29T23:56:50.956Z",
+  "title": "Screen share slot priority live proof and follow-ups",
+  "project": "specweave-umb",
+  "parent": "2090-screen-share-slot-priority"
+}
