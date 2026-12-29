@@ -2,36 +2,109 @@
 
 ## Problem
 
-Faster cross-OS install and updates with a smaller disk footprint
+Persi installs and updates slower than it needs to, and its data folder keeps growing. Baseline on release 1.3.49, measured December 28, 2026 (reports in `reports/`):
 
-[What is wrong today, for whom, and the evidence. Not the solution.]
+- **Download size.** macOS DMG 215.1 MB, macOS update zip 207.8 MB, Windows 178.7 MB (x64) and 168.5 MB (arm64), Linux deb 172.8 MB (amd64) and 164.2 MB (arm64), AppImage 199.3 MB and 195.3 MB, server tarball 168.5 MB on macOS and Linux. The DMG grew 29.1 MB (15.7 %) since December 9 and no check in CI limits artifact size.
+- **Installed size.** 554 MB on macOS, 606 MB on Windows x64, 557 MB on Linux amd64, 561 MB for the server tarball.
+- **Waste in the packages.** The macOS and Linux server tarballs carry 212.7 MB of source maps and 115 to 128 MB of native modules for other platforms. The two macOS voice helpers ship unstripped (24.8 MB). The bundles are not minified (22.0 MB), and `@cursor/sdk`, TypeScript and several `node_modules` leftovers ship unused files (about 37 MB).
+- **Update download.** macOS downloads the full 207.8 MB zip on every update, because differential download is turned off there (`apps/desktop/src/updates/DesktopUpdates.ts:525-529`). Only 67.5 MB (32.5 %) changed between 1.3.48 and 1.3.49. With a release every 6 hours, M5 downloaded 1.3.47 and 1.3.48 in full and installed neither. The deb is always a full download.
+- **Update time.** On M5 the download takes 28 to 69 s (median 56.4 s, n=5) and pressing Restart takes 47 to 57 s to a ready window (median 55.5 s, n=3). Of that, 28 to 31 s is stopping running work; the bundle swap takes 1.2 s (n=221). The deb update takes 12.8 to 23.4 s in CI (n=6). No CI job measures a Windows or macOS update, the AppImage or arm64 Linux update, and the desktop trace keeps only 26 hours, so no before and after can be shown today.
+- **Data folder.** `~/.specwithcode` on M5 reads 1,700 GiB by `du` (over 118 GB on December 9). `du` overcounts APFS clones; the whole volume uses 1.6 TiB. `node_modules` alone is 493.5 GiB apparent. The hourly cleanup runs but removed nothing in the logged window: it kept 143 worktrees for untracked files, 39 for changes and 35 for a running chat. Only 1 of 219 worktrees (0.9 GiB) passes the strict "merged, clean, pushed, unbound" test. No rule covers `<machine>/scratch`, 127 worktree folders without `.git` (160.3 GiB), checks copies or settled transfers.
+
+The owner asked for a faster install and update on every OS and about half the folder size. Half of the folder is not reachable today without removing unique work: 525 GiB of scratch changed in the last 3 days and 116 GiB is evidence. Rules that only remove rebuildable or settled data free about 407 GiB apparent (24 %) today, and more as active work goes idle.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+In: an artifact size budget in the build; smaller desktop packages and server tarballs on macOS, Windows and Linux; differential update download on macOS with one cached base; an update timing record on every OS; a shorter stop of running work before a restart; update checks in CI for Windows, AppImage and arm64 Linux; cleanup rules for rebuildable directories in idle worktrees, worktree folders without `.git`, every machine scratch root, idle checks copies and settled transfers; a record of bytes reclaimed; a before and after report per OS.
+
+Out: a download stub or pkg/MSI installers (`decision_install_path`); fetching bundled tools, fonts or models on first use; removing the legacy voice helper (D-05, owner decision); storing context handoff payloads once and compacting the 47 GiB database (a data migration that needs the owner's approval, proposed as its own increment); universal or Intel Mac builds; any rule that deletes evidence, untracked files, unpushed commits or folders bound to a thread; installs on real machines, release or version changes.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [x] AC-01: The baseline per OS (download size, installed size, update bytes, update time, data folder size) is recorded in four reports under `reports/`, each with the commands used.
+- [ ] AC-02: The desktop build and the server bundle fail when an artifact or its unpacked size exceeds a checked-in baseline by more than 3 %, and CI prints the sizes for every platform leg.
+- [ ] AC-03: The macOS and Linux server tarballs are at most 90 MB to download (168.5 MB today) and at most 260 MB unpacked (561 MB today), with no `.map` file and no native module for another platform, and `verify-bundle` and the CLI smoke test pass.
+- [ ] AC-04: Against 1.3.49, the macOS DMG is at most 200 MB and the installed app at most 475 MB; the Windows x64 installer and the Linux amd64 deb are each at least 8 MB smaller, counting the Windows files shipped three times (about 9 MB installed) and the unused musl or gnu library on Linux (11.5 MB installed); the built-app checks and the desktop smoke test pass on every platform.
+- [ ] AC-05: On macOS an update between adjacent releases downloads at most 45 % of the zip's bytes, the updater cache holds at most one base zip, a missing or corrupt base falls back to a full download, and a newer download replaces an older one that was never installed. A test drives the real `MacUpdater` against a local HTTP server with two zips and their blockmaps and counts the bytes served.
+- [ ] AC-06: Every update writes one record (from and to version, bytes downloaded, full or differential, and the time of each phase: download, verify, stop of running work, swap, backend ready, window ready) to a file that keeps the last 50 updates, on macOS, Windows and Linux.
+- [ ] AC-07: After the person confirms Restart, stopping running work is bounded by the interactive budget (15 s deadline; 29.2 s median on M5 today under the 70 s default budget) in a test with 5 running turns and 3 terminals, every stopped run continues after the restart, and nothing is stopped before the person confirms.
+- [ ] AC-08: CI measures and prints the update time for the Windows installer, the AppImage on x64 and the deb on arm64, next to the existing deb x64 proof, without making release jobs required that were not required before. The deb uses zstd if the packager supports it and the measured install is faster; otherwise the reason is recorded under Decisions.
+- [ ] AC-09: The report names, from M5's server trace, why the existing 3-day dependency prune removed nothing, and the rule is widened only where that reason is not a safety check. `node_modules` and generated output already on the `worktreeGeneratedOutput` allowlist are removed from a worktree idle for 3 days through the existing staged removal (open-file check, snapshot check, no link out, secret and nested-repository walk, media keeps the folder). The chat idle check stays (no run, pending question, approval, background task or queued turn), and a change to the Git index or HEAD restarts the 3 days. `build/` and `out/` are never removed wholesale. Tracked and untracked non-ignored files are never touched. A dry run on M5 lists at least 100 GiB apparent, and the free-space change is measured on one worktree.
+- [ ] AC-10: Folders in `worktrees/` without `.git` lose only `node_modules` that pass the same staged verification, and only when no nested repository in the folder has changes or unpushed commits. What remains is offered in Settings > Machines > Storage > Reclaim, never deleted without consent. A resumed chat whose dependencies were removed is told to reinstall them.
+- [ ] AC-11: Scratch retention and the dependency prune cover every machine scratch root (`<machine>/scratch`) as well as `scratch`, with the existing owner, process, media and Git checks.
+- [ ] AC-12: Checks copies idle for 14 days are removed (`persi checks copy` recreates them) and new copies share Git objects with their source repository; settled transfers older than 7 days are removed only when the file is confirmed at the destination and no open thread or resumable handoff refers to it; old `tools/` versions, update zips in `backups/desktop-app-updates` and leftover `review-*` temp folders older than 7 days are removed when no process uses them.
+- [ ] AC-13: Each cleanup pass records what it removed and its apparent bytes, labelled as apparent, and Storage shows the total over the last 30 days. Real reclaimed space is measured once, as the free-space change of a controlled run on M5, for the final report.
+- [ ] AC-14: The final report gives before and after numbers per OS for download size, installed size, update bytes and update time, and the disk space reclaimed on M5.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Three pull requests in the app repository, in this order, so each can be measured alone.
+
+1. **Measure and guard (T-01 to T-03).** The baseline is done. Add the size budget where artifacts are copied in `scripts/build-desktop-artifact.ts` and before `tar` in `scripts/studio-fleet/bundle.mjs`, in the style of `scripts/prompt-size.baseline.json`. Add the update record in the desktop updater. Both land first, so every later cut shows up in CI and in the record.
+2. **Packages and updates (T-04 to T-09).** Server tarball: drop `.map` files and keep only the target platform's native files. Desktop: `strip -x` the voice helpers before signing, minify the server and desktop bundles while keeping names, exclude the unused `@cursor/sdk` builds, TypeScript's `_tsc.js` and locales, and test, source and header files in `node_modules`. DMG to ULFO, which is 2.9 MB smaller and copies out faster. macOS differential download: first read `MacUpdater` in electron-updater 6.8.9 for how it handles the base zip, auth headers on range requests and a download that a newer one replaces. Then turn it on and keep exactly one base zip, the one for the installed version, so the cost is one 208 MB file for about 140 MB less download per update. `removeInstalledAppDownload` (`apps/desktop/src/updates/pendingAppUpdate.ts:159-176`) deletes that base today and must keep it. Shorten the stop of running work: a confirmed Restart runs under the default 70 s budget today, because `interactive` is honoured only for the reason `install` (`apps/server/src/serviceUpdate/ServiceUpdatePreparation.ts:1162`) and `drainWorkForAppRestart` does not pass it (`apps/web/src/components/serviceUpdateCalls.ts:295-298`). Give `app-restart` the interactive budget and stop runs in parallel. Nothing starts before the person confirms. Add the CI measurements.
+3. **Data folder (T-10 to T-13).** Extend the existing `storageCleanup` worker; add no second worker. Each rule reuses the owner, process and Git checks from 1370, 1616 and 1767 and starts as a dry run whose list is compared with the M5 baseline before it deletes anything. The 3-day dependency prune for idle open chats already exists (`apps/server/src/finishedWorktrees.ts:317-351`) and removed nothing on M5, so T-10 starts by reading its logged reasons. Several files are at or over the 1,500-line limit (`DesktopUpdates.ts` 2,122, `build-desktop-artifact.ts` 5,134, `storageCleanup.ts` 1,459), so new code goes into new modules.
+
+Rejected: DMG ULMO (48 MB smaller, but copying the app out takes 6.6 s instead of 1.2 s); removing SwiftShader (risk on machines without a GPU); fetching fonts, models or tools on first use (breaks offline first run); deleting worktrees with untracked files (unique work).
+
+Deferred, with numbers in the timing report: the 86 s machine tools install on a first Windows run, the 17 to 21 s NSIS install, and the 5.6 to 7.0 s backend start before the window is ready.
+
+Risks: stripping the helpers changes signed bytes, so the notarization and microphone permission checks must pass on the built app; minifying can break code that reads function names, so names are kept and the smoke tests run on every platform; differential download depends on electron-updater's blockmap handling under Squirrel.Mac, so the fallback to a full download is tested first; the dependency prune must never follow a symlink out of the worktree. `du` overcounts clones, so real reclaimed space is measured as the free-space change of a controlled run (AC-13, AC-14), not as `du`.
+
+Coordination: the release workflows are shared. Changes to `.github/workflows/release-windows-linux.yml` and `linux-update-proof.yml` go in one small commit each, announced to the release thread first.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
 - none
+### Defaulted (change any before sw-do)
+- D-01 macOS differential updates keep one base zip (208 MB on disk) to cut each update download by about two thirds → on (reversible by a setting).
+- D-02 DMG compression → ULFO, not ULMO (faster install wins over the smaller file).
+- D-03 Rebuildable directories → fixed list (`node_modules`, `dist`, `build`, `.next`, `.turbo`, `target`, `out`); Unreal `Intermediate` and `DerivedDataCache` (85.6 GiB on M5) are offered in Reclaim, not removed automatically, because a rebuild takes hours.
+- D-04 Idle time before rebuildable directories go → 3 days, the value the finished-worktree rule already uses.
+### Open
+- D-05 Stop shipping the legacy `persi-live-control` helper now that Jarvis 2 is the default (39.2 MB installed, 11.2 MB of download). Recommended: yes, one release after confirming nothing falls back to it. Owner decision; no task depends on it.
+- D-06 Store a context handoff payload once and compact the database (about 25 GiB, estimate). A data migration: needs the owner's approval and its own increment. No task here depends on it.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Record the baseline per OS
+- AC: AC-01 | Files: [.specweave/increments/2100-faster-install-smaller-footprint/reports/baseline-artifacts-1.3.49.md, .specweave/increments/2100-faster-install-smaller-footprint/reports/baseline-install-update-timing.md, .specweave/increments/2100-faster-install-smaller-footprint/reports/baseline-disk-footprint-m5.md, .specweave/increments/2100-faster-install-smaller-footprint/reports/baseline-packaging-analysis.md] | Test: bash -c 'cd .specweave/increments/2100-faster-install-smaller-footprint/reports && for f in baseline-artifacts-1.3.49.md baseline-install-update-timing.md baseline-disk-footprint-m5.md baseline-packaging-analysis.md; do test -s "$f" || exit 1; done'
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Fail the build when an artifact outgrows its size baseline
+- AC: AC-02 | Files: [repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.ts, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.test.ts, repositories/anton-abyzov/specwithcode/scripts/artifact-size.ts, repositories/anton-abyzov/specwithcode/scripts/artifact-size.test.ts, repositories/anton-abyzov/specwithcode/scripts/artifact-size.baseline.json, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/bundle.mjs] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- vp test run scripts/artifact-size.test.ts scripts/build-desktop-artifact.test.ts
+
+### T-03 Write one timing record per update
+- AC: AC-06 | Files: [repositories/anton-abyzov/specwithcode/apps/desktop/src/updates/DesktopUpdates.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/updates/updateTimingRecord.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/updates/updateTimingRecord.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/app/DesktopApp.ts] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- vp test run apps/desktop/src/updates/updateTimingRecord.test.ts apps/desktop/src/updates/DesktopUpdates.test.ts
+
+### T-04 Server tarballs without source maps and foreign native modules
+- AC: AC-03 | Files: [repositories/anton-abyzov/specwithcode/scripts/studio-fleet/bundle.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/verify-bundle.mjs, repositories/anton-abyzov/specwithcode/scripts/build-cli-archive.ts, repositories/anton-abyzov/specwithcode/scripts/smoke-cli-archive.ts, repositories/anton-abyzov/specwithcode/scripts/lib/cli-external-packages.ts] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- bash scripts/release/release-self-test.sh
+
+### T-05 Strip the macOS voice helpers and switch the DMG to ULFO
+- AC: AC-04 | Files: [repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.ts, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.test.ts, repositories/anton-abyzov/specwithcode/scripts/sign-macos.ts, repositories/anton-abyzov/specwithcode/scripts/release/verify-built-app.mjs] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- vp test run scripts/build-desktop-artifact.test.ts
+
+### T-06 Minify the bundles and drop unused files from the desktop package
+- AC: AC-04 | Files: [repositories/anton-abyzov/specwithcode/apps/server/vite.config.ts, repositories/anton-abyzov/specwithcode/apps/desktop/vite.config.ts, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.ts, repositories/anton-abyzov/specwithcode/scripts/build-desktop-artifact.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/scripts/smoke-test.mjs, repositories/anton-abyzov/specwithcode/scripts/artifact-size.baseline.json] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- bash -c 'vp test run scripts/build-desktop-artifact.test.ts && node apps/desktop/scripts/smoke-test.mjs'
+
+### T-07 Differential update download on macOS with one cached base
+- AC: AC-05 | Files: [repositories/anton-abyzov/specwithcode/apps/desktop/src/updates/DesktopUpdates.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/updates/DesktopUpdates.cache.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/updates/DesktopUpdates.staging.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/updates/pendingAppUpdate.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/updates/pendingAppUpdate.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/updates/macDifferentialDownload.integration.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/electron/ElectronUpdater.ts] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- vp test run apps/desktop/src/updates/DesktopUpdates.cache.test.ts apps/desktop/src/updates/DesktopUpdates.staging.test.ts apps/desktop/src/updates/pendingAppUpdate.test.ts apps/desktop/src/updates/macDifferentialDownload.integration.test.ts
+
+### T-08 Stop running work faster before a restart
+- AC: AC-07 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/serviceUpdate/ServiceUpdatePreparation.ts, repositories/anton-abyzov/specwithcode/apps/server/src/serviceUpdate/ServiceUpdatePreparation.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/serviceUpdate/ServiceUpdatePreparation.interactive.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/serviceUpdate/ServiceUpdatePreparationTimings.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/serviceUpdateCalls.ts] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- vp test run apps/server/src/serviceUpdate
+
+### T-09 Measure Windows, AppImage and arm64 Linux updates in CI
+- AC: AC-08 | Files: [repositories/anton-abyzov/specwithcode/.github/workflows/linux-update-proof.yml, repositories/anton-abyzov/specwithcode/.github/workflows/release-windows-linux.yml, repositories/anton-abyzov/specwithcode/scripts/release-windows-linux.ts] | Test: cd repositories/anton-abyzov/specwithcode && bash scripts/release/release-self-test.sh
+
+### T-10 Find why the dependency prune removes nothing, then widen it to idle worktrees and folders without .git
+- AC: AC-09, AC-10 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/idleRebuildablePrune.ts, repositories/anton-abyzov/specwithcode/apps/server/src/idleRebuildablePrune.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanup.ts, repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanup.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/finishedWorktrees.ts, repositories/anton-abyzov/specwithcode/apps/server/src/worktreeCleanupSweep.ts, repositories/anton-abyzov/specwithcode/apps/server/src/worktreeCleanupRemoval.ts, repositories/anton-abyzov/specwithcode/apps/server/src/worktreeGeneratedOutput.ts, repositories/anton-abyzov/specwithcode/apps/server/src/storageReclaim.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/storageCleanupSettings.ts] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- vp test run apps/server/src/idleRebuildablePrune.test.ts apps/server/src/storageCleanup.test.ts apps/server/src/finishedWorktrees.test.ts
+
+### T-11 Cover every machine scratch root
+- AC: AC-11 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/homeUsage/scratchRetention.ts, repositories/anton-abyzov/specwithcode/apps/server/src/homeUsage/scratchRetention.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/scratchPrune.ts, repositories/anton-abyzov/specwithcode/apps/server/src/homeUsage/guard.ts] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- vp test run apps/server/src/homeUsage
+
+### T-12 Retire idle checks copies, settled transfers and old tool copies
+- AC: AC-12 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/verifyDependencyPrune.ts, repositories/anton-abyzov/specwithcode/apps/server/src/verifyDependencyPrune.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/transferRetention.ts, repositories/anton-abyzov/specwithcode/apps/server/src/transferRetention.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanup.ts] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- vp test run apps/server/src/verifyDependencyPrune.test.ts apps/server/src/transferRetention.test.ts
+
+### T-13 Record and show the bytes each cleanup pass freed
+- AC: AC-13 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanup.ts, repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanupState.ts, repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanupRpc.ts, repositories/anton-abyzov/specwithcode/apps/server/src/storageCleanupRpc.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/storageCleanupPlan.ts, repositories/anton-abyzov/specwithcode/apps/web/src/lib/storageCleanupPlan.test.ts] | Test: cd repositories/anton-abyzov/specwithcode && persi checks run -- vp test run apps/server/src/storageCleanupRpc.test.ts apps/web/src/lib/storageCleanupPlan.test.ts
+
+### T-14 Report before and after per OS
+- AC: AC-14 | Files: [.specweave/increments/2100-faster-install-smaller-footprint/reports/before-after.md] | Test: test -s .specweave/increments/2100-faster-install-smaller-footprint/reports/before-after.md
