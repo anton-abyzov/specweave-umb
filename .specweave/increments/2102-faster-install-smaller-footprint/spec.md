@@ -22,7 +22,7 @@ Out: a download stub or pkg/MSI installers (`decision_install_path`); fetching b
 ## Acceptance Criteria
 
 - [x] AC-01: The baseline per OS (download size, installed size, update bytes, update time, data folder size) is recorded in four reports under `reports/`, each with the commands used.
-- [ ] AC-02: The desktop build and the server bundle fail when an artifact or its unpacked size exceeds a checked-in baseline by more than 3 %, and CI prints the sizes for every platform leg.
+- [ ] AC-02: The desktop build and the server bundle print the size of every artifact and its unpacked tree on every platform leg. An entry more than 3 % over a checked-in baseline fails a pull request build and is a warning in any other build (D-07).
 - [ ] AC-03: The macOS and Linux server tarballs are at most 90 MB to download (168.5 MB today) and at most 260 MB unpacked (561 MB today), with no `.map` file and no native module for another platform, and `verify-bundle` and the CLI smoke test pass.
 - [ ] AC-04: Against 1.3.49, the macOS DMG is at most 200 MB and the installed app at most 475 MB; the Windows x64 installer and the Linux amd64 deb are each at least 8 MB smaller, counting the Windows files shipped three times (about 9 MB installed) and the unused musl or gnu library on Linux (11.5 MB installed); the built-app checks and the desktop smoke test pass on every platform.
 - [ ] AC-05: On macOS an update between adjacent releases downloads at most 45 % of the zip's bytes, the updater cache holds at most one base zip, a missing or corrupt base falls back to a full download, and a newer download replaces an older one that was never installed. A test drives the real `MacUpdater` against a local HTTP server with two zips and their blockmaps and counts the bytes served.
@@ -62,6 +62,7 @@ Coordination: the release workflows are shared. Changes to `.github/workflows/re
 - D-03 Rebuildable directories → fixed list (`node_modules`, `dist`, `build`, `.next`, `.turbo`, `target`, `out`); Unreal `Intermediate` and `DerivedDataCache` (85.6 GiB on M5) are offered in Reclaim, not removed automatically, because a rebuild takes hours.
 - D-04 Idle time before rebuildable directories go → 3 days, the value the finished-worktree rule already uses.
 - D-05 Stop shipping the legacy `persi-live-control` helper (39.2 MB installed, 11.2 MB of download) → yes, one release after confirming nothing falls back to it (project coordinator, December 28, 2026; T-15).
+- D-07 A size over the budget fails pull request builds and only warns in release builds → an unattended release every 6 hours must not stop on size; `STUDIO_ARTIFACT_SIZE_BUDGET=fail` forces it.
 ### Open
 - D-06 Store a context handoff payload once and compact the database (about 25 GiB, estimate). A data migration: needs the owner's approval and its own increment. No task here depends on it.
 
