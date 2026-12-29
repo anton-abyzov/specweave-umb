@@ -1,0 +1,35 @@
+{
+  "name": "anymodel-dev-workbench",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "build": "node bin/build.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "dev": "npm run build && npm run db:local && wrangler dev --local --ip 127.0.0.1 --port 8791 --show-interactive-dev-session=false",
+    "test:unit": "node --test checks/core.test.mjs",
+    "test:integration": "npm run build && node --test checks/auth.test.mjs",
+    "test:e2e": "npm run build && node --test --test-concurrency=1 checks/browser.test.mjs",
+    "test:models": "npm run build && node bin/trials.mjs",
+    "test": "npm run test:unit && npm run test:integration && npm run test:e2e",
+    "proof:accessibility": "npm run build && node checks/accessibility.mjs",
+    "proof:device": "npm run build && node checks/device-proof.mjs",
+    "proof:referral": "node checks/referral-proof.mjs"
+  },
+  "dependencies": {
+    "oauth4webapi": "3.8.9"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/figtree": "6.0.0",
+    "@huggingface/transformers": "4.4.0",
+    "@lobehub/icons-static-svg": "1.107.0",
+    "esbuild": "0.28.2",
+    "jose": "6.3.1",
+    "miniflare": "5.20261217.1",
+    "playwright": "1.66.1",
+    "wrangler": "4.177.0"
+  }
+}
