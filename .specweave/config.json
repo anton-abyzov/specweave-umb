@@ -63,6 +63,9 @@
       ],
       "repositories/anton-abyzov/persi-status": [
         "node ../specweave-status/scripts/check-site.mjs ."
+      ],
+      "tidebreak-run/game": [
+        "node ../../scripts/tidebreak-suites.mjs"
       ]
     },
     "ciProofChecks": {
@@ -257,6 +260,12 @@
             "organization": "EasyChamp"
           }
         }
+      },
+      {
+        "id": "tidebreak-game",
+        "path": "tidebreak-run/game",
+        "prefix": "TBG",
+        "name": "tidebreak-game"
       }
     ],
     "rootRepo": {
