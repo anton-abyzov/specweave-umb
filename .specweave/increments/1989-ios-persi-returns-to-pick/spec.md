@@ -22,13 +22,13 @@ Out: Android, web, desktop, the Watch app, server contracts, project coordinator
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A tap on a machine row of a linked Persi saves that machine as this phone's pick and opens it, in the full chat and beside a thread. A project coordinator's row tap still only views. An offline seat can be picked: the pick is saved and the chat shows the machine that answers.
-- [ ] AC-02: While the pick is offline and Persi shows another seat, the chat shows one line: "<pick> is offline, Persi is answering from <shown>". The line is gone when the chat is on the pick. The seat the fallback stands in for is the saved pick, which survives a relaunch.
-- [ ] AC-03: When the pick's machine is connected again, the open chat moves to the pick by itself, within the same running process, at the root and beside a thread. With no saved pick (Automatic) the open chat keeps its seat as before.
-- [ ] AC-04: The move back waits while the fallback's composer holds text or attachments, or a reply is running or queued there. It happens once they are clear, with no further machine change needed.
-- [ ] AC-05: After the app returns from the background, no seat of a linked Persi changes until the machine in question has finished its first reconnect attempt, connected or failed. This holds when the attempt outlasts the 3-second grace. A failure moves the chat to the fallback, a connect keeps or restores the pick. A disabled machine or one waiting for approval does not hold the seat.
+- [x] AC-01: A tap on a machine row of a linked Persi saves that machine as this phone's pick and opens it, in the full chat and beside a thread. A project coordinator's row tap still only views. An offline seat can be picked: the pick is saved and the chat shows the machine that answers.
+- [x] AC-02: While the pick is offline and Persi shows another seat, the chat shows one line: "<pick> is offline, Persi is answering from <shown>". The line is gone when the chat is on the pick. The seat the fallback stands in for is the saved pick, which survives a relaunch.
+- [x] AC-03: When the pick's machine is connected again, the open chat moves to the pick by itself, within the same running process, at the root and beside a thread. With no saved pick (Automatic) the open chat keeps its seat as before.
+- [x] AC-04: The move back waits while the fallback's composer holds text or attachments, or a reply is running or queued there. It happens once they are clear, with no further machine change needed.
+- [x] AC-05: After the app returns from the background, no seat of a linked Persi changes until the machine in question has finished its first reconnect attempt, connected or failed. This holds when the attempt outlasts the 3-second grace. A failure moves the chat to the fallback, a connect keeps or restores the pick. A disabled machine or one waiting for approval does not hold the seat.
 - [ ] AC-06: The seat never changes while the app is in the background.
-- [ ] AC-07: The tests that encoded the old rule are updated, the repro is folded in with generic fixture names, and the SWCKit tests pass.
+- [x] AC-07: The tests that encoded the old rule are updated, the repro is folded in with generic fixture names, and the SWCKit tests pass.
 
 ## Approach
 
@@ -64,6 +64,13 @@ Risk: each machine's Persi is its own transcript, so a move switches the convers
 - Cold launch: while the machines are still loading, a draft typed on the default landing is not consulted when the pick connects, so the pick's chat can replace it on screen (review round 1, low). The draft itself is kept under its own chat.
 - Between second 3 and the end of the attempt, a chat held on the pick shows that machine's offline notice.
 - No test drives a two-machine `LiveEngine`; the engine tests check the flag on one machine, the router tests check published rows. No test for a disabled machine or for the republish at the limit.
+
+### Found at the closing check (December 29, 2026)
+
+- AC-06 is not met in one case. `settleAideSeat` checks `isAppActive`, but `landing(in:)` (`Router.swift:688`) and `aideChat(of:)` (`Router.swift:463`) do not, and the screen draws their result. When a Watch, CarPlay or voice hold keeps the engine up in the background, or during `.inactive`, a picked machine that goes offline can change the chat on screen. A temporary router test on app commit `4d1c746ea0` reproduced it: with `isAppActive = false` and the pick published offline, `router.root` stays on the pick and `router.landing(in: model)` returns the other machine. It was not reproduced on a phone.
+- Next: keep the shown seat in both functions while `isAppActive` is false, add `#expect(router.landing(in: model) == .aide(alpha))` to `nothingSettlesInTheBackground`, then run verify and a new Gemini review.
+- AC-07 at the same commit: the 14 focused suites passed, 164 tests. `PersiSwitcherUITests` was not run.
+- The review in `reports/closing-findings.md` says ship and rates this medium. The increment stays open because the criterion says "never". Its other medium finding (no Swift run on current code) is settled by the run above. Its two low findings are open: a fast background bounce (`LiveEngine.swift:290`) and a recorded memo that does not hold the seat (`RecordedMemo.swift:66`).
 
 ## Review
 
