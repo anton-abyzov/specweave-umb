@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"codex@minisforum#ad586aa7f6c0","at":"2026-12-29T05:27:49.783Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@minisforum#ad586aa7f6c0","at":"2026-12-29T05:27:49.784Z","note":"session 01a2bd8a-8a79-72d3-ac2a-7070b15f1b59"}
 {"t":"T-01","e":"claim","by":"codex@minisforum#ad586aa7f6c0","at":"2026-12-29T05:27:49.784Z"}
+{"t":"T-01","e":"done","by":"codex@minisforum#ad586aa7f6c0","at":"2026-12-29T05:29:09.526Z","evidence":"node repositories/anton-abyzov/specwithcode/scripts/library-links.mjs → exit 0\nlog: .specweave/increments/2107-library-review-followups/reports/task-T-01.txt\nHEAD 60be4b7f4","link":"https://github.com/anton-abyzov/persi/pull/2215"}
