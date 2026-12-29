@@ -32,6 +32,7 @@ The idle baseline recorded nine linked project reads in a burst every ten second
 - none
 ### Defaulted
 - Use the existing sanitized M5 dataset with isolated homes and controlled peer transport. Do not disturb live sessions or induce a network outage.
+- December 29, 2026: signed 1.3.52 against 1.1.83, six valid pairs on the loaded M5 profile, fails AC-01 under the plan.json rule. The first large project click is slower (1002 to 1389 ms, 0/6) and the small project revisit is slower (71 to 84 ms, 1/6); the other seven slow interactions and launch to usable are faster in 6/6. AC-01 stays open until a build passes the same rule (`reports/signed-1352.md`).
 ### Open
 - none
 
