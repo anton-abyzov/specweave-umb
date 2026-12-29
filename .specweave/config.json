@@ -60,6 +60,9 @@
       "repositories/anton-abyzov/specwithcode": [
         "npm run verify:pr -- --jobs 1 --no-server",
         "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards"
+      ],
+      "repositories/anton-abyzov/persi-status": [
+        "node --check app.mjs && node --check model.mjs && node --check .github/notify.mjs && node -e \"const r=f=>JSON.parse(require('fs').readFileSync(f,'utf8'));const s=r('status.json');r('incidents.json');r('history.json');r('services.json');const g=new Set(s.services.map(x=>x.group));if(s.schemaVersion!==2||!s.services.some(x=>x.group==='persi')||[...g].some(x=>x!=='persi'&&x!=='dependencies'))throw new Error('unexpected status.json');if(!require('fs').readFileSync('index.html','utf8').includes('<title>Persi Status</title>'))throw new Error('unexpected title')\""
       ]
     },
     "ciProofChecks": {
