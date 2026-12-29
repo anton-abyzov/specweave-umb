@@ -36,6 +36,10 @@ Out: hosting on Windows; the AppImage; machines with no display attached; NVIDIA
 - [ ] AC-12: With a separate permission that is off by default, an approved device sees and uses the login screen after a reboot, signs in, and then sees the desktop once the banner is up.
 - [ ] AC-13: A recorded run in a released version shows view, control, lock, unlock, reconnect after a lock, a network drop and a Persi restart, and the state after a reboot, with what cannot work. Mac hosting tests pass unchanged and a Mac still hosts.
 
+## Folded in from 1960
+
+Increment 1960 (away access to locked machines) was folded in on December 28, 2026. Its Linux hosting part is covered by this increment. The rest is in [2101](../2101-away-readiness-followups/spec.md). This note adds no criterion, task or decision here.
+
 ## Approach
 
 ```mermaid

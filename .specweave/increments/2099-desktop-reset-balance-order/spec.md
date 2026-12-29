@@ -13,9 +13,11 @@ Two smaller problems are in the same reminder code:
 - The desktop reminder passes no account label to `fullResetReminderText`, so its text starts with a lowercase "it expires" (`resetExpiry.ts:175`).
 - With no weekly reading, the Usage banner said "Use one reset when you run low..." (`resetBanner.logic.ts:123-124` at `0c5a32ebd`). 1558 AC-02 says the hint says nothing in that case. PR #1102 added this line and a test expects it, but the PR does not explain it. Fixed by PR #2192 (merge `32524f0cb`).
 
+The review of the first fix (PR #2196) found one more case, which existed before it: a usage hub's newer balance is used only when it is empty, because the hub does not send its list of reset expiries (`apps/server/src/usage/cliproxyApi.ts`). A used reset can still be shown. Redeeming it does not spend another reset, because the hub answers that it was already redeemed.
+
 ## Scope
 
-In: desktop reminders and Usage page reset rows use the newest balance reading for each account; the desktop reminder text starts with a capital letter; the Usage banner gives no advice when there is no weekly reading. Out: phone reminders, the relay, the reminder schedule, all other wording, and the criteria of 1558.
+In: desktop reminders and Usage page reset rows use the newest balance reading for each account, from a machine or a usage hub; the desktop reminder text starts with a capital letter; the Usage banner gives no advice when there is no weekly reading. Out: phone reminders, the relay, the reminder schedule, all other wording, and the criteria of 1558.
 
 ## Acceptance Criteria
 
@@ -23,6 +25,7 @@ In: desktop reminders and Usage page reset rows use the newest balance reading f
 - [ ] AC-02: Redeeming from the Usage page still names the reset it shows, and accounts on one machine behave as before
 - [ ] AC-03: The desktop reminder text starts with a capital letter, and a reminder that names an account reads as it does today
 - [ ] AC-04: With no weekly reading, the Usage banner shows no advice line. The reset rows, times, Use reset button and confirmation stay. With a weekly reading, the advice is unchanged
+- [ ] AC-05: When a usage hub has a newer balance than the connected machines and some resets are left, the desktop reminder and the Usage page rows drop a reset that was already used
 
 ## Approach
 
@@ -47,3 +50,6 @@ Rank readings in `resetExpiryAccounts` by `creditsReadAt` from `packages/shared/
 
 ### T-03 No banner advice without a weekly reading
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/resetBanner.logic.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/resetBanner.logic.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/ResetExpiryBanner.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/ResetExpiryBanner.test.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && npx vp test run src/components/usage/alerts/resetBanner.logic.test.ts src/components/usage/alerts/ResetExpiryBanner.test.tsx
+
+### T-04 Use a usage hub's newer balance
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/usage/cliproxyApi.ts, repositories/anton-abyzov/specwithcode/apps/server/src/usage/cliproxyApi.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/resetExpiry.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/usage/alerts/resetExpiry.test.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && npx vp test run src/components/usage/alerts/resetExpiry.test.tsx && cd ../server && npx vp test run src/usage/cliproxyApi.test.ts

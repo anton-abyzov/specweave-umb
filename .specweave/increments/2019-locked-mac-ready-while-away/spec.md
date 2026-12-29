@@ -61,6 +61,10 @@ Research, design and adversarial review: `~/.specwithcode/m4/scratch/2026-12-24-
   - every save is refused except an authenticated "sharing on";
   - a later successful read restores the grants.
 
+## Folded in from 1960
+
+Increment 1960 (away access to locked machines) was folded in on December 28, 2026. Its Mac reach, unlock and readiness parts are covered by this increment. The rest is in [2101](../2101-away-readiness-followups/spec.md). This note adds no criterion, task or decision here.
+
 ## Approach
 
 ```mermaid

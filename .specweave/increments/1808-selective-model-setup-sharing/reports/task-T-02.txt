@@ -1,0 +1,17 @@
+$ pnpm --dir repositories/anton-abyzov/specwithcode/apps/server exec vp test run src/fleet/SharedModelSetupSync.test.ts src/fleet/fleetTransport.test.ts
+# exit 0 — 2026-12-11T22:13:17.914Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-853afbc0/repositories/anton-abyzov/specwithcode/apps/server
+
+(node:90829) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/fleet/SharedModelSetupSync.test.ts (10 tests) 137ms
+ ✓ src/fleet/fleetTransport.test.ts (9 tests) 108ms
+
+ Test Files  2 passed (2)
+      Tests  19 passed (19)
+   Start at  17:13:16
+   Duration  1.82s (import 62%, transform 21%, tests 15%, setup 2%)
+

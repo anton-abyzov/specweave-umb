@@ -1,0 +1,237 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-28T23:09:45.377Z",
+  "increment": "2059-persi-feature-library",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/persi-site",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "b4826650cdac5371ea497a1c0872925f93f672ca",
+        "repo": "anton-abyzov/persi-site",
+        "url": "https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531",
+        "checksPassed": 1,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi-site@b4826650cdac (1 passing check): https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531"
+      }
+    },
+    {
+      "cmd": "npm run lint",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/persi-site",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "b4826650cdac5371ea497a1c0872925f93f672ca",
+        "repo": "anton-abyzov/persi-site",
+        "url": "https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531",
+        "checksPassed": 1,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi-site@b4826650cdac (1 passing check): https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531"
+      }
+    },
+    {
+      "cmd": "npm run build",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/persi-site",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "b4826650cdac5371ea497a1c0872925f93f672ca",
+        "repo": "anton-abyzov/persi-site",
+        "url": "https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531",
+        "checksPassed": 1,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi-site@b4826650cdac (1 passing check): https://github.com/anton-abyzov/persi-site/actions/runs/52404416438/job/162100705531"
+      }
+    },
+    {
+      "cmd": "npm run test:unit:fast",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specweave",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "b02b47c838893e7671f1d6ab59d4fa6a9938ab09",
+        "repo": "anton-abyzov/specweave",
+        "url": "https://github.com/anton-abyzov/specweave/actions/runs/52404923603/job/162102395319",
+        "checksPassed": 25,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specweave@b02b47c83889 (25 passing checks): https://github.com/anton-abyzov/specweave/actions/runs/52404923603/job/162102395319"
+      }
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "96341de146c5300d2c8adebfe111ddac6dd3e4a8",
+        "repo": "anton-abyzov/specwithcode",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52398682790/job/162091787517",
+        "checksPassed": 46,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@96341de146c5 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52398682790/job/162091787517"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "96341de146c5300d2c8adebfe111ddac6dd3e4a8",
+        "repo": "anton-abyzov/specwithcode",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52398682790/job/162091787517",
+        "checksPassed": 46,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@96341de146c5 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52398682790/job/162091787517"
+      }
+    }
+  ],
+  "acs": {
+    "total": 8,
+    "done": 8,
+    "skippedAccepted": 0,
+    "mixed": 0,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-04",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-04",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-05",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-06",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-07",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-07",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-08",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-08",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      }
+    ]
+  },
+  "tasks": {
+    "total": 8,
+    "done": 8,
+    "skipped": 0,
+    "open": 0
+  },
+  "skipped": [],
+  "acceptedSkips": [],
+  "ledgerMalformed": 0
+}

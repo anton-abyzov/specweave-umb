@@ -1,0 +1,12 @@
+{
+  "id": "2101-away-readiness-followups",
+  "uuid": "58bf93cc-0538-4347-b4fb-c83536b2e48a",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-29T00:01:40.117Z",
+  "updated": "2026-12-29T00:01:40.117Z",
+  "lastActivity": "2026-12-29T00:01:40.117Z",
+  "title": "Away access follow-ups: Linux readiness card, real session end time and travel docs",
+  "project": "specweave-umb"
+}
