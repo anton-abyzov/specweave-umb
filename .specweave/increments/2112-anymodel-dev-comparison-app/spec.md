@@ -51,3 +51,8 @@ Audit in read-only mode, then build one self-contained app at `apps/anymodel-dev
 ### T-03 Prove the complete workflows and document the release boundary
 - **Dependencies**: T-02
 - AC: AC-02, AC-03, AC-04, AC-05, AC-06, AC-07 | Files: apps/anymodel-dev/, .specweave/increments/2112-anymodel-dev-comparison-app/reports/preview.md, ~/.specwithcode/m4/evidence/anymodel-dev/, README.md, CHANGELOG.md, AGENTS.md | Test: npm --prefix apps/anymodel-dev run test:e2e
+
+### T-04 Preserve partial replies, improve sign-in and clarify the first visit
+- **Dependencies**: T-03
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06, AC-07 | Files: apps/anymodel-dev/, .specweave/increments/2112-anymodel-dev-comparison-app/reports/preview.md, .specweave/increments/2112-anymodel-dev-comparison-app/reports/strategy.md, ~/.specwithcode/m4/evidence/anymodel-dev/, README.md, CHANGELOG.md, AGENTS.md | Test: npm --prefix apps/anymodel-dev test
+- The first review passed. Show usable text that reaches a token limit without grading it as complete. Explain provider route limits. Exercise sign-in through a restricted Google destination and a simulated company redirect. Protect focus and late saves, make a no-weight trial easy to find, show ownership at the first visit, and rerun the release checks.
