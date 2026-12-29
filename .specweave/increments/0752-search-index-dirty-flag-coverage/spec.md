@@ -218,7 +218,7 @@ Reject with `addToBlocklist` sets the flag but does not delist a linked skill or
 - For `AC-US7-01` and `AC-US7-02`: the canary only checks writes near a `data:` block, skips `types.ts` files, looks 30 lines both ways instead of 15 ahead, and accepts an exemption comment. That is looser than the criteria, so it is reported here and not reworded.
 - For `AC-US4-03`: true as written, but the prior-state branch it describes never runs, because `PUBLISHED` is refused first.
 - For `AC-US8-02`: `npx tsc --noEmit` fails with 347 errors on `1c320078`. The requirement is unmet, not outdated.
-- For `AC-US8-04` and `AC-US8-05`: not proven. No test skill was submitted or blocked. Search also adds blocklist entries to its results, marked `BLOCKED`, so the live check must show whether a blocked skill still appears in `vskill find`. If it does, AC-US8-05 fails as worded. `vskill find` can also answer from Postgres, so the check must record the `server-timing` header to show what the shards returned.
+- For `AC-US8-04` and `AC-US8-05`: not proven. No test skill was submitted or blocked. Search also adds blocklist entries to its results, marked `BLOCKED`, so the live check must show whether a blocked skill still appears in `vskill find`. If it does, AC-US8-05 fails as worded. `vskill find` can also answer from Postgres, so the check must record the `X-Search-Source` header (`edge`, `edge+postgres`, `postgres` or `cache`) next to `Server-Timing`.
 
 ## Functional Requirements
 
