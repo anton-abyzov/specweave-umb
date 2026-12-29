@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T08:24:28.148Z",
-  "updated": "2026-12-13T08:02:26.420Z",
-  "lastActivity": "2026-12-13T08:02:26.420Z",
+  "updated": "2026-12-29T13:50:45.749Z",
+  "lastActivity": "2026-12-29T13:50:45.749Z",
   "title": "Office in SpecWithCode: editable sheets with Excel import and export, and an Excalidraw-compatible whiteboard",
   "project": "specweave-umb",
   "repositories": [

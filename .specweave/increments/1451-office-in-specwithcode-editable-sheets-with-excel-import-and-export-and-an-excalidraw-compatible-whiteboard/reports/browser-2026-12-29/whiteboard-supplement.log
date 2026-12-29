@@ -1,0 +1,9 @@
+PROBE function {"pick":1,"error":"AbortError: Failed to execute 'showOpenFilePicker' on 'Window': Intercepted by Page.setInterceptFileChooserDialog().","dialog":null}
+ok   supplement: opening a file with an image writes nothing
+ok   supplement: the image element survives a save
+ok   supplement: the image bytes survive a save
+ok   supplement: grid state survives ({"gridSize":20,"gridStep":5,"gridModeEnabled":true,"viewBackgroundColor":"#ffffff","lockedMultiSelections":{}})
+ok   supplement: Cmd/Ctrl+- zooms out (100% to 90%)
+ok   supplement: 9 starts the image tool (file chooser false, active toolbar-selection)
+ok   supplement: no key reached the app ()
+7 passed, 0 failed; captures in evidence/whiteboard-supplement

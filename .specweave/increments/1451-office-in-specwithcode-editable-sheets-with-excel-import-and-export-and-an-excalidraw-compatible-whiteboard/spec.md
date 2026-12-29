@@ -60,6 +60,18 @@ Adversarial review on Gemini 4 Neon, then GPT-6.2 Sol (decision_adversarial_revi
 ### Open
 - none
 
+## Scope narrowed on December 29, 2026
+
+Anton's direction, relayed by the board coordinator on December 29, 2026: "see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog". The agent working this batch chose the items below under that direction. Anton did not pick them by name. What was run is in `reports/acceptance-2026-12-29.md`.
+
+| Criterion | Decision | Accepted limitation | Still unverified | Where it lives now |
+|---|---|---|---|---|
+| AC-01 (app restart) | accepted as-is | The value is saved in the file, which the app reads again when it starts. | Editing a cell, quitting the app and opening it again. | nowhere, dropped |
+| AC-02 (a standing Playwright test per key) | accepted as-is | The checks passed on current main from a scratch copy, but PR 1457 removed them from the app on purpose (increment 1744). | Nothing today. A later break in a key would not be caught by a browser test. | nowhere, dropped |
+| AC-05 (opens in Microsoft Excel) | accepted as-is | LibreOffice opens and recalculates the file; Excel itself was never used. | The look and values in Excel. | nowhere, dropped |
+| AC-08 (opens on excalidraw.com) | accepted as-is | The file round-trips through the same Excalidraw editor; the website was not used. | Opening a saved file on excalidraw.com. | nowhere, dropped |
+| AC-11 (opens in Microsoft Word; Export PDF) | accepted as-is | LibreOffice opens the file with the same content; Word was never used, and the desktop Export PDF button was not run. | The look in Word, and the PDF the desktop app writes. | nowhere, dropped |
+
 ## Tasks
 
 ### T-01 REA parity pass on Claude desktop
@@ -97,3 +109,9 @@ Adversarial review on Gemini 4 Neon, then GPT-6.2 Sol (decision_adversarial_revi
 
 ### T-12 Review, merge, release, verify and close
 - AC: AC-01, AC-05, AC-08 | Files: .specweave/increments/1451-office-in-specwithcode-editable-sheets-with-excel-import-and-export-and-an-excalidraw-compatible-whiteboard/reports/review.md | Test: specweave verify 1451-office-in-specwithcode-editable-sheets-with-excel-import-and-export-and-an-excalidraw-compatible-whiteboard
+
+### T-13 Verify the existing Excel and Word round trips in LibreOffice
+
+- AC: AC-05, AC-11 | Files: .specweave/increments/1451-office-in-specwithcode-editable-sheets-with-excel-import-and-export-and-an-excalidraw-compatible-whiteboard/reports/office-follow-through.md | Test: test -x "$SOFFICE_PATH" && pnpm --dir repositories/anton-abyzov/specwithcode exec vp test run apps/server/src/design/import/xlsxExport.test.ts apps/server/src/design/import/docxExport.test.ts --reporter=verbose
+
+Record the merged revision and results for Excel recalculation, Word PDF and text conversion, and editing a LibreOffice-authored document. All three must run and pass. Keep the original implementation receipts for T-05 and T-08.
