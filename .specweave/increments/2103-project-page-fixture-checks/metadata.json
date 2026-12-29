@@ -1,0 +1,12 @@
+{
+  "id": "2103-project-page-fixture-checks",
+  "uuid": "6f77081d-1757-4036-9c5d-4a6bc2b50a2f",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P3",
+  "created": "2026-12-29T04:57:14.543Z",
+  "updated": "2026-12-29T04:57:14.543Z",
+  "lastActivity": "2026-12-29T04:57:14.543Z",
+  "title": "Repair the project page fixture checks",
+  "project": "specweave-umb"
+}

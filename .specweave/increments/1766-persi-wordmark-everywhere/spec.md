@@ -20,14 +20,26 @@ Out: bundle ids, app id, signing publisher, update feed, `~/.specwithcode`, repo
 ## Acceptance Criteria
 
 - [ ] AC-01: The kit folder holds outlined SVGs (no `<text>`, no stroke, no raster) for dark, light and mono wordmarks, the "/si" tab mark at 16, 32, 180 and 512 px, and a lockup with the E-rise icon, plus `contact-sheet.png` and a `README.md` listing each file and its use; the typeface is licensed for logo use and the contact sheet shows it beside the SF prototype.
-- [ ] AC-02: The app repository keeps the wordmark masters in `assets/brand/`, the generator writes the wordmark components from them, and the brand audit checks the components carry the master's path data.
-- [ ] AC-03: The desktop and web app show the per/si wordmark in the sidebar header, About and onboarding, in the right colours for light and dark themes; the browser tab shows the "/si" tile; the dock, launcher and store icons are unchanged.
+- [ ] AC-02: The app repository keeps the wordmark masters in `assets/brand/`, the generator writes the wordmark components from them, and the brand audit checks the components carry the master's path data. Also (was AC-03, folded in word for word on December 29, 2026): The desktop and web app show the per/si wordmark in the sidebar header, About and onboarding, in the right colours for light and dark themes; the browser tab shows the "/si" tile; the dock, launcher and store icons are unchanged.
 - [ ] AC-04: The tagline "One SI for all your work." and the hero "One SI for your day and your code." appear where the app, its marketing pages and package metadata state a tagline; no copy spells SI out, says "personal superintelligence" or claims Persi is smarter than its models.
 - [ ] AC-05: Installers carry the wordmark and tagline (DMG background, Windows installer images, Linux package description, CLI banner) and install ids, bundle ids and data folders are byte-identical to before; the release check added in #1502 still passes.
 - [ ] AC-06: The iPhone, Android and Expo apps show the wordmark in-app, and the listing sources in the repository carry the new subtitle, short description, description and keywords with no "SpecWithCode".
 - [ ] AC-07: No user-visible "SpecWithCode", "Spec With Code" or "formerly SpecWithCode" remains in the app, installers, shipped docs and store listing sources; "from the makers of SpecWeave" stays; a guard fails when one is added and passes on the allowlisted technical ids; the report gives the before and after count.
 - [ ] AC-08: The PR is reviewed by Gemini 4 Neon at extra high effort, blockers are fixed, required CI is green and the PR is merged.
 - [ ] AC-09: The App Store and Google Play updates with the new wordmark and listing are submitted from m1 in one submission with the open review fix, or the report names what blocks it.
+
+## Scope narrowed on December 29, 2026
+
+Anton asked, through the M5 project coordinator, to see whether some criteria can be omitted or accepted as they are. The board agent chose the items below. Anton did not name them one by one. None of them counts as verified.
+
+- Criterion AC-01, accepted as-is. The lockup files contain strokes, because they embed the E-rise app icon. The wordmark, "/si" and tab files have none. Nothing is deferred. Lives nowhere, dropped.
+- Criterion AC-04, the clause "no copy spells SI out", omitted. The owner replaced it on December 10, 2026 with the rule to explain SI once per surface (`decision_persi_wordmark_and_tagline.md`). PR 1521 follows the new rule in the README, the app and the store texts. The old page `apps/marketing` does not explain SI. No workflow deploys it, and its home page address on specwithcode.com and specwithcode.dev redirects to persi.dev, which does. Lives nowhere, dropped.
+- Criterion AC-05, the clauses "Windows installer images" and "CLI banner", omitted, and the tagline on the DMG background accepted as missing. The Windows installer has no image. The CLI prints no banner, and the install scripts print a plain "Persi" heading without the tagline. Both DMG backgrounds show the wordmark but not the tagline. Lives nowhere, dropped.
+- Criterion AC-07, accepted as-is. A chat made from the command line before the rename can still show its saved label "SpecWithCode CLI". Saved labels stay as they were recorded. The label of a browser paired from the terminal still reads "specwithcode (opened from the terminal)" (`apps/server/src/cli/server.ts:91`), and the guard does not look for the lowercase command name. Lives nowhere, dropped.
+- Criterion AC-08, the clause "at extra high effort", accepted as-is. Gemini 4 Neon reviewed all three pull requests and said ship, but the review files do not record that effort level. It stays unconfirmed. Lives nowhere, dropped.
+- Criterion AC-09, the clause "in one submission", accepted as-is. Apple approved 1.0.0 first, so 1.0.1 was a separate submission. The commit of the Android build is not established. Receipt: `reports/store-submission.md`.
+
+AC-03 was folded into AC-02 word for word, because a close allows eight criteria. Its text did not change.
 
 ## Approach
 
@@ -59,7 +71,7 @@ Risks: the release pins installer header strings (#1502); renaming a visible str
 - AC: AC-01 | Files: .specweave/increments/1766-persi-wordmark-everywhere/reports/** | Test: `ls ~/.specwithcode/m4/evidence/persi-brand/wordmark-final/contact-sheet.png && ! grep -lE '<text|<image' ~/.specwithcode/m4/evidence/persi-brand/wordmark-final/svg/*.svg`
 
 ### T-02 Wordmark masters, generator and components in the app
-- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/assets/**, repositories/anton-abyzov/specwithcode/scripts/**, repositories/anton-abyzov/specwithcode/apps/web/**, repositories/anton-abyzov/specwithcode/apps/desktop/**, repositories/anton-abyzov/specwithcode/docs/** | Test: `node scripts/studio-brand-audit.mjs` and the affected web tests
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/assets/**, repositories/anton-abyzov/specwithcode/scripts/**, repositories/anton-abyzov/specwithcode/apps/web/**, repositories/anton-abyzov/specwithcode/apps/desktop/**, repositories/anton-abyzov/specwithcode/docs/** | Test: `node scripts/studio-brand-audit.mjs` and the affected web tests
 
 ### T-03 Tagline, hero, installers and CLI banner
 - AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/**, repositories/anton-abyzov/specwithcode/packages/**, repositories/anton-abyzov/specwithcode/scripts/**, repositories/anton-abyzov/specwithcode/package.json | Test: the release self-checks and affected suites
@@ -75,3 +87,6 @@ Risks: the release pins installer header strings (#1502); renaming a visible str
 
 ### T-07 Store resubmission from m1
 - AC: AC-09 | Files: .specweave/increments/1766-persi-wordmark-everywhere/reports/** | Test: submission ids recorded in reports/
+
+### T-08 Record the store receipt
+- AC: AC-09 | Files: .specweave/increments/1766-persi-wordmark-everywhere/reports/store-submission.md | Test: `grep -q c997dcc3-70e8-48f4-a2ea-2cd3a4a47a72 .specweave/increments/1766-persi-wordmark-everywhere/reports/store-submission.md`

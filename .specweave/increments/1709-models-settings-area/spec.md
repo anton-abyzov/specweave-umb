@@ -19,7 +19,7 @@ Out: any change to which models a track holds, fallback, review rules or permiss
 - [ ] AC-08: Under an "AI" heading the sidebar lists Models, Providers, Instructions, Integrations, Skills and Mods as their own entries (owner request, December 8, 2026); Agents is gone as an entry; Models opens the Tracks page, which starts with each provider's sign-in and usage, and lists Tracks, Defaults and Usage beside it; Instructions (`/settings/agents`) keeps global instructions and response style
 - [ ] AC-09: Default model and Text generation model move to Models > Defaults (`/settings/model-defaults`) with the same scope choices as before; search finds them there, and `/settings/agents#default-model`, `#text-generation` and `/settings/model-overview` open their new places; `/settings/models` and `/settings/providers` keep their addresses, search entries and deep links (kept from AC-01)
 - [ ] AC-10: Where Default model or Text generation model differ between machines, the row names each machine's value and offers "Use this on all machines" (one per value) and "This machine only" (switches the page to this machine); machines that are offline are named as not updated
-- [ ] AC-11: The guided tour, labels and new phrases are translated in all 9 languages; component tests cover the source chain with several sources per model and the machine-difference note with two machines; web typecheck, lint and the settings and tour tests pass (kept from AC-05)
+- [ ] AC-11: The guided tour, labels and new phrases are translated in all 9 languages; component tests cover the source chain with several sources per model and the machine-difference note with two machines; web typecheck, lint on the web files this increment's pull requests changed, and the settings and tour tests pass (kept from AC-05; the full web lint is 2094 AC-04)
 
 ### Superseded criteria (December 28, 2026)
 
@@ -28,6 +28,7 @@ PR #1406 shipped the first layout. The owner's later request the same day (AC-08
 - Was "AC-01: The Settings sidebar lists Persi, Machines, Models, Agents, Projects and App; Models holds Overview, Tracks, Providers and Usage; Agents holds Agents, Integrations, Skills and Mods; `/settings/models` and `/settings/providers` keep their addresses, search entries and deep links". Replaced by AC-08 and D-05. The kept addresses moved to AC-09.
 - Was "AC-02: Overview shows, for the picked machine, the Daily, Complex and Review tracks in order with each model's name, the source it runs on and that source's used percent (or why it cannot run), and each provider with its sign-in state and used percent; each track and the provider list link to the page that edits them; it adds no control that changes a setting". Replaced by D-05: the Tracks page opens with each provider's sign-in and usage, and it is editable by design.
 - Was "AC-05: New labels are translated in all 9 languages; the guided tour names six areas; web typecheck, lint and the settings and tour tests pass". Merged into AC-11. The six-area tour count no longer applies.
+- The lint part of AC-11 was "web typecheck, lint and the settings and tour tests pass", which meant lint of the whole web app. On December 28, 2026, Anton moved the full web lint to 2094 AC-04. It does not pass: the last full run found 859 errors in 170 files. 1709 keeps lint on the files changed by PRs #1406, #1414 and the 1709 part of #2182.
 
 ## Approach
 
@@ -41,6 +42,8 @@ All code is in `repositories/anton-abyzov/specwithcode/apps/web/src`. Layouts co
 
 ## Decisions
 
+### Asked
+- D-07 Move the full web lint requirement from AC-11 to 2094, and complete 1709 on its own files → yes (Anton, December 28, 2026)
 ### Defaulted (change any before sw-do)
 - D-01 Layout C for every area, tab row kept on phones (owner asked for details as side tabs; one pattern across Settings).
 - D-02 The Models page keeps its address and becomes the Tracks tab; Overview is the area's first page, so the sidebar entry opens it.

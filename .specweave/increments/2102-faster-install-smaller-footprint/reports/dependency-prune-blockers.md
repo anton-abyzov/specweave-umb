@@ -38,38 +38,40 @@ Only rows that are not safety checks were widened:
 
 1. Worktrees no chat records now lose Git-ignored `node_modules` and allowlisted generated output after 3 idle days. Commits, changed files, untracked files and the folder stay.
 2. Generated output on the existing allowlist goes from chat worktrees too. `build/`, `out/`, `.cache`, `Generated` and `*.xcodeproj` never go. Media in a `dist` or cache folder keeps that folder.
-3. Linked worktrees in scratch folders are covered, in every machine's scratch folder.
-4. A folder without `.git` that a chat records loses only `node_modules`, and only when every repository in it is clean, pushed and has no stash. The rest is offered in Settings > Machines > Storage > Reclaim.
-5. A change to the Git index or HEAD, or an edit to a changed or new file, restarts the 3 days.
+3. Linked worktrees in scratch folders are covered, in every machine's scratch folder. Whole folders there are never removed automatically.
+4. A folder without `.git` that a chat records loses only `node_modules`, and only when a `package.json` or lockfile sits beside it and every repository in it, submodules included, is clean, has a remote, holds no commit on a local branch or tag that no remote has, and has no stash. A tree too deep or too large to check keeps the folder. The rest is offered in Settings > Machines > Storage > Reclaim.
+5. A change to the Git index or HEAD, an edit to a changed or new file, or an install or build inside the folders about to go restarts the 3 days. The later of modified and changed time counts.
 6. Every folder the idle pass keeps is logged with its reason.
 
 The rows marked "Yes" are unchanged. The four chat worktrees kept for a lock, an untrusted registration or unverifiable open files still keep 29.6 GiB of installs.
 
 ## Dry run on M5
 
-`persi storage idle --json`, December 28, after the changes. It removes nothing. Sizes are apparent: files a volume shares between copies count in full.
+`persi storage idle --json`, December 28, after the review round on pull request 2201. It removes nothing. Sizes are apparent: files a volume shares between copies count in full.
 
 ```chart
 bars | Idle rule dry run on M5 | GiB apparent
 Unrecorded worktrees (14 folders) | 88.7
 Scratch worktrees (2 folders) | 6.1
-Generated output in chat worktrees (38 folders) | 17.0
+Generated output in chat worktrees (36 folders) | 10.6
 ```
 
-That is 111.8 GiB. With the one worktree already pruned for the measurement below, the list was 118.5 GiB. AC-09 asked for at least 100 GiB apparent, so the dry run meets it.
+That is 105.3 GiB. AC-09 asked for at least 100 GiB apparent, so the dry run still meets it.
+
+Before the review round the same run gave 111.8 GiB. The 6.5 GiB difference is one chat worktree: its build output is too large to date within the walk limit, so when it was last rebuilt is unknown and it stays. One small folder without `.git` (0.02 GiB) also stays now.
 
 Two limits on that number:
 
-- The 17.0 GiB of generated output is an upper bound. 14.1 GiB of it is `dist` folders, and a `dist` that holds media stays. The check runs when the folder is set aside, not in the plan.
+- The 10.6 GiB of generated output is an upper bound. Most of it is `dist` folders, and a `dist` that holds media stays. The check runs when the folder is set aside, not in the plan.
 - The command also listed 4 chat worktrees with 29.6 GiB of installs. The service keeps them on a safety check, so they are not counted.
 
-Folders the dry run kept, by reason: 125 hold nothing rebuildable, 62 were used within 3 days, 10 gave no Git answer, 5 have a process working in them, 3 belong to an unfinished chat, 1 has uncommitted changes in a nested repository and 1 has commits on no remote in a nested repository.
+Folders the dry run kept, by reason: 105 hold nothing rebuildable, 73 were used within 3 days, 22 are too large to check or gave no Git answer, 3 have a process working in them, 3 have no usable time reading, 3 belong to an unfinished chat, 1 has uncommitted changes in a nested repository.
 
 Compared with the baseline list: every folder marked for pruning is an unrecorded worktree, a scratch worktree or a chat worktree with generated output only. None is a folder the baseline marked as in use.
 
 ## Measured free space
 
-One unrecorded worktree, idle since December 16, with 6 commits on no remote:
+One unrecorded worktree, idle since December 16, with 6 commits on no remote. This was measured before the review round and not repeated:
 
 | | Value |
 |---|---|
@@ -86,13 +88,25 @@ So the apparent total is not what the disk gets back. Expect about a tenth of it
 
 ## Other rules, dry run on M5
 
-| Rule | Would remove | Apparent |
+After the review round:
+
+| Rule | Automatic pass | Apparent |
 |---|---|---|
-| Scratch retention, main scratch folder | 67 folders | 2.34 GiB |
-| Scratch retention, two machine scratch folders | 19 folders | 1.52 GiB |
-| Old tool version | 1 | 0.30 GiB |
-| Update downloads older than 7 days | 2 | 0.34 GiB |
+| Scratch retention, main scratch folder | Up to 69 folders removed, as before this change | Up to 2.48 GiB |
+| Scratch retention, two machine scratch folders | 0 removed, 19 old folders offered in Reclaim | 1.52 GiB offered |
+| Old tool version | 1 removed | 0.30 GiB |
+| Update downloads older than 7 days | 2 removed | 0.34 GiB |
 | Checks copies idle 14 days | 0 of 16 | A heavy check held the lock during the dry run, so every copy stayed |
-| Leftover review folders | 0 of 4 | All changed within 7 days |
+| Leftover review folders | 0 of 4 | All 4 hold reports or source, so they stay at any age |
+
+The scratch rows come from `persi scratch prune`, which applies the age, owner and process checks but not the content inspection of the automatic pass. So the main folder's 69 is an upper bound. `scratch prune --apply` refuses to delete in a machine's scratch folder.
+
+## Open point: the main scratch folder
+
+The review found that the automatic pass would delete a machine scratch folder that holds only scripts, prompts, notes and config backups. In machine scratch folders that is fixed: old folders are offered, never removed.
+
+The main scratch folder (`<home>/scratch`) has the same hole, and it had it before this change. The content inspection gives a reason to keep only for media, large files and unsaved Git work. A 14-day-old unowned folder of scripts and notes gives none and is removed. On M5 all 69 folders the dry run marks in the main scratch folder hold files outside installs. This change leaves that rule as it was. Whether the main folder should also offer instead of remove is the owner's decision.
+
+One more case changed on purpose: when an install's own base folder is a machine folder, its scratch folder is a machine scratch folder too, and is now offer-only. Only machine folders named `m` plus digits are recognised.
 
 Transfers are left alone. A received file's folder is its final place, nothing records that it was read, and the state is kept in memory only, so the code cannot prove a transfer is settled.

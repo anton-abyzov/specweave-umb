@@ -54,3 +54,7 @@ The owner stopped further realism work. Kept: the eight game commits on branch `
 ## State, December 28, 2026, evening
 
 Branch `look/2091-skin-grip-music` at `761e0e77`. Green through the checks gate: types, `check:grip`, `check:seat`, `check:audio` (29), `check:units`, `check:render`, `check:films`, and one headless music run for AC-03 (menu, driving, chase and sea each played a track). Red: the `helm` part of `check:people` ("mara: the hollow of the hand is 1.6 cm from the middle of the rim", limit 1.2 cm), where the newer boat seat check and the grip of this increment measure the same hand differently. Review by Gemini 4 Neon: ship, three of four findings repaired. Not closed: verify cannot be green with that part red, and settling it is fitting work the owner stopped.
+
+## State, December 29, 2026
+
+The owner decided the helm conflict: the fitted grip stays, and the `helm` part of `check:people` measures the crease under the fingers (`5fa3f7c7`). The realism lead agreed and takes grip and test together on integration. All eight checks are green on `5fa3f7c7` through the checks gate, review round 2 by Gemini 4 Neon says ship. Branch `look/2091-skin-grip-music` ends at `35690cf` (handoff note). Not verified: the 1920x1080 shots of AC-01 and the frame time of AC-04 after the merge (accepted skips, owner's scope change), and no build was made to show that it holds no track. Known: `tests/grip.check.ts` counts points up to 8 mm off the rim and a straight wheel only. Integration into a release is the realism lead's.

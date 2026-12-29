@@ -25,6 +25,16 @@ Re-run each criterion's original check from 1515 on current main, fix what fails
 ### Open
 - none
 
+## Scope narrowed on December 29, 2026
+
+Anton's direction, relayed by the board coordinator on December 29, 2026: "see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog". The agent working this batch chose the item below under that direction. Anton did not pick it by name.
+
+| Criterion | Decision | Accepted limitation | Still unverified | Where it lives now |
+|---|---|---|---|---|
+| AC-01, the three-system render | accepted as-is | The editor and the fill-in view were rendered headless on macOS only. The code has no native module, and tests resolve backslash and UNC paths. | A render on Windows and on Linux. | nowhere, dropped |
+
+The fixture itself was removed on purpose in PR 1457 (increment 1744). It was put back for one run and not restored to the repository.
+
 ## Tasks
 
 ### T-01 Re-prove the delivered criteria on current main

@@ -1,9 +1,9 @@
 {
-  "ok": false,
+  "ok": true,
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2026-12-28T18:06:08.677Z",
+  "ranAt": "2026-12-29T04:41:17.753Z",
   "increment": "1921-update-readiness-delay",
   "commands": [
     {
@@ -26,15 +26,31 @@
     },
     {
       "cmd": "npm run verify:pr -- --jobs 1 --no-server",
-      "exit": 1,
+      "exit": 0,
       "cwd": "repositories/anton-abyzov/specwithcode",
-      "source": "config testing.ownerCommands"
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568"
+      }
     },
     {
       "cmd": "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards",
-      "exit": 1,
+      "exit": 0,
       "cwd": "repositories/anton-abyzov/specwithcode",
-      "source": "config testing.ownerCommands"
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568"
+      }
     }
   ],
   "acs": {

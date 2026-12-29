@@ -3,7 +3,7 @@
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2026-12-28T23:09:45.377Z",
+  "ranAt": "2026-12-29T04:39:23.804Z",
   "increment": "2059-persi-feature-library",
   "commands": [
     {
@@ -75,9 +75,9 @@
         "kind": "ci-proof",
         "sha": "b02b47c838893e7671f1d6ab59d4fa6a9938ab09",
         "repo": "anton-abyzov/specweave",
-        "url": "https://github.com/anton-abyzov/specweave/actions/runs/52404923603/job/162102395319",
-        "checksPassed": 25,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specweave@b02b47c83889 (25 passing checks): https://github.com/anton-abyzov/specweave/actions/runs/52404923603/job/162102395319"
+        "url": "https://github.com/anton-abyzov/specweave/actions/runs/52447221911/job/162244306833",
+        "checksPassed": 37,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specweave@b02b47c83889 (37 passing checks): https://github.com/anton-abyzov/specweave/actions/runs/52447221911/job/162244306833"
       }
     },
     {

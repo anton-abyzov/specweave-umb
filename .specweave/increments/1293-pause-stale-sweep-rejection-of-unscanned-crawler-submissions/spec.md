@@ -48,6 +48,20 @@ Risk: the RECEIVED count now grows by the crawlers' intake until a scanner runs.
 ### Open
 - O-01 Whether to run the VM submission scanner again, at Workers AI cost. Anton's call.
 
+## Scope narrowed on December 29, 2026
+
+Anton's direction, relayed by the board coordinator on December 29, 2026: "see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog". The agent working this batch chose the item below under that direction. Anton did not pick it by name.
+
+| Criterion | Decision | Accepted limitation | Still unverified | Where it lives now |
+|---|---|---|---|---|
+| AC-05 | accepted as-is | The hour before and the hour after the November 11 deploy were never compared in a recorded measurement. | The exact count of `Stale: in RECEIVED` rejections in the hour after the deploy. | nowhere, dropped |
+
+The ledger says the measurement "cannot be repeated". That is too strong: nothing deletes state events on a schedule, so a query on `SubmissionStateEvent` in the production database may still count that hour, unless a manual purge of rejected rows removed them. This pass did not read the production database, so the count was not taken.
+
+Read late on December 28, 2026 (EST), not a replacement for the measurement: `wrangler.jsonc` on platform main (`1c320078`) has the switch set to `true`, and the public endpoints `/submissions/stats` and `/queue/health` on verified-skill.com show RECEIVED at 2,214,973 (806,648 on November 11), and the oldest active row was last updated on October 30. That fits a paused sweep. It does not prove a zero count.
+
+O-01 stays open for Anton and is not part of closing this increment.
+
 ## Tasks
 
 ### T-01 Pause switch in the stale sweep, on in production

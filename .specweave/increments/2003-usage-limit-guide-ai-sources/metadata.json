@@ -1,12 +1,19 @@
 {
   "id": "2003-usage-limit-guide-ai-sources",
   "uuid": "a3fb9bca-cfbd-42d4-a650-749bfc31f8f8",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-23T19:35:58.224Z",
-  "updated": "2026-12-23T19:45:36.047Z",
-  "lastActivity": "2026-12-23T19:45:36.047Z",
+  "updated": "2026-12-29T05:06:36.629Z",
+  "lastActivity": "2026-12-29T05:06:36.629Z",
   "title": "Usage-limit guide and AI traffic sources on persi.dev",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/persi-site",
+    "repositories/anton-abyzov/specweave"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T05:06:36.625Z",
+  "approvedAt": "2026-12-29T05:06:36.629Z"
 }

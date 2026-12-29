@@ -45,3 +45,13 @@ Shipped in https://github.com/anton-abyzov/persi/pull/1775, merged as `8f4f1a039
 
 ### T-05 Compare historical receipts and report what cannot be attributed
 - AC: AC-05 | Files: [.specweave/increments/1921-update-readiness-delay/reports/install-delay.md, .specweave/increments/1921-update-readiness-delay/reports/natural-recovery.md] | Test: python3 scripts/studio-fleet/test-update-apply.py
+
+## Known limits at close (December 29, 2026)
+
+The closing review (`reports/closing-findings.md`) says ship with one medium and four low findings. They stay open in the code:
+
+- AC-04, medium: if a restarted service leaves an empty or malformed state file, the update still fails, but the receipt shows the raw parse error without the attempt count, and the snapshot is not retried (`scripts/studio-fleet/update.py:1112`). The list of caught errors there is older than this increment.
+- A verified receipt does not show the snapshot attempt count (`update.py:1171`).
+- Three cases have no committed test: the startup-timeout message (AC-04), an overdue service-only update (AC-03) and the definition-row guard (AC-02). The reviewer checked each in the code. The first two also passed an uncommitted check on m4.
+- AC-05: `reports/install-delay.md` is on m4 and not in this repository. The closing review could not read it or `reports/natural-recovery.md`. The evidence for AC-05 is the ledger entry of T-05.
+- The installation duration on a real machine after the fix is not measured.

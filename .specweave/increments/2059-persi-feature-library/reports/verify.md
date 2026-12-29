@@ -1,11 +1,11 @@
 # Verify — 2059-persi-feature-library
 
-PASS · 2026-12-28T23:09:45.377Z · commands from config testing.commands
+PASS · 2026-12-29T04:39:23.804Z · commands from config testing.commands
 
 ## Commands
 
 - Working directory: . (config testing.commands)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (3s)
+### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (2s)
 
 ```
 test_absent_and_idempotent (__main__.SafetyTests.test_absent_and_idempotent) ... ok
@@ -23,7 +23,7 @@ test_unpushed_commit_preserved (__main__.SafetyTests.test_unpushed_commit_preser
 test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests.test_unsafe_paths_urls_and_symlinks) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 2.540s
+Ran 13 tests in 2.310s
 
 OK
 ```
@@ -34,7 +34,7 @@ OK
 ```
 ..............................................
 ----------------------------------------------------------------------
-Ran 46 tests in 0.176s
+Ran 46 tests in 0.172s
 
 OK
 ```
@@ -45,7 +45,7 @@ OK
 ```
 .................
 ----------------------------------------------------------------------
-Ran 17 tests in 0.038s
+Ran 17 tests in 0.037s
 
 OK
 recorded
@@ -76,7 +76,7 @@ Verified by green GitHub CI on anton-abyzov/persi-site@b4826650cdac (1 passing c
 ### `npm run test:unit:fast` → exit 0 (0s)
 
 ```
-Verified by green GitHub CI on anton-abyzov/specweave@b02b47c83889 (25 passing checks): https://github.com/anton-abyzov/specweave/actions/runs/52404923603/job/162102395319
+Verified by green GitHub CI on anton-abyzov/specweave@b02b47c83889 (37 passing checks): https://github.com/anton-abyzov/specweave/actions/runs/52447221911/job/162244306833
 ```
 
 - Working directory: repositories/anton-abyzov/specwithcode (config testing.ownerCommands)
