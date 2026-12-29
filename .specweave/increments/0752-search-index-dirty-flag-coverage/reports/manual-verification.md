@@ -49,6 +49,8 @@ Anton approved blocking one throwaway test skill. The block was not sent.
 - State at about 05:21 UTC: `CERTIFIED`, `isDeprecated: false`, and returned by `vskill find hello-skill`.
 - Admin check at 05:21:56 UTC: the read-only `GET /api/v1/admin/repo-block?repoUrl=https://github.com/anton-abyzov/greet-anton-test` answered 401 "Missing or invalid Authorization header" in M5's Chrome, and `/admin` showed the sign-in form. A new sign-in was outside the approval, so the agent stopped.
 
+Checked again at 05:45 UTC: the site's silent session renewal also answered 401 in the paired Chrome profile. Another M5 profile may hold the admin session. The reviewed request and checks are in `2026-12-29-admin-loading-and-prepared-block.md`.
+
 ### Route, once signed in
 
 `POST /api/v1/admin/repo-block` with `{"repoUrl":"https://github.com/anton-abyzov/greet-anton-test","threatType":"other","severity":"medium","reason":"0752 T-010 live check","notify":false}`. Run the read-only `GET` first and confirm it lists one skill. `anton-abyzov` is a trusted owner, so the block does not taint Anton's other skills.
