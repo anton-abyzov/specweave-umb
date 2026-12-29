@@ -1,0 +1,9 @@
+clean: exit 0; failed: none 
+never plays the computer's audio: exit 1; failed: playsTheComputersAudioAtTheChosenSpeed 
+ignores the chosen speed when playing: exit 1; failed: playsTheComputersAudioAtTheChosenSpeed 
+waits 60 s: exit 1; failed: fallsBackOnceAfterSixSecondsAndIgnoresALateAnswer 
+no fallback at the deadline: exit 1; failed: fallsBackOnceAfterSixSecondsAndIgnoresALateAnswer 
+settles more than once: exit 1; failed: fallsBackOnceAfterSixSecondsAndIgnoresALateAnswer, staysSilentWhenMutedMeanwhile 
+no fallback after a broken player: exit 1; failed: fallsBackOnceWhenTheAudioCannotBePlayed 
+ignores mute: exit 1; failed: staysSilentWhenMutedMeanwhile 
+ignores the chosen speed when speaking: exit 1; failed: fallsBackOnceAfterSixSecondsAndIgnoresALateAnswer, fallsBackOnceWhenTheAudioCannotBePlayed 

@@ -68,5 +68,7 @@ The 368 errors without an identified lint owner include 242 without an exact tas
 ### T-09 Reconcile the remaining Model Tracks auto-review hint with the owner of PR #568
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ModelTracksSettings.tsx | Test: node node_modules/vite-plus/bin/vp lint --report-unused-disable-directives --threads 2 apps/web/src/components/settings/ModelTracksSettings.tsx
 
+Fixed on December 29, 2026 by anton-abyzov/persi#2204 (merge `e11015a8f`), because 1709 keeps lint on its own files: `ModelTracksSettings.tsx` now lints with 0 errors. #568 is still open and must keep that version when it is rebased. The ledger still shows T-09 as blocked; its owner can close it with this evidence.
+
 ### T-10 Clear the remaining web lint errors
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web | Test: node node_modules/vite-plus/bin/vp lint --report-unused-disable-directives --threads 2 apps/web --format=json
