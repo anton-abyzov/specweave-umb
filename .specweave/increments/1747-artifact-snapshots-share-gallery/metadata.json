@@ -1,15 +1,18 @@
 {
   "id": "1747-artifact-snapshots-share-gallery",
   "uuid": "43a39426-daa6-4ec9-8d01-6b1ad9e1989d",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T19:43:37.669Z",
-  "updated": "2026-12-12T16:45:04.508Z",
-  "lastActivity": "2026-12-12T16:45:04.508Z",
+  "updated": "2026-12-29T04:49:00.009Z",
+  "lastActivity": "2026-12-29T04:49:00.009Z",
   "title": "Artifact snapshots: hardened viewer, share links, Make your own and a gallery",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "pausedReason": "On hold: replaced by the completed increment 1930, whose D-06 supersedes T-03, T-05, T-06 and T-07 and which carries AC-07 and the guarded fetch. T-03 and T-04 are recorded done but their code was never merged. Not closed, because AC-01 and AC-03 to AC-06 are security requirements that cannot be marked met or skipped here. Open choice: retire it as superseded by 1930, and whether a gallery page is still wanted.",
+  "pausedAt": "2026-12-29T04:49:00.009Z"
 }
