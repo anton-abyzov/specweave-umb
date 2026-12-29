@@ -1,13 +1,19 @@
 {
   "id": "2110-host-images-load-reliably",
   "uuid": "d115edb5-fd85-4e01-b385-fb3eea734a4c",
-  "status": "planned",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-29T13:55:05.855Z",
-  "updated": "2026-12-29T13:55:05.856Z",
-  "lastActivity": "2026-12-29T13:55:05.856Z",
+  "updated": "2026-12-29T16:23:22.957Z",
+  "lastActivity": "2026-12-29T16:23:22.957Z",
   "title": "Referenced images and artifact thumbnails load from the host",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T16:23:22.949Z",
+  "approvedAt": "2026-12-29T16:23:22.957Z"
 }
