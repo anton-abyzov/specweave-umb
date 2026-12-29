@@ -8,5 +8,6 @@
   "updated": "2026-12-29T13:55:05.856Z",
   "lastActivity": "2026-12-29T13:55:05.856Z",
   "title": "Referenced images and artifact thumbnails load from the host",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
