@@ -33,6 +33,22 @@ Out: `.repos/` reference trees, the other repositories of the umbrella (specweav
 - [ ] AC-10: a full `Checks` dispatch on each purge branch is green before its merge, and one on `main` after the last merge; typecheck gate and `knip:check` pass.
 - [ ] AC-11: `reports/final-report.md` gives before and after counts, wall time and flake rate per package, the PR list, restored guards and tests added.
 
+## State on December 29, 2026
+
+| Criterion | State | Evidence |
+|---|---|---|
+| AC-01 | Built | `reports/baseline.md` |
+| AC-02 | Built | `reports/rubric.md` |
+| AC-03 | Built | `reports/ledger/` |
+| AC-04 | Built | `scripts/studio-verify/test-audit/` in the app |
+| AC-05 | Built late | All 590 high-consequence cuts that had only been sampled are now read one by one. 21 were wrong and are restored in PR 2238. The criterion asked for this before the merges. `reports/over-cut-review-2026-12-29.md` |
+| AC-06 | Partly | Three more unreliable tests are fixed in PR 2235. One of them had found a real iPhone sign-in bug, also fixed there. Four suites remain and moved to 2111. |
+| AC-07 | Partly | Every folder and verifier has a documented command. All pass except `hands-welcome`, moved to 2111. |
+| AC-08, AC-09, AC-11 | Built | `reports/final-report.md` |
+| AC-10 | Failed | Twelve branches merged without a green full run on the final commit first. Eight had one afterwards, four have none on record. `knip:check` fails on `main`, moved to 2111. |
+
+Nothing here is accepted or skipped. The twelve missing runs cannot be made up. The increment can close when a person accepts that miss, because the evidence shows a failure and not a gap in proof.
+
 ## Approach
 
 1. Baseline (T-01) and tooling with a pilot on `packages/shared` (T-02) come first; the pilot proves inventory, ledger, apply, typecheck and `knip:check` end to end before lanes fan out.
