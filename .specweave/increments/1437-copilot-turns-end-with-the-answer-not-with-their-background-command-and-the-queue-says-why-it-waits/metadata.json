@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-20T18:44:03.024Z",
-  "updated": "2026-12-04T17:12:22.336Z",
-  "lastActivity": "2026-12-04T17:12:22.336Z",
+  "updated": "2026-12-29T21:26:10.890Z",
+  "lastActivity": "2026-12-29T21:26:10.890Z",
   "title": "Copilot turns end with the answer, not with their background command, and the queue says why it waits",
   "project": "specweave-umb",
   "repositories": [
