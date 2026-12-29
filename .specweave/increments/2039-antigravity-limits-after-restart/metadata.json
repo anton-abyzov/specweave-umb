@@ -1,12 +1,15 @@
 {
   "id": "2039-antigravity-limits-after-restart",
   "uuid": "32b93cb4-8e58-402f-970d-77cb6d2405a8",
-  "status": "planned",
+  "status": "active",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-25T14:42:07.506Z",
-  "updated": "2026-12-25T14:42:07.506Z",
-  "lastActivity": "2026-12-25T14:42:07.506Z",
+  "updated": "2026-12-29T04:57:41.218Z",
+  "lastActivity": "2026-12-29T04:57:41.218Z",
   "title": "Antigravity limits survive a restart",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
