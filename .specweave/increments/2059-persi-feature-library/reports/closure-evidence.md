@@ -42,7 +42,7 @@ Captured from the live page `https://persi.dev/docs/shared-desktop/` after the d
 | [ac-07/shared-desktop-390-light.png](ac-07/shared-desktop-390-light.png) | 390 x 2200 | `c663128d659798efe52f6137206bf17231c48ab2f45b09388d3e456d911f9180` |
 | [ac-07/shared-desktop-390-dark.png](ac-07/shared-desktop-390-dark.png) | 390 x 2200 | `9b5c8f455cbe4a00977a9db17e589274da5d2a4129e7ec05ae084876f2f83cdb` |
 
-The four files above show the top 2200 px. Four more show the whole page down to the footer: `ac-07/shared-desktop-1440-light-full.png`, `ac-07/shared-desktop-1440-dark-full.png` (1440 x 9000), `ac-07/shared-desktop-390-light-full.png` and `ac-07/shared-desktop-390-dark-full.png` (390 x 15000).
+The four files above show the top 2200 px. The [light](ac-07/shared-desktop-1440-light-full.png) and [dark](ac-07/shared-desktop-1440-dark-full.png) desktop captures (1440 × 9000) show all eight guide images and stop in the troubleshooting table. Only the [light](ac-07/shared-desktop-390-light-full.png) and [dark](ac-07/shared-desktop-390-dark-full.png) mobile captures (390 × 15000) reach the footer.
 
 - Alt text: the page has 12 images. The 8 guide pictures each have alt text. The other 4 are the header and footer wordmarks, decorative, with an empty `alt`.
 - Links: every internal link on the page answered 200. Site CI also ran `check-links.mjs` on the built site.
@@ -52,7 +52,7 @@ The four files above show the top 2200 px. Four more show the whole page down to
 
 The December 26 originals were unavailable to the first closure reviewer. The ledger alone could not establish their contents. See [the subsequent recovery](#december-29-recovery) for the new checks.
 
-## Closure review, December 28
+## Closure review, December 28 (superseded after recovery)
 
 Gemini 4 Neon on Antigravity reviewed umbrella `b6144ac546b31aafa1084eb672a65517910c9368`. Verdict: **do not close**. It confirmed the merge commit, the equal trees, the three CI runs, the deployment id on the live page, the new text, the alt-text count and the links.
 
@@ -61,7 +61,7 @@ Gemini 4 Neon on Antigravity reviewed umbrella `b6144ac546b31aafa1084eb672a65517
 | High. The files behind AC-01, AC-02, AC-03 (13 exceptions), AC-04, the capture rig of AC-05, AC-06 and AC-08 were absent. The ledger checks for AC-04 (`test -s`) and AC-06 (`ffprobe`) do not prove what those criteria ask. | **Open.** Recover and inspect the original evidence before another closure review. No waiver. |
 | High. The six December 26 reviews are missing. Their last verdict covered app `625c350656ed` only. | **Partly settled.** Anton accepted Gemini 4 Neon for AC-08 on December 28, as recorded in the [ledger](../ledger.jsonl). The two December 28 reports are linked below. The earlier findings and their resolution still need verification. |
 | Medium. The verify time and revision in this file did not match `verify.json`. | Fixed above. |
-| Medium. The captures stopped at 2200 px. | Fixed: four full-page captures added. |
+| Medium. The captures stopped at 2200 px. | Four longer captures added. The desktop captures stop before the footer. |
 | Low. Stale `metadata.json` and pull request text. | Fixed in the same commit and in #584. |
 
 ## Recovered review reports
@@ -90,7 +90,7 @@ The sender's source manifest digest was `96c618f0555d09d78fe84bb34b80cbb2af67025
 | AC-01 | The original feature check resolved file and line references for all 521 entries at app `9e64e7a8b8125501d710cec6905b686fe9983bf1`. It checked settings, routes, CLI and changelog coverage, with 72 exclusions. Documentation status totals were 118 correct, 265 outdated, 128 missing and 10 internal. |
 | AC-02 | The original page check passed the exact 170 app, 14 public and 22 tutorial identifiers with no duplicates. All 206 had audience and verdict. |
 | AC-03 | A second check rejected 48 candidate issues (`check.holds=false`). Of the other 608, 595 were applied in [app #2093](https://github.com/anton-abyzov/persi/pull/2093) and [SpecWeave #2411](https://github.com/anton-abyzov/specweave/pull/2411). The 13 exceptions match the reasons in `open-corrections.md`. Five Add a machine steps need a new recording. Join a Mac (5) and Personal and connections (2) were slated for retirement. One HTML renders picture was deferred to rollout. The original link check found pages for 400 features. Round 6 checked the index against all 57 original guides. At the deployed app source, the library checker resolved 415 guide links. |
-| AC-04 | The recommendation chooses persi.dev/docs, a page-first tutorial and short clips for discovery. It compares GitHub and spec-weave.com, cites search and channel data, and retains the old search entry if the first 20 pages attract fewer than 50 clicks in 60 days. I reproduced median views of 87 for 52 readable Shorts and 5 for 13 regular uploads. The channel recommendation rests on that discovery advantage. Reconsider the mix if regular videos catch up or clips fail to send readers to the tutorials. This last test clarifies the rationale, not a new publishing authorization. |
+| AC-04 | The recommendation chooses persi.dev/docs, a page-first tutorial and short clips for discovery. It compares GitHub and spec-weave.com, cites search and channel data, and retains the old search entry if the first 20 pages attract fewer than 50 clicks in 60 days. I reproduced median views of 87 for 52 readable Shorts and 5 for 13 regular uploads. The original recommendation gave a reversal condition only for the public home. This closure record adds a channel condition. Reconsider the mix if regular videos catch up or clips fail to send readers to the tutorials. The original file is unchanged. |
 | AC-05 | The original rig passed its headless self-test using installed Playwright and Chrome. It captured a clean 2x image and rejected all six private-text fixtures. The sample has eight illustrated steps and limits. Lines 74–96 explain local Linux administrator approval. The capture notes identify the isolated Mac and browser, Persi 1.3.37 and a local bridge. No new device or Linux session was used. |
 | AC-06 | `ffprobe` showed 1920 × 1080, 77.93 seconds, 2,338 frames and 1080 × 1920, 24.70 seconds, 741 frames. I inspected the script, capture list, frame review and contact sheet for both drafts. The tutorial has onscreen captions and the Short uses headlines. The permission sequence includes the code step, control and unlock explanation. The capture list identifies the real screens. No raw pairing-code capture was requested. Neither draft was published. |
 | AC-07 | The December 26 review checked the gated build and both widths and themes. The December 28 captures above cover the accepted public page. Four image checksums and four full-page dimensions were rechecked. |
@@ -125,4 +125,8 @@ The six reports are identified by ordinal and digest in the manifest. Their orde
 | R5 cache duration | R6 verified default wording. |
 | R5 tutorial consent | R6 checked the revised unlock explanation. The sheet shows the checked box and the instruction to clear it for control only. |
 
-The original evidence is now available for a fresh closure decision. The December 28 **do not close** verdict is retained above. No missing evidence has been waived.
+## Closure review after recovery
+
+Gemini 4 Neon independently reviewed `1c0a447a9a4b277aed84a3d94069d4ae5c9d6520` against the three repository revisions in [the verification record](verify.json) and the 119 private originals. Verdict **ship**, with no critical or high findings. The review supersedes the December 28 closure verdict. No evidence was waived.
+
+The medium finding concerned the missing channel reversal condition, now identified as a supplement under AC-04. The desktop screenshot description above addresses one low finding. The other low finding concerns the generated SpecWeave proof URL. It opens a release workflow on the right revision. The [unit job](https://github.com/anton-abyzov/specweave/actions/runs/52322497986/job/161820534282) passed on the same `b02b47c838893e7671f1d6ab59d4fa6a9938ab09` revision. The generated proof is unchanged.
