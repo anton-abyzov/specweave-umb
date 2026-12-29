@@ -13,9 +13,9 @@ In: the cases above. Out: hub hosts on an older version that send only a count, 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A machine reading whose time cannot be read never hides another reading of the same account whose time can be read, for the balance and for the hub used to redeem
-- [ ] AC-02: A hub reading with a reset balance but no usage windows still updates the balance
-- [ ] AC-03: With two hubs on one account, the newest reading that lists its resets is used when the newest one sends only a count above zero
+- [x] AC-01: A machine reading whose time cannot be read never hides another reading of the same account whose time can be read, for the balance and for the hub used to redeem
+- [x] AC-02: A hub reading with a reset balance but no usage windows still updates the balance
+- [x] AC-03: With two hubs on one account, the newest reading that lists its resets is used when the newest one sends only a count above zero
 
 ## Approach
 
