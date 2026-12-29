@@ -1,7 +1,7 @@
 ---
 title: Baseline disk footprint of Persi on M5
 date: December 28, 2026
-increment: 2100-faster-install-smaller-footprint
+increment: 2102-faster-install-smaller-footprint
 method: read-only (du, stat, git with GIT_OPTIONAL_LOCKS=0, persi db query); nothing deleted, moved or changed
 ---
 
