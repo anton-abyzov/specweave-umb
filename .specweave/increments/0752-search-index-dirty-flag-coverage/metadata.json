@@ -4,7 +4,7 @@
   "type": "bug",
   "priority": "P2",
   "created": "2026-04-26T06:55:44.840Z",
-  "lastActivity": "2026-12-29T05:25:41.187Z",
+  "lastActivity": "2026-12-29T08:46:00.337Z",
   "testMode": "TDD",
   "coverageTarget": 90,
   "feature_id": null,
@@ -68,7 +68,7 @@
       "changesCount": 0
     }
   ],
-  "updated": "2026-12-29T05:25:41.187Z",
+  "updated": "2026-12-29T08:46:00.337Z",
   "pausedReason": "Needs a signed-in platform admin for the live block check (T-010). Also open: a live test-skill submit, 347 type errors (AC-US8-02), two untested BLOCKED paths (AC-US3-05), the missing debug log (AC-US1-04) and a looser canary (AC-US7-01, AC-US7-02).",
   "pausedAt": "2026-12-01T18:15:35.459Z"
 }
