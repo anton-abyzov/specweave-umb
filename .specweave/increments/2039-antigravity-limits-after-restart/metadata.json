@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-25T14:42:07.506Z",
-  "updated": "2026-12-29T04:57:41.218Z",
-  "lastActivity": "2026-12-29T04:57:41.218Z",
+  "updated": "2026-12-29T05:04:18.811Z",
+  "lastActivity": "2026-12-29T05:04:18.811Z",
   "title": "Antigravity limits survive a restart",
   "project": "specweave-umb",
   "repositories": [
