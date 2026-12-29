@@ -1,0 +1,25 @@
+# AnyModel.dev local preview
+
+The [comparison app](../../../../apps/anymodel-dev/README.md) is separate from the live website. It gives a visitor a prompt they can run, two replies they can grade, and a project brief they can copy. The original repository, npm warning, Vercel redirect and API retirement remain in place.
+
+## Reproduce
+
+Use Node 22.20. From the umbrella, run `npm --prefix apps/anymodel-dev ci` and `npm --prefix apps/anymodel-dev run dev`. Open [the local site](http://127.0.0.1:8791/). The checked-in configuration has no production binding. The guest comparison, recorded examples, calculator and device history work without a login.
+
+## Evidence on December 29, 2026
+
+The clean verification copy at `3d7fb2fb5ac7fc27df3ee6d05611ef7c5428ec46` passed 8 unit, 7 Worker integration and 15 headless browser tests. The additional accessibility pass exercised 18 states at 320, 390, 768 and 1440 CSS pixels. No automated axe violations, page errors or measured overflow remained. A keyboard-only test covered a long answer and saving. The dependency audit reported no known vulnerabilities. The Wrangler dry run packaged 41 static files and a 17.39 KiB compressed Worker without uploading anything.
+
+| Scope | What ran | Limits |
+|---|---|---|
+| AC-01 | Public offer and price calculations, sitemap, third-party link sample, infrastructure inventory and previous attribution evidence | The [strategy](strategy.md) separates observations from hypothetical economics. The full source list and captures stay in the project report. |
+| AC-02 | Three pinned models each ran four prompts. Two of twelve replies passed every strict check. A fresh two-model UI run also went from download consent to exported JSON. | The optional real-device run used the same inference implementation as the tested head. It took about 4.5 minutes cold on this connection. These small examples cannot rank general model quality. |
+| AC-03 | Direct requests, price filters, key format, explicit consent, no cookie or proxy, cancellation, partial results, billing errors, redaction and no automatic retries | The browser used intercepted replies. A public OPTIONS request returned HTTP 204. No credential or paid inference was used. |
+| AC-04 | Random order, tie, neither, pick, note, repeat, local save and delete, exported results and copied brief | Both local models gave a full sentence when asked for the city name alone. The recorded preference preserved that failure. |
+| AC-05 | A disposable signing key exercised the production OpenID code with a simulated upstream response. Local D1 enforced state, nonce, session expiry, identity isolation, concurrent save limits, logout across tabs and deletion. | Public Google discovery matched the configured endpoints. No live client registration, Google grant or remote database change occurred. |
+| AC-06 | Ten canonical pages, no indexing on previews or private endpoints, static benchmark citations, calculator arithmetic and a local legacy bench redirect | Real Persi client measurements were caught before transmission, including the Mac click. No download or installation is claimed. |
+| AC-07 | Responsive layouts, keyboard access, pricing, processing notices, brand and account controls | Chromium on one machine with simulated viewports. Automated checks cannot certify accessibility on every device. |
+
+## Activation
+
+Use a company-approved Google web client and a dedicated database if the owner approves. Verify the actual callback on an approved preview. Confirm platform limits, account deletion, protected routes and the web redirect rollback before moving traffic. Keep the old API on HTTP 410. No live DNS, route, OAuth consent, billing or paid service change is part of this preview.
