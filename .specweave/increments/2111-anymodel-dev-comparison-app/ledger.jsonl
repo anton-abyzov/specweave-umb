@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"codex@anymodel-m4","at":"2026-12-29T14:06:36.467Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@anymodel-m4","at":"2026-12-29T14:06:36.470Z","note":"session 01a2c21c-2016-7c53-8232-43a56f186dd0"}
 {"t":"T-01","e":"claim","by":"codex@anymodel-m4","at":"2026-12-29T14:06:36.472Z","line":"Checking public offers and the parked domain"}
+{"t":"T-01","e":"done","by":"codex@anymodel-m4","at":"2026-12-29T14:16:48.952Z","evidence":"test -s .specweave/increments/2111-anymodel-dev-comparison-app/reports/strategy.md && test -s /Users/antonabyzov/.specwithcode/m4/evidence/anymodel-dev/research/observations.json → exit 0\nlog: .specweave/increments/2111-anymodel-dev-comparison-app/reports/task-T-01.txt\nHEAD 5acb08b769","line":"Audited the gateway, referral evidence and existing services"}
