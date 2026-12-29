@@ -1,41 +1,46 @@
-<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=claude depth=standard repo=repositories/anton-abyzov/specwithcode base=3bd054013578ab048dd0f4e3812f06c57d3377c7 head=2382deef7c8045464db26c15b3af201761aa411d at=2026-12-29T08:35:08.304Z -->
-# Review: 2102 PR #2225 fix the update timing workflow
-Verdict: ship · risk: low · 8 files · 2 findings (0 critical, 0 high, 0 medium, 2 low)
-Reviewer context: new session (Gemini 4 Neon on Antigravity reviewing PR #2225 by Claude Fable 5.2)
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=claude depth=standard repo=repositories/anton-abyzov/specwithcode base=ae5ad315cd32e4ae33ed60b23073824544b14aae head=ae5ad315cd32e4ae33ed60b23073824544b14aae at=2026-12-29T09:04:27.553Z -->
+# Review: 2102 Closing review of evidence, spec and ledger
+Verdict: ship · risk: low · 5 files · 3 findings (0 critical, 0 high, 0 medium, 3 low)
+Reviewer context: new session (Gemini 4 Neon on Antigravity reviewing increment 2102 closing evidence by Claude Fable 5.2)
 
-Reviewed commit: `2382deef7c8045464db26c15b3af201761aa411d` on branch `2102-fix-update-timing` (`https://github.com/anton-abyzov/persi/pull/2225`, base `84dff15b6a056a7c84c7a7ec53cf9033fc8a1b02`).
-
-Increment: `2102-faster-install-smaller-footprint` (AC-05, AC-08; follow-ups from PR #2202 review).
-
-CI on PR #2225 at `2382deef7c8045464db26c15b3af201761aa411d`: 19 passed, 0 failed, 14 path-filtered checks skipped (including `PR Gate`, `PR Gate (release)`, `PR Gate (typecheck)`, `Security / Workflow security (zizmor)`, `Desktop Windows and Linux`, and `Scripts (macos-15)`). Manual dispatch run `https://github.com/anton-abyzov/persi/actions/runs/52476522500` on this branch succeeded for release `1.3.51` across all three active jobs: NSIS x64 (`9.8 s` on disk, `17.3 s` up, `49.8` of `166.9 MB` fetched), AppImage x64 (`2.3 s` on disk, `5.5 s` up, `38.7` of `184.3 MB` fetched, logging `the old window never answered the install request`), and `.deb` arm64 (`16.6 s` on disk, `20.8 s` up).
-
-## Focus Checks Verified
-
-1. **Release workflow safety (`.github/workflows/release-windows-linux.yml:954-959,1325-1332`, `.github/workflows/update-timing.yml:17-65`)**:
-   - **Cannot fail, delay or block a release**: The `gh workflow run update-timing.yml` call sits at the very end of the final step of `publish` (line 1332), after all uploads, feeds, checksums, attestations, and release-note edits finish, and after `gh workflow run release-train.yml`. The step has `continue-on-error: true` (line 1328), so any error leaves `publish`'s job result as `success` (`mac-sums-signature` still runs, and `retry` does not trigger). `gh workflow run` is a single fire-and-forget dispatch POST and does not wait for the dispatched workflow.
-   - **Permissions**: `publish` already holds `actions: write` (line 959, used for `release-train.yml`). `update-timing.yml` now declares only `contents: read` (line 31), which covers sparse checkout, `gh release view/list/download` against the public release (including published prereleases before `release-train.yml` promotes them), and `actions/upload-artifact`.
-   - **Never a required job**: `update-timing.yml` triggers exclusively on `workflow_dispatch` (no `pull_request`, `push`, `schedule`, `workflow_call`, or `workflow_run`), keeps `continue-on-error: true` on all four measurement jobs, and has no downstream waiter.
-
-2. **macOS differential base integrity (`apps/desktop/src/updates/macDifferentialBase.ts:124-184,290-293`, `apps/desktop/src/updates/DesktopUpdates.ts:901,1173,2025`)**:
-   - **Cannot install wrong bytes and preserves full-download fallback**: `applyKeepingWaiting` runs `prepareBase(false)`, keeping an unmapped `update.zip` only when `baseVersion` matches `runningVersion` or a present `pending/` download (`readPendingAppDownload` checks both `update-info.json` and the zip file on disk). Verified against `electron-updater@6.8.9` (`DownloadedUpdateHelper.js:88-131`, `MacUpdater.js:87-120`): across restarts `getValidCachedUpdateFile` verifies the `pending/` file's SHA-512 before reusing it, and if a real download runs against a wrong or corrupt `update.zip`, `MacUpdater.differentialDownloadInstaller` fails SHA-512 verification and falls back to `httpExecutor.download` (full download, also SHA-512 verified). Normal new-version downloads (`DesktopUpdates.ts:901`) still call `differentialDownloads.apply` (`beforeDownload: true`), dropping an unmapped waiting base before fetching a newer release.
-
-3. **Bounded waits cannot report a passing number for an update that did not happen (`scripts/release/update-timing-proof.mjs:179-207,440-460`)**:
-   - `until` (lines 179-198) races each `read()` against `sleep(deadline - Date.now() + everyMs)`, throwing on a wedged read and failing with `Timed out after ...` once past the deadline (verified in Node 22 that `Promise.race` absorbs late rejection of the losing `sleep` promise without triggering `unhandledRejection`). `evaluate` (lines 202-204) bounds the CDP `/json` fetch with `AbortSignal.timeout(10_000)`.
-   - `run()` (lines 440-459) requires both `onDiskAt !== null` (NSIS registry `DisplayVersion === candidateVersion` or AppImage new file/inode with exact `candidateFile.size`) and `upAt !== null` (a `main window created` trace event strictly after `installStarted`, checked only once `onDiskAt !== null`) before reaching the 5 s cap on `answered` (line 457). Unconditionally after line 458, `platform.verify()` (line 459) checks NSIS `ProductVersion` or AppImage `sha512` against the candidate before writing `timing.json` or calling `reportTiming()`.
-
-4. **Inlined-package scan (`scripts/build-desktop-artifact.ts:4574-4582`)**:
-   - Always reads `${chunkPath}.map` whenever present and unions `inlined`, `inlinedPackages`, and `regionCount` with the chunk text scan, closing the PR #2202 finding where a string literal matching the module-comment regex could blind source-map scanning.
+Reviewed commit: `ae5ad315cd32e4ae33ed60b23073824544b14aae` in `repositories/anton-abyzov/specwithcode` (detached at `origin/main`, containing all five merged PRs of increment 2102: #2200 `191ad1c426`, #2202 `cc542f18ff`, #2201 `cdb005990b`, #2210 `dbc9085705`, #2225 `593a505159`). Verification passed at December 29, 2026 09:00:10 UTC (`reports/verify.md`).
 
 ## Findings
 
-### [low] apps/desktop/src/updates/DesktopUpdates.ts:1040 gate-open restage still uses `differentialDownloads.apply` and drops an unmapped waiting base
-`makeAppActivationControl` is wired with `downloadUpdate: differentialDownloads.apply.pipe(Effect.andThen(electronUpdater.downloadUpdate))` (`DesktopUpdates.ts:1040-1042`). Inside `apps/desktop/src/updates/appActivationControl.ts`, `deps.downloadUpdate` is invoked only from `restageDownloadedUpdate` (`line 128`) when `state.status === "downloaded"` (`line 120`) to restage the waiting cached download for Squirrel.Mac once the app swap gate opens. Because this path still calls `differentialDownloads.apply` (`beforeDownload: true`) rather than `differentialDownloads.applyKeepingWaiting` (`beforeDownload: false`), a macOS update that arrived via a full download while the swap gate was closed still has its hard-linked `update.zip` deleted by `prepareMacDifferentialBase` (`macDifferentialBase.ts:166-175`) and copied back (~195 MB) by `MacUpdater.done` (`MacUpdater.js:112`) during gate-open restaging. No wrong bytes, network re-download, or data loss occurs.
+### [low] .specweave/increments/2102-faster-install-smaller-footprint/reports/before-after.md:80 Windows x64 baseline differential percentage cites the macOS zip figure (`32.5 %`) instead of Windows x64 (`33.4 %`)
 
-Fix: change `DesktopUpdates.ts:1040` from `differentialDownloads.apply` to `differentialDownloads.applyKeepingWaiting`.
+Line 80 states `1.3.48 to 1.3.49 changed 32.5 %` for Windows x64. Both `reports/baseline-artifacts-1.3.49.md:335` (`59,737,814 / 178,677,520 = 33.4 %`) and `reports/baseline-install-update-timing.md:31` record `33.4 %` for `Persi-1.3.49-x64.exe`; `32.5 %` is the macOS `Persi-1.3.49-arm64.zip` figure (`baseline-artifacts-1.3.49.md:334`). The v1.3.51 Windows x64 blockmap diff (`49.8 MB`, `29.9 %`) is verified exact (`49,840,903 / 166,938,888 = 29.86 %`), and no spec target depends on this baseline cell.
 
-### [low] .github/workflows/release-windows-linux.yml:1332 `shell: bash` (`-e`) skips dispatching `update-timing.yml` if `release-train.yml` dispatch fails
-Line 1332 runs both dispatches in one `shell: bash` command separated by `;`: `gh workflow run release-train.yml -R "$GITHUB_REPOSITORY" --ref main; gh workflow run update-timing.yml -R "$GITHUB_REPOSITORY" --ref main -f version="$VERSION"`. GitHub Actions executes `shell: bash` with `-eo pipefail`, so if the `release-train.yml` dispatch returns non-zero (for example a transient API 5xx), bash exits before dispatching `update-timing.yml`. The reverse direction is already safe because `release-train.yml` runs first and `continue-on-error: true` prevents any dispatch failure from affecting `publish`.
+Fix: change `32.5 %` to `33.4 %` on line 80.
 
-Fix: preserve independence on the same line, e.g. `s=0; gh workflow run release-train.yml -R "$GITHUB_REPOSITORY" --ref main || s=$?; gh workflow run update-timing.yml -R "$GITHUB_REPOSITORY" --ref main -f version="$VERSION" || s=$?; exit "$s"`.
+### [low] .specweave/increments/2102-faster-install-smaller-footprint/reports/before-after.md:58-59 Linux server tarball baseline unpacked sizes are misstated by 0.1 to 0.2 MB
 
-Nits: `scripts/release/update-timing-proof.mjs:12-14` header comment still describes the removed `--run-id` artifact path; `.github/workflows/update-timing.yml:74,125,171` still names the step `Fetch the previous release` although it now downloads both candidate and previous releases; `scripts/release/update-timing-proof.mjs:187` leaves losing `sleep(...)` timers ref'd until `process.exit()` (harmless while lines 490 and 493 exit explicitly).
+Lines 58 and 59 list `Before MB` as `561.0` for Linux x64 and `561.2` for Linux arm64. In `reports/baseline-artifacts-1.3.49.md:263-264`, Linux x64 unpacked is `561,242,534` bytes (`561.2 MB`) and Linux arm64 unpacked is `561,145,444` bytes (`561.1 MB`). All `After MB` values (`215.1` and `209.7 MB`), exact byte counts (`215,079,961` and `209,700,071`), and percentage reductions (`-61.7 %` and `-62.6 %`) match the actual `v1.3.51` tarballs and exact baseline bytes.
+
+Fix: change `Before MB` on line 58 to `561.2` and on line 59 to `561.1`.
+
+### [low] .specweave/increments/2102-faster-install-smaller-footprint/spec.md:81 open review findings list is stale after PR #2225 merged
+
+Line 81 still says "the three other low findings of the #2202 review are with the packages worker". PR #2225 (`593a505159`, merged December 29, 2026) resolved those three findings (`macDifferentialBase.ts` restage in `stageForInstall`, `build-desktop-artifact.ts` `.map` scan, and `update-timing-proof.mjs` `workflow_run` fetch path), while its own review (`reports/reviews/review-gemini-4-neon-8.md`) recorded two different low findings (`apps/desktop/src/updates/DesktopUpdates.ts:1040` gate-open restage still using `differentialDownloads.apply`, and `.github/workflows/release-windows-linux.yml:1332` `shell: bash` `-e` coupling the two workflow dispatches), and PR #2210 left one low finding (`apps/server/src/homeUsage/scratchRetention.ts:186`). No acceptance criterion is affected.
+
+Fix: update line 81 if `spec.md` is edited before archival.
+
+## Closing Evidence Checked and Verified
+
+1. **Release `v1.3.51` download sizes (`reports/before-after.md:28-44` vs `~/.specwithcode/m4/scratch/2026-12-29-install-footprint-after/artifacts/v1.3.51/` and `reports/baseline-artifacts-1.3.49.md`)**:
+   - Checked all 13 release artifacts with `os.path.getsize` / `ls -l`: every byte count, rounded MB, and percentage change matches exactly (`Persi-1.3.51-arm64.dmg` `198,025,738` / `-8.0 %`, `Persi-1.3.51-arm64.zip` `194,308,985` / `-6.5 %`, `Persi-1.3.51-x64.exe` `166,938,888` / `-6.6 %`, `Persi-1.3.51-arm64.exe` `157,517,464` / `-6.5 %`, `Persi-1.3.51-amd64.deb` `159,760,316` / `-7.5 %`, `Persi-1.3.51-arm64.deb` `151,856,304` / `-7.5 %`, `Persi-1.3.51-x86_64.AppImage` `184,281,741` / `-7.5 %`, `Persi-1.3.51-arm64.AppImage` `182,176,637` / `-6.7 %`, `studio-1.3.51-756e00137c83.tar.gz` `106,989,375` / `-36.5 %`, `studio-1.3.51-linux-x64-756e00137c83.tar.gz` `71,621,151` / `-57.5 %`, `studio-1.3.51-linux-arm64-756e00137c83.tar.gz` `69,431,441` / `-58.8 %`, `studio-1.3.51-win32-x64.zip` `115,827,020` / `-2.0 %`, `studio-1.3.51-win32-arm64.zip` `105,006,178` / `-2.2 %`).
+   - Verified `hdiutil imageinfo` reports `Format: ULFO` (`UDIF read-only compressed (lzfse)`).
+2. **Unpacked sizes, `.map` removal, blockmap diffs and targets (`reports/before-after.md:46-84`)**:
+   - Re-derived unpacked sizes read-only with `bsdtar -tvf` (`Persi-1.3.51-x64.exe` `537,484,210`, `Persi-1.3.51-arm64.exe` `520,226,785`, `deb-amd64` `488,211,627`, `deb-arm64` `485,544,671`, `studio-1.3.51` tarballs `305,611,431` / `215,079,961` / `209,700,071`, Windows zips `328,578,714` / `298,172,520`), `squashfs-sizes.py` (AppImages `484,769,351` / `482,471,763`), and `apparent.py` (`Persi.app` `476,386,994` including 112 bytes of symlink targets, `476,386,882` regular files only; both `476.4 MB`). All 12 `After` byte counts match.
+   - Confirmed 0 `.map` files in all three POSIX server tarballs.
+   - Re-derived blockmap diffs: macOS zip `1.3.50 -> 1.3.51` `69,467,120` bytes (`35.75 %` -> `35.8 %`), Windows x64 `1.3.50 -> 1.3.51` `49,840,903` bytes (`29.86 %` -> `29.9 %`), macOS zip `1.3.49 -> 1.3.50` `63,957,688` bytes (`30.77 %` -> `30.8 %`).
+   - Confirmed targets met/missed table (`before-after.md:67-73`) accurately reports both misses (`476.4 MB` vs `475 MB` target; macOS server tarball `107.0 / 305.6 MB` vs `90 / 260 MB` under D-09) and all met targets.
+3. **Spec honesty and folded ACs (`spec.md:22-34, 67-82`)**:
+   - Checked all 8 folded ACs against "Scope narrowed on December 29, 2026" and `before-after.md`: no ticked criterion hides an unnamed miss, and nothing listed under `before-after.md` "Not measured" (`lines 130-137`) is claimed as verified in `spec.md`.
+   - Confirmed both `spec.md:14,78` and `before-after.md:24` state plainly that the goal of halving the data folder is not met.
+   - Verified `apps/server/src/rebuildableContent.ts:156` (no `lstat` fallback for `DT_UNKNOWN` in `tree()`), `apps/server/src/storageCleanup.ts:525` (`removalsWithoutApparentSize`), and `apps/server/src/serviceUpdate/ServiceUpdatePreparation.ts` (`1,499` lines) match `spec.md:80-81`.
+4. **Ledger and T-15 skip (`ledger.jsonl`, `apps/desktop/src/window/DesktopApplicationMenu.ts:211`, `ProjectCall.ts:76`, `LiveControl.ts:116`)**:
+   - Confirmed `T-01` through `T-14` are `done` and `T-15` is `skipped` with reason `"The legacy helper still runs Live Control and the project call display, so it stays."`
+   - Confirmed on `ae5ad315cd32` that `DesktopApplicationMenu.ts:211` calls `openLiveControl` and `ProjectCall.ts:76` calls `openCallDisplay`, both routed through `LiveControl.ts:116` to `Resources/voice/persi-live-control` (`MAC_LIVE_CONTROL_NAME`).
+
+Nits: `before-after.md:60` reports `-3.9 %` (from rounded MB) vs `-4.0 %` (from exact bytes `-3.959 %`); `before-after.md:71` reports `11.8 MB` smaller (from rounded `178.7 - 166.9`) vs `11.7 MB` (from exact `11,738,632` bytes); `before-after.md:124` lists `105.3 GiB` total next to rounded chart bars summing to `105.4 GiB` (matches `dependency-prune-blockers.md:54-59`); `spec.md:79` omits AppImage from the CI list already given on line 76.

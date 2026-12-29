@@ -15,7 +15,7 @@ That figure is apparent allocation and overcounts. The whole Data volume reports
 
 About 88 % of the bytes (1,488 GiB) sit in `m4/`, `m5/` and `worktrees/`: agent scratch, game lane copies and chat worktrees. The app database is 47.1 GiB on its own.
 
-Scratch and raw outputs: `/Users/anton/.specwithcode/m4/scratch/2026-12-28-install-footprint-baseline/` (`disk/*.txt`, `worktrees-classified.tsv`, `thread-worktrees.jsonl`, `classify_worktrees.py`).
+Scratch and raw outputs: `~/.specwithcode/m4/scratch/2026-12-28-install-footprint-baseline/` (`disk/*.txt`, `worktrees-classified.tsv`, `thread-worktrees.jsonl`, `classify_worktrees.py`).
 
 ## 1. Sizes
 

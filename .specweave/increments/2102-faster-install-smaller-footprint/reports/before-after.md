@@ -55,8 +55,8 @@ After, in bytes: DMG 198025738, zip 194308985, x64 exe 166938888, arm64 exe 1575
 | Linux x64 | AppImage contents | 551.8 | 484.8 | -12.1 % |
 | Linux arm64 | AppImage contents | 543.5 | 482.5 | -11.2 % |
 | macOS | server tarball | 561.0 | 305.6 | -45.5 % |
-| Linux x64 | server tarball | 561.0 | 215.1 | -61.7 % |
-| Linux arm64 | server tarball | 561.2 | 209.7 | -62.6 % |
+| Linux x64 | server tarball | 561.2 | 215.1 | -61.7 % |
+| Linux arm64 | server tarball | 561.1 | 209.7 | -62.6 % |
 | Windows x64 | server zip | 342.1 | 328.6 | -3.9 % |
 | Windows arm64 | server zip | 311.7 | 298.2 | -4.3 % |
 
@@ -77,7 +77,7 @@ Against the targets in the spec:
 | OS | Before | After |
 |---|---|---|
 | macOS | the full zip every time, 207.8 MB | differential download is on from 1.3.51. The first update to 1.3.51 is still the full 194.3 MB zip. Between 1.3.50 and 1.3.51 the blockmaps differ in 69.5 MB (35.8 % of the zip), which is what a differential update of that pair would fetch. Not yet seen in a real update |
-| Windows x64 | differential already on; 1.3.48 to 1.3.49 changed 32.5 % | 1.3.50 to 1.3.51 changed 49.8 MB (29.9 % of the installer) |
+| Windows x64 | differential already on; 1.3.48 to 1.3.49 changed 33.4 % | 1.3.50 to 1.3.51 changed 49.8 MB (29.9 % of the installer) |
 | Linux deb | the full file | the full file, now 159.8 MB instead of 172.8 MB |
 | Linux AppImage | not measured | differential: 38.7 of 184.3 MB fetched (21 %) for 1.3.50 to 1.3.51, in CI |
 
