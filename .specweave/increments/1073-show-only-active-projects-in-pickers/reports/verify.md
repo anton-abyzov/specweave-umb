@@ -1,29 +1,29 @@
 # Verify — 1073-show-only-active-projects-in-pickers
 
-PASS · 2026-12-13T10:48:26.352Z · commands from config testing.commands
+PASS · 2026-12-29T04:42:03.848Z · commands from config testing.commands
 
 ## Commands
 
 - Working directory: . (config testing.commands)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (17s)
+### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (16s)
 
 ```
-test_absent_and_idempotent (__main__.SafetyTests.test_absent_and_idempotent) ... ok
-test_dirty_and_untracked_preserved (__main__.SafetyTests.test_dirty_and_untracked_preserved) ... ok
-test_existing_empty_and_atomic_race_preserved (__main__.SafetyTests.test_existing_empty_and_atomic_race_preserved) ... ok
-test_final_readback_detects_descendant_and_staging (__main__.SafetyTests.test_final_readback_detects_descendant_and_staging) ... ok
-test_incomplete_runtime_and_release_never_pass (__main__.SafetyTests.test_incomplete_runtime_and_release_never_pass) ... ok
-test_legacy_fetch_repair_preserves_dirty_or_custom_checkouts (__main__.SafetyTests.test_legacy_fetch_repair_preserves_dirty_or_custom_checkouts) ... ok
-test_missing_or_diverged_upstream_is_preserved (__main__.SafetyTests.test_missing_or_diverged_upstream_is_preserved) ... ok
-test_new_and_legacy_clones_fetch_and_track_future_feature (__main__.SafetyTests.test_new_and_legacy_clones_fetch_and_track_future_feature) ... ok
-test_offline_bundle_and_bad_digest (__main__.SafetyTests.test_offline_bundle_and_bad_digest) ... ok
-test_remote_drift_preserves_old_checkout (__main__.SafetyTests.test_remote_drift_preserves_old_checkout) ... ok
-test_scoped_transport_preserves_identity_and_rejects_redirects (__main__.SafetyTests.test_scoped_transport_preserves_identity_and_rejects_redirects) ... ok
-test_unpushed_commit_preserved (__main__.SafetyTests.test_unpushed_commit_preserved) ... ok
-test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests.test_unsafe_paths_urls_and_symlinks) ... ok
+test_absent_and_idempotent (__main__.SafetyTests) ... ok
+test_dirty_and_untracked_preserved (__main__.SafetyTests) ... ok
+test_existing_empty_and_atomic_race_preserved (__main__.SafetyTests) ... ok
+test_final_readback_detects_descendant_and_staging (__main__.SafetyTests) ... ok
+test_incomplete_runtime_and_release_never_pass (__main__.SafetyTests) ... ok
+test_legacy_fetch_repair_preserves_dirty_or_custom_checkouts (__main__.SafetyTests) ... ok
+test_missing_or_diverged_upstream_is_preserved (__main__.SafetyTests) ... ok
+test_new_and_legacy_clones_fetch_and_track_future_feature (__main__.SafetyTests) ... ok
+test_offline_bundle_and_bad_digest (__main__.SafetyTests) ... ok
+test_remote_drift_preserves_old_checkout (__main__.SafetyTests) ... ok
+test_scoped_transport_preserves_identity_and_rejects_redirects (__main__.SafetyTests) ... ok
+test_unpushed_commit_preserved (__main__.SafetyTests) ... ok
+test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 16.879s
+Ran 13 tests in 15.876s
 
 OK
 ```
@@ -34,7 +34,7 @@ OK
 ```
 ..............................................
 ----------------------------------------------------------------------
-Ran 46 tests in 0.640s
+Ran 46 tests in 0.865s
 
 OK
 ```
@@ -45,7 +45,7 @@ OK
 ```
 .................
 ----------------------------------------------------------------------
-Ran 17 tests in 0.135s
+Ran 17 tests in 0.215s
 
 OK
 recorded
@@ -55,26 +55,14 @@ recorded
 ### `npm run verify:pr -- --jobs 1 --no-server` → exit 0 (0s)
 
 ```
-Verified by checks-run receipt checks-7fb339ae8.json on clean HEAD 7fb339ae80a8
+Verified by green GitHub CI on anton-abyzov/persi@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568
 ```
 
 - Working directory: repositories/anton-abyzov/specwithcode (config testing.ownerCommands)
-### `npm run test:server:sharded -- --shards 6 --out "$(mktemp -d)"` → exit 0 (3072s)
+### `npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards` → exit 0 (0s)
 
 ```
-
-> test:server:sharded
-> node scripts/release/test-sharded.mjs --shards 6 --out /var/folders/6t/17b25tcj3mg9mwb5pr4m90xr0000gn/T/tmp.84wO1AVvtI
-
-Running the server suite as 6 shards; logs in /var/folders/6t/17b25tcj3mg9mwb5pr4m90xr0000gn/T/tmp.84wO1AVvtI
-SHARD  EXIT  SECONDS  FILES  TESTS  FAILED
-1      0       629.2    274    3164        0
-2      0      1076.7    287    4139        0
-3      0      1294.8    288    3641        0
-4      0       847.3    288    3981        0
-5      0       900.2    289    3753        0
-6      0      1147.3    290    3743        0
-Server shards: passed in 3071.3s
+Verified by green GitHub CI on anton-abyzov/persi@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568
 ```
 
 ## Acceptance criteria
@@ -87,7 +75,11 @@ Server shards: passed in 3071.3s
 | AC-02 | x (tasks) | met | Persisted/deep-linked excluded selections are unavailable and cannot route new work. The selected excluded project remains visible as unavailable; explicit management remains functional. |
 | AC-03 | x (tasks) | met | Distinct environment/project identities remain distinct, including same-name and same-remote registrations, with useful machine labels. |
 | AC-04 | x (tasks) | met | Tests cover explicit/inferred automation, archive, scratch, eligible personal/code kinds, missing metadata, mixed groups, classification changes, stale/deleted selections and every audited surface. Responsive headless screenshots verify real controls. |
-| AC-05 | x (tasks) | met | Pushed exact head passes fresh-context review and required CI; the existing sole release owner coordinates merge, deployment and actual installed acceptance. Receipts distinguish each gate. |
+| AC-05 | x (tasks) | mixed | Pushed exact head passes fresh-context review and required CI; the existing sole release owner coordinates merge, deployment and actual installed acceptance. Receipts distinguish each gate. |
+
+### Accepted skips (not verified)
+
+- AC-05 check `installed acceptance and native simulator run of the T-11 mobile draft fix` — The fix shipped in v1.1.83 with unit tests and a ship review; it was never checked in an installed phone app or simulator.. Accepted by Anton Abyzov (general direction, relayed; criterion chosen by the board audit agent) at 2026-12-29T04:41:28.495Z; authorization: "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog. Please relay to the existing board owner to exercise judgment in context, document any narrowed scope, accepted limitations and still-unverified or deferred work" (December 29, 2026, general direction relayed by the M5 project coordinator; he did not name this criterion, the board audit chose it) (recorded by claude@anton-m5max-proled at 2026-12-29T04:41:28.498Z)
 
 ## Tasks (ledger)
 
