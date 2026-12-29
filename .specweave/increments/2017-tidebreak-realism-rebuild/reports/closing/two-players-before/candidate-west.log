@@ -1,0 +1,60 @@
+3.6 phase prep
+8.1 guest planned the job [
+  '3.6 Study the bank plan (0.9 s)',
+  '5.3 Take the staff card (0.6 s)'
+]
+18.9 phase approach
+22.1 Drives the corsa
+26.4 both aboard 1000032
+31.0 west seat at 562.5, 2.1, -91.9 approach none 40 75
+61.0 west seat at 470.8, 2.1, -331.8 approach none 39 74
+91.0 west seat at 118.9, 2.1, -333.4 approach none 37 60
+121.0 west ground at 91.7, 2.1, -190.5 approach none 45 67
+151.0 west ground at 24.2, 2.6, -218.5 approach none 45 69
+174.3 Swipe the staff card (0.5 s)
+175.9 phase inside
+181.0 west ground at -1.1, 2.9, -278.2 inside none 46 63
+185.4 phase vault
+192.6 Set the drill (1.2 s)
+198.8 grip ground at 24.2, 2.9, -281.6
+204.4 grip ground at 23.7, 2.9, -281.8
+207.5 Released the drill at 52%
+209.7 grip ground at 23.4, 2.9, -281.9
+213.9 grip ground at 22.7, 2.9, -281.8
+216.0 west ground at 23.6, 2.9, -281.6 vault chase 45 64
+218.4 grip ground at 24.0, 2.9, -281.8
+225.9 grip ground at 24.2, 2.9, -282.0
+226.4 Released the drill at 100%
+230.3 grip ground at 20.1, 2.9, -279.0
+237.9 grip ground at 24.3, 2.9, -280.9
+242.9 grip ground at 22.1, 2.9, -289.0
+245.2 Fill a bag (3.6 s)
+251.2 grip ground at 24.6, 2.9, -279.0
+253.5 west ground at 30.9, 2.9, -278.8 vault chase 43 60
+255.8 phase escape
+265.9 Push the exit bar (0.5 s)
+281.2 Throw the bags in (0.6 s)
+284.3 grip enter at 99.2, 2.1, -271.0
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: at the wheel
+
+2 !== 0
+
+    at Driver.stow (~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak/umb/tidebreak-run/game/tests/net.check.ts:1364:14)
+    at stow.next (<anonymous>)
+    at Driver.lobby (~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak/umb/tidebreak-run/game/src/mission/playtest.ts:256:17)
+    at lobby.next (<anonymous>)
+    at Object.journey (~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak/umb/tidebreak-run/game/tests/net.check.ts:1406:16)
+    at async <anonymous> (~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak/umb/tidebreak-run/game/tests/net.check.ts:1454:42) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 2,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v22.20.0

@@ -1,0 +1,60 @@
+checks: waiting for the heavy-check gate, held by Tidebreak two-player routes, final test ("bash probe2.sh routes-fixed"), in ~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak, thread thread:delegated-task:command%3Amcp%3A03301260-51d4-43ab-8c5a-878ecdbc112d%3Adelegate-task%3Aactive17-tidebreak-20261229, PID 33159, since 2026-12-29T14:56:46.836Z (67 s ago). Position 1 of 1 waiting.
+checks: still waiting after 30 s, position 1 of 1; held by Tidebreak two-player routes, final test ("bash probe2.sh routes-fixed"), in ~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak, thread thread:delegated-task:command%3Amcp%3A03301260-51d4-43ab-8c5a-878ecdbc112d%3Adelegate-task%3Aactive17-tidebreak-20261229, PID 33159, since 2026-12-29T14:56:46.836Z (97 s ago).
+checks: still waiting after 60 s, position 1 of 1; held by Tidebreak two-player routes, final test ("bash probe2.sh routes-fixed"), in ~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak, thread thread:delegated-task:command%3Amcp%3A03301260-51d4-43ab-8c5a-878ecdbc112d%3Adelegate-task%3Aactive17-tidebreak-20261229, PID 33159, since 2026-12-29T14:56:46.836Z (127 s ago).
+checks: still waiting after 90 s, position 1 of 1; held by Tidebreak two-player routes, final test ("bash probe2.sh routes-fixed"), in ~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak, thread thread:delegated-task:command%3Amcp%3A03301260-51d4-43ab-8c5a-878ecdbc112d%3Adelegate-task%3Aactive17-tidebreak-20261229, PID 33159, since 2026-12-29T14:56:46.836Z (158 s ago).
+checks: still waiting after 120 s, position 1 of 1; held by Tidebreak two-player routes, final test ("bash probe2.sh routes-fixed"), in ~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak, thread thread:delegated-task:command%3Amcp%3A03301260-51d4-43ab-8c5a-878ecdbc112d%3Adelegate-task%3Aactive17-tidebreak-20261229, PID 33159, since 2026-12-29T14:56:46.836Z (188 s ago).
+checks: still waiting after 151 s, position 1 of 1; held by Tidebreak two-player routes, final test ("bash probe2.sh routes-fixed"), in ~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak, thread thread:delegated-task:command%3Amcp%3A03301260-51d4-43ab-8c5a-878ecdbc112d%3Adelegate-task%3Aactive17-tidebreak-20261229, PID 33159, since 2026-12-29T14:56:46.836Z (218 s ago).
+checks: still waiting after 181 s, position 1 of 1; held by Tidebreak two-player routes, final test ("bash probe2.sh routes-fixed"), in ~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak, thread thread:delegated-task:command%3Amcp%3A03301260-51d4-43ab-8c5a-878ecdbc112d%3Adelegate-task%3Aactive17-tidebreak-20261229, PID 33159, since 2026-12-29T14:56:46.836Z (248 s ago).
+  chase: new host after 1.23 s of silence, worst jump 0.00 m, 2 late records refused
+  damage: officer 1000005, 100 to 80, state seat, local true, notices 1
+  relay: 22 total messages, 21 carrying test events, other events {"alert":1}
+  firefight: 150 events in 22 messages
+chase ok in 22.3 s
+  car at 14 m/s: 0.07 m off, p95 0.31 m, worst 0.76 m, 8 corrections a minute, backwards 0/960, 0.7 KB/s
+  crash at 12 m/s: pushed 61.4 m, at most 0.05 m apart, back with the host after 11.4 s
+line ok in 25.3 s
+  seats: one driver every time, {"p1":2,"p2":2}
+  drop: host had the car after 0.03 s, partner back after 1.8 s
+seats ok in 39.0 s
+  sockets: strangers stay out, friends meet
+sockets ok in 13.7 s
+  chase: new host after 1.28 s of silence, worst jump 0.00 m, 5 late records refused
+  damage: officer 1000005, 100 to 80, state seat, local true, notices 1
+  relay: 23 total messages, 21 carrying test events, other events {"car_state":11,"trapped":2,"damage":1,"downed":1,"alert":1}
+  collision: 80 ms per join, into the wall at 21.4 m/s, sent 11 car events, received 11
+  firefight: 150 events in 23 messages
+crash ok in 18.1 s
+  rules: wallets bounded, late packets refused, nonsense disconnected
+rules ok in 0.0 s
+  hostile: nobody is thrown out, filled up or drowned out by a guest
+hostile ok in 0.0 s
+  handover: there is always somebody who looks after the city
+handover ok in 0.0 s
+  loose: what a guest throws lies at the same place for the host, 2 of 71 still props were announced
+loose ok in 18.0 s
+  rungs: the host left with 4 passers-by on the ladders, -1.4, -0.9, -1.4, -1.4 m above the water. On the quay after 5.1, 3.9, 5.2, 5.2 s, those who still swam after 5.7, 4.4 s
+rungs ok in 16.1 s
+  numbers: stops where it stopped, forgets old samples, turns without a jump, places stay vectors
+numbers ok in 0.0 s
+  stays: boat
+  stays: back
+  stays: beside
+  stays: again
+  stays: mine
+  stays: door
+  stays: help
+  stays: thrown
+  stays: left
+  stays: hit
+  stays: cuffs
+  stays: leap
+  stays: pulled
+  stays: deck
+  stays: calm
+stays ok in 25.4 s
+  heir: 51 things that nobody had touched are loose for the new host and stay where they stand, and so is one that the room had forgotten
+heir ok in 10.9 s
+  co-op: both retried, the driver reconnected with both bags, each earned 8000 CR, only Rio spent 400 CR
+job ok in 28.5 s
+net ok in 99.5 s
+exit 0
