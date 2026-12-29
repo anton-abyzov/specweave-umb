@@ -23,3 +23,15 @@ The evaluator picks the first configured successful required check with a usable
 The generated data records app `eb85eef869245cb515cd7019d61096f6e880dc70`. The sync check passed at that commit. A separate comparison found identical catalog areas and feature arrays, 511 unique feature IDs, 74 guides and 33 image records. Only the generated data changed. The source range from `96341de146c5300d2c8adebfe111ddac6dd3e4a8` changed four guides, covering machine access, computer use, Shared Desktop and the welcome wizard. The site data contains those same four updates.
 
 This evidence covers the committed site import. Production deployment requires a separate Vercel step.
+
+## Verification on December 29, 2026
+
+`specweave verify 2107` passed all nine commands on umbrella `4f43b8aab7192ad992b0c3a213ddfc07d52a1490`. The three umbrella checks ran 13, 46 and 17 tests. SpecWeave accepted GitHub evidence for all six repository checks. Three criteria and three tasks were met with no skips.
+
+| Repository | Revision tested | Evidence |
+| --- | --- | --- |
+| Persi | `eb85eef869245cb515cd7019d61096f6e880dc70` | [Full Checks run](https://github.com/anton-abyzov/persi/actions/runs/52459632865) including [typecheck](https://github.com/anton-abyzov/persi/actions/runs/52459632865/job/162286544844), all three package jobs, eight web jobs, twelve server jobs and the [final gate](https://github.com/anton-abyzov/persi/actions/runs/52459632865/job/162300376879) |
+| Persi site | `5c46ad383648bd14b14e18db3d28231e1a710482` | [Build on the merged commit](https://github.com/anton-abyzov/persi-site/actions/runs/52460284940/job/162287259953) |
+| SpecWeave | `6b301013b228508ecded219f5b18ec0d312564c6` | [Unit tests on the PR head](https://github.com/anton-abyzov/specweave/actions/runs/52456904719/job/162276232024) |
+
+The CLI that produced the report predates #2415. It links to the results job for SpecWeave and the final gate for the app. The table identifies the required jobs directly. The report is preserved as generated. GitHub still required one approval of #2415 at verification time.
