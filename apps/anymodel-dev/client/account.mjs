@@ -338,7 +338,10 @@ export async function initAccount() {
       else void refresh()
     }
   window.addEventListener('pageshow', (e) => {
-    if (e.persisted) void refresh()
+    if (!e.persisted) return
+    // Back can restore a disabled Google button or an old account confirmation.
+    dialog.close()
+    void refresh()
   })
   window.addEventListener('focus', () => {
     if (auth.user || auth.configured || auth.unavailable) void refresh()

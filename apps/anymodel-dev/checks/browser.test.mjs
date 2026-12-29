@@ -545,3 +545,20 @@ test('a malformed sign-in destination is never opened', async (t) => {
   assert.equal(p.url(), h.origin + '/')
   assert.equal(await p.locator('#google-login').isEnabled(), true)
 })
+
+test('returning to a cached calculator or benchmark clears the pending sign-in dialog', async (t) => {
+  const p = await screen(t)
+  for (const path of ['/calculator/', '/benchmarks/']) {
+    await p.goto(h.origin + path)
+    await click(p, 'Sign in')
+    // The headless shell reloads history entries. Replay the restored DOM state
+    // and event so this regression also runs without a full browser install.
+    await p.evaluate(() => {
+      document.querySelector('#google-login').disabled = true
+      window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))
+    })
+    assert.equal(await p.locator('#dialog').isVisible(), false, path)
+    await click(p, 'Sign in')
+    assert.equal(await p.locator('#google-login').isEnabled(), true, path)
+  }
+})
