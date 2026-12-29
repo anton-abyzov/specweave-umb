@@ -1,13 +1,16 @@
 {
   "id": "2017-tidebreak-realism-rebuild",
   "uuid": "cbfa14f6-365d-48fc-ac14-d24ad67c56d5",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T05:12:54.555Z",
-  "updated": "2026-12-29T15:07:27.897Z",
-  "lastActivity": "2026-12-29T15:07:27.897Z",
+  "updated": "2026-12-29T15:59:02.022Z",
+  "lastActivity": "2026-12-29T15:59:02.022Z",
   "title": "Tidebreak Run realism rebuild: five-area city, real physics, new characters",
   "project": "specweave-umb",
-  "kind": "feature"
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T15:59:02.019Z",
+  "approvedAt": "2026-12-29T15:59:02.022Z"
 }
