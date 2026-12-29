@@ -1,15 +1,18 @@
 {
   "id": "1803-antigravity-agy-cli-launcher",
   "uuid": "dda8ee4a-97db-4bcb-86d2-e7ccedf0e719",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-11T18:40:06.774Z",
-  "updated": "2026-12-29T05:30:24.632Z",
-  "lastActivity": "2026-12-29T05:30:24.632Z",
+  "updated": "2026-12-29T13:43:29.808Z",
+  "lastActivity": "2026-12-29T13:43:29.808Z",
   "title": "Antigravity source runs through the agy CLI so Claude Opus 5.5 and Sonnet 5.5 are offered",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "pausedReason": "Waits for one setting only a person can change. On M5: Persi > Settings > Providers > Antigravity > Binary path = `agy`. Then an agent checks the model list, the Claude Opus 5.5 track row and one short Opus 5.5 turn (T-07), and closes.",
+  "pausedAt": "2026-12-29T13:43:29.808Z"
 }
