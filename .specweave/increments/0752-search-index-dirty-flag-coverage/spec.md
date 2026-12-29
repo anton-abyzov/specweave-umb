@@ -211,6 +211,8 @@ Reject with `addToBlocklist` sets the flag but does not delist a linked skill or
 
 ### Still open
 
+December 29, 2026: the open pull request 268 has the tests for `AC-US3-05`, the log for `AC-US1-04` and the stricter check for `AC-US7-01`; the open pull request 269 brings `AC-US8-02` from 347 errors to 20. The list below describes `main` until they merge. See `reports/2026-12-29-gates-and-remaining-work.md`.
+
 `specweave verify` counts a criterion as met when its tasks are done. That count is wrong for `AC-US3-05`, `AC-US1-04`, `AC-US7-01` and `AC-US7-02`.
 
 - For `AC-US3-05`: the shipped tests assert the flag on 4 of the 6 BLOCKED paths. The blocklist check right before publishing (`finalize-scan/route.ts` line 660) and the vendor hard-fail (line 785) set the flag, but no test asserts it.

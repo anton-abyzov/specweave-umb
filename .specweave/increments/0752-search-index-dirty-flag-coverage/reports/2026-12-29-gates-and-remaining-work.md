@@ -12,7 +12,7 @@ December 29, 2026. Nothing here was merged or deployed. Block and Undo were not 
 
 ## What was done
 
-Pull request 268: https://github.com/anton-abyzov/vskill-platform/pull/268, head `10f50747067248df8c667e6f9b3d1c2462193a85`.
+Pull request 268: https://github.com/anton-abyzov/vskill-platform/pull/268, head `3907805c0395f2fe6a40df1669b5bbec98c2fc0b`.
 Pull request 269: https://github.com/anton-abyzov/vskill-platform/pull/269, head `12f54a41f4b96f15f044d7cdb586b480b93b2819`.
 
 | Item | Result |
@@ -27,7 +27,18 @@ Pull request 269: https://github.com/anton-abyzov/vskill-platform/pull/269, head
 | Three low findings | One fixed in 268, two left open |
 | AC-US8-02 | Not met. 347 type errors before, 20 after, in 269 |
 
-Old code against the new tests of 268: 34 failed. New code: 360 of 360 passed.
+Both pull requests are open and must not be merged before the owner decides, because a merge ships with the next release.
+
+## Checks and reviews
+
+| Pull request | Checks on the head | Independent review (Gemini 4 Neon) |
+|---|---|---|
+| 268 | 9 of 9 green | Round 1: fix first, 8 findings. Round 2: fix first, 4 findings. Round 3 on `3907805c`: ship, 1 low finding |
+| 269 | 9 of 9 green | Round 1 on `12f54a41`: ship, 1 medium and 2 low findings, none blocking |
+
+The two critical findings of 268 were races in which an undo lifted a block that somebody had just set again. Both are fixed, each with a test that failed first. The new tests of the first version failed 34 times on the released code; 12 and 6 more failed before the fixes of rounds 1 and 2.
+
+Left open in 268: a KV write already on its way when an undo gives up cannot be called back, and a repeat for a bare-name entry with nothing left shows a wrong message until the page is reloaded.
 
 ## Memory failures, before and after the release
 
