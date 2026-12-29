@@ -2,7 +2,7 @@
 
 ## December 29, 2026: 21 more restored
 
-590 high-consequence cuts were read one by one, after the merges. 72 more security cuts were missed by that pick and are being read now. 21 were wrong and came back in [PR 2238](https://github.com/anton-abyzov/persi/pull/2238). Method and limits: [second reading](over-cut-review-2026-12-29.md).
+590 high-consequence cuts were read one by one, after the merges. 21 were wrong and came back in [PR 2238](https://github.com/anton-abyzov/persi/pull/2238). Method and limits: [second reading](over-cut-review-2026-12-29.md).
 
 - `apps/mobile/src/features/threads/PendingApprovalCard.test.tsx` · shows the command monospaced in a bounded well
 - `apps/web/src/components/chat/AccessRecommendation.test.tsx` · rings the chip and shows the callout with the shared explanation, focused on Switch
@@ -25,6 +25,28 @@
 - `apps/web/src/components/settings/SnapShotSettings.test.tsx` · shows permission errors once in a toast and allows retrying
 - `apps/web/src/onboarding/providerReadiness.logic.test.ts` · gives %s its own sign-in command
 - `packages/client-runtime/src/connection/registry.test.ts` · publishes network status changes independently of connection state
+
+### 17 more after a second security reading
+
+253 security cuts were read again or for the first time. 17 were wrong and came back in [PR 2252](https://github.com/anton-abyzov/persi/pull/2252).
+
+- `apps/chrome-extension/test/extension.test.js` · tells an already paired profile what pairing again replaces
+- `apps/desktop/scripts/electron-launcher.test.mjs` · declares why the macOS app needs protected access
+- `apps/mobile/src/features/threads/pendingApprovalPresentation.test.ts` · names every request kind in words
+- `apps/server/src/browserExtension/signInView.test.ts` · leaves a held tab out of the Settings tab count
+- `apps/web/src/components/chat/ThreadOriginBadge.test.tsx` · deleted check script, replaced by a unit test
+- `apps/web/src/components/design/systems/workspace/generatedFiles.test.ts` · starts with a comment saying it is generated
+- `apps/web/src/components/settings/CodexSetupSection.onboarding.test.tsx` · moves to the app's ChatGPT sign-in on Use another account
+- `apps/web/src/components/settings/ConnectDevicesSection.test.tsx` · shows each notice once per session when localStorage refuses to save
+- `apps/web/src/components/settings/EnvironmentRoutesList.test.tsx` · separates the destination from a forwarding host without inventing its topology
+- `apps/web/src/components/settings/MachineSummary.test.tsx` · says so on the sign-in step too, and not once the machine is linked again
+- `apps/web/src/components/settings/StudioFleetConnections.test.tsx` · does not misrepresent loopback as having no remote access or expose a disabled network toggle
+- `apps/web/src/components/studio/ProjectFolderChange.test.tsx` · warns about other projects inside or around the folder, deleted ones included
+- `apps/web/src/components/studio/shell/RoutingDecisionChip.test.tsx` · names OpenRouter billing from the detailed value
+- `apps/web/src/components/studio/shell/signedOutBannerModel.test.ts` · says when the sign-in ends and which machines it keeps reaching
+- `apps/web/src/components/studio/shell/signedOutBannerModel.test.ts` · shows nothing when no saved machine depends on the sign-in
+- `apps/web/tests/provider-device-auth` · deleted check script, replaced by a unit test
+- `scripts/studio-verify/coordinator-privacy.mjs` · deleted check script, replaced by a unit test
 
 ## December 12, 2026 follow-up
 

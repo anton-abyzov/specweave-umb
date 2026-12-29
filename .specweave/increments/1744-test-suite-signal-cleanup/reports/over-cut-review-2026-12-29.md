@@ -16,9 +16,22 @@ A Claude session checked that the places cited in batches 2 to 4 exist. Two did 
 
 This reading came after the cuts were merged. AC-05 asked for it before.
 
-**Correction, December 29, 2026.** This reading did not cover every security cut. The 590 were picked by words in file names and titles. 72 more cuts that touch permissions, sign-in or trust were outside that pick: 17 deleted check scripts or folders, and 55 tests. No reviewer from another model family had read them. They are in a second security reading, together with the 182 security cuts that had one reader. AC-05 is not met.
+## Security cuts, read again
 
-## Restored
+The first pick used words in file and test names. It missed 71 security cuts: 17 deleted check scripts or folders and 54 tests. A new session of Gemini 4 Neon read those, and the 182 security cuts that had one reader. It did not see the earlier verdicts.
+
+| Group | Cuts | Safe | Restored |
+|---|---:|---:|---:|
+| Not read before | 71 | 65 | 6 |
+| Read once before | 182 | 171 | 11 |
+
+The 17 restored checks are in [PR 2252](https://github.com/anton-abyzov/persi/pull/2252). Each one was proved by breaking its rule in the code: the restored test failed. Verdicts: `ledger/reread-2026-12-29/security-second-reading.tsv`. That table also lists one test that turned out not to be deleted.
+
+**How far to trust it.** 20 known mistakes were hidden in the batch. The reader found 15. Both readers are sessions of the same model. A few wrong cuts may remain.
+
+**AC-05 is not met and not waived.** The order it asked for, reading before merging, did not happen. 27 deleted check scripts in other areas are unread. Both facts are in 2111.
+
+## Restored after the first reading
 
 - `apps/mobile/src/features/threads/PendingApprovalCard.test.tsx` · shows the command monospaced in a bounded well
 - `apps/web/src/components/chat/AccessRecommendation.test.tsx` · rings the chip and shows the callout with the shared explanation, focused on Switch
@@ -41,3 +54,23 @@ This reading came after the cuts were merged. AC-05 asked for it before.
 - `apps/web/src/components/settings/SnapShotSettings.test.tsx` · shows permission errors once in a toast and allows retrying
 - `apps/web/src/onboarding/providerReadiness.logic.test.ts` · gives %s its own sign-in command
 - `packages/client-runtime/src/connection/registry.test.ts` · publishes network status changes independently of connection state
+
+## Restored after the second reading
+
+- `apps/chrome-extension/test/extension.test.js` · tells an already paired profile what pairing again replaces
+- `apps/desktop/scripts/electron-launcher.test.mjs` · declares why the macOS app needs protected access
+- `apps/mobile/src/features/threads/pendingApprovalPresentation.test.ts` · names every request kind in words
+- `apps/server/src/browserExtension/signInView.test.ts` · leaves a held tab out of the Settings tab count
+- `apps/web/src/components/chat/ThreadOriginBadge.test.tsx` · deleted check script, replaced by a unit test
+- `apps/web/src/components/design/systems/workspace/generatedFiles.test.ts` · starts with a comment saying it is generated
+- `apps/web/src/components/settings/CodexSetupSection.onboarding.test.tsx` · moves to the app's ChatGPT sign-in on Use another account
+- `apps/web/src/components/settings/ConnectDevicesSection.test.tsx` · shows each notice once per session when localStorage refuses to save
+- `apps/web/src/components/settings/EnvironmentRoutesList.test.tsx` · separates the destination from a forwarding host without inventing its topology
+- `apps/web/src/components/settings/MachineSummary.test.tsx` · says so on the sign-in step too, and not once the machine is linked again
+- `apps/web/src/components/settings/StudioFleetConnections.test.tsx` · does not misrepresent loopback as having no remote access or expose a disabled network toggle
+- `apps/web/src/components/studio/ProjectFolderChange.test.tsx` · warns about other projects inside or around the folder, deleted ones included
+- `apps/web/src/components/studio/shell/RoutingDecisionChip.test.tsx` · names OpenRouter billing from the detailed value
+- `apps/web/src/components/studio/shell/signedOutBannerModel.test.ts` · says when the sign-in ends and which machines it keeps reaching
+- `apps/web/src/components/studio/shell/signedOutBannerModel.test.ts` · shows nothing when no saved machine depends on the sign-in
+- `apps/web/tests/provider-device-auth` · deleted check script, replaced by a unit test
+- `scripts/studio-verify/coordinator-privacy.mjs` · deleted check script, replaced by a unit test

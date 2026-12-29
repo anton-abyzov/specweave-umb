@@ -25,17 +25,17 @@ Out: `.repos/` reference trees, the other repositories of the umbrella (specweav
 - [ ] AC-02: `reports/rubric.md` states the keep bar and the delete categories; every audit lane applies it unchanged.
 - [ ] AC-03: every deleted test case or file has one ledger row (file, describe path, title, category, one-line reason) under `reports/ledger/`, each file under 1,500 lines.
 - [ ] AC-04: deletions are applied by a script that matches the TypeScript AST on (describe path, title, occurrence), not by hand edits; the script and its inventory mode live in `scripts/studio-verify/test-audit/`.
-- [ ] AC-05: before any lane merges, a reviewer from another model family re-reads every cut in auth, permissions and secrets, persistence and migrations, orchestration and event sourcing, git and worktree safety, handoff and fleet sync, and provider protocol; every restored sole guard is listed in `reports/over-cut-review.md`.
 - [ ] AC-08: every skipped or todo test is deleted, fixed, or carries a `// quarantine: <issue> <why>` line.
 - [ ] AC-09: `docs/internals/testing.md` in the app repository states the keep bar and the waiting rules; `AGENTS.md` and the PR template point to it; lint rules (written fresh for this repository) reject new sleeps, wall-clock deltas, per-test timeouts, retries and unreasoned skips in tests, with a baseline for what remains.
 - [ ] AC-11: `reports/final-report.md` gives before and after counts, wall time and flake rate per package, the PR list, restored guards and tests added.
 
 ### Moved to 2111 on December 29, 2026
 
-These three criteria are not met and no longer belong to this increment. `2111-test-cleanup-leftovers-jarvis-setup` owns what is open. Original wording:
+These four criteria are not met and no longer belong to this increment. `2111-test-cleanup-leftovers-jarvis-setup` owns what is open. Original wording:
 
 | Criterion | Wording | State when it moved | Now in |
 |---|---|---|---|
+| AC-05 | before any lane merges, a reviewer from another model family re-reads every cut in auth, permissions and secrets, persistence and migrations, orchestration and event sourcing, git and worktree safety, handoff and fleet sync, and provider protocol; every restored sole guard is listed in `reports/over-cut-review.md`. | **Not met, and not waived.** The cleanup merged first and the reading came afterwards. No later work can change that order. 27 deleted check scripts in the other named areas are still unread. | 2111 AC-05 |
 | AC-06 | each flaky test in the baseline ledger is fixed (event wait, private temp folder, no wall clock) or deleted with a reason; none is retried or given a longer timeout. | Three more tests were fixed in PR 2235. Four suites still fail now and then. | 2111 AC-03 |
 | AC-07 | every folder under `apps/web/tests/` and every verifier under `scripts/studio-verify/` is either run by a workflow or documented command that still passes, or deleted with a ledger row. | Every folder under `apps/web/tests/` has a documented command, and `hands-welcome` fails. Under `scripts/studio-verify/`, `native-proof.mjs` has no caller left and `design-systems-easychamp.mjs` has no workflow or documented command. | 2111 AC-01 and AC-04 |
 | AC-10 | a full `Checks` dispatch on each purge branch is green before its merge, and one on `main` after the last merge; typecheck gate and `knip:check` pass. | The full run on `main` after the last merge is green. `knip:check` fails. Twelve branches had no green full run before their merge, a limit accepted below. | 2111 AC-02 |
@@ -48,7 +48,7 @@ These three criteria are not met and no longer belong to this increment. `2111-t
 | AC-02 | Built | `reports/rubric.md` |
 | AC-03 | Built | `reports/ledger/` |
 | AC-04 | Built | `scripts/studio-verify/test-audit/` in the app |
-| AC-05 | Not met as written: the reading came after the merges | Not complete either. 590 high-consequence cuts that had only been sampled are now read one by one. They were picked by words in file names and titles. 72 more cuts that touch permissions, sign-in or trust were outside that pick: 17 deleted check scripts or folders, and 55 tests. No reviewer from another model family had read them. A second security reading covers them and the 182 security cuts that had one reader. 21 were wrong and are restored in PR 2238. The criterion asked for this before the merges. `reports/over-cut-review-2026-12-29.md` |
+| AC-05 | Not met, not waived, moved to 2111 | The reading came after the merges. 661 cuts have now been read by another model family: 590 high-consequence ones, and 71 more security ones that the first pick missed. 182 of the security cuts were read twice. 38 cuts were wrong and are restored, 21 in PR 2238 and 17 in [PR 2252](https://github.com/anton-abyzov/persi/pull/2252). `reports/over-cut-review-2026-12-29.md` |
 | AC-06, AC-07 | Not met, moved to 2111 | See the table above. |
 | AC-08, AC-09, AC-11 | Built | `reports/final-report.md` |
 | AC-10 | Not met, moved to 2111 | `knip:check` fails on `main`. The twelve missing runs before merge stay here as an accepted limit. |
@@ -57,14 +57,13 @@ These three criteria are not met and no longer belong to this increment. `2111-t
 
 Accepted by Anton Abyzov, by general direction; the agent chose this item. The direction was relayed by the project coordinator and the board owner thread, not typed here: "Where non-core scope can reasonably be narrowed, explicitly record the accepted limits and unverified work instead of claiming it passed. Preserve core/security criteria, real-device proof, known failures and explicit holds."
 
-Neither row is a pass.
+This is not a pass. AC-05 is not in this table: Anton Abyzov declined a waiver for it on December 29, 2026.
 
 | Criterion | Decision | Accepted limit | What stays unproven | Where it lives now |
 |---|---|---|---|---|
 | AC-10, full run before each merge | Accepted as it is, a known miss | Twelve cleanup branches merged without a green full run on their final commit first. | Eight had a green run afterwards (#1468, #1469, #1470, #1473, #1481, #1482, #1484, #1485). Four have none on record (#1465, #1471, #1472, #1495). | Nowhere. It cannot be repaired. |
-| AC-05, second reading | Accepted as it is | The one-by-one reading came after the merges. 543 of the 569 "safe" verdicts rest on one reviewer. A second reader checked 26. | Whether that reviewer missed a needed test among the 543. | Nowhere. The 21 tests it found missing are restored. |
 
-Moved to 2111 as open work, not accepted: `knip:check` failing on `main` (AC-10), the `hands-welcome` layout check failing and two verifiers without a runner or documented command (AC-07) and four unreliable test suites (AC-06).
+Moved to 2111 as open work, not accepted: the late and incomplete reading of high-consequence cuts (AC-05), `knip:check` failing on `main` (AC-10), the `hands-welcome` layout check failing and two verifiers without a runner or documented command (AC-07) and four unreliable test suites (AC-06).
 
 ## Approach
 
