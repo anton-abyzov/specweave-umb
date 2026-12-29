@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T01:24:47.936Z",
-  "updated": "2026-12-29T05:11:16.587Z",
-  "lastActivity": "2026-12-29T05:11:16.587Z",
+  "updated": "2026-12-29T05:48:50.524Z",
+  "lastActivity": "2026-12-29T05:48:50.524Z",
   "title": "Large files and whole folders move between machines through SpecWithCode",
   "project": "specweave-umb",
   "repositories": [
