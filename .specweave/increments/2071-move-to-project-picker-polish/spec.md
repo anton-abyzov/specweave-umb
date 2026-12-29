@@ -75,3 +75,15 @@
 
 ### T-04 Headless real-server verification with before/after screenshots and full scenario checks
 - AC: AC-07 | Files: .specweave/increments/2071-move-to-project-picker-polish/reports/verification.md | Test: node ~/.specwithcode/m4/scratch/2026-12-26-move-picker-verify/verify-move-picker.mjs
+
+### T-05 Make Retry finish a partly failed restart move, and keep the slow-move notice through the shell wait
+- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/ThreadMoveDialog.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ThreadMoveDialog.test.tsx | Test: pnpm --filter @specweave-studio/web exec vp test run src/components/ThreadMoveDialog.test.tsx
+
+## Known limits at close
+
+Two low findings in `ThreadMoveDialog.tsx` stay open, without an owner. Neither can send a thread to a wrong project or move it twice.
+
+- After an in-place move that landed but failed, toggling "Also keep it in Chats" and pressing Retry before the app has synced sends new ids. The server refuses them (review round 6 of PR #2176).
+- After a restart move that failed before landing, Retry drops a changed "Also keep it in Chats" choice if another client archives the thread meanwhile (review of PR #2207).
+
+AC-07 rests on the headless run of December 28, 2026 at `91ece4708b51`. It was not repeated for the last two commits of PR #2176, or for PR #2207, whose two fixes are covered by component tests.

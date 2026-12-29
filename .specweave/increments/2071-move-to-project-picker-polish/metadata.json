@@ -1,17 +1,19 @@
 {
   "id": "2071-move-to-project-picker-polish",
   "uuid": "206f85c0-e319-4e15-bdc9-fd6b0c0bf3d0",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "kind": "feature",
   "priority": "P1",
   "created": "2026-12-26T16:24:09.673Z",
-  "updated": "2026-12-28T15:34:13.866Z",
-  "lastActivity": "2026-12-28T15:34:13.866Z",
+  "updated": "2026-12-29T05:33:16.287Z",
+  "lastActivity": "2026-12-29T05:33:16.287Z",
   "title": "Improve Move to a project popup and fix move delay and stale breadcrumb",
   "project": "specweave-umb",
   "externalLinks": {},
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "readyForReviewAt": "2026-12-29T05:33:16.277Z",
+  "approvedAt": "2026-12-29T05:33:16.287Z"
 }

@@ -27,7 +27,7 @@ Out: Android, web, desktop, the Watch app, server contracts, project coordinator
 - [x] AC-03: When the pick's machine is connected again, the open chat moves to the pick by itself, within the same running process, at the root and beside a thread. With no saved pick (Automatic) the open chat keeps its seat as before.
 - [x] AC-04: The move back waits while the fallback's composer holds text or attachments, or a reply is running or queued there. It happens once they are clear, with no further machine change needed.
 - [x] AC-05: After the app returns from the background, no seat of a linked Persi changes until the machine in question has finished its first reconnect attempt, connected or failed. This holds when the attempt outlasts the 3-second grace. A failure moves the chat to the fallback, a connect keeps or restores the pick. A disabled machine or one waiting for approval does not hold the seat.
-- [ ] AC-06: The seat never changes while the app is in the background.
+- [x] AC-06: The seat never changes while the app is in the background.
 - [x] AC-07: The tests that encoded the old rule are updated, the repro is folded in with generic fixture names, and the SWCKit tests pass.
 
 ## Approach
@@ -71,6 +71,19 @@ Risk: each machine's Persi is its own transcript, so a move switches the convers
 - Next: keep the shown seat in both functions while `isAppActive` is false, add `#expect(router.landing(in: model) == .aide(alpha))` to `nothingSettlesInTheBackground`, then run verify and a new Gemini review.
 - AC-07 at the same commit: the 14 focused suites passed, 164 tests. `PersiSwitcherUITests` was not run.
 - The review in `reports/closing-findings.md` says ship and rates this medium. The increment stays open because the criterion says "never". Its other medium finding (no Swift run on current code) is settled by the run above. Its two low findings are open: a fast background bounce (`LiveEngine.swift:290`) and a recorded memo that does not hold the seat (`RecordedMemo.swift:66`).
+
+### AC-06 fixed (December 29, 2026)
+
+- PR 2206 (https://github.com/anton-abyzov/persi/pull/2206), merged as `04af1de559`. `landing(in:)` and `aideChat(of:in:)` keep the shown seat while the app is not in front. `setAppActive(_:in:)` also remembers the seat on screen, for a chat with no stored seat: its thread was deleted, or the launch is still loading.
+- Proof: `nothingSettlesInTheBackground` (extended), `theChatBesideAThreadStaysInTheBackground`, `aChatWithNoStoredSeatStaysInTheBackground` and `theColumnBesideALoadingThreadStaysInTheBackground` in `PersiSeatReturnTests`. Each failed without its part of the fix. 253 focused tests pass, and the suite now runs in the hosted iOS workflow.
+- Review: Gemini 4 Neon, three rounds, all ship. The last is in `reports/closing-findings-2.md`.
+
+### Known limits at close
+
+- One narrow background case is left (review round 3, low): a second, unlinked Persi is at the root, a thread of the linked Persi is open, the machines are still loading, a Watch, CarPlay or voice session keeps the machines connected, and the linked Persi's machine goes offline. Its column can then move (`Router.swift:485`).
+- In Automatic mode the seat used last can be stored anew in the background (`LiveEngine.swift:665`). The open chat stays; a later new chat or a relaunch can open on the other machine.
+- Two low findings of the first closing review stay open: a fast background bounce (`LiveEngine.swift:290`) and a recorded memo that does not hold the seat (`RecordedMemo.swift:66`).
+- Nothing here was checked on a real iPhone. `PersiSwitcherUITests` was not run.
 
 ## Review
 
