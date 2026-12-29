@@ -5,12 +5,14 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T07:00:05.652Z",
-  "updated": "2026-12-05T18:24:14.000Z",
-  "lastActivity": "2026-12-05T18:24:14.000Z",
+  "updated": "2026-12-29T08:09:38.664Z",
+  "lastActivity": "2026-12-29T08:09:38.664Z",
   "title": "Link personal assistant across your own machines",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "pauseReason": "Closing review FIX FIRST (GPT-6.2-Sol at 348a42359) \u2014 needs follow-up fix PR."
+  "externalLinks": {},
+  "pausedReason": "Open findings are fixed (app PR 2219). Not closable: 26 criteria against the cap of 8. Unproven: AC-06 to AC-10, AC-14, AC-15, AC-20 and AC-23 in part; AC-26 needs the live check on the owner's machines (T-19); AC-24 and AC-25 are not built (T-20).",
+  "pausedAt": "2026-12-29T08:09:38.664Z"
 }

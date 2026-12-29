@@ -67,9 +67,9 @@ Risk: each machine's Persi is its own transcript, so a move switches the convers
 
 ### Found at the closing check (December 29, 2026)
 
-- AC-06 is not met in one case. `settleAideSeat` checks `isAppActive`, but `landing(in:)` (`Router.swift:688`) and `aideChat(of:)` (`Router.swift:463`) do not, and the screen draws their result. When a Watch, CarPlay or voice hold keeps the engine up in the background, or during `.inactive`, a picked machine that goes offline can change the chat on screen. A temporary router test on app commit `4d1c746ea0` reproduced it: with `isAppActive = false` and the pick published offline, `router.root` stays on the pick and `router.landing(in: model)` returns the other machine. It was not reproduced on a phone.
+- At that check AC-06 was not met in one case (fixed since, see below). `settleAideSeat` checks `isAppActive`, but `landing(in:)` (`Router.swift:688`) and `aideChat(of:)` (`Router.swift:463`) do not, and the screen draws their result. When a Watch, CarPlay or voice hold keeps the engine up in the background, or during `.inactive`, a picked machine that goes offline can change the chat on screen. A temporary router test on app commit `4d1c746ea0` reproduced it: with `isAppActive = false` and the pick published offline, `router.root` stays on the pick and `router.landing(in: model)` returns the other machine. It was not reproduced on a phone.
 - Next: keep the shown seat in both functions while `isAppActive` is false, add `#expect(router.landing(in: model) == .aide(alpha))` to `nothingSettlesInTheBackground`, then run verify and a new Gemini review.
-- AC-07 at the same commit: the 14 focused suites passed, 164 tests. `PersiSwitcherUITests` was not run.
+- For AC-07 at the same commit: the 14 focused suites passed, 164 tests. `PersiSwitcherUITests` was not run.
 - The review in `reports/closing-findings.md` says ship and rates this medium. The increment stays open because the criterion says "never". Its other medium finding (no Swift run on current code) is settled by the run above. Its two low findings are open: a fast background bounce (`LiveEngine.swift:290`) and a recorded memo that does not hold the seat (`RecordedMemo.swift:66`).
 
 ### AC-06 fixed (December 29, 2026)

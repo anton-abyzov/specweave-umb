@@ -5,13 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-11T14:43:06.662Z",
-  "updated": "2026-12-29T05:52:18.394Z",
-  "lastActivity": "2026-12-29T05:52:18.394Z",
+  "updated": "2026-12-29T08:19:32.669Z",
+  "lastActivity": "2026-12-29T08:19:32.669Z",
   "title": "Join machines across Connect accounts: guided join, identity check and whose-machine choice",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
   "coverageTarget": 80,
-  "pausedReason": "17 open tasks: T-01 to T-10, T-12, T-14 to T-17, T-19, T-20 (T-22 has a stale claim). The reset gap is closed by persi PR 2216 (df45a4a783): a join line no longer resets a machine marked as someone else's. AC-11, the limited session, is still open.",
-  "pausedAt": "2026-12-29T05:52:18.394Z"
+  "pausedReason": "17 open tasks: T-01 to T-10, T-12, T-14 to T-17, T-19, T-20 (T-22 has a stale claim). AC-11 is partly built: owner secrets are refused to someone else's machine (persi PR 2222, 566ef1afd9). Rest of AC-11: terminal, file reading and agent launch limits, 30-day lifetime, no session ending, self-adding or use of the owner's accounts.",
+  "pausedAt": "2026-12-29T08:19:32.669Z"
 }

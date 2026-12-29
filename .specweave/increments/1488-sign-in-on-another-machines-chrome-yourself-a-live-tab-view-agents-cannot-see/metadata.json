@@ -5,12 +5,15 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-25T15:14:07.155Z",
-  "updated": "2026-12-05T18:24:14.000Z",
-  "lastActivity": "2026-12-05T18:24:14.000Z",
+  "updated": "2026-12-29T08:05:25.544Z",
+  "lastActivity": "2026-12-29T08:05:25.544Z",
   "title": "Sign in on another machine's Chrome yourself: a live tab view agents cannot see",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "pauseReason": "Closing review FIX FIRST (app main 02b64cb6f blockers) \u2014 needs follow-up fix PR."
+  "pauseReason": "Closing review FIX FIRST (app main 02b64cb6f blockers) — needs follow-up fix PR.",
+  "externalLinks": {},
+  "pausedReason": "The review blockers are fixed and merged. It has 10 criteria and the closing cap is 8, and a live sign-in from a second device still needs a person.",
+  "pausedAt": "2026-12-29T08:05:25.544Z"
 }

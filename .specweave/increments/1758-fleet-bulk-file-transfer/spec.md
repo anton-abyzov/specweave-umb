@@ -45,6 +45,17 @@ The first phase retains the 4 GB limit and resumes at file boundaries. Full acce
 - [ ] AC-07: A running job reports `filesDone`, `filesTotal`, `bytesDone`, `bytesTotal`, `bytesPerSecond` and the file in flight; a finished or interrupted one lists up to 20 failures and skips with their reasons.
 - [ ] AC-09: The `studio_file_transfer` description and the shipped orchestration instructions say that folders and large files go through it, how to continue a job, and that a folder outside the project (an external drive included) is reached by the owner adding it under the project's folders, never by SSH or an OS sharing setting. Settings search for "copy files", "move files to another machine", "external drive", "transfer folder" and "big file" returns the Machines row first, and the 1670 queries keep their first row.
 
+## Scope narrowed on December 29, 2026
+
+Anton asked, through the board owner, to see which criteria can be omitted or accepted as they are. The agent that fixed the closing review's findings chose this one clause.
+
+- Accepted as it is, not verified: in AC-02, showing an interruption between two real machines. No link was dropped and no machine was restarted during the real copy between M5 and m4 on December 29, 2026.
+- What is shown instead: the real copy arrived whole with matching SHA-256, and its second pass sent only the 2 new files (`reports/fleet-proof.md`). Automated tests cover a dropped link that is reported and continued from the saved piece, a link that comes back within minutes, a restart, and an abandoned copy.
+- Also not done: the 200 GB copy to m1 from the Problem section, and a real copy to an external volume. No criterion names them.
+- Accepted limitation: a fault that shows only on a real broken connection would not be known yet.
+- Where it lives now: nowhere, dropped. If a real copy does not continue after a drop, open a new increment.
+- Not accepted, fixed instead: the three findings of the closing review at `0b4a909` (pull request 2217, merged as `43bb3f01`).
+
 ## Approach
 
 ### First phase

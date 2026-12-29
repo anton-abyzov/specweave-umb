@@ -1,16 +1,18 @@
 {
   "id": "1758-fleet-bulk-file-transfer",
   "uuid": "fe10b412-f8eb-4520-86f3-f5083ba85e73",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T01:24:47.936Z",
-  "updated": "2026-12-29T05:48:50.524Z",
-  "lastActivity": "2026-12-29T05:48:50.524Z",
+  "updated": "2026-12-29T08:14:22.308Z",
+  "lastActivity": "2026-12-29T08:14:22.308Z",
   "title": "Large files and whole folders move between machines through SpecWithCode",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T08:14:22.305Z",
+  "approvedAt": "2026-12-29T08:14:22.308Z"
 }
