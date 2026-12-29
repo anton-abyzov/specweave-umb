@@ -1,11 +1,11 @@
 # Verify — 1744-test-suite-signal-cleanup
 
-PASS · 2026-12-29T21:21:49.701Z · commands from config testing.commands
+PASS · 2026-12-29T22:39:45.034Z · commands from config testing.commands
 
 ## Commands
 
 - Working directory: . (config testing.commands)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (11s)
+### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (10s)
 
 ```
 test_absent_and_idempotent (__main__.SafetyTests) ... ok
@@ -23,18 +23,18 @@ test_unpushed_commit_preserved (__main__.SafetyTests) ... ok
 test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 10.907s
+Ran 13 tests in 9.524s
 
 OK
 ```
 
 - Working directory: . (config testing.commands)
-### `python3 -m unittest discover -s tests -p test_handoff_evidence.py` → exit 0 (1s)
+### `python3 -m unittest discover -s tests -p test_handoff_evidence.py` → exit 0 (0s)
 
 ```
 ..............................................
 ----------------------------------------------------------------------
-Ran 46 tests in 0.408s
+Ran 46 tests in 0.428s
 
 OK
 ```
@@ -45,7 +45,7 @@ OK
 ```
 .................
 ----------------------------------------------------------------------
-Ran 17 tests in 0.099s
+Ran 17 tests in 0.123s
 
 OK
 recorded
@@ -55,19 +55,19 @@ recorded
 ### `npm run verify:pr -- --jobs 1 --no-server` → exit 0 (0s)
 
 ```
-Verified by green GitHub CI on anton-abyzov/persi@247b5f636545 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52552789748/job/162606191686
+Verified by green GitHub CI on anton-abyzov/persi@be4a92461b6c (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233
 ```
 
 - Working directory: repositories/anton-abyzov/specwithcode (config testing.ownerCommands)
 ### `npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards` → exit 0 (0s)
 
 ```
-Verified by green GitHub CI on anton-abyzov/persi@247b5f636545 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52552789748/job/162606191686
+Verified by green GitHub CI on anton-abyzov/persi@be4a92461b6c (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233
 ```
 
 ## Acceptance criteria
 
-8/8 met
+7/7 met
 
 | AC | Met | Acceptance | Text |
 |---|---|---|---|
@@ -75,7 +75,6 @@ Verified by green GitHub CI on anton-abyzov/persi@247b5f636545 (44 passing check
 | AC-02 | x (tasks) | met | `reports/rubric.md` states the keep bar and the delete categories; every audit lane applies it unchanged. |
 | AC-03 | x (tasks) | met | every deleted test case or file has one ledger row (file, describe path, title, category, one-line reason) under `reports/ledger/`, each file under 1,500 lines. |
 | AC-04 | x (tasks) | met | deletions are applied by a script that matches the TypeScript AST on (describe path, title, occurrence), not by hand edits; the script and its inventory mode live in `scripts/studio-verify/test-audit/`. |
-| AC-05 | x (tasks) | met | before any lane merges, a reviewer from another model family re-reads every cut in auth, permissions and secrets, persistence and migrations, orchestration and event sourcing, git and worktree safety, handoff and fleet sync, and provider protocol; every restored sole guard is listed in `reports/over-cut-review.md`. |
 | AC-08 | x (tasks) | met | every skipped or todo test is deleted, fixed, or carries a `// quarantine: <issue> <why>` line. |
 | AC-09 | x (tasks) | met | `docs/internals/testing.md` in the app repository states the keep bar and the waiting rules; `AGENTS.md` and the PR template point to it; lint rules (written fresh for this repository) reject new sleeps, wall-clock deltas, per-test timeouts, retries and unreasoned skips in tests, with a baseline for what remains. |
 | AC-11 | x (tasks) | met | `reports/final-report.md` gives before and after counts, wall time and flake rate per package, the PR list, restored guards and tests added. |

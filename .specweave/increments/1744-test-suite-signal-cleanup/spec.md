@@ -63,7 +63,7 @@ This is not a pass. AC-05 is not in this table: Anton Abyzov declined a waiver f
 |---|---|---|---|---|
 | AC-10, full run before each merge | Accepted as it is, a known miss | Twelve cleanup branches merged without a green full run on their final commit first. | Eight had a green run afterwards (#1468, #1469, #1470, #1473, #1481, #1482, #1484, #1485). Four have none on record (#1465, #1471, #1472, #1495). | Nowhere. It cannot be repaired. |
 
-Moved to 2111 as open work, not accepted: the late and incomplete reading of high-consequence cuts (AC-05), `knip:check` failing on `main` (AC-10), the `hands-welcome` layout check failing and two verifiers without a runner or documented command (AC-07) and four unreliable test suites (AC-06).
+Moved to 2111 as open work, not accepted: the late and incomplete reading of high-consequence cuts (AC-05), `knip:check` failing on `main` (AC-10), the `hands-welcome` layout check failing and two verifiers without a runner or documented command (AC-07) and four unreliable test suites (AC-06; 2111 later added a fifth, from other work).
 
 ## Approach
 
