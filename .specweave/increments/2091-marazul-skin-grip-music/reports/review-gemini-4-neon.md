@@ -1,41 +1,31 @@
-<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=unknown depth=standard repo=tidebreak-run/game base=b2c286c7e05c12eeb61326168890a08dec5a844f head=5fa3f7c7ee52632b2d406ba392ca6a48ca3282a7 at=2026-12-29T07:03:27.810Z -->
-# Review: 2091 Marazul close-up skin, wheel grip, and local music (round 2)
-Verdict: ship · risk: low · 6 files · 2 findings (0 critical, 0 high, 1 medium, 1 low)
-Reviewer context: new session (gemini-4-neon reviewing claude-fable-5.2; delta `bb15fb83c6457c2114a7ff75c52d4ad0d48fe669..5fa3f7c7ee52632b2d406ba392ca6a48ca3282a7` on `look/2091-skin-grip-music` in `tidebreak-run/game`)
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=claude depth=standard repo=tidebreak-run/game base=b2c286c7e05c12eeb61326168890a08dec5a844f head=35690cf064ecc1cd154719e16439d3f888172f01 at=2026-12-29T07:11:42.122Z -->
+# Review: 2091 Marazul close-up skin, wheel grip, and local music (round 3)
+Verdict: ship · risk: low · 1 file · 3 findings (0 critical, 0 high, 1 medium, 2 low)
+Reviewer context: new session (gemini-4-neon reviewing claude-fable-5.2; post-verify delta `5fa3f7c7ee52632b2d406ba392ca6a48ca3282a7..35690cf064ecc1cd154719e16439d3f888172f01` on `look/2091-skin-grip-music` in `tidebreak-run/game`)
 
-## [medium] tests/grip.check.ts:34-41 carried over from round 1: 8 mm wrap band and straight wheel only
+## [medium] tests/grip.check.ts:34-41 carried over from rounds 1 and 2: 8 mm wrap band and straight wheel only
 
-Unchanged since round 1, per the owner's December 28, 2026 decision to stop further pose fitting. Documented as a known limitation in `docs/lanes/2091-handoff.md:43`. Remains non-blocking.
+Unchanged per the owner's December 28, 2026 decision to stop further pose fitting. Documented as a known limitation in `/Users/anton/Projects/github/specweave-umb/.specweave/increments/2091-marazul-skin-grip-music/spec.md` ("State, December 29, 2026"), `docs/lanes/2091-handoff.md:41`, and `ledger.jsonl:9`. Non-blocking.
 
-## [low] tests/people.check.ts:562-565 `helm` mirrors `holdAt`'s `.016` and `.005` offsets rather than measuring finger joints
+## [low] tests/people.check.ts:562-565 carried over from round 2: `helm` mirrors `holdAt`'s `.016` and `.005` offsets
 
-In commit `5fa3f7c7`, `part('helm')` changed `hollow(J.handL, 1)` to `hollow(J.handL, 1, .016, .005)`, adding `ahead = 0.016` along hand local `+X` and subtracting `out = 0.005` along hand local `+Y`.
+Unchanged per the owner's December 29, 2026 decision to keep the fitted grip and measure the crease under the fingers; the realism lead reviewed `5fa3f7c7` and agreed, and finger-to-rim contact is covered by `check:grip`. Non-blocking.
 
-Checking the algebra against `src/people/seat.ts:195-201` (`holdAt`, `case 'wheel'`) and `src/people/seat.ts:225-229` (`handTurn`):
+## [low] /Users/anton/.specwithcode/m4/scratch/2026-12-26-marazul-look/checks-2091/receipt.sh:7-8 checks line count only, so it could pass with a missing check
 
-1. `handTurn(g.f, g.n, 0, Hq)` sets left-hand local `+X = normalize(g.f)` and local `+Y = normalize(-g.n + (g.n · X) X) = -n_perp_hat` (so `-Y = +n_perp_hat`).
-2. `holdAt` sets `g.p = P_rim - 0.016 * f_hat - 0.005 * n_hat` on radius `st.radius - 0.014 - 0.005` (`GRIP_IN.runabout = 0.005`).
-3. `reach()` (`src/people/reach.ts:35`) solves `w.p[handL] + Hq * PALM = g.p`.
-4. `hollow(J.handL, 1, .016, .005)` therefore evaluates `g.p + 0.016 * X - 0.005 * Y = P_rim + 0.005 * (n_perp_hat - n_hat)`.
+`receipt.sh:7` checks `[ "$(wc -l < "$Q/SUMMARY" | tr -d ' ')" = 8 ]` and `receipt.sh:8` checks `grep -v ' exit 0 ' "$Q/SUMMARY"`. For `last.sh:6`'s output format (`<name> exit <code> <sec> s`), a red check fails line 8 reliably. However, because `last.sh:6` appends via `tee -a "$OUT/SUMMARY"` and `receipt.sh:7` never checks the set of 8 required check names (`typecheck`, `audio`, `grip`, `seat`, `units`, `render`, `films`, `people`) or deduplicates them, a partial re-run with duplicate green lines (for example, 4 checks run twice without `people`) would have 8 lines matching `' exit 0 '` and exit 0 with a missing check. Neither `last.sh` nor `receipt.sh` verifies that `q7/<name>.log` exists or that the scratch checkout had a clean working tree when `q7/REV` was recorded.
 
-What it still proves: the test is not a full tautology. It exercises the live runabout on water (`seatNow`, `boatBerth` `NEARER`/`slide`, trunk lean, `put()`/`reach()` IK, `handTurn` axis signs, and boat-to-world transform) and measures against `st.radius - 0.014` without duplicating `GRIP_IN.runabout`, yielding `0.5 cm` for both Mara and Rio in `q7/people.log` (limit `1.2 cm`) with `r.miss < 0.005`. Anatomically, `(PALM[0] + 0.016, PALM[1] - 0.005, PALM[2]) = (0.101, -0.035, 0.010)` also sits under the proximal phalanges just distal to the finger MCP knuckles (`x = 0.088-0.092 m` in `src/people/skeleton.ts:29-30`) for a 38 mm boat rim.
+Direct inspection of `q7` confirms the actual run is honest and complete: `q7/SUMMARY` lists all 8 distinct required checks with `exit 0`, every `q7/*.log` file confirms pass (`people.log` ends `people ok, 24 parts in 526.1 s` with `helm` at `0.5 cm`), `q7/REV` is `5fa3f7c7ee52632b2d406ba392ca6a48ca3282a7`, and `/Users/anton/.specwithcode/m4/scratch/2026-12-26-marazul-look/game` is clean at `35690cf064ecc1cd154719e16439d3f888172f01`. Fix (if reused in later increments): match each expected check name explicitly with an anchored regex `^<name> exit 0 [0-9]+ s$` and verify `git status --porcelain` was empty before running checks.
 
-Where it mirrors the code: copying `.016` and `.005` verbatim from `src/people/seat.ts:201` algebraically cancels `holdAt`'s helm offset. On its own, `part('helm')` cannot detect a wrong `holdAt` offset or an uncurled finger pose; independent proof that fingers actually lie on the rim rests on `tests/grip.check.ts`.
+## Scope and verification audit
 
-Fix (if tightened later without refitting poses): measure actual finger bone joints (`J.fingersL + 3..14` in `d.a.world`, as `part('book')` does at `tests/people.check.ts:516`) against the rim torus instead of re-applying `seat.ts:201`'s constants.
+- **Diff since round 2**: `5fa3f7c7ee52632b2d406ba392ca6a48ca3282a7` is the direct parent of `35690cf064ecc1cd154719e16439d3f888172f01`. `git -C /Users/anton/Projects/github/specweave-umb/tidebreak-run/game diff --stat 5fa3f7c7 35690cf` touches only `docs/lanes/2091-handoff.md` (`9 insertions(+), 11 deletions(-)`). No code or test files changed. The round 2 nit on the stale red `helm` note is resolved.
+- **Verification report**: `/Users/anton/Projects/github/specweave-umb/.specweave/increments/2091-marazul-skin-grip-music/reports/verify.md` is `PASS` (December 29, 2026, `2026-12-29T07:08:10.802Z`). Its 4th command runs `receipt.sh` (exit 0) and confirms `35690cf` differs from checked `5fa3f7c7` only under `docs/`.
+- **Underlying `q7` logs**: `q7/typecheck.log` (0 bytes, exit 0), `q7/audio.log` (`all 29 audio checks passed`, exit 0), `q7/grip.log` (`ok grip: deepest -5 mm, furthest off 2 mm, least round 112 degrees`, exit 0), `q7/seat.log` (`seats ok: 13 inertias, 9 cabins, 120 bodies`, exit 0), `q7/units.log` (`479 shaders, 168 materials, none reads more than 16 textures on WebGL2`, exit 0), `q7/render.log` (`render: 76 checks passed`, exit 0), `q7/films.log` (`films ok (0.5 s)`, exit 0), and `q7/people.log` (`people ok, 24 parts in 526.1 s`, `helm` mara and rio `0.5 cm` from the middle of the rim, `2.2 cm` from the knob, exit 0).
+- **Ledger audit** (`/Users/anton/Projects/github/specweave-umb/.specweave/increments/2091-marazul-skin-grip-music/ledger.jsonl`): no line claims more than the logs show.
+  - `T-01` (`ledger.jsonl:7`): counts (`479 shaders, 168 materials, none over 16 textures`, `76 passed`) match `q7/units.log` and `q7/render.log`; `/Users/anton/.specwithcode/m4/scratch/2026-12-26-marazul-look/lab/cmp_rio.png` exists from December 26, 2026 (pre-merge); post-merge drops are stated plainly.
+  - `T-02` (`ledger.jsonl:9`): metrics (`deepest 5 mm`, `furthest 2 mm off`, `least round 112 degrees`, Mara and Rio on four cars and both boats `runabout` and `rescue`, `24 parts`, `helm 0.5 cm`) match `q7/grip.log`, `tests/grip.check.ts`, `q7/seat.log`, and `q7/people.log`; the open `grip.check.ts` medium finding is disclosed.
+  - `T-03` (`ledger.jsonl:11`): `29 passed` matches `q7/audio.log`; old-player failure matches `q6/audio-on-old-player.log` (`1 FAILED`, `'b' !== 'a'`); headless `TB_MUSIC_DIR` run on `54655a04` (`q5/REV`) matches `q5/music-run.log` (no `src/audio/` or `vite.config.ts` changes between `54655a04` and `35690cf`); explicitly discloses that no production build was run and relies on `apply: 'serve'` in `vite.config.ts:30` (verified, and no music files exist in the branch diff).
+  - Accepted skips (`ledger.jsonl:12-13`): `AC-01` (`node tools/scene.mjs opening --shots asks,answers`) and `AC-04` (`frame time comparison`) accurately reflect the owner's December 28, 2026 scope change recorded in `spec.md`.
 
-## Round 1 findings status
-
-- Closed `[medium]` `src/audio/music.ts:82-88`: fixed in `54655a04` (`Rotation.mark` at `src/audio/music.ts:43`, called on `back` resume at `src/audio/music.ts:85`). Does not alter `#left` bags; prevents back-to-back repeats when a resumed track ends an empty bag. Deterministic regression test added in `tests/audio.check.ts:275-280` (rewritten in `c964ba59` with `rolls = [0, 0, 0, .99]` and `k === 4`). Verified failing on the old player (`'b' !== 'a'` in `/Users/anton/.specwithcode/m4/scratch/2026-12-26-marazul-look/checks-2091/q6/audio-on-old-player.log`) and passing on the fix (`all 29 audio checks passed` in `q6/audio.log` and `q7/audio.log`).
-- Carried over `[medium]` `tests/grip.check.ts:34-41`: not changed per December 28 scope cut; documented in `docs/lanes/2091-handoff.md:43`.
-- Closed `[low]` `src/people/draw/materials.ts:91`: fixed in `54655a04` (`src/people/draw/materials.ts:93-94`). `on` (`tbSkin`) and `eye = on.z` are computed before `skin(...)`, passing `flesh: eye.oneMinus()` and removing the redundant `tbFlesh` varying. All `o.flesh` uses in `src/render/shaders/skin.ts:120,126,128,130` are fragment-stage.
-- Closed `[low]` `vite.config.ts:44-45`: fixed in `54655a04` (`vite.config.ts:44-45`). `lstatSync(f, { throwIfNoEntry: false })` and `!st?.isFile()` return 404 if a file vanishes or becomes a symlink after `list()`, and `if (!st.size)` returns an empty `200` with `Content-Length: 0` instead of `416` on plain `GET`.
-
-## Checks reviewed
-
-- `/Users/anton/.specwithcode/m4/scratch/2026-12-26-marazul-look/checks-2091/q7/REV`: `5fa3f7c7ee52632b2d406ba392ca6a48ca3282a7`.
-- `/Users/anton/.specwithcode/m4/scratch/2026-12-26-marazul-look/checks-2091/q7/SUMMARY`: `typecheck` (exit 0), `audio` (exit 0, 29 passed), `grip` (exit 0, deepest -5 mm, furthest off 2 mm, least round 112 degrees), `seat` (exit 0, 9 cabins, 120 bodies), `units` (exit 0, 479 shaders, 168 materials, max 16 textures on WebGL2), `render` (exit 0, 76 passed), `films` (exit 0).
-- `/Users/anton/.specwithcode/m4/scratch/2026-12-26-marazul-look/checks-2091/q7/people.log`: `check:people` was still running its final `contact` shards (`cars2`, `shoved`) at the end of this review; `SUMMARY` does not yet have a `people` exit line. All 23 non-contact parts already passed, including `helm` (`ok helm mara 0.5 cm from the middle of the rim, 2.2 cm from the knob, rio 0.5 cm from the middle of the rim, 2.2 cm from the knob (0.7 s)`), along with `contact` shards through `scan1`. Wait for `people exit 0` in `q7/SUMMARY` before `specweave verify`.
-- `/Users/anton/.specwithcode/m4/scratch/2026-12-26-marazul-look/checks-2091/q5/music-run.log`: headless run with `TB_MUSIC_DIR` confirmed menu (`04-easy-coastline`), cruise (`01-leonida-sunset`), pursuit (`03-hurricane-anthem`), cruise resume (`01-leonida-sunset`), sea (`01-leonida-sunset`), tension (`02-windsor-night-drive`), win (`03-hurricane-anthem`), Range `206` (`bytes 100-199/3808412`), outside-folder `404`, and cross-site `404`.
-
-Nits: `docs/lanes/2091-handoff.md:19,31,37-39,47` still reports `helm` as red on `c964ba59` because it was written before `5fa3f7c7`; `vite.config.ts:45` returns `200` without `Content-Type` even for a `Range` request on a 0-byte file (harmless since empty audio fails decode).
+Nits: `docs/lanes/2091-handoff.md:37` attributes the earlier `helm` failure to `c964ba59`, though `check:people` ran on `54655a04` (`q5`, only `tests/audio.check.ts` differed in `c964ba59`).
