@@ -42,3 +42,23 @@ As with the first one, `repo` and `base` in their first lines name the umbrella,
 - **Open:** the usage hub finding is AC-05 and T-04.
 - **Accepted, low:** if the newest reading has no weekly window, the hint can use another machine's older weekly figure until that week ends.
 - **Not verified:** the live Usage page, live desktop notifications, a real two-machine account, and real iPhone delivery.
+
+## Update after PR #2203
+
+| File in `reports/reviews/` | Task | App commit read | Verdict |
+|---|---|---|---|
+| `review-gemini-4-neon-5.md` | T-04, round 1 | `ce0fb95db` | ship, 2 medium and 2 low findings |
+| `review-gemini-4-neon-6.md` | T-04, round 2 (changes since round 1) | `6ca2cad24` | ship, no findings |
+
+`repo` and `base` in their first lines name the umbrella again. The app base is `cc542f18f`. The round 1 text was taken from the reviewer's final message, with file links shortened.
+
+- **Merged:** T-04 as `5261e7239`, identical to the reviewed change. All 31 GitHub checks passed on `6ca2cad24`.
+- **Fixed after round 1:** one reset with an unusual date stopped the whole hub refresh, and a reset with a blank id hid its account.
+- **Basis for closing:** each task has its own independent review with the verdict ship. No single review read the whole increment.
+
+Follow-ups, not fixed. Both leave the behavior from before this increment:
+
+- **Medium:** if a machine's reading has an unreadable timestamp, a hub's newer balance is ignored (`packages/shared/src/usageLimits.ts:266`, and `:254` between two hubs).
+- **Low:** the machine's older balance still shows when the hub's reading has no usage windows, or when an older-version hub was read after a newer one. A hub host on an older version sends only a count, so the machine's list stays there too.
+
+Not verified: a live usage hub, the live Usage page, live desktop notifications, and a real two-machine account.
