@@ -97,6 +97,25 @@ Mockup: `reports/mockup.html` and `reports/mockup.png` in this folder (five stat
 ### Open
 - D-07 (measured in T-01) Is `/Library/Preferences/com.apple.networkextension.plist` unlocked by Full Disk Access or protected by macOS regardless? On M5 an agent shell could read it; the refused step was a write under root in Terminal. AC-13 is worded to hold either way.
 
+## What keeps this open (checked December 29, 2026)
+
+Read against app main `39846d98fc` by two readers. No route was found by which the password leaks, but AC-06 is a security criterion and its tests do not cover what it asks. It is not accepted as it is.
+
+Missing tests:
+
+- **AC-06, main gap.** `elevatedRun.test.ts` uses a stand-in `sudo` and a marker password, but searches for the marker only in the wrapper's own output, and only after a successful run. The missing test drives a prompted run through the terminal manager, for a correct password, a wrong password, Cancel, Stop and a timeout. It then searches the WebSocket events, the terminal history file, the server log, the trace, the thread and the provider requests for the marker.
+- **AC-07.** No test proves that no agent tool can start the prompt, or that provider processes and agent shells never get the helper. Both hold by reading the code only.
+- **AC-14, AC-12.** No test covers the text shown after "Open in Terminal".
+
+Where the code and the criteria differ:
+
+- **AC-09 fails.** When `sudo` needs no password, the block should run on every platform. On Linux, and on a Mac without a desktop session, it is refused before that is checked, and a test on main asserts the refusal.
+- **AC-06, first sentence.** The password is now read by a small Perl helper that Persi writes and its own wrapper starts, not by a helper that `sudo` starts.
+- **AC-04.** The real runs on M5 (`reports/spike.md`) used an earlier way of passing the password. The version that shipped has no recorded run with the real `sudo`.
+- **AC-11** names Windows, where the block runs as a plain run by design. **AC-16** quotes a button text that differs from the app's.
+
+The real-machine check stays as written in T-06. It would also cover the AC-04 gap.
+
 ## Tasks
 
 ### T-01 Prove the prompt and the ticket on real Macs
