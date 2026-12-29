@@ -1,16 +1,18 @@
 {
   "id": "1707-elevenlabs-reply-voice",
   "uuid": "98134254-394b-4123-b507-51222e4d9d69",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T04:28:22.731Z",
-  "updated": "2026-12-29T06:02:33.176Z",
-  "lastActivity": "2026-12-29T06:02:33.176Z",
+  "updated": "2026-12-29T06:02:35.425Z",
+  "lastActivity": "2026-12-29T06:02:35.425Z",
   "title": "Persi speaks iPhone and Watch replies in the owner's ElevenLabs voice",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
-  "externalLinks": {}
+  "externalLinks": {},
+  "pausedReason": "Both reply voice defects are fixed and merged (PR 2209). Only AC-02 is unproven: nobody has heard a Watch reply in the ElevenLabs voice, and the Watch app playback has no test. Next: an agent adds a Watch playback test, or Anton asks one question on the Watch and hears the reply.",
+  "pausedAt": "2026-12-29T06:02:35.425Z"
 }
