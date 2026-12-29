@@ -1,37 +1,35 @@
-# Basic scans for pending vskill submissions without model calls
+# Basic scans for pending vskill submissions
 
 ## Problem
 
-Basic scans for pending vskill submissions without model calls
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+The dashboard groups waiting and in-flight submissions. At current throughput even a free model cannot provide timely coverage.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Read-only measurement, offline deterministic screening of supplied content, and Queue Monitor dead-letter readback. No deployment, production writes, model requests, new credentials, software installation or publication. Leave 0752 alone.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: A dated report reconciles counts, age, throughput, queue alerts and limits, with rollout, cost and rollback.
+- [ ] AC-02: A bounded offline batch produces one basic-only result per input, reuses identical content and distinguishes missing or invalid content. It cannot publish or call models.
+- [ ] AC-03: Queue Monitor can display the retained DLQ page, keeps cumulative count separate and distinguishes read failure from empty.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Reuse Tier 1 on exact SKILL.md bytes in an isolated offline batch. Keep output outside approval state. Hydrate the existing bounded admin index in small groups.
 
-## Decisions
+## Review
 
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+- Required: yes
+- Depth: deep
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Measure backlog and plan production stages
+- AC: AC-01 | Files: .specweave/increments/2108-pending-skill-basic-scans/reports/backlog.md | Test: test -s .specweave/increments/2108-pending-skill-basic-scans/reports/backlog.md
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-02 Screen local batches
+- AC: AC-02 | Files: repositories/anton-abyzov/vskill-platform/scripts/basic-screen.ts, repositories/anton-abyzov/vskill-platform/src/lib/scanner/basic-screen.ts, repositories/anton-abyzov/vskill-platform/src/lib/scanner/__tests__/basic-screen.test.ts | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- basic-screen
+
+### T-03 Resolve dead-letter entries
+- AC: AC-03 | Files: repositories/anton-abyzov/vskill-platform/src/app/api/v1/admin/queue/dlq/route.ts, repositories/anton-abyzov/vskill-platform/src/app/api/v1/admin/queue/dlq/__tests__/route.test.ts, repositories/anton-abyzov/vskill-platform/src/app/admin/queue/page.tsx | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- admin/queue/dlq

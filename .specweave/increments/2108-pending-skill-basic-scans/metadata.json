@@ -8,5 +8,9 @@
   "updated": "2026-12-29T06:19:22.312Z",
   "lastActivity": "2026-12-29T06:19:22.312Z",
   "title": "Basic scans for pending vskill submissions without model calls",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/vskill-platform"
+  ]
 }
