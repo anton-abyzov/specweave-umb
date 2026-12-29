@@ -109,7 +109,7 @@ All 33,106 handoff events are from December 2026: about 23 GiB in 29 days. Witho
 | Every other event, projection, receipt and index | Retained, untouched |
 | Removed | Nothing |
 
-Nothing is unrecoverable by design: a compacted file can be expanded back to the original content, and the check in T-04 compares every handoff event of the compacted copy with the snapshot. What a compaction does lose is the ability of an app version without the new reader to open the file. That is the main risk, and the reason the original file is kept as the rollback.
+Nothing is unrecoverable by design: a compacted file can be expanded back to the original content, and the check in T-04 compares every handoff event of the compacted copy with the snapshot. What a compaction does lose is correct reading by an older build. An app version without the new reader (a build before migration 83) still opens a compacted file. It logs a warning that migration 83 is unknown and reads the id lists of stored-once handoff events as empty, without an error. Handoff delivery keeps working there, because it reads the handoff projection, which holds the full lists, until a projection rebuild runs on that older build and writes the empty lists into the projection. That is the main risk, and the reason the original file is kept as the rollback. The same holds without any compaction once the new build has written stored-once events: a manual downgrade after that needs the database backup taken before the update restored, not only the older app.
 
 ## Evidence
 
