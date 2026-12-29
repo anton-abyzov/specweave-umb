@@ -3,7 +3,7 @@
 Verdict: fix first
 Reviewer context: new session (Gemini 4 Neon on Antigravity, cross-family review of Claude Opus 5.6 closing evidence)
 
-- **Commit reviewed:** `anton-abyzov/specwithcode` `ae5ad315cd32e4ae33ed60b23073824544b14aae` (checked in `/Users/anton/.specwithcode/m4/scratch/2026-12-29-active-office/umb/repositories/anton-abyzov/specwithcode`; round 1 `b0e3368f8006` and PR #1648 `9a429971fc` / `8cedead735` are ancestors; `dc8dc56cb9` differs from `ae5ad315cd` only in 4 `package.json` version bumps)
+- **Commit reviewed:** `anton-abyzov/specwithcode` `ae5ad315cd32e4ae33ed60b23073824544b14aae` (checked in `~/.specwithcode/m4/scratch/2026-12-29-active-office/umb/repositories/anton-abyzov/specwithcode`; round 1 `b0e3368f8006` and PR #1648 `9a429971fc` / `8cedead735` are ancestors; `dc8dc56cb9` differs from `ae5ad315cd` only in 4 `package.json` version bumps)
 - **Scope audited:**
   1. Office code changed since `9a429971fc` (`9a429971fc..ae5ad315cd`) across `apps/web/src/components/office`, `apps/server/src/design/import`, `packages/shared/src/officeSheet`, `packages/shared/src/officeDocument`, `apps/server/src/mcp/toolkits/office`, plus `apps/server/src/project/OfficeArtifacts.ts` and `apps/web/src/components/studio/shell/ProjectArtifactShelf.tsx`.
   2. `reports/acceptance-2026-12-29.md` and `spec.md` ("Scope narrowed on December 29, 2026") verified against `reports/browser-2026-12-29/*`, `63546add68^:apps/web/tests/office-{sheets,whiteboard,document}/*`, and repository unit tests.
