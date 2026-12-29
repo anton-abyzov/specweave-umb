@@ -12,7 +12,7 @@ December 28, 2026. This follows [the reconciliation](reconciliation.md), which r
 
 The site's `src/content/docs/docs.json` records `sourceCommit` `96341de146c5300d2c8adebfe111ddac6dd3e4a8`. Eleven guides and the feature catalogue differ from the earlier live import of `7afa1796cf`: add-a-machine, command-line, computer-use, install, outside-agents, phone, provision-a-machine, remote-access, shared-desktop, sharing and welcome-wizard.
 
-`specweave verify 2059` passed all nine commands twice: at 22:46 UTC on the candidate (site `853d4508e6`), and again at 23:09 UTC after the merge on site `main` `b4826650cd`, with CI proof for the site, SpecWeave and the app. The committed [verify.json](verify.json) is the second run. Its 8/8 count comes from the checkboxes in the spec; see Limits.
+`specweave verify 2059` passed all nine commands at 22:46 UTC on the candidate (site `853d4508e6`) and at 23:09 UTC after the merge on site `main` `b4826650cd`. The [latest verification](verify.json) ran after evidence recovery on December 29, 2026 at 04:39 UTC against the same merged site and app source. Its 8/8 count comes from the checkboxes in the spec. See the content checks below.
 
 ## Independent review
 
@@ -48,9 +48,9 @@ The four files above show the top 2200 px. Four more show the whole page down to
 - Links: every internal link on the page answered 200. Site CI also ran `check-links.mjs` on the built site.
 - "Not public until Anton accepts it": the library went public on December 26 with site #78. That part of the criterion describes the earlier private preview in site #77 and is history, not something the live page can show.
 
-## Limits
+## Limits at the December 28 review
 
-The December 26 inventory, capture rig, film drafts and six review files are missing from the tracked reports and the linux-mini copies checked. The ledger records the original runs. Whether the files still exist on M5 is unknown.
+The December 26 originals were unavailable to the first closure reviewer. The ledger alone could not establish their contents. See [the subsequent recovery](#december-29-recovery) for the new checks.
 
 ## Closure review, December 28
 
@@ -71,4 +71,58 @@ These are verbatim copies of the independent reports saved on linux-mini. The so
 - [Site and guides](reviews/2026-12-28-review-2059-persi-feature-library-a911d7-b408a1.md) **ship** on `853d4508e64371b9abd7d35af46cf10034f87892`. Source `/srv/work/github/specweave-umb/.specweave/increments/2059-persi-feature-library/reports/2026-12-28-review-2059-persi-feature-library-a911d7-b408a1.md`. SHA-256 `e44e82fb4e28522b94d30d2c0cfc0589a332dff1bad22f1a0a368dab4cc2a014`.
 - [Increment closure](reviews/2026-12-28-review-2059-persi-feature-library-5726b6-1cd5c7.md) **do not close** on `b6144ac546b31aafa1084eb672a65517910c9368`. Source `/srv/work/github/specweave-umb/.specweave/increments/2059-persi-feature-library/reports/2026-12-28-review-2059-persi-feature-library-5726b6-1cd5c7.md`. SHA-256 `5af92743d1b91622e685498401bd6f4858af44b71a8410ea8afc6d3d79279cbd`.
 
-2059 stays active. The site shipped. The closure verdict remains **do not close**.
+## December 29 recovery
+
+The sender on M5 reported a verified transfer of 132 files, 49,160,530 bytes, with zero failures or skips. I counted the same files and bytes on linux-mini. The bundle includes 12 previously tracked reports, one audit and 119 December 26 files. The 12 reports match umbrella `78f491e48`, before the report updates in [#595](https://github.com/anton-abyzov/specweave-umb/pull/595).
+
+The [119-file manifest](recovered-2059.sha256) was generated on linux-mini from the inbox, in bytewise relative-path order. Its SHA-256 is `ca522fde9b54834f97e7a2cec8d96fe0c240a46610491a08dc4fb3d61a42cf85`. All 119 files passed `sha256sum --strict -c recovered-2059.sha256` in the local reports folder. Only hashes and relative names are published. The originals, including both private drafts, remain outside Git.
+
+The sender's source manifest digest was `96c618f0555d09d78fe84bb34b80cbb2af670254f58c7254fc9dfae6d7603d6d`. The source manifest itself was not included. The receiver's transfer-status lookup returned “The file could not be read or written on this machine.” The inbox files were readable. The sender's transfer result and the independent local comparison are distinct checks.
+
+- All 59 individually listed, valid SHA-256 values in the M5 audit matched, including both inventories, both drafts and all six reviews.
+- The audit gives only 63 hex digits for `inventory/check.py`. The received file is 4,734 bytes as listed. Its hash is `392a9c1df041fa5725a71762f50b8856341a2c2074bc36a80623a292336e2d10`. The audit omits the `5` after `71762f`. This appears to be a transcription error. I inspected the checker and ran its three checks.
+- The remaining 59 intermediate JSON files were grouped under three directory digests without a serialization recipe. All 59 parsed and their combined size matched 2,625,072 bytes. Independent per-file comparison to the source for those files and the checker remains unavailable.
+
+### Content checks
+
+| Criterion | Evidence examined |
+| --- | --- |
+| AC-01 | The original feature check resolved file and line references for all 521 entries at app `9e64e7a8b8125501d710cec6905b686fe9983bf1`. It checked settings, routes, CLI and changelog coverage, with 72 exclusions. Documentation status totals were 118 correct, 265 outdated, 128 missing and 10 internal. |
+| AC-02 | The original page check passed the exact 170 app, 14 public and 22 tutorial identifiers with no duplicates. All 206 had audience and verdict. |
+| AC-03 | A second check rejected 48 candidate issues (`check.holds=false`). Of the other 608, 595 were applied in [app #2093](https://github.com/anton-abyzov/persi/pull/2093) and [SpecWeave #2411](https://github.com/anton-abyzov/specweave/pull/2411). The 13 exceptions match the reasons in `open-corrections.md`. Five Add a machine steps need a new recording. Join a Mac (5) and Personal and connections (2) were slated for retirement. One HTML renders picture was deferred to rollout. The original link check found pages for 400 features. Round 6 checked the index against all 57 original guides. At the deployed app source, the library checker resolved 415 guide links. |
+| AC-04 | The recommendation chooses persi.dev/docs, a page-first tutorial and short clips for discovery. It compares GitHub and spec-weave.com, cites search and channel data, and retains the old search entry if the first 20 pages attract fewer than 50 clicks in 60 days. I reproduced median views of 87 for 52 readable Shorts and 5 for 13 regular uploads. The channel recommendation rests on that discovery advantage. Reconsider the mix if regular videos catch up or clips fail to send readers to the tutorials. This last test clarifies the rationale, not a new publishing authorization. |
+| AC-05 | The original rig passed its headless self-test using installed Playwright and Chrome. It captured a clean 2x image and rejected all six private-text fixtures. The sample has eight illustrated steps and limits. Lines 74–96 explain local Linux administrator approval. The capture notes identify the isolated Mac and browser, Persi 1.3.37 and a local bridge. No new device or Linux session was used. |
+| AC-06 | `ffprobe` showed 1920 × 1080, 77.93 seconds, 2,338 frames and 1080 × 1920, 24.70 seconds, 741 frames. I inspected the script, capture list, frame review and contact sheet for both drafts. The tutorial has onscreen captions and the Short uses headlines. The permission sequence includes the code step, control and unlock explanation. The capture list identifies the real screens. No raw pairing-code capture was requested. Neither draft was published. |
+| AC-07 | The December 26 review checked the gated build and both widths and themes. The December 28 captures above cover the accepted public page. Four image checksums and four full-page dimensions were rechecked. |
+| AC-08 | All six original reports match the audit hashes and the ledger revisions. Their dispositions are below. The December 28 site and closure reports are separate reviews, recorded as ledger notes. Acceptance of Gemini changes only the reviewer choice. |
+
+### Original review findings
+
+The six reports are identified by ordinal and digest in the manifest. Their order follows the ledger. Round 5 has an explicit response table for the 14 app findings from round 2. Round 6 checked both repositories, including the site changes from round 4.
+
+| Finding | Resolution in the original review evidence |
+| --- | --- |
+| R1 worker direction | R3 `68d529c27b1e` verified the outgoing row. |
+| R1 browser import | R3 verified Agent access and the expanded profile controls. |
+| R2 credential masking | R5 `42e3511a8960` checked the plain-language warning. |
+| R2 worker direction | R5 checked the app instructions against the outgoing row. |
+| R2 first Linux view | R5 checked the local grant and code step. |
+| R2 browser renewal | R5 verified saved viewing access. |
+| R2 and R5 relock guarantee | R6 `625c350656ed` checked the reconnect window, possible failure and Mac exceptions. |
+| R2 Linux sign-in | R5 verified the restart qualification. |
+| R2 browser unlock | R5 verified unlock-client limits. |
+| R2 removal | R5 confirmed the device-wide scope. |
+| R2 typing | R5 confirmed the Keys menu and Mac control requirement. |
+| R2 viewer controls | R5 confirmed the three inventory additions. |
+| R2 opt-in flags | R5 verified the two switch states. |
+| R2 terminal commands | R5 checked executable names and tool scope. |
+| R2 service cap | R5 confirmed the memory qualification. |
+| R2 revision and changelog | R5 checked source coverage. The recovered checker passed again. |
+| R4 and R5 route visibility | R6 checked site `655692949ab9`. I confirmed the conditional page extension and default-off setting at #77 merge `6c6bfd248a`. The later accepted public site keeps the conditional extension and enables the switch. |
+| R5 Linux display claims | R6 confirmed limits on proven viewing and display behavior. |
+| R5 SnapShots | R6 checked the platform restriction on shortcuts. |
+| R5 provisioning | R6 checked the qualified version claims. |
+| R5 cache duration | R6 verified default wording. |
+| R5 tutorial consent | R6 checked the revised unlock explanation. The sheet shows the checked box and the instruction to clear it for control only. |
+
+The original evidence is now available for a fresh closure decision. The December 28 **do not close** verdict is retained above. No missing evidence has been waived.
