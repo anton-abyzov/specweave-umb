@@ -6,3 +6,4 @@
 {"t":"T-01","e":"done","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:29:19.280Z","evidence":"Read-only production counts and staged plan in reports/backlog.md. Authenticated live DLQ count unavailable.\nHEAD 3a855949f8"}
 {"t":"T-02","e":"done","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:29:23.649Z","evidence":"Platform d94c68cc. 9 scanner tests passed. 10 snapshot rows, 9 distinct scans. No model or queue calls.\nHEAD 3a855949f8"}
 {"t":"T-03","e":"done","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:29:25.003Z","evidence":"Platform d94c68cc. 8 route and 6 page tests passed. Headless fixture verified retained, expired and unavailable states.\nHEAD 3a855949f8"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:40:07.257Z","note":"review by gemini-4-neon (google) at d94c68cc7798: ship · reports/reviews/review-gemini-4-neon-1.md"}
