@@ -1,12 +1,15 @@
 {
   "id": "2100-faster-install-smaller-footprint",
   "uuid": "3e55d94c-d723-47a2-b6c2-e63e7dc10338",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-28T23:39:57.549Z",
-  "updated": "2026-12-28T23:39:57.549Z",
-  "lastActivity": "2026-12-28T23:39:57.549Z",
+  "updated": "2026-12-29T00:09:32.820Z",
+  "lastActivity": "2026-12-29T00:09:32.820Z",
   "title": "Faster cross-OS install and updates with a smaller disk footprint",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
