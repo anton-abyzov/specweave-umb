@@ -1,0 +1,19 @@
+ok   Cmd: Space-drag by 130, 70 moves the view by 130, 70
+ok   Cmd: Mod+A then Mod+D duplicates 2 to 4
+ok   Cmd: Mod+Z undoes
+ok   Cmd: Mod+Shift+Z redoes
+ok   Cmd: Mod+G groups
+ok   Cmd: Mod+= zooms in (110%)
+ok   Cmd: Mod+0 resets zoom
+ok   Cmd: Mod+- zooms out (90%)
+ok   Cmd: no key reached the app ()
+ok   Ctrl: Space-drag by 130, 70 moves the view by 130, 70
+ok   Ctrl: Mod+A then Mod+D duplicates 2 to 4
+ok   Ctrl: Mod+Z undoes
+ok   Ctrl: Mod+Shift+Z redoes
+ok   Ctrl: Mod+G groups
+ok   Ctrl: Mod+= zooms in (110%)
+ok   Ctrl: Mod+0 resets zoom
+ok   Ctrl: Mod+- zooms out (90%)
+ok   Ctrl: no key reached the app ()
+18 passed, 0 failed; captures in ~/.specwithcode/m4/scratch/2026-12-29-active-office/evidence/whiteboard-supplement2

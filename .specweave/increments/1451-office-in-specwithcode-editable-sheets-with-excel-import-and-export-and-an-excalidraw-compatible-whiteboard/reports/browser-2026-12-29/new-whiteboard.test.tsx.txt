@@ -1,0 +1,39 @@
+// @vitest-environment jsdom
+// Scratch check for increment 1451 (not in the repository): the New menu's Whiteboard item.
+import { EnvironmentId } from "@specweave-studio/contracts";
+import { act } from "react";
+import { createRoot } from "react-dom/client";
+import { expect, it, vi } from "vite-plus/test";
+
+const state = vi.hoisted(() => ({ canWrite: true, writes: [] as Array<{ cwd: string; relativePath: string; contents: string }> }));
+vi.mock("~/state/session", () => ({ useEnvironmentScope: () => state.canWrite }));
+vi.mock("~/state/projects", () => ({ projectEnvironment: { writeFile: "writeFile" } }));
+vi.mock("~/state/use-atom-command", () => ({
+  useAtomCommand: () => async (request: { input: (typeof state.writes)[number] }) => {
+    state.writes.push(request.input);
+    return { _tag: "Success", value: { relativePath: request.input.relativePath } };
+  },
+}));
+import { ArtifactNewMenu, type CreatedArtifact } from "../studio/shell/ArtifactNewMenu";
+import { useNewWhiteboardEntry } from "./whiteboard/newWhiteboardEntry";
+
+const created: CreatedArtifact[] = [];
+function Shelf() {
+  const entry = useNewWhiteboardEntry({ environmentId: EnvironmentId.make("host"), workspaceRoot: "/repo" });
+  return <ArtifactNewMenu entries={entry ? [entry] : []} onCreated={(value) => created.push(value)} />;
+}
+it("New, Whiteboard writes an empty drawing in the artifacts folder and hands it to the shelf", async () => {
+  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
+  const container = document.body.appendChild(document.createElement("div"));
+  const root = createRoot(container);
+  await act(async () => root.render(<Shelf />));
+  await act(async () => document.querySelector<HTMLElement>("[data-artifact-new]")!.click());
+  await act(async () => void (await vi.waitFor(() => expect(document.querySelector('[data-artifact-new-item="whiteboard"]')).not.toBeNull())));
+  await act(async () => document.querySelector<HTMLElement>('[data-artifact-new-item="whiteboard"]')!.click());
+  await vi.waitFor(() => expect(created).toHaveLength(1));
+  expect(state.writes).toHaveLength(1);
+  expect(state.writes[0]!.relativePath).toMatch(/^\.specweave\/artifacts\/whiteboard-[\w-]+\.excalidraw$/);
+  expect(JSON.parse(state.writes[0]!.contents)).toMatchObject({ type: "excalidraw", elements: [] });
+  expect(created[0]!.path).toBe(state.writes[0]!.relativePath);
+  await act(async () => root.unmount());
+});

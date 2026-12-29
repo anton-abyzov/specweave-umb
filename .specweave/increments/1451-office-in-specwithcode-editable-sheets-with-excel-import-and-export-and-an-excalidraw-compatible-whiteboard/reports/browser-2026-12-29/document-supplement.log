@@ -1,0 +1,119 @@
+ok   Cmd: Mod+b makes strong
+ok   Cmd: Mod+b again clears strong
+ok   Cmd: Mod+i makes em
+ok   Cmd: Mod+i again clears em
+ok   Cmd: Mod+u makes u
+ok   Cmd: Mod+u again clears u
+ok   Cmd: Mod+Shift+KeyS makes s
+ok   Cmd: Mod+Shift+KeyS again clears s
+ok   Cmd: Mod+Shift+KeyX makes s
+ok   Cmd: Mod+Shift+KeyX again clears s
+ok   Cmd: Mod+e makes code
+ok   Cmd: Mod+e again clears code
+ok   Cmd: Mod+K adds a link
+ok   Cmd: Mod+Alt+1 makes heading 1
+ok   Cmd: Mod+Alt+0 makes heading 1 normal text
+ok   Cmd: Mod+Alt+2 makes heading 2
+ok   Cmd: Mod+Alt+0 makes heading 2 normal text
+ok   Cmd: Mod+Alt+3 makes heading 3
+ok   Cmd: Mod+Alt+0 makes heading 3 normal text
+ok   Cmd: Mod+Alt+4 makes heading 4
+ok   Cmd: Mod+Alt+0 makes heading 4 normal text
+ok   Cmd: Mod+Alt+5 makes heading 5
+ok   Cmd: Mod+Alt+0 makes heading 5 normal text
+ok   Cmd: Mod+Alt+6 makes heading 6
+ok   Cmd: Mod+Alt+0 makes heading 6 normal text
+ok   Cmd: Mod+Shift+Digit7 makes ol li
+ok   Cmd: Mod+Shift+Digit7 again undoes ol li
+ok   Cmd: Mod+Shift+Digit8 makes ul li
+ok   Cmd: Mod+Shift+Digit8 again undoes ul li
+ok   Cmd: Mod+Shift+Digit9 makes ul li
+ok   Cmd: Mod+Shift+Digit9 again undoes ul li
+ok   Cmd: Mod+Shift+KeyB makes blockquote
+ok   Cmd: Mod+Shift+KeyB again undoes blockquote
+ok   Cmd: Mod+Alt+KeyC makes pre
+ok   Cmd: Mod+Alt+KeyC again undoes pre
+ok   Cmd: Tab indents a list item
+ok   Cmd: Shift+Tab outdents it
+ok   Cmd: Mod+Shift+KeyE aligns center (center)
+ok   Cmd: Mod+Shift+KeyR aligns right (right)
+ok   Cmd: Mod+Shift+KeyJ aligns justify (justify)
+ok   Cmd: Mod+Shift+KeyL aligns left (left)
+ok   Cmd: Shift+Enter breaks the line in the paragraph
+ok   Cmd: Mod+Z undoes
+ok   Cmd: Mod+Shift+Z redoes
+ok   Cmd: Mod+Y redoes
+ok   Cmd: the second underline is there before the save
+ok   Cmd: and still there after the next paragraph
+ok   Cmd: nothing saved before Mod+S (autosave held off)
+ok   Cmd: Mod+S saves now
+ok   Cmd: Mod+/ opens the list with this platform's keys
+ok   Cmd: Export Markdown has # Field notes
+ok   Cmd: Export Markdown has **three days**
+ok   Cmd: Export Markdown has ## Findings
+ok   Cmd: Export Markdown has [the plan](https://example.com/plan)
+ok   Cmd: Export Markdown has | North | 14 |
+ok   Cmd: Export Markdown has *probe26x*
+ok   Cmd: italic survives the .docx
+ok   Cmd: underline survives the .docx
+ok   Cmd: the picture opens from the .docx with the same bytes
+ok   Ctrl: Mod+b makes strong
+ok   Ctrl: Mod+b again clears strong
+ok   Ctrl: Mod+i makes em
+ok   Ctrl: Mod+i again clears em
+ok   Ctrl: Mod+u makes u
+ok   Ctrl: Mod+u again clears u
+ok   Ctrl: Mod+Shift+KeyS makes s
+ok   Ctrl: Mod+Shift+KeyS again clears s
+ok   Ctrl: Mod+Shift+KeyX makes s
+ok   Ctrl: Mod+Shift+KeyX again clears s
+ok   Ctrl: Mod+e makes code
+ok   Ctrl: Mod+e again clears code
+ok   Ctrl: Mod+K adds a link
+ok   Ctrl: Mod+Alt+1 makes heading 1
+ok   Ctrl: Mod+Alt+0 makes heading 1 normal text
+ok   Ctrl: Mod+Alt+2 makes heading 2
+ok   Ctrl: Mod+Alt+0 makes heading 2 normal text
+ok   Ctrl: Mod+Alt+3 makes heading 3
+ok   Ctrl: Mod+Alt+0 makes heading 3 normal text
+ok   Ctrl: Mod+Alt+4 makes heading 4
+ok   Ctrl: Mod+Alt+0 makes heading 4 normal text
+ok   Ctrl: Mod+Alt+5 makes heading 5
+ok   Ctrl: Mod+Alt+0 makes heading 5 normal text
+ok   Ctrl: Mod+Alt+6 makes heading 6
+ok   Ctrl: Mod+Alt+0 makes heading 6 normal text
+ok   Ctrl: Mod+Shift+Digit7 makes ol li
+ok   Ctrl: Mod+Shift+Digit7 again undoes ol li
+ok   Ctrl: Mod+Shift+Digit8 makes ul li
+ok   Ctrl: Mod+Shift+Digit8 again undoes ul li
+ok   Ctrl: Mod+Shift+Digit9 makes ul li
+ok   Ctrl: Mod+Shift+Digit9 again undoes ul li
+ok   Ctrl: Mod+Shift+KeyB makes blockquote
+ok   Ctrl: Mod+Shift+KeyB again undoes blockquote
+ok   Ctrl: Mod+Alt+KeyC makes pre
+ok   Ctrl: Mod+Alt+KeyC again undoes pre
+ok   Ctrl: Tab indents a list item
+ok   Ctrl: Shift+Tab outdents it
+ok   Ctrl: Mod+Shift+KeyE aligns center (center)
+ok   Ctrl: Mod+Shift+KeyR aligns right (right)
+ok   Ctrl: Mod+Shift+KeyJ aligns justify (justify)
+ok   Ctrl: Mod+Shift+KeyL aligns left (left)
+ok   Ctrl: Shift+Enter breaks the line in the paragraph
+ok   Ctrl: Mod+Z undoes
+ok   Ctrl: Mod+Shift+Z redoes
+ok   Ctrl: Mod+Y redoes
+ok   Ctrl: the second underline is there before the save
+ok   Ctrl: and still there after the next paragraph
+ok   Ctrl: nothing saved before Mod+S (autosave held off)
+ok   Ctrl: Mod+S saves now
+ok   Ctrl: Mod+/ opens the list with this platform's keys
+ok   Ctrl: Export Markdown has # Field notes
+ok   Ctrl: Export Markdown has **three days**
+ok   Ctrl: Export Markdown has ## Findings
+ok   Ctrl: Export Markdown has [the plan](https://example.com/plan)
+ok   Ctrl: Export Markdown has | North | 14 |
+ok   Ctrl: Export Markdown has *probe26x*
+ok   Ctrl: italic survives the .docx
+ok   Ctrl: underline survives the .docx
+ok   Ctrl: the picture opens from the .docx with the same bytes
+118 passed, 0 failed

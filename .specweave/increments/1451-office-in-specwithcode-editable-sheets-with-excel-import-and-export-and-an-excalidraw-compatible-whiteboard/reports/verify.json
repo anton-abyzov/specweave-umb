@@ -3,7 +3,7 @@
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2026-12-29T13:52:43.178Z",
+  "ranAt": "2026-12-29T15:09:03.837Z",
   "increment": "1451-office-in-specwithcode-editable-sheets-with-excel-import-and-export-and-an-excalidraw-compatible-whiteboard",
   "commands": [
     {
@@ -31,11 +31,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "ae5ad315cd32e4ae33ed60b23073824544b14aae",
+        "sha": "a36acd3bdb7d7c413a22add1a70bc61c1bebe4a3",
         "repo": "anton-abyzov/persi",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52508349345/job/162476782931",
-        "checksPassed": 52,
-        "summary": "Verified by green GitHub CI on anton-abyzov/persi@ae5ad315cd32 (52 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52508349345/job/162476782931"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52544280058/job/162585294671",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@a36acd3bdb7d (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52544280058/job/162585294671"
       }
     },
     {
@@ -45,11 +45,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "ae5ad315cd32e4ae33ed60b23073824544b14aae",
+        "sha": "a36acd3bdb7d7c413a22add1a70bc61c1bebe4a3",
         "repo": "anton-abyzov/persi",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52508349345/job/162476782931",
-        "checksPassed": 52,
-        "summary": "Verified by green GitHub CI on anton-abyzov/persi@ae5ad315cd32 (52 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52508349345/job/162476782931"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52544280058/job/162585294671",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@a36acd3bdb7d (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52544280058/job/162585294671"
       }
     }
   ],
@@ -57,7 +57,7 @@
     "total": 8,
     "done": 8,
     "skippedAccepted": 0,
-    "mixed": 5,
+    "mixed": 7,
     "items": [
       {
         "id": "AC-01",
@@ -110,6 +110,15 @@
             "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
             "by": "claude@anton-m5max-proled",
             "at": "2026-12-29T13:49:02.137Z"
+          },
+          {
+            "check": "Ctrl+C, Ctrl+X and Ctrl+V on Windows or Linux",
+            "reason": "A Mac browser copies with Cmd only, so these three ran with Cmd; no Windows or Linux machine was used.",
+            "acceptedBy": "Anton Abyzov, by general direction; the agent chose this item",
+            "acceptedAt": "2026-12-29T14:18:30.880Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T14:18:30.887Z"
           }
         ]
       },
@@ -175,8 +184,18 @@
             "status": "skipped"
           }
         ],
-        "acceptance": "met",
-        "waivers": []
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "open, save back and import an .xlsx in a real browser, end to end",
+            "reason": "Covered by unit tests with stand-ins for the server calls; the running app was not used.",
+            "acceptedBy": "Anton Abyzov, by general direction; the agent chose this item",
+            "acceptedAt": "2026-12-29T14:18:37.025Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T14:18:37.032Z"
+          }
+        ]
       },
       {
         "id": "AC-07",
@@ -192,8 +211,18 @@
             "status": "skipped"
           }
         ],
-        "acceptance": "met",
-        "waivers": []
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "make a whiteboard from the New menu in the running app",
+            "reason": "A component test covers the menu item with a stand-in for the file write; the running app was not used.",
+            "acceptedBy": "Anton Abyzov, by general direction; the agent chose this item",
+            "acceptedAt": "2026-12-29T15:00:56.142Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T15:00:56.147Z"
+          }
+        ]
       },
       {
         "id": "AC-08",
@@ -219,6 +248,15 @@
             "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
             "by": "claude@anton-m5max-proled",
             "at": "2026-12-29T13:49:14.774Z"
+          },
+          {
+            "check": "open a file made on excalidraw.com",
+            "reason": "The round trip used the repository's own drawing and one with a picture added; the website was not used.",
+            "acceptedBy": "Anton Abyzov, by general direction; the agent chose this item",
+            "acceptedAt": "2026-12-29T14:18:39.834Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T14:18:39.839Z"
           }
         ]
       },
@@ -250,6 +288,15 @@
             "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
             "by": "claude@anton-m5max-proled",
             "at": "2026-12-29T13:49:18.470Z"
+          },
+          {
+            "check": "New document in the running app",
+            "reason": "The New document entry is covered by a unit test only.",
+            "acceptedBy": "Anton Abyzov, by general direction; the agent chose this item",
+            "acceptedAt": "2026-12-29T14:18:42.263Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T14:18:42.268Z"
           }
         ]
       }
@@ -338,6 +385,56 @@
       "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
       "by": "claude@anton-m5max-proled",
       "at": "2026-12-29T13:49:18.470Z"
+    },
+    {
+      "ac": "AC-02",
+      "check": "Ctrl+C, Ctrl+X and Ctrl+V on Windows or Linux",
+      "reason": "A Mac browser copies with Cmd only, so these three ran with Cmd; no Windows or Linux machine was used.",
+      "acceptedBy": "Anton Abyzov, by general direction; the agent chose this item",
+      "acceptedAt": "2026-12-29T14:18:30.880Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T14:18:30.887Z"
+    },
+    {
+      "ac": "AC-06",
+      "check": "open, save back and import an .xlsx in a real browser, end to end",
+      "reason": "Covered by unit tests with stand-ins for the server calls; the running app was not used.",
+      "acceptedBy": "Anton Abyzov, by general direction; the agent chose this item",
+      "acceptedAt": "2026-12-29T14:18:37.025Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T14:18:37.032Z"
+    },
+    {
+      "ac": "AC-08",
+      "check": "open a file made on excalidraw.com",
+      "reason": "The round trip used the repository's own drawing and one with a picture added; the website was not used.",
+      "acceptedBy": "Anton Abyzov, by general direction; the agent chose this item",
+      "acceptedAt": "2026-12-29T14:18:39.834Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T14:18:39.839Z"
+    },
+    {
+      "ac": "AC-11",
+      "check": "New document in the running app",
+      "reason": "The New document entry is covered by a unit test only.",
+      "acceptedBy": "Anton Abyzov, by general direction; the agent chose this item",
+      "acceptedAt": "2026-12-29T14:18:42.263Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T14:18:42.268Z"
+    },
+    {
+      "ac": "AC-07",
+      "check": "make a whiteboard from the New menu in the running app",
+      "reason": "A component test covers the menu item with a stand-in for the file write; the running app was not used.",
+      "acceptedBy": "Anton Abyzov, by general direction; the agent chose this item",
+      "acceptedAt": "2026-12-29T15:00:56.142Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog\" (relayed by the board coordinator thread, brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T15:00:56.147Z"
     }
   ],
   "ledgerMalformed": 0

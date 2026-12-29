@@ -66,11 +66,13 @@ Anton's direction, relayed by the board coordinator on December 29, 2026: "see w
 
 | Criterion | Decision | Accepted limitation | Still unverified | Where it lives now |
 |---|---|---|---|---|
-| AC-01 (app restart) | accepted as-is | The value is saved in the file, which the app reads again when it starts. | Editing a cell, quitting the app and opening it again. | nowhere, dropped |
-| AC-02 (a standing Playwright test per key) | accepted as-is | The checks passed on current main from a scratch copy, but PR 1457 removed them from the app on purpose (increment 1744). | Nothing today. A later break in a key would not be caught by a browser test. | nowhere, dropped |
-| AC-05 (opens in Microsoft Excel) | accepted as-is | LibreOffice opens and recalculates the file; Excel itself was never used. | The look and values in Excel. | nowhere, dropped |
-| AC-08 (opens on excalidraw.com) | accepted as-is | The file round-trips through the same Excalidraw editor; the website was not used. | Opening a saved file on excalidraw.com. | nowhere, dropped |
-| AC-11 (opens in Microsoft Word; Export PDF) | accepted as-is | LibreOffice opens the file with the same content; Word was never used, and the desktop Export PDF button was not run. | The look in Word, and the PDF the desktop app writes. | nowhere, dropped |
+| AC-01 (app restart) | accepted as-is | The browser checks save in memory and a server test covers the write to disk. The app reads the file again when it starts. | Editing a cell in the app, quitting and opening it again. | nowhere, dropped |
+| AC-02 (Ctrl+C, X and V; a standing Playwright test per key) | accepted as-is | Copy, cut and paste ran with Cmd only, because a Mac browser copies with Cmd. The other keys ran with both. PR 1457 removed the browser checks from the app on purpose (increment 1744), so they ran from a scratch copy. | Copy, cut and paste on Windows and Linux. A later break in a key would not be caught by a browser test. | nowhere, dropped |
+| AC-05 (opens in Microsoft Excel) | accepted as-is | LibreOffice opens and recalculates the file. Styles and widths were read back only with our own importer. Excel was never used. | The look in Excel and in LibreOffice, and the values in Excel. | nowhere, dropped |
+| AC-06 (end to end in a browser) | accepted as-is | Opening, saving back and importing are covered by unit tests with stand-ins for the server calls. | Opening an `.xlsx` in the running app, saving it, and importing from the Artifacts shelf. | nowhere, dropped |
+| AC-07 (New menu in the app) | accepted as-is | A component test picks Whiteboard in the New menu, with a stand-in for the file write. | Making a whiteboard from the Artifacts shelf in the running app. | nowhere, dropped |
+| AC-08 (excalidraw.com) | accepted as-is | A drawing round-trips through the same Excalidraw editor. The website was not used. | Opening our file on excalidraw.com, and opening a file made there. | nowhere, dropped |
+| AC-11 (Microsoft Word; Export PDF; New document in the app) | accepted as-is | LibreOffice opens the file with the same content. Word was never used, the desktop Export PDF button was not run, and New document is covered by a unit test only. | The look in Word, the PDF the desktop app writes, and New document in the running app. | nowhere, dropped |
 
 ## Tasks
 
