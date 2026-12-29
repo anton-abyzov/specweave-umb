@@ -37,3 +37,8 @@
 {"t":"T-14","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T16:11:44.370Z","evidence":"Review rounds 1 to 3, final verdict ship at 54a6e747f; CI 23 passed, 14 skipped\nHEAD 11276b552c","link":"https://github.com/anton-abyzov/persi/pull/2243","model":"claude-fable-5-2[1m]"}
 {"t":"T-15","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T16:12:06.642Z","model":"claude-fable-5-2[1m]"}
 {"t":"T-15","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T16:12:06.643Z","evidence":"reports/measurements.md: load benchmark within budget, picker screenshots byte-identical; live after-timings wait for the released build\nHEAD 11276b552c","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-29T16:17:41.289Z","note":"review by gemini-4-neon (google) at 1eb8e41ce66c: ship · reports/reviews/review-gemini-4-neon-10.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-29T17:44:27.647Z","note":"review by gemini-4-neon (google) at 187dadcb7c03: fix first · reports/reviews/review-gemini-4-neon-11.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-29T17:58:19.529Z","note":"review by gemini-4-neon (google) at 3cd20351c809: fix first · reports/reviews/review-gemini-4-neon-12.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-29T18:27:28.283Z","note":"review by gemini-4-neon (google) at 85c88349d811: ship · reports/reviews/review-gemini-4-neon-13.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-29T19:39:54.206Z","note":"review by gemini-4-neon (google) at ec20220bb9f9: ship · reports/reviews/review-gemini-4-neon-14.md"}
