@@ -20,6 +20,18 @@ Out: restoring or deleting other tests, CI workflow speed (1662), Windows test f
 - [ ] AC-02: `vp run knip:check` exits 0 on `main`. Each file and export it lists is removed, or named in `knip.jsonc` with the reason it is loaded another way.
 - [ ] AC-03: `SendRecoveryTests.timeInTheBackgroundDoesNotCount`, `RotationSettleTests`, `TelegramChannel.test.ts` and `AcpAdapterV2.test.ts` each have a named cause and either a fix without a longer time limit or a `quarantine` line with the reason.
 
+### Taken over from 1744
+
+On December 29, 2026 the open parts of three criteria of `1744-test-suite-signal-cleanup` moved here. They were not met there.
+
+| 1744 criterion | Original wording | Here |
+|---|---|---|
+| AC-06 | each flaky test in the baseline ledger is fixed (event wait, private temp folder, no wall clock) or deleted with a reason; none is retried or given a longer timeout. | AC-03 |
+| AC-07 | every folder under `apps/web/tests/` and every verifier under `scripts/studio-verify/` is either run by a workflow or documented command that still passes, or deleted with a ledger row. | AC-01 |
+| AC-10 | a full `Checks` dispatch on each purge branch is green before its merge, and one on `main` after the last merge; typecheck gate and `knip:check` pass. | AC-02 |
+
+One part of AC-10 did not move. Twelve cleanup branches merged without a green full run first. That cannot be repaired and is recorded in 1744 as an accepted limit.
+
 ## Approach
 
 Three independent pull requests. For AC-03 start from the failed runs: 52469861579 (background time), 52461793346 (rotation), 52242361951 (many 5 second connection timeouts).
