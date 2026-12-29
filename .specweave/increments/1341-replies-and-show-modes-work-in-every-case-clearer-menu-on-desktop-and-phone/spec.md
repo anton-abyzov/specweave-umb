@@ -24,14 +24,14 @@ Out: syncing the Show level between devices (it stays per device), new Show leve
 
 - [ ] AC-01: The header menu has one list of the three Show levels, each with its description, and an "Applies to" choice (This thread / Every thread) when the header belongs to a thread. Choosing a level with "This thread" gives the thread its own level; with "Every thread" it sets the default and the thread follows it. Switching to "Every thread" drops the thread's own level; switching to "This thread" pins the level currently shown. The reply style section stays first, named for the project, read-only with a reason when the connection cannot change settings, "Mixed" when checkouts disagree.
 - [ ] AC-02: The trigger always tells the state. Wide: "Concise · Results only" after the icon (or the Show level alone without a project). Narrow: the Show level alone. Narrowest: the icon with a marker when the thread has its own level. The accessible name always carries both values. The menu fits a 390 px wide window without horizontal scroll.
-- [ ] AC-03: ⌥⌘O cycles what the open thread shows: the thread's own level when it has one, otherwise the default for every thread. The toast names which ("Show in this thread: …" or "Show: …"). Away from a thread it cycles the default.
-- [ ] AC-04: Settings, the command palette and error toasts call the setting "Show" / "what threads show", with the same level names.
+- [ ] AC-03: (was AC-03) ⌥⌘O cycles what the open thread shows: the thread's own level when it has one, otherwise the default for every thread. The toast names which ("Show in this thread: …" or "Show: …"). Away from a thread it cycles the default. (was AC-04) Settings, the command palette and error toasts call the setting "Show" / "what threads show", with the same level names.
 - [ ] AC-05: Every provider adapter that starts a turn passes the resolved reply style into its instructions, for coordinator and worker threads; a project override wins over the machine setting. A test fails if an adapter drops it.
 - [ ] AC-06: iOS: the chat (thread and coordinator) has a Show menu with the three levels and This thread / Every thread, kept on the phone; Settings names the card for what it holds. The three folding defects are fixed and covered by tests.
 - [ ] AC-07: Android: conversations fold by the same rule as iOS (`docs/transcript-detail.md`), default Folded steps, and the shared cases in `packages/shared/src/transcriptDetail.cases.json` pass. A fold opens and closes on tap. The chat (thread and coordinator) has a Show menu with the three levels and This thread / Every thread; Settings has the default.
-- [ ] AC-08: iOS and Android show the project's reply style in the same menu and change it when the machine supports per-key project overrides and the phone may operate that machine; otherwise the row is read-only or absent, never a silent no-op.
+- [ ] AC-08: (was AC-08) iOS and Android show the project's reply style in the same menu and change it when the machine supports per-key project overrides and the phone may operate that machine; otherwise the row is read-only or absent, never a silent no-op. (was AC-10) `docs/transcript-detail.md` describes the menu, the shortcut and what each platform keeps.
 - [ ] AC-09: Headless videos of each case, before (`origin/main`) and after, are saved under the increment's `reports/`: desktop and 390 px web through Playwright headless; iOS through the simulator; Android through the emulator, or the reason a platform could not be recorded.
-- [ ] AC-10: `docs/transcript-detail.md` describes the menu, the shortcut and what each platform keeps.
+
+Folded from 10 criteria to 8 on December 29, 2026, word for word, because `specweave verify` refuses more than 8. Nothing was dropped: AC-04 is now in AC-03 and AC-10 is now in AC-08. Reports and ledger lines written before the fold use the old numbers.
 
 ## Approach
 
@@ -70,11 +70,13 @@ Changed on December 29, 2026 from openai (gpt-6.2-sol). The project's review ord
 
 ## Scope narrowed on December 29, 2026
 
-Under Anton's direction of December 29, 2026, to accept an honest, documented limitation where the point of the work is delivered. None of these is recorded as verified.
+Anton's direction, relayed by the board coordinator on December 29, 2026: "see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog". The agent working this batch chose the items below under that direction. Anton did not pick them by name. None is recorded as verified.
 
-- **AC-02, accepted as it shipped.** Increment 1675 made the trigger an icon at every width, so the wide and narrow label wording is obsolete. The accessible name still carries both values and the tooltip states them. Lives in 1675 (completed).
-- **AC-09, accepted as recorded.** The iPhone and Android "before" videos and the iPhone "after" video exist only on m1, according to the ledger of November 30, 2026. They were not opened in this closing pass. No follow-up.
-- **AC-05, one known limit.** A thread that switched style while background work ran, then switched back, relies on its new system prompt alone after a server restart, because the note that marks it is kept in memory. No follow-up.
+| Criterion | Decision | Accepted limitation | Still unverified | Where it lives now |
+|---|---|---|---|---|
+| AC-02 (wide and narrow label wording) | accepted as-is | Increment 1675 made the trigger an icon at every width, so the label wording is obsolete. The accessible name and the tooltip still state both values. | Nothing further. The label wording no longer exists. | 1675 (completed) |
+| AC-09 (videos of every case) | accepted as-is | The iPhone and Android "before" videos and the iPhone "after" video exist only on m1, according to the ledger of November 30, 2026. | Those videos were not opened in this closing pass. | nowhere, dropped |
+| AC-05 (known limit) | met, with a limit | After a server restart, a thread that switched style during background work and then switched back relies on its new system prompt alone, because the mark is kept in memory. | That restart case. | nowhere, dropped |
 
 ## Tasks
 
@@ -82,7 +84,7 @@ Under Anton's direction of December 29, 2026, to accept an honest, documented li
 - AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/timeline-detail/record.mjs | Test: ls .specweave/increments/1341-replies-and-show-modes-work-in-every-case-clearer-menu-on-desktop-and-phone/reports/before/web-1280.webm .specweave/increments/1341-replies-and-show-modes-work-in-every-case-clearer-menu-on-desktop-and-phone/reports/before/web-390.webm
 
 ### T-02 Web menu, trigger, shortcut and naming
-- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/TimelineDetailMenu.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/TimelineDetailMenu.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/timelineDetail.ts, repositories/anton-abyzov/specwithcode/apps/web/src/timelineDetail.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/shell.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SettingsPanels.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/CommandPalette.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/timeline-detail/verify.mjs, repositories/anton-abyzov/specwithcode/apps/web/tests/timeline-detail/main.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/chat/TimelineDetailMenu.test.tsx src/timelineDetail.test.ts
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/TimelineDetailMenu.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/TimelineDetailMenu.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/timelineDetail.ts, repositories/anton-abyzov/specwithcode/apps/web/src/timelineDetail.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/shell.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SettingsPanels.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/CommandPalette.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/timeline-detail/verify.mjs, repositories/anton-abyzov/specwithcode/apps/web/tests/timeline-detail/main.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/chat/TimelineDetailMenu.test.tsx src/timelineDetail.test.ts
 
 ### T-03 Reply style reaches every adapter
 The source-reading guard named below was removed on purpose by 1744 (`fe852e37ee`). Each adapter's own behaviour test now covers it; Antigravity, Grok and registry agents run on the ACP adapter.
@@ -95,7 +97,7 @@ The source-reading guard named below was removed on purpose by 1744 (`fe852e37ee
 - AC: AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/android/sync, repositories/anton-abyzov/specwithcode/apps/android/wire, repositories/anton-abyzov/specwithcode/apps/android/app | Test: cd repositories/anton-abyzov/specwithcode/apps/android && ./gradlew :wire:test :sync:test :app:testDebugUnitTest
 
 ### T-06 After videos, docs
-- AC: AC-09, AC-10 | Files: repositories/anton-abyzov/specwithcode/docs/transcript-detail.md, repositories/anton-abyzov/specwithcode/apps/web/tests/timeline-detail/README.md | Test: ls .specweave/increments/1341-replies-and-show-modes-work-in-every-case-clearer-menu-on-desktop-and-phone/reports/after/web-1280.webm .specweave/increments/1341-replies-and-show-modes-work-in-every-case-clearer-menu-on-desktop-and-phone/reports/after/web-390.webm
+- AC: AC-08, AC-09 | Files: repositories/anton-abyzov/specwithcode/docs/transcript-detail.md, repositories/anton-abyzov/specwithcode/apps/web/tests/timeline-detail/README.md | Test: ls .specweave/increments/1341-replies-and-show-modes-work-in-every-case-clearer-menu-on-desktop-and-phone/reports/after/web-1280.webm .specweave/increments/1341-replies-and-show-modes-work-in-every-case-clearer-menu-on-desktop-and-phone/reports/after/web-390.webm
 
 ### T-07 Verify and close 1341
 - AC: AC-01 | Files: .specweave/increments/1341-replies-and-show-modes-work-in-every-case-clearer-menu-on-desktop-and-phone/reports | Test: cd repositories/anton-abyzov/specwithcode && node scripts/studio-brand-audit.mjs

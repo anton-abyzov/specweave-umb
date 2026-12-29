@@ -1,0 +1,45 @@
+# Test cleanup leftovers: Jarvis setup layout, unused code check, unreliable tests
+
+## Problem
+
+1744 cleaned up the app's test suite. On December 29, 2026 three parts were still open, and none of them is about removing tests.
+
+- The headless check of the Persi Jarvis setup window fails. Some pages scroll by 2 to 105 px at 960 by 700, and two model pages scroll the window by 198 px at 390 by 844.
+- `knip:check` fails on `main`. It lists 27 unused files (18 on December 12). The second stage, unused exports, listed 1,657 on December 12 and was not run on December 29.
+- A few tests still fail now and then.
+
+## Scope
+
+In: the Jarvis setup window layout, `knip.jsonc` and unused code in the app, and the tests named in AC-03.
+
+Out: restoring or deleting other tests, CI workflow speed (1662), Windows test failures in the nightly platform run.
+
+## Acceptance Criteria
+
+- [ ] AC-01: `node apps/web/tests/hands-welcome/verify.mjs` exits 0 for every theme and width, by fixing the page layout and not by loosening the check.
+- [ ] AC-02: `vp run knip:check` exits 0 on `main`. Each file and export it lists is removed, or named in `knip.jsonc` with the reason it is loaded another way.
+- [ ] AC-03: `SendRecoveryTests.timeInTheBackgroundDoesNotCount`, `RotationSettleTests`, `TelegramChannel.test.ts` and `AcpAdapterV2.test.ts` each have a named cause and either a fix without a longer time limit or a `quarantine` line with the reason.
+
+## Approach
+
+Three independent pull requests. For AC-03 start from the failed runs: 52469861579 (background time), 52461793346 (rotation), 52242361951 (many 5 second connection timeouts).
+
+## Decisions
+
+### Asked
+- none
+### Defaulted (change any before sw-do)
+- D-01 Priority P2: nothing here blocks a release.
+### Open
+- none
+
+## Tasks
+
+### T-01 Make the Jarvis setup pages fit
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/HandsWelcome.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/hands-welcome/ | Test: `HANDS_ONLY=light,960 node apps/web/tests/hands-welcome/verify.mjs <site> <report>`
+
+### T-02 Make the unused code check pass
+- AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/knip.jsonc | Test: `vp run knip:check`
+
+### T-03 Fix or quarantine the remaining unreliable tests
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/, repositories/anton-abyzov/specwithcode/apps/ios/App/Tests/, repositories/anton-abyzov/specwithcode/apps/server/src/ | Test: each named suite passes 20 runs in a row

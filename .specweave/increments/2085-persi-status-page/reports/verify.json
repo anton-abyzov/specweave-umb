@@ -1,0 +1,338 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-29T14:42:35.988Z",
+  "increment": "2085-persi-status-page",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/persi-site",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "checks-receipt",
+        "sha": "5c46ad383648bd14b14e18db3d28231e1a710482",
+        "receiptPath": "/Users/anton/.specwithcode/checks-receipts/5c46ad383648bd14b14e18db3d28231e1a710482.json",
+        "summary": "Verified by checks-run receipt 5c46ad383648bd14b14e18db3d28231e1a710482.json on clean HEAD 5c46ad383648"
+      }
+    },
+    {
+      "cmd": "npm run lint",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/persi-site",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "5c46ad383648bd14b14e18db3d28231e1a710482",
+        "repo": "anton-abyzov/persi-site",
+        "url": "https://github.com/anton-abyzov/persi-site/actions/runs/52460284940/job/162287259953",
+        "checksPassed": 1,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi-site@5c46ad383648 (1 passing check): https://github.com/anton-abyzov/persi-site/actions/runs/52460284940/job/162287259953"
+      }
+    },
+    {
+      "cmd": "npm run build",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/persi-site",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "5c46ad383648bd14b14e18db3d28231e1a710482",
+        "repo": "anton-abyzov/persi-site",
+        "url": "https://github.com/anton-abyzov/persi-site/actions/runs/52460284940/job/162287259953",
+        "checksPassed": 1,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi-site@5c46ad383648 (1 passing check): https://github.com/anton-abyzov/persi-site/actions/runs/52460284940/job/162287259953"
+      }
+    },
+    {
+      "cmd": "node ../specweave-status/scripts/check-site.mjs .",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/persi-status",
+      "source": "config testing.ownerCommands"
+    },
+    {
+      "cmd": "npm test",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specweave-status",
+      "source": "config testing.ownerCommands"
+    },
+    {
+      "cmd": "npm run build",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specweave-status",
+      "source": "config testing.ownerCommands"
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568"
+      }
+    }
+  ],
+  "acs": {
+    "total": 8,
+    "done": 7,
+    "skippedAccepted": 1,
+    "mixed": 1,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-06",
+            "status": "done"
+          },
+          {
+            "id": "T-09",
+            "status": "done"
+          },
+          {
+            "id": "T-10",
+            "status": "done"
+          },
+          {
+            "id": "T-16",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-04",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-05",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          },
+          {
+            "id": "T-07",
+            "status": "done"
+          },
+          {
+            "id": "T-10",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-06",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-11",
+            "status": "done"
+          },
+          {
+            "id": "T-12",
+            "status": "done"
+          },
+          {
+            "id": "T-15",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-07",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          },
+          {
+            "id": "T-08",
+            "status": "done"
+          },
+          {
+            "id": "T-14",
+            "status": "done"
+          },
+          {
+            "id": "T-16",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "vantage-merge-unit-test",
+            "reason": "Falls away with the omitted second vantage: there is no merge code to test. Not built, not run.",
+            "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the board agent",
+            "acceptedAt": "2026-12-29T04:52:28.254Z",
+            "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T04:52:28.256Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-08",
+        "done": false,
+        "via": "none",
+        "tasks": [
+          {
+            "id": "T-13",
+            "status": "skipped"
+          }
+        ],
+        "acceptance": "skipped-accepted",
+        "waivers": [
+          {
+            "check": "public-second-vantage",
+            "reason": "The M5 monitoring is two private routines; publishing needs new code and a write credential on M5. The spec allows the cut to owner alert reused. Not built, not verified.",
+            "acceptedBy": "Anton, general direction relayed December 29, 2026; criterion picked by the board agent",
+            "acceptedAt": "2026-12-29T04:52:13.602Z",
+            "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T04:52:13.604Z"
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": {
+    "total": 16,
+    "done": 15,
+    "skipped": 1,
+    "open": 0
+  },
+  "skipped": [
+    {
+      "id": "T-13",
+      "by": "claude@anton-m5max-proled",
+      "reason": "The second vantage is cut to the private owner alert on M5, as the Approach allows. Anton's relayed direction of December 29, 2026."
+    }
+  ],
+  "acceptedSkips": [
+    {
+      "ac": "AC-08",
+      "check": "public-second-vantage",
+      "reason": "The M5 monitoring is two private routines; publishing needs new code and a write credential on M5. The spec allows the cut to owner alert reused. Not built, not verified.",
+      "acceptedBy": "Anton, general direction relayed December 29, 2026; criterion picked by the board agent",
+      "acceptedAt": "2026-12-29T04:52:13.602Z",
+      "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T04:52:13.604Z"
+    },
+    {
+      "ac": "AC-07",
+      "check": "vantage-merge-unit-test",
+      "reason": "Falls away with the omitted second vantage: there is no merge code to test. Not built, not run.",
+      "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the board agent",
+      "acceptedAt": "2026-12-29T04:52:28.254Z",
+      "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is (brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T04:52:28.256Z"
+    }
+  ],
+  "ledgerMalformed": 0
+}
