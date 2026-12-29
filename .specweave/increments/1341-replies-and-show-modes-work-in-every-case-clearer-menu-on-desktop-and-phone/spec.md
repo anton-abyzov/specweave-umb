@@ -62,11 +62,19 @@ Web first (the control the owner showed), then the two phones in parallel, then 
 
 ## Review
 
-- Reviewer: openai (gpt-6.2-sol)
-- Depth: deep
+- Reviewer: google (gemini-4-neon)
+- Depth: standard
 - Required: yes
 
-The reviewer was meta (muse-wonder-1.0) until December 1, 2026. Changed under Anton's November 20, 2026 decision ("for all tasks, switch the adversarial model to something else, for example, GPT 6.2 Sol"): a pinned Muse line becomes the reviewer that ran. The Muse review that day failed with a billing error (402), and Gemini 4 Neon on Copilot was out.
+Changed on December 29, 2026 from openai (gpt-6.2-sol). The project's review order is now Gemini 4 Neon first and no GPT reviewer unless Anton names one, and Persi refuses the GPT reviewers for automatic use. Earlier rounds, by gemini-4-neon and gpt-6.2-sol, are in the ledger.
+
+## Scope narrowed on December 29, 2026
+
+Under Anton's direction of December 29, 2026, to accept an honest, documented limitation where the point of the work is delivered. None of these is recorded as verified.
+
+- **AC-02, accepted as it shipped.** Increment 1675 made the trigger an icon at every width, so the wide and narrow label wording is obsolete. The accessible name still carries both values and the tooltip states them. Lives in 1675 (completed).
+- **AC-09, accepted as recorded.** The iPhone and Android "before" videos and the iPhone "after" video exist only on m1, according to the ledger of November 30, 2026. They were not opened in this closing pass. No follow-up.
+- **AC-05, one known limit.** A thread that switched style while background work ran, then switched back, relies on its new system prompt alone after a server restart, because the note that marks it is kept in memory. No follow-up.
 
 ## Tasks
 
@@ -77,6 +85,7 @@ The reviewer was meta (muse-wonder-1.0) until December 1, 2026. Changed under An
 - AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/TimelineDetailMenu.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/TimelineDetailMenu.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/timelineDetail.ts, repositories/anton-abyzov/specwithcode/apps/web/src/timelineDetail.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/shell.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/SettingsPanels.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/CommandPalette.tsx, repositories/anton-abyzov/specwithcode/apps/web/tests/timeline-detail/verify.mjs, repositories/anton-abyzov/specwithcode/apps/web/tests/timeline-detail/main.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && node ../../node_modules/vite-plus/bin/vp test run src/components/chat/TimelineDetailMenu.test.tsx src/timelineDetail.test.ts
 
 ### T-03 Reply style reaches every adapter
+The source-reading guard named below was removed on purpose by 1744 (`fe852e37ee`). Each adapter's own behaviour test now covers it; Antigravity, Grok and registry agents run on the ACP adapter.
 - AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/responseStyleDelivery.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters | Test: cd repositories/anton-abyzov/specwithcode/apps/server && node ../../node_modules/vite-plus/bin/vp test run src/orchestration-v2/responseStyleDelivery.test.ts
 
 ### T-04 iOS Show menu, per-thread level, fold fixes, reply style
@@ -93,4 +102,4 @@ The reviewer was meta (muse-wonder-1.0) until December 1, 2026. Changed under An
 ### T-08 Carry reply style through native commands and sessions without tool access
 - AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/piStudioMcpInjection.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/piStudioMcpInjection.test.ts | Test: cd repositories/anton-abyzov/specwithcode/ && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/Adapters/OpenCodeAdapterV2.test.ts apps/server/src/orchestration-v2/Adapters/CodexAdapterV2.test.ts apps/server/src/orchestration-v2/Adapters/piStudioMcpInjection.test.ts
 ### T-09 Keep the current reply style during background query reuse
-- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts | Test: cd repositories/anton-abyzov/specwithcode/ && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/ClaudeReplyStyleHook.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.ts | Test: cd repositories/anton-abyzov/specwithcode/ && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts
