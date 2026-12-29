@@ -1,5 +1,7 @@
 # 1779 · Thread status follow-ups
 
+This is the December 28 assessment. The [December 29 reassessment](closure-reassessment.md) answers the findings and separates release evidence from the M5 checks in [2120](../../2120-m5-thread-status-evidence/spec.md).
+
 December 28, 2026. M5 owner cancelled per coordinator. The original app branch ends at the merged #1532 head. No active closing PR found. No m1 contact. Unpublished work there cannot be excluded.
 
 Umbrella last update `87c7dd093672deb1dd703c3a4a43ce2d94aaeb3c`. Original base `750069b97b8c2309d7020b8117f90c5fc27f26a6` and fetched main `315ff5ae25d5ee52126c478f1e83d7946ef509ce` agree on 1779, config, tests and scripts. No original reports tracked. Ledger says five done. All eight criteria were unchecked on arrival.
