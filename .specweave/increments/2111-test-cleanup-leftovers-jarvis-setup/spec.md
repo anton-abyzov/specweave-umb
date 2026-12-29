@@ -8,7 +8,7 @@
 - `knip:check` fails on `main`. It lists 27 unused files (18 on December 12). The second stage, unused exports, listed 1,657 on December 12 and was not run on December 29.
 - A few tests still fail now and then.
 - Two scripts under `scripts/studio-verify/` have no workflow and no entry in `docs/operations/checks.md`. `native-proof.mjs` lost its last callers. `design-systems-easychamp.mjs` is the only runner of `localSources.test.ts`, which CI always skips.
-- 1744 deleted tests that guard permissions, sign-in and data before a second model family had read them. The reading came later and found 38 wrong cuts. Nothing in the repository rules stops the same order next time, and 27 deleted check scripts are still unread.
+- 1744 deleted tests that guard permissions, sign-in and data before a second model family had read them. The reading came later and found 38 wrong cuts. Nothing in the repository rules stops the same order next time, and 4,149 deleted cases and scripts have not been read by another model family. An independent reader is sorting them by area.
 
 ## Scope
 
