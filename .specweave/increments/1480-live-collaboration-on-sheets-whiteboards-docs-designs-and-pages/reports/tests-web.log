@@ -22,8 +22,8 @@ Current configuration:
 
 
  Test Files  18 passed (18)
-      Tests  173 passed (173)
-   Start at  17:10:50
-   Duration  15.99s (transform 38%, import 38%, tests 14%, environment 9%)
+      Tests  174 passed (174)
+   Start at  18:36:48
+   Duration  17.83s (import 36%, transform 34%, tests 15%, environment 14%, setup 1%)
 
 exit 0

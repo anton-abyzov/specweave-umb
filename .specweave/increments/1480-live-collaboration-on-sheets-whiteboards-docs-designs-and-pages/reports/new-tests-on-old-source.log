@@ -14,3 +14,10 @@ AssertionError: expected [] to have a length of 1 but got +0
 AssertionError: expected [ { v: 1, kind: 'sheet', …(2) } ] to have a length of +0 but got 1
  Test Files  1 failed (1)
       Tests  2 failed | 7 passed (9)
+
+PR 2255: DocumentSession.replaced.test.ts on the source of 5a0c1e5613, 8 second limit
+       × never gets an edit still being typed, however the window joins again 8017ms
+       × is not written by an agent that read the old one 173ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 8000ms.
+      Tests  2 failed | 2 passed (4)
