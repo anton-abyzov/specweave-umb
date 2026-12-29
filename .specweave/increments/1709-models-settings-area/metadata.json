@@ -1,15 +1,18 @@
 {
   "id": "1709-models-settings-area",
   "uuid": "3d8787af-2a0a-41b6-88f9-4cc505cf737c",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T14:48:39.138Z",
-  "updated": "2026-12-29T05:10:48.173Z",
-  "lastActivity": "2026-12-29T05:10:48.173Z",
+  "updated": "2026-12-29T06:24:42.506Z",
+  "lastActivity": "2026-12-29T06:24:42.506Z",
   "title": "Models gets its own Settings area with an overview",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T06:24:42.504Z",
+  "approvedAt": "2026-12-29T06:24:42.506Z"
 }

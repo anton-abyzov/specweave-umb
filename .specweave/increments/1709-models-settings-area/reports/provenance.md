@@ -30,3 +30,4 @@ T-02 now rests on a fresh review of the whole increment. The reviewer was told n
 - **No direct tests:** the sidebar and tab row at 768 px, drag, the row menu, Undo, the two redirects, the offline text and "This machine only". The review read these in the code.
 - **Not verified:** these pages in a running app.
 - **Not compared:** an uncommitted copy of 1709's `metadata.json` on M5.
+- **Test proof:** `verify` passed at `8ec7d3347`, the reviewed commit, with the [full GitHub run](https://github.com/anton-abyzov/persi/actions/runs/52458608194) started by hand for it. Its web code is what #2204 merged. The same full run passed on the merge commit [`e11015a8f`](https://github.com/anton-abyzov/persi/actions/runs/52454683617).
