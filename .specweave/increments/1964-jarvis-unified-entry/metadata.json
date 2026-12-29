@@ -1,15 +1,18 @@
 {
   "id": "1964-jarvis-unified-entry",
   "uuid": "178fe357-0246-4eb2-915b-67ee90c83af7",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-19T07:42:36.963Z",
-  "updated": "2026-12-24T17:21:11.292Z",
-  "lastActivity": "2026-12-24T17:21:11.292Z",
+  "updated": "2026-12-29T00:06:41.288Z",
+  "lastActivity": "2026-12-29T00:06:41.288Z",
   "title": "Unify Ask Persi into Persi Jarvis",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T00:06:41.286Z",
+  "approvedAt": "2026-12-29T00:06:41.288Z"
 }
