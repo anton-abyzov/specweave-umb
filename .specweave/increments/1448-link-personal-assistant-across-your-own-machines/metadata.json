@@ -5,14 +5,14 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-23T07:00:05.652Z",
-  "updated": "2026-12-29T08:40:13.570Z",
-  "lastActivity": "2026-12-29T08:40:13.570Z",
+  "updated": "2026-12-29T21:37:52.141Z",
+  "lastActivity": "2026-12-29T21:37:52.141Z",
   "title": "Link personal assistant across your own machines",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
   "externalLinks": {},
-  "pausedReason": "Open findings (app PR 2219) and the three-machine rejoin bug (app PR 2227) are fixed. Not closable: 26 criteria against the cap of 8. Unproven: AC-06 to AC-10, AC-14, AC-15, AC-20 and AC-23 in part; AC-26 needs the live check on the owner's machines (T-19); AC-24 and AC-25 are not built (T-20).",
-  "pausedAt": "2026-12-29T08:40:13.570Z"
+  "pausedReason": "Three rules do not hold on app main. AC-06: the secret scan misses a password in a table under a header row and a passphrase of several words, so such a memory file is shared (probed December 29, 2026). AC-07: a member that has not heard of a removal can let the removed machine back in (known limit in the December 29 report). AC-08: remote launch is no longer closed for the assistant; 1727 made it start a separate worker. Next: fix AC-06 and AC-07, reword AC-08 to what 1727 shipped, then move AC-24 and AC-25 (not built) to a follow-up and close.",
+  "pausedAt": "2026-12-29T21:37:52.141Z"
 }
