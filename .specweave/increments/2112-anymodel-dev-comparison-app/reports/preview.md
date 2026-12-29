@@ -8,7 +8,9 @@ Use Node 22.20. From the umbrella, run `ONNXRUNTIME_NODE_INSTALL=skip npm --pref
 
 ## Evidence on December 29, 2026
 
-The clean verification copy at `3d7fb2fb5ac7fc27df3ee6d05611ef7c5428ec46` passed 8 unit, 7 Worker integration and 15 headless browser tests. The additional accessibility pass exercised 18 states at 320, 390, 768 and 1440 CSS pixels. No automated axe violations, page errors or measured overflow remained. A keyboard-only test covered a long answer and saving. The dependency audit reported no known vulnerabilities. The Wrangler dry run packaged 41 static files and a 17.39 KiB compressed Worker without uploading anything.
+[PR #604](https://github.com/anton-abyzov/specweave-umb/pull/604) contains the preview. [Strict verification](verify.md) passed twice on `ef2d993380f39b7efabcc3d2d22a3770da37ffd0` in a clean copy. All seven criteria and four tasks passed without skips. The app passed 8 unit tests, 7 Worker integration tests and 18 headless browser tests. At 320, 390, 768 and 1440 CSS pixels, 18 states per width gave 72 checks with no automated axe violations, page errors, clipping or horizontal overflow. A keyboard-only test covered a long answer and saving.
+
+The dependency audit reported no known vulnerabilities. The Wrangler dry run packaged 41 static files and a 17.41 KiB compressed Worker without uploading anything. The packaging run at `db62df27bda32617698f5ea2aea131046739496d` and both verification runs used the same app tree, `b9886dea0a8e48d257a1ea4caaf5d4b4edc261c8`.
 
 | Scope | What ran | Limits |
 |---|---|---|
@@ -22,7 +24,9 @@ The clean verification copy at `3d7fb2fb5ac7fc27df3ee6d05611ef7c5428ec46` passed
 
 ## Review follow-up
 
-The independent review of `9981dd57b9b3cfeca5f0b6b265acbc8eef553348` passed with two medium and two low findings. The follow-up preserves partial paid replies for copying, explains provider price restrictions, and keeps incomplete answers out of grading. Google sign-in starts with a same-origin request and a validated top-level navigation. The federated sign-in check uses a second test origin. Dialog focus moves to the running comparison, and a delayed save can no longer mark a newer verdict saved.
+The [first independent review](reviews/review-gemini-4-neon-1.md) of `9981dd57b9b3cfeca5f0b6b265acbc8eef553348` passed with two medium and two low findings. The follow-up preserves partial paid replies for copying, explains provider price restrictions, and keeps incomplete answers out of grading. Google sign-in starts with a same-origin request and a validated top-level navigation. The federated sign-in check uses a second test origin. Dialog focus moves to the running comparison, and a delayed save can no longer mark a newer verdict saved.
+
+The [final independent review](reviews/review-gemini-4-neon-2.md) of `ef2d993380f39b7efabcc3d2d22a3770da37ffd0` confirmed all four fixes and returned **ship** with no blocking findings. Two minor follow-ups remain. Returning from Google with Back on a page outside the comparison can leave the sign-in button disabled until the dialog is dismissed. The HTTP 401 response for a session expiring during a save lacks a dedicated regression test.
 
 The first browser run can be much slower than a repeat. The [decision brief](strategy.md) records both. An instant trial needs no model download. The header names the operator and the terms distinguish the site from similarly named services.
 
