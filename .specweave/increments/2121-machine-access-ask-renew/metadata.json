@@ -1,0 +1,19 @@
+{
+  "id": "2121-machine-access-ask-renew",
+  "uuid": "dfc2fb3e-fd98-4d8d-942c-84c4c22c106f",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-28T13:31:03.424Z",
+  "updated": "2026-12-29T22:46:06.138Z",
+  "lastActivity": "2026-12-29T22:46:06.138Z",
+  "title": "Machine access is easy to renew without a typed code",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T22:46:06.134Z",
+  "approvedAt": "2026-12-29T22:46:06.138Z",
+  "previousIds": [
+    "2089-machine-access-ask-renew"
+  ]
+}
