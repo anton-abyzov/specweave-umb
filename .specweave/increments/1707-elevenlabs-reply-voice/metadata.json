@@ -1,15 +1,18 @@
 {
   "id": "1707-elevenlabs-reply-voice",
   "uuid": "98134254-394b-4123-b507-51222e4d9d69",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T04:28:22.731Z",
-  "updated": "2026-12-08T04:33:34.837Z",
-  "lastActivity": "2026-12-08T04:33:34.837Z",
+  "updated": "2026-12-29T04:48:54.998Z",
+  "lastActivity": "2026-12-29T04:48:54.998Z",
   "title": "Persi speaks iPhone and Watch replies in the owner's ElevenLabs voice",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "pausedReason": "On hold, not finished: nobody has worked on it since December 10, 2026. PR 1402 is merged, but the Gemini review of it says fix first and both high findings are still on app main: the Default voice saves an empty voice ID, so replies fall back to Apple's voice, and the 6 s timer can race the lookup and speak a reply twice. An agent can fix both; then a re-review, and Anton hears one reply on the Watch (AC-02).",
+  "pausedAt": "2026-12-29T04:48:54.998Z"
 }
