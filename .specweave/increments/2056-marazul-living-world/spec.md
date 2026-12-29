@@ -34,7 +34,7 @@ Out: story, missions, enemies, shops, yacht and menus (increment 2038). A new en
 
 - [ ] AC-13: For the first scenes and nearby people, buildings, cars and props, record which features run in the game and show each with headless captures. Cover photoscanned assets, clearcoat flakes, dynamic reflections, parallax occlusion mapping, translucent leaves, cascaded shadows, simulated ripples, volumetric smoke, heat distortion, sun shafts and per-object motion blur. Identify the build, quality setting, camera and limitations. Keep original designs and the asset ledger.
 - [x] AC-14: People answer a push by stumbling, speaking, fleeing or pushing back. They do not choose a path onto a planter, through a flower bed or into the water. Distinguish a forced landing from a step and check how the person recovers.
-- [ ] AC-15: The hand vaults, climbs and heavy hit reactions use motion captured from real people, or the owner accepts the generated clips. The asset ledger names every generated clip as generated. (Taken over from 2017 AC-03 on December 29, 2026.)
+- [ ] AC-15: The hand vaults, climbs, heavy hit reactions, stops and gestures use motion captured from real people, or the owner accepts the generated clips. The asset ledger names every generated clip as generated. (Taken over from 2017 AC-03 on December 29, 2026.)
 
 ## State on December 29, 2026
 
@@ -56,7 +56,9 @@ Read at game commit `a2cf98c2d9` (branch `lane/car-exit`), the release candidate
 | AC-12 | Failed | Licenses are recorded and all suites pass on the candidate, but the candidate is not live. The live build has one red suite of 37. |
 | AC-13 | Unproven | No record links the eleven features to pictures. |
 | AC-14 | Met | `check:push`: 862 pushes, no own step into a planter, bed or water. |
-| AC-15 | Failed | Taken over from 2017. |
+| AC-15 | Failed | Taken over from 2017. 39 clips are generated: 6 vaults and climbs, 13 falls and heavy hits, 3 balance clips, 15 gestures and stops, 2 idles. `docs/assets/movement.tsv` calls them recordings. |
+
+Small game fault found on December 29, 2026, also in the live game: pressing enter again while walking to the driver's door puts the player in the back seat. Cause: `#seat` and `#board` in `src/player/control.ts` treat the player's own reserved seat as taken. Next step when work resumes: treat it as free and add a check with two presses.
 
 T-03, T-04, T-08, T-10, T-11, T-13, T-14, T-16 and T-21 were claimed on December 25 and 26. No thread works on them now.
 
