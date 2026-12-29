@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-29T21:36:50.797Z",
-  "updated": "2026-12-29T21:36:50.797Z",
-  "lastActivity": "2026-12-29T21:36:50.797Z",
+  "updated": "2026-12-29T23:18:11.186Z",
+  "lastActivity": "2026-12-29T23:18:11.186Z",
   "title": "App Store submissions pass a listing lint and a review-readiness checklist",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
