@@ -14,6 +14,9 @@ Read-only measurement, offline deterministic screening of supplied content, and 
 - [ ] AC-02: A bounded offline batch produces one basic-only result per input, reuses identical content and distinguishes missing or invalid content. It cannot publish or call models.
 - [ ] AC-03: Queue Monitor can display the retained DLQ page, keeps cumulative count separate and distinguishes read failure from empty.
 
+- [ ] AC-04: Opt-in public discovery records a matched commit, tree, file path, Git blob and SHA-256 on new submissions only. Missing provenance conveys no trust. Tests cover mismatch and default-off behavior.
+- [ ] AC-05: Document current-only pilot coverage, isolation, costs, limitations and a reversible rollout separate from historical evidence.
+
 ## Approach
 
 Reuse Tier 1 on exact SKILL.md bytes in an isolated offline batch. Keep output outside approval state. Hydrate the existing bounded admin index in small groups.
@@ -33,3 +36,9 @@ Reuse Tier 1 on exact SKILL.md bytes in an isolated offline batch. Keep output o
 
 ### T-03 Resolve dead-letter entries
 - AC: AC-03 | Files: repositories/anton-abyzov/vskill-platform/src/app/api/v1/admin/queue/dlq/route.ts, repositories/anton-abyzov/vskill-platform/src/app/api/v1/admin/queue/dlq/__tests__/route.test.ts, repositories/anton-abyzov/vskill-platform/src/app/admin/queue/page.tsx, repositories/anton-abyzov/vskill-platform/src/app/admin/queue/__tests__/page.test.tsx | Test: npm --prefix repositories/anton-abyzov/vskill-platform test -- admin/queue/dlq
+
+### T-04 Capture discovery provenance
+- AC: AC-04 | Files: repositories/anton-abyzov/vskill-platform/crawl-worker/lib/discovery-receipt.js, repositories/anton-abyzov/vskill-platform/crawl-worker/sources/github-sharded.js, repositories/anton-abyzov/vskill-platform/crawl-worker/__tests__/discovery-receipt.test.js, repositories/anton-abyzov/vskill-platform/src/app/api/v1/submissions/bulk/route.ts, repositories/anton-abyzov/vskill-platform/src/app/api/v1/submissions/bulk/__tests__/route.test.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/upsert.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/__tests__/upsert.test.ts, repositories/anton-abyzov/vskill-platform/src/lib/submission/discovery-receipt.ts | Test: node --test repositories/anton-abyzov/vskill-platform/crawl-worker/__tests__/discovery-receipt.test.js
+
+### T-05 Assess current public snapshots
+- AC: AC-05 | Files: .specweave/increments/2108-pending-skill-basic-scans/reports/current-snapshots.md | Test: test -s .specweave/increments/2108-pending-skill-basic-scans/reports/current-snapshots.md
