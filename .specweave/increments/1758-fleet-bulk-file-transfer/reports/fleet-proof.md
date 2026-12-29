@@ -1,6 +1,6 @@
 # T-08 Two-machine proof
 
-December 28 and 29, 2026. Synthetic files, sent with `studio_file_transfer` between two Macs on app 1.3.50.
+December 28 and 29, 2026. Synthetic files, sent with `studio_file_transfer` between two Macs. The app was 1.3.49 on M5 and 1.3.50 on m4.
 
 | Check | Result |
 | --- | --- |
