@@ -7,3 +7,6 @@
 {"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-29T05:02:38.372Z","note":"session 79ddc8b6-a861-436a-85fd-7115d13ef1ef","model":"claude-opus-5-6"}
 {"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-29T05:02:38.373Z","model":"claude-opus-5-6"}
 {"t":"T-03","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-29T05:02:41.751Z","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-29T05:14:17.210Z","note":"review by gemini-4-neon (google) at a9f9df7e2d1f: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-29T05:19:34.951Z","note":"review by gemini-4-neon (google) at 644daf9588bd: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-29T06:02:24.944Z","evidence":"PR 2209 merged as 9c26b5511b; ComputerVoiceSpeakerTests 8 of 8, server voice tests 11 of 11; Simulator playback and fallback in reports/simulator.md; details in reports/fixes-december-29.md\nHEAD 0aea383d4","model":"claude-opus-5-6"}
