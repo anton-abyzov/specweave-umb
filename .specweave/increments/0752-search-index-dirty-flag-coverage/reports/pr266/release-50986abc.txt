@@ -1,0 +1,334 @@
+release.sh for verified-skill-com
+
+[1] Source commit
+    origin main is 50986abc756f
+    $ git pull --ff-only https://github.com/anton-abyzov/vskill-platform.git main
+From https://github.com/anton-abyzov/vskill-platform
+ * branch              main       -> FETCH_HEAD
+Updating 1c320078..50986abc
+Fast-forward
+ .../[owner]/[repo]/[skill]/__tests__/page.test.tsx | 137 +++++
+ .../admin/skills/[owner]/[repo]/[skill]/page.tsx   | 302 ++++++++++
+ src/app/admin/skills/__tests__/page.test.tsx       |  46 ++
+ src/app/admin/skills/page.tsx                      | 104 ++--
+ .../unblock/__tests__/cert-tier-derivation.test.ts |  33 +-
+ .../blocklist/[id]/unblock/__tests__/route.test.ts |  14 +-
+ .../api/v1/admin/blocklist/[id]/unblock/route.ts   | 262 ++++++---
+ src/app/api/v1/admin/bulk-reprocess/route.ts       |   1 +
+ .../__tests__/route.bulk-rescan-required.test.ts   |   9 +-
+ src/app/api/v1/admin/reenqueue/route.ts            |   1 +
+ .../v1/admin/repo-block/__tests__/route.test.ts    |  20 +-
+ src/app/api/v1/admin/repo-block/route.ts           |   1 +
+ .../admin/rescan-published/__tests__/route.test.ts |   4 +-
+ src/app/api/v1/admin/rescan-published/route.ts     |   1 +
+ .../block/__tests__/preview-block-undo.test.ts     | 628 +++++++++++++++++++++
+ .../[repo]/[skill]/block/__tests__/route.test.ts   |   8 +-
+ .../block/__tests__/undo-next-steps.test.ts        | 197 +++++++
+ .../[skill]/block/__tests__/undo-restores.test.ts  |  86 +++
+ .../skills/[owner]/[repo]/[skill]/block/route.ts   |  99 +++-
+ .../api/v1/admin/skills/__tests__/route.test.ts    |  53 ++
+ src/app/api/v1/admin/skills/route.ts               |  37 +-
+ src/app/api/v1/internal/finalize-scan/route.ts     |   5 +-
+ src/lib/__tests__/helpers/skill-block-world.ts     | 223 ++++++++
+ src/lib/blocklist-delist.ts                        |   8 +-
+ src/lib/queue/consumer.ts                          |  13 +-
+ src/lib/queue/dlq-consumer.ts                      |   3 +-
+ src/lib/queue/infra-retry.ts                       |  12 +
+ src/lib/queue/process-submission.ts                |   8 +-
+ src/lib/search-index/locate.ts                     |  93 +++
+ src/lib/skill-block-preview.ts                     | 190 +++++++
+ src/lib/skill-unblock.ts                           | 158 ++++++
+ src/lib/submission/kv-store.ts                     |   6 +-
+ src/lib/submission/types.ts                        |   7 +
+ tests/integration/0896/admin-block-undo.test.ts    | 156 +++++
+ 34 files changed, 2740 insertions(+), 185 deletions(-)
+ create mode 100644 src/app/admin/skills/[owner]/[repo]/[skill]/__tests__/page.test.tsx
+ create mode 100644 src/app/admin/skills/[owner]/[repo]/[skill]/page.tsx
+ create mode 100644 src/app/admin/skills/__tests__/page.test.tsx
+ create mode 100644 src/app/api/v1/admin/skills/[owner]/[repo]/[skill]/block/__tests__/preview-block-undo.test.ts
+ create mode 100644 src/app/api/v1/admin/skills/[owner]/[repo]/[skill]/block/__tests__/undo-next-steps.test.ts
+ create mode 100644 src/app/api/v1/admin/skills/[owner]/[repo]/[skill]/block/__tests__/undo-restores.test.ts
+ create mode 100644 src/app/api/v1/admin/skills/__tests__/route.test.ts
+ create mode 100644 src/lib/__tests__/helpers/skill-block-world.ts
+ create mode 100644 src/lib/search-index/locate.ts
+ create mode 100644 src/lib/skill-block-preview.ts
+ create mode 100644 src/lib/skill-unblock.ts
+ create mode 100644 tests/integration/0896/admin-block-undo.test.ts
+    releasing 50986abc756f: Admin: preview, confirm and undo a one-skill block (#266)
+
+[2] CI gate: a unit-tests run passed on this exact tree
+    unit tests passed on PR #266 head 9b98f57cf30e, same tree 2f7e2fca66d4: https://github.com/anton-abyzov/vskill-platform/actions/runs/52482314182
+
+[3] Queue-health smoke key
+    INTERNAL_BROADCAST_KEY found (environment or a local env file)
+
+[4] Dependencies
+    package-lock.json unchanged since the last release install; skipping npm ci
+
+[5] Live production version (rollback target)
+    live version 1f2e99f0-0aa5-4aac-ac04-e7f585e56e99 (100% of traffic)
+    live version was built from 1c3200787fbf (RELEASE_GIT_SHA)
+
+[6] Database migrations
+    no migration changes since 1c3200787fbf
+
+[7] Change mix since the live commit
+    no dependency change mixed with app changes
+
+[8] vskill build data (agents.json source)
+    latest published vskill 1.3.1 was built from 5c3d4d7f2aa523d6077ce8e8757fc443a59b391b
+    cached: ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform/.specweave/cache/vskill-build-data/5c3d4d7f2aa523d6077ce8e8757fc443a59b391b/agents.json
+
+[9] Build (once), with a 60s error baseline from 1f2e99f0-0aa5-4aac-ac04-e7f585e56e99 meanwhile
+    $ (cd ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform) npm run deploy:build
+
+> vskill-platform@0.0.2 deploy:build
+> npm run db:generate && npm run clean && npm run build:worker && node scripts/verify-queue-health-build.mjs
+
+
+> vskill-platform@0.0.2 db:generate
+> prisma generate
+
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma
+
+✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 301ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+
+> vskill-platform@0.0.2 clean
+> rm -rf .next .open-next
+
+
+> vskill-platform@0.0.2 build:worker
+> node scripts/verify-worker-runtime-build.mjs --dependencies-only && npx @opennextjs/cloudflare build --dangerouslyUseUnsupportedNextVersion && npx tsx scripts/build-worker-entry.ts && node scripts/verify-worker-runtime-build.mjs
+
+Worker build dependency contract ok: local node_modules
+
+┌─────────────────────────────┐
+
+App directory: ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform
+Next.js version : 15.5.29
+@opennextjs/cloudflare version: 1.20.15
+@opennextjs/aws version: 4.1.14
+WARN workerd compatibility_date: 2025-04-01, consider updating your wrangler config to a more recent date to benefit from the latest features and fixes.
+
+┌─────────────────────────────────┐
+
+
+> vskill-platform@0.0.2 build
+> npm run build:prepare && next build
+
+
+> vskill-platform@0.0.2 build:prepare
+> node scripts/sync-agents-json.cjs && node scripts/generate-diagrams-data.cjs
+
+[sync-agents-json] copied from ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform/.specweave/cache/vskill-build-data/5c3d4d7f2aa523d6077ce8e8757fc443a59b391b/agents.json
+  -> ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform/crawl-worker/agents.json
+  -> ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform/src/lib/agents.json
+[sync-agents-json] wrote ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform/src/lib/generated-counts.ts
+  agentPlatforms=56 plugins=10 skills=26 scanPatterns=58 vskillVersion=1.3.1 specWeaveVersion=3.2.14
+[generate-diagrams-data] wrote 4 diagram(s) to src/app/components/diagrams-data.generated.ts
+   ▲ Next.js 15.5.29
+   - Environments: .env.local, .env
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 60s
+   Skipping validation of types
+   Skipping linting
+   Collecting page data ...
+<claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
+<claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
+<claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
+<claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
+   Generating static pages (0/235) ...
+<claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
+   Generating static pages (58/235) 
+   Generating static pages (117/235) 
+<claude-code-hint v="1" type="plugin" value="stripe@claude-plugins-official" />
+   Generating static pages (176/235) 
+ ✓ Generating static pages (235/235)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                                                 Size  First Load JS
+┌ ƒ /                                                                    2.42 kB         105 kB
++ First Load JS shared by all                                             103 kB
+
+Route (pages)                                                               Size  First Load JS
+─ ○ /500 (654 ms)                                                          269 B         111 kB
++ First Load JS shared by all                                             111 kB
+
+
+
+
+┌──────────────────────────────┐
+
+Bundling middleware function...
+Bundling static assets...
+Bundling cache assets...
+Building server function: default...
+Applying code patches: 16.130s
+# copyPackageTemplateFiles
+[35m⚙️ Bundling the OpenNext server...
+[0m
+[35mWorker saved in `.open-next/worker.js` 🚀
+[0m
+OpenNext build complete.
+Created ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform/.open-next/worker-with-queues.js
+Worker runtime build contract ok: ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform/.open-next/server-functions/default/handler.mjs
+queue-health build contract ok
+    build done; waiting for the baseline window to finish
+    [deploy-error-gate] baseline: tailing verified-skill-com for 60s
+    [deploy-error-gate] baseline: 1208 events, 9 failed invocations, signatures {"socket-closed":0,"connection-terminated":2,"tls-handshake":0}
+
+[10] Restore generated files
+    restored: src/lib/generated-counts.ts src/lib/generated-plugin-catalog.ts src/lib/agents.json crawl-worker/agents.json
+    (the build regenerated them with content that differs from the commit; commit a refresh separately if it is wanted)
+
+[11] Rollback target still live
+    1f2e99f0-0aa5-4aac-ac04-e7f585e56e99 is still live
+
+[12] Deploy
+    $ (cd ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform) ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform/node_modules/.bin/wrangler deploy --var RELEASE_GIT_SHA:50986abc756fa275e78fcfe1de0581feae680b09
+
+ ⛅️ wrangler 4.156.1 (update available 4.177.0)
+───────────────────────────────────────────────
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+🌀 Building list of assets...
+✨ Read 866 files from the assets directory ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform/.open-next/assets
+🌀 Starting asset upload...
+🌀 Found 7 new or modified static assets to upload. Proceeding with upload...
++ /BUILD_ID
++ /_next/static/Ht8Toki-8_fAaTjxCumvi/_buildManifest.js
++ /_next/static/chunks/app/docs/faq/page-672626636da82f5b.js
++ /_next/static/chunks/webpack-18d5e29da02e1054.js
++ /_next/static/chunks/app/admin/skills/page-c8a983343310cb52.js
++ /_next/static/chunks/app/watch/page-969953340b88bd80.js
++ /_next/static/chunks/app/admin/skills/[owner]/[repo]/[skill]/page-b0b59e1cc777a3eb.js
+Uploaded 2 of 7 assets
+Uploaded 5 of 7 assets
+Uploaded 7 of 7 assets
+✨ Success! Uploaded 7 files (454 already uploaded) (1.94 sec)
+
+Total Upload: 41283.56 KiB / gzip: 7372.91 KiB
+Worker Startup Time: 110 ms
+Your Worker has access to the following bindings:
+Binding                                                                        Resource                      
+env.QUEUE_HANDLER (DOQueueHandler)                                             Durable Object                
+env.SHARDED_TAG_CACHE (DOShardedTagCache)                                      Durable Object                
+env.BUCKET_CACHE_PURGE (BucketCachePurge)                                      Durable Object                
+env.UPDATE_HUB (UpdateHub)                                                     Durable Object                
+env.OUTBOX_RECONCILER_DO (OutboxReconcilerDO)                                  Durable Object                
+env.WEBHOOK_DEDUP_DO (WebhookDeliveryDedupDO)                                  Durable Object                
+env.RATE_LIMITER_DO (RateLimiterDO)                                            Durable Object                
+env.QUEUE_METRICS_DO (QueueMetricsDO)                                          Durable Object                
+env.SUBMISSIONS_KV (d21d89b0c2644c2aa9303878300332e8)                          KV Namespace                  
+env.EXTERNAL_SCANS_KV (4ca57e4e08e34edc8332a4b079c7bc84)                       KV Namespace                  
+env.RATE_LIMIT_KV (de6c0b7a32d0454ca9afecdc181afb64)                           KV Namespace                  
+env.QUEUE_METRICS_KV (65c54f6dfbfe4013b8796cee18388a36)                        KV Namespace                  
+env.REPO_HEALTH_KV (a638c65a7df14de99c74ca60e8155ce2)                          KV Namespace                  
+env.SEARCH_CACHE_KV (4570fe0338444a8a8e2a7b5bcd014057)                         KV Namespace                  
+env.EVAL_KV (d844ae6c1ea741989adcf0779898cd7c)                                 KV Namespace                  
+env.ALERTS_KV (d21d89b0c2644c2aa9303878300332e8)                               KV Namespace                  
+env.FALLBACK_LOG_KV (d21d89b0c2644c2aa9303878300332e8)                         KV Namespace                  
+env.SUBMISSION_QUEUE (inherited)                                               Queue                         
+env.PRIVATE_SUBMISSION_QUEUE (inherited)                                       Queue                         
+env.EVAL_QUEUE (inherited)                                                     Queue                         
+env.SCAN_HIGH_QUEUE (inherited)                                                Queue                         
+env.SCAN_NORMAL_QUEUE (inherited)                                              Queue                         
+env.DISCOVERY_RESOLVE_QUEUE (inherited)                                        Queue                         
+env.HYPERDRIVE (6eaac2cc0fe449dc9488a96aa2573193)                              Hyperdrive Config             
+env.VSKILL_AUDIT_ARCHIVE_BUCKET (vskill-audit-archive)                         R2 Bucket                     
+env.VSKILL_DESKTOP_BUCKET (vskill-desktop)                                     R2 Bucket                     
+env.WORKER_SELF_REFERENCE (verified-skill-com)                                 Worker                        
+env.UPDATE_METRICS_AE (skill_update_metrics)                                   Analytics Engine Dataset      
+env.STUDIO_LOCKDOWN_AE (studio_lockdown_events)                                Analytics Engine Dataset      
+env.STUDIO_SSE_TELEMETRY (studio_sse_telemetry)                                Analytics Engine Dataset      
+env.AI                                                                         AI                            
+env.ASSETS                                                                     Assets                        
+env.HETZNER_VM_IPS ("5.161.69.232,5.161.56.136")                               Environment Variable          
+env.PAUSE_STALE_RECEIVED_REJECTION ("true")                                    Environment Variable          
+env.VSKILL_FREE_PRIVATE_SKILL_LIMIT ("0")                                      Environment Variable          
+env.CATALOG_DB_STRICT ("1")                                                    Environment Variable          
+env.RATE_LIMIT_STORE ("do")                                                    Environment Variable          
+env.QUEUE_METRICS_STORE ("do")                                                 Environment Variable          
+env.JUDGE_ROTATION_ENABLED ("true")                                            Environment Variable          
+env.WORKERS_AI_FREE_LANE ("false")                                             Environment Variable          
+env.JUDGE_BACKLOG_SHARE_PCT ("40")                                             Environment Variable          
+env.JUDGE_BACKLOG_RELEASE_HOUR_UTC ("20")                                      Environment Variable          
+env.REPUBLISH_BACKFILL_PER_HOUR ("0")                                          Environment Variable          
+env.BACKGROUND_SCANS_PER_HOUR ("250")                                          Environment Variable          
+env.BACKGROUND_SCANS_PER_DAY ("6000")                                          Environment Variable          
+env.CRAWLER_INTAKE_CAP_ENABLED ("true")                                        Environment Variable          
+env.CRAWLER_INTAKE_PER_HOUR ("250")                                            Environment Variable          
+env.CRAWLER_INTAKE_PER_DAY ("6000")                                            Environment Variable          
+env.CRAWLER_INTAKE_PER_SOURCE_PER_HOUR ("200")                                 Environment Variable          
+env.CRAWLER_INTAKE_PER_REPO_PER_DAY ("20")                                     Environment Variable          
+env.SCAN_LANES_ENABLED ("true")                                                Environment Variable          
+env.SCAN_LANE_NEW_NAMES_PER_HOUR ("100")                                       Environment Variable          
+env.SCAN_LANE_PUBLISHED_NAMES_PER_HOUR ("25")                                  Environment Variable          
+env.SCAN_LANE_SECURITY_PER_HOUR ("75")                                         Environment Variable          
+env.SCAN_LANE_HOLD_RETRIES_PER_HOUR ("50")                                     Environment Variable          
+env.SCAN_HOLD_GATE_ENABLED ("true")                                            Environment Variable          
+env.JUDGE_RESERVE_CHANGED_SKILLS ("100")                                       Environment Variable          
+env.JUDGE_RESERVE_NEW_NAMES ("1200")                                           Environment Variable          
+env.RELEASE_GIT_SHA ("(hidden)")                                               Environment Variable          
+
+Uploaded verified-skill-com (27.77 sec)
+Deployed verified-skill-com triggers (4.50 sec)
+  https://verified-skill-com.anton-abyzov.workers.dev
+  verified-skill.com (custom domain)
+  www.verified-skill.com (custom domain)
+  schedule: */10 * * * *
+  schedule: 5,15,25,35,45,55 * * * *
+  schedule: */15 * * * *
+  schedule: 0 4 * * *
+  schedule: 30 3 * * *
+  schedule: 40 * * * *
+  schedule: 56 * * * *
+  Producer for submission-processing
+  Producer for private-submission-processing
+  Producer for eval-processing
+  Producer for scan-high
+  Producer for scan-normal
+  Producer for discovery-resolve
+  Consumer for submission-processing
+  Consumer for submission-dlq
+  Consumer for private-submission-processing
+  Consumer for private-submission-dlq
+  Consumer for eval-processing
+  Consumer for scan-high
+  Consumer for scan-normal
+  Consumer for discovery-resolve
+Current Version ID: c58880cd-4ac4-4206-9458-d0d1ecf10f56
+    new version c58880cd-4ac4-4206-9458-d0d1ecf10f56
+
+[13] Post-deploy gate: 90s error tail and queue-health smoke
+    $ (cd ~/Projects/github/specweave-umb/repositories/anton-abyzov/vskill-platform) node scripts/verify-queue-health-deploy.mjs
+queue-health deploy smoke ok: internal.received=2215904, public.active=sub_d5a358db-dad6-4837-805a-7920c42afc37
+    [deploy-error-gate] verify: tailing verified-skill-com for 90s
+    deploy error gate: PASS
+      window: 1429 events in 90s from version c58880cd-4ac4-4206-9458-d0d1ecf10f56, 0 responses >= 500
+      ok   signature socket-closed: 0 (baseline 0, limit 4)
+      ok   signature connection-terminated: 3 (baseline 2, limit 18)
+      ok   signature tls-handshake: 0 (baseline 0, limit 9)
+      ok   failed invocations: 2 (baseline 9, limit 49)
+      warning: failed invocations: the previous version already had 9 in 60s; a rollback may not clear it
+      sample connection-terminated: [outbox-reconciler-do] alarm reconcile failed: Error: Connection terminated unexpectedly
+      sample connection-terminated: [outbox-reconciler-do] alarm reconcile failed: Error: Connection terminated unexpectedly
+
+[14] Cache warm
+    cache-warm HTTP 200: {"dbWarm":"ok","platformStats":"ok","queueStats":"ok","skillsCache":"ok","publishersCache":"ok","queueListWarmup":"ok","durationMs":"24810"}
+
+Released 50986abc756f as version c58880cd-4ac4-4206-9458-d0d1ecf10f56 (previous 1f2e99f0-0aa5-4aac-ac04-e7f585e56e99).
+Roll back with: npx wrangler rollback 1f2e99f0-0aa5-4aac-ac04-e7f585e56e99 -y
+RELEASE_EXIT 0
+Tue Dec 29 13:50:30 UTC 2026
