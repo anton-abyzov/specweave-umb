@@ -113,6 +113,9 @@
     gap: 6px;
     font-size: 21px;
   }
+  .wordmark small {
+    font-size: 11px;
+  }
   .wordmark svg {
     width: 32px;
     height: 29px;
@@ -258,9 +261,9 @@
   }
   .run-row {
     margin-top: 14px;
-    padding-top: 12px;
-    flex-direction: column-reverse;
-    gap: 4px;
+    padding-top: 9px;
+    flex-direction: column;
+    gap: 7px;
   }
   .run-controls {
     display: flex;
@@ -399,7 +402,7 @@
     width: calc(100% - 24px);
   }
   .wordmark {
-    font-size: 19px;
+    font-size: 18px;
   }
   .wordmark svg {
     width: 27px;

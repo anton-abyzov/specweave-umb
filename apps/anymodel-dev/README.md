@@ -19,7 +19,7 @@ Try **Classify a ticket** and **Try recorded answers** for an immediate comparis
 
 - Local prompts go to a disposable same-origin worker. It loads pinned model files from Hugging Face and the WebAssembly runtime from this site. The inference worker cannot contact the hosted provider under the deployed content security policy. The main page cannot download weights on its own.
 - Pasted answers are plain text. Deleting browser storage removes local saves and cached files. The device library is shared by people using the same browser profile.
-- Hosted mode uses the visitor's own OpenRouter API key for two direct browser requests after confirmation. There is no application proxy, auto-retry, hosted key store or token resale. The routing filter caps listed token rates and rejects request surcharges. Billable reasoning, interrupted requests and upstream policies still apply. Never place keys in prompts, notes or exports. Pattern checks cannot detect every secret.
+- Hosted mode uses the visitor's own OpenRouter API key for two direct browser requests after confirmation. There is no application proxy, auto-retry, hosted key store or token resale. The routing filter caps listed token rates and rejects request surcharges. Billable reasoning, interrupted requests and upstream policies still apply. If a provider returns a partial text reply at the token limit, you can copy it. A comparison needs two complete replies. Never place keys in prompts, notes or exports. Pattern checks cannot detect every secret.
 - Account sign-in is optional. The authorization code flow uses PKCE, state, nonce, a one-use login record and Google's signing keys. Sessions expire after seven days. A digest of the issuer and subject scopes private saves independently of email. A save requires confirmation and the session's CSRF token. A signed-in account can delete a comparison, sign out or delete its data across all sessions. Device saves are separate.
 - The only public results are four fixed tasks in the repository. Citations use canonical public URLs. Persi receives a fixed campaign tag. The brief is copied locally and excludes model replies. Nothing is posted to a Persi thread automatically.
 
@@ -41,7 +41,7 @@ persi checks run --expect-ref "$head" -- sh -ec '
 '
 ```
 
-Tests use temporary D1 and a disposable signing key in the test process. The production bundle does not contain a test issuer, fake-login switch or substitute identity. The browser tests intercept the redirect at the Worker boundary and the OpenRouter calls at the network boundary. They demonstrate protocol handling, not a successful live Google grant or paid request.
+Tests use temporary D1 and a disposable signing key in the test process. The production bundle does not contain a test issuer, fake-login switch or substitute identity. The browser tests intercept the Google navigation and exercise a simulated company identity redirect back to the real Worker callback. They also intercept OpenRouter requests. No live Google grant or paid request is required.
 
 The accessibility check exercises the full public site and interactive states at four viewport widths. It flags automated axe violations, page errors and overflow. It is not a manual screen reader certification.
 

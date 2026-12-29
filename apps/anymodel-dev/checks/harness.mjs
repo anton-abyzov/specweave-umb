@@ -119,8 +119,10 @@ export async function harness({
   const send = (path, opts = {}) => mf.dispatchFetch(new URL(path, origin), { ...opts, redirect: 'manual' })
   async function start() {
     const res = await send('/auth/google', { method: 'POST', headers: { origin } })
-    assert.equal(res.status, 303)
-    const authURL = new URL(res.headers.get('location'))
+    assert.equal(res.status, 200)
+    assert.match(res.headers.get('cache-control'), /no-store/)
+    assert.equal(res.headers.get('location'), null)
+    const authURL = new URL((await res.json()).url)
     assert.equal(authURL.origin + authURL.pathname, 'https://accounts.google.com/o/oauth2/v2/auth')
     assert.equal(authURL.searchParams.get('scope'), 'openid email')
     assert.equal(authURL.searchParams.get('redirect_uri'), origin + '/auth/google/callback')

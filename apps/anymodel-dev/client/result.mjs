@@ -118,11 +118,16 @@ export function display(r, edit, stored = false, previous = null) {
     by('save').disabled = false
     by('save').innerHTML = icon('book') + saveLabel()
   }
-  by('save').onclick = () =>
-    saveRecord({ ...r }, () => {
-      by('save').textContent = 'Saved'
-      by('save').disabled = true
+  const save = by('save')
+  save.onclick = () => {
+    const submitted = { ...r }
+    saveRecord(submitted, () => {
+      // A save can finish after Escape, a note edit or another comparison.
+      if (!save.isConnected || submitted.note !== r.note) return
+      save.textContent = 'Saved'
+      save.disabled = true
     })
+  }
   by('export').onclick = () => exportJSON(r)
   by('brief').onclick = async () => {
     if (!validRecord(r)) {

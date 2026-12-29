@@ -54,7 +54,7 @@ export function workspace() {
     <label>Must include<input id="term" autocomplete="off" maxlength="80" placeholder="Word or phrase"></label><label>Word limit<input id="limit" autocomplete="off" type="number" min="1" max="5000" placeholder="Optional"></label></div>
     <div id="paste" class="paste" hidden>${pasted('a')}${pasted('b')}</div>
     <div id="invalid" role="alert" hidden></div>
-    <div class="run-row"><button id="example" class="quiet action">${icon('play', 17)}Try recorded answers</button>
+    <div class="run-row"><button id="example" class="quiet action" aria-labelledby="try-label" aria-describedby="try-info">${icon('play', 17)}<span><span id="try-label">Try recorded answers</span><small id="try-info">No model download</small></span></button>
     <div class="run-controls"><span id="size"></span><button class="primary" id="run" disabled>Compare models ${icon('next', 19)}</button></div></div>
     </section>
     <aside class="persi-line"><span class="mini">${icon('code', 21)}</span><div><strong>Working on a codebase?</strong> Bring your comparison into <a href="${esc(persiLink('/docs/open-models/'))}">Persi ${icon('up', 14)}</a> and test the result in your project.</div></aside>

@@ -16,9 +16,8 @@ export function busy(active) {
 export function notify(text) {
   clearTimeout(noticeTimer)
   by('notice').textContent = text
-  by('notice').hidden = false
   noticeTimer = setTimeout(() => {
-    by('notice').hidden = true
+    by('notice').textContent = ''
   }, 5000)
 }
 function modal(title, html) {
@@ -51,14 +50,19 @@ export function confirmStep(title, html, label, fn, danger = false) {
   by('accept').onclick = async (e) => {
     const btn = e.currentTarget
     btn.disabled = true
+    // Close before moving focus outside a modal. A delayed response must
+    // never dismiss a newer dialog that replaced this confirmation.
+    const close = () => {
+      if (btn.isConnected && dialog.open) dialog.close()
+    }
     try {
-      await fn()
-      if (btn.isConnected) dialog.close()
+      await fn(close)
+      close()
     } catch (err) {
-      if (btn.isConnected) {
+      if (btn.isConnected && dialog.open) {
         errorMessage(err.message)
         btn.disabled = false
-      }
+      } else notify(err.message)
     }
   }
 }
@@ -103,8 +107,14 @@ async function refresh() {
       changedAccount()
       return
     }
+    const signedIn = !auth.user && data.user
     auth = data
     renderAccount()
+    if (signedIn) {
+      if (by('google-login') && dialog.open) dialog.close()
+      const save = by('save')
+      if (save && !save.disabled) save.innerHTML = icon('book') + saveLabel()
+    }
   } catch {
     // An intermittent failure is not proof of logout. Writes still require
     // the original session's CSRF value, and the server checks it on reads.
@@ -243,6 +253,46 @@ async function savedList(cloud = Boolean(auth.user)) {
     if (loading.isConnected) loading.textContent = e.message
   }
 }
+async function startGoogle(event) {
+  const button = event.currentTarget
+  button.disabled = true
+  try {
+    const response = await fetch('/auth/google', {
+      method: 'POST',
+      credentials: 'same-origin',
+      cache: 'no-store',
+      redirect: 'error',
+      signal: AbortSignal.timeout(15000),
+    })
+    if (!button.isConnected || !dialog.open) return
+    if (!response.ok) {
+      if (response.status === 429) {
+        errorMessage('Too many attempts. Wait a minute before signing in again.')
+        button.disabled = false
+        return
+      }
+      throw new Error()
+    }
+    const { url } = await response.json()
+    const target = new URL(url)
+    if (
+      target.origin !== 'https://accounts.google.com' ||
+      target.pathname !== '/o/oauth2/v2/auth' ||
+      target.username ||
+      target.password ||
+      target.hash ||
+      target.searchParams.get('redirect_uri') !== location.origin + '/auth/google/callback'
+    )
+      throw new Error()
+    if (button.isConnected && dialog.open) location.assign(target.href)
+  } catch {
+    if (button.isConnected && dialog.open) {
+      errorMessage('Google sign-in could not start. Try again or continue on this device.')
+      button.disabled = false
+    }
+  }
+}
+
 function accountDialog() {
   if (!auth.user) {
     modal(
@@ -250,11 +300,12 @@ function accountDialog() {
       auth.configured
         ? `<p>Sign in to save selected comparisons privately. Google shares your account ID and verified email address. Your remaining work stays in this browser.</p>
       <p class="fine">Signing in reloads this page. Save any finished comparison on this device first. You can open it under Saved after signing in.</p>
-      <form method="post" action="/auth/google"><button class="google"><img alt="" src="/logos/google.svg" height="20" width="20">Sign in with Google</button></form>
+      <button id="google-login" class="google" type="button"><img alt="" src="/logos/google.svg" height="20" width="20">Sign in with Google</button>
       <p class="fine"><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>`
         : `<p>${auth.unavailable ? 'Account services are unavailable. Try again later.' : 'Google sign-in is not connected in this preview.'} You can still run comparisons, save them on this device and export JSON.</p><button class="outline" id="guest">Continue on device</button>`,
     )
     if (by('guest')) by('guest').onclick = () => dialog.close()
+    else by('google-login').onclick = startGoogle
     return
   }
   modal(
@@ -290,7 +341,7 @@ export async function initAccount() {
     if (e.persisted) void refresh()
   })
   window.addEventListener('focus', () => {
-    if (auth.user) void refresh()
+    if (auth.user || auth.configured || auth.unavailable) void refresh()
   })
   account.onclick = accountDialog
   by('saved').onclick = () => savedList()

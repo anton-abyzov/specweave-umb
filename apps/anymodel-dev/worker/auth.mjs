@@ -61,7 +61,14 @@ export async function start(env) {
     env.DB.prepare('DELETE FROM sessions WHERE expires <= ?').bind(stamp),
     env.DB.prepare('INSERT INTO logins(digest,expires) VALUES(?,?)').bind(digest, stamp + 600),
   ])
-  return redirect(authorize.href, [cookie(env, 'login', verifier, 600)])
+  // A top-level navigation can follow an organization's federated sign-in.
+  // Only the fixed Google destination is returned, never the PKCE verifier.
+  return Response.json(
+    { url: authorize.href },
+    {
+      headers: { 'Set-Cookie': cookie(env, 'login', verifier, 600) },
+    },
+  )
 }
 export async function finish(req, env) {
   const clear = cookie(env, 'login')

@@ -4,6 +4,10 @@ A developer choosing a model needs evidence on a particular task. Test a free bl
 
 ## Decision
 
+In a fresh persistent profile the default pair took 311.9 seconds to run the ticket task on the test connection. After the browser restarted, both model files were still cached. The same two answers took 4.3 seconds and used no external requests. A separate temporary profile failed to cache large files. A five-minute first visit risks losing the visitor, so offer measured replies without a model download before they commit to a fresh run. These are individual measurements, not a promise of speed.
+
+Keep the domain explicit and identify EasyChamp on the first screen. Similar product names pose a confusion risk. Check name clearance and consent branding before any public activation.
+
 | Option | What earns money | Return visit and citation case | Principal risk |
 |---|---|---|---|
 | Keep the redirect | A visitor can discover Persi | No independent resource to cite | Cheap to keep but unproven demand |

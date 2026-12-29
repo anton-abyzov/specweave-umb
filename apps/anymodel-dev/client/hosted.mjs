@@ -9,7 +9,10 @@ const errors = {
   402: 'OpenRouter reported insufficient credit. You can compare on device for free.',
   403: 'OpenRouter declined this request. Check your provider settings.',
   404: 'No route is available at the listed rate. Choose another model.',
+  408: 'The provider timed out. Check OpenRouter usage before retrying.',
   429: 'OpenRouter is rate limiting requests. Try again later.',
+  502: 'The model is unavailable or returned an invalid answer. Check usage before retrying.',
+  503: 'No route is available at this price with your provider settings. Try another model or wait.',
 }
 export async function requestModel(id, prompt, key, signal, send = fetch) {
   const item = models.hosted.find((m) => m.id === id)
@@ -53,10 +56,12 @@ export async function requestModel(id, prompt, key, signal, send = fetch) {
     throw new Error('No usable text returned. Check usage and try a different model.')
   if (data.model !== item.id && (!item.canonical || data.model !== item.canonical))
     throw new Error('The provider reported a different model. Check OpenRouter usage before retrying.')
-  if (data.choices[0].finish_reason !== 'stop')
-    throw new Error('The answer was cut short or filtered. Check usage before retrying.')
+  const finish = data.choices[0].finish_reason
+  if (finish !== 'stop' && finish !== 'length')
+    throw new Error('The provider did not finish this reply. Check usage before retrying.')
   const usage = data.usage || {}
   return {
+    ...(finish === 'length' ? { truncated: true } : {}),
     model: id,
     text: answer,
     ms: Math.round(performance.now() - start),

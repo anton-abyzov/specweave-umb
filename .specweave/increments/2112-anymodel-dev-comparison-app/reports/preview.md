@@ -4,7 +4,7 @@ The [comparison app](../../../../apps/anymodel-dev/README.md) is separate from t
 
 ## Reproduce
 
-Use Node 22.20. From the umbrella, run `npm --prefix apps/anymodel-dev ci` and `npm --prefix apps/anymodel-dev run dev`. Open [the local site](http://127.0.0.1:8791/). The checked-in configuration has no production binding. The guest comparison, recorded examples, calculator and device history work without a login.
+Use Node 22.20. From the umbrella, run `ONNXRUNTIME_NODE_INSTALL=skip npm --prefix apps/anymodel-dev ci` and `npm --prefix apps/anymodel-dev run dev`. Open [the local site](http://127.0.0.1:8791/). The checked-in configuration has no production binding. The guest comparison, recorded examples, calculator and device history work without a login.
 
 ## Evidence on December 29, 2026
 
@@ -19,6 +19,14 @@ The clean verification copy at `3d7fb2fb5ac7fc27df3ee6d05611ef7c5428ec46` passed
 | AC-05 | A disposable signing key exercised the production OpenID code with a simulated upstream response. Local D1 enforced state, nonce, session expiry, identity isolation, concurrent save limits, logout across tabs and deletion. | Public Google discovery matched the configured endpoints. No live client registration, Google grant or remote database change occurred. |
 | AC-06 | Ten canonical pages, no indexing on previews or private endpoints, static benchmark citations, calculator arithmetic and a local legacy bench redirect | Real Persi client measurements were caught before transmission, including the Mac click. No download or installation is claimed. |
 | AC-07 | Responsive layouts, keyboard access, pricing, processing notices, brand and account controls | Chromium on one machine with simulated viewports. Automated checks cannot certify accessibility on every device. |
+
+## Review follow-up
+
+The independent review of `9981dd57b9b3cfeca5f0b6b265acbc8eef553348` passed with two medium and two low findings. The follow-up preserves partial paid replies for copying, explains provider price restrictions, and keeps incomplete answers out of grading. Google sign-in starts with a same-origin request and a validated top-level navigation. The federated sign-in check uses a second test origin. Dialog focus moves to the running comparison, and a delayed save can no longer mark a newer verdict saved.
+
+The first browser run can be much slower than a repeat. The [decision brief](strategy.md) records both. An instant trial needs no model download. The header names the operator and the terms distinguish the site from similarly named services.
+
+The original task evidence predates the move from 2111 to 2112. The ledger retains the paths as recorded. The latest verification applies to the integrated branch. See the completed task ledger for the exact test commands.
 
 ## Activation
 

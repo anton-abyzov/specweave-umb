@@ -80,7 +80,7 @@ export function layout({ path, title, description, body, kind = 'WebPage', extra
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} | AnyModel.dev</title>
-<meta name="description" content="${esc(description)}"><link rel="canonical" href="${canonical}">
+<meta name="description" content="${esc(description)}">${path === '/404/' ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:title" content="${esc(title)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:description" content="${esc(description)}">
 <meta name="theme-color" content="#f6f8fb"><link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/figtree.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css">
@@ -88,7 +88,7 @@ export function layout({ path, title, description, body, kind = 'WebPage', extra
 <script type="module" src="/app.js"></script>${extra}</head><body data-page="${page}">
 <a href="#main" class="skip">Skip to content</a>
 <header class="mast"><div class="wrap bar">
-<a href="/" class="wordmark" aria-label="AnyModel.dev home">${logo}<span>AnyModel<span class="tld">.dev</span></span></a>
+<a href="/" class="wordmark" aria-label="AnyModel.dev by EasyChamp home">${logo}<span class="identity">AnyModel<span class="tld">.dev</span><small>by EasyChamp</small></span></a>
 <nav aria-label="Main">${navigation.map(([href, text]) => `<a href="${href}"${active(href)}>${text}</a>`).join('')}</nav>
 <div class="tools"><button class="quiet" id="saved" disabled>${icon('book')}Saved</button><button id="account" class="outline" disabled>Sign in</button></div>
 </div></header>
@@ -97,5 +97,5 @@ export function layout({ path, title, description, body, kind = 'WebPage', extra
 <a href="/about/">How it works</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a>
 <a class="external" href="${esc(persiLink())}">Persi ${icon('up', 14)}</a></div></footer>
 <dialog id="dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="icon-btn" id="close" aria-label="Close">${icon('close', 21)}</button></div><div id="dialog-body"></div></dialog>
-<div role="status" id="notice" hidden></div><noscript>Enable JavaScript to run a comparison. You can still read the <a href="/benchmarks/">benchmarks</a>.</noscript></body></html>`
+<div role="status" aria-atomic="true" id="notice"></div><noscript>Enable JavaScript to run a comparison. You can still read the <a href="/benchmarks/">benchmarks</a>.</noscript></body></html>`
 }

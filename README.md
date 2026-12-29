@@ -4,7 +4,7 @@
 
 ## AnyModel.dev
 
-The [comparison app](apps/anymodel-dev/README.md) runs two models in the browser, grades pasted or recorded replies and supports optional private account saves. Start the [loopback preview](http://127.0.0.1:8791/) with `npm --prefix apps/anymodel-dev ci` and `npm --prefix apps/anymodel-dev run dev`. It runs independently of the parked website and retired API. The [app guide](apps/anymodel-dev/README.md#reproducible-checks) covers the verification copy, local database, browser checks and activation boundaries.
+The [comparison app](apps/anymodel-dev/README.md) runs two models in the browser, grades pasted or recorded replies and supports optional private account saves. Start the [loopback preview](http://127.0.0.1:8791/) with `ONNXRUNTIME_NODE_INSTALL=skip npm --prefix apps/anymodel-dev ci` and `npm --prefix apps/anymodel-dev run dev`. It runs independently of the parked website and retired API. The [app guide](apps/anymodel-dev/README.md#reproducible-checks) covers the verification copy, local database, browser checks and activation boundaries.
 
 ## Project copies on another machine
 

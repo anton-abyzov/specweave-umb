@@ -334,6 +334,20 @@ footer,
   width: 38px;
   height: 34px;
 }
+.wordmark .identity {
+  font-size: 0.94em;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.wordmark small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 590;
+  letter-spacing: 0.01em;
+}
 .wordmark .tld {
   color: var(--blue);
   font-weight: 610;
@@ -636,6 +650,17 @@ footer,
   border-top: 1px solid #e7ebf2;
   margin-top: 26px;
   padding-top: 22px;
+}
+#example {
+  text-align: left;
+}
+#try-info {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--muted);
 }
 .run-controls {
   margin-left: auto;
@@ -999,7 +1024,7 @@ dialog .cta {
   font-weight: 500;
   color: var(--muted);
 }
-#notice {
+#notice:not(:empty) {
   position: fixed;
   z-index: 9;
   bottom: 22px;

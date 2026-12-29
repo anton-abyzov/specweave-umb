@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto'
+import { createServer } from 'node:http'
 import { chromium } from 'playwright'
 import { test, before, after } from 'node:test'
 import { harness, freePort } from './harness.mjs'
@@ -76,6 +77,8 @@ for (const width of [1440, 390, 320, 768]) {
         await p.locator('#example').evaluate((x) => x.getBoundingClientRect().bottom <= innerHeight),
         'instant trial is below the fold',
       )
+    assert.match(await p.locator('.wordmark').innerText(), /EasyChamp/)
+    assert.match(await p.locator('#example').innerText(), /No model download/)
     await shot(p, v)
     if (width === 1440 || width === 390) await audit(p, v)
     await click(p, 'Try recorded answers')
@@ -224,6 +227,7 @@ test('local downloads wait for a decision, cancellation and partial errors prese
   assert.equal(count, 0)
   await p.locator('#accept').click()
   await p.waitForResponse('**/engine/inference.js', { timeout: 1800 }).catch(() => {})
+  assert.equal(await p.evaluate(() => document.activeElement?.textContent), 'Comparing two models')
   await click(p, 'Cancel run')
   await p.locator('#run').click()
   await p.locator('#accept').click()
@@ -232,27 +236,47 @@ test('local downloads wait for a decision, cancellation and partial errors prese
   await click(p, 'Edit prompt')
   assert.equal(await p.locator('#prompt').inputValue(), starter.prompt)
 })
-test('browser sign-in, cloud save, logout, return and removal through real Worker and D1', async (t) => {
-  const p = await screen(t)
-  // Playwright only intercepts the first request in a redirect chain. Replace
-  // the provider redirect at its source, preserving the Worker's login cookie.
-  await p.route(h.origin + '/auth/google', async (route) => {
-    const response = await route.fetch({ maxRedirects: 0 })
-    assert.equal(response.status(), 303)
-    const target = new URL(response.headers().location)
-    assert.equal(target.origin + target.pathname, 'https://accounts.google.com/o/oauth2/v2/auth')
-    await route.fulfill({
-      response,
-      headers: { ...response.headers(), location: h.issue(target.searchParams) },
-    })
+// Simulate a company SSO hop at a different origin. Only the identity provider
+// is intercepted. The browser follows our actual sign-in and callback flow.
+async function companyLogin(p, t) {
+  const randomIdentity = randomBytes(16).toString('hex')
+  let callback
+  const company = createServer((req, res) => {
+    if (req.url !== '/sign-in' || !callback) return res.writeHead(404).end()
+    res.writeHead(302, { Location: callback }).end()
   })
+  await new Promise((resolve) => company.listen(0, '127.0.0.1', resolve))
+  t.after(() => company.close())
+  const target = 'http://127.0.0.1:' + company.address().port + '/sign-in'
+  await p.route(/^https:\/\/accounts\.google\.com\/o\/oauth2\/v2\/auth\?/, async (route) => {
+    const auth = new URL(route.request().url())
+    assert.equal(auth.searchParams.get('redirect_uri'), h.origin + '/auth/google/callback')
+    assert.equal(route.request().method(), 'GET')
+    assert.equal(route.request().headers().referer, undefined)
+    callback = h.issue(auth.searchParams, { sub: randomIdentity })
+    await route.fulfill({ status: 302, headers: { Location: target } })
+  })
+}
+
+test('browser sign-in, company redirect, save, logout, return and deletion via Worker and D1', async (t) => {
+  const p = await screen(t)
+  await companyLogin(p, t)
   const login = async () => {
     await click(p, 'Sign in')
     await shot(p, 'test-sign-in')
     await click(p, 'Sign in with Google')
     await p.locator('#account[data-signed]').waitFor()
   }
+  const guest = await p.context().newPage()
+  await guest.goto(h.origin)
+  await guest.locator('#account:enabled').waitFor()
+  await click(guest, 'Try recorded answers')
+  await click(guest, 'Tie')
+  await guest.getByRole('button', { name: 'Save on device' }).waitFor()
   await login()
+  await guest.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await guest.getByRole('button', { name: 'Save to account' }).waitFor()
+  await guest.close()
   await click(p, 'Try recorded answers')
   await click(p, 'Choose B')
   await click(p, 'Save to account')
@@ -322,7 +346,9 @@ test('static documents, measured replays, crawler boundaries and calculator', as
   await p.locator('#success').fill('75')
   assert.ok((await p.locator('#estimates').innerText()).includes('450,000'))
   await audit(p, 'calculator')
-  assert.equal((await h.send('/not-here/')).status, 404)
+  const missing = await h.send('/not-here/')
+  assert.equal(missing.status, 404)
+  assert.doesNotMatch(await missing.text(), /rel="canonical"/)
 })
 
 test('a legacy bench URL has one destination, with no arbitrary query or external redirect', async () => {
@@ -432,10 +458,90 @@ test('the public guest preview has no login bypass or provider grant', async (t)
   await p.goto(guest.origin)
   await click(p, 'Sign in')
   await p.getByText(/Google sign-in is not connected/).waitFor()
-  assert.equal(await p.locator('form[action="/auth/google"]').count(), 0)
+  assert.equal(await p.locator('form[action="/auth/google"], #google-login').count(), 0)
   await click(p, 'Continue on device')
   await click(p, 'Try recorded answers')
   await click(p, 'Neither')
   await p.locator('#brief').waitFor()
   assert.equal(guest.calls(), 0)
+})
+
+test('a billed partial reply stays copyable, with the route limit explained and no automatic retry', async (t) => {
+  const p = await screen(t, 390, 844)
+  let calls = 0
+  await p.route('https://openrouter.ai/**', async (route) => {
+    calls++
+    const model = route.request().postDataJSON().model
+    const cut = model === models.hosted[0].id
+    await route.fulfill({
+      status: cut ? 200 : 503,
+      headers: { 'Access-Control-Allow-Origin': '*' },
+      json: cut
+        ? { model, choices: [{ finish_reason: 'length', message: { content: 'Unfinished <em>reply' } }] }
+        : { error: { message: 'private-provider-diagnostics' } },
+    })
+  })
+  await click(p, 'OpenRouter')
+  await p.locator('#key').fill(['sk', 'or', 'v1', randomBytes(32).toString('hex')].join('-'))
+  await p.locator('#run').click()
+  await click(p, 'Send both requests')
+  await p.locator('#result [role="alert"]').last().waitFor()
+  const content = await p.locator('#result').innerText()
+  assert.match(content, /token limit/)
+  assert.match(content, /route.*price/i)
+  assert.doesNotMatch(content, /private-provider-diagnostics/)
+  assert.equal(await p.locator('#result em, #choice, #save').count(), 0)
+  await click(p, 'Copy reply')
+  assert.equal(await p.evaluate(() => navigator.clipboard.readText()), 'Unfinished <em>reply')
+  assert.equal(calls, 2)
+  await shot(p, 'hosted-partial')
+})
+
+test('closing a delayed cloud save never marks a different verdict saved', async (t) => {
+  const p = await screen(t)
+  await companyLogin(p, t)
+  await click(p, 'Sign in')
+  await click(p, 'Sign in with Google')
+  await p.locator('#account[data-signed]').waitFor()
+  let release
+  const hold = new Promise((resolve) => {
+    release = resolve
+  })
+  t.after(release)
+  const arrived = p.waitForRequest((r) => r.method() === 'POST' && r.url() === h.origin + '/api/records')
+  await p.route(h.origin + '/api/records', async (route) => {
+    if (route.request().method() !== 'POST') return route.continue()
+    const response = await route.fetch()
+    assert.equal(response.status(), 201)
+    await hold
+    await route.fulfill({ response })
+  })
+  await click(p, 'Try recorded answers')
+  await click(p, 'Tie')
+  await click(p, 'Save to account')
+  await click(p, 'Save privately')
+  try {
+    await arrived
+    await p.keyboard.press('Escape')
+    await p.locator('#edit').click()
+    await click(p, 'Try recorded answers')
+    await click(p, 'Neither')
+  } finally {
+    release()
+  }
+  await p.getByText('Saved to your account.').waitFor()
+  assert.equal(await p.locator('#save').isEnabled(), true)
+  assert.equal(await p.locator('#save').innerText(), 'Save to account')
+})
+
+test('a malformed sign-in destination is never opened', async (t) => {
+  const p = await screen(t)
+  await p.route(h.origin + '/auth/google', (route) =>
+    route.fulfill({ json: { url: 'https://example.test/o/oauth2/v2/auth' } }),
+  )
+  await click(p, 'Sign in')
+  await click(p, 'Sign in with Google')
+  await p.locator('dialog [role=alert]').waitFor()
+  assert.equal(p.url(), h.origin + '/')
+  assert.equal(await p.locator('#google-login').isEnabled(), true)
 })

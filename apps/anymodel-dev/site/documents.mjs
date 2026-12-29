@@ -146,7 +146,7 @@ export const information = () => [
     <h2>Judge without the labels</h2>
     <p>We randomize the order before displaying answers. Choose a favorite, a tie or neither. You can see the checks while voting. We reveal both names and available timing or usage after you choose. A recorded comparison uses two previously measured answers from our <a href="/benchmarks/">benchmark library</a>. It makes no inference request.</p>
     <h2>Use the result</h2><p>Export JSON or copy a brief with your prompt, checks and preference. Paste the brief into your project in <a href="${url('/')}">Persi</a>. The link sends no comparison contents. Persi has its own provider setup and does not sell model access.</p>
-    <p>The old hosted endpoint remains retired. This site does not issue API keys, accept credit purchases, or share subscription credentials. It is independent of similarly named services.</p>
+    <p>EasyChamp Inc. runs this tool independently of similarly named services. Their accounts and balances do not carry over. We do not sell API keys or credits. The old hosted endpoint remains retired.</p>
     <a class="primary" href="/">Start comparing ${icon('next')}</a>`,
   ),
   details(

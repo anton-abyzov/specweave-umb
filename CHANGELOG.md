@@ -3,7 +3,7 @@
 ## December 29, 2026
 
 - Add a local AnyModel.dev preview with blind comparisons, reproducible benchmarks, a workload calculator and explicit private saves.
-- Add optional Google sign-in and direct user-funded API requests. The preview keeps production routing, the archived package and the retired API unchanged.
+- Add optional Google sign-in and direct user-funded API requests. A visitor can copy an incomplete provider reply without treating it as a complete comparison. The preview keeps production routing, the archived package and the retired API unchanged.
 
 ## 2026-10-13
 

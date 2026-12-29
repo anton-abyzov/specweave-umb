@@ -51,8 +51,10 @@ async function records(req, env, s, path) {
         )
         .bind(id, JSON.stringify(record), s.digest, s.owner, maxRecords)
         .run()
-      if (!saved.meta.changes)
-        return error(409, 'Refresh your account or remove a saved comparison. The limit is 50.')
+      if (!saved.meta.changes) {
+        if (!(await session(req, env))) return error(401, 'Sign in again.')
+        return error(409, 'Remove a saved comparison first. The limit is 50.')
+      }
       return Response.json({ id }, { status: 201 })
     }
     if (req.method !== 'GET') return method()
@@ -123,7 +125,7 @@ const policies = {
 function secure(response, url, privatePage, env) {
   const r = new Response(response.body, response)
   for (const [name, value] of Object.entries(policies)) r.headers.set(name, value)
-  // Same-origin HTML form posts need a non-null Origin for the CSRF check.
+  // Same-origin writes require a non-null Origin for the CSRF check.
   // No URL is sent to external destinations or from an OAuth callback.
   if (!privatePage) r.headers.set('Referrer-Policy', 'same-origin')
   const engine = url.pathname.startsWith('/engine/')
@@ -133,7 +135,7 @@ function secure(response, url, privatePage, env) {
     : "'self' https://openrouter.ai"
   r.headers.set(
     'Content-Security-Policy',
-    `default-src 'none'; script-src ${script}; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src ${connect}; frame-ancestors 'none'; base-uri 'none'; form-action 'self' https://accounts.google.com; object-src 'none'`,
+    `default-src 'none'; script-src ${script}; worker-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src ${connect}; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'`,
   )
   if (privatePage || url.search || env.APP_ORIGIN !== 'https://anymodel.dev')
     r.headers.set('X-Robots-Tag', 'noindex, nofollow')

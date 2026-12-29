@@ -131,7 +131,7 @@ test('external calls are direct, bounded and free of cookies and identifying met
 })
 test('external failure messages do not echo keys or response bodies and never auto-retry', async () => {
   const id = models.hosted[0].id
-  for (const status of [400, 401, 402, 403, 404, 429, 500, 200]) {
+  for (const status of [400, 401, 402, 403, 404, 408, 429, 500, 502, 503, 200]) {
     let calls = 0
     await assert.rejects(
       () =>
@@ -152,10 +152,13 @@ test('a provider may report the official dated slug, never an unrelated or incom
       Response.json({ model, choices: [{ finish_reason, message: { content: 'A public reply' } }] }),
     )
   assert.equal((await send(m.canonical, 'stop')).model, m.id)
+  const cut = await send(m.id, 'length')
+  assert.equal(cut.text, 'A public reply')
+  assert.equal(cut.truncated, true)
   for (const [id, reason] of [
     ['elsewhere/example', 'stop'],
     [undefined, 'stop'],
-    [m.id, 'length'],
+    ['elsewhere/example', 'length'],
     [m.id, 'error'],
     [m.id, 'content_filter'],
   ]) {

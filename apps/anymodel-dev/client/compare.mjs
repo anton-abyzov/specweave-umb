@@ -203,11 +203,11 @@ export function initComparison() {
   function partial(record, settled, ids) {
     job = null
     showResult(`<div class="result-nav"><button id="edit" class="quiet action">${icon('pen')} Edit prompt</button></div>
-      <h1>We need two replies to compare.</h1><p class="sub">${record.source === 'hosted' ? 'A provider may still charge for completed requests. Check usage before you retry.' : 'Keep a successful answer or try another model.'}</p>
+      <h1>We need two complete replies to compare.</h1><p class="sub">${record.source === 'hosted' ? 'A provider may still charge for completed requests. Check usage before you retry.' : 'Keep a successful answer or try another model.'}</p>
       <div class="answers">${settled
         .map(
           (r, i) => `<article class="answer"><h2>${esc(nameFor(ids[i]))}</h2>
-      ${r.status === 'fulfilled' ? `<pre tabindex="0">${esc(r.value.text)}</pre><button class="outline" data-copy="${i}">Copy reply</button>` : `<p role="alert">${esc(r.reason.message)}</p>`}</article>`,
+      ${r.status === 'fulfilled' ? `${r.value.truncated ? '<p class="miss">Partial reply. The model reached its token limit.</p>' : ''}<pre tabindex="0">${esc(r.value.text)}</pre><button class="outline" data-copy="${i}">Copy reply</button>` : `<p role="alert">${esc(r.reason.message)}</p>`}</article>`,
         )
         .join('')}</div>`)
     by('edit').onclick = () => edit()
@@ -252,7 +252,7 @@ export function initComparison() {
     }
     if (signal.aborted || job !== controller) return
     busy(false)
-    if (settled.every((r) => r.status === 'fulfilled'))
+    if (settled.every((r) => r.status === 'fulfilled' && !r.value.truncated))
       show(
         record,
         settled.map((r) => r.value),
@@ -311,9 +311,10 @@ export function initComparison() {
         confirmStep(
           'Run on this device?',
           `<p>${ids.map(nameFor).join(' and ')} will run one at a time in this browser. No API key or model fee.</p>
-          <p>${by('size').textContent} from Hugging Face and this site, unless cached. Your browser may need to download the files again. Use Wi-Fi and keep this tab open. Each answer is limited to 128 new tokens.</p>`,
+          <p>${by('size').textContent} from Hugging Face and this site, unless cached. Your browser may need to download the files again. A first run can take several minutes. Use Wi-Fi and keep this tab open. Each answer is limited to 128 new tokens.</p>`,
           'Run on device',
-          () => {
+          (close) => {
+            close()
             void run(record, ids)
           },
         )
@@ -328,7 +329,8 @@ export function initComparison() {
           `<p>Send this prompt directly to OpenRouter for ${ids.map(nameFor).join(' and ')}. Each model may generate up to 512 tokens. Your key pays for both, including any billable reasoning.</p>
           <p>${esc(by('rates').textContent)} The rates cap the price per token. Your total bill can vary. Use a restricted key. OpenRouter requires users to be 18 or older.</p>`,
           'Send both requests',
-          () => {
+          (close) => {
+            close()
             by('key').value = ''
             void run(record, ids, key)
           },
