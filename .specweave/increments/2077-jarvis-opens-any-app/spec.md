@@ -47,6 +47,14 @@ Risk: a request can now bring a terminal or a password app forward. It changes n
 ### Open
 - none
 
+## Scope narrowed on December 29, 2026
+
+Anton asked, through the board owner, to see which criteria can be omitted or accepted as they are. The agent doing the board pass chose this one.
+
+- AC-06: accepted as it is, not verified. Nobody has opened a protected app, an ordinary app and Spotlight in the installed app on M5 since the fix shipped in v1.3.45. The Jarvis timing log on M5 has no app launch after that release, so it neither proves nor disproves the fix.
+- Accepted limitation: the behaviour rests on the unit tests, the native agent checks and the shipped release. A fault that only shows on a real screen would not be known yet.
+- Where it lives now: nowhere, dropped. If Jarvis refuses an installed app again, open a new increment.
+
 ## Tasks
 
 ### T-01 Open protected apps by themselves
