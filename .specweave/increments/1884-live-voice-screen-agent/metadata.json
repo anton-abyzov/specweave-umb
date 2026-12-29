@@ -1,17 +1,20 @@
 {
   "id": "1884-live-voice-screen-agent",
   "uuid": "16fa4d66-2fdc-43b1-944d-17066f39d36e",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-15T16:01:10.973Z",
-  "updated": "2026-12-18T14:06:19.488Z",
-  "lastActivity": "2026-12-18T14:06:19.488Z",
+  "updated": "2026-12-29T04:49:03.775Z",
+  "lastActivity": "2026-12-29T04:49:03.775Z",
   "title": "Talk to Persi on Mac and it sees the screen and acts while you speak",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/persi-site",
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "pausedReason": "On hold: shipped in v1.2.5, no task moved since December 18, 2026, and Jarvis 2 (2069) is the macOS default since v1.3.47. Left: the supervised run on a real Mac (T-07, T-18, T-19: hardware takeover, double Escape, physical approval, timed speech), T-70 to T-75, and unproven safety criteria AC-07, AC-08 and AC-10. T-64, T-110 and T-111 are merged but not recorded. Next: decide which leftovers still matter for classic Jarvis.",
+  "pausedAt": "2026-12-29T04:49:03.775Z"
 }
