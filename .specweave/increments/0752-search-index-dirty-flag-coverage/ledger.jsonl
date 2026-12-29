@@ -44,3 +44,5 @@
 {"t":"T-012","e":"block","by":"claude@anton-m5max-proled","at":"2026-12-29T05:25:41.187Z","note":"Closing waits for the live publish and block check in T-010, and for the typecheck criterion, which fails with 347 errors.","model":"claude-opus-5-6"}
 {"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-29T05:32:27.184Z","note":"review by gemini-4-neon (google) at 5d3d4c8aff22: fix first · reports/reviews/review-gemini-4-neon-1.md"}
 {"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-29T05:38:00.638Z","note":"review by gemini-4-neon (google) at bd20f0ceb46f: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-29T08:28:25.796Z","note":"review by gemini-4-neon (google) at 5c7058b6ee48: fix first · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-29T08:46:00.337Z","note":"review by gemini-4-neon (google) at 9b98f57cf30e: ship · reports/reviews/review-gemini-4-neon-4.md"}

@@ -24,7 +24,7 @@ Out: holding a refused message in the queue until the work ends; a pending-setti
 - [ ] AC-03: While the work runs, the card offers one action, "Stop background work and continue", which stops the work and then continues the failed run. It shows no Switch model. Once the work has ended the action is Continue.
 - [ ] AC-04: The quiet note for a waiting model or effort change names the work: Effort xhigh applies when subagent "Build redesigned Machines join card" finishes.
 - [ ] AC-05: The model picker of a settled Claude thread that still hosts background work shows a note naming the work and saying that a model or effort change applies when it finishes. Threads without such work, and other providers, show none.
-- [ ] AC-06: On a turn whose selection waits, the prompt keeps the effort keyword the live process opened with; the new one is sent with the first prompt of the next process.
+- [ ] AC-06: On a turn whose saved selection waits, the prompt keeps the effort keyword the live process opened with; the new one is sent with the first prompt of the next process. An Ultrathink a person picks is not a saved selection (D-04): it goes with that one message at once, on web, desktop, iPhone and Android, and the saved effort stays as it was.
 
 ## Approach
 
@@ -50,7 +50,7 @@ Risk: the names come from provider-supplied descriptions. `liveProcessBackground
 ## Decisions
 
 ### Asked
-- none
+- D-04 (December 29, 2026) A picked Ultrathink applies to one message only: it goes with that message at once, also while another choice waits, and never changes the saved effort. Anton was asked whether it should be saved as the effort setting instead, and answered: "For 1306 choose one message only".
 
 ### Defaulted (change any before sw-do)
 - D-01 Refused narrowing change stays a failed run with a one-click card, not a held queue (smaller, reversible).
@@ -79,4 +79,12 @@ Risk: the names come from provider-supplied descriptions. `liveProcessBackground
 
 ### T-05 Verify and close 1306
 - AC: AC-01 | Files: .specweave/increments/1306-background-work-never-leaves-a-thread-stuck-on-a-settings-change/reports/closure.md | Test: specweave verify 1306-background-work-never-leaves-a-thread-stuck-on-a-settings-change
+- **Dependencies**: T-04, T-06
+
+### T-06 A picked Ultrathink is for one message on every client
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/packages/shared/src/model.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ultrathink.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadLaunchService.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ThreadLaunchService.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/ClaudeAdapterV2.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/TraitsPicker.advisor.test.tsx, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/ModelTraits.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/ChatView.swift, repositories/anton-abyzov/specwithcode/apps/android/sync/src/main/kotlin/com/specwithcode/sync/ModelTraits.kt, repositories/anton-abyzov/specwithcode/apps/android/sync/src/main/kotlin/com/specwithcode/sync/ModelDraft.kt, repositories/anton-abyzov/specwithcode/CHANGELOG.md | Test: gh pr view 2214 -R anton-abyzov/persi --json state --jq .state | grep -qx MERGED
 - **Dependencies**: T-04
+
+### T-07 Closing review fixes: saved effort behind a queue on another model, and named work in the picker note
+- AC: AC-02, AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/QueueFollowsThread.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.ultrathink.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProviderFailure.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ModelPickerBackgroundWorkNote.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ModelPickerBackgroundWorkNote.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ModelPickerContent.test.tsx, repositories/anton-abyzov/specwithcode/CHANGELOG.md | Test: gh pr view 2226 -R anton-abyzov/persi --json state --jq .state | grep -qx MERGED
+- **Dependencies**: T-06
