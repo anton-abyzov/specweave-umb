@@ -53,9 +53,19 @@ Anton approved blocking one throwaway test skill. The block was not sent.
 
 `POST /api/v1/admin/repo-block` with `{"repoUrl":"https://github.com/anton-abyzov/greet-anton-test","threatType":"other","severity":"medium","reason":"0752 T-010 live check","notify":false}`. Run the read-only `GET` first and confirm it lists one skill. `anton-abyzov` is a trusted owner, so the block does not taint Anton's other skills.
 
-### Undo
+### Undo: only partly possible with one call
 
-The route adds two blocklist entries: one for the repository and one for the skill name. Call `POST /api/v1/admin/blocklist/<id>/unblock` for both. That moves the submission back to `RECEIVED` for a new scan. The unblock route does not clear `isDeprecated`, the T0 trust tier or the yanked version itself: the skill is fully listed again only after that scan passes and publishes it.
+Corrected after the Gemini 4 Neon review on December 29, 2026.
+
+1. The block adds a repository entry, and a name entry (`hello-skill`) if the repository has a submission. `POST /api/v1/admin/blocklist/<id>/unblock` on each one lifts the block.
+2. Unblocking the name entry puts the skill back in the search shards at once, before any new scan. The skill row stays deprecated, at trust tier T0, with its newest version yanked.
+3. Unblocking sets the database state to `RECEIVED`, but it does not queue a scan, and the KV copy stays `BLOCKED` for up to 30 days. The reconcile job can then set the database back to `BLOCKED`.
+
+A full restore needs a new passing scan that publishes the skill again. No admin route does that for one skill, and this path was not tested. Treat the block as lasting for this skill.
+
+### Corrections to the October 21 steps above
+
+Add `"notify":false`, or the route emails the admins. The accepted values are now at `repo-block/route.ts` lines 65 to 79. "Return no row" may not hold: the blocklist entry itself can show up in search, marked `BLOCKED`.
 
 ### Gates on `1c320078`
 

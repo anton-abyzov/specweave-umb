@@ -67,7 +67,7 @@ The fix centralizes the flag-write into `markSearchIndexDirty()`, plugs every ga
 
 **Acceptance Criteria**:
 - [ ] **AC-US3-01**: In `src/app/api/v1/internal/finalize-scan/route.ts`, the blocklist BLOCKED path calls `markSearchIndexDirty()` exactly once, after `updateState(..., "BLOCKED", ..., { delist: true })`, whatever the submission's prior non-terminal state.
-- [ ] **AC-US3-02**: The LLM-confirmed-threat BLOCKED paths do the same: `updateState(..., { delist: true })`, then `markSearchIndexDirty()` exactly once.
+- [ ] **AC-US3-02**: The LLM-confirmed-threat and vendor hard-fail BLOCKED paths do the same: `updateState(..., { delist: true })`, then `markSearchIndexDirty()` exactly once.
 - [ ] **AC-US3-03**: The DCI-violation BLOCKED paths call `markSearchIndexDirty()` exactly once after the state write. With a Tier 2 verdict they also pass `{ delist: true }`; without one they do not delist, because a judge outage must not take a skill off the catalog.
 - [ ] **AC-US3-04**: The flag does not depend on the prior state, and setting it adds no database query. A submission that is already `PUBLISHED` is terminal in this route: it is answered `already_terminal`, with no state write and no flag.
 - [ ] **AC-US3-05**: Tests in `src/app/api/v1/internal/finalize-scan/__tests__/route.test.ts` assert, for every BLOCKED path, that the flag is set exactly once and after the state write when the prior state is `RECEIVED`, and that nothing is written when the submission is already `PUBLISHED`.
@@ -205,12 +205,20 @@ Old wording:
 
 FR-003 described the same prior-state gate and is superseded by the new AC-US3 and AC-US4 wording.
 
-### Not reworded, still open
+### Known gap behind AC-US4-02
 
-- For `AC-US8-02`: `npx tsc --noEmit` fails with 347 errors on `1c320078`. The requirement is unmet, not outdated.
-- For `AC-US8-04` and AC-US8-05: not proven. No test skill was submitted or blocked. Search also adds blocklist entries to its results, marked `BLOCKED`, so the live check must show whether a blocked skill still appears in `vskill find`. If it does, AC-US8-05 fails as worded.
+Reject with `addToBlocklist` sets the flag but does not delist a linked skill or remove it from the search shards. In production the flag alone rebuilds nothing, because the index is above 60,000 skills. To take down a published skill, use the skill block or the repo block. A code fix would need its own task.
+
+### Still open
+
+`specweave verify` counts a criterion as met when its tasks are done. That count is wrong for `AC-US3-05`, `AC-US1-04`, `AC-US7-01` and `AC-US7-02`.
+
+- For `AC-US3-05`: the shipped tests assert the flag on 4 of the 6 BLOCKED paths. The blocklist check right before publishing (`finalize-scan/route.ts` line 660) and the vendor hard-fail (line 785) set the flag, but no test asserts it.
 - For `AC-US1-04`: the helper swallows failures but does not log them at debug level.
-- For `AC-US7-01` and AC-US7-02: the canary only checks writes near a `data:` block, looks 30 lines both ways instead of 15 ahead, and accepts an exemption comment. That is looser than the criteria, so it is reported here and not reworded.
+- For `AC-US7-01` and `AC-US7-02`: the canary only checks writes near a `data:` block, skips `types.ts` files, looks 30 lines both ways instead of 15 ahead, and accepts an exemption comment. That is looser than the criteria, so it is reported here and not reworded.
+- For `AC-US4-03`: true as written, but the prior-state branch it describes never runs, because `PUBLISHED` is refused first.
+- For `AC-US8-02`: `npx tsc --noEmit` fails with 347 errors on `1c320078`. The requirement is unmet, not outdated.
+- For `AC-US8-04` and `AC-US8-05`: not proven. No test skill was submitted or blocked. Search also adds blocklist entries to its results, marked `BLOCKED`, so the live check must show whether a blocked skill still appears in `vskill find`. If it does, AC-US8-05 fails as worded. `vskill find` can also answer from Postgres, so the check must record the `server-timing` header to show what the shards returned.
 
 ## Functional Requirements
 

@@ -1,11 +1,11 @@
 # Verify — 0752-search-index-dirty-flag-coverage
 
-FAIL · 2026-12-29T05:25:24.270Z · commands from config testing.commands
+FAIL · 2026-12-29T05:34:00.788Z · commands from config testing.commands
 
 ## Commands
 
 - Working directory: . (config testing.commands)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (13s)
+### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (16s)
 
 ```
 test_absent_and_idempotent (__main__.SafetyTests) ... ok
@@ -23,7 +23,7 @@ test_unpushed_commit_preserved (__main__.SafetyTests) ... ok
 test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 12.421s
+Ran 13 tests in 15.913s
 
 OK
 ```
@@ -34,7 +34,7 @@ OK
 ```
 ..............................................
 ----------------------------------------------------------------------
-Ran 46 tests in 0.544s
+Ran 46 tests in 1.040s
 
 OK
 ```
@@ -45,7 +45,7 @@ OK
 ```
 .................
 ----------------------------------------------------------------------
-Ran 17 tests in 0.113s
+Ran 17 tests in 0.128s
 
 OK
 recorded
@@ -67,7 +67,7 @@ recorded
 | AC-US2-03 | x (tasks) | met | All existing `publish.ts` tests continue to pass unchanged. |
 | AC-US2-04 | x (tasks) | met | A new (or updated) test in `src/lib/submission/__tests__/publish.test.ts` mocks `markSearchIndexDirty` and asserts it is invoked exactly once on a successful publish, and zero times when the surrounding DB transaction throws/rolls back (the helper must be called only after the commit). |
 | AC-US3-01 | x (tasks) | met | In `src/app/api/v1/internal/finalize-scan/route.ts`, the blocklist BLOCKED path calls `markSearchIndexDirty()` exactly once, after `updateState(..., "BLOCKED", ..., { delist: true })`, whatever the submission's prior non-terminal state. |
-| AC-US3-02 | x (tasks) | met | The LLM-confirmed-threat BLOCKED paths do the same: `updateState(..., { delist: true })`, then `markSearchIndexDirty()` exactly once. |
+| AC-US3-02 | x (tasks) | met | The LLM-confirmed-threat and vendor hard-fail BLOCKED paths do the same: `updateState(..., { delist: true })`, then `markSearchIndexDirty()` exactly once. |
 | AC-US3-03 | x (tasks) | met | The DCI-violation BLOCKED paths call `markSearchIndexDirty()` exactly once after the state write. With a Tier 2 verdict they also pass `{ delist: true }`; without one they do not delist, because a judge outage must not take a skill off the catalog. |
 | AC-US3-04 | x (tasks) | met | The flag does not depend on the prior state, and setting it adds no database query. A submission that is already `PUBLISHED` is terminal in this route: it is answered `already_terminal`, with no state write and no flag. |
 | AC-US3-05 | x (tasks) | met | Tests in `src/app/api/v1/internal/finalize-scan/__tests__/route.test.ts` assert, for every BLOCKED path, that the flag is set exactly once and after the state write when the prior state is `RECEIVED`, and that nothing is written when the submission is already `PUBLISHED`. |
@@ -118,8 +118,8 @@ recorded
 | T-007b | done | claude@antons-macbook-m4max | cd /Users/antonabyzov/Projects/github/specweave-umb/reposit… |  |
 | T-008 | done | claude@antons-macbook-m4max | cd /Users/antonabyzov/Projects/github/specweave-umb/reposit… |  |
 | T-009 | done | claude@antons-macbook-m4max | Not redeployed by this worker. Live worker verified-skill-c… | Deployed by other sessions via scripts/release.sh from main… |
-| T-010 | blocked | claude@antons-macbook-m4max |  | 2026-10-21: deploy prerequisite met (live version 8a62538e,… |
+| T-010 | blocked | claude@anton-m5max-proled |  | Needs a signed-in platform admin on M5: the admin route ans… |
 | T-011 | done | claude@antons-macbook-m4max | Fresh-context review of 2e0c6247: reports/code-review-repor… |  |
-| T-012 | blocked | claude@antons-macbook-m4max |  | Closure waits on T-010 block side (prod repo-block of a thr… |
+| T-012 | blocked | claude@anton-m5max-proled |  | Closing waits for the live publish and block check in T-010… |
 
 17/19 done · 0 skipped · 0 claimed · 2 blocked · 0 stale · 0 open
