@@ -37,7 +37,7 @@ These three criteria are not met and no longer belong to this increment. `2111-t
 | Criterion | Wording | State when it moved | Now in |
 |---|---|---|---|
 | AC-06 | each flaky test in the baseline ledger is fixed (event wait, private temp folder, no wall clock) or deleted with a reason; none is retried or given a longer timeout. | Three more tests were fixed in PR 2235. Four suites still fail now and then. | 2111 AC-03 |
-| AC-07 | every folder under `apps/web/tests/` and every verifier under `scripts/studio-verify/` is either run by a workflow or documented command that still passes, or deleted with a ledger row. | Every folder and verifier has a documented command. `hands-welcome` fails. | 2111 AC-01 |
+| AC-07 | every folder under `apps/web/tests/` and every verifier under `scripts/studio-verify/` is either run by a workflow or documented command that still passes, or deleted with a ledger row. | Every folder under `apps/web/tests/` has a documented command, and `hands-welcome` fails. Under `scripts/studio-verify/`, `native-proof.mjs` has no caller left and `design-systems-easychamp.mjs` has no workflow or documented command. | 2111 AC-01 and AC-04 |
 | AC-10 | a full `Checks` dispatch on each purge branch is green before its merge, and one on `main` after the last merge; typecheck gate and `knip:check` pass. | The full run on `main` after the last merge is green. `knip:check` fails. Twelve branches had no green full run before their merge, a limit accepted below. | 2111 AC-02 |
 
 ## State on December 29, 2026
@@ -48,7 +48,7 @@ These three criteria are not met and no longer belong to this increment. `2111-t
 | AC-02 | Built | `reports/rubric.md` |
 | AC-03 | Built | `reports/ledger/` |
 | AC-04 | Built | `scripts/studio-verify/test-audit/` in the app |
-| AC-05 | Built late | All 590 high-consequence cuts that had only been sampled are now read one by one. 21 were wrong and are restored in PR 2238. The criterion asked for this before the merges. `reports/over-cut-review-2026-12-29.md` |
+| AC-05 | Not met as written: the reading came after the merges | All 590 high-consequence cuts that had only been sampled are now read one by one. 21 were wrong and are restored in PR 2238. The criterion asked for this before the merges. `reports/over-cut-review-2026-12-29.md` |
 | AC-06, AC-07 | Not met, moved to 2111 | See the table above. |
 | AC-08, AC-09, AC-11 | Built | `reports/final-report.md` |
 | AC-10 | Not met, moved to 2111 | `knip:check` fails on `main`. The twelve missing runs before merge stay here as an accepted limit. |
@@ -64,7 +64,7 @@ Neither row is a pass.
 | AC-10, full run before each merge | Accepted as it is, a known miss | Twelve cleanup branches merged without a green full run on their final commit first. | Eight had a green run afterwards (#1468, #1469, #1470, #1473, #1481, #1482, #1484, #1485). Four have none on record (#1465, #1471, #1472, #1495). | Nowhere. It cannot be repaired. |
 | AC-05, second reading | Accepted as it is | The one-by-one reading came after the merges. 543 of the 569 "safe" verdicts rest on one reviewer. A second reader checked 26. | Whether that reviewer missed a needed test among the 543. | Nowhere. The 21 tests it found missing are restored. |
 
-Moved to 2111 as open work, not accepted: `knip:check` failing on `main` (AC-10), the `hands-welcome` layout check failing (AC-07) and four unreliable test suites (AC-06).
+Moved to 2111 as open work, not accepted: `knip:check` failing on `main` (AC-10), the `hands-welcome` layout check failing and two verifiers without a runner or documented command (AC-07) and four unreliable test suites (AC-06).
 
 ## Approach
 
