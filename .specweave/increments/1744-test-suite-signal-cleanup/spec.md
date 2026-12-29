@@ -45,9 +45,20 @@ Out: `.repos/` reference trees, the other repositories of the umbrella (specweav
 | AC-06 | Partly | Three more unreliable tests are fixed in PR 2235. One of them had found a real iPhone sign-in bug, also fixed there. Four suites remain and moved to 2111. |
 | AC-07 | Partly | Every folder and verifier has a documented command. All pass except `hands-welcome`, moved to 2111. |
 | AC-08, AC-09, AC-11 | Built | `reports/final-report.md` |
-| AC-10 | Failed | Twelve branches merged without a green full run on the final commit first. Eight had one afterwards, four have none on record. `knip:check` fails on `main`, moved to 2111. |
+| AC-10 | Failed | Twelve branches merged without a green full run on the final commit first. Eight had one afterwards, four have none on record. Accepted as a limit below. `knip:check` fails on `main`, moved to 2111. |
 
-Nothing here is accepted or skipped. The twelve missing runs cannot be made up. The increment can close when a person accepts that miss, because the evidence shows a failure and not a gap in proof.
+## Scope narrowed on December 29, 2026
+
+Accepted by Anton Abyzov, by general direction; the agent chose this item. The direction was relayed by the project coordinator and the board owner thread, not typed here: "Where non-core scope can reasonably be narrowed, explicitly record the accepted limits and unverified work instead of claiming it passed. Preserve core/security criteria, real-device proof, known failures and explicit holds."
+
+Neither row is a pass.
+
+| Criterion | Decision | Accepted limit | What stays unproven | Where it lives now |
+|---|---|---|---|---|
+| AC-10, full run before each merge | Accepted as it is, a known miss | Twelve cleanup branches merged without a green full run on their final commit first. | Eight had a green run afterwards (#1468, #1469, #1470, #1473, #1481, #1482, #1484, #1485). Four have none on record (#1465, #1471, #1472, #1495). | Nowhere. It cannot be repaired. |
+| AC-05, second reading | Accepted as it is | The one-by-one reading came after the merges. 543 of the 569 "safe" verdicts rest on one reviewer. A second reader checked 26. | Whether that reviewer missed a needed test among the 543. | Nowhere. The 21 tests it found missing are restored. |
+
+Moved to 2111 as open work, not accepted: `knip:check` failing on `main` (AC-10), the `hands-welcome` layout check failing (AC-07) and four unreliable test suites (AC-06).
 
 ## Approach
 
