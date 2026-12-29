@@ -18,8 +18,6 @@ The owner asked for the same flow as on a Mac (December 24, 2026): open the mach
 
 In: hosting on Linux with systemd, logind and a display driven through DRM/KMS, installed from the .deb; GNOME on Wayland is the proven target. View, control, unlock, re-lock, the login screen, and recovery after a lock, a network drop, a Persi restart and a reboot. Linux wording and key mapping in the viewer.
 
-Added from 1960 (December 28, 2026): a readiness card for a Linux host, a session end time in the viewer that is never later than the real one, travel docs for both systems, and a longer outage and lock test. See "Folded in from 1960".
-
 Out: hosting on Windows; the AppImage; machines with no display attached; NVIDIA, hybrid graphics and HDR until each is proven; a disk passphrase before boot; another user's session; clipboard, audio and files.
 
 ## Acceptance Criteria
@@ -37,35 +35,10 @@ Out: hosting on Windows; the AppImage; machines with no display attached; NVIDIA
 - [ ] AC-11: With the Can unlock grant, the owner unlocks a locked machine from the viewer. The password is checked by the system, is never typed into the user's session, stored or logged. Three failures pause the device for 15 minutes, across a service restart. The machine locks again after the session ends, as on a Mac, and also after Stop and after a crash of the service. While locked, ordinary keys and clicks do nothing.
 - [ ] AC-12: With a separate permission that is off by default, an approved device sees and uses the login screen after a reboot, signs in, and then sees the desktop once the banner is up.
 - [ ] AC-13: A recorded run in a released version shows view, control, lock, unlock, reconnect after a lock, a network drop and a Persi restart, and the state after a reboot, with what cannot work. Mac hosting tests pass unchanged and a Mac still hosts.
-- [ ] AC-14: On a Linux host, Settings > Machines > Screen sharing shows a read-only "Ready while away" card for each device that has a control grant. Each row is pass, warn, fail or unknown, and each gap has a step that starts "On {machine}: ...":
-  - sharing on; store healthy and writable; a display connected
-  - the view, control, unlock and login-screen grants and their end dates
-  - the last successful unlock from that device, after the last grant change
-  - the installed version and update state of the app package and the background service
-  - whether the background service starts, and the network connects, before anyone signs in
-  - on AC power, automatic suspend in the session and at the login screen, and the lid
-  - a restart that the system is waiting for, and whether the disk asks for a passphrase before startup
-
-  The checks never use `sudo` or open a system dialog, change nothing and send nothing off the computer. A value that cannot be read says unknown, never pass. The Mac card gains one row: a restart that macOS is waiting for.
-- [ ] AC-15: The end time in the viewer is the earliest of the 2-hour limit and the end of the viewing device's session on that machine, for a Mac host and a Linux host. A difference between the two machines' clocks does not make the time shown later than the real end. An older viewer or host keeps today's behaviour.
-- [ ] AC-16: "Before you travel" in `docs/studio/screen-sharing.md` covers a Linux host as well as a Mac, and says:
-  - a Persi sign-in on the viewing device ends after 7 days, that the app warns only in the last 24 hours, and that "Sign in again now" with the same account keeps the saved machines
-  - what to do when an allowed device is lost, on each machine it could reach: remove it from the approved devices, which ends its sessions, and press Remove under Screen sharing, which deletes its view, control and unlock grants. The first step alone leaves the grants stored
-  - remote access set up in the operating system, such as Apple Screen Sharing or GNOME Remote Login, is not governed by Persi: Persi's end dates, Remove and session list do not apply to it
-- [ ] AC-17: Observed on a released version, with nobody at the host:
-  - a Linux host and a Mac are each reached again after a network outage longer than 5 minutes, on a test network and never by cutting a shared router; the Mac part waits until 2019's 14-day proof has ended
-  - a Linux host is reached again after 24 hours locked with the display off
-  - a session ends at the time the viewer showed
-  - a test device whose grant was removed is refused at its next open
-  - after "Sign in again now" with the same account, the viewing device opens the host without a new approval
 
 ## Folded in from 1960
 
-Increment 1960 (`1960-away-access-locked-machines`, away access to locked machines through the system's own sign-in) is folded into this increment and 2019. The owner approved this on December 28, 2026. 1960 was never on `main`. Its last plan is commit `fa3769505` on branch `away-remote-access`, with 0 of 15 tasks done.
-
-- **Already covered here:** Linux hosting, grants given at the machine, unlock, re-lock, the login screen, reboot, and no agent path (AC-02 to AC-13).
-- **Added here:** AC-14 to AC-17 with T-16 to T-19. AC-15 and AC-16 also serve a Mac host. They sit here because 2019 has shipped and only waits for its 14-day proof.
-- **Not carried over:** the relayed connection to Apple Screen Sharing or GNOME Remote Login and everything that only served it. This increment rejected GNOME Remote Login (see the options table). See D-16 and D-17 for the two rules that go with it.
+Increment 1960 (away access to locked machines) was folded in on December 28, 2026. Its Linux hosting part is covered by this increment. The rest is in [2101](../2101-away-readiness-followups/spec.md). This note adds no criterion, task or decision here.
 
 ## Approach
 
@@ -128,8 +101,6 @@ Risks: a keyboard layout at the login screen may differ from the user's; a progr
 - D-14 A file on disk and the unit's stop step lock the machine if the broker crashes after a remote unlock.
 
 - D-15 Before the merge, the whole package is proven in a disposable GNOME virtual machine: approval, unlock, crashes and a restart need a real password and would close the owner's open session. The proof on the real machine follows in a released version, after the owner turns hosting on there (T-15).
-- D-16 Linux grants keep the 30-day end after last use, as on a Mac. 1960 planned a fixed end date of at most 21 days that use never extends. The owner later chose renewal on use for the Mac: a view from the linked desktop app renews its live grants (2019 D-02 and AC-06).
-- D-17 The viewer does not ask for Touch ID at each open, and a grant is taken back at the machine, not from the viewer. 1960 planned both for its own connection. AC-16 documents the lost-device steps instead.
 
 ### Open
 
@@ -195,19 +166,3 @@ Risks: a keyboard layout at the login screen may differ from the user's; a progr
 ### T-15 Live proof in a released version
 - AC: AC-02, AC-03, AC-11, AC-12, AC-13 | Files: .specweave/increments/2018-linux-shared-desktop-host/reports/live-proof.md | Test: grep -q "Reboot" .specweave/increments/2018-linux-shared-desktop-host/reports/live-proof.md
 **Dependencies**: T-14
-
-### T-16 Ready while away on a Linux host
-- AC: AC-14 | Files: repositories/anton-abyzov/specwithcode/native/linux-screen-broker/, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/linux/, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareAwayProbes.ts, repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShareAway.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/messages | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/screenShare/linux apps/desktop/src/screenShare/screenShareAwayProbes.test.ts apps/web/src/components/screenShare/screenShareAwayCard.logic.test.ts
-**Dependencies**: T-07
-
-### T-17 The viewer shows the real end of a session
-- AC: AC-15 | Files: repositories/anton-abyzov/specwithcode/packages/contracts/src/screenShare.ts, repositories/anton-abyzov/specwithcode/apps/server/src/screenShare/, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/screenShareSession.logic.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/screenShare/ScreenShareHost.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/screenShare/ | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/screenShare apps/desktop/src/screenShare apps/web/src/components/screenShare
-**Dependencies**: T-08
-
-### T-18 Travel docs for both systems
-- AC: AC-16 | Files: repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md, repositories/anton-abyzov/specwithcode/docs/user/shared-desktop.md | Test: grep -q "not governed by Persi" repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md && grep -q "Sign in again now" repositories/anton-abyzov/specwithcode/docs/studio/screen-sharing.md
-**Dependencies**: T-16
-
-### T-19 Live: outage, a day locked, session end, removal and renewal
-- AC: AC-17 | Files: .specweave/increments/2018-linux-shared-desktop-host/reports/live-proof-away.md | Test: for key in outage-linux outage-mac locked-24h session-end removal renewal; do grep -q "^- Observed $key " .specweave/increments/2018-linux-shared-desktop-host/reports/live-proof-away.md || exit 1; done
-**Dependencies**: T-15, T-17
