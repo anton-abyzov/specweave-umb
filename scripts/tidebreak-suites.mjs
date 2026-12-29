@@ -3,30 +3,36 @@
 // Usage, from tidebreak-run/game: node ../../scripts/tidebreak-suites.mjs [log folder]
 // `npm run check:all` runs the same checks but stops most of them after 180 s. The rival and push checks need longer.
 import { spawn } from 'node:child_process'
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 
-const LIMIT = 20 * 60_000, AT_ONCE = 8
+const LIMIT = Number(process.env.SUITE_LIMIT_MS ?? 20 * 60_000), AT_ONCE = 8
 const logs = process.argv[2]
 const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
 if (!scripts?.['check:all']) throw Error('Run this in tidebreak-run/game')
 if (logs) mkdirSync(logs, { recursive: true })
 try { os.setPriority(10) } catch {}
 
+// Each suite leads its own process group, so that its helpers end with it.
+const active = new Set()
+const stop = (child, signal) => { try { process.kill(-child.pid, signal) } catch {} }
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => { for (const child of active) stop(child, 'SIGKILL'); process.exit(1) })
+
 const npm = name => ({ name, cmd: 'npm', args: ['run', '-s', name] })
 const node = (name, ...args) => ({ name, cmd: process.execPath, args: ['--import', 'tsx', ...args] })
 const run = ({ name, cmd, args }) => new Promise(done => {
   const from = Date.now(), child = spawn(cmd, args, { detached: true })
   let out = '', late = false, ended = false
+  active.add(child)
   const finish = code => {
     if (ended) return
-    ended = true; clearTimeout(timer)
+    ended = true; clearTimeout(timer); active.delete(child)
     const state = late ? 'TIMEOUT' : code === 0 ? 'pass' : 'FAIL'
     if (logs) writeFileSync(`${logs}/${name.replace(/[:,]/g, '-')}.log`, out)
     console.log(`${state}  ${name}  exit ${code}  ${Math.round((Date.now() - from) / 1000)} s`)
     done({ name, state, out })
   }
-  const timer = setTimeout(() => { late = true; try { process.kill(-child.pid, 'SIGTERM') } catch {} }, LIMIT)
+  const timer = setTimeout(() => { late = true; stop(child, 'SIGTERM'); setTimeout(() => { if (!ended) stop(child, 'SIGKILL') }, 5000).unref() }, LIMIT)
   child.stdout.on('data', d => { out += d }); child.stderr.on('data', d => { out += d })
   child.on('error', error => { out += error.message; finish(null) })
   child.on('close', finish)
@@ -39,7 +45,7 @@ const story = list[1].split(', ').map(part => part.slice(1, -1))
 const alone = ['check:cars', 'check:people'] // They time real steps. Another job beside them would spoil the figures.
 const slow = ['check:rivals', 'check:leads', 'check:net', 'check:push', 'check:mission'] // First, so that they do not end alone.
 const covered = [...alone, ...slow, 'check:story', 'check:contact', 'check:all'] // check:people holds all of check:contact.
-const steps = ['step', 'step-query', 'step-cars', 'step-contact'].filter(name => existsSync(`tests/${name}.check.ts`))
+const steps = ['step', 'step-query', 'step-cars', 'step-contact'] // A missing file fails the run.
 const others = ['typecheck', ...Object.keys(scripts).filter(name => name.startsWith('check:') && !covered.includes(name))]
 const queue = [
   ...slow.map(npm),
