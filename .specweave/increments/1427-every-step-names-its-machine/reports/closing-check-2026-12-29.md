@@ -1,6 +1,6 @@
 # 1427 closing check, December 29, 2026
 
-**Result: 1427 stays paused, now on AC-14, AC-09 and AC-20.** AC-12 is met: PR 2245 merged on December 29, 2026. Nothing was accepted without proof or skipped.
+**Result: 1427 stays paused, now on AC-09, AC-20 and nine partly met criteria.** AC-12 is met: PR 2245 merged on December 29, 2026. AC-14's read limit was narrowed to report reads. No criterion was accepted without proof or skipped.
 
 ## Update after the merge
 
@@ -13,14 +13,15 @@
 - Two low findings were left. The name check matches parts of words, so a machine called "mac" beside "mac-mini" can stay unnamed. A 403 on a report read says "takes messages", though it names both machines.
 - Proven by tests, not by a live run on two machines. The app has not been released with it yet.
 
-**AC-14, needs a design choice.** Threads and files are read with the general tools (`studio_thread_read`, `studio_file_transfer`) under the standing machine grant, and those reads carry no message id. So "only what the message named" cannot be enforced there without changing reads that AC-03 also relies on.
+**AC-14, choice made; one clause still open.** The recommended option was taken on December 29, 2026: the read limit covers report reads only, and `spec.md` now says so.
 
-- Option A, recommended: apply the limit to report reads, where it already works, and reword AC-14 to say so.
-- Option B: build separate message-only reads for threads and files. This adds little while the general reads stay open.
+- Read limit: met on persi main `defefbc4bd`. `read` in `CoordinatorMessageReceiver.ts` answers only for a report named in a delivered message to that machine, and checks access before and after the file is read. 151 message tests passed there, including "a report read refuses a path the message never named".
+- Thread and file reads stay under the standing machine grant. A machine with that grant can read threads and files no message named. This is the accepted limit.
+- Still open: a ref to a thread on the sender's machine is left out on purpose (`placeRefs`, review finding 5), and the agent only reads how many were left out. So `studio_thread_read` cannot be used from such a ref, though AC-14 lists it for thread refs.
 
 **AC-09 and AC-20, not met.** The fixture that 1744 deleted (`apps/web/tests/coordinator-menu`, commit `63546add68`) has no replacement. Component tests exist, and `run-identity-check.mjs` covers 1440 px dark and light and 1000 px light. Nothing covers 1280 and 390 px in both themes.
 
-**Still partly met:** AC-01, AC-02, AC-05, AC-07, AC-15, AC-16, AC-17 and AC-19, as listed in the table. They are not settled yet.
+**Still partly met:** AC-14 (above), and AC-01, AC-02, AC-05, AC-07, AC-15, AC-16, AC-17 and AC-19, as listed in the table. They are not settled yet.
 
 The rest of this report is the check made before the fix. Where it differs, this update is current.
 
@@ -64,7 +65,7 @@ The other AC-12 clauses are met in code: membership, grant coverage, revoked, ex
 | AC-11 | Met. |
 | AC-12 | Met since PR 2245 (`187dadcb7c`). |
 | AC-13 | Met, but stored differently: the message waits in the receiver's own store, so a later revoke still reaches it. |
-| AC-14 | Partly. Report refs work. A thread ref on the sender's machine is dropped (`apps/server/src/project/CoordinatorMessageReceiver.ts`, `placeRefs`). Thread and file reads are not limited to the refs a message named. |
+| AC-14 | Partly. Report refs work. A thread ref on the sender's machine is dropped (`apps/server/src/project/CoordinatorMessageReceiver.ts`, `placeRefs`). Thread and file reads are not limited to the refs a message named; the criterion no longer asks for that. |
 | AC-15 | Partly. The sender is not told that a repeat merged; the tool returns only an id and a state. |
 | AC-16 | Partly. `waiting` holds one request, not all open ones. |
 | AC-17 | Partly. The sender's agent gets `queued`, not that the receiver is offline. A refused message can also show "was offline for 24 hours". |
@@ -79,13 +80,13 @@ The live run on m4 and M5 of November 21 to 22, 2026 (T-09). The ledger says it 
 ## Not done, and why
 
 - **Grouping under the cap of 8:** left at 20. The gate derives criteria from finished tasks and all 9 tasks are done, so with 8 criteria it would no longer hold the open criteria back.
-- **`specweave verify`, the closing review and `specweave complete`:** not run, because AC-14, AC-09 and AC-20 are open.
+- **`specweave verify`, the closing review and `specweave complete`:** not run, because AC-09, AC-20 and nine partly met criteria are open.
 - **Accept-skips:** none recorded. The closing brief does not allow accepting a criterion where evidence shows a failure.
 
 ## What closes it
 
-1. Choose option A or B for AC-14.
-2. Restore a browser check for AC-09 and AC-20, then fix or narrow the partly met criteria.
+1. Restore a browser check for AC-09 and AC-20.
+2. Fix or narrow the nine partly met criteria.
 3. Group the criteria to 8 or fewer, then run verify, one review by another model family, and complete.
 
 Possible grouping: AC-01 to AC-04; AC-05 to AC-08; AC-09, AC-10 and AC-20; AC-11, AC-13 and AC-16; AC-12 alone; AC-14 alone; AC-15 and AC-17; AC-18 and AC-19.
