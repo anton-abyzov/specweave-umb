@@ -28,6 +28,7 @@ An edit can still reach another workbook in these cases. All of them were there 
 - The file is overwritten in place, or replaced in one step while its old copy is deleted: that is how tools save, so it is taken as a new version of the same sheet.
 - On Windows the system does not tell what became of a replaced file. A workbook that reads much like the open sheet is taken as a save of it.
 - The only window loses its connection, the file is replaced before it is back, and it still had an edit to send.
+- The server restarts while a window still has an edit to send, and the file is replaced before it is back.
 - On disks that give files no identity (FAT32, exFAT, some network drives) a replaced file is not noticed.
 
 Others:
