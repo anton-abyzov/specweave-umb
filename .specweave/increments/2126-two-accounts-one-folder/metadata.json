@@ -1,5 +1,5 @@
 {
-  "id": "2079-two-accounts-one-folder",
+  "id": "2126-two-accounts-one-folder",
   "uuid": "a3f8b426-7212-4d3a-9a79-01bcee68aeb9",
   "status": "active",
   "type": "feature",
@@ -17,6 +17,7 @@
     "repositories/anton-abyzov/specwithcode"
   ],
   "previousIds": [
-    "2018-two-accounts-one-folder"
+    "2018-two-accounts-one-folder",
+    "2079-two-accounts-one-folder"
   ]
 }
