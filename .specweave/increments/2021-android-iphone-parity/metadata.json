@@ -1,16 +1,19 @@
 {
   "id": "2021-android-iphone-parity",
   "uuid": "d3767d7f-64ac-4a26-85e5-a35086613486",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-24T06:33:53.875Z",
-  "updated": "2026-12-25T05:03:57.955Z",
-  "lastActivity": "2026-12-25T05:03:57.955Z",
+  "updated": "2026-12-30T01:56:43.070Z",
+  "lastActivity": "2026-12-30T01:56:43.070Z",
   "title": "Android parity with iPhone and the Google Play release",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-30T01:56:43.068Z",
+  "approvedAt": "2026-12-30T01:56:43.070Z"
 }
