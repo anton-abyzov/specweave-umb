@@ -4,7 +4,7 @@ The closing review of December 1, 2026 said fix first. Its findings were checked
 
 The closing review after that said ship, with one medium finding: an edit still being typed could land in a different workbook that took the open sheet's file name. That is the wrong file, so it was fixed and not accepted. [PR 2255](https://github.com/anton-abyzov/persi/pull/2255) fixes it for a browser window and for an agent, reviewed in three rounds and merged as `9dd7d032da` from head `4d077f9da3`. The live-document, sheet and workspace file code is identical in both commits.
 
-The local tests and the two-window check ran on `4d077f9da3` on M5. `tests-server.log`: 162 passed. `tests-web.log`: 174 passed. Seven of the new tests were run on older source and all seven fail there (`new-tests-on-old-source.log`). The full checks ran on `9dd7d032da` in GitHub Actions run 52640162777.
+The local tests and the two-window check ran on `4d077f9da3` on M5. `tests-server.log`: 162 passed. `tests-web.log`: 174 passed. Seven of the new tests were run on older source and all seven fail there (`new-tests-on-old-source.log`). The full checks ran on `9dd7d032da` in GitHub Actions run 52640162777 and passed on the third attempt. The first two failed on one test that has nothing to do with sheets: `SavedVideoEdits.test.tsx` gives the video editor one second to load. It failed the same way on `a85c5a69ba`, and that test needs a fix of its own.
 
 | Criterion | Result | Evidence | Not run |
 |---|---|---|---|

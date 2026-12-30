@@ -1,11 +1,11 @@
 # Verify — 1480-live-collaboration-on-sheets-whiteboards-docs-designs-and-pages
 
-PASS · 2026-12-29T22:49:41.960Z · commands from config testing.commands
+PASS · 2026-12-30T00:10:09.619Z · commands from config testing.commands
 
 ## Commands
 
 - Working directory: . (config testing.commands)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (16s)
+### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (20s)
 
 ```
 test_absent_and_idempotent (__main__.SafetyTests) ... ok
@@ -23,7 +23,7 @@ test_unpushed_commit_preserved (__main__.SafetyTests) ... ok
 test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 15.537s
+Ran 13 tests in 19.849s
 
 OK
 ```
@@ -34,7 +34,7 @@ OK
 ```
 ..............................................
 ----------------------------------------------------------------------
-Ran 46 tests in 0.778s
+Ran 46 tests in 0.813s
 
 OK
 ```
@@ -45,7 +45,7 @@ OK
 ```
 .................
 ----------------------------------------------------------------------
-Ran 17 tests in 0.154s
+Ran 17 tests in 0.199s
 
 OK
 recorded
@@ -55,14 +55,14 @@ recorded
 ### `npm run verify:pr -- --jobs 1 --no-server` → exit 0 (0s)
 
 ```
-Verified by green GitHub CI on anton-abyzov/persi@a85c5a69baa5 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52627062266/job/162868279545
+Verified by green GitHub CI on anton-abyzov/persi@9dd7d032dae0 (47 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52640162777/job/162909447141
 ```
 
 - Working directory: repositories/anton-abyzov/specwithcode (config testing.ownerCommands)
 ### `npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards` → exit 0 (0s)
 
 ```
-Verified by green GitHub CI on anton-abyzov/persi@a85c5a69baa5 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52627062266/job/162868279545
+Verified by green GitHub CI on anton-abyzov/persi@9dd7d032dae0 (47 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52640162777/job/162909447141
 ```
 
 ## Acceptance criteria

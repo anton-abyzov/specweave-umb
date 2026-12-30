@@ -3,7 +3,7 @@
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2026-12-29T22:49:41.960Z",
+  "ranAt": "2026-12-30T00:10:09.619Z",
   "increment": "1480-live-collaboration-on-sheets-whiteboards-docs-designs-and-pages",
   "commands": [
     {
@@ -31,11 +31,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "a85c5a69baa5c66508401a5f2eb6e66b35d9699a",
+        "sha": "9dd7d032dae0cc7435336dfcfc3a63a69066ae4c",
         "repo": "anton-abyzov/persi",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52627062266/job/162868279545",
-        "checksPassed": 46,
-        "summary": "Verified by green GitHub CI on anton-abyzov/persi@a85c5a69baa5 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52627062266/job/162868279545"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52640162777/job/162909447141",
+        "checksPassed": 47,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@9dd7d032dae0 (47 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52640162777/job/162909447141"
       }
     },
     {
@@ -45,11 +45,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "a85c5a69baa5c66508401a5f2eb6e66b35d9699a",
+        "sha": "9dd7d032dae0cc7435336dfcfc3a63a69066ae4c",
         "repo": "anton-abyzov/persi",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52627062266/job/162868279545",
-        "checksPassed": 46,
-        "summary": "Verified by green GitHub CI on anton-abyzov/persi@a85c5a69baa5 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52627062266/job/162868279545"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52640162777/job/162909447141",
+        "checksPassed": 47,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@9dd7d032dae0 (47 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52640162777/job/162909447141"
       }
     }
   ],
