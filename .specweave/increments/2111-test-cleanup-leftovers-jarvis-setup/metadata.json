@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-29T14:44:10.160Z",
-  "updated": "2026-12-30T00:11:52.278Z",
-  "lastActivity": "2026-12-30T00:11:52.278Z",
+  "updated": "2026-12-30T00:36:27.169Z",
+  "lastActivity": "2026-12-30T00:36:27.169Z",
   "title": "Test cleanup leftovers: Jarvis setup layout, unused code check, unreliable tests",
   "project": "specweave-umb"
 }
