@@ -1,15 +1,18 @@
 {
   "id": "2090-screen-share-slot-priority",
   "uuid": "3246ca4e-eafa-4628-9727-19e6b770e6e1",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-28T13:33:37.294Z",
-  "updated": "2026-12-28T17:11:40.849Z",
-  "lastActivity": "2026-12-28T17:11:40.849Z",
+  "updated": "2026-12-30T00:02:34.117Z",
+  "lastActivity": "2026-12-30T00:02:34.117Z",
   "title": "Screen share slot priority and honest busy notices",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-30T00:02:34.116Z",
+  "approvedAt": "2026-12-30T00:02:34.117Z"
 }
