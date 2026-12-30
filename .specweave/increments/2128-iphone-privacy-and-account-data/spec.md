@@ -54,7 +54,7 @@ Risks: the relay change deploys when merged, so it is reviewed and merged on its
 - AC: AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/ios/project.yml, repositories/anton-abyzov/specwithcode/apps/ios/project-watch.yml | Test: cd repositories/anton-abyzov/specwithcode && node scripts/app-store-listing.mjs --strict
 
 ### T-03 Voice consent prompt
-- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests | Test: swift test --package-path apps/ios/SWCKit --filter Voice (in the checks copy)
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests, repositories/anton-abyzov/specwithcode/apps/ios/App, repositories/anton-abyzov/specwithcode/apps/ios/UITests, repositories/anton-abyzov/specwithcode/apps/ios/docs/app-store.md | Test: swift test --package-path apps/ios/SWCKit --filter Voice (in the checks copy)
 
 ### T-04 Account data on deletion
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/infra/relay/src/account, repositories/anton-abyzov/specwithcode/infra/relay/src/persistence | Test: the relay's account tests (in the checks copy)

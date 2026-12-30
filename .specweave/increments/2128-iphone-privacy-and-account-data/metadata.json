@@ -1,12 +1,16 @@
 {
   "id": "2128-iphone-privacy-and-account-data",
   "uuid": "ceadeb13-8c0d-4f96-8fea-c14d86d74df7",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-30T02:03:56.490Z",
-  "updated": "2026-12-30T02:03:56.490Z",
-  "lastActivity": "2026-12-30T02:03:56.490Z",
+  "updated": "2026-12-30T06:43:11.212Z",
+  "lastActivity": "2026-12-30T06:43:11.212Z",
   "title": "iPhone privacy disclosures and account data handling",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specweave",
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
