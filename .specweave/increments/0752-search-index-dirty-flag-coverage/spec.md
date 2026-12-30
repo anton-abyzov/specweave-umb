@@ -211,15 +211,13 @@ Reject with `addToBlocklist` sets the flag but does not delist a linked skill or
 
 ### Still open
 
-December 29, 2026: the open pull request 268 has the tests for `AC-US3-05`, the log for `AC-US1-04` and the stricter check for `AC-US7-01`; the open pull request 269 brings `AC-US8-02` from 347 errors to 20. The list below describes `main` until they merge. See `reports/2026-12-29-gates-and-remaining-work.md`.
+Pull requests 268 and 269 were released on December 29, 2026 (`reports/2026-12-29-pr268-269-release.md`). They meet `AC-US3-05`, `AC-US1-04` and `AC-US7-01`.
 
-`specweave verify` counts a criterion as met when its tasks are done. That count is wrong for `AC-US3-05`, `AC-US1-04`, `AC-US7-01` and `AC-US7-02`.
+`specweave verify` counts a criterion as met when its tasks are done. That count is wrong for `AC-US7-02` and `AC-US7-05`.
 
-- For `AC-US3-05`: the shipped tests assert the flag on 4 of the 6 BLOCKED paths. The blocklist check right before publishing (`finalize-scan/route.ts` line 660) and the vendor hard-fail (line 785) set the flag, but no test asserts it.
-- For `AC-US1-04`: the helper swallows failures but does not log them at debug level.
-- For `AC-US7-01` and `AC-US7-02`: the canary only checks writes near a `data:` block, skips `types.ts` files, looks 30 lines both ways instead of 15 ahead, and accepts an exemption comment. That is looser than the criteria, so it is reported here and not reworded.
+- For `AC-US7-02`: the coverage test now looks at every match and at the next 15 lines only. 41 places in 15 files have no call in that window. The test lists each with its reason, so the criterion is not met as worded, and neither is `AC-US7-05`.
 - For `AC-US4-03`: true as written, but the prior-state branch it describes never runs, because `PUBLISHED` is refused first.
-- For `AC-US8-02`: `npx tsc --noEmit` fails with 347 errors on `1c320078`. The requirement is unmet, not outdated.
+- For `AC-US8-02`: `npx tsc --noEmit` fails with 20 errors on `4db33e6d`, down from 347. The requirement is unmet, not outdated.
 - For `AC-US8-04` and `AC-US8-05`: not proven. No test skill was submitted or blocked. Search also adds blocklist entries to its results, marked `BLOCKED`, so the live check must show whether a blocked skill still appears in `vskill find`. If it does, AC-US8-05 fails as worded. `vskill find` can also answer from Postgres, so the check must record the `X-Search-Source` header (`edge`, `edge+postgres`, `postgres` or `cache`) next to `Server-Timing`.
 
 ## Functional Requirements

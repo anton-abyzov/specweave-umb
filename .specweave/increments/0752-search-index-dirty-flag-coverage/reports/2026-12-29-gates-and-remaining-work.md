@@ -1,6 +1,6 @@
 # 0752: gates work after the release
 
-December 29, 2026. Nothing here was merged or deployed. Block and Undo were not pressed on production.
+December 29, 2026. Later the same day both pull requests were merged and released: see `2026-12-29-pr268-269-release.md`. This page describes the state before that. Block and Undo were not pressed on production.
 
 ## Release this work builds on
 

@@ -69,6 +69,6 @@
     }
   ],
   "updated": "2026-12-29T08:46:00.337Z",
-  "pausedReason": "Unmet: AC-US8-04 (live submit), AC-US8-05 (live repository-wide block, owner has not approved it), AC-US8-06 (their timestamps), AC-US8-02 (20 type errors left in open PR 269, 347 on main), AC-US7-02 as worded and AC-US7-05. AC-US3-05, AC-US1-04 and AC-US7-01 are met only in open PR 268. See reports/2026-12-29-gates-and-remaining-work.md.",
+  "pausedReason": "Unmet: AC-US8-04 (live submit), AC-US8-05 (live repository-wide block, owner has not approved it), AC-US8-06 (their timestamps), AC-US8-02 (20 type errors left), AC-US7-02 as worded and AC-US7-05. See reports/2026-12-29-pr268-269-release.md.",
   "pausedAt": "2026-12-01T18:15:35.459Z"
 }
