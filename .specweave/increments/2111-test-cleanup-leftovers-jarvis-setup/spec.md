@@ -42,7 +42,7 @@ What was done late, all on December 29, 2026, by readers from another model fami
 | Deleted | Read in full | Wrong cuts restored |
 |---|---|---|
 | Cuts picked in the first two readings | 661 | 38 |
-| Check scripts and folders | 254 | 22 |
+| Check scripts and folders (all 254 opened, 131 touched neither security nor data) | 123 | 22 |
 | Remaining test cases about security or privacy | 704 | 89 |
 
 The first two readings picked cuts by words in their names and missed some twice. After that a reader sorted every remaining case by meaning. A hidden test of the second reading found 15 of 20 known mistakes, so a few wrong cuts may remain.
