@@ -8,11 +8,11 @@
 - `knip:check` fails on `main`. It lists 27 unused files (18 on December 12). The second stage, unused exports, listed 1,657 on December 12 and was not run on December 29.
 - A few tests still fail now and then.
 - Two scripts under `scripts/studio-verify/` have no workflow and no entry in `docs/operations/checks.md`. `native-proof.mjs` lost its last callers. `design-systems-easychamp.mjs` is the only runner of `localSources.test.ts`, which CI always skips.
-- 1744 deleted tests that guard permissions, sign-in and data before a second model family had read them. The reading came later and found 38 wrong cuts. Nothing in the repository rules stops the same order next time, and 4,149 deleted cases and scripts have not been read by another model family. An independent reader is sorting them by area.
+- 1744 deleted tests that guard permissions, sign-in and data before a second model family had read them. The reading came later and found 149 wrong cuts. Nothing in the repository rules stops the same order next time, and 782 deleted cases about data safety are still unread.
 
 ## Scope
 
-In: the Jarvis setup window layout, `knip.jsonc` and unused code in the app, the tests named in AC-03, the two scripts named in AC-04, the 27 unread deletions and the review rule named in AC-05.
+In: the Jarvis setup window layout, `knip.jsonc` and unused code in the app, the tests named in AC-03, the two scripts named in AC-04, the 782 unread test cases and the review rule named in AC-05.
 
 Out: restoring or deleting other tests (except a wrong cut found by AC-05), CI workflow speed (1662), Windows test failures in the nightly platform run.
 
@@ -22,7 +22,7 @@ Out: restoring or deleting other tests (except a wrong cut found by AC-05), CI w
 - [ ] AC-02: `vp run knip:check` exits 0 on `main`. Each file and export it lists is removed, or named in `knip.jsonc` with the reason it is loaded another way.
 - [ ] AC-03: `SendRecoveryTests.timeInTheBackgroundDoesNotCount`, `RotationSettleTests`, `TelegramChannel.test.ts`, `AcpAdapterV2.test.ts` and `SavedVideoEdits.test.tsx` (keeps an edit when its thread is deleted elsewhere) each have a named cause and either a fix without a longer time limit or a `quarantine` line with the reason.
 - [ ] AC-04: `scripts/studio-verify/native-proof.mjs` and `scripts/studio-verify/design-systems-easychamp.mjs` are each run by a workflow or a command in `docs/operations/checks.md` that passes, or deleted with a ledger row.
-- [ ] AC-05: `docs/internals/testing.md` and the pull request template say that a deleted test in a high-consequence area is read by a reviewer from another model family before the merge, and name where the verdict is recorded. The 27 deleted check scripts listed below have such a verdict, and each wrong cut is restored as a test.
+- [ ] AC-05: `docs/internals/testing.md` and the pull request template say that a deleted test in a high-consequence area is read by a reviewer from another model family before the merge, and name where the verdict is recorded. Each of the 782 deleted test cases in `reports/unread-data-tests.md` has such a verdict, and each wrong cut is restored as a test.
 
 ### Taken over from 1744
 
@@ -37,35 +37,17 @@ On December 29, 2026 the open parts of four criteria of `1744-test-suite-signal-
 
 **AC-05 stays unmet for 1744, for good.** The cleanup merged before the reading, and nothing can change that. Anton Abyzov declined a waiver on December 29, 2026. Closing 2111 does not turn it into a pass: AC-05 here covers only what can still be done.
 
-What was done late: 661 cuts read, 38 restored. A hidden test of the second reader found 15 of 20 known mistakes, so a few wrong cuts may remain. Still unread, all deleted check scripts or folders that no workflow ran:
+What was done late, all on December 29, 2026, by readers from another model family:
 
-- `scripts/studio-limit-handoff/verify.mjs`
-- `scripts/studio-logical-projects/two-orchestrators.mjs`
-- `scripts/studio-verify/connections-folder-only-installed.mjs`
-- `scripts/studio-verify/connections-folder-only.mjs`
-- `scripts/studio-verify/connections-library.mjs`
-- `scripts/studio-verify/durable-drafts-installed.mjs`
-- `scripts/verify-handoff-mode/run.mjs`
-- `apps/web/tests/codex-speed`
-- `apps/web/tests/connection-clarity`
-- `apps/web/tests/connections-library`
-- `apps/web/tests/handoff-mode`
-- `apps/web/tests/machine-account-grid`
-- `apps/web/tests/machine-basics`
-- `apps/web/tests/machine-folders`
-- `apps/web/tests/machine-handoff`
-- `apps/web/tests/machine-nicknames`
-- `apps/web/tests/machines-page`
-- `apps/web/tests/provision-machine`
-- `apps/web/tests/remote-worker-row`
-- `apps/web/tests/run-on-machines`
-- `apps/web/tests/skills-machines`
-- `apps/web/tests/subagent-handoff-continuity`
-- `apps/web/tests/thread-machine`
-- `apps/web/tests/umbrella-worktrees`
-- `apps/web/tests/usage-by-machine`
-- `apps/web/tests/usage-machine-share`
-- `apps/web/tests/workspace-handoff`
+| Deleted | Read in full | Wrong cuts restored |
+|---|---|---|
+| Cuts picked in the first two readings | 661 | 38 |
+| Check scripts and folders | 254 | 22 |
+| Remaining test cases about security or privacy | 704 | 89 |
+
+The first two readings picked cuts by words in their names and missed some twice. After that a reader sorted every remaining case by meaning. A hidden test of the second reading found 15 of 20 known mistakes, so a few wrong cuts may remain.
+
+Still unread: 782 deleted test cases about persistence, orchestration, git, handoff and provider protocol. `reports/unread-data-tests.md` lists every one. The sorting found no security rule in them. Another 2,409 cases were sorted as outside these areas and stay unread.
 
 One part of AC-10 did not move. Twelve cleanup branches merged without a green full run first. That cannot be repaired and is recorded in 1744 as an accepted limit.
 
@@ -96,5 +78,5 @@ Five independent pull requests. For AC-03 start from the failed runs: 5246986157
 ### T-04 Document or delete the two verifiers without a runner
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/scripts/studio-verify/native-proof.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-verify/design-systems-easychamp.mjs, repositories/anton-abyzov/specwithcode/docs/operations/checks.md | Test: each script is deleted, or named in `docs/operations/checks.md` with a command that exits 0
 
-### T-05 Read cuts before the merge, and read the 27 left over
-- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/docs/internals/testing.md, repositories/anton-abyzov/specwithcode/.github/pull_request_template.md, .specweave/increments/2111-test-cleanup-leftovers-jarvis-setup/reports/unread-check-scripts.md | Test: the report has one verdict for each of the 27 paths in this spec
+### T-05 Read cuts before the merge, and read the 782 left over
+- AC: AC-05 | Files: repositories/anton-abyzov/specwithcode/docs/internals/testing.md, repositories/anton-abyzov/specwithcode/.github/pull_request_template.md, .specweave/increments/2111-test-cleanup-leftovers-jarvis-setup/reports/unread-data-tests.md | Test: the report has one verdict for each of its 782 ids
