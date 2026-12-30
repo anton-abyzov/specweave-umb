@@ -1,0 +1,19 @@
+{
+  "id": "2125-clear-search-fields",
+  "uuid": "5bcc9c7b-b1aa-4cf3-9f66-91163e6a020c",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-30T01:41:58.021Z",
+  "updated": "2026-12-30T03:46:11.296Z",
+  "lastActivity": "2026-12-30T03:46:11.296Z",
+  "title": "Clear button in search and filter fields",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-30T03:46:11.290Z",
+  "approvedAt": "2026-12-30T03:46:11.296Z"
+}
