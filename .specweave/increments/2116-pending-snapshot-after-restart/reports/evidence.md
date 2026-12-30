@@ -1,6 +1,29 @@
 # 2116: what was proved, and what was not
 
-App branch `2116-pending-snapshot-after-restart`, final commit `ecde6291a62792746995a843a0e50d9f228c44bb`. Round 1 ended at `aebe5bf2c` (pull request 2256). Round 2 adds three commits on top, not pushed when this was written.
+App branch `2116-pending-snapshot-after-restart`, final commit `b02297dfbb4b980956bb84c24f57bd223a389954`. Round 1 ended at `aebe5bf2c`, round 2 at `ecde6291a` (pull request 2256). Round 3 adds four commits on top.
+
+## Round 3: Persi quits right after Attach
+
+`before-fix-3.log` runs the final tests on the source of `ecde6291a`, at `e50cc58b4`, a local commit on no branch. Exit 1: 3 failed, 106 passed. `after-fix-3.log` runs every check on `b02297dfb`.
+
+| Problem | Unfixed code | Fix | Test |
+|---|---|---|---|
+| Attach is chosen while another capture is being attached | The capture was not read until the other one finished, so its 7 days did not restart | Attach reads the capture at once; delivery uses that same read | "reads an accepted capture at once, also while another one is being attached" (web). "keeps an offered capture across the limit, also when attaching outlives the app" (desktop) shows that after such a read a new session past the limit still offers it |
+| The time of one file cannot be changed | A failure on the JSON file skipped the image, and the next session deleted both | Each file is handled separately, and before the files are read | "keeps a capture being attached when the time of its json / png file cannot change" (real expiry code, temporary folder, new session). The png case passed before the fix too |
+
+The third failure on unfixed code is an existing test, "reports an accepted capture that is gone and forgets the choice". It asserted that such a capture is never read. It now expects one read, the one Attach starts.
+
+| Check on `b02297dfb` | Exit code | Result |
+|---|---|---|
+| T-01 test command | 0 | 223 passed |
+| T-02 test command | 0 | 214 passed |
+| Related tests | 0 | 50 passed |
+| Desktop typecheck, web typecheck, format check | 0, 0, 0 | |
+| Lint on changed files | 0 | 21 warnings, 0 errors |
+
+Earlier runs at `978d7d935` and `82e64e3e4` failed on the new web test only: its two captures had the same file name and size, which a draft treats as one image. Real names carry a timestamp. `978d7d935` also had a type error in that test.
+
+**Open: a capture never offered can still expire at launch.** A capture that a window held past 7 days is deleted at the next start without an offer. The rule "offered once before it is deleted" needs a signal from the web page that it showed the offer. That adds a method to the shared desktop bridge, outside this task's files, so nothing was written for it.
 
 ## Round 2: owned and accepted captures
 
