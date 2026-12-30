@@ -1,11 +1,11 @@
 # Verify — 1744-test-suite-signal-cleanup
 
-PASS · 2026-12-29T22:39:45.034Z · commands from config testing.commands
+PASS · 2026-12-30T00:52:12.756Z · commands from config testing.commands
 
 ## Commands
 
 - Working directory: . (config testing.commands)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (10s)
+### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (9s)
 
 ```
 test_absent_and_idempotent (__main__.SafetyTests) ... ok
@@ -23,7 +23,7 @@ test_unpushed_commit_preserved (__main__.SafetyTests) ... ok
 test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 9.524s
+Ran 13 tests in 8.664s
 
 OK
 ```
@@ -34,7 +34,7 @@ OK
 ```
 ..............................................
 ----------------------------------------------------------------------
-Ran 46 tests in 0.428s
+Ran 46 tests in 0.340s
 
 OK
 ```
@@ -45,7 +45,7 @@ OK
 ```
 .................
 ----------------------------------------------------------------------
-Ran 17 tests in 0.123s
+Ran 17 tests in 0.086s
 
 OK
 recorded
@@ -55,14 +55,14 @@ recorded
 ### `npm run verify:pr -- --jobs 1 --no-server` → exit 0 (0s)
 
 ```
-Verified by green GitHub CI on anton-abyzov/persi@be4a92461b6c (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233
+Verified by green GitHub CI on anton-abyzov/persi@defefbc4bde2 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52648198920/job/162930637522
 ```
 
 - Working directory: repositories/anton-abyzov/specwithcode (config testing.ownerCommands)
 ### `npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards` → exit 0 (0s)
 
 ```
-Verified by green GitHub CI on anton-abyzov/persi@be4a92461b6c (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233
+Verified by green GitHub CI on anton-abyzov/persi@defefbc4bde2 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52648198920/job/162930637522
 ```
 
 ## Acceptance criteria

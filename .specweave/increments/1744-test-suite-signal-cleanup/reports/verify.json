@@ -3,7 +3,7 @@
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2026-12-29T22:39:45.034Z",
+  "ranAt": "2026-12-30T00:52:12.756Z",
   "increment": "1744-test-suite-signal-cleanup",
   "commands": [
     {
@@ -31,11 +31,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "be4a92461b6cc7b6cf5b0b682047e592b90b9e87",
+        "sha": "defefbc4bde24c356b7d70cd5094e5e5cd654f6c",
         "repo": "anton-abyzov/persi",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233",
-        "checksPassed": 44,
-        "summary": "Verified by green GitHub CI on anton-abyzov/persi@be4a92461b6c (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52648198920/job/162930637522",
+        "checksPassed": 46,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@defefbc4bde2 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52648198920/job/162930637522"
       }
     },
     {
@@ -45,11 +45,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "be4a92461b6cc7b6cf5b0b682047e592b90b9e87",
+        "sha": "defefbc4bde24c356b7d70cd5094e5e5cd654f6c",
         "repo": "anton-abyzov/persi",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233",
-        "checksPassed": 44,
-        "summary": "Verified by green GitHub CI on anton-abyzov/persi@be4a92461b6c (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52624958349/job/162862900233"
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52648198920/job/162930637522",
+        "checksPassed": 46,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@defefbc4bde2 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52648198920/job/162930637522"
       }
     }
   ],
