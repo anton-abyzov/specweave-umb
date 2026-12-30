@@ -1,0 +1,3 @@
+$ test -s .specweave/increments/2102-faster-install-smaller-footprint/reports/baseline-artifacts-1.3.49.md && test -s .specweave/increments/2102-faster-install-smaller-footprint/reports/baseline-install-update-timing.md && test -s .specweave/increments/2102-faster-install-smaller-footprint/reports/baseline-disk-footprint-m5.md && test -s .specweave/increments/2102-faster-install-smaller-footprint/reports/baseline-packaging-analysis.md
+# exit 0 — 2026-12-29T00:09:32.798Z
+

@@ -1,0 +1,2 @@
+$ test -s .specweave/increments/1643-optional-folder-environments/reports/environments-design.md
+# exit 0 — 2026-12-28T14:47:38.869Z

@@ -1,0 +1,19 @@
+{
+  "id": "2104-requirement-inference-prose-fix",
+  "uuid": "86bd51bb-4a0d-486b-bed1-77348593f2d8",
+  "status": "completed",
+  "type": "bug",
+  "kind": "fix",
+  "priority": "P1",
+  "created": "2026-12-29T05:11:56.983Z",
+  "updated": "2026-12-29T08:13:49.127Z",
+  "lastActivity": "2026-12-29T08:13:49.127Z",
+  "title": "Fix requirement inference false positives on ordinary prose and CLI examples",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T08:13:49.123Z",
+  "approvedAt": "2026-12-29T08:13:49.127Z"
+}

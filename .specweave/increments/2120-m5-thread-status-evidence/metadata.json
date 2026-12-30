@@ -1,0 +1,12 @@
+{
+  "id": "2120-m5-thread-status-evidence",
+  "uuid": "2acc8f81-4b2f-4165-9352-62f84c6b978c",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P2",
+  "created": "2026-12-29T22:39:52.521Z",
+  "updated": "2026-12-29T22:39:52.521Z",
+  "lastActivity": "2026-12-29T22:39:52.521Z",
+  "title": "Verify the shipped Threads pane and recover M5 evidence",
+  "project": "specweave-umb"
+}

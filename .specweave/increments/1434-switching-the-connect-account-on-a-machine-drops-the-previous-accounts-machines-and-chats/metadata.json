@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-20T15:05:40.241Z",
-  "updated": "2026-12-04T17:16:52.971Z",
-  "lastActivity": "2026-12-04T17:16:52.971Z",
+  "updated": "2026-12-29T21:26:07.809Z",
+  "lastActivity": "2026-12-29T21:26:07.809Z",
   "title": "Switching the Connect account on a machine drops the previous account's machines and chats",
   "project": "specweave-umb",
   "repositories": [

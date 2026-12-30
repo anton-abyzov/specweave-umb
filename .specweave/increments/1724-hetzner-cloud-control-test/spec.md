@@ -7,13 +7,13 @@ Anton needs to know whether two paired computers can control a real cloud worker
 One smallest compatible Hetzner server, two distinct controllers, credential custody, and a recommendation for a second provider. Keep the server running until Anton decides its disposition.
 
 ## Acceptance Criteria
-- [ ] AC-01 Document provisioning, transport, credential locations and controller trust with source evidence.
-- [ ] AC-02 Record a real server, successful pairing, the EasyChamp Claude thread result and a separate control receipt from each controller.
-- [ ] AC-03 Compare provider reach, API, regions and prices and evaluate generic VPS support.
-- [ ] AC-04 Obtain Anton’s keep or delete decision after the live test.
-- [ ] AC-05 A cloud VM joins the fleet on any offered size (2 GB floor), joins after a wake if it never joined, and retries its invitation.
-- [ ] AC-06 A VM that joins allows the creating machine's workers with no code or click; failures keep it running and retry every minute.
-- [ ] AC-07 On a machine with no desktop app, the managing machine's fleet key may approve a device code (approve only), so M5 can open the VM, sign in to Claude there and share it (Anton approved this rule on December 10, 2026).
+- [x] AC-01 Document provisioning, transport, credential locations and controller trust with source evidence.
+- [x] AC-02 Record a real server, successful pairing, the EasyChamp Claude thread result and a separate control receipt from each controller.
+- [x] AC-03 Compare provider reach, API, regions and prices and evaluate generic VPS support.
+- [x] AC-04 Obtain Anton’s keep or delete decision after the live test.
+- [x] AC-05 A cloud VM joins the fleet on any offered size (2 GB floor), joins after a wake if it never joined, and retries its invitation.
+- [x] AC-06 A VM that joins allows the creating machine's workers with no code or click; failures keep it running and retry every minute.
+- [x] AC-07 On a machine with no desktop app, the managing machine's fleet key may approve a device code (approve only), so M5 can open the VM, sign in to Claude there and share it (Anton approved this rule on December 10, 2026).
 
 ## Approach
 Check the running broker’s prerequisites before spending. Disable idle sleep for the test. Use a harmless distinct action from each controller. Record only non-secret identifiers. Investigate any failed step before changing source.

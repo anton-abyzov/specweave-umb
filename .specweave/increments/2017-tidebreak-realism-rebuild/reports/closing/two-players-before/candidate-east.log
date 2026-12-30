@@ -1,0 +1,32 @@
+3.6 phase prep
+8.1 guest planned the job [
+  '3.6 Study the bank plan (0.9 s)',
+  '5.3 Take the staff card (0.6 s)'
+]
+18.9 phase approach
+22.1 Drives the corsa
+26.4 both aboard 1000032
+31.0 east seat at 562.5, 2.1, -91.9 approach none 40 75
+61.0 east seat at 470.8, 2.1, -331.8 approach none 39 74
+91.0 east seat at 118.9, 2.1, -333.4 approach none 37 60
+121.0 east ground at 91.7, 2.1, -190.5 approach none 45 67
+151.0 east ground at 24.2, 2.6, -218.5 approach none 45 69
+167.4 Swipe the staff card (0.5 s)
+169.1 phase inside
+~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak/umb/tidebreak-run/game/src/mission/playtest.ts:46
+  fail(s: string): never { throw Error(`${s}. ${this.where()}. Phase ${this.m.phase}. Sees: ${this.sees()}`) }
+                                 ^
+
+
+Error: Stuck on foot on the way to 55, -268, 4.1 m short. ground at 50.9, 2.9, -267.8. Phase inside. Sees: no prompt
+    at Driver.fail (~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak/umb/tidebreak-run/game/src/mission/playtest.ts:46:34)
+    at Driver.walk (~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak/umb/tidebreak-run/game/src/mission/playtest.ts:64:86)
+    at walk.next (<anonymous>)
+    at Driver.walk (~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak/umb/tidebreak-run/game/tests/net.check.ts:1328:20)
+    at walk.next (<anonymous>)
+    at Driver.lobby (~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak/umb/tidebreak-run/game/src/mission/playtest.ts:242:19)
+    at lobby.next (<anonymous>)
+    at Object.journey (~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak/umb/tidebreak-run/game/tests/net.check.ts:1406:16)
+    at async <anonymous> (~/.specwithcode/m4/scratch/2026-12-29-active-tidebreak/umb/tidebreak-run/game/tests/net.check.ts:1454:42)
+
+Node.js v22.20.0

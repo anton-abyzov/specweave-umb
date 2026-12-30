@@ -46,6 +46,25 @@ Risk: WatchConnectivity size and latency; MP3 at `mp3_22050_32` keeps a 20 s ans
 ### Open
 - none
 
+## Closing notes, December 29, 2026
+
+AC-02's listen was not run and is not verified. It is accepted as not run under Anton's general direction; the agent chose this item. The code and its tests are merged (PR 1402, PR 2221).
+
+- Never run: the Watch app choosing the computer's voice, delivery over WatchConnectivity, the watchOS audio session, an MP3 playing on a Watch, the real reachability and lock signals, and the Watch settings screen feeding speed and mute.
+- Step for a person: with the iPhone unlocked, ask Persi a short question on the Watch and check that the answer comes in the ElevenLabs voice.
+- T-02 and T-04 are marked skipped because of that listen only. Their code, tests, reviews and iPhone Simulator proof are done.
+
+The closing review found one real defect, fixed in PR 2251 (`8756ff7135`): with Persi linked across several computers, the iPhone's ElevenLabs setting named one computer but could read and save the key and voice on the one picked for live talk. It now always uses the computer it names. The new test fails on the old code. The second review said ship.
+
+Known limits:
+
+- A key saved on the wrong computer before that fix stays there; nothing removes or moves it.
+- Two low findings on the Watch tests stay open: one case can pass without testing a break during playback, and two tests would hang instead of failing.
+- If the audio breaks partway through, the on-device voice starts the reply again, so the first words can be heard twice.
+- "Default" (Talia) on a free ElevenLabs account may still use the on-device voice. No real request with Talia was made.
+- ElevenLabs ends its older default voices, Sarah included, on December 31, 2026. m1 was set to Sarah on December 7, 2026; its current setting was not read.
+- No test checks that the phone and the Watch store no reply audio or key. That part of AC-04 rests on reading the code and on the server's tests.
+
 ## Tasks
 
 ### T-01 iPhone replies through the computer's ElevenLabs voice

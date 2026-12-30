@@ -25,13 +25,13 @@
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Every project row in the "Move to a project" / "Move to another project" dialog displays its own icon via `ProjectFavicon` with shared-project icon resolution (`withSharedProjectIcon`), rendering custom icons (Lucide, emoji, monogram, custom favicon) and derived monograms for projects without a custom icon.
-- [ ] AC-02: The dialog presents a polished inline searchable project picker using Persi semantic design tokens (passes `designTokens.guard.test.ts`), showing project title, subtle disambiguation/folder metadata, selected state, and empty-search feedback in both light and dark modes.
-- [ ] AC-03: Full keyboard-only operation works end-to-end: opening focuses search, typing filters targets, `ArrowDown`/`ArrowUp`/`Home`/`End` navigate, `Enter` ignores IME composition and empty results (submits in Scratch mode; selects in project-to-project restart mode), and `Escape` closes and returns focus to the trigger or a connected fallback.
-- [ ] AC-04: Scratch in-place moves do not dispatch `readOpeningRequest`, and `readOpeningRequest` uses an independent concurrency key so slow projection reads never block `moveToProject`.
-- [ ] AC-05: Confirming an in-place Scratch move updates the thread's `projectId` immediately via confirmed optimistic shell state (surviving transient `null` reconnect snapshots until `snapshotSequence >= sequence`), updating `ChatHeader`'s breadcrumb and sidebar immediately with zero stale window; project-to-project restarts wait cleanly for the target thread instead of navigating blindly on timeout.
-- [ ] AC-06: Slow moves (>2.5 s) show an honest `role="status"` notice and allow closing the dialog while reporting final completion or failure via toast; failed moves keep the dialog open with a `role="alert"` error message and reuse the same idempotent `commandId` on retry.
-- [ ] AC-07: Headless Playwright verification against an isolated scratch data folder captures before/after screenshots and proves keyboard-only use, custom vs. default icons, real move with immediate breadcrumb update, slow move, and failed move.
+- [x] AC-01: Every project row in the "Move to a project" / "Move to another project" dialog displays its own icon via `ProjectFavicon` with shared-project icon resolution (`withSharedProjectIcon`), rendering custom icons (Lucide, emoji, monogram, custom favicon) and derived monograms for projects without a custom icon.
+- [x] AC-02: The dialog presents a polished inline searchable project picker using Persi semantic design tokens (passes `designTokens.guard.test.ts`), showing project title, subtle disambiguation/folder metadata, selected state, and empty-search feedback in both light and dark modes.
+- [x] AC-03: Full keyboard-only operation works end-to-end: opening focuses search, typing filters targets, `ArrowDown`/`ArrowUp`/`Home`/`End` navigate, `Enter` ignores IME composition and empty results (submits in Scratch mode; selects in project-to-project restart mode), and `Escape` closes and returns focus to the trigger or a connected fallback.
+- [x] AC-04: Scratch in-place moves do not dispatch `readOpeningRequest`, and `readOpeningRequest` uses an independent concurrency key so slow projection reads never block `moveToProject`.
+- [x] AC-05: Confirming an in-place Scratch move updates the thread's `projectId` immediately via confirmed optimistic shell state (surviving transient `null` reconnect snapshots until `snapshotSequence >= sequence`), updating `ChatHeader`'s breadcrumb and sidebar immediately with zero stale window; project-to-project restarts wait cleanly for the target thread instead of navigating blindly on timeout.
+- [x] AC-06: Slow moves (>2.5 s) show an honest `role="status"` notice and allow closing the dialog while reporting final completion or failure via toast; failed moves keep the dialog open with a `role="alert"` error message and reuse the same idempotent `commandId` on retry.
+- [x] AC-07: Headless Playwright verification against an isolated scratch data folder captures before/after screenshots and proves keyboard-only use, custom vs. default icons, real move with immediate breadcrumb update, slow move, and failed move.
 
 ## Approach
 
@@ -75,3 +75,15 @@
 
 ### T-04 Headless real-server verification with before/after screenshots and full scenario checks
 - AC: AC-07 | Files: .specweave/increments/2071-move-to-project-picker-polish/reports/verification.md | Test: node ~/.specwithcode/m4/scratch/2026-12-26-move-picker-verify/verify-move-picker.mjs
+
+### T-05 Make Retry finish a partly failed restart move, and keep the slow-move notice through the shell wait
+- AC: AC-05, AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/ThreadMoveDialog.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ThreadMoveDialog.test.tsx | Test: pnpm --filter @specweave-studio/web exec vp test run src/components/ThreadMoveDialog.test.tsx
+
+## Known limits at close
+
+Two low findings in `ThreadMoveDialog.tsx` stay open, without an owner. Neither can send a thread to a wrong project or move it twice.
+
+- After an in-place move that landed but failed, toggling "Also keep it in Chats" and pressing Retry before the app has synced sends new ids. The server refuses them (review round 6 of PR #2176).
+- After a restart move that failed before landing, Retry drops a changed "Also keep it in Chats" choice if another client archives the thread meanwhile (review of PR #2207).
+
+AC-07 rests on the headless run of December 28, 2026 at `91ece4708b51`. It was not repeated for the last two commits of PR #2176, or for PR #2207, whose two fixes are covered by component tests.

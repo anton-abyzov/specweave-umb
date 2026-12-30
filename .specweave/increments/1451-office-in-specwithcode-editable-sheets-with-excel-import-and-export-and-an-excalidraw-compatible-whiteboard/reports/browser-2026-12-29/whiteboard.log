@@ -1,0 +1,85 @@
+ok   draw: key r picks toolbar-rectangle (got toolbar-rectangle)
+ok   draw: key d picks toolbar-diamond (got toolbar-diamond)
+ok   draw: key o picks toolbar-ellipse (got toolbar-ellipse)
+ok   draw: key a picks toolbar-arrow (got toolbar-arrow)
+ok   draw: key l picks toolbar-line (got toolbar-line)
+ok   draw: key p picks toolbar-freedraw (got toolbar-freedraw)
+ok   draw: key t picks toolbar-text (got toolbar-text)
+ok   draw: key e picks toolbar-eraser (got toolbar-eraser)
+ok   draw: key h picks toolbar-hand (got toolbar-hand)
+ok   draw: key v picks toolbar-selection (got toolbar-selection)
+ok   draw: key 2 picks toolbar-rectangle (got toolbar-rectangle)
+ok   draw: key 3 picks toolbar-diamond (got toolbar-diamond)
+ok   draw: key 4 picks toolbar-ellipse (got toolbar-ellipse)
+ok   draw: key 5 picks toolbar-arrow (got toolbar-arrow)
+ok   draw: key 6 picks toolbar-line (got toolbar-line)
+ok   draw: key 7 picks toolbar-freedraw (got toolbar-freedraw)
+ok   draw: key 8 picks toolbar-text (got toolbar-text)
+ok   draw: key 0 picks toolbar-eraser (got toolbar-eraser)
+ok   draw: key 1 picks toolbar-selection (got toolbar-selection)
+ok   draw: drew a rectangle
+ok   draw: drew a ellipse
+ok   draw: drew a diamond
+ok   draw: drew a arrow
+ok   draw: drew a line
+ok   draw: drew a freedraw
+ok   draw: drew a text
+ok   draw: Shift-drag draws a square (130x130)
+ok   draw: typed text lands in the drawing (Hello whiteboard)
+ok   draw: Cmd/Ctrl+D duplicates (8 to 16)
+ok   draw: Cmd/Ctrl+Z undoes (8)
+ok   draw: Cmd/Ctrl+Shift+Z redoes (16)
+ok   draw: Cmd/Ctrl+G groups (8)
+ok   draw: Alt-drag duplicates (8 to 16)
+ok   draw: Cmd/Ctrl+= zooms in (100% to 110%)
+ok   draw: Cmd/Ctrl+0 resets zoom (100%)
+ok   draw: Space-drag pans without changing the file
+ok   draw: the canvas is there to pan
+ok   draw: ? opens the shortcut help
+ok   draw: no key reached the app's shortcuts ()
+ok   reload: opening a saved drawing writes nothing
+ok   reload: the reloaded drawing has every element (16/16)
+ok   round-trip: opening the file does not rewrite it
+ok   round-trip: Export png writes fixture.png (112209 bytes)
+ok   round-trip: Export svg writes fixture.svg (54739 bytes)
+ok   round-trip: the SVG holds the labels
+ok   round-trip: Export excalidraw writes fixture.excalidraw (30842 bytes)
+ok   round-trip: export keeps every element (0 missing)
+ok   round-trip: export is an Excalidraw v2 file
+ok   round-trip: saving keeps every element of the file (0 lost)
+ok   round-trip: bound labels survive
+ok   round-trip: the background colour survives
+ok   conflict: a change on disk while editing shows the banner
+ok   conflict: Reload latest clears the banner
+ok   round-trip: no key reached the app's shortcuts ()
+ok   draft: closing before the autosave still saves the drawing
+ok   draft: reopening after a conflict shows the banner again
+ok   draft: nothing was written over the other change
+ok   draft: Keep my edits writes the kept drawing
+ok   draft: a broken file on disk keeps the banner after Reload latest
+ok   draft: a broken file on disk says why (This file is not valid JSON.)
+ok   draft: a refused save after closing comes back with the banner
+ok   draft: a view-only open leaves the kept edits to the writable editor
+ok   draft: kept edits open in the editor even over a broken file
+ok   draft: after the file is fixed the kept edits are still there
+ok   draft: Keep my edits writes the drawing made before the first close
+ok   theme: the editor is dark when the app is dark
+ok   theme: the editor follows the app back to light
+ok   binding: a centre-to-centre arrow binds both shapes (start eaFh2EpVx7pXRCjWmjN17, end iM2TUAQ6TM8j6acwXfLx1)
+ok   binding: both shapes list the arrow
+ok   binding: the arrow follows a moved shape
+ok   toolbar-keys: two shapes drawn
+ok   toolbar-keys: Cmd/Ctrl+Z from the toolbar undoes the last shape (1)
+ok   toolbar-keys: Cmd/Ctrl+Shift+Z from the toolbar redoes it
+ok   toolbar-keys: Cmd/Ctrl+Z on a Russian layout undoes (1)
+ok   toolbar-keys: Cmd/Ctrl+Shift+Z on a Russian layout redoes (2)
+ok   toolbar-keys: Ctrl+Y from the toolbar redoes (1 then 2)
+ok   toolbar-keys: Cmd/Ctrl+A from the toolbar selects no page text
+ok   toolbar-keys: Cmd/Ctrl+A from the toolbar selects every shape (0 left after Delete)
+ok   toolbar-keys: no editor key reached the app (none)
+ok   mermaid: flowchart inserts shapes (Start, Review, Ship)
+ok   mermaid: every inserted element has its own id
+ok   mermaid: pie chart inserts as an image (1)
+ok   offline: fonts come from the app bundle (17 requests)
+ok   offline: nothing asked for the network ()
+84 passed, 0 failed; captures in evidence/whiteboard

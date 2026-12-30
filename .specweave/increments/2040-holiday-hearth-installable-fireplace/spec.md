@@ -16,15 +16,14 @@ Out: copying the source's assets, wording or look; accounts, sign-in, analytics 
 
 ## Acceptance Criteria
 
-- [x] AC-01: `https://persi.dev/hearth/` answers 200 signed out, and Chromium reports the page installable (manifest, icons, service worker, no installability errors). After one visit it loads with the network off.
+- [x] AC-01: `https://persi.dev/hearth/` answers 200 signed out, and Chromium reports the page installable (manifest, icons, service worker, no installability errors). After one visit it loads with the network off. persi-site CI is green with the app in it, and the other pages are unchanged.
 - [x] AC-02: The date comes from the viewer's local clock. Each of these shows its own state: December 1 to 23 (days to Christmas), December 24, December 25, December 26 to 30 (days to New Year), December 31 (live countdown), January 1 (new year number), January 2 to 5, January 6 (Orthodox Christmas Eve), January 7 (Orthodox Christmas), January 8 to 14, and the rest of the year (days to the next Christmas). The year is never hard-coded: the next December behaves the same.
 - [x] AC-03: An open page crosses midnight by itself: at 23:59:59 on December 31 it counts down, at 00:00:00 it shows the new year and fireworks with no reload.
 - [x] AC-04: A tap on the hearth adds a log and the fire grows; left alone the fire burns down and the room dims; the state survives a reload. A tap on the mantel changes the lights. Sound is off until the viewer turns it on.
 - [x] AC-05: A link with `to` and `from` names shows a personal greeting; the names are shown as plain text and capped in length.
 - [x] AC-06: Works at phone and desktop sizes, has a pause switch that stills the flame, snow and fireworks and is remembered, works the same with the system's Reduce motion on, and logs no console error and no request to another origin.
 - [x] AC-07: Every asset is ours or licensed for this use, and `NOTICE.txt` in the app folder says where each came from.
-- [x] AC-08: persi-site CI is green with the app in it, and the other pages are unchanged.
-- [ ] AC-09: Posts are live on the networks where the item fits, each opened after publishing with its link and media confirmed; skipped networks have a reason.
+- [x] AC-08: Posts are live on the networks where the item fits, each opened after publishing with its link and media confirmed; skipped networks have a reason.
 
 ## Approach
 
@@ -70,13 +69,13 @@ Risks: a production deploy of persi.dev carries whatever else is on `main`; gene
 - AC: AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/persi-site/public/hearth, repositories/anton-abyzov/persi-site/tests/hearth-app.test.ts | Test: npx vitest run tests/hearth-app.test.ts
 
 ### T-04 Serve it from persi-site
-- AC: AC-01, AC-08 | Files: repositories/anton-abyzov/persi-site/next.config.ts, repositories/anton-abyzov/persi-site/src/app/sitemap.ts, repositories/anton-abyzov/persi-site/scripts, repositories/anton-abyzov/persi-site/tests | Test: npm run typecheck && npm run lint && npm test && npm run build
+- AC: AC-01 | Files: repositories/anton-abyzov/persi-site/next.config.ts, repositories/anton-abyzov/persi-site/src/app/sitemap.ts, repositories/anton-abyzov/persi-site/scripts, repositories/anton-abyzov/persi-site/tests | Test: npm run typecheck && npm run lint && npm test && npm run build
 
 ### T-05 Headless matrix with a simulated clock
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05, AC-06 | Files: repositories/anton-abyzov/persi-site/scripts/check-hearth.mjs, .specweave/increments/2040-holiday-hearth-installable-fireplace/reports | Test: node scripts/check-hearth.mjs against the built site; results and screenshots in reports/
 
 ### T-06 Ship and check the live install path signed out
-- AC: AC-01, AC-08 | Files: .specweave/increments/2040-holiday-hearth-installable-fireplace/reports | Test: node scripts/check-hearth.mjs --base https://persi.dev
+- AC: AC-01 | Files: .specweave/increments/2040-holiday-hearth-installable-fireplace/reports | Test: node scripts/check-hearth.mjs --base https://persi.dev
 
 ### T-07 Capture, posts and post checks
-- AC: AC-09 | Files: .specweave/increments/2040-holiday-hearth-installable-fireplace/reports | Test: each published post opened headless, signed out; link and media confirmed in reports/posts.md
+- AC: AC-08 | Files: .specweave/increments/2040-holiday-hearth-installable-fireplace/reports | Test: each published post opened headless, signed out; link and media confirmed in reports/posts.md

@@ -60,6 +60,20 @@ Adversarial review on Gemini 4 Neon, then GPT-6.2 Sol (decision_adversarial_revi
 ### Open
 - none
 
+## Scope narrowed on December 29, 2026
+
+Anton's direction, relayed by the board coordinator on December 29, 2026: "see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog". The agent working this batch chose the items below under that direction. Anton did not pick them by name. What was run is in `reports/acceptance-2026-12-29.md`.
+
+| Criterion | Decision | Accepted limitation | Still unverified | Where it lives now |
+|---|---|---|---|---|
+| AC-01 (app restart) | accepted as-is | The browser checks save in memory and a server test covers the write to disk. The app reads the file again when it starts. | Editing a cell in the app, quitting and opening it again. | nowhere, dropped |
+| AC-02 (Ctrl+C, X and V; a standing Playwright test per key) | accepted as-is | Copy, cut and paste ran with Cmd only, because a Mac browser copies with Cmd. The other keys ran with both. PR 1457 removed the browser checks from the app on purpose (increment 1744), so they ran from a scratch copy. | Copy, cut and paste on Windows and Linux. A later break in a key would not be caught by a browser test. | nowhere, dropped |
+| AC-05 (opens in Microsoft Excel) | accepted as-is | LibreOffice opens and recalculates the file. Styles and widths were read back only with our own importer. Excel was never used. | The look in Excel and in LibreOffice, and the values in Excel. | nowhere, dropped |
+| AC-06 (end to end in a browser) | accepted as-is | Opening, saving back and importing are covered by unit tests with stand-ins for the server calls. | Opening an `.xlsx` in the running app, saving it, and importing from the Artifacts shelf. | nowhere, dropped |
+| AC-07 (New menu in the app) | accepted as-is | A component test picks Whiteboard in the New menu, with a stand-in for the file write. | Making a whiteboard from the Artifacts shelf in the running app. | nowhere, dropped |
+| AC-08 (excalidraw.com) | accepted as-is | A drawing round-trips through the same Excalidraw editor. The website was not used. | Opening our file on excalidraw.com, and opening a file made there. | nowhere, dropped |
+| AC-11 (Microsoft Word; Export PDF; New document in the app) | accepted as-is | LibreOffice opens the file with the same content. Word was never used, the desktop Export PDF button was not run, and New document is covered by a unit test only. | The look in Word, the PDF the desktop app writes, and New document in the running app. | nowhere, dropped |
+
 ## Tasks
 
 ### T-01 REA parity pass on Claude desktop
@@ -97,3 +111,9 @@ Adversarial review on Gemini 4 Neon, then GPT-6.2 Sol (decision_adversarial_revi
 
 ### T-12 Review, merge, release, verify and close
 - AC: AC-01, AC-05, AC-08 | Files: .specweave/increments/1451-office-in-specwithcode-editable-sheets-with-excel-import-and-export-and-an-excalidraw-compatible-whiteboard/reports/review.md | Test: specweave verify 1451-office-in-specwithcode-editable-sheets-with-excel-import-and-export-and-an-excalidraw-compatible-whiteboard
+
+### T-13 Verify the existing Excel and Word round trips in LibreOffice
+
+- AC: AC-05, AC-11 | Files: .specweave/increments/1451-office-in-specwithcode-editable-sheets-with-excel-import-and-export-and-an-excalidraw-compatible-whiteboard/reports/office-follow-through.md | Test: test -x "$SOFFICE_PATH" && pnpm --dir repositories/anton-abyzov/specwithcode exec vp test run apps/server/src/design/import/xlsxExport.test.ts apps/server/src/design/import/docxExport.test.ts --reporter=verbose
+
+Record the merged revision and results for Excel recalculation, Word PDF and text conversion, and editing a LibreOffice-authored document. All three must run and pass. Keep the original implementation receipts for T-05 and T-08.

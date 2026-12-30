@@ -30,22 +30,25 @@ In: the design. A project with no root folder. Environments a project or thread 
 - D-02: Environment model → your machines (fleet, VPS included) plus app-made cloud VMs in your own account (create, idle sleep, wake, destroy). Plain SSH only to set a server up. No SpecWithCode-hosted VMs. (Owner, December 4, 2026.)
 - D-03: New project default → no folder. "Folder or repository" expands. (Owner, December 4, 2026.)
 - D-04: First cloud → Hetzner. (Owner, December 4, 2026.)
+- D-07: The owner approved making `projection_projects.workspace_root` nullable with a partial unique index on December 4, 2026. Existing projects keep their folders. Increment 1645 tests the migration on a scratch data folder.
+
+The owner chose the environments, default and provider in “Rethink new-project creation” (reply 434, recorded in `1c3e74b17`). The separate reply “Approve the migration” (533) is recorded in `2f71877dd`.
+
 ### Defaulted from the design (change any before build)
 - D-05: Artifacts made before a folder is attached stay in the managed workspace, with a "Move into the folder" action, and are never auto-moved into a repository (design D-04).
 - D-06: Percy (`kind: "personal"`) stays separate from folderless projects (design D-05).
-- D-07: The folderless core changes `projection_projects.workspace_root` to nullable with a partial unique index → Approved (owner, December 4, 2026, via ask_user). Existing projects keep their folders. 1645 tests it on a scratch data folder before release.
+
 ### Open
 - none
 
 ## Design summary (Gemini 4 Neon, December 4, 2026; checked by Opus 5.5)
 
-Report: `reports/environments-design.md`.
+The [original report](reports/environments-design.md) describes the December 4, 2026 app. Section 1 traces the root assumptions. Section 2 compares fleet, plain SSH, user-funded cloud and vendor-hosted machines. Its prices and wake times are design estimates. “Offline” describes losing the controlling laptop while the remote worker still has a network connection.
 
-- `workspaceRoot` becomes `string | null`. The SQLite column `projection_projects.workspace_root` is `NOT NULL` today (`apps/server/src/persistence/Migrations/005_Projections.ts:11`), so it needs a migration with a partial unique index. That makes the build a data migration, which needs the owner's approval before it ships.
-- Threads of a folderless project run in `<baseDir>/project-workspaces/<projectId>/`, never `~`. `exposesProtectedFolder` (`apps/server/src/project/ProjectEnvironmentPaths.ts:85`) already refuses home, the filesystem root and credential folders. Claude Desktop's home-folder fallback would break that rule.
+- At app commit `63909d115f`, the required field is at `packages/contracts/src/project.ts:193` (the report cites line 183) and `packages/contracts/src/orchestrationProject.ts:13`. SQLite required it too (`apps/server/src/persistence/Migrations/005_Projections.ts:11`). D-07 covers the change to `string | null`.
+- Threads of a folderless project run in `<baseDir>/project-workspaces/<projectId>/`, never `~`. `exposesProtectedFolder` (`apps/server/src/project/ProjectEnvironmentPaths.ts:93`) already refuses home, the filesystem root and credential folders. Claude Desktop's home-folder fallback would break that rule.
 - Attaching a folder or repository turns on Git, Board/SpecWeave, worktrees and file search.
-- Environments reuse the fleet: any remote computer runs the SpecWithCode server and joins through Connect. A cloud VM is the same thing, created by the app with cloud-init. Rented VMs default to API keys, because `docs/user/linux-worker.md:25` warns against signing subscriptions in from datacenter IPs.
-- Build plan, four increments: (1) folderless core with contracts, migration and managed workspace; (2) New project dialog and folder attach or detach; (3) fleet linking for folderless projects and an SSH bootstrap into a fleet worker; (4) the bring-your-own-cloud VM lifecycle, Hetzner first.
+- Each remote computer runs the server and joins the fleet. The app provisions cloud VMs with `cloud-init`. For rented VMs, `docs/user/linux-worker.md:24-30` recommends API keys and warns about datacenter sign-ins. This is onboarding advice. The app does not enforce an API-key-only rule.
 
 ## Tasks
 
@@ -57,9 +60,15 @@ Report: `reports/environments-design.md`.
 
 ## Build increments
 
-Each follows the design report's phase ACs (`reports/environments-design.md`, section 4.2).
+The [four phases in section 4.2](reports/environments-design.md#42-phased-build-plan-4-increments) define the original criteria. Each build spec below records the final criteria. The linked ledgers record the work and the completion events.
 
-- 1645 Folderless project core: contracts, migration, managed workspace (D-07 approved).
-- 1646 New project with no folder by default; attach or detach a folder or repository.
-- 1647 Fleet linking for folderless projects; SSH bootstrap into a fleet worker.
-- 1648 Hetzner cloud environments: create, idle sleep, wake, destroy.
+| Phase | Build criteria | What the criteria cover | Closure |
+| --- | --- | --- | --- |
+| 1 | [1645, AC-01 to AC-06](../1645-folderless-project-core/spec.md#acceptance-criteria) | Preserve existing roots, allow multiple folderless projects, run in a private workspace, keep memory and artifacts, and handle unavailable folder features safely. | [`8fdd79210`](../1645-folderless-project-core/ledger.jsonl) |
+| 2 | [1646, AC-01 to AC-06](../1646-new-project-no-folder/spec.md#acceptance-criteria) | Create with just a name and environment, show the attach action, enable tools on attach, refuse busy detach, and cover UI and project tools. | [`8fdd79210`](../1646-new-project-no-folder/ledger.jsonl) |
+| 3 | [1647, AC-01 to AC-05](../1647-folderless-fleet-ssh/spec.md#acceptance-criteria) | Link identity and memory without copying files, check peer support, use SSH only for setup, and test onboarding and key handling. | [`50351d03e`](../1647-folderless-fleet-ssh/ledger.jsonl) |
+| 4 | [1648, AC-01 to AC-06](../1648-hetzner-cloud-environments/spec.md#acceptance-criteria) | Protect the owner's token, provision a labeled VM, show costs, wake on launch, confirm destruction and test the lifecycle. The final sleep criterion requires a verified snapshot before server deletion because power-off still bills. | [`aa8b61bc0`](../1648-hetzner-cloud-environments/ledger.jsonl) |
+
+The [1646 deferrals](../1646-new-project-no-folder/spec.md#deferred) include direct cloning onto an existing folderless project and artifact visibility across attach and detach. This design check does not certify those features.
+
+On December 5, 2026, the owner answered “Yes to all six” in “Rethink project folders and environments” (reply 255). [1657 D-01 through D-06](../1657-folders-optional-everywhere/spec.md#decisions) extend the original design to optional per-machine attachments, mixed linking, explicit migration review, settings, artifact handling and Board behavior. The decision is recorded in `08d53a96d`. The [1657 ledger](../1657-folders-optional-everywhere/ledger.jsonl) closed in `281395d47`.

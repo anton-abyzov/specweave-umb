@@ -14,6 +14,7 @@ In:
 - Focused unit, rendered-modal, and desktop loop tests covering `"what is this window?"`, `"how do I make the font bigger?"`, `"make it bigger"`, explicit project work, bounds (`12–20px`), failed writes, questions/quoted/multiline non-mutation, and Guide/Act/Dry gates; plus headless browser verification with saved screenshot evidence.
 
 Out:
+- The new Persi Jarvis on macOS (Jarvis 2), which became the Mac default with app #2168 on December 28, 2026, after this increment shipped. Its local answers are increment 2100 (owner's go-ahead, December 28, 2026). "Desktop Persi Jarvis" in the criteria below means classic Persi Jarvis.
 - Replacing the project coordinator, removing project-scoped coding threads, changing billing/provider routes, or enabling live voice flags (`LIVE_AGENT_LIVE_VOICE` / `LIVE_AGENT_PLAN_VOICE`).
 
 ## Acceptance Criteria

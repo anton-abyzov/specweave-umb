@@ -1,0 +1,6 @@
+drive exit 0 41 s
+pier exit 0 52 s
+full exit 0 135 s
+front exit 0 67 s
+west exit 0 41 s
+scan exit 1 124 s

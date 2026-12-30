@@ -5,13 +5,13 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-19T23:04:20.728Z",
-  "updated": "2026-12-05T18:24:14.000Z",
-  "lastActivity": "2026-12-05T18:24:14.000Z",
+  "updated": "2026-12-29T21:26:08.846Z",
+  "lastActivity": "2026-12-29T21:26:08.846Z",
   "title": "Fix M5 Settings Skills installation and packaged vskill availability",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
   ],
   "externalLinks": {},
-  "pauseReason": "Closing review FIX FIRST (implementation missing on main per Dec 1 sweep) \u2014 needs follow-up fix PR."
+  "pauseReason": "Closing review FIX FIRST (implementation missing on main per Dec 1 sweep) — needs follow-up fix PR."
 }

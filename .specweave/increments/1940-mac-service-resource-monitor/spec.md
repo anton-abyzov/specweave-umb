@@ -21,8 +21,14 @@ Out: any loosening for other children; Linux (done in 1937); the desktop app (ca
 - [ ] AC-03: `idle_provider_trees`, the page-mode proof after a restart (`update_apply.py`), the reap inventory and `update_service.py` `descendant_names` treat the set-apart helper consistently; the existing quiescence, page-mode and update tests pass unchanged apart from added cases.
 - [ ] AC-04: The agent release with AC-01 to AC-03 is confirmed installed (agent record version) on every Mac that runs the service from the archive, by a supported read, before phase 2 merges. The confirmation names each machine and version.
 - [ ] AC-05: `release.sh` builds the macOS helper and `bundle.mjs` carries it in the macOS archive; `bundle.mjs` no longer accepts `--no-resource-monitor`; `verify-bundle.mjs` requires the helper on every platform and takes a reading from the macOS one.
-- [ ] AC-06: After the phase 2 release installs by the normal schedule, each fleet Mac's update to it succeeds without a refusal, the next update after it also succeeds, and an authorized read of a Mac service's stream shows status `ok` with CPU and memory close to independent macOS samples.
 - [ ] AC-07: Each phase has an independent review by Gemini 4 Neon with no open high finding and green required CI before merge.
+
+## Scope narrowed on December 29, 2026
+
+Anton's general direction, relayed by the M5 project coordinator, is to close shipped work and move what is left to a named follow-up. The board agent chose this item. Anton did not name it.
+
+- Criterion AC-06 (every Mac updates to the monitor release and the one after it without a refusal, and a live reading matches macOS) and its task T-06 moved whole to `2115-mac-update-refusals-with-monitor`. It is not met: M1 needed three attempts at 1.3.15, and update refusals still happen on M1, M3 and M4. The evidence points away from the normal monitor but does not rule a second copy out (`reports/refusals-2026-12-29.md`). The live reading part passed on M1 on December 24, 2026, on 1.3.31.
+- The open question about a version floor was settled in T-01: none is needed, because the process check runs from the helpers of the release being installed (`reports/t01-update-path.md`).
 
 ## Approach
 
@@ -62,6 +68,3 @@ Risks: this is the code that decides whether a Mac service may restart. A wrong 
 
 ### T-05 Carry the helper in the macOS archive
 - AC: AC-05, AC-07 | Files: repositories/anton-abyzov/specwithcode/scripts/release/release.sh, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/bundle.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/verify-bundle.mjs, repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-resource-monitor-helper.mjs, repositories/anton-abyzov/specwithcode/docs/studio/releasing.md | Test: node --test repositories/anton-abyzov/specwithcode/scripts/studio-fleet/test-resource-monitor-helper.mjs
-
-### T-06 Live confirmation after the normal release
-- AC: AC-06 | Files: .specweave/increments/1940-mac-service-resource-monitor/reports/ | Test: node repositories/anton-abyzov/specwithcode/scripts/studio-verify/machine-resources/grade.mjs --require-disk

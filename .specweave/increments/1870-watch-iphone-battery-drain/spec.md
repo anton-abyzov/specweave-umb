@@ -47,13 +47,30 @@ Keep the 60 ms active audio exchange and system expiration authority. Never infe
 - Depth: deep
 - Required: yes
 
+## Scope narrowed on December 29, 2026
+
+Anton's direction, relayed by the board coordinator on December 29, 2026: "don't be overly picky about acceptance criteria or wait for him unnecessarily when a practical, honest scope or documented limitation will do. [...] record what remains unbuilt or unproven rather than claiming it passed." The agent working this item chose the entries below under that direction. Anton did not pick them by name.
+
+Nobody has measured battery use before or after this work, so nobody knows whether it improved. The title's "10x" is a target, not a result.
+
+| Criterion | Decision | Accepted limitation | Still unverified | Where it lives now |
+|---|---|---|---|---|
+| AC-04, whole | accepted unproven | The code cuts wakeups, redraws, sound sent and retries. No before and after energy reading exists. On December 14, 2026 the paired Watch could not open the Bluetooth connection the measurement needs. | The tenfold energy cut, delivered turns, missed sync and added voice delay on real devices, with hardware gates B1 to B6 | 2114, with the steps for a person. Still owed. |
+| AC-03, "locked start, audio, recovery" on a device | accepted as-is | Swift and server tests cover these with stand-in devices. | A real locked iPhone and Watch. Not run, not verified. | 1795 records the step for a person |
+| AC-05, "no duplicate snapshot on a healthy foreground link" | accepted as-is | Reading the code found rare cases where the Watch gets the same list twice: at link start, and after a live call. | How often it happens | nowhere, dropped |
+| AC-06, "immediate interruption" by voice on the Watch speaker | omitted, replaced | 1886 turned interruption by loudness off on the Watch speaker. The Interrupt button, or speech the computer hears, stops the reply. | nothing | 1886 (completed) |
+| AC-06, "no detaching a waiting voice turn" | omitted, replaced | 1887 ends a Watch conversation after 3 minutes with the wrist down and no words, also while Persi works. The answer stays in the chat. | nothing | 1887 (completed) |
+
+Task T-02 (measure device power and voice quality) moved to 2114 as its T-01. It was blocked on December 14, 2026 and never run.
+
+Met in code, with no automated test: capture that fails closes the Watch audio session (AC-01), the guard against repeated identical network paths (AC-07), and the 12-second limit value (AC-06).
+
+The speed claim in AC-03 was measured on December 29, 2026, on a Mac with an optimized build. Converting 20 ms of sound now takes 0.7% of the old time in one direction and 7 to 8% in the other. It was not measured on an iPhone or Watch.
+
 ## Tasks
 
 ### T-01 Remove redundant display, bridge and timer work
 - AC: AC-01, AC-02, AC-03, AC-05, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/ios/Watch/StateMark.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/Recorder.swift, repositories/anton-abyzov/specwithcode/apps/ios/App/WatchLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCWatchCore/WatchDeadline.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/WatchBridge.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCVoice/WatchLiveRelay.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCWatchCoreTests/WatchDeadlineTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/WatchBridgeTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCLiveAudio/PCMFramer.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCLiveAudioTests/WatchPCMTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Support/VoiceTalk.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCLiveAudio/LiveTurn.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCFeaturesTests/VoiceTalkTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/HeardView.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchStore.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/LiveEngine.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCTransport/MachineConnection.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCTransport/RpcSocket.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCLiveAudio/EngineLiveAudio.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCWatchCore/WatchLiveChannel.swift, repositories/anton-abyzov/specwithcode/apps/ios/App/CarPlay/CarPlaySceneDelegate.swift, repositories/anton-abyzov/specwithcode/apps/ios/App/Tests/CarPlaySceneTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCTransportTests/MachineConnectionTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCTransportTests/RpcSocketTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCVoiceTests/LiveRelayTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCWatchCoreTests/WatchLiveChannelTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --no-parallel --filter 'Watch|VoiceTalk|LiveTurn|LiveRelay|EngineLiveAudio|MachineConnection|RpcSocket|LockedVoice|VoiceAudioPolicy|LiveEngine|FleetEngine'
-
-### T-02 Measure device power and voice quality
-- AC: AC-04 | Files: .specweave/increments/1870-watch-iphone-battery-drain/reports/power.md
 
 ### T-03 Bound stalled socket detection and avoid redundant refreshes
 - AC: AC-05, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/ios/App/WatchLink.swift, repositories/anton-abyzov/specwithcode/apps/ios/App/CarPlay/CarPlaySceneDelegate.swift, repositories/anton-abyzov/specwithcode/apps/ios/App/Tests/CarPlaySceneTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/Watch/WatchStore.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCTransport/RpcSocket.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCTransportTests/RpcSocketTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCLiveAudioTests/WatchPCMTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCSync/WatchBridge.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCSyncTests/WatchBridgeTests.swift | Test: cd repositories/anton-abyzov/specwithcode/apps/ios/SWCKit && swift test --no-parallel --filter 'WatchPCM|RpcSocket|WatchBridge'

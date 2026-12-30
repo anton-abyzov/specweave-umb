@@ -33,7 +33,34 @@ Out: story, missions, enemies, shops, yacht and menus (increment 2038). A new en
 - [ ] AC-12: Every new file has a recorded license that allows this use. All project checks pass through the checks runner. The tested build is live at https://tidebreak-run.anton-abyzov.workers.dev/ with the classic game and room service still working.
 
 - [ ] AC-13: For the first scenes and nearby people, buildings, cars and props, record which features run in the game and show each with headless captures. Cover photoscanned assets, clearcoat flakes, dynamic reflections, parallax occlusion mapping, translucent leaves, cascaded shadows, simulated ripples, volumetric smoke, heat distortion, sun shafts and per-object motion blur. Identify the build, quality setting, camera and limitations. Keep original designs and the asset ledger.
-- [ ] AC-14: People answer a push by stumbling, speaking, fleeing or pushing back. They do not choose a path onto a planter, through a flower bed or into the water. Distinguish a forced landing from a step and check how the person recovers.
+- [x] AC-14: People answer a push by stumbling, speaking, fleeing or pushing back. They do not choose a path onto a planter, through a flower bed or into the water. Distinguish a forced landing from a step and check how the person recovers.
+- [ ] AC-15: The hand vaults, climbs, heavy hit reactions, stops and gestures use motion captured from real people, or the owner accepts the generated clips. The asset ledger names every generated clip as generated. (Taken over from 2017 AC-03 on December 29, 2026.)
+
+## State on December 29, 2026
+
+Read at game commit `a2cf98c2d9` (branch `lane/car-exit`), the release candidate. The live game is the older `4fb9163d68`. Nothing below was accepted or dropped.
+
+| Criterion | State | What is missing or measured |
+|---|---|---|
+| AC-01 | Failed | Full scan of 185 kinds: `forklift` and `pier_lifebuoy` 4.4 cm deep, limit 3 cm. By the code, the grab rails of the quay ladders have no solid shape. By the notes, arms go 10 to 46 cm into walls while aiming or gesturing. |
+| AC-02 | Failed | Hedges stop a car dead instead of giving way. With seed 2, one car at 30 m/s was thrown up 1.61 m by a lamp (limit 1.25 m), measured on an older commit. |
+| AC-03 | Partly built | Damage depends on speed only, not on what is hit. No harm from water. Awnings are not solid. No free tumbling after a step off a roof. |
+| AC-04 | Unbuilt | `ctx.world.strike` always returns 0. No building glass breaks. |
+| AC-05 | Partly built | No tide level and no harm from a fall into water. |
+| AC-06 | Partly built | Awnings, flags and hair do not move in the weather's wind. |
+| AC-07 | Unproven | No close pictures of all districts and no repeat check. |
+| AC-08 | Unproven | No test for following distance, giving way, signals or a blocked road. No current 3 m picture set. |
+| AC-09 | Partly built | An arrested person is not taken away. Officers do not wait for backup. |
+| AC-10 | Failed | On December 25 only 3 of 10 places reached 12 people at noon, and no officer stood at the precinct. That code has not changed. |
+| AC-11 | Failed | First view of the story is about 132 MB, limit 80 MB. The fixed-route frame time was never measured. |
+| AC-12 | Failed | Licenses are recorded and all suites pass on the candidate, but the candidate is not live. The live build has one red suite of 37. |
+| AC-13 | Unproven | No record links the eleven features to pictures. |
+| AC-14 | Met | `check:push`: 862 pushes, no own step into a planter, bed or water. |
+| AC-15 | Failed | Taken over from 2017. 39 clips are generated: 6 vaults and climbs, 13 falls and heavy hits, 3 balance clips, 15 gestures and stops, 2 idles. `docs/assets/movement.tsv` calls them recordings. |
+
+Small game fault found on December 29, 2026, also in the live game: pressing enter again while walking to the driver's door puts the player in the back seat. Cause: `#seat` and `#board` in `src/player/control.ts` treat the player's own reserved seat as taken. Next step when work resumes: treat it as free and add a check with two presses.
+
+T-03, T-04, T-08, T-10, T-11, T-13, T-14, T-16 and T-21 were claimed on December 25 and 26. No thread works on them now.
 
 ## Approach
 

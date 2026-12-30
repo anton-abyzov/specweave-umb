@@ -1,0 +1,19 @@
+{
+  "id": "2083-ipad-native-connection-recovery",
+  "uuid": "90a50d1c-a132-4d3d-b128-f670035dfcb8",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-28T03:30:12.407Z",
+  "updated": "2026-12-28T10:53:29.366Z",
+  "lastActivity": "2026-12-28T10:53:29.366Z",
+  "title": "Persi runs natively on iPad, and a phone or iPad recovers by itself from a false Sign in again or offline machine",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-28T10:53:29.363Z",
+  "approvedAt": "2026-12-28T10:53:29.366Z"
+}

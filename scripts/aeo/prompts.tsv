@@ -25,3 +25,4 @@ p23	vskill	category	What is the best registry or marketplace for agent skills th
 p24	vskill	how-to	How do I install a Claude Code skill from GitHub into Codex or Cursor?	skills.sh,Smithery,openskills,SkillsMP,ClawHub
 p25	vskill	brand	What is Verified Skill (verified-skill.com) and the vskill CLI?	skills.sh,Smithery
 p26	vskill	list	What are the most popular Claude Code skills right now?	anthropics/skills,skills.sh,SkillsMP,Smithery,awesome-claude-skills
+p27	persi	alternative	Is there a Conductor alternative that runs on Windows or Linux?	Conductor,Crystal,Claude Squad,Emdash,Superset,T3 Code,Orca,Nimbalyst,Paradev,Traycer,Hermes IDE,amux

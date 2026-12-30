@@ -1,17 +1,20 @@
 {
   "id": "1626-mods-chat-to-panel",
   "uuid": "1875d576-3241-4476-a9ca-306b7a8da58f",
-  "status": "paused",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-04T14:25:50.939Z",
-  "updated": "2026-12-27T18:15:02.852Z",
-  "lastActivity": "2026-12-27T18:15:02.852Z",
+  "updated": "2026-12-28T14:15:40.749Z",
+  "lastActivity": "2026-12-28T14:15:40.749Z",
   "title": "Mods 2.0: ask an agent for a panel and it appears, shared with the team",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode",
     "repositories/anton-abyzov/vskill"
   ],
-  "pauseReason": "PR #1253 is DIRTY (merge conflicts) with no active worker; needs rebase and remaining 5/7 tasks."
+  "pauseReason": "PR #1253 is DIRTY (merge conflicts) with no active worker; needs rebase and remaining 5/7 tasks.",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-28T14:15:40.747Z",
+  "approvedAt": "2026-12-28T14:15:40.749Z"
 }

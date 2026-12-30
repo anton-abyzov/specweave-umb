@@ -49,6 +49,16 @@ Rejected: refreshing the session's model list from the provider on every picker 
 ### Open
 - none
 
+## Scope narrowed on December 29, 2026
+
+Anton's direction, relayed by the board coordinator on December 29, 2026: "see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog". The agent working this batch chose the item below under that direction. Anton did not pick it by name.
+
+| Criterion | Decision | Accepted limitation | Still unverified | Where it lives now |
+|---|---|---|---|---|
+| AC-01, AC-02 (the T-05 look on m1) | accepted as-is | Tests cover the merged model list and the readable sign-in state, and the code has shipped since v1.1.29, but nobody recorded the look on m1. | The old GH Enterprise thread's picker and the Gemini CLI sign-in panel on m1. | nowhere, dropped |
+
+AC-07 (the popover does not cover the dialog) has no test of its own. It rests on reading the code.
+
 ## Tasks
 
 ### T-01 Session models join the live catalog

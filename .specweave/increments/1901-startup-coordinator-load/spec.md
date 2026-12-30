@@ -10,9 +10,9 @@ Investigate the older-page failure first. Measure first home, warm home, first a
 
 ## Acceptance Criteria
 
-- [ ] AC-01: Reproduce and explain the lost reading position and verify bounded behavior, including missing rows and errors, before using larger workloads.
-- [ ] AC-02: Run comparable synthetic measurements under write activity with an untouched larger case. Record per-run evidence, regression checks and authorized machine coverage.
-- [ ] AC-03: Keep only verified gains. Report inconclusive or rejected trials and have independent review check the delivered revision against the evidence.
+- [x] AC-01: Reproduce and explain the lost reading position and verify bounded behavior, including missing rows and errors, before using larger workloads.
+- [x] AC-02: Run comparable synthetic measurements under write activity with an untouched larger case. Record per-run evidence, regression checks and authorized machine coverage.
+- [x] AC-03: Keep only verified gains. Report inconclusive or rejected trials and have independent review check the delivered revision against the evidence.
 
 ## Approach
 
@@ -25,6 +25,7 @@ Adapt the public Claude API guides to objective offline evaluation. Alternate ma
 ### Defaulted
 - Use the 405-thread case for development and 3,209 threads for the held-out case. Keep visible position restoration bounded to one prior page for this experiment.
 - The original large holdout failed setup in 12 of 12 launches. Production paging on 600-tool synthetic turns required two earlier pages to reach the preceding turn. Allow at most two pages and require an advancing cursor before the second automatic request. Keep all original distance and timing thresholds. Retain the failed trials, and reserve an unseen 1,605-thread mix under writer load before claiming a speed gain.
+- Closed on December 29, 2026 with no speed gain shown. The reading position survived 6 of 6 reloads on the delivered commit and 0 of 6 on the original, at 3,209 threads on M5. All 16 timing metrics were within noise, with wide intervals, so a small gain or loss is not ruled out. m4 and m3 have no valid large-case measurement, and the 1,605-thread mix stays unused because no speed gain is claimed.
 ### Open
 - none
 

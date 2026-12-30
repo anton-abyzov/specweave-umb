@@ -30,6 +30,18 @@ Shared payload, sanitizer and validator in packages/shared/src/crashReport.ts us
 ### Open
 - none
 
+## Scope narrowed on December 29, 2026
+
+Anton's direction, relayed by the board coordinator on December 29, 2026: "see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog". The agent working this batch chose the item below under that direction. Anton did not pick it by name.
+
+| Criterion | Decision | Accepted limitation | Still unverified | Where it lives now |
+|---|---|---|---|---|
+| AC-05 | omitted, obsolete | The page it names now redirects to persi.dev, where 1968 counts download clicks by platform but not by asset. | No record shows a live `site_event` line for a click on the old page. | 1968 (completed) for clicks by platform; the asset part is nowhere, dropped |
+
+AC-04 was finished on December 28, 2026: `today.mjs` printed 498 installer downloads by platform for December 28 from the 48 dated snapshots.
+
+AC-01 is not narrowed. It carries a privacy requirement, and no record shows a renderer crash from a released build in Workers Logs. That is the one check left before this increment can close.
+
 ## Tasks
 
 ### T-01 Shared payload, relay endpoints, server and desktop reporters, settings UI and docs

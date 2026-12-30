@@ -1,0 +1,226 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-29T08:09:27.269Z",
+  "increment": "1758-fleet-bulk-file-transfer",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "bb7300517047466005136876e9702504cd1c3c14",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52466825807/job/162335603370",
+        "checksPassed": 65,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@bb7300517047 (65 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52466825807/job/162335603370"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "bb7300517047466005136876e9702504cd1c3c14",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52466825807/job/162335603370",
+        "checksPassed": 65,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@bb7300517047 (65 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52466825807/job/162335603370"
+      }
+    }
+  ],
+  "acs": {
+    "total": 8,
+    "done": 8,
+    "skippedAccepted": 0,
+    "mixed": 1,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "two-machine-interruption",
+            "reason": "No link was dropped between two real machines during the copy. Automated tests cover a dropped link, a restart and the resume. Not run on real machines, not verified there.",
+            "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the agent that fixed 1758",
+            "acceptedAt": "2026-12-29T06:21:54.662Z",
+            "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog (relayed by the M5 project coordinator, brief-closing.txt, December 29, 2026)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T06:21:54.666Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-08",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-04",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-05",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-06",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-08",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-07",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-08",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-09",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-06",
+            "status": "done"
+          },
+          {
+            "id": "T-07",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      }
+    ]
+  },
+  "tasks": {
+    "total": 8,
+    "done": 8,
+    "skipped": 0,
+    "open": 0
+  },
+  "skipped": [],
+  "acceptedSkips": [
+    {
+      "ac": "AC-02",
+      "check": "two-machine-interruption",
+      "reason": "No link was dropped between two real machines during the copy. Automated tests cover a dropped link, a restart and the resume. Not run on real machines, not verified there.",
+      "acceptedBy": "Anton, general direction relayed December 29, 2026; clause picked by the agent that fixed 1758",
+      "acceptedAt": "2026-12-29T06:21:54.662Z",
+      "authorization": "Anton adds: see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog (relayed by the M5 project coordinator, brief-closing.txt, December 29, 2026)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T06:21:54.666Z"
+    }
+  ],
+  "ledgerMalformed": 0
+}

@@ -55,6 +55,12 @@ Risks: `ProjectWorkspaceSurface.tsx` and `panes.css` are already over the 1,500-
 ### Open
 - none
 
+## Closing notes, December 28, 2026
+
+No acceptance criterion was dropped or accepted without proof. AC-08 passed on app `main` at `4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1` only with a temporary one-line stub in the test mock, because the shared fixture page no longer renders without it (`reports/closing/fixture-check.md`).
+
+Moved to `2103-project-page-fixture-checks`: the missing mock export, and `routines-layout-check.mjs`, which T-04 also names and which fails on a code project's Routines row. Until then the Agenda's own assertions in that second check are not verified on current `main`.
+
 ## Tasks
 
 ### T-01 Agenda grouping rules

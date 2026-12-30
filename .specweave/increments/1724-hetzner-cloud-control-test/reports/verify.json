@@ -1,0 +1,186 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-28T15:28:19.234Z",
+  "increment": "1724-hetzner-cloud-control-test",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "checks-receipt",
+        "sha": "377464c15cdd897068a0b975e0db917a8a79701b",
+        "receiptPath": "/Users/anton/.specwithcode/checks-receipts/377464c15cdd897068a0b975e0db917a8a79701b.json",
+        "summary": "Verified by checks-run receipt 377464c15cdd897068a0b975e0db917a8a79701b.json on clean HEAD 377464c15cdd"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "377464c15cdd897068a0b975e0db917a8a79701b",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232",
+        "checksPassed": 47,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@377464c15cdd (47 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52317162111/job/161803141232"
+      }
+    },
+    {
+      "cmd": "test -s .specweave/increments/1724-hetzner-cloud-control-test/reports/findings.md",
+      "exit": 0,
+      "cwd": ".",
+      "source": "explicit"
+    },
+    {
+      "cmd": "test -s .specweave/increments/1724-hetzner-cloud-control-test/reports/live.md",
+      "exit": 0,
+      "cwd": ".",
+      "source": "explicit"
+    },
+    {
+      "cmd": "grep -q 'contains PR 1516' /Users/anton/.specwithcode/m4/scratch/2026-12-28-1724-close/run.out && grep -q 'Test Files  87 passed (87)' /Users/anton/.specwithcode/m4/scratch/2026-12-28-1724-close/run.out && grep -q 'exit 0' ~/.specwithcode/m4/scratch/2026-12-28-1724-close/run.err",
+      "exit": 0,
+      "cwd": ".",
+      "source": "explicit"
+    },
+    {
+      "cmd": "git -C repositories/anton-abyzov/specwithcode merge-base --is-ancestor 099df1757 origin/main",
+      "exit": 0,
+      "cwd": ".",
+      "source": "explicit"
+    }
+  ],
+  "acs": {
+    "total": 7,
+    "done": 7,
+    "skippedAccepted": 0,
+    "mixed": 0,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-04",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-05",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-06",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-07",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-04",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      }
+    ]
+  },
+  "tasks": {
+    "total": 4,
+    "done": 4,
+    "skipped": 0,
+    "open": 0
+  },
+  "skipped": [],
+  "acceptedSkips": [],
+  "ledgerMalformed": 0
+}

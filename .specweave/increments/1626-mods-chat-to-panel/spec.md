@@ -14,14 +14,14 @@ Out: the public catalog and starter mods (1627); Workflow Recipes (1628); any ne
 
 ## Acceptance Criteria
 
-- [ ] AC-01: An agent's `mod_propose` call with a valid manifest and module shows one card in that thread naming the mod, its description, each permission in words and the SHA-256; an invalid proposal returns its problems to the agent and shows no card.
-- [ ] AC-02: Approve on that card is accepted only from a person (never an agent, a routine or code, also under Full access) and approves exactly the hash shown; if the files changed since, nothing is approved and the card says so.
-- [ ] AC-03: Within 2 seconds of approval the mod runs in every open client of that machine without a page reload, and its pane opens beside the chat; editing an approved mod's files shows "Changed, paused" and stops it within 5 seconds.
-- [ ] AC-04: A mod folder committed at `<project>/.specweave/mods/<name>/` appears as "pending" on a teammate's machine with a quiet "This project includes N mods" notice; it never runs until that person approves its exact hash on that machine, and an approval on one machine is not carried to another.
-- [ ] AC-05: A mod with `usage:read`, `git:read` or `artifacts:read` receives bounded summaries (usage percent and reset per provider; branch, ahead/behind, changed-file count and pull request state per project; artifact titles and kinds) and never file paths, file contents, account identifiers, tokens or message text; without the permission the call is refused.
-- [ ] AC-06: `Table`, `Badge`, `Progress` and `Sparkline` draw with the workbench's own components inside the existing tree limits; unknown props are dropped and text is never rendered as HTML.
-- [ ] AC-07: "Pin to side panel" on an `html_render` page opens it as a tab in the right panel, in the same sandboxed frame as the transcript copy, and the tab is still there after the app restarts.
-- [ ] AC-08: `scripts/studio-mods/verify.mjs` passes with new probes: a proposed mod cannot approve itself, a project mod does not run unapproved, and a mod holding all six permissions still cannot reach the network or navigate.
+- [x] AC-01: An agent's `mod_propose` call with a valid manifest and module shows one card in that thread naming the mod, its description, each permission in words and the SHA-256; an invalid proposal returns its problems to the agent and shows no card.
+- [x] AC-02: Approve on that card is accepted only from a person (never an agent, a routine or code, also under Full access) and approves exactly the hash shown; if the files changed since, nothing is approved and the card says so.
+- [x] AC-03: Within 2 seconds of approval the mod runs in every open client of that machine without a page reload, and its pane opens beside the chat; editing an approved mod's files shows "Changed, paused" and stops it within 5 seconds.
+- [x] AC-04: A mod folder committed at `<project>/.specweave/mods/<name>/` appears as "pending" on a teammate's machine with a quiet "This project includes N mods" notice; it never runs until that person approves its exact hash on that machine, and an approval on one machine is not carried to another.
+- [x] AC-05: A mod with `usage:read`, `git:read` or `artifacts:read` receives bounded summaries (usage percent and reset per provider; branch, ahead/behind, changed-file count and pull request state per project; artifact titles and kinds) and never file paths, file contents, account identifiers, tokens or message text; without the permission the call is refused.
+- [x] AC-06: `Table`, `Badge`, `Progress` and `Sparkline` draw with the workbench's own components inside the existing tree limits; unknown props are dropped and text is never rendered as HTML.
+- [x] AC-07: "Pin to side panel" on an `html_render` page opens it as a tab in the right panel, in the same sandboxed frame as the transcript copy, and the tab is still there after the app restarts.
+- [x] AC-08: `scripts/studio-mods/verify.mjs` passes with new probes: a proposed mod cannot approve itself, a project mod does not run unapproved, and a mod holding all six permissions still cannot reach the network or navigate.
 
 ## Approach
 
