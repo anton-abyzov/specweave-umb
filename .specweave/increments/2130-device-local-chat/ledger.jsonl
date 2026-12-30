@@ -1,3 +1,4 @@
 {"t":"*","e":"status","by":"codex@antons-macbook-m4max-149#aeb649938cdd","at":"2026-12-30T15:53:57.393Z","status":"active","note":"auto-started from planned"}
 {"t":"*","e":"session","by":"codex@antons-macbook-m4max-149#aeb649938cdd","at":"2026-12-30T15:53:57.394Z","note":"session 01a2bff2-20e1-7183-b2e2-935d4921e85e"}
 {"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max-149#aeb649938cdd","at":"2026-12-30T15:53:57.395Z","line":"Adding local chat without a computer"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max-149#aeb649938cdd","at":"2026-12-30T16:04:23.508Z","evidence":"9b5dd7e9f: iPhone simulator build and offline recovery with real local inference passed, 71 focused tests passed\nHEAD db8cc0a919","line":"Verified on-device chat and recovery with no connected computer","link":"/Users/antonabyzov/Projects/github/specweave-umb/.specweave/reports/threads/2026-12-30-persi-chat-without-a-computer-89850b-73b825.md"}
