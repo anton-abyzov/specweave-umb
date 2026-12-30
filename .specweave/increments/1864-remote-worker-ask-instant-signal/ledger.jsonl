@@ -1,0 +1,8 @@
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T23:13:05.596Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-6"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T23:13:05.598Z","note":"session 9e1d3568-1bce-4973-8e7a-ec439c5924ed","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T23:13:05.598Z","model":"claude-opus-5-6"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T23:28:55.899Z","model":"claude-opus-5-6"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T23:28:56.573Z","model":"claude-opus-5-6"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-30T00:49:51.160Z","evidence":"66d624d24: ThreadManagementService.test.ts passes, server run 3019 passed, 2 skipped, exit 0 (reports/tests-green.log); 7 new tests failed first (reports/t01-red.log)\nHEAD 081e756943","model":"claude-opus-5-6"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-30T00:49:51.818Z","evidence":"66d624d24: RemoteWorkerFollower.test.ts 32 passed; server run 3019 passed, 2 skipped, exit 0 (reports/tests-green.log); 8 tests failed first (reports/t02-red.log)\nHEAD 081e756943","model":"claude-opus-5-6"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-30T00:49:52.541Z","evidence":"66d624d24: web and client run 1774 passed, exit 0 (reports/tests-green.log); 9 tests and the alert file failed first (reports/t03-red.log)\nHEAD 081e756943","model":"claude-opus-5-6"}

@@ -18,10 +18,20 @@ In: the follower's signal, the remote ask's kind and alert, the finished worker'
 ## Acceptance Criteria
 
 - [ ] AC-01 A remote worker's pending request reaches the launching machine within 10 s of being raised, against a machine on the current release and, with the old lag, against one that predates the change.
-- [ ] AC-02 The follower records the request's kind; the pill and the count's tooltip name it.
-- [ ] AC-03 A remote worker that finished with an open Blockers decision is counted under the launching project until that decision closes, whether or not its thread is loaded here.
+- [x] AC-02 The follower records the request's kind; the pill and the count's tooltip name it.
+- [x] AC-03 A remote worker that finished with an open Blockers decision is counted under the launching project until that decision closes, whether or not its thread is loaded here.
 - [ ] AC-04 A remote ask whose thread is not loaded here raises one desktop alert that opens the thread on its machine, under the project's notification level.
 - [ ] AC-05 After AC-04, the coordinator wake for a waiting remote worker is removed; the run-finished wake stays.
+
+### Deferred (December 29, 2026)
+
+- AC-01: proven with fixtures and a fake clock only. The run against two real machines, one of them on an older release, has not been done. By the code's timings, a new request reaches the launching machine about 5 s after it is raised; the app reads that list every 10 s, so the pill can appear up to about 15 s after it.
+
+- AC-04: proven with fixtures only. A real desktop alert, and the click that opens the thread on its machine, have not been checked.
+
+- AC-05: not started (T-04). D-01 removes the wake only after the alert in AC-04 has shipped.
+
+Evidence: `reports/evidence.md`.
 
 ## Approach
 
