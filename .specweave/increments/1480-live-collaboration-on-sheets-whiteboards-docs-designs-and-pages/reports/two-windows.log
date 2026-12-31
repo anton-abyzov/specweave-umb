@@ -1,0 +1,23 @@
+~/.specwithcode/verify/persi
+head 4d077f9da34ebe09ab7aa61115a4c95bd2404a39; changed files: 
+Added project ac15c690-03d9-478c-b1e6-7a137d03e53e (Budget project) at ~/Library/Caches/sheet-live-1480/budget-project.
+a http://127.0.0.1:4871/projects/logical-project%3Alogical%3Aea557195-a8b0-47b0-ae27-7e003a130d34
+b http://127.0.0.1:4871/projects/logical-project%3Alogical%3Aea557195-a8b0-47b0-ae27-7e003a130d34
+edit D2: seen after 12 ms
+edit D3: seen after 12 ms
+edit D4: seen after 11 ms
+edit D5: seen after 11 ms
+edit D6: seen after 12 ms
+edit D7: seen after 11 ms
+edit D8: seen after 11 ms
+edit D9: seen after 11 ms
+edit D10: seen after 12 ms
+edit D11: seen after 13 ms
+flags a [ 'A3:Window 2' ] flags b [ 'B2:Window 2' ]
+conflict banners 0 max ms 13
+file {"A1":"Item","B1":"Cost","A2":"Rent","B2":1200,"A3":"Total","B3":"=SUM(B2:B2)","D2":"v0x","D3":"v1x","D4":"v2x","D5":"v3x","D6":"v4x","D7":"v5x","D8":"v6x","D9":"v7x","D10":"v8x","D11":"v9x"}
+a ended: The sheet was replaced by another file before the last changes were saved. Open it again
+b ended: The sheet was replaced by another file before the last changes were saved. Open it again
+new file untouched
+after reopening {"A1":"Item","B1":"Cost","A2":"Rent","B2":77,"A3":"Total","B3":"=SUM(B2:B2)","D2":"v0x","D3":"after","D4":"v2x","D5":"v3x","D6":"v4x","D7":"v5x","D8":"v6x","D9":"v7x","D10":"v8x","D11":"v9x"}
+PASSED

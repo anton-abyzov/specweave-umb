@@ -23,11 +23,11 @@ In: the sign-in page opening and its fallback on Windows; status after sign-in; 
 ## Acceptance Criteria
 
 - [ ] AC-01: The device code is found in recorded Windows terminal output, including cursor moves, wrapped lines and a resize, for github.com and a long enterprise host. Text for another host is still refused.
-- [ ] AC-02: The sign-in card shows the code and the link, with Open browser, Copy code and Copy link. If the page cannot open, the card says so.
-- [ ] AC-03: When sign-in completes, the status and the model list update without a restart.
-- [ ] AC-04: A check button is always visible on the Account row for every provider on this screen. Pressing it shows "signed in", "not yet" or the error.
-- [ ] AC-05: After sign-in, the models the account offers can be picked in a chat, a project thread and the coordinator. If there are none, the app says why.
-- [ ] AC-06: Checked on the real Windows machine: the page opens, the status updates, a model is picked and a turn runs on it. Anything not checked there is named.
+- [x] AC-02: The sign-in card shows the code and the link, with Open browser, Copy code and Copy link. If the page cannot open, the card says so.
+- [x] AC-03: When sign-in completes, the status and the model list update without a restart.
+- [x] AC-04: A check button is always visible on the Account row for every provider on this screen. Pressing it shows "signed in", "not yet" or the error.
+- [x] AC-05: After sign-in, the models the account offers can be picked in a chat, a project thread and the coordinator. If there are none, the app says why.
+- [x] AC-06: Checked on the real Windows machine: the page opens, the status updates, a model is picked and a turn runs on it. Anything not checked there is named.
 
 ## Approach
 
@@ -36,7 +36,7 @@ Measure first on Windows, then fix each cause at its source. Likely files: `Copi
 ## Decisions
 
 ### Asked
-- D-01 A diagnosis helper on the Windows machine: asked on December 3, 2026, waiting.
+- D-01 A diagnosis helper on the Windows machine: allowed on December 3, 2026 ("yes, approved!").
 ### Defaulted (change any before sw-do)
 - D-02 No sign-in redesign: the app keeps its Sign in button and the device code.
 ### Open

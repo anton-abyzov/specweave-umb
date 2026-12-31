@@ -41,7 +41,7 @@ AC-05, AC-07, AC-09, AC-10, AC-12 moved to [1635](../1635-stars-1592-followups/s
 2. Two research subagents: creators (contacts, rates) and venues (comparable repos, awesome lists, venue rules).
 3. README edit in a worktree of `repositories/anton-abyzov/specwithcode` on a branch, PR, merge when checks pass.
 4. Awesome-list PRs from the owner login; one entry per list in the list's own style.
-5. Outreach: Gmail tools first (`studio_google_status`); on December 1, 2026 Gmail was disconnected for this project, so messages are drafted. Creators who review T3 Code wait for the owner's provenance wording, and rate inquiries wait for paid approval.
+5. Outreach: Gmail tools first (`studio_google_status`); on December 1, 2026 Gmail was disconnected for this project, so messages are drafted. Messages to creators who review T3 Code say nothing about where the code came from (owner, December 2, 2026), and rate inquiries wait for paid approval.
 6. Report and paid shortlist.
 
 Risks: list maintainers closing self-submissions (one closed already, Engineering4AI #70); creator fatigue from cold email (keep each short, specific, one ask).

@@ -1,0 +1,81 @@
+     PROBE Meta after fill: focus BODY., key undo DEAD
+     PROBE Meta after borders: focus BODY., key undo DEAD
+     PROBE Meta after number: focus BODY., key undo DEAD
+     PROBE Meta after add tab: focus BUTTON.office-tab-add, key undo DEAD
+     PROBE Meta after rename tab: focus BODY., key undo DEAD
+     PROBE Meta after delete tab: focus BODY., key undo DEAD
+     PROBE Meta after row menu: focus DIV.office-sheet-scroll, key undo works
+ok   Meta keys after row menu
+ok   Meta rename field open
+ok   Meta renamed from the menu
+     PROBE Meta after menu rename: focus BODY., key undo DEAD
+ok   Meta name kept
+ok   Meta ArrowUp
+ok   Meta ArrowLeft
+ok   Meta PageUp goes up (8, 14, 1)
+ok   Meta PageUp reaches the top
+ok   Meta italic button
+ok   Meta underline button
+ok   Meta align right button
+ok   Meta align left button
+ok   Meta number
+ok   Meta more decimals
+ok   Meta percent
+ok   Meta text shows the plain value
+ok   Meta text format saved
+ok   Meta undo style
+ok   Meta redo style
+ok   Meta currency
+ok   Meta undo format
+ok   Meta redo format
+ok   Meta rowAbove
+     PROBE Control after fill: focus BODY., key undo DEAD
+     PROBE Control after borders: focus BODY., key undo DEAD
+     PROBE Control after number: focus BODY., key undo DEAD
+     PROBE Control after add tab: focus BUTTON.office-tab-add, key undo DEAD
+     PROBE Control after rename tab: focus BODY., key undo DEAD
+     PROBE Control after delete tab: focus BODY., key undo DEAD
+     PROBE Control after row menu: focus DIV.office-sheet-scroll, key undo works
+ok   Control keys after row menu
+ok   Control rename field open
+ok   Control renamed from the menu
+     PROBE Control after menu rename: focus BODY., key undo DEAD
+ok   Control name kept
+ok   Control ArrowUp
+ok   Control ArrowLeft
+ok   Control PageUp goes up (8, 14, 1)
+ok   Control PageUp reaches the top
+ok   Control italic button
+ok   Control underline button
+ok   Control align right button
+ok   Control align left button
+ok   Control number
+ok   Control more decimals
+ok   Control percent
+ok   Control text shows the plain value
+ok   Control text format saved
+ok   Control undo style
+ok   Control redo style
+ok   Control currency
+ok   Control undo format
+ok   Control redo format
+ok   Control rowAbove
+26 captures in ~/.specwithcode/m4/scratch/2026-12-29-active-office/evidence/sheets-before
+editor mac: keys work right after the fill menu: keys after fill: got false, wanted true
+editor mac: keys work right after the borders menu: keys after borders: got false, wanted true
+editor mac: keys work right after the number menu: keys after number: got false, wanted true
+editor mac: keys work right after adding a tab: keys after add tab: got false, wanted true
+editor mac: keys work right after renaming a tab: keys after rename tab: got false, wanted true
+editor mac: keys work right after deleting a tab: keys after delete tab: got false, wanted true
+editor mac: Rename in the tab menu opens the field and renames: keys after menu rename: got false, wanted true
+editor mac: Esc keeps the old tab name and returns the keys: a key reaches the sheet after Esc: got false, wanted true
+editor mac: undo and redo cover formatting, rows, columns and tabs: undo rowAbove: got 6, wanted "=SUM(B2:B3)"
+editor other: keys work right after the fill menu: keys after fill: got false, wanted true
+editor other: keys work right after the borders menu: keys after borders: got false, wanted true
+editor other: keys work right after the number menu: keys after number: got false, wanted true
+editor other: keys work right after adding a tab: keys after add tab: got false, wanted true
+editor other: keys work right after renaming a tab: keys after rename tab: got false, wanted true
+editor other: keys work right after deleting a tab: keys after delete tab: got false, wanted true
+editor other: Rename in the tab menu opens the field and renames: keys after menu rename: got false, wanted true
+editor other: Esc keeps the old tab name and returns the keys: a key reaches the sheet after Esc: got false, wanted true
+editor other: undo and redo cover formatting, rows, columns and tabs: undo rowAbove: got 6, wanted "=SUM(B2:B3)"

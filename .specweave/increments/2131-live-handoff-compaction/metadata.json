@@ -1,0 +1,12 @@
+{
+  "id": "2131-live-handoff-compaction",
+  "uuid": "8240e758-16ee-4a18-b0cc-f8c689bc59c9",
+  "status": "planned",
+  "type": "refactor",
+  "priority": "P2",
+  "created": "2026-12-31T03:51:12.205Z",
+  "updated": "2026-12-31T03:51:12.205Z",
+  "lastActivity": "2026-12-31T03:51:12.205Z",
+  "title": "Live handoff compaction on the main development Mac",
+  "project": "specweave-umb"
+}

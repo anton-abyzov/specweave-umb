@@ -25,10 +25,10 @@ Out:
 - Merging the PR, deploying, or closing this increment.
 
 ## Acceptance Criteria
-- [ ] AC-01: An open for an unrelated thread returns `{ cleared: true }` immediately without waiting on `recoverySemaphore` while another thread holds the lock (when no `reapBeforeRecovery` is running and no shared or ownerless record matches), and concurrent opens waiting behind a failing `host.readProcesses` share that single failed read while later sequential opens perform a fresh read.
-- [ ] AC-02: On Windows, when an entry recovered from an unreadable ledger file or directory starts a stop attempt and that open is cancelled during the grace wait, `stopAttempted: true` is already recorded so a follow-up open that observes the survivor alive and then hits unreadable post-stop polls returns `{ cleared: false }`.
-- [ ] AC-03: On Windows, when `forgetIfStopped` records a matching unreadable-table deferral while an open on the same thread is reading a process table that shows the closing process alive, that open stops or blocks on the live survivor instead of returning `{ cleared: true }`.
-- [ ] AC-04: On Windows, `isInstalledAppCommand` returns `false` for `dotnet.exe`, `java.exe`, and other CLI runtimes under `Program Files` (so `refreshDescendants` records them and `reapBeforeRecovery` stops them), while returning `true` for GUI launchers (`javaw.exe`, `pythonw.exe`) and installed desktop apps (`chrome.exe`, `Persi.exe`).
+- [x] AC-01: An open for an unrelated thread returns `{ cleared: true }` immediately without waiting on `recoverySemaphore` while another thread holds the lock (when no `reapBeforeRecovery` is running and no shared or ownerless record matches), and concurrent opens waiting behind a failing `host.readProcesses` share that single failed read while later sequential opens perform a fresh read.
+- [x] AC-02: On Windows, when an entry recovered from an unreadable ledger file or directory starts a stop attempt and that open is cancelled during the grace wait, `stopAttempted: true` is already recorded so a follow-up open that observes the survivor alive and then hits unreadable post-stop polls returns `{ cleared: false }`.
+- [x] AC-03: On Windows, when `forgetIfStopped` records a matching unreadable-table deferral while an open on the same thread is reading a process table that shows the closing process alive, that open stops or blocks on the live survivor instead of returning `{ cleared: true }`.
+- [x] AC-04: On Windows, `isInstalledAppCommand` returns `false` for `dotnet.exe`, `java.exe`, and other CLI runtimes under `Program Files` (so `refreshDescendants` records them and `reapBeforeRecovery` stops them), while returning `true` for GUI launchers (`javaw.exe`, `pythonw.exe`) and installed desktop apps (`chrome.exe`, `Persi.exe`).
 
 ## Approach
 1. Extract `BlockedLedgerRecord`, ledger entry encoding/file helpers, `isWindowsUnreadableDeferral`, `hasRelevantBlockedRecord`, and `stopTargetBatch` from `apps/server/src/process/ProviderProcessLedger.ts` into `apps/server/src/process/providerProcessLedgerState.ts` so `ProviderProcessLedger.ts` stays well below 1,500 lines.
@@ -61,3 +61,14 @@ Out:
 
 ### T-02 Allow Windows Program Files CLI runtimes (dotnet.exe, java.exe) while keeping desktop apps protected
 - AC: AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/process/providerProcessIdentity.ts, repositories/anton-abyzov/specwithcode/apps/server/src/process/ProviderProcessLedgerFollowup.test.ts | Test: pnpm --dir repositories/anton-abyzov/specwithcode --filter @specweave-studio/server exec vp test run src/process/ProviderProcessLedgerFollowup.test.ts src/process/ProviderProcessLedgerFailClosed.test.ts src/process/ProviderProcessLedger.test.ts
+
+## Known limits at close (December 29, 2026)
+
+The closing review (`reports/closing-findings.md`) says ship with six low findings. They stay open in the code:
+
+- AC-03 holds when the open's fresh second read of the process table succeeds. If that read fails, the open is allowed, in line with D-05. The tests require this.
+- A cancellation during the short save of a stop attempt can lose the stop marker (`ProviderProcessLedger.ts:431`).
+- A block recorded during the late table read is seen only by the next open (`ProviderProcessLedger.ts:1410`).
+- A desktop app that an agent starts from the `nodejs` or Python `Scripts` folder can be stopped by crash recovery (`providerProcessIdentity.ts:397`).
+- Two test gaps: some folder rules and some late-check branches have no test.
+- Windows behaviour was only simulated, never run on a real Windows machine.

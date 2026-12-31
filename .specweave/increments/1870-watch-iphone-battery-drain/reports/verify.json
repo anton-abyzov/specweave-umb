@@ -1,0 +1,269 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-29T21:33:17.078Z",
+  "increment": "1870-watch-iphone-battery-drain",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "247b5f636545dfe7a1b5ecef451e535af3736c19",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52552789748/job/162606191686",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@247b5f636545 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52552789748/job/162606191686"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "247b5f636545dfe7a1b5ecef451e535af3736c19",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52552789748/job/162606191686",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@247b5f636545 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52552789748/job/162606191686"
+      }
+    }
+  ],
+  "acs": {
+    "total": 7,
+    "done": 6,
+    "skippedAccepted": 1,
+    "mixed": 2,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "locked start, audio and recovery on a real locked iPhone and Watch",
+            "reason": "Tests use stand-in devices. Increment 1795 keeps this device check.",
+            "acceptedBy": "Anton Abyzov (general direction, relayed)",
+            "acceptedAt": "2026-12-29",
+            "authorization": "Relayed by the board thread on December 29, 2026: \"Anton asks you to speed this up: work in parallel and don't be overly picky about acceptance criteria or wait for him unnecessarily when a practical, honest scope or documented limitation will do... record what remains unbuilt or unproven rather than claiming it passed.\" The agent chose this entry under that direction; Anton did not name it.",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T14:38:06.430Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-04",
+        "done": false,
+        "via": "none",
+        "tasks": [],
+        "acceptance": "skipped-accepted",
+        "waivers": [
+          {
+            "check": "matched energy, voice delay and sync trials on a real iPhone and Watch",
+            "reason": "No before and after energy reading exists. On December 14, 2026 the paired Watch could not open the Bluetooth connection the measurement needs. The saving stays unproven.",
+            "acceptedBy": "Anton Abyzov (general direction, relayed)",
+            "acceptedAt": "2026-12-29",
+            "authorization": "Relayed by the board thread on December 29, 2026: \"Anton asks you to speed this up: work in parallel and don't be overly picky about acceptance criteria or wait for him unnecessarily when a practical, honest scope or documented limitation will do... record what remains unbuilt or unproven rather than claiming it passed.\" The agent chose this entry under that direction; Anton did not name it.",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T14:38:01.000Z"
+          }
+        ],
+        "uncovered": true
+      },
+      {
+        "id": "AC-05",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "no duplicate snapshot on a healthy foreground link",
+            "reason": "Reading the code found rare cases where the Watch gets the same list twice, at link start and after a live call. How often is not known.",
+            "acceptedBy": "Anton Abyzov (general direction, relayed)",
+            "acceptedAt": "2026-12-29",
+            "authorization": "Relayed by the board thread on December 29, 2026: \"Anton asks you to speed this up: work in parallel and don't be overly picky about acceptance criteria or wait for him unnecessarily when a practical, honest scope or documented limitation will do... record what remains unbuilt or unproven rather than claiming it passed.\" The agent chose this entry under that direction; Anton did not name it.",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T14:38:08.848Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-06",
+        "done": true,
+        "via": "checkbox",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-07",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      }
+    ]
+  },
+  "tasks": {
+    "total": 5,
+    "done": 5,
+    "skipped": 0,
+    "open": 0
+  },
+  "skipped": [],
+  "acceptedSkips": [
+    {
+      "ac": "AC-04",
+      "check": "matched energy, voice delay and sync trials on a real iPhone and Watch",
+      "reason": "No before and after energy reading exists. On December 14, 2026 the paired Watch could not open the Bluetooth connection the measurement needs. The saving stays unproven.",
+      "acceptedBy": "Anton Abyzov (general direction, relayed)",
+      "acceptedAt": "2026-12-29",
+      "authorization": "Relayed by the board thread on December 29, 2026: \"Anton asks you to speed this up: work in parallel and don't be overly picky about acceptance criteria or wait for him unnecessarily when a practical, honest scope or documented limitation will do... record what remains unbuilt or unproven rather than claiming it passed.\" The agent chose this entry under that direction; Anton did not name it.",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T14:38:01.000Z"
+    },
+    {
+      "ac": "AC-03",
+      "check": "locked start, audio and recovery on a real locked iPhone and Watch",
+      "reason": "Tests use stand-in devices. Increment 1795 keeps this device check.",
+      "acceptedBy": "Anton Abyzov (general direction, relayed)",
+      "acceptedAt": "2026-12-29",
+      "authorization": "Relayed by the board thread on December 29, 2026: \"Anton asks you to speed this up: work in parallel and don't be overly picky about acceptance criteria or wait for him unnecessarily when a practical, honest scope or documented limitation will do... record what remains unbuilt or unproven rather than claiming it passed.\" The agent chose this entry under that direction; Anton did not name it.",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T14:38:06.430Z"
+    },
+    {
+      "ac": "AC-05",
+      "check": "no duplicate snapshot on a healthy foreground link",
+      "reason": "Reading the code found rare cases where the Watch gets the same list twice, at link start and after a live call. How often is not known.",
+      "acceptedBy": "Anton Abyzov (general direction, relayed)",
+      "acceptedAt": "2026-12-29",
+      "authorization": "Relayed by the board thread on December 29, 2026: \"Anton asks you to speed this up: work in parallel and don't be overly picky about acceptance criteria or wait for him unnecessarily when a practical, honest scope or documented limitation will do... record what remains unbuilt or unproven rather than claiming it passed.\" The agent chose this entry under that direction; Anton did not name it.",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T14:38:08.848Z"
+    }
+  ],
+  "ledgerMalformed": 0
+}

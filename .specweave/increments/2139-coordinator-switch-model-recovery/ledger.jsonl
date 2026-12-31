@@ -1,0 +1,12 @@
+{"t":"*","e":"status","by":"antigravity@antonm5axproled#57311617a40e","at":"2026-12-31T20:34:13.253Z","status":"active"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled#569991f08520","at":"2026-12-31T21:09:39.916Z","note":"review by gemini-4-neon (google) at 548ec5f08360: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled#715b596e7f98","at":"2026-12-31T21:35:06.248Z","note":"review by gemini-4-neon (google) at ef22d9e122ac: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled#57311617a40e","at":"2026-12-31T21:38:02.615Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled#57311617a40e","at":"2026-12-31T21:38:02.617Z","evidence":"Merged ea0904836a (PR #2279, commit ef22d9e122): 5/5 web regression files (112/112 tests) pass + typecheck:gate 15/15 packages pass\nHEAD 5286389e1","link":"https://github.com/anton-abyzov/persi/pull/2279"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled#57311617a40e","at":"2026-12-31T21:38:04.154Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled#57311617a40e","at":"2026-12-31T21:38:04.155Z","evidence":"Merged ea0904836a (PR #2279, commit ef22d9e122): 14/14 server regression files (145/145 tests) + 104/104 contracts files (1110/1110 tests) + typecheck:gate 15/15 pass\nHEAD 5286389e1","link":"https://github.com/anton-abyzov/persi/pull/2279"}
+{"t":"T-03","e":"claim","by":"antigravity@antonm5axproled#57311617a40e","at":"2026-12-31T21:38:05.594Z"}
+{"t":"T-03","e":"done","by":"antigravity@antonm5axproled#57311617a40e","at":"2026-12-31T21:38:05.595Z","evidence":"Merged ea0904836a (PR #2279): Playwright limit-held check passed at 1440x1000 and 390x844 (0 errors, 0 overflow); evidence in reports/1440-limit-held*.png, reports/390-limit-held*.png, reports/recovery-results.json\nHEAD 5286389e1","link":"https://github.com/anton-abyzov/persi/pull/2279"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled#57311617a40e","at":"2026-12-31T22:08:44.741Z","note":"review by gemini-4-neon (google) at ea0904836aaf: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled#57311617a40e","at":"2026-12-31T22:08:46.522Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled#57311617a40e","at":"2026-12-31T22:08:46.523Z","status":"completed"}

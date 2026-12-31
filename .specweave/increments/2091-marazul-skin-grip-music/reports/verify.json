@@ -1,0 +1,144 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-29T07:08:10.802Z",
+  "increment": "2091-marazul-skin-grip-music",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "bash /Users/anton/.specwithcode/m4/scratch/2026-12-26-marazul-look/checks-2091/receipt.sh",
+      "exit": 0,
+      "cwd": ".",
+      "source": "explicit"
+    }
+  ],
+  "acs": {
+    "total": 4,
+    "done": 4,
+    "skippedAccepted": 0,
+    "mixed": 2,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "node tools/scene.mjs opening --shots asks,answers",
+            "reason": "The 1920x1080 film shots were not rendered again after the merge with the newer lane; the owner stopped realism work",
+            "acceptedBy": "Anton Abyzov",
+            "acceptedAt": "2026-12-28T17:20:00Z",
+            "authorization": "Relayed by the Tidebreak coordinator to the thread \"Marazul 2072 continuation\" on December 28, 2026: \"Scope change from Anton (December 28): no more super-realism or complexity, and he wants to avoid another day or two of work. ... Start no new optional realism work in 2091. ... Then skip the optional items, keeping the existing work.\"",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T07:07:26.063Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-04",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "frame time comparison",
+            "reason": "No frame time was measured before and after; the owner stopped realism work. The 16 texture limit is proven by check:units",
+            "acceptedBy": "Anton Abyzov",
+            "acceptedAt": "2026-12-28T17:20:00Z",
+            "authorization": "Relayed by the Tidebreak coordinator to the thread \"Marazul 2072 continuation\" on December 28, 2026: \"Scope change from Anton (December 28): no more super-realism or complexity, and he wants to avoid another day or two of work. ... Start no new optional realism work in 2091. ... Then skip the optional items, keeping the existing work.\"",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T07:07:34.505Z"
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": {
+    "total": 3,
+    "done": 3,
+    "skipped": 0,
+    "open": 0
+  },
+  "skipped": [],
+  "acceptedSkips": [
+    {
+      "ac": "AC-01",
+      "check": "node tools/scene.mjs opening --shots asks,answers",
+      "reason": "The 1920x1080 film shots were not rendered again after the merge with the newer lane; the owner stopped realism work",
+      "acceptedBy": "Anton Abyzov",
+      "acceptedAt": "2026-12-28T17:20:00Z",
+      "authorization": "Relayed by the Tidebreak coordinator to the thread \"Marazul 2072 continuation\" on December 28, 2026: \"Scope change from Anton (December 28): no more super-realism or complexity, and he wants to avoid another day or two of work. ... Start no new optional realism work in 2091. ... Then skip the optional items, keeping the existing work.\"",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T07:07:26.063Z"
+    },
+    {
+      "ac": "AC-04",
+      "check": "frame time comparison",
+      "reason": "No frame time was measured before and after; the owner stopped realism work. The 16 texture limit is proven by check:units",
+      "acceptedBy": "Anton Abyzov",
+      "acceptedAt": "2026-12-28T17:20:00Z",
+      "authorization": "Relayed by the Tidebreak coordinator to the thread \"Marazul 2072 continuation\" on December 28, 2026: \"Scope change from Anton (December 28): no more super-realism or complexity, and he wants to avoid another day or two of work. ... Start no new optional realism work in 2091. ... Then skip the optional items, keeping the existing work.\"",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T07:07:34.505Z"
+    }
+  ],
+  "ledgerMalformed": 0
+}

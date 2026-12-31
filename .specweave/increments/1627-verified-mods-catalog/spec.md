@@ -14,12 +14,12 @@ Out: community submissions, publisher accounts and a database table for mods (th
 
 ## Acceptance Criteria
 
-- [ ] AC-01: `https://verified-skill.com/mods` lists every catalog mod with its name, one-line description, permissions and scan verdict, and `/mods/<slug>` shows the same plus the SHA-256, the source and an "Install in SpecWithCode" link; both are in the sitemap and the navigation.
-- [ ] AC-02: `GET /api/v1/mods` and `GET /api/v1/mods/<slug>` return the catalog as JSON; the slug route includes `mod.json`, the module source and a SHA-256 equal to the app's hash of the same bytes.
-- [ ] AC-03: A mod is listed only when the tier 1 pattern scan and the script scan pass on its files and its manifest validates; the build fails for a mod that does not, and the page shows the tier 2 verdict when one exists.
-- [ ] AC-04: The catalog holds at least 15 starter mods, each of which passes `specweave-studio mods validate` and runs in the sandbox verify script without an error.
-- [ ] AC-05: Opening `studio://install-mod?slug=<slug>&sha256=<hash>` in the desktop app downloads that mod from verified-skill.com, refuses it when its hash differs from the link's, stores it as pending and shows the approval card; nothing runs until a person approves.
-- [ ] AC-06: A link whose slug is unknown, whose host is not verified-skill.com or whose download exceeds the mod size limits ends with a plain message and writes nothing.
+- [x] AC-01: `https://verified-skill.com/mods` lists every catalog mod with its name, one-line description, permissions and scan verdict, and `/mods/<slug>` shows the same plus the SHA-256, the source and an "Install in Persi" link; both are in the sitemap and the navigation.
+- [x] AC-02: `GET /api/v1/mods` and `GET /api/v1/mods/<slug>` return the catalog as JSON; the slug route includes `mod.json`, the module source and a SHA-256 equal to the app's hash of the same bytes.
+- [x] AC-03: A mod is listed only when the tier 1 pattern scan and the script scan pass on its files and its manifest validates; the build fails for a mod that does not, and the page shows the tier 2 verdict when one exists.
+- [x] AC-04: The catalog holds at least 15 starter mods, each of which passes `specweave-studio mods validate` and runs in the sandbox verify script without an error.
+- [x] AC-05: Opening `studio://install-mod?slug=<slug>&sha256=<hash>` in the desktop app downloads that mod from verified-skill.com, refuses it when its hash differs from the link's, stores it as pending and shows the approval card; nothing runs until a person approves.
+- [x] AC-06: A link whose slug is unknown, whose host is not verified-skill.com or whose download exceeds the mod size limits ends with a plain message and writes nothing.
 
 ## Approach
 

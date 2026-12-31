@@ -1,0 +1,70 @@
+3.6 phase prep
+8.1 guest planned the job [
+  '3.6 Study the bank plan (0.9 s)',
+  '5.3 Take the staff card (0.6 s)'
+]
+18.9 phase approach
+22.1 Drives the corsa
+26.4 both aboard 1000032
+31.0 east seat at 562.5, 2.1, -91.9 approach none 40 75
+61.0 east seat at 470.8, 2.1, -331.8 approach none 39 74
+91.0 east seat at 118.9, 2.1, -333.4 approach none 37 60
+121.0 east ground at 91.7, 2.1, -190.5 approach none 45 67
+151.0 east ground at 24.2, 2.6, -218.5 approach none 45 69
+167.4 Swipe the staff card (0.5 s)
+169.1 phase inside
+173.4 step round guard ground at 50.9, 2.9, -267.8
+181.0 east ground at 51.1, 2.9, -259.4 inside chase 45 61
+184.4 Swipe the staff card (0.5 s)
+190.1 grip ground at 58.3, 2.9, -254.1
+194.2 grip ground at 58.9, 2.9, -254.2
+195.6 starts again after a grip circuit ground at 59.0, 2.9, -254.1
+197.2 Cut the shutter circuit (1.6 s)
+199.0 grip ground at 59.3, 2.9, -253.8
+200.8 reposition by security door ground at 59.0, 2.9, -253.2 0
+204.2 grip ground at 55.8, 2.9, -249.0
+205.8 reposition by security door ground at 55.8, 2.9, -249.1 0
+206.3 step round guard ground at 55.8, 2.9, -249.1
+208.9 grip ground at 54.8, 2.9, -246.7
+210.8 reposition by security door ground at 54.5, 2.9, -246.9 0
+213.9 grip ground at 57.1, 2.9, -249.3
+215.7 reposition by security door ground at 56.8, 2.9, -249.4 0
+217.4 step round guard ground at 57.6, 2.9, -248.5
+218.8 grip ground at 57.9, 2.9, -248.0
+219.8 east ground at 57.9, 2.9, -247.9 inside chase 44 60
+220.3 reposition by security door ground at 57.9, 2.9, -247.9 0
+224.1 grip ground at 54.5, 2.9, -249.9
+233.4 grip ground at 51.0, 2.9, -269.3
+237.6 grip ground at 51.1, 2.9, -278.0
+241.9 phase vault
+243.9 grip ground at 38.7, 2.9, -280.1
+248.0 grip ground at 29.9, 2.9, -279.1
+252.2 grip ground at 24.5, 2.9, -281.9
+253.4 Set the drill (3.1 s)
+257.4 grip ground at 25.0, 2.9, -281.8
+258.5 east ground at 25.1, 2.9, -281.9 vault chase 41 55
+262.5 grip ground at 25.2, 2.9, -281.9
+267.3 grip ground at 24.5, 2.9, -281.8
+270.5 Released the drill at 58%
+272.5 grip ground at 24.1, 2.9, -281.8
+277.2 grip ground at 23.6, 2.9, -281.6
+281.6 grip ground at 23.2, 2.9, -281.8
+286.0 grip ground at 22.8, 2.9, -281.7
+287.8 Released the drill at 100%
+291.0 grip ground at 20.2, 2.9, -279.2
+296.1 grip ground at 20.7, 2.9, -279.3
+298.5 east ground at 25.2, 2.9, -282.0 vault chase 43 58
+303.9 Fill a bag (2.2 s)
+313.6 phase escape
+323.8 Push the exit bar (0.5 s)
+328.5 east ground at 75.1, 2.1, -268.0 escape search 42 54
+338.6 Throw the bags in (0.6 s)
+342.6 driver, passenger and bag 1000032
+350.2 phase exfil
+358.5 east seat at -16.9, 2.1, -181.8 exfil search 32 46
+388.5 east seat at -401.8, 2.1, -126.0 exfil search 28 34
+408.7 at Roller Door 9 seat at -465.3, 2.1, 29.7 none
+414.8 phase won
+414.8 Pull the door down and count (1.2 s)
+415.9 won east 8000 CR per player
+journey ok in 266.6 s

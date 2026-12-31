@@ -1,0 +1,199 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-30T00:52:12.756Z",
+  "increment": "1744-test-suite-signal-cleanup",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "defefbc4bde24c356b7d70cd5094e5e5cd654f6c",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52648198920/job/162930637522",
+        "checksPassed": 46,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@defefbc4bde2 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52648198920/job/162930637522"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "defefbc4bde24c356b7d70cd5094e5e5cd654f6c",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52648198920/job/162930637522",
+        "checksPassed": 46,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@defefbc4bde2 (46 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52648198920/job/162930637522"
+      }
+    }
+  ],
+  "acs": {
+    "total": 7,
+    "done": 7,
+    "skippedAccepted": 0,
+    "mixed": 0,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          },
+          {
+            "id": "T-07",
+            "status": "done"
+          },
+          {
+            "id": "T-08",
+            "status": "done"
+          },
+          {
+            "id": "T-09",
+            "status": "done"
+          },
+          {
+            "id": "T-10",
+            "status": "done"
+          },
+          {
+            "id": "T-11",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-04",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-08",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-05",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-09",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-05",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-11",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-13",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      }
+    ]
+  },
+  "tasks": {
+    "total": 15,
+    "done": 15,
+    "skipped": 0,
+    "open": 0
+  },
+  "skipped": [],
+  "acceptedSkips": [
+    {
+      "ac": "AC-10",
+      "check": "green-full-run-before-each-merge",
+      "reason": "Twelve cleanup branches merged without a green full test run first. A missed run cannot be made up. Accepted as a limit, not a pass.",
+      "acceptedBy": "Anton Abyzov, by general direction; the agent chose this item",
+      "acceptedAt": "2026-12-29T15:29:54.608Z",
+      "authorization": "Relayed by the project coordinator and the board owner thread on December 29, 2026: \"Where non-core scope can reasonably be narrowed, explicitly record the accepted limits and unverified work instead of claiming it passed. Preserve core/security criteria, real-device proof, known failures and explicit holds.\"",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T15:29:54.611Z"
+    }
+  ],
+  "ledgerMalformed": 0
+}

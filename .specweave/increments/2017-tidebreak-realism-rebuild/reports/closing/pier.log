@@ -1,0 +1,6 @@
+ok   old pier: jump from dock to deck | platform 1000002, fisher 1000002, feet 0.39 m, dock 1.35 m
+ok   old pier: rider stays on the rocking deck without input | 12.6 cm side to side in the world, 1.0 cm relative to the deck in 1.5 s
+ok   old pier: cross the deck, jump once and swim away | 1.41 m across, 0.98 s in air, 3.73 m swimming
+ok   old pier: deliberate dive and recovery | feet 4.17 m below the surface, oxygen 82 % then 100 %
+ok   old pier: holding dive exhausts the player | empty after 49.23 s, 1 drowning event(s) after another 5.00 s, now downed
+ok   old pier: no errors | none

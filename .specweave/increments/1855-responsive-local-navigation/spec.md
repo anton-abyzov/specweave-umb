@@ -32,6 +32,7 @@ The idle baseline recorded nine linked project reads in a burst every ten second
 - none
 ### Defaulted
 - Use the existing sanitized M5 dataset with isolated homes and controlled peer transport. Do not disturb live sessions or induce a network outage.
+- December 29, 2026: signed 1.3.52 against 1.1.83, six valid pairs on the loaded M5 profile, fails AC-01 under the plan.json rule. The first large project click is slower (1002 to 1389 ms, 0/6) and the small project revisit is slower (71 to 84 ms, 1/6); the other seven slow interactions and launch to usable are faster in 6/6. AC-01 stays open until a build passes the same rule (`reports/signed-1352.md`).
 ### Open
 - none
 
@@ -253,3 +254,28 @@ Reconcile the last worker handoff, integration review and measured memory ratios
 - AC: AC-01, AC-04 | Files: .specweave/increments/1855-responsive-local-navigation/reports/released.md, .specweave/increments/1855-responsive-local-navigation/reports/released.json, .specweave/increments/1855-responsive-local-navigation/reports/launch-timing.md, .specweave/increments/1855-responsive-local-navigation/reports/launch-timing.json, .specweave/increments/1855-responsive-local-navigation/reports/desktop.png, .specweave/increments/1855-responsive-local-navigation/reports/desktop-evidence | Test: node -e "const d=JSON.parse(require('node:fs').readFileSync('.specweave/increments/1855-responsive-local-navigation/reports/launch-timing.json'));require('node:assert/strict').equal(d.trials.length,12)"
 
 Repeat the signed 1.1.83 and 1.1.87 launches on fresh sanitized 1774 copies. Interleave immediate clicks with a fixed three-second pause after the sidebar appears. Compare the first large project and first thread by build, timing and launch. Separate history reads, response-to-content time and concurrent work. Use the recorded frames to bound what the panel and image measurements can establish. Retain the original 3× targets, per-pair direction, exclusions and private reproduction evidence. Keep the desktop offscreen and leave active workers and installed builds alone.
+
+### T-50 Find the cause of the two slower interactions in trial53
+- AC: AC-01 | Files: .specweave/increments/1855-responsive-local-navigation/reports/slow-interactions-cause.md | Test: test -s .specweave/increments/1855-responsive-local-navigation/reports/slow-interactions-cause.md
+
+Attribute the first large project click and the small project revisit, slower on 1.3.52 than 1.1.83, to specific work with server traces, CPU profiles and a source-level bench on fresh database clones. Record what was ruled out.
+
+### T-51 Fit the header fold from the level shown
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/headerFold.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/CoordinatorTopBar.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/foldLevel.test.ts | Test: cd repositories/anton-abyzov/specwithcode/apps/web && npx vp test run src/components/studio/shell/foldLevel.test.ts
+
+Search from the current fold level instead of 0, reaching the same level with fewer forced layouts. Keep the data-fold values.
+
+### T-52 Ask for archived threads once the coordinator is live
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/studio/useProjectThreadInventory.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSurface.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/archiveReadReady.test.tsx | Test: cd repositories/anton-abyzov/specwithcode/apps/web && npx vp test run src/studio/archiveReadReady.test.tsx
+
+Hold the archive read until the coordinator is live, the project has none, the view needs archived rows or 1.5 s pass; count it as loading while held.
+
+### T-53 Read the bounded thread snapshot by index seeks
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.ts, repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations/084_SnapshotReadIndexes.ts, repositories/anton-abyzov/specwithcode/apps/server/src/persistence/Migrations.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/ProjectionStore.snapshotWindowReads.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/cli/dbCompact.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/ProjectionStore.snapshotWindowReads.test.ts
+
+Replace OR filters over a live status and id lists with one index seek per condition and add the indexes in an index-only migration. Prove the same rows against the previous statements and time the cold read and the index build on the sanitized copy.
+
+### T-54 Measure AC-01 on the first signed build with the fix
+- AC: AC-01 | Files: .specweave/increments/1855-responsive-local-navigation/reports/signed-fix.md, .specweave/increments/1855-responsive-local-navigation/reports/signed-fix.json | Test: test -s .specweave/increments/1855-responsive-local-navigation/reports/signed-fix.md
+
+Run the trial53 harness, unchanged, on the first scheduled signed release containing the fix against 1.1.83 with 6 valid A B B A pairs. AC-01 passes only if all 9 slow interactions meet its rule.

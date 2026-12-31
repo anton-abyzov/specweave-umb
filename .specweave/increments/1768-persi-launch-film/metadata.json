@@ -1,13 +1,16 @@
 {
   "id": "1768-persi-launch-film",
   "uuid": "e2f097c2-80e0-4f3d-a6f8-439065ba1165",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-10T19:32:15.144Z",
-  "updated": "2026-12-12T13:10:51.275Z",
-  "lastActivity": "2026-12-12T13:10:51.275Z",
+  "updated": "2026-12-29T04:42:45.158Z",
+  "lastActivity": "2026-12-29T04:42:45.158Z",
   "title": "Persi launch film: a multi-model promo modelled on a viral product video, with Higgsfield visuals, coded motion and a Suno score",
   "project": "specweave-umb",
-  "kind": "marketing"
+  "kind": "marketing",
+  "externalLinks": {},
+  "pausedReason": "Waits for Anton: his recorded narration and the two live shots in reports/18-anton-two-clips.md. Private draft 06.1 is reviewed (ship for private viewing, December 12, 2026); footage continuity fixes follow with the final cut. Owner thread on M5: Persi promo video modeled on the Claude X launch video.",
+  "pausedAt": "2026-12-29T04:42:45.158Z"
 }

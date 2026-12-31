@@ -1,0 +1,152 @@
+$ pnpm --dir repositories/anton-abyzov/specwithcode/apps/web exec vp test run src/components/settings/SharedModelSetupCard.test.tsx src/i18n/retiredPhrases.test.ts src/i18n/i18n.test.ts
+# exit 0 — 2026-12-11T22:20:15.687Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+Warning: Route file "/Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-853afbc0/repositories/anton-abyzov/specwithcode/apps/web/src/routes/projectReturnRoute.test.tsx" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "/Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-853afbc0/repositories/anton-abyzov/specwithcode/apps/web/src/routes/-projectReturnRoute.test.tsx" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+Warning: Route file "/Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-853afbc0/repositories/anton-abyzov/specwithcode/apps/web/src/routes/projectWhiteboardLink.test.tsx" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "/Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-853afbc0/repositories/anton-abyzov/specwithcode/apps/web/src/routes/-projectWhiteboardLink.test.tsx" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/specweave-studio-853afbc0/repositories/anton-abyzov/specwithcode/apps/web
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > offers the one-time choice with each machine's differences, and changes nothing until applied (AC-05)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > offers the one-time choice with each machine's differences, and changes nothing until applied (AC-05)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > offers the one-time choice with each machine's differences, and changes nothing until applied (AC-05)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > lets a user pick one specific machine or a subset of two machines, showing diffs only for selected recipients (1808 AC-01)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > lets a user pick one specific machine or a subset of two machines, showing diffs only for selected recipients (1808 AC-01)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > lets a user pick one specific machine or a subset of two machines, showing diffs only for selected recipients (1808 AC-01)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > shows each section's state, rows that cannot run here, and every machine (AC-03, AC-06)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > shows each section's state, rows that cannot run here, and every machine (AC-03, AC-06)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > lets a user add/remove machines and switch between Selected and All live in SharedSetupStatus (1808 AC-02)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > lets a user add/remove machines and switch between Selected and All live in SharedSetupStatus (1808 AC-02)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > lets a user add/remove machines and switch between Selected and All live in SharedSetupStatus (1808 AC-02)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > lets a user add/remove machines and switch between Selected and All live in SharedSetupStatus (1808 AC-02)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > lets a user add/remove machines and switch between Selected and All live in SharedSetupStatus (1808 AC-02)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > lets a user add/remove machines and switch between Selected and All live in SharedSetupStatus (1808 AC-02)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > lets a user add/remove machines and switch between Selected and All live in SharedSetupStatus (1808 AC-02)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > shows excluded-machine view with Join shared setup and Share instead (1808 AC-06)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > shows excluded-machine view with Join shared setup and Share instead (1808 AC-06)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > shows excluded-machine view with Join shared setup and Share instead (1808 AC-06)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > shows excluded-machine view with Join shared setup and Share instead (1808 AC-06)
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > shows excluded-machine view with Join shared setup and Share instead (1808 AC-06)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > names a machine as joining when another machine already shares
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > SharedModelSetupCard > names a machine as joining when another machine already shares
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > readable machine differences (1732) > says which added rows cannot run on the receiving machine, and why (AC-05)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > readable machine differences (1732) > says which added rows cannot run on the receiving machine, and why (AC-05)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > readable machine differences (1732) > keeps an advisor model's name out of the chip (AC-01)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+The current testing environment is not configured to support act(...)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > readable machine differences (1732) > keeps an advisor model's name out of the chip (AC-01)
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > readable machine differences (1732) > marks the other machine nearest this one's setup, whichever is selected (AC-06)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+The current testing environment is not configured to support act(...)
+
+stderr | src/components/settings/SharedModelSetupCard.test.tsx > readable machine differences (1732) > marks the other machine nearest this one's setup, whichever is selected (AC-06)
+The current testing environment is not configured to support act(...)
+
+ ✓ |unit| src/components/settings/SharedModelSetupCard.test.tsx (14 tests) 48ms
+ ✓ |unit| src/i18n/i18n.test.ts (393 tests) 285ms
+ ✓ |unit| src/i18n/retiredPhrases.test.ts (3 tests) 1352ms
+   ✓ retired interface phrases (3)
+     ✓ keeps every retired phrase out of the interface 1328ms
+
+ Test Files  3 passed (3)
+      Tests  410 passed (410)
+   Start at  17:20:13
+   Duration  1.95s (tests 40%, import 32%, transform 20%, environment 7%)
+

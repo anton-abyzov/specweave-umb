@@ -1,0 +1,13 @@
+{
+  "id": "2106-app-lint-type-debt",
+  "uuid": "d7ad46e9-6e36-497f-bd15-fb3ca0ae42e3",
+  "status": "planned",
+  "type": "refactor",
+  "priority": "P3",
+  "created": "2026-12-29T13:40:18.829Z",
+  "updated": "2026-12-29T13:40:18.829Z",
+  "lastActivity": "2026-12-29T13:40:18.866Z",
+  "title": "Clear the app's known type errors and the lint errors outside the web app",
+  "project": "specweave-umb",
+  "parent": "1800-persi-rebrand-stage-two"
+}

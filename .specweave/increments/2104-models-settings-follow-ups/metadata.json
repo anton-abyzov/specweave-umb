@@ -1,0 +1,13 @@
+{
+  "id": "2104-models-settings-follow-ups",
+  "uuid": "d2e9a7e4-1a26-4f02-92e7-307bb9801d4b",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P2",
+  "created": "2026-12-29T05:00:07.789Z",
+  "updated": "2026-12-29T05:00:07.789Z",
+  "lastActivity": "2026-12-29T05:00:07.799Z",
+  "title": "Models settings: reorder and machine note follow-ups",
+  "project": "specweave-umb",
+  "parent": "1709-models-settings-area"
+}

@@ -1,0 +1,42 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 app
+
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > reuses list definitions across saves and keeps foreign numbering intact 117ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > round-trips the editor model: model -> docx -> model 16ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > round-trips docx -> model -> docx -> model without change 28ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > writes valid package parts 7ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > writes an empty document Word can open 10ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > keeps the parts of the file it replaces 34ms
+(node:83034) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > keeps empty paragraphs and list items, and reuses a picture by its hash 31ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > uses the file's own style ids, matched by name, and adds no second default style 17ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > tells what a save would drop 14ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > keeps every character of a run longer than one run may hold 11ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > names content controls and a template's own paragraph styles as losses 20ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > keeps a footer whose relationship uses single quotes 10ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > keeps a footer whose relationship has a namespace prefix 9ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > opens two numbered lists side by side as two lists 9ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > opens again every paragraph it saved 56ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > refuses to write a document its reader would not open again 43ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer > keeps unsafe links as text and refuses a picture that is not one 4ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer in LibreOffice > converts our output to PDF and text with the same content 5601ms
+ ✓ apps/server/src/design/import/docxExport.test.ts > docx writer in LibreOffice > opens a file LibreOffice wrote, saves an edit over it, and LibreOffice reads the edit 6332ms
+ ✓ apps/server/src/design/import/xlsxExport.test.ts > xlsx export > keeps hidden columns, gridlines, number formats and gaps between painted cells 63ms
+ ✓ apps/server/src/design/import/xlsxExport.test.ts > xlsx export > reads back through the importer with values, formulas, formats and styles 38ms
+ ✓ apps/server/src/design/import/xlsxExport.test.ts > xlsx export > recalculates to the same values in LibreOffice, even when the saved values are wrong 3495ms
+ ✓ apps/server/src/design/import/xlsxExport.test.ts > workbook save and import > saves over the file only at the revision it read, and the file opens again 1025ms
+ ✓ apps/server/src/design/import/xlsxExport.test.ts > workbook save and import > lets only one of two saves from the same revision win 179ms
+ ✓ apps/server/src/design/import/xlsxExport.test.ts > workbook save and import > names worksheet parts a save would drop, such as filters and validation 8ms
+ ✓ apps/server/src/design/import/xlsxExport.test.ts > workbook save and import > keeps quoted text that mentions a function prefix 6ms
+ ✓ apps/server/src/design/import/xlsxExport.test.ts > workbook save and import > keeps text that starts with an apostrophe and an equals sign as that text 6ms
+ ✓ apps/server/src/design/import/xlsxExport.test.ts > workbook save and import > names text it had to shorten, so a save cannot write the cut text back unasked 6ms
+ ✓ apps/server/src/design/import/xlsxExport.test.ts > workbook save and import > names print settings and named ranges a save would drop 8ms
+ ✓ apps/server/src/design/import/xlsxExport.test.ts > workbook save and import > imports uploaded bytes as a sheet without writing anything 18ms
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  08:44:32
+   Duration  35.34s (transform 56%, tests 34%, import 10%)
+

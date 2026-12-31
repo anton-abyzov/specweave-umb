@@ -1,0 +1,60 @@
+{
+ "readAt": "2026-12-19T18:00:49+00:00",
+ "readFrom": "M5",
+ "floor": "1.3.6",
+ "allConfirmed": true,
+ "machines": [
+  {
+   "machine": "m1",
+   "serverVersion": "1.3.13",
+   "installedVersion": "1.3.13",
+   "installFinalized": true,
+   "status": "up-to-date",
+   "method": "service-agent",
+   "lastInstall": {
+    "version": "1.3.13",
+    "at": "2026-12-19T16:56:36.041488+00:00",
+    "result": "updated"
+   },
+   "installMode": "force"
+  },
+  {
+   "machine": "m3",
+   "serverVersion": "1.3.13",
+   "installedVersion": "1.3.13",
+   "installFinalized": true,
+   "status": "up-to-date",
+   "method": "service-agent",
+   "lastInstall": {
+    "version": "1.3.13",
+    "at": "2026-12-19T16:57:03.176570+00:00",
+    "result": "updated"
+   },
+   "installMode": "force"
+  },
+  {
+   "machine": "m4",
+   "serverVersion": "1.3.13",
+   "installedVersion": "1.3.13",
+   "installFinalized": true,
+   "status": "up-to-date",
+   "method": "service-agent",
+   "lastInstall": {
+    "version": "1.3.13",
+    "at": "2026-12-19T16:57:46.745225+00:00",
+    "result": "updated"
+   },
+   "installMode": "force"
+  },
+  {
+   "machine": "linux-mini",
+   "serverVersion": "1.3.13",
+   "installedVersion": "1.3.13",
+   "installFinalized": true,
+   "status": "idle",
+   "method": "boot-service",
+   "lastInstall": null,
+   "installMode": null
+  }
+ ]
+}

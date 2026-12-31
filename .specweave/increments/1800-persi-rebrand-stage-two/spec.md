@@ -66,6 +66,21 @@ Risks: overlap with 1740's codemod in `apps/desktop` and `scripts` (file split s
 ### Open
 - none
 
+## Scope narrowed on December 29, 2026
+
+Anton asked, through the board owner, to see which criteria can be omitted or accepted as they are. The agent doing the board pass chose these clauses; Anton did not name them. None of them counts as verified.
+
+| Criterion | Clause | Treatment | Limitation | Where it lives now |
+| --- | --- | --- | --- | --- |
+| AC-01 | keeps its privacy grants | Accepted as it is | The grants were not read before and after. The bundle id, signing requirement and entitlements are identical, and macOS ties grants to those | Nowhere, dropped |
+| AC-02 | the toast sender says Persi | Accepted as it is | Nobody looked at a notification on a real Windows desktop. The shortcut that names the sender says Persi on the Windows runner | Nowhere, dropped |
+| AC-08 | screenshots of the macOS and Windows upgrades, and the update channel on macOS | Omitted | There is a screenshot for Linux only. The macOS and Windows upgrades have check results | Nowhere, dropped |
+| AC-08 | full lint and typecheck pass | Moved, it fails | Both failed on the commit before this work too, with the same type errors and no added lint errors. New type errors are stopped by the pull request gate | Web lint: 2094 AC-04. The rest: 2106 |
+
+New proof on the same day: the app's own updater did the rename on M5, and the Keychain item is the one created on November 11, 2026. See `reports/macos-identity-2026-12-29.md`. The four commits that went into PR #1462 after its approval were reviewed on December 29, 2026.
+
+Known defect from that review, medium, not fixed here: `scripts/release/release-desktop.sh:48` treats an app without a readable bundle id as ours. On the release machine, another app at `/Applications/Persi.app` with a damaged `Info.plist` would be quit and moved aside. The fix is to require the exact bundle id in `desktop_own_command` and `desktop_trash_others`, and to give the self-test a real id.
+
 ## Tasks
 
 ### T-01 macOS bundle name and self-rename

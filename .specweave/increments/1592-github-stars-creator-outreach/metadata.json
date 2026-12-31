@@ -1,15 +1,18 @@
 {
   "id": "1592-github-stars-creator-outreach",
   "uuid": "f5217d94-703a-4ccb-99c7-6bf25cb5bc60",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-01T15:23:44.646Z",
-  "updated": "2026-12-04T17:53:33.255Z",
-  "lastActivity": "2026-12-04T17:53:33.255Z",
+  "updated": "2026-12-29T05:08:40.111Z",
+  "lastActivity": "2026-12-29T05:08:40.111Z",
   "title": "Grow GitHub stars on SpecWithCode with creator outreach and a launch",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T05:08:40.109Z",
+  "approvedAt": "2026-12-29T05:08:40.111Z"
 }

@@ -1,0 +1,84 @@
+{
+  "increment": "0752-search-index-dirty-flag-coverage",
+  "reviewedCommit": "2e0c6247",
+  "reviewer": "fresh-context subagent",
+  "date": "2026-10-20",
+  "summary": "The import fix is complete: every non-test call site of markSearchIndexDirty on HEAD (repo-block, approve, reject, block, bulk-reject, restore-published, skills block, finalize-scan, publish.ts, delist.ts) imports it, and the new repo-block test would have caught the missing import because it executes the PUBLISHED branch. All 85 tests across the touched files pass (plus mark-dirty 4/4). The weakness is that the tests assert the flag against Submission.state, while buildSearchIndex (src/lib/search-index.ts:257-301) reads only Skill rows (isDeprecated=false, public) minus active blocklist names. As a result repo-block sets the flag before the writes that change index membership, misses rescan rows linked to a published Skill, and never removes the deprecated skills from the edge shards, which matters because the cron rebuild refuses to run above 60,000 skills. The reject route has the same blind spot for blocklist changes. Mocks of skill.updateMany (fixed count 0) and updateState hide these paths.",
+  "counts": {
+    "critical": 0,
+    "high": 1,
+    "medium": 2,
+    "low": 3
+  },
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "high",
+      "file": "src/app/api/v1/admin/repo-block/route.ts:184",
+      "title": "Bulk repo-block deprecates skills but never removes them from the edge search shards",
+      "detail": "Step 3 (lines 184-190) sets Skill.isDeprecated=true and the route relies only on markSearchIndexDirty() to get the skills out of search. buildSearchIndex throws SearchIndexTooLargeError when the current layout holds more than IN_WORKER_BUILD_MAX_SKILLS=60,000 skills (src/lib/search-index.ts:244, 270, 301); the cron then logs 'rebuild skipped' and keeps the flag (scripts/build-worker-entry.ts:237-250). The spec records 113,240 skills, so in production the flag alone removes nothing. The search route serves edge results without re-checking the Skill table or the blocklist when searchSource is 'edge' (src/app/api/v1/skills/search/route.ts:94-96, 293-302), so a repo-blocked skill stays discoverable through vskill find until its shard entry expires or someone runs an offline rebuild. The single-skill block routes do remove the entry incrementally (src/app/api/v1/admin/submissions/[id]/block/route.ts:164, src/app/api/v1/admin/skills/[owner]/[repo]/[skill]/block/route.ts:133); repo-block does not. The new test mocks skill.updateMany to return count 0 (repo-block/__tests__/route.test.ts:19), so this path is never exercised. This defeats AC-US8-05.",
+      "fix": "After the deprecation updateMany, load the deprecated skills with SEARCH_ENTRY_SELECT and call updateSearchShard(searchKv, buildSearchEntry(row), 'remove') for each, best-effort, as admin/skills/.../delete/route.ts:48 does (or call removeDelistedSkillFromSearch per blocked submission with a skillId). Add a test where skill.updateMany reports deprecated > 0 and assert one shard removal per skill.",
+      "status": "fixed"
+    },
+    {
+      "id": "F-002",
+      "severity": "medium",
+      "file": "src/app/api/v1/admin/repo-block/route.ts:118",
+      "title": "repo-block gates the flag on Submission.state === 'PUBLISHED', missing rescans of published skills",
+      "detail": "Submission is unique on (repoUrl, skillName) (prisma/schema.prisma:82), and a rescan or new version reuses the row linked to the published Skill (src/lib/submission/delist.ts:3-5). A published skill whose submission is currently RECEIVED, TIER1_SCANNING, TIER2_SCANNING, AUTO_APPROVED or already BLOCKED still has a skillId, is added to publishedSkillIds (line 108) and is deprecated at line 185, but hadPublished is false, so the flag is never set. finalize-scan's new comment (finalize-scan/__tests__/route.test.ts, 0752 block) states exactly this reasoning, but repo-block does not follow it. The test helper rows() (repo-block/__tests__/route.test.ts:71-78) gives a skillId only to PUBLISHED rows and pins skill.updateMany to count 0, so the 'does not set the flag when no blocked row was PUBLISHED' case (line 120) encodes the bug as expected behaviour.",
+      "fix": "Gate on what changes the index: call markSearchIndexDirty() once when hadPublished || deprecated > 0 || newly created blocklist entries > 0. Change rows() so non-PUBLISHED rows can carry a skillId, make skill.updateMany return a configurable count, and add a case 'RECEIVED rescan linked to a published skill sets the flag once'.",
+      "status": "fixed"
+    },
+    {
+      "id": "F-003",
+      "severity": "low",
+      "file": "src/app/api/v1/admin/repo-block/route.ts:126",
+      "title": "repo-block sets the flag before the writes that change index membership",
+      "detail": "The flag is written right after the Submission updateMany (line 127). The index excludes deprecated skills and active blocklist names, and those writes happen later: Skill.isDeprecated at line 185 and blocklistEntry.createMany at line 212, after per-row KV writes and synthetic scan results, which take seconds for a large repo. If a cron tick reads the flag in that window, it rebuilds against the old Skill and blocklist rows and then deletes the flag (scripts/build-worker-entry.ts:242), leaving the blocked skills indexed. The test asserts ordering against the Submission updateMany (repo-block/__tests__/route.test.ts:105), which is the wrong anchor.",
+      "fix": "Move the single markSearchIndexDirty() call to after step 4 (after line 214), gated as in F-002, and assert in the test that it runs after skill.updateMany and blocklistEntry.createMany.",
+      "status": "fixed"
+    },
+    {
+      "id": "F-004",
+      "severity": "medium",
+      "file": "src/app/api/v1/admin/submissions/[id]/reject/route.ts:151",
+      "title": "Reject changes index membership through blocklist writes without setting the flag",
+      "detail": "Apart from the known dead PUBLISHED branch, the reject route makes two writes that change what buildSearchIndex emits, because the build excludes active blocklist names (src/lib/search-index.ts:277-283). (a) With addToBlocklist=true, upsertBlocklistEntry (lines 151-163) blocklists the name. If the submission is a rescan row linked to a published, non-deprecated Skill (possible for AUTO_APPROVED, VENDOR_APPROVED, RECEIVED or TIER1_FAILED given @@unique([repoUrl, skillName])), the skill must leave the index, yet no flag is set and no shard removal happens. (b) BLOCKED to REJECTED deactivates the repo-scoped blocklist entry (lines 132-147), which can bring a non-deprecated skill back into the index on rebuild without a flag. The new test claims AUTO_APPROVED and others were 'never search-visible' (reject/__tests__/route.test.ts:86-94), which is not true for rescan rows, and it never exercises addToBlocklist.",
+      "fix": "Call markSearchIndexDirty() when blocklistAction is non-null, and when the BLOCKED to REJECTED deactivation updateMany count is greater than 0. For (a), also remove the linked skill from the shards (updateSearchShard 'remove') when the submission has a skillId. Add tests for addToBlocklist=true on an AUTO_APPROVED row with a skillId, and for BLOCKED to REJECTED with a deactivated entry.",
+      "status": "fixed (flag on blocklist create/lift; shard removal on reject not added, reject does not deprecate the Skill)"
+    },
+    {
+      "id": "F-005",
+      "severity": "low",
+      "file": "src/app/api/v1/internal/finalize-scan/__tests__/route.test.ts:558",
+      "title": "'Exactly once' on finalize-scan BLOCKED paths holds only because updateState is mocked",
+      "detail": "On the three delist paths (route.ts:544-546, 681-683, 716-718), the real updateState with { delist: true } calls delistSkillForSubmission, and when a linked Skill is delisted it calls removeDelistedSkillFromSearch (src/lib/submission/kv-store.ts:252-258), which already calls markSearchIndexDirty (src/lib/submission/delist.ts:90-91). In production the flag is therefore written twice whenever a linked skill exists. This is harmless and idempotent, but the test name and the toHaveBeenCalledTimes(1) assertion describe behaviour that only exists with mockUpdateState. The route comment justifying the explicit call (the linked Skill may already be indexed) is already covered by delist.ts.",
+      "fix": "Either drop the explicit calls on the delist: true paths and rely on delist.ts (keep the one at route.ts:802, which has no delist), or relax the assertion to toHaveBeenCalled() and add a comment that delist.ts also sets the flag when a linked skill is delisted.",
+      "status": "open (low, harmless double flag)"
+    },
+    {
+      "id": "F-006",
+      "severity": "low",
+      "file": "src/app/api/v1/admin/submissions/[id]/approve/route.ts:149",
+      "title": "Approve's early flag has no index effect; its test asserts a mechanism, not an outcome",
+      "detail": "The index is built from Skill rows, which only publishSkill creates. When publishSkill throws, the route rolls Submission.state back (lines 199-208) and no Skill row exists, so the early flag at line 149 only triggers a rebuild that changes nothing. On the success path, publishSkill sets the flag after its transaction (src/lib/submission/publish.ts:944), and the post-transaction steps before it are all try/catch-wrapped, so the race described in US-006 cannot leave a Skill unindexed. The test 'has already set the flag when publishSkill throws' (approve/__tests__/route.test.ts:242) locks in a call that protects against nothing.",
+      "fix": "Keep the call if desired for its low cost, but correct the route comment (lines 143-148) and the test description to say it is redundant. Better, replace the throw-path assertion with one that checks the rollback restores the prior state, which is the real guarantee.",
+      "status": "open (low, redundant early flag)"
+    }
+  ],
+  "verdict": "fail",
+  "resolution": {
+    "pr": "https://github.com/anton-abyzov/vskill-platform/pull/171",
+    "mergeCommit": "47a65aa70861be4487a4b7bc26b586b1b065c78f",
+    "mergedAt": "2026-10-20",
+    "ci": "vitest 4 shards + merge, e2e, private-sandbox-and-worker, payload scan, npm audit: all pass",
+    "openAfterFix": {
+      "critical": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 2
+    },
+    "verdictAfterFix": "pass",
+    "deployed": false
+  }
+}

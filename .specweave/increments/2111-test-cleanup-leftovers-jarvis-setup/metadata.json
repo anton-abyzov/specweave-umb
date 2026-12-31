@@ -1,0 +1,12 @@
+{
+  "id": "2111-test-cleanup-leftovers-jarvis-setup",
+  "uuid": "ed4d2556-2d7a-4408-b9f1-867aaf11afeb",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-29T14:44:10.160Z",
+  "updated": "2026-12-30T00:36:27.169Z",
+  "lastActivity": "2026-12-30T00:36:27.169Z",
+  "title": "Test cleanup leftovers: Jarvis setup layout, unused code check, unreliable tests",
+  "project": "specweave-umb"
+}

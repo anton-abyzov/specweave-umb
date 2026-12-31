@@ -1,0 +1,12 @@
+{
+  "id": "2119-live-documents-later-slices",
+  "uuid": "d601c0ab-ec22-4f8a-af9a-8af6e8a6c103",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P2",
+  "created": "2026-12-29T22:32:03.365Z",
+  "updated": "2026-12-29T22:32:03.365Z",
+  "lastActivity": "2026-12-29T22:32:03.365Z",
+  "title": "Live whiteboards and documents, comments and versions, and editing from the owner's other machines (moved out of 1480)",
+  "project": "specweave-umb"
+}

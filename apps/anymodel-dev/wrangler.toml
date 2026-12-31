@@ -1,0 +1,33 @@
+# Local preview only. No live binding, custom domain, preview URL or route.
+name = "anymodel-comparison-preview"
+main = "worker/index.mjs"
+compatibility_date = "2025-09-15"
+workers_dev = false
+preview_urls = false
+send_metrics = false
+
+[vars]
+APP_ORIGIN = "http://127.0.0.1:8791"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "anymodel-comparison-local"
+database_id = "00000000-0000-4000-8000-000000000000"
+migrations_dir = "migrations"
+
+# Per-location backstops. Reserve fresh namespaces on any approved deployment.
+[[ratelimits]]
+name = "LOGIN_LIMIT"
+namespace_id = "2111001"
+simple = { limit = 12, period = 60 }
+
+[[ratelimits]]
+name = "DATA_LIMIT"
+namespace_id = "2111002"
+simple = { limit = 120, period = 60 }

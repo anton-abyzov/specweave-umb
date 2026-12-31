@@ -50,7 +50,16 @@ Rejected: a retry inside the gate (turns an intermittent regression green), `tsB
 - D-01 The metric stays deterministic (timestamps from the Actions API), so no model and no API spend is needed. The skill tells readers how to pick a model only for model-graded metrics, through a subscription CLI.
 - D-02 The general skill lives in `anton-abyzov/vskill` under `skills/hillclimb`, next to `html-report` and `rea`.
 ### Open
-- AC-03 is implemented and simulated on 5 file lists, but no pull request that changes only `minor-request.json` has run since the merge. Tick it when the next minor request shows packages, typecheck and release skipped.
+- Criterion AC-03 is implemented and simulated on 5 file lists, but no pull request that changes only `minor-request.json` has run since the merge. It was accepted unobserved at closure; see the section below.
+
+## Scope narrowed on December 29, 2026
+
+- Criterion AC-03 accepted as-is: the rule is merged and was simulated on 5 file lists. It has not been observed on a real pull request.
+- Accepted limitation: no pull request has changed only `scripts/release/minor-request.json` since [#1750](https://github.com/anton-abyzov/persi/pull/1750) merged on December 17, 2026.
+- Still unverified: that such a pull request skips the packages, typecheck and release jobs, and that the `Check the minor request` step and the `verdict` job pass on it. The next minor release request will show it.
+- Where it lives now: nowhere, dropped. If those jobs run on the next minor request, that is a new small fix.
+
+Anton did not name this criterion. His general direction of December 29, 2026 ("see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog"), relayed by the M5 project coordinator, let the board audit choose it.
 
 ## Tasks
 

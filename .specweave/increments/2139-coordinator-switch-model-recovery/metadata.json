@@ -1,0 +1,19 @@
+{
+  "id": "2139-coordinator-switch-model-recovery",
+  "uuid": "29fd9562-f079-4449-83b1-5261d424d064",
+  "status": "completed",
+  "type": "bug",
+  "kind": "fix",
+  "priority": "P1",
+  "created": "2026-12-31T20:33:32.696Z",
+  "updated": "2026-12-31T22:08:46.523Z",
+  "lastActivity": "2026-12-31T22:08:46.523Z",
+  "title": "Fix unclickable coordinator Switch model and stale coordinator model dispatch",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-31T22:08:46.522Z",
+  "approvedAt": "2026-12-31T22:08:46.523Z"
+}

@@ -1,0 +1,10 @@
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T18:36:12.778Z","note":"review by gemini-4-neon (google) at 1559a9636fef: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:47:06.169Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:47:06.171Z","note":"session 9757e553-b473-4513-8696-6d80779332f9","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:47:06.171Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:47:06.172Z","evidence":"gh pr checks 90 --repo anton-abyzov/persi-site → exit 0\nlog: .specweave/increments/2096-si-hero-first-jarvis-pill/reports/task-T-01.txt\nbuild\tpass\t1m59s\thttps://github.com/anton-abyzov/persi-site/actions/runs/52359868798/job/161948740161\nHEAD 315ff5ae25","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:47:08.933Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:47:08.934Z","evidence":"curl -s https://persi.dev/ | grep -c 'class=\"hero-jarvis\"' → exit 0\nlog: .specweave/increments/2096-si-hero-first-jarvis-pill/reports/task-T-02.txt\n1\nHEAD 315ff5ae25","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-28T18:53:06.847Z","note":"review by gemini-4-neon (google) at 55b477b2e7ff: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:53:44.403Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-28T18:53:44.405Z","status":"completed","model":"claude-fable-5-2[1m]"}

@@ -1,15 +1,18 @@
 {
   "id": "1736-second-account-on-machine",
   "uuid": "8ba78d56-342f-4297-9ff2-d0392d244f29",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-09T17:35:15.996Z",
-  "updated": "2026-12-20T00:18:49.778Z",
-  "lastActivity": "2026-12-20T00:18:49.778Z",
+  "updated": "2026-12-29T04:47:01.473Z",
+  "lastActivity": "2026-12-29T04:47:01.473Z",
   "title": "A second person's account on a machine linked to another Connect account",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "pausedReason": "Waits for a scratch Linux host with two OS users to prove AC-07 (isolation between two accounts). Anton decided on December 20, 2026 to leave that proof open and use the guest VM on linux-mini. The second person's own sign-in in that VM is also still to do; Anton asked for a reminder on December 31, 2026 at noon.",
+  "pausedAt": "2026-12-29T04:47:01.473Z"
 }

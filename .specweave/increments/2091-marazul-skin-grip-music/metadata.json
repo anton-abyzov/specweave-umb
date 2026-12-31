@@ -1,15 +1,18 @@
 {
   "id": "2091-marazul-skin-grip-music",
   "uuid": "bce581de-aa83-489e-ae46-af8536b13092",
-  "status": "planned",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-26T21:15:08.759Z",
-  "updated": "2026-12-26T21:15:08.759Z",
-  "lastActivity": "2026-12-26T21:15:08.759Z",
+  "updated": "2026-12-29T07:12:29.711Z",
+  "lastActivity": "2026-12-29T07:12:29.711Z",
   "title": "Marazul close-up skin and hair, a real grip on wheels, and game music",
   "project": "specweave-umb",
   "previousIds": [
     "2072-marazul-skin-grip-music"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T07:12:29.703Z",
+  "approvedAt": "2026-12-29T07:12:29.711Z"
 }

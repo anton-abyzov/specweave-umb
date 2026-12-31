@@ -1,0 +1,19 @@
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-28T13:38:54.587Z","status":"active","model":"claude-opus-5-6"}
+{"t":"*","e":"session","by":"claude@anton-m5max-proled","at":"2026-12-28T14:07:21.456Z","note":"session dabe28e0-c760-4806-9684-bbc955505dbe","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-28T14:07:21.457Z","model":"claude-opus-5-6"}
+{"t":"T-01","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-28T14:07:23.034Z","evidence":"commit 805601349e, PR #2171; focused web 2814 passed, server 2086 passed, machines-card fixture 1042 checks passed\nHEAD d05e0aced","link":"https://github.com/anton-abyzov/persi/pull/2171","model":"claude-opus-5-6"}
+{"t":"T-02","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-28T14:07:24.676Z","model":"claude-opus-5-6"}
+{"t":"T-02","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-28T14:07:26.356Z","evidence":"commit 805601349e, PR #2171; focused web 2814 passed, server 2086 passed, machines-card fixture 1042 checks passed\nHEAD d05e0aced","link":"https://github.com/anton-abyzov/persi/pull/2171","model":"claude-opus-5-6"}
+{"t":"T-03","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-28T14:07:27.959Z","model":"claude-opus-5-6"}
+{"t":"T-03","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-28T14:07:29.725Z","evidence":"commit 805601349e, PR #2171; focused web 2814 passed, server 2086 passed, machines-card fixture 1042 checks passed\nHEAD d05e0aced","link":"https://github.com/anton-abyzov/persi/pull/2171","model":"claude-opus-5-6"}
+{"t":"T-04","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-28T14:07:31.383Z","model":"claude-opus-5-6"}
+{"t":"T-04","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-28T14:07:33.115Z","evidence":"commit 805601349e, PR #2171; focused web 2814 passed, server 2086 passed, machines-card fixture 1042 checks passed\nHEAD d05e0aced","link":"https://github.com/anton-abyzov/persi/pull/2171","model":"claude-opus-5-6"}
+{"t":"T-05","e":"claim","by":"claude@anton-m5max-proled","at":"2026-12-28T14:07:34.733Z","model":"claude-opus-5-6"}
+{"t":"T-05","e":"done","by":"claude@anton-m5max-proled","at":"2026-12-28T14:07:36.547Z","evidence":"commit 805601349e, PR #2171; focused web 2814 passed, server 2086 passed, machines-card fixture 1042 checks passed\nHEAD d05e0aced","link":"https://github.com/anton-abyzov/persi/pull/2171","model":"claude-opus-5-6"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-28T15:01:37.838Z","note":"review by gemini-4-neon (google) at 8d5c2cd68f89: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-28T15:32:47.010Z","note":"review by gemini-4-neon (google) at 73624bdf1e20: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@anton-m5max-proled","at":"2026-12-28T15:37:04.250Z","note":"review by gemini-4-neon (google) at 6c37dc244aa0: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"claude@anton-m5max-proled","at":"2026-12-29T22:45:59.457Z","note":"review by gemini-4-neon (google) at f53ecd775686: ship · reports/reviews/review-gemini-4-neon-5.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-29T22:46:06.134Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@anton-m5max-proled","at":"2026-12-29T22:46:06.138Z","status":"completed","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"cli@Anton-M5MAX-PROLED.local","at":"2026-12-29T23:00:19.208Z","note":"renumbered from 2089-machine-access-ask-renew to 2121-machine-access-ask-renew"}

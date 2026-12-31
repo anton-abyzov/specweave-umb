@@ -1,0 +1,16 @@
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-30T00:49:54.942Z","note":"review by gemini-4-neon (google) at aef68b9594d3: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-30T01:01:10.927Z","note":"review by gemini-4-neon (google) at 5cceac4336fc: fix first · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149","at":"2026-12-30T01:08:16.620Z","note":"review by gemini-4-neon (google) at 8bdb8eb601b3: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"T-01","e":"claim","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T19:54:50.152Z"}
+{"t":"T-01","e":"done","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T19:54:50.153Z","evidence":"PR https://github.com/anton-abyzov/persi/pull/2261 merged as ed217cc04ea3 (AppBootstrap.activeModelChanged, RootView, AppLaunch, WatchLink.use(model:)); r3-run.log 136 swift tests pass\nHEAD 027c79dcdc"}
+{"t":"T-02","e":"claim","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T19:54:51.289Z"}
+{"t":"T-02","e":"done","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T19:54:51.290Z","evidence":"PR #2261 ed217cc04ea3 (WatchWire.sample + leavesOpenChat, WatchBridge, Watch/HomeView Sample data marker, WatchStore); r3-run.log 136 swift tests + Watch build + watch roundtrip exit 0\nHEAD 027c79dcdc"}
+{"t":"T-03","e":"claim","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T19:54:52.411Z"}
+{"t":"T-03","e":"done","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T19:54:52.412Z","evidence":"PR #2261 ed217cc04ea3 (VoiceTalk SamplePace.watchable + cancellable ScriptedListener, VoiceTurnActivity staleDate + background task); r2-ui-test.log + r3-run.log exit 0\nHEAD 027c79dcdc"}
+{"t":"T-04","e":"claim","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T19:54:53.576Z"}
+{"t":"T-04","e":"done","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T19:54:53.577Z","evidence":"PR #2261 ed217cc04ea3 updated apps/ios/docs/app-store.md; verified live on main d3b076b6b: node scripts/app-store-listing.mjs --strict -> 15 files: no forbidden names, 0 warnings\nHEAD 027c79dcdc"}
+{"t":"T-05","e":"claim","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T19:54:54.715Z"}
+{"t":"T-05","e":"done","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T19:54:54.716Z","evidence":"PR #2261 merged ed217cc04ea3 with green CI, round-3 gemini-4-neon SHIP review (reports/reviews/review-gemini-4-neon-4.md), simulator builds/UI tests/watch roundtrip and screenshots archived in reports/evidence/\nHEAD 027c79dcdc"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max-149#985ecebcb441","at":"2026-12-31T21:36:53.716Z","note":"review by claude-opus-5-6 (claude) at d3b076b6bc40: ship · reports/reviews/review-claude-opus-5-6-1.md","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T21:37:15.502Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"antigravity@antons-macbook-m4max-149#c0af8f7517d9","at":"2026-12-31T21:37:15.505Z","status":"completed"}

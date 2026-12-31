@@ -60,6 +60,12 @@
       "repositories/anton-abyzov/specwithcode": [
         "npm run verify:pr -- --jobs 1 --no-server",
         "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards"
+      ],
+      "repositories/anton-abyzov/persi-status": [
+        "node ../specweave-status/scripts/check-site.mjs ."
+      ],
+      "tidebreak-run/game": [
+        "node ../../scripts/tidebreak-suites.mjs"
       ]
     },
     "ciProofChecks": {
@@ -83,6 +89,7 @@
           "PR Gate (server 1)"
         ]
       },
+      "repositories/anton-abyzov/persi-site": ["build"],
       "repositories/anton-abyzov/specweave": {
         "npm run test:unit:fast": [
           "unit"
@@ -253,6 +260,12 @@
             "organization": "EasyChamp"
           }
         }
+      },
+      {
+        "id": "tidebreak-game",
+        "path": "tidebreak-run/game",
+        "prefix": "TBG",
+        "name": "tidebreak-game"
       }
     ],
     "rootRepo": {

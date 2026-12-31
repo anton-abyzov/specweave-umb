@@ -32,6 +32,18 @@ Rerun the focused regression tests 1469 added for each criterion on current main
 ### Open
 - D-02 AC-04 flow: re-review a revision-less Replace everything click, or refuse it. Owner's call.
 
+## Scope narrowed on December 29, 2026
+
+Anton's direction, relayed by the board coordinator on December 29, 2026: "see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog". The agent working this batch chose the item below under that direction. Anton did not pick it by name.
+
+| Criterion | Decision | Accepted limitation | Still unverified | Where it lives now |
+|---|---|---|---|---|
+| AC-04, last sentence only ("Older destinations that send none stay unbound") | omitted, obsolete | Increment 1092 (PR 1639) chose the stricter rule: a click without a destination revision goes back to review, so an older destination needs one more click. | nothing | 1092 (completed) |
+
+The rest of AC-04 stands. D-02 was marked as the owner's call. The merged code took the review option, which never replaces a file unseen; no separate answer from the owner was found.
+
+AC-01 has no regression test for a parent replaced by a file any more. It was checked with a scratch script on December 28, 2026.
+
 ## Tasks
 
 ### T-01 Re-prove AC-01 to AC-03 and AC-05 to AC-08 on current main
