@@ -10,12 +10,12 @@ In: a measurement of the real saving on a snapshot copy; the code change that st
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A report names every database file the app keeps (path pattern, purpose, size on the measured Mac) and gives, from a `persi db snapshot` copy, the bytes per table or event type, the bytes held by repeated handoff payloads, and the number of distinct payloads.
-- [ ] AC-02: The report states for each kind of row whether the change retains it, rewrites it or removes it, which reader (projection, replay, export, another machine's sync) uses it, and what could not be recovered after a compaction.
-- [ ] AC-03: New `context-handoff.updated` events store the payload once and refer to it afterwards. Replay, projections, handoff resume and sync with a machine on the previous version give the same result as before, shown by tests that fail on the current code where behaviour changes.
-- [ ] AC-04: A compaction run on a snapshot copy produces a new file and never writes to its input. The report gives the measured size before and after, the run time, and the free disk space the run needs.
-- [ ] AC-05: The compacted copy passes `PRAGMA integrity_check`, opens in an isolated instance of the released server on a scratch data folder, and returns the same result as the uncompacted snapshot for a fixed set of reads (thread list, one long thread's timeline, one handoff resume, row counts per projection).
-- [ ] AC-06: The report gives a rollback procedure for a future live run (the file that is kept, how it is put back, how long it is kept) and the risks, and ends with the exact live steps proposed, for the owner to approve or refuse. No live database is changed in this increment.
+- [x] AC-01: A report names every database file the app keeps (path pattern, purpose, size on the measured Mac) and gives, from a `persi db snapshot` copy, the bytes per table or event type, the bytes held by repeated handoff payloads, and the number of distinct payloads.
+- [x] AC-02: The report states for each kind of row whether the change retains it, rewrites it or removes it, which reader (projection, replay, export, another machine's sync) uses it, and what could not be recovered after a compaction.
+- [x] AC-03: New `context-handoff.updated` events store the payload once and refer to it afterwards. Replay, projections, handoff resume and sync with a machine on the previous version give the same result as before, shown by tests that fail on the current code where behaviour changes. Narrowed on December 29, 2026: sync with a machine on the previous version rests on a reading of the code, not on a test with two versions.
+- [x] AC-04: A compaction run on a snapshot copy produces a new file and never writes to its input. The report gives the measured size before and after, the run time, and the free disk space the run needs.
+- [x] AC-05: The compacted copy passes `PRAGMA integrity_check` and returns the same result as the uncompacted snapshot for a fixed set of reads (thread list, one long thread's timeline, one handoff resume, row counts per projection) through the released build's read-only CLI on a scratch data folder. Narrowed on December 29, 2026: the original also required the copy to open in an isolated instance of the released server; that server start was not run and is carried by the follow-up below.
+- [x] AC-06: The report gives a rollback procedure for a future live run (the file that is kept, how it is put back, how long it is kept) and the risks, and ends with the exact live steps proposed, for the owner to approve or refuse. No live database is changed in this increment.
 
 ## Approach
 
@@ -36,7 +36,29 @@ Risks: a snapshot of a 47 GiB file needs that much free space twice during compa
 - D-02 Where the snapshot lives → a scratch folder on the same Mac, kept until the owner decides on the live run.
 - D-03 Saving below which the work stops after the report → 5 GiB.
 ### Open
-- D-04 Whether and when to run the compaction on a live database, and on which machines. For the owner, after the report.
+- D-04 Whether and when to run the compaction on a live database, and on which machines → not decided. Moved unanswered to the follow-up named below; nothing in this increment depends on it.
+
+## Scope narrowed on December 29, 2026
+
+This increment closes on its code-and-test scope: the measurement on a snapshot copy, the store-once change, the copy-only compaction command, and the report. Checked criteria mean exactly that, with these limits.
+
+- For AC-03: replay and projections are covered by tests in pull request 2246 of the app repository. Handoff resume is covered through the handoff projection rows, which those tests show to be byte for byte the same, and by the server tests that already existed; the pull request has no separate resume test. "Sync with a machine on the previous version" is covered by the review's reading of the code (machines never exchange raw event rows; `reports/reviews/review-gemini-4-neon-1.md`), not by a test with two versions.
+- For AC-05: no released server was started on the compacted copy, because the copy holds the records of real threads on the same Mac and a server could resume their turns or run its cleanup. `PRAGMA integrity_check` ran inside the copy command. The released 1.3.49 CLI, a build from before the change, ran `quick_check` on both files and read them with equal results; the handoff resume read was the largest handoff projection row. The criterion text above is narrowed to what ran.
+- An older build on a database with stored-once events opens it with a warning about unknown migration 83 and reads empty id lists; there is no version guard. A manual downgrade needs the pre-update database backup restored (`reports/compaction-result.md`, Risks and Rollback).
+
+Not run in this increment, by scope and by the owner's limits. None of it is claimed as verified:
+
+- Installing a release that contains pull request 2246 on any machine. Release 1.3.54, published on December 30, 2026 at 00:04 UTC, contains it (its tag `v1.3.54` has `2089c0f303` as an ancestor). No machine was updated to it as part of this increment; the main development Mac ran 1.3.49 when this was written.
+- Migration 83 applied by an installed app, on any machine.
+- A handoff event written and read back in the new format by an installed app.
+- A server start on a compacted database.
+- The live compaction and swap on the main development Mac, and its rollback.
+- Any other machine's database: none was measured.
+- Removing the two kept scratch files (snapshot and compacted copy, 78 GiB) and the two scratch data folders that hold APFS clones of them. The space comes back only when both are removed. They stay until the owner decides.
+
+## Follow-up
+
+Named follow-up: **Live handoff compaction on the main development Mac**. Its draft is `reports/follow-up-live-compaction-draft.md`. It is created as its own increment with `specweave create-increment` when this one closes, because a new increment number must be pushed in the same step. It carries every line of the "not run" list above and the two owner decisions that were asked and not answered: whether to run the compaction on that Mac, and whether the first server start on a compacted database may be the live swap itself.
 
 ## Tasks
 

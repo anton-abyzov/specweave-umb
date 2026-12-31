@@ -12,7 +12,7 @@ After compaction | 28.05
 
 The compacted copy is 21.90 GiB smaller (44 %). The run took 10 minutes 16 seconds and needs 31.9 GiB free where the output is written. Nothing was removed: every event reads back byte for byte the same.
 
-The code is in pull request 2246 of the app repository (open, not merged).
+The code is in pull request 2246 of the app repository, merged to `main` as `2089c0f303` on December 29, 2026 after three review rounds. Release 1.3.54, published on December 30, 2026 at 00:04 UTC, contains it; no machine was updated to it as part of this work. The numbers below were measured at the pull request's first head; the later commits changed the command's path checks, the transaction scope of the event store's write and one unused column of a scan, none of which the measurement depends on.
 
 ## The exact databases
 
@@ -87,10 +87,10 @@ The input of a compaction is never changed, so it is the rollback.
 
 ## Proposed live steps, for the owner to approve or refuse
 
-Nothing below has been done. Each machine is its own decision.
+Of the steps below, only the merge in step 1 has been done (see the status line near the top). No app was updated and nothing from step 2 on has been done. Each machine is its own decision.
 
 1. Merge pull request 2246 after review, and let the app update itself to a build that contains it, on every machine that will open the database. From then on new handoff events are small. No existing data changes.
-2. On the main development Mac, check free space: at least 85 GiB, about 50 for the snapshot and 32 for the copy. The two files kept from this measurement take 78 GiB there and can be removed first if the owner agrees.
+2. On the main development Mac, check free space: at least 85 GiB, about 50 for the snapshot and 32 for the copy. The two files kept from this measurement take 78 GiB there and can be removed first if the owner agrees. The two scratch data folders hold APFS clones of the same files, so the space comes back only when the files and those clones are both removed.
 3. Quit Persi on that Mac, and confirm no process has the database open.
 4. With the app still stopped, take the input with `persi db snapshot <work folder>/statev2.snapshot.sqlite`, then run `persi db compact-copy <work folder>/statev2.snapshot.sqlite <work folder>/statev2.compacted.sqlite`. The work folder is a new folder on the same disk, outside the data folder's `userdata`. The command refuses the live database as its input and refuses any output inside the live `userdata` folder, both by design, so neither file of this step is ever written beside the live database.
 5. Read the command's last lines: sizes, the checks and "The input was only read".
