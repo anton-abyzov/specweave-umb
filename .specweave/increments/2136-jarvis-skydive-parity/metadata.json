@@ -1,5 +1,5 @@
 {
-  "id": "2021-jarvis-skydive-parity",
+  "id": "2136-jarvis-skydive-parity",
   "uuid": "dc0218e0-027f-4517-8b97-a048b26aaa2f",
   "status": "active",
   "type": "feature",
@@ -12,5 +12,8 @@
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
+  ],
+  "previousIds": [
+    "2021-jarvis-skydive-parity"
   ]
 }
