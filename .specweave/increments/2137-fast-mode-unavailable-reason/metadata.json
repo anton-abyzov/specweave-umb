@@ -1,5 +1,5 @@
 {
-  "id": "2034-fast-mode-unavailable-reason",
+  "id": "2137-fast-mode-unavailable-reason",
   "uuid": "0d9a2880-620a-4f36-8f26-eaea7c5468c4",
   "status": "completed",
   "type": "bug",
@@ -15,5 +15,8 @@
   ],
   "externalLinks": {},
   "readyForReviewAt": "2026-12-25T05:34:01.447Z",
-  "approvedAt": "2026-12-25T05:34:01.449Z"
+  "approvedAt": "2026-12-25T05:34:01.449Z",
+  "previousIds": [
+    "2034-fast-mode-unavailable-reason"
+  ]
 }

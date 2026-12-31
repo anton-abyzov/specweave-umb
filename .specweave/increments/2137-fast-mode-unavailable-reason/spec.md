@@ -62,4 +62,4 @@ Risk: a CLI that reports Fast on no row shows no note. That is the safe side.
 - AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ClaudeFastAvailability.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ClaudeFastAvailability.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/TraitsPicker.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/TraitsPicker.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/components/chat/ClaudeFastAvailability.test.tsx apps/web/src/components/chat/TraitsPicker.test.ts
 
 ### T-03 Headless screenshots of the menu on a model with and without Fast
-- AC: AC-01, AC-03 | Files: .specweave/increments/2034-fast-mode-unavailable-reason/reports | Test: headless browser run against the built web app; screenshots saved in reports/
+- AC: AC-01, AC-03 | Files: .specweave/increments/2137-fast-mode-unavailable-reason/reports | Test: headless browser run against the built web app; screenshots saved in reports/
