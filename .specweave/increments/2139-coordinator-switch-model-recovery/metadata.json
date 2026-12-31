@@ -1,12 +1,14 @@
 {
   "id": "2139-coordinator-switch-model-recovery",
   "uuid": "29fd9562-f079-4449-83b1-5261d424d064",
-  "status": "planned",
-  "type": "feature",
+  "status": "active",
+  "type": "bug",
+  "kind": "fix",
   "priority": "P1",
   "created": "2026-12-31T20:33:32.696Z",
-  "updated": "2026-12-31T20:33:32.696Z",
-  "lastActivity": "2026-12-31T20:33:32.696Z",
+  "updated": "2026-12-31T20:34:13.253Z",
+  "lastActivity": "2026-12-31T20:34:13.253Z",
   "title": "Fix unclickable coordinator Switch model and stale coordinator model dispatch",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "externalLinks": {}
 }
