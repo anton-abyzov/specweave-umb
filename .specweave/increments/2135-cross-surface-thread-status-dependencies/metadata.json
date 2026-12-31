@@ -1,5 +1,5 @@
 {
-  "id": "1732-cross-surface-thread-status-dependencies",
+  "id": "2135-cross-surface-thread-status-dependencies",
   "uuid": "17c49098-c0d2-4a32-941c-44558ef0589a",
   "status": "completed",
   "type": "feature",
@@ -15,5 +15,8 @@
     "repositories/anton-abyzov/specwithcode"
   ],
   "readyForReviewAt": "2026-12-18T20:02:32.157Z",
-  "approvedAt": "2026-12-18T20:02:32.160Z"
+  "approvedAt": "2026-12-18T20:02:32.160Z",
+  "previousIds": [
+    "1732-cross-surface-thread-status-dependencies"
+  ]
 }
