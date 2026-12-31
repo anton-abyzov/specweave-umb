@@ -1,15 +1,18 @@
 {
   "id": "2095-web-test-lint",
   "uuid": "6760527e-a2eb-4940-b5ac-7e2635def0c1",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-28T17:20:02.781Z",
-  "updated": "2026-12-28T17:49:54.235Z",
-  "lastActivity": "2026-12-28T17:49:54.235Z",
+  "updated": "2026-12-31T22:22:14.384Z",
+  "lastActivity": "2026-12-31T22:22:14.384Z",
   "title": "Clear web test import and Effect lint errors",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-31T22:22:14.381Z",
+  "approvedAt": "2026-12-31T22:22:14.384Z"
 }
