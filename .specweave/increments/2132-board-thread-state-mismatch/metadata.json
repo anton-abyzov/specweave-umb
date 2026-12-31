@@ -8,5 +8,6 @@
   "updated": "2026-12-31T19:49:45.309Z",
   "lastActivity": "2026-12-31T19:49:45.309Z",
   "title": "Board accounts for waiting, stopped and failed threads",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
