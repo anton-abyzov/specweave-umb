@@ -1,5 +1,5 @@
 {
-  "id": "1730-prerelease-update-opt-in",
+  "id": "2133-prerelease-update-opt-in",
   "uuid": "ad3db28a-5267-4136-bd18-82c4468013d7",
   "status": "completed",
   "type": "feature",
@@ -12,5 +12,8 @@
   "kind": "feature",
   "externalLinks": {},
   "readyForReviewAt": "2026-12-17T19:08:36.535Z",
-  "approvedAt": "2026-12-17T19:08:36.535Z"
+  "approvedAt": "2026-12-17T19:08:36.535Z",
+  "previousIds": [
+    "1730-prerelease-update-opt-in"
+  ]
 }
