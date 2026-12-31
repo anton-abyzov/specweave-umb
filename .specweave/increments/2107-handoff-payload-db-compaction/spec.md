@@ -58,7 +58,7 @@ Not run in this increment, by scope and by the owner's limits. None of it is cla
 
 ## Follow-up
 
-Named follow-up: **Live handoff compaction on the main development Mac**. Its draft is `reports/follow-up-live-compaction-draft.md`. It is created as its own increment with `specweave create-increment` when this one closes, because a new increment number must be pushed in the same step. It carries every line of the "not run" list above and the two owner decisions that were asked and not answered: whether to run the compaction on that Mac, and whether the first server start on a compacted database may be the live swap itself.
+Named follow-up: **Live handoff compaction on the main development Mac**. Its draft is `reports/follow-up-live-compaction-draft.md`. It was created as increment `2131-live-handoff-compaction` when this one closed. It carries every line of the "not run" list above and the two owner decisions that were asked and not answered: whether to run the compaction on that Mac, and whether the first server start on a compacted database may be the live swap itself.
 
 ## Tasks
 
