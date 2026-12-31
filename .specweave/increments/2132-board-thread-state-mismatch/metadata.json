@@ -1,13 +1,17 @@
 {
   "id": "2132-board-thread-state-mismatch",
   "uuid": "28c863e8-d4fe-4e12-aa7f-20f47cfcd4ec",
-  "status": "planned",
+  "status": "active",
   "type": "bug",
   "priority": "P1",
   "created": "2026-12-31T19:49:45.309Z",
-  "updated": "2026-12-31T19:49:45.309Z",
-  "lastActivity": "2026-12-31T19:49:45.309Z",
+  "updated": "2026-12-31T20:20:59.328Z",
+  "lastActivity": "2026-12-31T20:20:59.328Z",
   "title": "Board accounts for waiting, stopped and failed threads",
   "project": "specweave-umb",
-  "kind": "fix"
+  "kind": "fix",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
