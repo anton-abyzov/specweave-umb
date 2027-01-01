@@ -1,5 +1,6 @@
-"""Frame sources: one live window (wincap helper, or screencapture) or a video file replayed in real time."""
+"""Frame sources: one live window (through the wincap helper) or a video file replayed in real time."""
 import os
+import select
 import shutil
 import subprocess
 import sys
@@ -15,25 +16,60 @@ class FrameError(RuntimeError):
     pass
 
 
-def build_wincap(out_dir):
+def cache_dir():
+    """A folder only this user can write, so nobody else can plant the helper that gets run."""
+    d = os.path.join(os.path.expanduser("~"), "Library", "Caches", "game-pilot")
+    os.makedirs(d, mode=0o700, exist_ok=True)
+    os.chmod(d, 0o700)
+    return d
+
+
+def build_wincap(out_dir=None):
     """Compile the helper once. Returns its path, or None when swiftc is missing or fails."""
+    out_dir = out_dir or cache_dir()
     out = os.path.join(out_dir, "wincap")
     if os.path.exists(out) and os.path.getmtime(out) >= os.path.getmtime(WINCAP_SRC):
         return out
     if not shutil.which("swiftc"):
         return None
     os.makedirs(out_dir, exist_ok=True)
+    tmp = "%s.%d.tmp" % (out, os.getpid())
     # /usr/bin/python3 exports SDKROOT for the Command Line Tools, which can mismatch the active swiftc.
     env = {k: v for k, v in os.environ.items() if k != "SDKROOT"}
-    p = subprocess.run(["swiftc", "-O", "-o", out, WINCAP_SRC], capture_output=True, text=True, env=env)
-    return out if p.returncode == 0 else None
+    p = subprocess.run(["swiftc", "-O", "-o", tmp, WINCAP_SRC], capture_output=True, text=True, env=env)
+    if p.returncode != 0:
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        return None
+    os.replace(tmp, out)   # two runs compiling at once never see a half-written helper
+    return out
+
+
+def _end(proc):
+    try:
+        proc.stdin.close()
+    except OSError:
+        pass
+    if proc.poll() is None:
+        proc.terminate()
+        try:
+            proc.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait(timeout=3)
+    try:
+        proc.stdout.close()
+    except OSError:
+        pass
 
 
 class WindowSource:
     """Stills of one window through the long-running helper."""
 
-    def __init__(self, match, width, work_dir, helper):
-        self.dir, self.n = work_dir, 0
+    def __init__(self, match, width, work_dir, helper, timeout=5.0):
+        if not match.strip():
+            raise FrameError("the window name is empty")
+        self.dir, self.n, self.timeout, self.matched = work_dir, 0, timeout, ""
         self.p = subprocess.Popen([helper, match, str(width)], stdin=subprocess.PIPE,
                                   stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1)
         self._lock = threading.Lock()
@@ -43,16 +79,23 @@ class WindowSource:
             self.n += 1
             path = os.path.join(self.dir, "f%06d.jpg" % self.n)
             t0 = time.perf_counter()
-            self.p.stdin.write(path + "\n")
-            self.p.stdin.flush()
-            line = self.p.stdout.readline().strip()
+            try:
+                self.p.stdin.write(path + "\n")
+                self.p.stdin.flush()
+                ready, _, _ = select.select([self.p.stdout], [], [], self.timeout)
+                if not ready:   # a hung helper must not freeze every worker
+                    _end(self.p)
+                    raise FrameError("capture helper did not answer in %g s" % self.timeout)
+                line = self.p.stdout.readline().strip()
+            except (OSError, ValueError):
+                raise FrameError("capture helper exited")
             if not line.startswith("ok"):
                 raise FrameError(line[4:] or "capture helper exited")
+            self.matched = " ".join(line.split(" ")[3:])
             return path, time.perf_counter() - t0
 
     def close(self):
-        if self.p.poll() is None:
-            self.p.terminate()
+        _end(self.p)
 
 
 class VideoSource:
@@ -61,9 +104,13 @@ class VideoSource:
     def __init__(self, video, width, work_dir):
         if not shutil.which("ffmpeg"):
             raise FrameError("ffmpeg is needed for video replay")
-        self.video, self.width, self.dir, self.n = video, width, work_dir, 0
+        if not os.path.isfile(video):
+            raise FrameError("no such video: " + video)
+        self.video, self.width, self.dir, self.n = os.path.abspath(video), width, work_dir, 0
+        self.matched = os.path.basename(video)
+        self._lock = threading.Lock()
         self.t0 = time.perf_counter()
-        d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", video],
+        d = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", self.video],
                            capture_output=True, text=True)
         try:
             self.duration = float(d.stdout.strip())
@@ -71,8 +118,10 @@ class VideoSource:
             raise FrameError("cannot read " + video)
 
     def grab(self):
-        self.n += 1
-        path = os.path.join(self.dir, "f%06d.jpg" % self.n)
+        with self._lock:   # each caller gets its own file name
+            self.n += 1
+            n = self.n
+        path = os.path.join(self.dir, "f%06d.jpg" % n)
         t0 = time.perf_counter()
         pos = (t0 - self.t0) % max(0.1, self.duration - 0.5)
         p = subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", "%.3f" % pos, "-i", self.video, "-frames:v", "1",
@@ -91,7 +140,7 @@ def open_source(spec, width, work_dir):
     if kind == "video" and value:
         return VideoSource(value, width, work_dir)
     if kind == "window" and value:
-        helper = build_wincap(os.path.join(tempfile.gettempdir(), "game-pilot-wincap"))
+        helper = build_wincap()
         if not helper:
             raise FrameError("could not build the window helper (needs swiftc, from Xcode Command Line Tools)")
         return WindowSource(value, width, work_dir, helper)
@@ -100,24 +149,27 @@ def open_source(spec, width, work_dir):
 
 def self_test():
     """Build the helper and capture this Mac's frontmost ordinary window once, if allowed."""
-    helper = build_wincap(os.path.join(tempfile.gettempdir(), "game-pilot-wincap"))
+    helper = build_wincap()
     if not helper:
         print("FAIL: helper did not build")
         return 1
     print("helper built:", helper)
     d = tempfile.mkdtemp(prefix="game-pilot-frames-")
     for name in sys.argv[2:] or ["Finder"]:
-        src = WindowSource(name, 768, d, helper)
+        src = None
         try:
+            src = WindowSource(name, 768, d, helper)
             times = []
             for _ in range(5):
                 path, s = src.grab()
                 times.append(round(s * 1000))
-            print("window %r: ok, ms per still %s, %d bytes" % (name, times, os.path.getsize(path)))
+            print("window %r: ok (%s), ms per still %s, %d bytes" % (name, src.matched, times, os.path.getsize(path)))
         except FrameError as e:
             print("window %r: %s" % (name, e))
         finally:
-            src.close()
+            if src:
+                src.close()
+    shutil.rmtree(d, ignore_errors=True)
     return 0
 
 

@@ -30,7 +30,7 @@ On the Mac that streams the console:
    /usr/bin/python3 -m game_pilot.pilot --source window:NoCouch --dry-run --seconds 20 --report
    ```
 
-   The first run asks for Screen Recording permission for the app you run it from (Terminal or Persi). Allow it and run again.
+   The first line names the window it watches. The first run asks for Screen Recording permission for the app you run it from (Terminal or Persi). Allow it and run again.
 4. Run it for real:
 
    ```
@@ -38,7 +38,7 @@ On the Mac that streams the console:
      --goal "Walk along the sidewalk and stay away from cars" --log ~/game-pilot.jsonl --report
    ```
 
-**Stop it:** press Ctrl-C, or run `touch "$TMPDIR/game-pilot.stop"` from another window (the start line prints the exact path). Every stop releases all controls.
+**Stop it:** press Ctrl-C, or from another window run the `touch ...game-pilot.stop` command that the start line prints. Every stop ends the actions in flight and releases all controls.
 
 ## Options
 
@@ -51,7 +51,7 @@ On the Mac that streams the console:
 | `--models` | `gpt-6.1-terra,gpt-6.2-sol,gpt-6-luna` | Tried in order when one hits a usage limit |
 | `--tier` | `fast` | Codex speed tier; `default` turns it off |
 | `--width` | 512 | Width of the frame sent to the model |
-| `--stale` | 4.0 | A decision older than this many seconds is dropped |
+| `--stale` | 4.0 | A decision older than this many seconds is dropped (at most 30) |
 | `--allow` | none | Guarded controls to allow: `options,create,ps,touchpad` |
 | `--dry-run` | off | Print commands, send nothing |
 | `--log` | none | One JSON line per decision with capture, decision and age times |
@@ -61,6 +61,8 @@ On the Mac that streams the console:
 - PS, Create, Options and the touchpad are never pressed unless you name them with `--allow`, so the model cannot open the console menu or the store by itself.
 - A hold lasts at most 1.5 s. A plan has at most 3 actions.
 - A decision made from a frame older than `--stale`, or older than the plan already in use, is dropped.
+- When the model answers "wait" (a menu, a map, an unclear frame), everything held is released.
+- The window is chosen by app name first, then by title, and the start line prints which window it watches. Check it says NoCouch.
 - The run ends at its time limit, on Ctrl-C, when the stop file appears, after 5 failures in a row, or when every model refuses on a usage limit.
 
 ## Tests

@@ -1,5 +1,6 @@
 """Turn a model reply into a bounded list of controller actions."""
 import json
+import math
 
 BUTTONS = ("cross", "circle", "square", "triangle", "up", "down", "left", "right",
            "l1", "l2", "l3", "r1", "r2", "r3")
@@ -30,7 +31,7 @@ def allowed_controls(extra=()):
     bad = [c for c in extra if c not in GUARDED]
     if bad:
         raise ValueError("not a guarded control: " + ", ".join(bad))
-    return STICKS + BUTTONS + tuple(extra)
+    return STICKS + BUTTONS + tuple(dict.fromkeys(extra))
 
 
 def _clamp(v, lo, hi):
@@ -57,12 +58,15 @@ def parse(reply, allowed):
         if c not in allowed:
             dropped.append("control not allowed: %r" % (c,))
             continue
+        raw_hold, raw_x, raw_y = a.get("hold_ms", 120), a.get("x", 0), a.get("y", 0)
         try:
-            hold, x, y = int(a.get("hold_ms", 120)), float(a.get("x", 0)), float(a.get("y", 0))
+            if any(isinstance(v, bool) for v in (raw_hold, raw_x, raw_y)):
+                raise ValueError("boolean")
+            x, y = float(raw_x), float(raw_y)
+            if not (math.isfinite(x) and math.isfinite(y) and math.isfinite(float(raw_hold))):
+                raise ValueError("not finite")  # NaN or infinity would clamp to full deflection
+            hold = int(raw_hold)
         except (TypeError, ValueError, OverflowError):
-            dropped.append("bad numbers for %s" % c)
-            continue
-        if x != x or y != y:  # NaN would clamp to full deflection
             dropped.append("bad numbers for %s" % c)
             continue
         hold, x, y = _clamp(hold, MIN_HOLD_MS, MAX_HOLD_MS), _clamp(x, -1.0, 1.0), _clamp(y, -1.0, 1.0)

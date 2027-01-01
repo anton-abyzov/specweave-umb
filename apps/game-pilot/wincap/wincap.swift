@@ -1,6 +1,6 @@
 // wincap: capture one window as a JPEG, on request, without restarting.
 // usage: wincap "<app or title substring>" <width>
-// stdin: one output path per line. stdout: "ok <ms> <w>x<h>" or "err <reason>" per line.
+// stdin: one output path per line. stdout: "ok <ms> <w>x<h> <app> | <title>" or "err <reason>" per line.
 import AppKit
 import Foundation
 import ScreenCaptureKit
@@ -15,18 +15,36 @@ guard args.count >= 3, let width = Int(args[2]), width >= 64 else {
     FileHandle.standardError.write("usage: wincap <app or title substring> <width>\n".data(using: .utf8)!)
     exit(2)
 }
-let needle = args[1].lowercased()
+let needle = args[1].trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+guard !needle.isEmpty else {
+    FileHandle.standardError.write("wincap: the window name is empty\n".data(using: .utf8)!)
+    exit(2)
+}
 var cached: SCWindow?
+var matched = ""
 
+func oneLine(_ s: String) -> String {
+    s.replacingOccurrences(of: "\r", with: " ").replacingOccurrences(of: "\n", with: " ")
+}
+
+// An app named exactly like the request wins over an app that contains it, which wins over a
+// window title: a browser tab or a terminal whose title mentions the game app is never picked first.
 func findWindow() async throws -> SCWindow? {
     let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
-    let hits = content.windows.filter { w in
-        guard w.frame.width >= 200, w.frame.height >= 150, w.windowLayer == 0 else { return false }
-        let app = (w.owningApplication?.applicationName ?? "").lowercased()
-        let title = (w.title ?? "").lowercased()
-        return app.contains(needle) || title.contains(needle)
+    let windows = content.windows.filter { $0.frame.width >= 200 && $0.frame.height >= 150 && $0.windowLayer == 0 }
+    func app(_ w: SCWindow) -> String { (w.owningApplication?.applicationName ?? "").lowercased() }
+    func title(_ w: SCWindow) -> String { (w.title ?? "").lowercased() }
+    let tiers: [(SCWindow) -> Bool] = [
+        { app($0) == needle }, { app($0).contains(needle) }, { title($0) == needle }, { title($0).contains(needle) },
+    ]
+    for tier in tiers {
+        let hits = windows.filter(tier)
+        if let w = hits.max(by: { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }) {
+            matched = oneLine("\(w.owningApplication?.applicationName ?? "?") | \(w.title ?? "")")
+            return w
+        }
     }
-    return hits.max { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }
+    return nil
 }
 
 func capture(to path: String) async -> String {
@@ -48,10 +66,10 @@ func capture(to path: String) async -> String {
         CGImageDestinationAddImage(dest, image, [kCGImageDestinationLossyCompressionQuality: 0.6] as CFDictionary)
         guard CGImageDestinationFinalize(dest) else { return "err cannot write \(path)" }
         let ms = (DispatchTime.now().uptimeNanoseconds - t0) / 1_000_000
-        return "ok \(ms) \(image.width)x\(image.height)"
+        return "ok \(ms) \(image.width)x\(image.height) \(matched)"
     } catch {
         cached = nil  // the window may have closed: look again next time
-        return "err \(error.localizedDescription)"
+        return "err \(oneLine(error.localizedDescription))"
     }
 }
 

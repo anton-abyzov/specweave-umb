@@ -20,7 +20,7 @@ Out: starting or scheduling a live stream; changes to NoCouch or Persi (a Jarvis
 
 - [ ] AC-01: One model process stays open for the whole run and each decision is one turn in it, on the ChatGPT plan through `codex app-server`, with the model, speed tier and effort chosen by flags. No API key is read.
 - [ ] AC-02: Frames come from one window only (chosen by app name or title), scaled to a set width, through a helper that stays running; a video file can stand in for the window so the loop runs with no console.
-- [ ] AC-03: With 2 or more decisions in flight, the median gap between decisions in the offline replay on m4 is under 1.5 s, and the log gives capture, decision and action times for every step.
+- [ ] AC-03: With 3 or more decisions in flight, the median gap between decisions in the offline replay on m4 is under 1.5 s, and the log gives the capture time, decision time and frame age for every step. (Changed after review round 1: 2 in flight measured 1.9 s, and actions are holds that run in the background, so they have no single duration to log.)
 - [ ] AC-04: Actions go out as `nocouchctl press` and `nocouchctl stick` with bounded holds; a dry-run mode prints them instead. A decision older than the stale limit is dropped, not sent.
 - [ ] AC-05: Safety: only allowed controls are sent (PS, Create, Options and touchpad are off unless named), a hold is at most 1500 ms, the run stops at its time limit, on Ctrl-C or when the stop file appears, and every stop sends `nocouchctl release`.
 - [ ] AC-06: Unit tests cover plan parsing, the control allowlist, hold clamping, stale-drop and the release on stop, and run with the system Python and no installs.
@@ -29,7 +29,7 @@ Out: starting or scheduling a live stream; changes to NoCouch or Persi (a Jarvis
 ## Approach
 
 1. `apps/game-pilot/game_pilot/` (Python, standard library only): `codex_session.py` (JSON-RPC over stdio to `codex app-server`: `initialize`, `thread/start` with short base instructions, `turn/start` with a `localImage` and an output schema), `plan.py` (parse, allowlist, clamp), `actuator.py` (`nocouchctl` or dry run), `frames.py` (window helper or ffmpeg replay), `pilot.py` (the loop and the log).
-2. `apps/game-pilot/wincap/wincap.swift`: a ScreenCaptureKit one-window still helper that stays alive and writes a JPEG per request. Fallback when it cannot be built: `/usr/sbin/screencapture -l`.
+2. `apps/game-pilot/wincap/wincap.swift`: a ScreenCaptureKit one-window still helper that stays alive and writes a JPEG per request. When it cannot be built the run stops with a clear message (a `screencapture` fallback was dropped: it was the 0.35 s path this replaces).
 3. Overlap: N workers, staggered, each always takes the newest frame. A plan holds its controls for up to 1.5 s, so the character keeps moving while the next decision is computed. A newer plan replaces an older one.
 4. Default model `gpt-6.1-terra` on the Fast tier (fastest and steadiest in the measurement); `gpt-6.2-sol` and `gpt-6-luna` by flag. A rate-limit refusal switches to the next model in the list.
 

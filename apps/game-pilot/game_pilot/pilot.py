@@ -5,7 +5,9 @@
 """
 import argparse
 import json
+import math
 import os
+import shutil
 import signal
 import statistics
 import sys
@@ -48,7 +50,8 @@ class Pilot:
         self.stop = threading.Event()
         self.stop_reason = None
         self._lock = threading.Lock()
-        self.newest_applied = -1.0   # capture time of the newest frame whose plan was sent
+        self.newest_applied = None   # capture time of the newest frame whose plan was used
+        self.holding = False         # the plan in use pressed something
         self.last_plan = "none yet"
         self.rows = []
         self._log = open(log_path, "a") if log_path else None
@@ -62,23 +65,32 @@ class Pilot:
             self.stop.set()
 
     def decide(self, row):
-        """Apply the stale and ordering rules, then send. Returns the row with its outcome."""
+        """Apply the stop, stale and ordering rules, then send. Returns the row with its outcome."""
         now = self.clock()
         row["age_s"] = round(now - row["t_frame"], 3)
-        with self._lock:
+        with self._lock:   # run() takes this lock after stopping, so nothing is sent past that point
             if self.stop.is_set():
                 row["outcome"] = "dropped: stopped"
             elif row["age_s"] > self.stale_s:
                 row["outcome"] = "dropped: stale"
-            elif row["t_frame"] <= self.newest_applied:
+            elif self.newest_applied is not None and row["t_frame"] <= self.newest_applied:
                 row["outcome"] = "dropped: older than the plan in use"
+            elif not row["actions"] and row.get("dropped"):
+                row["outcome"] = "dropped: invalid plan"   # not a real "wait": keep the plan in use
             else:
                 self.newest_applied = row["t_frame"]
-                self.last_plan = json.dumps(row["actions"]) if row["actions"] else "wait"
-                row["outcome"] = "sent" if row["actions"] else "wait"
                 row["t_applied"] = now
                 if row["actions"]:
+                    self.last_plan = json.dumps(row["actions"])
+                    row["outcome"] = "sent"
+                    self.holding = True
                     self.actuator.send(row["actions"])
+                else:
+                    self.last_plan = "wait"
+                    row["outcome"] = "wait"
+                    if self.holding:   # a menu or an unclear frame: stop pressing into it
+                        self.holding = False
+                        self.actuator.release()
         return row
 
     def step(self):
@@ -98,7 +110,9 @@ class Pilot:
             row["outcome"] = "model failed: %s" % str(e)[:200]
             if is_limit(str(e)):
                 with self._lock:
-                    if self.model_i + 1 < len(self.models):
+                    if row["model"] != self.models[self.model_i]:
+                        pass   # another worker already moved off this model
+                    elif self.model_i + 1 < len(self.models):
                         self.model_i += 1
                     else:
                         self.halt("every model refused on a usage limit")
@@ -118,20 +132,26 @@ class Pilot:
         with self._lock:
             self.rows.append(row)
             if self._log:
-                self._log.write(json.dumps(row) + "\n")
-                self._log.flush()
+                try:
+                    self._log.write(json.dumps(row) + "\n")
+                    self._log.flush()
+                except (OSError, ValueError):
+                    self._log = None
         return row
 
     def _worker(self, delay):
-        self.stop.wait(delay)
-        fails = 0
-        while not self.stop.is_set():
-            row = self.step()
-            fails = fails + 1 if "failed" in row["outcome"] else 0
-            if fails >= 5:
-                self.halt("5 failures in a row: " + row["outcome"])
-            elif fails:
-                self.stop.wait(1.0)
+        try:
+            self.stop.wait(delay)
+            fails = 0
+            while not self.stop.is_set():
+                row = self.step()
+                fails = fails + 1 if "failed" in row["outcome"] else 0
+                if fails >= 5:
+                    self.halt("5 failures in a row: " + row["outcome"])
+                elif fails:
+                    self.stop.wait(1.0)
+        except Exception as e:   # a dead worker must stop the run, not leave it pressing
+            self.halt("worker failed: %s" % str(e)[:200])
 
     def run(self, seconds, stop_file=None, expected_turn_s=2.6):
         threads = [threading.Thread(target=self._worker, args=(i * expected_turn_s / self.workers,), daemon=True)
@@ -147,16 +167,23 @@ class Pilot:
                     self.halt("stop file")
                 elif self.session.closed:
                     self.halt("model session ended")
+                elif not any(t.is_alive() for t in threads):
+                    self.halt("every worker ended")
                 self.stop.wait(0.05)
         finally:
             self.halt("interrupted")
-            self.actuator.release()   # always let go, whatever stopped the run
-            if self._log:
-                self._log.close()
+            with self._lock:   # wait out a decision that was mid-send; later ones see the stop
+                pass
+            self.actuator.stop_and_release()   # always let go, whatever stopped the run
+            with self._lock:
+                if self._log:
+                    self._log.close()
+                    self._log = None
         return self.summary(self.clock() - t0)
 
     def summary(self, elapsed):
-        rows = self.rows
+        with self._lock:
+            rows = list(self.rows)
         applied = sorted(r["t_applied"] for r in rows if "t_applied" in r)
         gaps = [b - a for a, b in zip(applied, applied[1:])]
         med = lambda xs: round(statistics.median(xs), 3) if xs else None  # noqa: E731
@@ -166,6 +193,7 @@ class Pilot:
             outcomes[k] = outcomes.get(k, 0) + 1
         return {
             "stop_reason": self.stop_reason, "seconds": round(elapsed, 1), "workers": self.workers,
+            "window": getattr(self.source, "matched", ""),
             "models_used": sorted({r["model"] for r in rows}), "steps": len(rows), "outcomes": outcomes,
             "median_gap_between_decisions_s": med(gaps), "max_gap_s": round(max(gaps), 3) if gaps else None,
             "median_capture_ms": med([r["capture_ms"] for r in rows if "capture_ms" in r]),
@@ -194,8 +222,15 @@ def main(argv=None):
     ap.add_argument("--log", default=None, help="JSON Lines file, one row per decision")
     ap.add_argument("--report", action="store_true", help="print the summary as JSON")
     a = ap.parse_args(argv)
+    models = [m.strip() for m in a.models.split(",") if m.strip()]
     if not 1 <= a.workers <= 4 or not 0 < a.seconds <= 900:
         ap.error("--workers is 1-4 and --seconds is at most 900")
+    if not (math.isfinite(a.stale) and 0 < a.stale <= 30):
+        ap.error("--stale is a number of seconds, at most 30")
+    if not 64 <= a.width <= 4096:
+        ap.error("--width is 64-4096")
+    if not models:
+        ap.error("--models needs at least one model")
     try:
         allowed = planlib.allowed_controls([c for c in a.allow.split(",") if c])
     except ValueError as e:
@@ -206,21 +241,29 @@ def main(argv=None):
     if os.path.exists(a.stop_file):
         os.remove(a.stop_file)
     work = tempfile.mkdtemp(prefix="game-pilot-frames-")
+    source = session = None
     try:
-        source = open_source(a.source, a.width, work)
-    except FrameError as e:
-        sys.exit(str(e))
-    session = CodexSession()
-    pilot = Pilot(source, session, actuator, [m for m in a.models.split(",") if m], a.goal, allowed,
-                  a.workers, a.stale, a.effort, None if a.tier == "default" else a.tier, a.log)
-    signal.signal(signal.SIGINT, lambda *_: pilot.halt("Ctrl-C"))
-    signal.signal(signal.SIGTERM, lambda *_: pilot.halt("terminated"))
-    print("game-pilot: %s, %d in flight, stop with Ctrl-C or: touch %s" % (pilot.model(), a.workers, a.stop_file), flush=True)
-    try:
+        try:
+            source = open_source(a.source, a.width, work)
+            path, _ = source.grab()   # fail before the model starts if the window cannot be seen
+            os.remove(path)
+        except FrameError as e:
+            sys.exit(str(e))
+        print("game-pilot: watching %s" % (source.matched or a.source), flush=True)
+        session = CodexSession()
+        pilot = Pilot(source, session, actuator, models, a.goal, allowed, a.workers, a.stale, a.effort,
+                      None if a.tier == "default" else a.tier, a.log)
+        signal.signal(signal.SIGINT, lambda *_: pilot.halt("Ctrl-C"))
+        signal.signal(signal.SIGTERM, lambda *_: pilot.halt("terminated"))
+        print("game-pilot: %s, %d in flight, stop with Ctrl-C or: touch %s" % (pilot.model(), a.workers, a.stop_file),
+              flush=True)
         s = pilot.run(a.seconds, a.stop_file)
     finally:
-        source.close()
-        session.close()
+        if source:
+            source.close()
+        if session:
+            session.close()
+        shutil.rmtree(work, ignore_errors=True)
     if a.report:
         print(json.dumps(s, indent=1))
     else:
