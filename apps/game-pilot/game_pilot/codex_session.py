@@ -18,8 +18,12 @@ class CodexSession:
     def __init__(self, binary="codex", argv=None):
         env = {k: v for k, v in os.environ.items() if k not in ("OPENAI_API_KEY", "CODEX_API_KEY")}
         self.cwd = tempfile.mkdtemp(prefix="game-pilot-")
-        self.p = subprocess.Popen(argv or [binary, "app-server"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                  stderr=subprocess.DEVNULL, text=True, bufsize=1, cwd=self.cwd, env=env)
+        try:
+            self.p = subprocess.Popen(argv or [binary, "app-server"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                      stderr=subprocess.DEVNULL, text=True, bufsize=1, cwd=self.cwd, env=env)
+        except OSError as e:
+            shutil.rmtree(self.cwd, ignore_errors=True)
+            raise TurnError("cannot start codex: %s" % e)
         self._ids = itertools.count(1)
         self._wlock = threading.Lock()
         self._lock = threading.Lock()
@@ -154,7 +158,7 @@ class CodexSession:
     def close(self):
         try:
             self.p.stdin.close()
-        except OSError:
+        except (OSError, ValueError):
             pass
         if self.p.poll() is None:
             self.p.terminate()

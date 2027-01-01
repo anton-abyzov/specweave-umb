@@ -48,6 +48,8 @@ def parse(reply, allowed):
         return "", [], ["reply is not an object"]
     actions, dropped = [], []
     raw = data.get("actions")
+    if not isinstance(raw, list):
+        dropped.append("actions is not a list")
     for a in (raw if isinstance(raw, list) else [])[:MAX_ACTIONS]:
         if not isinstance(a, dict):
             dropped.append("not an object")

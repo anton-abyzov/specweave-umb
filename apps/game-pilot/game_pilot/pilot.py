@@ -145,10 +145,11 @@ class Pilot:
             fails = 0
             while not self.stop.is_set():
                 row = self.step()
-                fails = fails + 1 if "failed" in row["outcome"] else 0
+                bad = "failed" in row["outcome"] or row["outcome"] == "dropped: invalid plan"
+                fails = fails + 1 if bad else 0
                 if fails >= 5:
                     self.halt("5 failures in a row: " + row["outcome"])
-                elif fails:
+                elif fails and "failed" in row["outcome"]:
                     self.stop.wait(1.0)
         except Exception as e:   # a dead worker must stop the run, not leave it pressing
             self.halt("worker failed: %s" % str(e)[:200])

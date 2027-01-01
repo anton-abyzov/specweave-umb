@@ -22,6 +22,7 @@ guard !needle.isEmpty else {
 }
 var cached: SCWindow?
 var matched = ""
+var boundApp: String?   // after the first match, only this app's windows are ever captured
 
 func oneLine(_ s: String) -> String {
     s.replacingOccurrences(of: "\r", with: " ").replacingOccurrences(of: "\n", with: " ")
@@ -31,7 +32,10 @@ func oneLine(_ s: String) -> String {
 // window title: a browser tab or a terminal whose title mentions the game app is never picked first.
 func findWindow() async throws -> SCWindow? {
     let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
-    let windows = content.windows.filter { $0.frame.width >= 200 && $0.frame.height >= 150 && $0.windowLayer == 0 }
+    let windows = content.windows.filter {
+        $0.frame.width >= 200 && $0.frame.height >= 150 && $0.windowLayer == 0
+            && (boundApp == nil || $0.owningApplication?.applicationName == boundApp)
+    }
     func app(_ w: SCWindow) -> String { (w.owningApplication?.applicationName ?? "").lowercased() }
     func title(_ w: SCWindow) -> String { (w.title ?? "").lowercased() }
     let tiers: [(SCWindow) -> Bool] = [
@@ -40,6 +44,7 @@ func findWindow() async throws -> SCWindow? {
     for tier in tiers {
         let hits = windows.filter(tier)
         if let w = hits.max(by: { $0.frame.width * $0.frame.height < $1.frame.width * $1.frame.height }) {
+            if boundApp == nil { boundApp = w.owningApplication?.applicationName }
             matched = oneLine("\(w.owningApplication?.applicationName ?? "?") | \(w.title ?? "")")
             return w
         }

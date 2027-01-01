@@ -114,10 +114,10 @@ class ActuatorTests(unittest.TestCase):
         a = Actuator("ctl", run=run)
         real_exec = a._exec
 
-        def slow_exec(argv, guarded=True):
-            if guarded:
+        def slow_exec(argv, gen=None):
+            if gen is not None:
                 gate.wait(2)   # hold the press back until stop has been requested
-            real_exec(argv, guarded)
+            real_exec(argv, gen)
         a._exec = slow_exec
         a.send([{"control": "r2", "hold_ms": 1500}])
         stopper = threading.Thread(target=a.stop_and_release)
@@ -136,18 +136,50 @@ class ActuatorTests(unittest.TestCase):
         self.assertEqual(calls, [["ctl", "release"]])
 
     def test_stop_ends_a_real_command_in_flight(self):
-        a = Actuator("/bin/sleep")
-        t0 = time.perf_counter()
-        a._threads.add(threading.current_thread())   # not joined: it is this thread
-        a._threads.clear()
-        t = threading.Thread(target=a._one, args=(["/bin/sleep", "8"],), daemon=True)
-        a._threads.add(t)
-        t.start()
-        time.sleep(0.2)
-        a._release = lambda: None
-        a.stop_and_release()
-        self.assertFalse(t.is_alive())
-        self.assertLess(time.perf_counter() - t0, 4)
+        for stubborn in (False, True):
+            a = Actuator("ctl")
+            argv = ["/bin/sh", "-c", "trap '' TERM; sleep 8"] if stubborn else ["/bin/sleep", "8"]
+            t0 = time.perf_counter()
+            with a._lock:
+                t = threading.Thread(target=a._one, args=(argv, a._gen), daemon=True)
+                t.start()
+                a._threads.add(t)
+            time.sleep(0.3)
+            procs = list(a._procs)
+            a._release = lambda: None
+            a.stop_and_release()
+            self.assertEqual(len(procs), 1)
+            self.assertIsNotNone(procs[0].poll(), "stubborn" if stubborn else "plain")
+            self.assertLess(time.perf_counter() - t0, 8)
+
+    def test_wait_release_cancels_a_press_that_has_not_started(self):
+        order, gate = [], threading.Event()
+        a = Actuator("ctl", run=lambda argv: order.append(argv[1]))
+        real_exec = a._exec
+
+        def slow_exec(argv, gen=None):
+            if gen is not None and argv[2] == "r2":
+                gate.wait(2)
+            real_exec(argv, gen)
+        a._exec = slow_exec
+        a.send([{"control": "r2", "hold_ms": 1500}])
+        releaser = threading.Thread(target=a.release)
+        releaser.start()
+        time.sleep(0.05)
+        gate.set()
+        releaser.join(5)
+        a.send([{"control": "cross", "hold_ms": 100}])   # a later plan still goes out
+        time.sleep(0.1)
+        self.assertEqual(order, ["release", "press"])
+        self.assertEqual(a.sent[-1][2], "cross")
+
+    def test_release_still_runs_when_draining_fails(self):
+        calls = []
+        a = Actuator("ctl", run=calls.append)
+        a._drain = lambda: (_ for _ in ()).throw(RuntimeError("cannot join"))
+        with self.assertRaises(RuntimeError):
+            a.stop_and_release()
+        self.assertEqual(calls, [["ctl", "release"]])
 
 
 class FakeSource:
@@ -255,6 +287,14 @@ class PilotTests(unittest.TestCase):
         p.step()
         p.step()
         self.assertEqual(calls, [["ctl", "press", "r2", "--hold", "1500"], ["ctl", "release"]])
+
+    def test_five_invalid_plans_in_a_row_stop_the_run(self):
+        p, calls, _ = make(['{"actions": "cross"}'] * 6, seconds=0.0)
+        p.clock = time.perf_counter
+        p.workers = 1
+        s = p.run(30)
+        self.assertTrue(s["stop_reason"].startswith("5 failures in a row"), s["stop_reason"])
+        self.assertEqual(calls, [["ctl", "release"]])
 
     def test_invalid_plan_is_not_a_wait(self):
         p, calls, clock = make([reply(act("r2", 1500)), reply(act("ps")), "not json"], seconds=1.0)
@@ -461,6 +501,22 @@ class WindowSourceTests(unittest.TestCase):
         with self.assertRaises(FrameError):
             self.source("hang", timeout=0.3).grab()
         self.assertLess(time.perf_counter() - t0, 5)
+
+    def test_switching_to_another_app_mid_run_is_refused(self):
+        d = tempfile.mkdtemp(prefix="gp-test-")
+        helper = os.path.join(d, "helper")
+        with open(helper, "w") as f:
+            f.write("#!/bin/sh\nread p; echo 'ok 9 512x288 NoCouch | PS5'\n"
+                    "read p; echo 'ok 9 512x288 NoCouch | Settings'\n"
+                    "read p; echo 'ok 9 512x288 Google Chrome | NoCouch'\nread p\n")
+        os.chmod(helper, 0o700)
+        src = WindowSource("NoCouch", 512, d, helper)
+        self.addCleanup(src.close)
+        src.grab()
+        src.grab()   # another window of the same app is fine
+        with self.assertRaises(FrameError) as c:
+            src.grab()
+        self.assertEqual(str(c.exception), "window changed from NoCouch to Google Chrome")
 
     def test_empty_window_name_is_refused(self):
         with self.assertRaises(FrameError):

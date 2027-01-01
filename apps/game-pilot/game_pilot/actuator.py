@@ -23,24 +23,28 @@ class Actuator:
         self._lock = threading.Lock()
         self._procs, self._threads = set(), set()
         self.stopped = False
+        self._gen = 0   # bumped by every release: an action from before it never starts after it
         self.sent, self.errors = [], []
 
     def available(self):
         return self.dry_run or os.access(self.ctl, os.X_OK)
 
-    def _exec(self, argv, guarded=True):
-        """Run one command. A guarded command does not start once the actuator has stopped."""
+    def _exec(self, argv, gen=None):
+        """Run one command. An action (gen given) does not start after a stop or a later release."""
+        def cancelled():
+            return gen is not None and (self.stopped or gen != self._gen)
         if self._run:
             with self._lock:
-                if guarded and self.stopped:
+                if cancelled():
                     return
             self._run(argv)
             return
         with self._lock:
-            if guarded and self.stopped:
+            if cancelled():
                 return
             p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-            self._procs.add(p)
+            if gen is not None:
+                self._procs.add(p)
         try:
             out, err = p.communicate(timeout=10)
         except subprocess.TimeoutExpired:
@@ -50,12 +54,14 @@ class Actuator:
         finally:
             with self._lock:
                 self._procs.discard(p)
-        if p.returncode != 0 and not (guarded and self.stopped):
+        with self._lock:
+            ended_by_us = cancelled()
+        if p.returncode != 0 and not ended_by_us:
             raise RuntimeError((err or out).strip()[:300] or "exit %d" % p.returncode)
 
-    def _one(self, argv):
+    def _one(self, argv, gen):
         try:
-            self._exec(argv)
+            self._exec(argv, gen)
         except Exception as e:  # keep the loop alive; the caller reads errors
             with self._lock:
                 self.errors.append(str(e)[:300])
@@ -74,13 +80,38 @@ class Actuator:
                 if self.dry_run:
                     self.log("dry-run: " + " ".join(argv))
                     continue
-                t = threading.Thread(target=self._one, args=(argv,), daemon=True)
+                t = threading.Thread(target=self._one, args=(argv, self._gen), daemon=True)
+                t.start()   # inside the lock: a stop never sees a thread it cannot join
                 self._threads.add(t)
-            t.start()
+
+    def _drain(self):
+        """Cancel actions not started yet and end the ones in flight."""
+        with self._lock:
+            self._gen += 1
+            procs, threads = list(self._procs), list(self._threads)
+        for p in procs:   # ending the client makes NoCouch drop that client's holds
+            try:
+                p.terminate()
+            except OSError:
+                pass
+        me = threading.current_thread()
+        for t in threads:
+            if t is not me:
+                t.join(timeout=3)
+        for p in procs:
+            if p.poll() is None:   # ignored the polite request
+                try:
+                    p.kill()
+                    p.wait(timeout=2)
+                except (OSError, subprocess.TimeoutExpired):
+                    pass
 
     def release(self):
         """Let go of everything now (used when the model says wait). Later plans may still be sent."""
-        self._release()
+        try:
+            self._drain()
+        finally:
+            self._release()
 
     def _release(self):
         argv = [self.ctl, "release"]
@@ -90,7 +121,7 @@ class Actuator:
             self.log("dry-run: " + " ".join(argv))
             return
         try:
-            self._exec(argv, guarded=False)
+            self._exec(argv)
         except Exception as e:
             with self._lock:
                 self.errors.append("release: " + str(e)[:300])
@@ -99,12 +130,7 @@ class Actuator:
         """Refuse new actions, end the ones in flight, then release. Always called on stop."""
         with self._lock:
             self.stopped = True
-            procs, threads = list(self._procs), list(self._threads)
-        for p in procs:   # ending the client makes NoCouch drop that client's holds
-            try:
-                p.terminate()
-            except OSError:
-                pass
-        for t in threads:
-            t.join(timeout=3)
-        self._release()
+        try:
+            self._drain()
+        finally:
+            self._release()

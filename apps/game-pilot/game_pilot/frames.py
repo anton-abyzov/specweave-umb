@@ -59,7 +59,7 @@ def _end(proc):
             proc.wait(timeout=3)
     try:
         proc.stdout.close()
-    except OSError:
+    except (OSError, ValueError):
         pass
 
 
@@ -69,7 +69,7 @@ class WindowSource:
     def __init__(self, match, width, work_dir, helper, timeout=5.0):
         if not match.strip():
             raise FrameError("the window name is empty")
-        self.dir, self.n, self.timeout, self.matched = work_dir, 0, timeout, ""
+        self.dir, self.n, self.timeout, self.matched, self.app = work_dir, 0, timeout, "", None
         self.p = subprocess.Popen([helper, match, str(width)], stdin=subprocess.PIPE,
                                   stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1)
         self._lock = threading.Lock()
@@ -91,7 +91,13 @@ class WindowSource:
                 raise FrameError("capture helper exited")
             if not line.startswith("ok"):
                 raise FrameError(line[4:] or "capture helper exited")
-            self.matched = " ".join(line.split(" ")[3:])
+            matched = " ".join(line.split(" ")[3:])
+            app = matched.partition(" | ")[0]
+            if self.app is None:
+                self.app = app   # the run is tied to the app of the first window it saw
+            elif app != self.app:
+                raise FrameError("window changed from %s to %s" % (self.app, app))
+            self.matched = matched
             return path, time.perf_counter() - t0
 
     def close(self):
