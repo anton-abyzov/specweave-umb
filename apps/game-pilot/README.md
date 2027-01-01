@@ -51,7 +51,7 @@ On the Mac that streams the console:
      --workers 3 --goal "Walk along the sidewalk, keep away from cars and people" --log ~/game-pilot.jsonl --report
    ```
 
-   The start line should read `game-pilot: watching NoCouch | NoCouch`. Keep the NoCouch window on screen: a minimized or moved window stops the run.
+   The start line should read `game-pilot: watching NoCouch | NoCouch`. Keep the NoCouch window open and on screen. Moving it does not stop the run; stop with Ctrl-C or the stop file.
 
 **Stop it:** press Ctrl-C, or from another window run the `touch ...game-pilot.stop` command that the start line prints. Every stop ends the actions in flight and releases all controls.
 
@@ -70,16 +70,16 @@ On the Mac that streams the console:
 | `--allow` | none | Guarded controls to allow: `options,create,ps,touchpad` |
 | `--overlap` | off | Let a new plan's holds overlap the previous plan's. By default a new plan ends the previous plan's holds first |
 | `--dry-run` | off | Print commands, send nothing |
-| `--log` | none | One JSON line per decision with capture, decision and age times |
+| `--log` | none | One JSON line per decision with capture, decision and age times. At the end of the run, one line per command sent (`command`, `t_start`, `t_end`, `rc`, `ended_by`) |
 
 ## Safety limits
 
 - PS, Create, Options and the touchpad are never pressed unless you name them with `--allow`, so the model cannot open the console menu or the store by itself.
 - A hold lasts at most 1.5 s. A plan has at most 3 actions.
 - A decision made from a frame older than `--stale`, or older than the plan already in use, is dropped.
-- When the model answers "wait" (a menu, a map, an unclear frame), everything held is released.
+- When the model answers "wait" (a menu, a map, a loading screen), everything held is released.
 - The window is chosen by app name first, then by title, and the start line prints which window it watches. Check it says NoCouch.
-- The run ends at its time limit, on Ctrl-C, when the stop file appears, after 5 failures in a row, or when every model refuses on a usage limit.
+- The run ends at its time limit, on Ctrl-C, when the stop file appears, after 5 failures in a row (failed captures count, for example a closed window or a different app under the same name), or when every model refuses on a usage limit.
 
 ## Tests
 

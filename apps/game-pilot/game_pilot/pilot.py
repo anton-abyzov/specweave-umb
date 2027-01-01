@@ -101,7 +101,7 @@ class Pilot:
                 else:
                     self.last_plan = "wait"
                     row["outcome"] = "wait"
-                    if self.holding:   # a menu or an unclear frame: stop pressing into it
+                    if self.holding:   # a menu, a map or a loading screen: stop pressing into it
                         self.holding = False
                         self.actuator.release()
         return row
@@ -194,9 +194,13 @@ class Pilot:
                     try:   # one row per command, so holds can be checked against a recording
                         for e in list(self.actuator.events):
                             self._log.write(json.dumps(e) + "\n")
+                        self._log.flush()
                     except (OSError, ValueError):
                         pass
-                    self._log.close()
+                    try:   # a full disk must not cost the summary
+                        self._log.close()
+                    except (OSError, ValueError):
+                        pass
                     self._log = None
         return self.summary(self.clock() - t0)
 
@@ -248,7 +252,7 @@ def main(argv=None):
                     help="let a new plan overlap the holds of the one before it instead of ending them")
     ap.add_argument("--dry-run", action="store_true", help="print commands, send nothing")
     ap.add_argument("--stop-file", default=os.path.join(tempfile.gettempdir(), "game-pilot.stop"))
-    ap.add_argument("--log", default=None, help="JSON Lines file, one row per decision")
+    ap.add_argument("--log", default=None, help="JSON Lines file: one row per decision, then one row per command sent")
     ap.add_argument("--report", action="store_true", help="print the summary as JSON")
     a = ap.parse_args(argv)
     models = [m.strip() for m in a.models.split(",") if m.strip()]
