@@ -39,7 +39,7 @@ Research, design and adversarial review: `~/.specwithcode/m4/scratch/2026-12-24-
 
 ## Acceptance Criteria
 
-- [ ] AC-01 [live]: The owner's goal, observed on the real pair. After the one-time setup at m1, M5 sees m1's lock screen, unlocks it with the Unlock panel, controls the desktop, ends the session, and m1 locks again. Then for 14 days nobody touches m1, and every attempt from M5 reaches an unlocked desktop.
+- [ ] AC-01 [live]: The owner's goal, observed on the real pair. After the one-time setup at m1, M5 sees m1's lock screen, unlocks it with the Unlock panel, controls the desktop, ends the session, and m1 locks again. Then for 14 days nobody helps m1 on site (the owner's own visits are logged in the soak, by his decision on December 31, 2026), and every attempt from M5 reaches an unlocked desktop.
 - [ ] AC-02: When lock mode is `available`, the host's live state carries `lockScreenWhy`: `no_control_grant`, `no_unlock_grant`, `not_linked` or `not_app`. An `unavailable` control refusal carries `why`: `locked_no_grant`, `hard_lock`, `relock_pending`, `helper_blocked`, `live_control_busy`, `store_unwritable` or `not_opted_in`. Both are optional fields. No new literal is added to any existing reason or end-reason union, and a viewer or service on the older schema decodes the new messages. The viewer shows one text per cause. While the host is locked, the text says that a person at {machine} has to do it. For `no_control_grant` it reads: "Control of {machine} from this device has ended. At {machine}, unlocked, request control from here and choose Always allow with Can unlock ticked." No hint points to a switch that the host's Settings does not show.
 - [ ] AC-04: The live state sent to a device carries the end dates of that device's own view, control and unlock grants, and never another device's. The viewer shows "Remote unlock of {machine} works until {date}". It warns when fewer than 7 days remain.
 - [ ] AC-05: Settings > Machines > Screen sharing on the host shows a read-only "Ready while away" card for each device that has a control grant. The headline reads "Remote unlock from {device} works until {date}", or names what is missing. Each row is pass, warn or fail with an "On {machine}: ..." step:
@@ -134,12 +134,12 @@ None.
 - AC: AC-01 | Files: .specweave/increments/2019-locked-mac-ready-while-away/reports/live-proof.md | Test: the owner unlocks m1 from M5 on a released build. Receipts: the viewer receipt on M5, the `unlock_ok` audit entry on m1, and the Ready while away card screenshot.
 
 ### T-11 Live: 14 days with nobody at m1
-- AC: AC-01 | Files: .specweave/increments/2019-locked-mac-ready-while-away/reports/soak.md | Test: a daily log from M5 of every attempt and its outcome, m1 uptime, versions, and the card's end date. Pass if every attempt reaches the desktop and nobody visits m1.
+- AC: AC-01 | Files: .specweave/increments/2019-locked-mac-ready-while-away/reports/soak.md | Test: a daily log from M5 of every attempt and its outcome, m1 uptime, versions, and the card's end date. Pass if every attempt reaches the desktop and nobody helps m1 on site; owner visits are logged.
 
 
 ### T-PROOF-AC-01 Observe AC-01 on real devices
 - AC: AC-01
 
-Observe on real devices: The owner's goal, observed on the real pair. After the one-time setup at m1, M5 sees m1's lock screen, unlocks it with the Unlock panel, controls the desktop, ends the session, and m1 locks again. Then for 14 days nobody touches m1, and every attempt from M5 reaches an unlocked desktop.
+Observe on real devices: The owner's goal, observed on the real pair. After the one-time setup at m1, M5 sees m1's lock screen, unlocks it with the Unlock panel, controls the desktop, ends the session, and m1 locks again. Then for 14 days nobody helps m1 on site (the owner's own visits are logged in the soak, by his decision on December 31, 2026), and every attempt from M5 reaches an unlocked desktop.
 Save the device receipt inside this increment. Quote the observer's words.
 specweave ac prove 2019-locked-mac-ready-while-away AC-01 --observed-by <person> --observed-at <ISO-time> --devices <names> --evidence <file> --words "<quote>"
