@@ -440,6 +440,7 @@ class PilotTests(unittest.TestCase):
         row = p.decide({"t_frame": time.perf_counter(), "actions": [{"control": "cross", "hold_ms": 100}]})
         self.assertEqual(row["outcome"], "dropped: stopped")
         p.record(row)   # the log is closed by now; this must not raise
+        self.assertEqual(calls, [["ctl", "release"]])
 
     def test_log_that_fails_on_close_still_returns_the_summary(self):
         p, calls, clock = make([], seconds=2.5)
@@ -459,8 +460,6 @@ class PilotTests(unittest.TestCase):
         self.assertIn("stop_reason", s)   # the summary comes back instead of an OSError
         self.assertIsNone(p._log)
         self.assertIn(["ctl", "release"], calls)
-
-        self.assertEqual(calls, [["ctl", "release"]])
 
     def tearDown(self):
         d = os.path.dirname(__file__)
