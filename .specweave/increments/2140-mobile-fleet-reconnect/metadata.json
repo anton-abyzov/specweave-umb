@@ -1,12 +1,16 @@
 {
   "id": "2140-mobile-fleet-reconnect",
   "uuid": "c10c6ed1-2f04-43e6-8cfa-b019579d25e3",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
+  "kind": "fix",
   "priority": "P1",
   "created": "2027-01-01T00:31:28.166Z",
-  "updated": "2027-01-01T00:31:28.166Z",
-  "lastActivity": "2027-01-01T00:31:28.166Z",
+  "updated": "2027-01-01T00:32:47.948Z",
+  "lastActivity": "2027-01-01T00:32:47.948Z",
   "title": "Faster mobile reconnects with many machines",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
