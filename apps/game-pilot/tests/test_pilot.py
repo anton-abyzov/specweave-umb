@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import sys
 import tempfile
 import threading
@@ -187,6 +188,7 @@ class ReplaceTests(unittest.TestCase):
 
     def setUp(self):
         self.dir = tempfile.mkdtemp(prefix="game-pilot-test-")
+        self.addCleanup(shutil.rmtree, self.dir, True)
         self.ctl = os.path.join(self.dir, "ctl")
         with open(self.ctl, "w") as f:
             f.write("#!/bin/sh\n[ \"$1\" = release ] && exit 0\nexec sleep 5\n")
@@ -238,6 +240,22 @@ class ReplaceTests(unittest.TestCase):
         finally:
             a.stop_and_release()
         self.assertEqual(a.errors, [])
+
+    def test_client_that_ignores_the_polite_stop_is_killed_and_its_event_is_complete(self):
+        with open(self.ctl, "w") as f:
+            f.write("#!/bin/sh\n[ \"$1\" = release ] && exit 0\ntrap '' TERM\nexec sleep 30\n")
+        a = Actuator(self.ctl, log=lambda *_: None)
+        a.send([{"control": "cross", "hold_ms": 1500}])
+        self.assertTrue(self._wait(lambda: len(a.events) == 1))
+        time.sleep(0.2)   # let the shell reach its trap line
+        a.stop_and_release()
+        rows = a.event_rows()
+        self.assertIn("t_end", rows[0])
+        self.assertEqual(rows[0].get("ended_by"), "stop")
+        self.assertEqual(rows[-1]["command"], ["release"])
+        json.dumps(rows)
+        a.send([{"control": "square", "hold_ms": 100}])   # nothing after a stop
+        self.assertEqual(len(a.event_rows()), len(rows))
 
 
 class FakeSource:

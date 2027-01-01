@@ -192,7 +192,7 @@ class Pilot:
             with self._lock:
                 if self._log:
                     try:   # one row per command, so holds can be checked against a recording
-                        for e in list(self.actuator.events):
+                        for e in self.actuator.event_rows():
                             self._log.write(json.dumps(e) + "\n")
                         self._log.flush()
                     except (OSError, ValueError):
@@ -211,7 +211,7 @@ class Pilot:
         gaps = [b - a for a, b in zip(applied, applied[1:])]
         moved = sorted(r["t_applied"] for r in rows if r.get("outcome") == "sent")
         move_gaps = [b - a for a, b in zip(moved, moved[1:])]
-        events = list(self.actuator.events)
+        events = self.actuator.event_rows()
         med = lambda xs: round(statistics.median(xs), 3) if xs else None  # noqa: E731
         outcomes = {}
         for r in rows:

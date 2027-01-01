@@ -58,7 +58,9 @@ class Actuator:
         except subprocess.TimeoutExpired:
             p.kill()
             p.communicate()
-            raise RuntimeError("no answer from nocouchctl in 10 s")
+            with self._lock:
+                event["t_end"], event["error"] = self.clock(), "no answer from nocouchctl in 10 s"
+            raise RuntimeError(event["error"])
         finally:
             with self._lock:
                 self._procs.discard(p)
@@ -68,8 +70,15 @@ class Actuator:
             if ended_by_us and p.returncode != 0:
                 event["ended_by"] = "stop" if self.stopped else self._why
         if p.returncode != 0 and not ended_by_us:
-            event["error"] = (err or out).strip()[:300] or "exit %d" % p.returncode
-            raise RuntimeError(event["error"])
+            error = (err or out).strip()[:300] or "exit %d" % p.returncode
+            with self._lock:
+                event["error"] = error
+            raise RuntimeError(error)
+
+    def event_rows(self):
+        """A copy of the per-command events that is safe to serialize while a command is still ending."""
+        with self._lock:
+            return [dict(e) for e in self.events]
 
     def _one(self, argv, gen):
         try:
@@ -88,16 +97,18 @@ class Actuator:
                 busy = not self.stopped and bool(self._procs or self._threads)
             if busy:   # the old clients are gone before the new ones connect (NoCouch allows 4)
                 self._drain("newer plan")
+        with self._lock:
+            gen = self._gen
         for a in actions:
             argv = command(self.ctl, a)
             with self._lock:
-                if self.stopped:
+                if self.stopped or gen != self._gen:   # stopped, or another plan replaced this one mid-send
                     return
                 self.sent.append(argv)
                 if self.dry_run:
                     self.log("dry-run: " + " ".join(argv))
                     continue
-                t = threading.Thread(target=self._one, args=(argv, self._gen), daemon=True)
+                t = threading.Thread(target=self._one, args=(argv, gen), daemon=True)
                 t.start()   # inside the lock: a stop never sees a thread it cannot join
                 self._threads.add(t)
 
@@ -123,6 +134,9 @@ class Actuator:
                     p.wait(timeout=2)
                 except (OSError, subprocess.TimeoutExpired):
                     pass
+        for t in threads:   # a killed client's thread finishes its event before anyone reads it
+            if t is not me and t.is_alive():
+                t.join(timeout=2)
 
     def release(self):
         """Let go of everything now (used when the model says wait). Later plans may still be sent."""
