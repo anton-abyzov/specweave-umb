@@ -16,11 +16,11 @@ Out: a live Grok 5 turn (the m4 account is not admitted), Grok's Speed option, t
 
 ## Acceptance Criteria
 
-- [ ] AC-01: With only `grok models` text, `grok-5-beta` reads "Grok 5 Beta"; grok-4.7, grok-4.6, grok-build, composer-2.5 and the other vendors' names read as before.
-- [ ] AC-02: The Grok effort preset offers Max. A model copied from discovered options without Extra High does not offer Extra High.
-- [ ] AC-03: The effort chosen in a Grok chat reaches the live session at start and when it changes, including together with a model switch. An effort the model refuses does not fail the chat.
-- [ ] AC-04: A Grok account that lists `grok-5-beta` gets a provider snapshot with "Grok 5 Beta", efforts low, medium, high and max, and the Grok mark.
-- [ ] AC-05: The picker and the badge read "Grok Build · Grok 5 Beta".
+- [x] AC-01: With only `grok models` text, `grok-5-beta` reads "Grok 5 Beta"; grok-4.7, grok-4.6, grok-build, composer-2.5 and the other vendors' names read as before.
+- [x] AC-02: The Grok effort preset offers Max. A model copied from discovered options without Extra High does not offer Extra High.
+- [x] AC-03: The effort chosen in a Grok chat reaches the live session at start and when it changes, including together with a model switch. An effort the model refuses does not fail the chat.
+- [x] AC-04: A Grok account that lists `grok-5-beta` gets a provider snapshot with "Grok 5 Beta", efforts low, medium, high and max, and the Grok mark.
+- [x] AC-05: The picker and the badge read "Grok Build · Grok 5 Beta".
 
 ## Approach
 
@@ -46,4 +46,4 @@ Rejected: renaming the stored option to `reasoning_effort` (it would orphan save
 - AC: AC-03 | Files: [repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/GrokAcpSupport.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/acp/GrokAcpSupport.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/GrokAdapterV2.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/GrokAdapterV2.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Adapters/AcpAdapterV2.ts, repositories/anton-abyzov/specwithcode/apps/server/scripts/acp-mock-agent.ts] | Test: GrokAdapterV2.test.ts and GrokAcpSupport.test.ts
 
 ### T-03 Grok 5 Beta in the mock agent and snapshot
-- AC: AC-04 | Files: [repositories/anton-abyzov/specwithcode/apps/server/scripts/acp-mock-agent.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/GrokProvider.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/ProviderLogo.test.tsx] | Test: GrokProvider.test.ts
+- AC: AC-04 | Files: [repositories/anton-abyzov/specwithcode/apps/server/scripts/acp-mock-agent.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/GrokProvider.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/ProviderLogo.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/ModelBadge.test.tsx] | Test: GrokProvider.test.ts
