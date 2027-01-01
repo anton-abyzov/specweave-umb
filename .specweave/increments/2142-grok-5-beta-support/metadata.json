@@ -8,5 +8,6 @@
   "updated": "2027-01-01T17:11:01.763Z",
   "lastActivity": "2027-01-01T17:11:01.763Z",
   "title": "Grok 5 Beta shows and runs correctly in Grok Build",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
