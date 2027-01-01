@@ -1,37 +1,28 @@
-# NoCouch setup and live input feedback
+# 2144 Guide the first PS5 connection
 
 ## Problem
 
-NoCouch setup and live input feedback
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+The Link Device instructions come after the PIN field. New players need the console steps before entry.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Guide the first PS5 connection in NoCouch. Preserve permissions, controller transport and pairing data.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: A PS5 player sees the Remote Play path and a reminder to use the same account before PIN entry.
+- [ ] AC-02: PS4 keeps its own navigation path. Short layouts retain the back action.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Use existing SwiftUI views and state. Check the rendered view at Mac window size and test the affected path.
 
 ## Decisions
 
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Keep NoCouch as the product name during name research. Preserve local control as opt-in.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Guide the first PS5 connection
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/farstick/Sources/ChiakiFeatures/Pairing/PairingView.swift, repositories/anton-abyzov/farstick/Sources/ChiakiFeatures/Resources/Localizable.xcstrings, repositories/anton-abyzov/farstick/README.md | Test: cd repositories/anton-abyzov/farstick && swift test --filter PairingFeatureTests
