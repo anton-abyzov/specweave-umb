@@ -3,6 +3,7 @@
   "uuid": "8e26bcf3-cd67-4299-b3fb-18b967811568",
   "status": "planned",
   "type": "feature",
+  "kind": "feature",
   "priority": "P1",
   "created": "2027-01-01T22:37:34.504Z",
   "updated": "2027-01-01T22:37:34.504Z",
