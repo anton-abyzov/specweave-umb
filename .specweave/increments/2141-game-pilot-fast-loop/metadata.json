@@ -8,5 +8,6 @@
   "updated": "2027-01-01T17:09:25.504Z",
   "lastActivity": "2027-01-01T17:09:25.504Z",
   "title": "AI plays a console game fast through a warm model session and window capture",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature"
 }
