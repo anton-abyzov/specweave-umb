@@ -36,6 +36,10 @@
       "python3 scripts/release/timing.py --self-test"
     ],
     "ownerCommands": {
+      "repositories/anton-abyzov/farstick": [
+        "swift package dump-package > /dev/null",
+        "find Sources Tests -name '*.swift' -print0 | xargs -0 -n 100 xcrun swiftc -frontend -parse"
+      ],
       "repositories/anton-abyzov/specweave": [
         "npm run test:unit:fast"
       ],
