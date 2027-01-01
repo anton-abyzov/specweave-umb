@@ -27,9 +27,22 @@ INSTRUCTIONS = (
     "Your answer arrives about 2 seconds after the frame, so prefer steady holds over precise taps.\n"
     "Sticks: x is -1 left to 1 right, y is 1 up/forward to -1 down/back. left_stick moves, right_stick turns the camera. "
     "Buttons ignore x and y (use 0). In a car r2 is gas and l2 is brake. "
-    "Use only the controls offered. If the frame is a menu, a map, a loading screen or unclear, "
-    "reply with one wait action. scene: at most 8 words."
+    "Use only the controls offered. Each answer replaces the one before it, and answers come about once a second, "
+    "so hold movement for 1000 to 1500. "
+    "If the frame is a menu, a map or a loading screen, reply with one wait action. "
+    "A cinematic or close-up view of your character standing still, with no menu, is the game idling, not a cutscene: "
+    "push left_stick forward to take control again. scene: at most 8 words."
 )
+
+
+def uptime():
+    """Seconds on the clock macOS stamps screen recordings with, so a log lines up with a recording."""
+    try:
+        return time.clock_gettime(time.CLOCK_UPTIME_RAW)
+    except (AttributeError, OSError):
+        return time.perf_counter()
+
+
 LIMIT_WORDS = ("rate limit", "rate_limit", "usage limit", "quota", "too many requests", "429")
 
 
@@ -40,7 +53,7 @@ def is_limit(message):
 
 class Pilot:
     def __init__(self, source, session, actuator, models, goal, allowed, workers=2, stale_s=4.0,
-                 effort="low", tier="fast", log_path=None, clock=time.perf_counter):
+                 effort="low", tier="fast", log_path=None, clock=uptime):
         self.source, self.session, self.actuator = source, session, actuator
         self.models, self.model_i = list(models), 0
         self.instructions = INSTRUCTIONS.format(goal=goal)
@@ -107,7 +120,7 @@ class Pilot:
             reply, first, total = self.session.turn(
                 tid, "Previous plan: %s. Frame:" % self.last_plan, path, self.schema, self.effort, self.tier)
         except TurnError as e:
-            row["outcome"] = "model failed: %s" % str(e)[:200]
+            row["outcome"] = "model failed: %s" % str(e)[:600]
             if is_limit(str(e)):
                 with self._lock:
                     if row["model"] != self.models[self.model_i]:
@@ -178,6 +191,11 @@ class Pilot:
             self.actuator.stop_and_release()   # always let go, whatever stopped the run
             with self._lock:
                 if self._log:
+                    try:   # one row per command, so holds can be checked against a recording
+                        for e in list(self.actuator.events):
+                            self._log.write(json.dumps(e) + "\n")
+                    except (OSError, ValueError):
+                        pass
                     self._log.close()
                     self._log = None
         return self.summary(self.clock() - t0)
@@ -187,6 +205,9 @@ class Pilot:
             rows = list(self.rows)
         applied = sorted(r["t_applied"] for r in rows if "t_applied" in r)
         gaps = [b - a for a, b in zip(applied, applied[1:])]
+        moved = sorted(r["t_applied"] for r in rows if r.get("outcome") == "sent")
+        move_gaps = [b - a for a, b in zip(moved, moved[1:])]
+        events = list(self.actuator.events)
         med = lambda xs: round(statistics.median(xs), 3) if xs else None  # noqa: E731
         outcomes = {}
         for r in rows:
@@ -197,11 +218,16 @@ class Pilot:
             "window": getattr(self.source, "matched", ""),
             "models_used": sorted({r["model"] for r in rows}), "steps": len(rows), "outcomes": outcomes,
             "median_gap_between_decisions_s": med(gaps), "max_gap_s": round(max(gaps), 3) if gaps else None,
+            "median_gap_between_sent_plans_s": med(move_gaps),
+            "max_gap_between_sent_plans_s": round(max(move_gaps), 3) if move_gaps else None,
             "median_capture_ms": med([r["capture_ms"] for r in rows if "capture_ms" in r]),
             "median_first_token_ms": med([r["first_ms"] for r in rows if "first_ms" in r]),
             "median_decide_ms": med([r["decide_ms"] for r in rows if "decide_ms" in r]),
             "median_frame_age_when_sent_s": med([r["age_s"] for r in rows if "t_applied" in r]),
-            "commands_sent": len(self.actuator.sent), "command_errors": self.actuator.errors[:5],
+            "commands_sent": len(self.actuator.sent),
+            "holds_ended_by_newer_plan": sum(1 for e in events if e.get("ended_by") == "newer plan"),
+            "commands_refused": sum(1 for e in events if "error" in e),
+            "command_errors": self.actuator.errors[:5],
         }
 
 
@@ -218,6 +244,8 @@ def main(argv=None):
     ap.add_argument("--stale", type=float, default=4.0, help="drop a decision older than this many seconds")
     ap.add_argument("--allow", default="", help="guarded controls to allow, comma-separated: options,create,ps,touchpad")
     ap.add_argument("--ctl", default=DEFAULT_CTL)
+    ap.add_argument("--overlap", action="store_true",
+                    help="let a new plan overlap the holds of the one before it instead of ending them")
     ap.add_argument("--dry-run", action="store_true", help="print commands, send nothing")
     ap.add_argument("--stop-file", default=os.path.join(tempfile.gettempdir(), "game-pilot.stop"))
     ap.add_argument("--log", default=None, help="JSON Lines file, one row per decision")
@@ -236,7 +264,7 @@ def main(argv=None):
         allowed = planlib.allowed_controls([c for c in a.allow.split(",") if c])
     except ValueError as e:
         ap.error(str(e))
-    actuator = Actuator(a.ctl, a.dry_run)
+    actuator = Actuator(a.ctl, a.dry_run, replace=not a.overlap, clock=uptime)
     if not actuator.available():
         sys.exit("nocouchctl not found at %s. Install NoCouch, or use --dry-run." % a.ctl)
     if os.path.exists(a.stop_file):

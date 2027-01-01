@@ -2,6 +2,7 @@
 import os
 import subprocess
 import threading
+import time
 
 DEFAULT_CTL = "/Applications/NoCouch.app/Contents/Helpers/nocouchctl"
 
@@ -17,8 +18,13 @@ def command(ctl, action):
 class Actuator:
     """Starts a plan's actions together. After stop_and_release() nothing more is ever sent."""
 
-    def __init__(self, ctl=DEFAULT_CTL, dry_run=False, run=None, log=print):
-        self.ctl, self.dry_run, self.log = ctl, dry_run, log
+    def __init__(self, ctl=DEFAULT_CTL, dry_run=False, run=None, log=print, replace=True, clock=time.perf_counter):
+        # replace: a new plan first ends the holds of the plan before it. NoCouch merges overlapping holds per
+        # stick axis by the stronger value (the older one on a tie) and ORs buttons, so an older hold would win
+        # over a newer correction until it ran out, and it refuses more than 4 clients at once.
+        self.ctl, self.dry_run, self.log, self.replace, self.clock = ctl, dry_run, log, replace, clock
+        self.events = []        # one per command: what ran, when, and how it ended
+        self._why = "stop"      # what the latest drain was for, for the events
         self._run = run            # test hook: called with argv instead of starting a process
         self._lock = threading.Lock()
         self._procs, self._threads = set(), set()
@@ -42,9 +48,11 @@ class Actuator:
         with self._lock:
             if cancelled():
                 return
+            event = {"command": argv[1:], "t_start": self.clock()}
             p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
             if gen is not None:
                 self._procs.add(p)
+            self.events.append(event)
         try:
             out, err = p.communicate(timeout=10)
         except subprocess.TimeoutExpired:
@@ -56,8 +64,12 @@ class Actuator:
                 self._procs.discard(p)
         with self._lock:
             ended_by_us = cancelled()
+            event["t_end"], event["rc"] = self.clock(), p.returncode
+            if ended_by_us and p.returncode != 0:
+                event["ended_by"] = "stop" if self.stopped else self._why
         if p.returncode != 0 and not ended_by_us:
-            raise RuntimeError((err or out).strip()[:300] or "exit %d" % p.returncode)
+            event["error"] = (err or out).strip()[:300] or "exit %d" % p.returncode
+            raise RuntimeError(event["error"])
 
     def _one(self, argv, gen):
         try:
@@ -70,7 +82,12 @@ class Actuator:
                 self._threads.discard(threading.current_thread())
 
     def send(self, actions):
-        """Start every action of the plan at once (NoCouch merges overlapping holds)."""
+        """Start every action of the plan at once, after ending the holds of the plan before it."""
+        if self.replace and not self.dry_run and actions:
+            with self._lock:
+                busy = not self.stopped and bool(self._procs or self._threads)
+            if busy:   # the old clients are gone before the new ones connect (NoCouch allows 4)
+                self._drain("newer plan")
         for a in actions:
             argv = command(self.ctl, a)
             with self._lock:
@@ -84,10 +101,11 @@ class Actuator:
                 t.start()   # inside the lock: a stop never sees a thread it cannot join
                 self._threads.add(t)
 
-    def _drain(self):
+    def _drain(self, why="stop"):
         """Cancel actions not started yet and end the ones in flight."""
         with self._lock:
             self._gen += 1
+            self._why = why
             procs, threads = list(self._procs), list(self._threads)
         for p in procs:   # ending the client makes NoCouch drop that client's holds
             try:
@@ -109,7 +127,7 @@ class Actuator:
     def release(self):
         """Let go of everything now (used when the model says wait). Later plans may still be sent."""
         try:
-            self._drain()
+            self._drain("wait")
         finally:
             self._release()
 

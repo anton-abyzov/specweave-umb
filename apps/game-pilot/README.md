@@ -15,7 +15,20 @@ Measured on January 1, 2027 on an M4 Max with recorded GTA 6 frames:
 | Gap between decisions, 3 in flight | about 1.2 s |
 | Gap between decisions, 4 in flight | about 0.7 s |
 
-Each decision still acts on a picture that is about 2.7 s old. That suits walking, slow driving and menus. It does not suit combat or fast driving. The earlier one-command-per-frame setup took about 5 s per decision.
+Measured the same day on the real PS5 (GTA 6, M5 Max, NoCouch, 6 takes of about 55 s, walking at night):
+
+| Step | Time |
+|---|---|
+| Window still on M5 | 0.23 to 0.44 s |
+| One model decision | about 2.2 s |
+| Gap between decisions, 3 in flight | 0.76 to 0.86 s |
+| Gap between decisions, 4 in flight | 0.72 to 0.73 s |
+| Decisions that sent input | 53 of 59 (take 6) |
+| Command to visible motion | 257 ms for a camera flick, about 440 ms to start walking |
+
+A fourth decision in flight gains almost nothing on the real console, because stills are taken one at a time. Keep 3.
+
+Each decision still acts on a picture that is 2.2 to 2.7 s old. That suits walking, slow driving and menus. It does not suit combat or fast driving. The earlier one-command-per-frame setup took about 5 s per decision.
 
 ## Run it
 
@@ -35,8 +48,10 @@ On the Mac that streams the console:
 
    ```
    /usr/bin/python3 -m game_pilot.pilot --source window:NoCouch --seconds 60 \
-     --goal "Walk along the sidewalk and stay away from cars" --log ~/game-pilot.jsonl --report
+     --workers 3 --goal "Walk along the sidewalk, keep away from cars and people" --log ~/game-pilot.jsonl --report
    ```
+
+   The start line should read `game-pilot: watching NoCouch | NoCouch`. Keep the NoCouch window on screen: a minimized or moved window stops the run.
 
 **Stop it:** press Ctrl-C, or from another window run the `touch ...game-pilot.stop` command that the start line prints. Every stop ends the actions in flight and releases all controls.
 
@@ -53,6 +68,7 @@ On the Mac that streams the console:
 | `--width` | 512 | Width of the frame sent to the model |
 | `--stale` | 4.0 | A decision older than this many seconds is dropped (at most 30) |
 | `--allow` | none | Guarded controls to allow: `options,create,ps,touchpad` |
+| `--overlap` | off | Let a new plan's holds overlap the previous plan's. By default a new plan ends the previous plan's holds first |
 | `--dry-run` | off | Print commands, send nothing |
 | `--log` | none | One JSON line per decision with capture, decision and age times |
 
@@ -72,3 +88,7 @@ cd apps/game-pilot
 /usr/bin/python3 -m unittest discover -s tests
 /usr/bin/python3 -m game_pilot.frames --self-test Finder
 ```
+
+## Not tested on the console
+
+Driving, daylight, the usage-limit model fallback, the release on a "wait" answer and the stop on a window change ran only in unit tests and offline replay. One live take lost 8 decisions in a row (23.6 s standing still) to a `403` from the model service; it did not repeat and the cause is not known.

@@ -182,6 +182,64 @@ class ActuatorTests(unittest.TestCase):
         self.assertEqual(calls, [["ctl", "release"]])
 
 
+class ReplaceTests(unittest.TestCase):
+    """A new plan ends the holds of the plan before it, using a stand-in for nocouchctl that just holds."""
+
+    def setUp(self):
+        self.dir = tempfile.mkdtemp(prefix="game-pilot-test-")
+        self.ctl = os.path.join(self.dir, "ctl")
+        with open(self.ctl, "w") as f:
+            f.write("#!/bin/sh\n[ \"$1\" = release ] && exit 0\nexec sleep 5\n")
+        os.chmod(self.ctl, 0o755)
+
+    def _wait(self, cond, seconds=3.0):
+        end = time.time() + seconds
+        while time.time() < end and not cond():
+            time.sleep(0.02)
+        return cond()
+
+    def test_new_plan_ends_the_old_hold(self):
+        a = Actuator(self.ctl)
+        try:
+            a.send([{"control": "left_stick", "x": 0.0, "y": 1.0, "hold_ms": 1500}])
+            self.assertTrue(self._wait(lambda: len(a.events) == 1))
+            a.send([{"control": "left_stick", "x": 1.0, "y": 0.0, "hold_ms": 1500}])
+            self.assertTrue(self._wait(lambda: len(a.events) == 2))
+            self.assertEqual(a.events[0].get("ended_by"), "newer plan")
+            self.assertNotIn("t_end", a.events[1])
+            self.assertEqual(a.errors, [])
+        finally:
+            a.stop_and_release()
+        self.assertEqual(a.events[1].get("ended_by"), "stop")
+
+    def test_late_command_of_a_replaced_plan_never_starts(self):
+        a = Actuator(self.ctl)
+        try:
+            a.send([{"control": "cross", "hold_ms": 1500}])
+            self.assertTrue(self._wait(lambda: len(a.events) == 1))
+            old = a._gen
+            a.send([{"control": "square", "hold_ms": 1500}])         # replaces the plan numbered `old`
+            self.assertTrue(self._wait(lambda: len(a.events) == 2))
+            a._exec(command(self.ctl, {"control": "circle", "hold_ms": 1500}), old)   # a straggler
+            self.assertEqual([e["command"][1] for e in a.events], ["cross", "square"])
+            self.assertEqual(a.events[0].get("ended_by"), "newer plan")
+            self.assertEqual(a.errors, [])
+        finally:
+            a.stop_and_release()
+
+    def test_overlap_keeps_the_old_hold(self):
+        a = Actuator(self.ctl, replace=False)
+        try:
+            a.send([{"control": "cross", "hold_ms": 1500}])
+            self.assertTrue(self._wait(lambda: len(a.events) == 1))
+            a.send([{"control": "circle", "hold_ms": 1500}])
+            self.assertTrue(self._wait(lambda: len(a.events) == 2))
+            self.assertNotIn("t_end", a.events[0])
+        finally:
+            a.stop_and_release()
+        self.assertEqual(a.errors, [])
+
+
 class FakeSource:
     def __init__(self, fail=False):
         self.fail, self.n = fail, 0
