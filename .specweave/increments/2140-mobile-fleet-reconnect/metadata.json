@@ -6,8 +6,8 @@
   "kind": "fix",
   "priority": "P1",
   "created": "2027-01-01T00:31:28.166Z",
-  "updated": "2027-01-01T00:39:31.550Z",
-  "lastActivity": "2027-01-01T00:39:31.550Z",
+  "updated": "2027-01-01T00:41:16.691Z",
+  "lastActivity": "2027-01-01T00:41:16.691Z",
   "title": "Faster mobile reconnects with many machines",
   "project": "specweave-umb",
   "repositories": [
