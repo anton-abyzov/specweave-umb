@@ -1,2 +1,3 @@
 {"t":"*","e":"status","by":"mobile-fleet-f0e4e2e5","at":"2027-01-01T00:32:47.946Z","status":"active","note":"auto-started from planned"}
 {"t":"T-01","e":"claim","by":"mobile-fleet-f0e4e2e5","at":"2027-01-01T00:32:47.948Z","line":"Measure and skip unchanged registry rewrites on both phones"}
+{"t":"T-02","e":"claim","by":"mobile-fleet-f0e4e2e5","at":"2027-01-01T00:32:51.022Z","line":"Protect Android connections from racing online replies"}
