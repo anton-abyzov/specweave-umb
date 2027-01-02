@@ -104,18 +104,91 @@ def correctness():
     print("167 initial tests, marker regression, 2 protocol scenarios and 174 follow-up tests verified.")
 
 
+def confirm_events(samples):
+    index = {}
+    for mark in read(base / "measurements/device-marks.csv"):
+        trial = (mark["side"], mark["mode"], mark["run"])
+        events = index.setdefault(trial, {})
+        require(mark["event"] not in events, "Duplicate event in " + str(trial))
+        events[mark["event"]] = (int(mark["ms"]), int(mark["cpu_ms"]))
+    require(len(index) == len(samples) == len({(r["side"], r["mode"], r["run"]) for r in samples}),
+            "Missing or repeated trial")
+    for row in samples:
+        key = row["side"], row["mode"], row["run"]
+        events = index[key]
+        if row["mode"] == "resume":
+            require(events["all"][0] - events["resume"][0] == int(row["resume_ms"]) >= 0,
+                    "Resume duration mismatch")
+            continue
+        require("provisioned" not in events or row["mode"] == "warmup", "Provisioning in timed launch")
+        require("resume" not in events, "Unexpected resume in cold start")
+        for tag, field in (("first-draw", "first_draw_ms"), ("row-draw", "row_ms"),
+                           ("open", "open_ms"), ("half", "half_ms")):
+            require(events[tag][0] == int(row[field]), "Marker mismatch for " + field)
+        require(events["chat-draw"][0] - events["open"][0] == int(row["chat_ms"]) >= 0, "Chat duration mismatch")
+        if row["mode"] == "silent":
+            require("all" not in events and row["all_ms"] == "", "Silent host counted as current")
+            final, field = "eighteen", "eighteen_ms"
+        else:
+            final, field = "all", "all_ms"
+        require(events[final] == (int(row[field]), int(row["cpu_ms"])), "Catch-up duration or CPU mismatch")
+        require(int(row["pss_kb"]) > 0 and int(row["temp_tenths"]) > 0, "Missing memory or temperature")
+    for side in ("before", "after"):
+        for mode in ("warmup", "resume", "silent"):
+            require(any(k[0] == side and k[1] == mode for k in index), "Missing " + side + " " + mode)
+        for scenario, count in (("regular", 19), ("silent", 18)):
+            peers = [r for r in read(base / "measurements/device-peers.csv")
+                     if r["side"] == side and r["scenario"] == scenario]
+            require(any(r["operation"] == "orchestration.subscribeShell" and int(r["distinct_hosts"]) == count
+                        for r in peers), "Unexpected responding host count")
+    print(f"Checked {len(samples)} trials against raw draw, catch-up and chat events.")
+
+
 def physical():
     path = base / "measurements/device.csv"
     require(path.is_file(), "No physical device results are recorded")
     rows = read(path)
+    confirm_events(rows)
     _, signed = checked_pair()
     require(all(r["side"] in signed and r["signed_sha256"] == signed[r["side"]]["signed_sha256"]
                 for r in rows), "Samples must identify the signed build for their side")
-    require(len({r["model"] for r in rows}) == 1 and all(r["abi"] == "armeabi-v7a" and r["sdk"] == "29" for r in rows), "Device mismatch")
+    require({r["model"] for r in rows} == {"M2006C3LG"} and all(r["abi"] == "armeabi-v7a" and r["sdk"] == "29" for r in rows), "Device mismatch")
+    requests = read(base / "measurements/device-subscriptions.csv")
+    subscriptions = {(r["side"], r["mode"], r["run"]): int(r["distinct_hosts"])
+                     for r in requests if r["operation"] == "orchestration.subscribeShell"}
+    require(all(subscriptions.get((r["side"], "cold", r["run"])) == 19
+                for r in rows if r["mode"] == "cold"), "Incomplete cold-start subscriptions")
+    # Durations have different zero points. This can disprove an impossible ordering,
+    # but it cannot turn host-relative intervals into exact app timestamps.
+    late = {(r["side"], r["run"]): int(r["last_ms"]) for r in requests
+            if r["mode"] == "cold" and r["operation"] == "orchestration.subscribeShell"}
+    arrivals = [r for r in read(base / "measurements/device-arrivals.csv") if r["mode"] == "cold"]
+    cold = [r for r in rows if r["mode"] == "cold"]
+    require(len(arrivals) == len(late) == len(cold) == len({(r["side"], r["run"]) for r in arrivals}) and
+            all(late.get((r["side"], r["run"])) == int(r["last_shell_subscription_ms"]) for r in arrivals),
+            "Missing or inconsistent host arrivals")
+    for sample in cold:
+        key = sample["side"], sample["run"]
+        require(int(sample["all_ms"]) > late[key] + 35, "Catch-up before the marker delay for " + str(key))
+        require((int(sample["open_ms"]) < int(sample["all_ms"])) == (sample["side"] == "before"),
+                "Check whether chat overlapped catch-up for " + str(key))
+    print(f"All {len(cold)} cold starts passed the last-subscription plus 35 ms lower bound.")
+    require(subscriptions.get(("before", "resume", "1")) == 2 and
+            subscriptions.get(("after", "resume", "1")) == 19, "Resume evidence changed")
+    resume = {r["side"]: int(r["resume_ms"]) / 1000 for r in rows if r["mode"] == "resume"}
+    print(f"AC-04 resume miss. Baseline {resume['before']:.3f} s excluded with 2 of 19 subscriptions. "
+          f"Revised {resume['after']:.3f} s, 19 of 19, n=1. No resume speedup claimed.")
+    page = (base / "changes/phone.html").read_text()
+    raw = re.search(r"^const measured=(.+);$", page, re.M)
+    chart = [[[int(x[field]) for x in rows if x["side"] == side and x["mode"] == "cold"]
+              for side in ("before", "after")]
+             for field in ("all_ms", "chat_ms", "row_ms", "first_draw_ms", "half_ms", "cpu_ms")]
+    require(raw and json.loads(raw[1]) == chart, "Phone report does not match measured starts")
+    require(median(chart[0][1]) <= .8 * median(chart[0][0]), "Cold-start target missed")
     for side in ("before", "after"):
         samples = [r for r in rows if r["side"] == side and r["mode"] == "cold"]
         require(len({r["run"] for r in samples}) == len(samples) >= 10, "Need ten distinct cold runs")
-        for metric in ("first_draw_ms", "row_ms", "all_ms", "cpu_ms", "open_ms", "chat_ms"):
+        for metric in ("first_draw_ms", "row_ms", "half_ms", "all_ms", "cpu_ms", "open_ms", "chat_ms"):
             p50, p90 = stats(samples, metric)
             print(f"{side} {metric} median {p50:.1f} ms, p90 {p90:.1f} ms")
         delays = [int(row["open_ms"]) - 20000 for row in samples]
@@ -123,6 +196,9 @@ def physical():
         for mode, metric in (("resume", "resume_ms"), ("silent", "eighteen_ms"), ("silent", "chat_ms")):
             values = [int(r[metric]) for r in rows if r["side"] == side and r["mode"] == mode]
             require(values and min(values) >= 0, "Missing " + mode + " " + metric)
+            if mode == "resume" and side == "before":
+                print("Baseline resume signal excluded from comparisons.")
+                continue
             print(f"{side} {mode} n={len(values)} {metric} median {median(values):.1f} ms")
 
 

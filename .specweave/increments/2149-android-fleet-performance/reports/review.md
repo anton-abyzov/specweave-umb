@@ -26,4 +26,10 @@ On January 2, 2027, the [PR head](https://github.com/anton-abyzov/persi/commit/2
 
 [Android](https://github.com/anton-abyzov/persi/actions/runs/53260473697) ran [unit tests, lint, a debug APK build and an unsigned release bundle build](https://github.com/anton-abyzov/persi/actions/runs/53260473697/job/164938101900). The smoke tests ran and passed on [API 34](https://github.com/anton-abyzov/persi/actions/runs/53260473697/job/164938101753) and [API 35](https://github.com/anton-abyzov/persi/actions/runs/53260473697/job/164938101564) emulators. The signed release job was skipped.
 
-The [physical Android 10 benchmark](android.md) remains open under AC-04. The first review covered the previous commit. Final review follows verification of the revised increment.
+The [full checks run](https://github.com/anton-abyzov/persi/actions/runs/53266101155) was dispatched on the revised head to include the web and server jobs skipped by the Android-only path filter. The first review covered the previous commit. Final review follows verification of the revised increment.
+
+## AC-04 phone evidence and resume miss
+
+The [physical Android 10 benchmark](android.md) completed 10 cold starts per build, with [#2281](https://github.com/anton-abyzov/persi/pull/2281) at `b4ee5e51a5` in both builds. The revised build reached all 19 current in a median 4.274 s, down from 43.841 s, ahead of the 20% target. The 20 launches had 19 distinct subscriptions each. The timing check rejects any all-current event earlier than the host’s minimum marker delay allows. Chat at 20 seconds waited behind catch-up only on the baseline. The separate JVM projection test omitted #2281.
+
+The baseline reported a premature return at 27.787 s. Only 2 of 19 hosts resubscribed before that observation ended. Its valid resume time is missing, and the exact cause is unconfirmed. The revised build renewed 19 of 19 and reported 6.056 s in one run. That result cannot establish a comparative speedup. Both builds completed the silent-host trial with 18 current and a usable chat. The signed-in production app was left alone and the phone was released.
