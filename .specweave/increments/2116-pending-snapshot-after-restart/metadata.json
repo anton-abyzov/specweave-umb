@@ -1,12 +1,15 @@
 {
   "id": "2116-pending-snapshot-after-restart",
   "uuid": "1220c2fe-bd0c-48cb-9336-2c03ee76f44d",
-  "status": "planned",
+  "status": "active",
   "type": "bug",
   "priority": "P3",
   "created": "2026-12-29T21:35:06.644Z",
-  "updated": "2026-12-29T21:35:06.644Z",
-  "lastActivity": "2026-12-29T21:35:06.644Z",
+  "updated": "2026-12-29T23:18:09.724Z",
+  "lastActivity": "2026-12-29T23:18:09.724Z",
   "title": "Snapshots waiting when Persi closes attach on the next launch",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

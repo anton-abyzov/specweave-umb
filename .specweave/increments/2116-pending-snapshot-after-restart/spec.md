@@ -24,13 +24,13 @@ Out: capture quality, the shortcut, preview annotations.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A capture that was waiting when Persi closed is offered on the next launch and attached once. It is not sent into an unrelated conversation without the person seeing it.
-- [ ] AC-02: A capture whose window closed while Persi keeps running can be recovered in the same way. Until then no other window can read or remove it.
-- [ ] AC-03: A test keeps the capture's two files when the window that asked closes, and a restart test starts with files on disk and an empty window list.
-- [ ] AC-04: Waiting captures that are not recovered are removed after a stated time, image and text together. The user guide states the behaviour and the time.
-- [ ] AC-05: With animations off, the window that asked for the capture comes forward, and no other window is revealed or created while it is open.
-- [ ] AC-06: A capture taken with no app window open belongs to the window created for it from the first event on. A failed capture leaves no owner entry behind.
-- [ ] AC-07: Visiting a chat outside any project clears the remembered pane, so the next capture on the project page goes to the thread shown there. A test fails on the code of December 29, 2026.
+- [x] AC-01: A capture that was waiting when Persi closed is offered on the next launch and attached once. It is not sent into an unrelated conversation without the person seeing it.
+- [x] AC-02: A capture whose window closed while Persi keeps running can be recovered in the same way. Until then no other window can read or remove it.
+- [x] AC-03: A test keeps the capture's two files when the window that asked closes, and a restart test starts with files on disk and an empty window list.
+- [x] AC-04: Waiting captures that are not recovered are removed after a stated time, image and text together. The user guide states the behaviour and the time.
+- [x] AC-05: With animations off, the window that asked for the capture comes forward, and no other window is revealed or created while it is open.
+- [x] AC-06: A capture taken with no app window open belongs to the window created for it from the first event on. A failed capture leaves no owner entry behind.
+- [x] AC-07: Visiting a chat outside any project clears the remembered pane, so the next capture on the project page goes to the thread shown there. A test fails on the code of December 29, 2026.
 
 ## Approach
 
@@ -46,6 +46,7 @@ When the main window lists waiting captures, include those with no known window 
 
 - D-01 A recovered capture is offered, not attached silently.
 - D-02 Waiting captures are removed after 7 days.
+- D-03 A capture is offered once before it is deleted. After 7 days, one that a window can list goes only if its offer has been on screen in front of the person, in any run. That is noted on disk beside the capture, so it survives a restart or a crash. Choosing Attach clears the note. Leftovers no window can list still go by age alone.
 
 ### Open
 
@@ -55,7 +56,7 @@ When the main window lists waiting captures, include those with no known window 
 
 ### T-01 Recover and expire waiting captures
 
-- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/snapShot.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/snapShot.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/DesktopSnapShot.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/DesktopSnapShot.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/desktop/SnapShotCoordinator.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/desktop/SnapShotCoordinator.test.ts, repositories/anton-abyzov/specwithcode/docs/user/snap-shot.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/ipc/methods/snapShot.test.ts apps/desktop/src/window/DesktopWindow.test.ts apps/desktop/src/snapShot/DesktopSnapShot.test.ts apps/web/src/components/desktop/SnapShotCoordinator.test.ts
+- AC: AC-01, AC-02, AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/snapShot.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/methods/snapShot.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/window/DesktopWindow.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/DesktopSnapShot.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/DesktopSnapShot.test.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/desktop/SnapShotCoordinator.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/desktop/SnapShotCoordinator.test.ts, repositories/anton-abyzov/specwithcode/docs/user/snap-shot.md, repositories/anton-abyzov/specwithcode/packages/contracts/src/ipc.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/channels.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/preload.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/ipc/DesktopIpcHandlers.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/desktop/src/ipc/methods/snapShot.test.ts apps/desktop/src/window/DesktopWindow.test.ts apps/desktop/src/snapShot/DesktopSnapShot.test.ts apps/web/src/components/desktop/SnapShotCoordinator.test.ts
 
 ### T-02 Reveal the right window and forget a stale pane choice
 
