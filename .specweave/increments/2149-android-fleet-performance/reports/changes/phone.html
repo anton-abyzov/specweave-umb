@@ -162,7 +162,7 @@ footer{border-top:1px solid var(--r-border);padding-top:13px;margin-top:6px;font
 </details>
 <aside>After 45 seconds in the background, the revised build caught up in 6.06 s. The baseline reported success prematurely. Only 2 of 19 subscriptions had restarted when that trial ended, so there is no valid baseline resume time. With the last machine silent, the other 18 caught up in 4.22 s and the first chat message appeared in 0.91 s. Each of these checks ran once per build.</aside>
 <h2>Why the phone spends less time waiting</h2>
-<p>Android batches passive updates within 50 ms. When one computer reconnects, the app reuses the other machines’ rows unless their contents depend on that computer.</p>
+<p>Android starts a 50 ms timer on the first passive update and groups subsequent updates under that deadline. When one computer reconnects, the app reuses the other machines’ rows unless their contents depend on that computer.</p>
 <details><summary>Isolating the cost of rebuilding lists on the JVM</summary>
 <div class="toolbar"><div id="gain" aria-live="polite"></div><fieldset aria-label="Benchmark round"><button id="latest" aria-pressed="true">After review</button><button id="initial" aria-pressed="false">First run</button></fieldset></div>
 <figure aria-label="Median JVM CPU time to process 19 successive list updates">
@@ -176,9 +176,9 @@ footer{border-top:1px solid var(--r-border);padding-top:13px;margin-top:6px;font
 </details>
 </details>
 <h2>What the checks established</h2>
-<p>All 174 focused tests passed after the clock fix. In a separate local network test, 18 machines delivered 1,800 rows and a 300-row chat opened while the last machine stayed silent.</p>
+<p>All 174 focused tests and 55 CI checks passed. <a href="https://github.com/anton-abyzov/persi/commit/ee405d199e657813a122513bc6293eefaefb5074">The change merged into main</a>. The signed app on the phone stayed unchanged. In a separate local network test, 18 machines delivered 1,800 rows and a 300-row chat opened while the last machine stayed silent.</p>
 <details><summary>Review, limitations and next measurements</summary>
-<p class="small">The first review found two gaps in test coverage and a clock edge case. Moving the clock back across a snooze deadline reproduced the error. The PR now invalidates future rows, checks hidden handoffs and verifies that a new socket must earn its own catch-up time. That revision still needs its own review.</p>
+<p class="small">The first review found two gaps in test coverage and a clock edge case. Moving the clock back across a snooze deadline reproduced the error. The PR now invalidates future rows, checks hidden handoffs and verifies that a new socket must earn its own catch-up time. The second review cleared the revised commit. One existing issue remains. A hidden machine can retain its last snapshot and cause an extra refresh.</p>
 <p class="small">Both 32-bit ARM builds use a separate package and the same local test certificate. The phone ran Android 10 with a 32-bit application runtime. Synthetic peers cannot verify the live relay or a signed-in account.</p>
 </details>
 <h2>Explore the T3 Code changes</h2>
