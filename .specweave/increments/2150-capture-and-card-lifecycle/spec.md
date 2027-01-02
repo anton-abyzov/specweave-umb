@@ -46,3 +46,9 @@ Use the shared agent recording instructions and a bounded helper with injected c
 
 ### T-04 Keep late submission guards separate from Stop
 - AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/EventSink.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.questionAnswers.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/Orchestrator.questionAnswers.test.ts
+
+### T-05 Recognize a bold closing resolution without relaxing approval checks
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/settledChatQuestion.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.questionAnswers.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/Orchestrator.questionAnswers.test.ts
+
+### T-06 Reject malformed shot lists before capture and preserve cleanup
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/scripts/computer-use/capture-shots.mjs, repositories/anton-abyzov/specwithcode/scripts/computer-use/capture-shots.test.mjs | Test: cd repositories/anton-abyzov/specwithcode/scripts && node ../node_modules/vite-plus/bin/vp test run --config ../vite.config.ts --dir . computer-use/capture-shots.test.mjs
