@@ -29,7 +29,7 @@ Out: making such grants renew by themselves (increment 2121 D-04 is an owner dec
 - [ ] AC-04: For one minute after a successful extension, opening the popover says it was extended just now and offers no second send, so the server's rate-limit error is not reachable by a repeat press from this window. A rate-limit refusal from another cause reads as "changed less than a minute ago", not as a failure to extend.
 - [ ] AC-05: A refused or failed extension shows its reason in the popover with a retry button, and on the line after the popover closes. A window that closed the popover or left Settings still gets an error toast.
 - [ ] AC-06: The note under the line no longer says the machine "cannot renew it by itself"; it says the access ends on the date and does not renew by itself. All 8 languages carry every new or changed phrase.
-- [ ] AC-07: The server finishes a started mint and stores the grant even when the requesting client gives up; it answers as soon as the grant is stored, and revoking the replaced session no longer delays the answer. The web client waits long enough for a slow mint (65 s).
+- [ ] AC-07: The server finishes a started change and stores the grant even when the requesting client gives up. The web client waits 90 s, longer than the server's worst case for a slow machine, so it does not report a failure that then goes through.
 - [ ] AC-08: The server's allow records a span and an INFO line with the machine id, the outcome (minted, refused with reason, rate limited), the previous and new end and whether it renews.
 - [ ] AC-09: The headless Machines fixture answers an allow as the server does (a fixed term from now), can hold and refuse an answer, and its verifier presses Extend and checks the popover, the progress, the result and a refusal, with screenshots in this increment's `reports/`.
 - [ ] AC-10: `docs/user/add-a-machine.md` says what Extend does in the same terms as the popover.
@@ -43,13 +43,13 @@ All app paths are under `repositories/anton-abyzov/specwithcode/`.
 3. `StudioFleetConnections.tsx` `changeWorkers`: return the outcome (old and new grant, or the failure text) to the caller, word the success toast through the new logic, raise an error toast when the line is not mounted, and remember the last success per work key for the cooldown (in `machineAction.ts`, beside the lease, so the notice and the card share it).
 4. `machineAccessCopy.ts` `workAccessResult`: extension wording with previous end. `MachineAccessNotice.tsx` passes the old grant so its Extend gets the same toast.
 5. `machineDirections.logic.ts`: reword the note. Move the phrase in all 8 catalogs under `apps/web/src/i18n/phrases/machineAccess/` and add the new ones.
-6. `apps/web/src/studio/fleetRequest.ts`: allow timeout 65 s.
-7. `apps/server/src/fleet/FleetWorkerGrants.ts`: mint and store uninterruptible; revoke of the replaced session forked into the service scope after the grant is stored; `Effect.withSpan("FleetWorkerGrants.allow")` with attributes, and the INFO line extended. `studioFleetHttp.ts` unchanged apart from request annotation.
+6. `apps/web/src/studio/fleetRequest.ts`: allow timeout 90 s.
+7. `apps/server/src/fleet/FleetWorkerGrants.ts`: the locked mint, store and cleanup run uninterruptible; `Effect.withSpan("FleetWorkerGrants.allow")` with outcome attributes, and an INFO line with both ends.
 8. Fixture `apps/web/tests/machines-card/` (`mocks.tsx`, `verify.mjs`): a 30-day answer, a held answer and a thrown refusal; an Extend press scene.
 
-Rejected: sending on the first press and explaining only in an (i) popover, because the owner asked to know what is extended before it happens and a hover-only explanation may not be the only place it lives. Rejected: hiding Extend while more than 23 days remain, because the client does not know the term the other machine gives. Rejected: a new contract field for the previous end, because the client already holds it at press time.
+Rejected: sending on the first press and explaining only in an (i) popover, because the owner asked to know what is extended before it happens and a hover-only explanation may not be the only place it lives. Rejected: hiding Extend while more than 23 days remain, because the client does not know the term the other machine gives. Rejected: forking the revoke of the replaced session off the answer path, because a later mint could then race the sweep and 8 existing tests rely on the session being gone when allow returns; the client waits longer instead. Rejected: a new contract field for the previous end, because the client already holds it at press time.
 
-Risks: tests that expect the old session to be revoked before `allow` returns must now wait for the forked cleanup. The popover adds one press to every extension.
+Risks: the popover adds one press to every extension.
 
 ## Decisions
 
@@ -58,7 +58,7 @@ Risks: tests that expect the old session to be revoked before `allow` returns mu
 ### Defaulted (change any before sw-do)
 - D-01 Extend opens an explanation with one confirm button, rather than sending at once → popover with confirm.
 - D-02 Grants stay non-renewing (2121 D-04 stands); this increment only explains it → out of scope, listed as a follow-up.
-- D-03 Client allow timeout 30 s → 65 s, matching the server's worst case for the mint itself.
+- D-03 Client allow timeout 30 s → 90 s, above the server's worst case (about 80 s).
 - D-04 Repeat sends blocked in the window for 60 s after a success, matching the server's limit.
 - D-05 Public repository: tests and fixtures use the fixture's invented machines only.
 ### Open
