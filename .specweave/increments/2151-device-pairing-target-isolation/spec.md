@@ -53,3 +53,6 @@ Build on 1327 device trust, 1422 join limits, 1447 Later, 1517 deliberate truste
 
 ### T-05 Recover refusals across focus loss, lost replies and view replacement
 - AC: AC-01, AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceHosts.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceViews.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceHosts.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/approvalPresentation.ts, .specweave/increments/2151-device-pairing-target-isolation/reports/review-response.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run ConnectDeviceHosts.test.tsx ConnectDeviceViews.test.tsx
+
+### T-06 Reconcile concurrent release notes and verify the updated PR
+- AC: AC-01, AC-02, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/CHANGELOG.md, .specweave/increments/2151-device-pairing-target-isolation/reports | Test: Compare all product and test blobs with the independently reviewed commit, check both changelog entries and rerun the synthetic fixture on the updated head. Preserve the original full suite's commit and report its result separately. Verify fresh review and CI before final action review.

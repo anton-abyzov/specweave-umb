@@ -1,10 +1,10 @@
-444dc80b60e4bd426e9f6c44bcba3827f206cab2
-keeps remote requests quiet across every election but announces completed approvals once 15ms
-rejects a remote primary, an unmanaged tunnel and a different local backend 43ms
-keeps a pending answer visible through Later and Escape and refreshes sibling Settings on retry 29ms
-reports a refusal after losing focus and remounting without bringing the input back 47ms
-reports a lost local answer even when refreshing the list also fails 23ms
-reports a lost remote answer even when refreshing the list also fails 8ms
-drops an obsolete prompt immediately on owner change and rechecks before restoring 16ms
+4b51d649e1b05fd2cd5157804ee81d7763d36914
+keeps remote requests quiet across every election but announces completed approvals once 21ms
+rejects a remote primary, an unmanaged tunnel and a different local backend 83ms
+keeps a pending answer visible through Later and Escape and refreshes sibling Settings on retry 50ms
+reports a refusal after losing focus and remounting without bringing the input back 71ms
+reports a lost local answer even when refreshing the list also fails 41ms
+reports a lost remote answer even when refreshing the list also fails 16ms
+drops an obsolete prompt immediately on owner change and rechecks before restoring 28ms
  Test Files  1 passed (1)
       Tests  7 passed | 20 skipped (27)

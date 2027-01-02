@@ -1,0 +1,29 @@
+{
+  "scope": "In-progress observation only. Counts are web reporter markers, not a final suite result.",
+  "samples": [
+    {
+      "localTime": "January 02, 2027 02:27:49 EST",
+      "head": "444dc80b60e4bd426e9f6c44bcba3827f206cab2",
+      "stage": "web",
+      "bytesRead": 9687061,
+      "passMarkers": 1594,
+      "pairingTestsPassed": {
+        "ConnectDeviceHosts.test.tsx": 27,
+        "ConnectDeviceViews.test.tsx": 20
+      }
+    },
+    {
+      "localTime": "January 02, 2027 02:27:53 EST",
+      "head": "444dc80b60e4bd426e9f6c44bcba3827f206cab2",
+      "stage": "web",
+      "bytesRead": 9688528,
+      "passMarkers": 1604,
+      "pairingTestsPassed": {
+        "ConnectDeviceHosts.test.tsx": 27,
+        "ConnectDeviceViews.test.tsx": 20
+      }
+    }
+  ],
+  "contrastExit": 0,
+  "webFinished": false
+}

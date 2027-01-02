@@ -17,7 +17,7 @@ const { build } = await import(req.resolve("vite"));
 const { default: react } = await import(req.resolve("@vitejs/plugin-react"));
 const { default: tailwind } = await import(req.resolve("@tailwindcss/vite"));
 const { chromium } = createRequire(resolve(repo, "apps/server/package.json"))("playwright-core");
-const base = "02e6cbebe9b47d42d3bd998b0fdddef5dfb3278c";
+const base = "949feffa9afceb0dcc127c2a2a8d146030ad915d";
 const git = (...args) => execFileSync("git", ["-C",repo,...args], { encoding:"utf8" }).trim();
 const current = git("rev-parse","HEAD");
 const files = ["ConnectDeviceHosts.tsx","ConnectDeviceViews.tsx","approvalPresentation.ts"]

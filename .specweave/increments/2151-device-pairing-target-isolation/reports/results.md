@@ -6,9 +6,13 @@
 
 In the baseline, the remote request was already addressed to the correct server. The desktop elected to show general alerts also polled eligible remote hosts and presented their waiting lists as pop-ups. Choosing Later wrote a deferral to that remote host. A second competing click could hide a refusal, and different views could briefly offer the same pending request. A device still had to wait for a valid answer and its next authenticated connection.
 
-[Current product commit](https://github.com/anton-abyzov/persi/commit/444dc80b60e4bd426e9f6c44bcba3827f206cab2) limits pop-ups to a focused managed desktop for its local primary. Completed notices remain available on remote primaries, including browsers. Each host still checks identity and consent. Settings exposes deliberate remote review to permitted clients. An answer blocks competing actions until the list refreshes. When a form vanishes before its reply, a notice names the machine and preserves the error without the entered value.
+[Current product commit](https://github.com/anton-abyzov/persi/commit/4b51d649e1b05fd2cd5157804ee81d7763d36914) limits pop-ups to a focused managed desktop for its local primary. Completed notices remain available on remote primaries, including browsers. Each host still checks identity and consent. Settings exposes deliberate remote review to permitted clients. An answer blocks competing actions until the list refreshes. When a form vanishes before its reply, a notice names the machine and preserves the error without the entered value.
 
 **The requester asked for final action review before merge or deployment.** [Product #2294](https://github.com/anton-abyzov/persi/pull/2294) and [evidence #614](https://github.com/anton-abyzov/specweave-umb/pull/614) remain open with auto-merge off. The pause applies to both. The coordinator-facing handoff carries the instruction because Persi declined direct forwarding.
+
+## Release-note conflict
+
+The new head `4b51d649e1b05fd2cd5157804ee81d7763d36914` includes the upstream video and keyboard entries from [PR #2289](https://github.com/anton-abyzov/persi/pull/2289). The approval note follows them. The [Git object comparison](evidence/rebase.json) verifies all nine other files and modes are identical to the previous reviewed patch. The only difference in the changelog against current main is the same original approval note, once.
 
 ## Independent review
 
@@ -22,7 +26,7 @@ Gemini 4 Neon High on Copilot reviewed product head `444dc80b60e4bd426e9f6c44bcb
 | Losing both the write reply and list refresh hid the result | The user is told to check the result before retrying. No automatic resubmission occurs. |
 | A change of window owner took a poll to take effect | The previous window clears immediately. The new owner reads a fresh list. |
 
-The requested subsequent Antigravity review did not run. Persi returned `invalid_request` with the following explanation. The local prefix is redacted.
+A new Antigravity review was requested for the rebased commit. The earlier Antigravity request on the already approved pre-rebase head did not run. Persi returned `invalid_request` with the following explanation. The local prefix is redacted.
 
 > Another model family already approved the current commits. Use the recorded review at [worktree]/.specweave/increments/2151-device-pairing-target-isolation/reports/reviews/review-gemini-4-neon-2.md and verify the remaining checks before closing.
 
@@ -30,11 +34,13 @@ The requested subsequent Antigravity review did not run. Persi returned `invalid
 
 ## Check results
 
-[Hosted CI](evidence/hosted.json) reported 34 passes, 15 skips and zero failures at the reviewed commit. The aggregate gate, typecheck, all 3 package jobs, 8 web jobs, 12 server jobs and 2 emulator smoke tests passed. [SpecWeave verification](verify.md) accepted all five criteria from the task ledger with zero waivers. Its [machine-readable record](verify.json) includes three local umbrella commands, covering 76 tests, and two product commands satisfied by CI on that exact commit.
+**Rebased head.** 239 focused tests, seven named regression checks drawn from those tests and eight headless scenarios passed on `4b51d649e1b05fd2cd5157804ee81d7763d36914`. Fresh CI and review are pending.
+
+**Previous head.** [Hosted CI](evidence/prior-hosted.json) reported 34 passes, 15 skips and zero failures at `444dc80b60e4bd426e9f6c44bcba3827f206cab2`. The aggregate gate, typecheck, all 3 package jobs, 8 web jobs, 12 server jobs and 2 emulator smoke tests passed. [SpecWeave verification](evidence/prior-verify.md) accepted all five criteria from the task ledger with zero waivers. Its [machine-readable record](evidence/prior-verify.json) includes three local umbrella commands, covering 76 tests, and two product commands satisfied by CI on that exact commit.
 
 ## Remaining gates
 
-The separate local builds and full suites are queued in the shared checks copy. The CI result does not count as an additional local run. Keep the increment open for final action review before merging or deploying either PR. No release or real-device acceptance has been claimed.
+The [separate local run](local-checks.md) remains pinned to the previous commit. Two checks outside the pairing changes failed. No local result is transferred to the rebased head. Keep the increment open for final action review before merging or deploying either PR. No release or real-device acceptance has been claimed.
 
 ## Reproduction
 
@@ -56,17 +62,18 @@ Use the umbrella branch for 2151 and its matching nested PR checkout on Node 22.
 pnpm --dir repositories/anton-abyzov/specwithcode install --frozen-lockfile --offline
 bash .specweave/increments/2151-device-pairing-target-isolation/reports/fixture/check.sh
 bash .specweave/increments/2151-device-pairing-target-isolation/reports/fixture/review-tests.sh
+python3 .specweave/increments/2151-device-pairing-target-isolation/reports/fixture/compare.py
 ```
 
 [Commands](fixture/check.sh) · [Focused output](evidence/focused.txt) · [Runner](fixture/verify.mjs) · [Inputs](fixture/services.ts) · [Scene](fixture/scene.tsx) · [Test frame](fixture/index.html) · [Before observations](evidence/before.json) · [After observations](evidence/after.json)
 
-The runner loads the three production presentation modules with `git show` from baseline `02e6cbebe9b47d42d3bd998b0fdddef5dfb3278c` and the clean app head. It uses the same fixture, styling and simulated replies for both. No checkout changes are needed. All eight scenario runs assert machine, prompt visibility and decision effects where applicable. The baseline intentionally asserts the old failure.
+The runner loads the three production presentation modules with `git show` from baseline `949feffa9afceb0dcc127c2a2a8d146030ad915d` and the clean app head. It uses the same fixture, styling and simulated replies for both. No checkout changes are needed. All eight scenario runs assert machine, prompt visibility and decision effects where applicable. The baseline intentionally asserts the old failure.
 
 [Seven review cases](evidence/review-tests.txt) are a named subset of the 159 web tests, rerun with this [filter](fixture/review-tests.sh). The other 20 tests in that file are excluded only from the filtered run. The browser-primary case asserts delivery of a completed approval notification while the automatic prompt stays closed. The separate remote-host case checks that repeated reads announce the completion once.
 
 ## Full verification
 
-From the umbrella worktree use a new private output directory. The script queues the shared verification copy with the installed Persi CLI. Then it enters the copy and runs the builds and suites together under `persi checks run --expect-ref`. If the checkout changes while waiting, the command refuses to test a different head. The [full script](fixture/full.sh) includes the web and server builds, workspace gate and six server shards. Raw runner logs stay out of the report.
+The full script deliberately retains the original commit `444dc80b60e4bd426e9f6c44bcba3827f206cab2`. From the umbrella worktree use a new private output directory. The script queues the shared verification copy with the installed Persi CLI. Then it enters the copy and runs the builds and suites together under `persi checks run --expect-ref`. If the checkout changes while waiting, the command refuses to test a different head. The [full script](fixture/full.sh) includes the web and server builds, workspace gate and six server shards. Raw runner logs stay out of the report.
 
 ```sh
 out=$(mktemp -d)
@@ -80,7 +87,7 @@ python3 scripts/release/timing.py --self-test
 The following commands reproduce the hosted check lookup and the SpecWeave record. Run verification after the required checks on the product commit are green and its worktree is clean. Both owner commands should use `ci-proof` in the resulting JSON.
 
 ```sh
-gh api 'repos/anton-abyzov/persi/commits/444dc80b60e4bd426e9f6c44bcba3827f206cab2/check-runs?per_page=100' --jq '.check_runs | map({name,conclusion,html_url})'
+gh api 'repos/anton-abyzov/persi/commits/4b51d649e1b05fd2cd5157804ee81d7763d36914/check-runs?per_page=100' --jq '.check_runs | map({name,conclusion,html_url})'
 specweave verify 2151 --json
 ```
 
