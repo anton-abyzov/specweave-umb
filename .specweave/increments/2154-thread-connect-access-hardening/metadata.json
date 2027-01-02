@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-08T17:23:42.494Z",
-  "updated": "2027-01-02T07:49:40.079Z",
-  "lastActivity": "2027-01-02T07:49:40.079Z",
+  "updated": "2027-01-02T07:58:41.766Z",
+  "lastActivity": "2027-01-02T07:58:41.766Z",
   "title": "Harden thread credentials and Connect access",
   "project": "specweave-umb",
   "repositories": [
