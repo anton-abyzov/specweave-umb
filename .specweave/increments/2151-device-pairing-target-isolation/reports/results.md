@@ -28,9 +28,13 @@ The requested subsequent Antigravity review did not run. Persi returned `invalid
 
 **Evidence privacy.** An automated reviewer record included a reviewer account label. It entered one commit in the public evidence repository before I caught it. I removed the label, corrected the quoted test names and line references, and replaced that commit on the evidence branch using a guarded force-push. Both current report copies are redacted. The superseded revision remains addressable by hash. No real pairing code, credential or device identifier was present in that published report.
 
+## Check results
+
+[Hosted CI](evidence/hosted.json) reported 34 passes, 15 skips and zero failures at the reviewed commit. The aggregate gate, typecheck, all 3 package jobs, 8 web jobs, 12 server jobs and 2 emulator smoke tests passed. [SpecWeave verification](verify.md) accepted all five criteria from the task ledger with zero waivers. Its [machine-readable record](verify.json) includes three local umbrella commands, covering 76 tests, and two product commands satisfied by CI on that exact commit.
+
 ## Remaining gates
 
-The product review above covers the exact commit. Hosted checks and the full local verification run are still pending. Keep the increment open through verification and final action review. No release or real-device acceptance has been claimed.
+The separate local builds and full suites are queued in the shared checks copy. The CI result does not count as an additional local run. Keep the increment open for final action review before merging or deploying either PR. No release or real-device acceptance has been claimed.
 
 ## Reproduction
 
@@ -71,6 +75,13 @@ bash "$report/fixture/full.sh" "$out" "$PWD/repositories/anton-abyzov/specwithco
 python3 scripts/fleet-project-sync.py --self-test
 python3 -m unittest discover -s tests -p test_handoff_evidence.py
 python3 scripts/release/timing.py --self-test
+```
+
+The following commands reproduce the hosted check lookup and the SpecWeave record. Run verification after the required checks on the product commit are green and its worktree is clean. Both owner commands should use `ci-proof` in the resulting JSON.
+
+```sh
+gh api 'repos/anton-abyzov/persi/commits/444dc80b60e4bd426e9f6c44bcba3827f206cab2/check-runs?per_page=100' --jq '.check_runs | map({name,conclusion,html_url})'
+specweave verify 2151 --json
 ```
 
 ## Limits and optional QA
