@@ -53,6 +53,7 @@ Risks: an address made for an attached file must live as long as the editor; an 
 - D-07 Escape while the keyboard is in the editor → stays the editor's, as 2106 decided, so a stray press while typing never leaves it.
 - D-08 Phone width → the header button is an icon, named "Edit video" for screen readers, so it adds no row to the header.
 - D-09 Side panel open when a large view opens → the thread beside the view no longer mounts its own hidden copy of the panel. That copy took the keyboard, so the first Escape closed the panel and not the view. The fault is older than this work. It is fixed here because editing a restored draft in the side panel and then opening the sent message leads straight to it.
+- D-10 Criteria joined at closing → the reviews name AC-09. Its text is now the end of AC-08, because an increment closes with at most eight criteria.
 
 ### Open
 
