@@ -28,11 +28,9 @@ Out: making such grants renew by themselves (increment 2121 D-04 is an owner dec
 - [ ] AC-03: On success the popover and a toast say the access was extended, with the new end date and time and the previous one. When the new end is on the same calendar day as the old one the text still shows a difference (time of day). The toast no longer repeats the row's sentence as its title.
 - [ ] AC-04: For one minute after a successful extension, opening the popover says it was extended just now and offers no second send, so the server's rate-limit error is not reachable by a repeat press from this window. A rate-limit refusal from another cause reads as "changed less than a minute ago", not as a failure to extend.
 - [ ] AC-05: A refused or failed extension shows its reason in the popover with a retry button, and on the line after the popover closes. A window that closed the popover or left Settings still gets an error toast.
-- [ ] AC-06: The note under the line no longer says the machine "cannot renew it by itself"; it says the access ends on the date and does not renew by itself. All 8 languages carry every new or changed phrase.
-- [ ] AC-07: The server finishes a started change and stores the grant even when the requesting client gives up. The web client waits 90 s, longer than the server's worst case for a slow machine, so it does not report a failure that then goes through.
-- [ ] AC-08: The server's allow records a span and an INFO line with the machine id, the outcome (minted, refused with reason, rate limited), the previous and new end and whether it renews.
-- [ ] AC-09: The headless Machines fixture answers an allow as the server does (a fixed term from now), can hold and refuse an answer, and its verifier presses Extend and checks the popover, the progress, the result and a refusal, with screenshots in this increment's `reports/`.
-- [ ] AC-10: `docs/user/add-a-machine.md` says what Extend does in the same terms as the popover.
+- [ ] AC-06: The note under the line no longer says the machine "cannot renew it by itself"; it says the access ends on the date and does not renew by itself. All 8 languages carry every new or changed phrase. `docs/user/add-a-machine.md` says what Extend does in the same terms as the popover.
+- [ ] AC-07: The server finishes a started change and stores the grant even when the requesting client gives up. The web client waits 90 s, longer than the server's worst case for a slow machine, so it does not report a failure that then goes through. The server's allow records a span and an INFO line with the machine id, the outcome (minted, refused with reason, rate limited), the previous and new end and whether it renews.
+- [ ] AC-08: The headless Machines fixture answers an allow as the server does (a fixed term from now), can hold and refuse an answer, and its verifier presses Extend and checks the popover, the progress, the result and a refusal, with screenshots in this increment's `reports/`.
 
 ## Approach
 
@@ -73,13 +71,13 @@ Risks: the popover adds one press to every extension.
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/ExtendAccessPopover.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineCardDirections.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachineRow.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/fleetMachineParts.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StudioFleetConnections.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/StudioFleetConnections.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/settings/MachinesSettings.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/MachineAccessNotice.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/studio/fleetRequest.ts | Test: node node_modules/vite-plus/bin/vp test run MachinesSettings.test.tsx StudioFleetConnections.test.tsx MachineAccessNotice
 
 ### T-03 Server allow finishes, answers early and records its outcome
-- AC: AC-07, AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/FleetWorkerGrants.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/FleetWorkerGrants.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/studioFleetHttp.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/fleet/FleetWorkerGrants.test.ts
+- AC: AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/fleet/FleetWorkerGrants.ts, repositories/anton-abyzov/specwithcode/apps/server/src/fleet/FleetWorkerGrants.test.ts, repositories/anton-abyzov/specwithcode/apps/server/src/studioFleetHttp.ts | Test: node node_modules/vite-plus/bin/vp test run apps/server/src/fleet/FleetWorkerGrants.test.ts
 
 ### T-04 Phrases in 8 languages
 - AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/machineAccess/, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases/ | Test: node node_modules/vite-plus/bin/vp test run apps/web/src/i18n
 
 ### T-05 Fixture scene and headless evidence
-- AC: AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/machines-card/, .specweave/increments/2156-machine-access-extend-feedback/reports/ | Test: node node_modules/vite-plus/bin/vp build --config apps/web/tests/machines-card/vite.config.ts && node apps/web/tests/machines-card/verify.mjs <evidence dir>
+- AC: AC-08 | Files: repositories/anton-abyzov/specwithcode/apps/web/tests/machines-card/, .specweave/increments/2156-machine-access-extend-feedback/reports/ | Test: node node_modules/vite-plus/bin/vp build --config apps/web/tests/machines-card/vite.config.ts && node apps/web/tests/machines-card/verify.mjs <evidence dir>
 
 ### T-06 User doc and investigation report
-- AC: AC-10 | Files: repositories/anton-abyzov/specwithcode/docs/user/add-a-machine.md, .specweave/increments/2156-machine-access-extend-feedback/reports/investigation.md | Test: node scripts/studio-brand-audit.mjs
+- AC: AC-06 | Files: repositories/anton-abyzov/specwithcode/docs/user/add-a-machine.md, .specweave/increments/2156-machine-access-extend-feedback/reports/investigation.md | Test: node scripts/studio-brand-audit.mjs
