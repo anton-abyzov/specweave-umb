@@ -22,13 +22,18 @@ Out: what auto-continue runs, stored values and data migrations; new editor feat
 - [ ] AC-05: A video opened as an artifact of a thread or from a project's Artifacts offers "Edit video".
 - [ ] AC-06: A video shown in a reply or in a saved report offers "Edit video" by mouse, keyboard and touch, without covering the player's own controls, also at 390 px.
 - [ ] AC-07: Each place opens the same editor: up to eight cuts, the edit kept on the device and offered again for the same video, the original file unchanged. A video this connection may not read offers no "Edit video".
-- [ ] AC-08: An unfinished edit that is open is saved before another video takes the editor.
+- [ ] AC-08: An unfinished edit that is open is saved before another video takes the editor. When it cannot be saved, the app asks first and "no" keeps it open.
+- [ ] AC-09: From an artifact, a saved report or a file linked in one, Back and Escape return from the editor to that same place, and Close closes both.
 
 ## Approach
 
 Part 1, one file. `ProjectWorkspaceSettings.tsx` already reads the machine's settings as `hostConfig.settings`. The box shows `autoResume || machine setting` and is locked while the machine setting is on, as `UsageLimitRecoveryBanner.tsx` does, with the banner's own sentence (`limit.project.global`, translated in every language). Saving still sends the project's stored value.
 
 Part 2, one way in. Every guard of an open edit (Close, Escape, another viewer, navigation, quitting) looks for the editor in the viewer overlay's content area. Project pages, dialogs, the lightbox and the right panel are outside it, so an editor mounted there would lose work. The shell already owns a host that opens a saved edit in that area (`SavedVideoEdits.tsx`). It learns to open a video that was just picked, and each place only adds a button that hands its video to it.
+
+The editor opens in front of the report or artifact the video was picked in. That viewer stays mounted behind it, hidden, with its scroll position, its linked file and its focus (`viewerOverlayStore.ts`: `behind`). Rejected: a second overlay, and closing the report and opening it again, which loses the place.
+
+Left out, because the app cannot read the file there: a video inside an HTML page (a locked frame) and a video that plays straight from another website. The quick pop-up window has no viewer, so it offers nothing.
 
 Risks: an address made for an attached file must live as long as the editor; an open edit must be saved before the editor changes hands; the button over an inline video must not move the transcript or cover the native controls.
 
@@ -40,9 +45,11 @@ Risks: an address made for an attached file must live as long as the editor; an 
 
 ### Defaulted (change any before sw-do)
 
-- D-01 Words under the locked box → the banner's sentence "On for every project in Settings." (reversible).
+- D-01 Words under the locked box → the banner's sentence "On for every project in Settings.", then "Change it in Settings > Projects > Threads." (reversible).
 - D-02 Two pull requests, one for each part, so each can be reverted alone.
-- D-03 Where the editor opens → the app's viewer overlay, never a second kind of window.
+- D-03 Where the editor opens → the app's viewer overlay, never a second kind of window. Over a report or an artifact it opens in front, and Back returns there.
+- D-04 The button on a video in a reply → at the top in the middle of the picture, shown on hover and keyboard focus and always on touch. Browsers put their own controls below and in the corners.
+- D-05 One file has one edit, whether it is opened from a reply, a linked file or the project's artifacts.
 
 ### Open
 
@@ -52,3 +59,9 @@ Risks: an address made for an attached file must live as long as the editor; an 
 
 ### T-01 Show the machine setting in the project's box
 - AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSettings.test.tsx, repositories/anton-abyzov/specwithcode/docs/user/usage.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/ProjectWorkspaceSettings.test.tsx
+
+### T-02 Open the editor in front of a viewer, from one call
+- AC: AC-07, AC-08, AC-09 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/viewerOverlayStore.ts, repositories/anton-abyzov/specwithcode/apps/web/src/viewerOverlayStore.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/ViewerOverlayHost.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/index.css, repositories/anton-abyzov/specwithcode/apps/web/src/components/media/protectVideoSession.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/media/videoEdits.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/media/SavedVideoEdits.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/SavedVideoEdits.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ExpandedImageDialog.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ExpandedImagePreview.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/viewerOverlayStore.test.tsx apps/web/src/components/chat/SavedVideoEdits.test.tsx
+
+### T-03 Offer "Edit video" in the five places
+- AC: AC-04, AC-05, AC-06, AC-07 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/media/EditVideoButton.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/media/MediaVideoPlayer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/files/AttachmentFilePreview.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/files/LinkedFileBody.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ViewerLinkedPane.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ArtifactViewer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/chat/ThreadArtifacts.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/CoordinatorAttachments.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/shell/LibraryFileViewer.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/i18n/phrases, repositories/anton-abyzov/specwithcode/docs/user/composer.md, repositories/anton-abyzov/specwithcode/docs/user/opening-files-and-links.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/chat/ThreadArtifacts.test.tsx apps/web/src/components/studio/shell/LibraryFileViewer.test.tsx apps/web/src/components/files
