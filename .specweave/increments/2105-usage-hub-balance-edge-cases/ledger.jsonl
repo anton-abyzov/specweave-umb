@@ -1,0 +1,6 @@
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T23:10:05.912Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-6"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T23:10:05.913Z","note":"session eee220bd-b5b3-48b3-a051-7c4a2c4e1c88","model":"claude-opus-5-6"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T23:10:05.914Z","model":"claude-opus-5-6"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T23:10:06.536Z","model":"claude-opus-5-6"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T23:16:29.259Z","evidence":"App f4ffe4b2efa3f7b1e527d4e6afdb046056843c46: usageLimits.test.ts 58 passed, tsc exit 0 (reports/green-tests.log); failed first in reports/red-tests.log\nHEAD 69cf76768b","model":"claude-opus-5-6"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max-149","at":"2026-12-29T23:16:29.989Z","evidence":"App f4ffe4b2efa3f7b1e527d4e6afdb046056843c46: resetExpiry.test.tsx 19 passed, web tsc exit 0, 2878 related tests passed (reports/green-tests.log)\nHEAD 69cf76768b","model":"claude-opus-5-6"}
