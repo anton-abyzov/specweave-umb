@@ -1,0 +1,12 @@
+{
+  "id": "2155-usage-limit-auto-recovery",
+  "uuid": "2030d56a-dc24-4e49-9369-bce740b36dcf",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2027-01-02T07:54:47.490Z",
+  "updated": "2027-01-02T07:54:47.490Z",
+  "lastActivity": "2027-01-02T07:54:47.490Z",
+  "title": "Resume a thread stopped by a usage limit once its provider has room",
+  "project": "specweave-umb"
+}
