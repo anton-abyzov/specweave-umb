@@ -6,7 +6,9 @@ Before | 43.841
 After | 4.274
 ```
 
-Time to all 1,900 current rows went from **43.84 to 4.27 seconds**. Median wait from opening a chat to its first drawn message went from **24.472 to 0.997 seconds**. All 20 cold starts returned the expected rows and opened the chat. CPU time through catch-up fell 91.1%. The measurement covers the Android app on a physical phone with controlled local peers.
+Time to all 1,900 current rows went from **43.84 to 4.27 seconds**. Median wait from opening a chat to its first drawn message went from **24.472 to 0.997 seconds**. All 20 cold starts returned the expected rows and opened the chat. CPU time through catch-up fell 91.1%. The chat request arrived during catch-up on every baseline run and after catch-up on every revised run. The faster opening shows the benefit of avoiding that queue. It does not isolate the renderer.
+
+Both APKs included the Android changes from [#2281](https://github.com/anton-abyzov/persi/pull/2281) at `b4ee5e51a5`, still open at measurement time. The phone comparison isolates the additional effect of [#2291](https://github.com/anton-abyzov/persi/pull/2291) in that combination. The JVM list benchmark below compares the PR to its base without #2281.
 
 [Explore the timings and 288 upstream comparisons](changes/phone.html) · [Read the full audit](upstream.md) · [Review and CI](review.md)
 
@@ -16,25 +18,29 @@ Each build had 1 excluded warmup and 10 measured process starts on the same Xiao
 
 | Measurement | Before | After | Change | Before p90 | After p90 |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| First window draw | 0.432 | 0.320 | -26.0% | 0.601 | 0.401 |
-| First thread row | 2.951 | 0.872 | -70.5% | 3.103 | 1.054 |
-| 10 machines current | 30.980 | 3.970 | -87.2% | 32.055 | 4.161 |
+| First window draw | 0.433 | 0.320 | -26.0% | 0.601 | 0.401 |
+| First thread row | 2.952 | 0.872 | -70.5% | 3.103 | 1.054 |
+| 10 machines current | 30.980 | 3.971 | -87.2% | 32.055 | 4.161 |
 | 19 machines current | 43.841 | 4.274 | -90.3% | 45.117 | 4.560 |
 | Chat to content | 24.472 | 0.997 | -95.9% | 25.873 | 1.051 |
-| CPU to all current | 98.565 | 8.752 | -91.1% | 101.537 | 9.328 |
+| CPU to all current | 98.565 | 8.753 | -91.1% | 101.537 | 9.328 |
 | PSS after chat, MiB | 100.244 | 98.613 | -1.6% | 107.838 | 100.715 |
 
 Each launch request came from the same host. Chat launch targeted 20 seconds after the host started each trial. Android delivered the intent 19.850–20.139 seconds after process creation before the change and 19.822–20.148 seconds after the change. Chat latency starts at intent delivery. It can include outstanding catch-up. The draw callback measures client drawing. Panel latency is outside that interval. Process CPU sums work across cores. Memory is one proportional set size reading after each trial reached both chat and fleet milestones.
+
+No regression was apparent in first draw or the single memory reading per run. The measurements do not establish improvements in either. The fastest baseline catch-up was 43.149 seconds. The slowest revised catch-up was 4.746 seconds. That separation was consistent across these runs, but a second baseline was not run after the update to isolate the effect of run order.
 
 ## Where the delay occurred
 
 Measured on the host from the first environment lookup, the median time until the first chat request changed from 43.34 to 19.74 seconds. The last shell subscription arrived at a median of 17.77 seconds before the change and 2.66 seconds after it. With the revised build, catch-up had already finished by the scheduled chat opening in every cold run. On the baseline it was still in progress in every run. The fallback from the bounded route to the full 300-message response added a median of 47.0 and 42.0 ms between requests. All host intervals use the same monotonic clock. No timestamp from one machine was subtracted from another machine's clock.
 
+Each cold run reached 19 distinct subscriptions. On every run the process-relative time to all rows exceeded the host interval from first lookup to last subscription plus the configured 35 ms marker delay. This is a necessary lower bound. It cannot by itself prove ordering across clocks because the first host lookup occurs after process creation. The app also checked that each machine was online and current with a catch-up timestamp, and that 1,900 rows were present.
+
 ## Background and silent peer
 
 Each build returned after 45 seconds in the background without losing its process. It drew a saved row in 241 ms before the change and 239 ms after. The revised app reached full freshness in 6.056 seconds. All 19 new subscriptions were observed.
 
-**The baseline gave a false signal on return.** It reported all 19 current at 27.787 seconds. The [per-launch service records](measurements/device-subscriptions.csv) show that only 2 of 19 hosts received a new shell subscription before the next run. The other 17 could not have sent their new completion markers. This rules out a valid baseline time for resume. The earlier progress estimate treated that signal as real and is withdrawn. The cold-start comparison remains valid. All 20 cold starts made 19 shell subscriptions each.
+**AC-04 resume miss.** The baseline gave a false signal on return. It reported all 19 current at 27.787 seconds. The [per-launch service records](measurements/device-subscriptions.csv) show that only 2 of 19 hosts received a new shell subscription before the next run. The other 17 could not have sent their new completion markers. This rules out a valid baseline time for resume. The earlier progress estimate treated that signal as real and is withdrawn. The aggregate events do not identify the cause. No resume speedup is claimed. The cold-start comparison remains valid. All 20 cold starts made 19 shell subscriptions each.
 
 With machine 19 unresponsive, time to the other 18 changed from 39.26 to 4.22 seconds. Chat wait changed from 20.05 to 0.91 seconds. Neither build reported the silent machine as current. Each scenario ran once per build, so treat these as behavior checks.
 
@@ -107,7 +113,7 @@ The [repeat protocol test](measurements/protocol-review.csv) uses test projects 
 
 Both isolated, unsigned release builds passed [offline inspection](benchmark/lab_apk.py). The [package record](measurements/lab-apk.csv) includes SHA-256 hashes, version codes and compiled sizes. The manifests and shortcut targets match. All 4 schemes and 4 provider authorities belong to the lab and all 3 shortcuts target it. Both have version code 14 and include 32-bit ARM. Push configuration is empty. Release optimization kept the draw markers. Only the changed build contains the new cache reference type in its R8 mapping.
 
-The APKs are the same length but their compiled code differs. Each APK already includes an ART baseline profile. This does not demonstrate coverage of Persi’s cold path. Do not reset the device or compilation state. Keep equal warmups and identify the order and possible profile carryover in the results. The runner checks the code and manifest against the recorded build for each side.
+The APKs are the same length but their compiled code differs. Each APK already includes an ART baseline profile. This does not demonstrate coverage of Persi’s cold path. The runner checked the code and manifest against the recorded build for each side. It used equal warmup counts and left the phone and its compilation state intact. The second build may have benefited from profile carryover.
 
 ## Isolated signing on M5
 
@@ -119,17 +125,11 @@ The runner pins the full signed file hashes and test certificate. Package querie
 
 ## Matched phone protocol
 
-Use only the two isolated, test-signed builds after the coordinator hands over the phone. The [staging script](benchmark/prepare.py) exports Android sources from each revision, applies the same reconnect patch, replaces the application ID, URL schemes and shortcut targets, and injects timing markers. It does not install anything. Keep release minification, version code 14, 32-bit ARM and push disabled. Never instrument the release app, clear data, reset compilation state or downgrade. After the last measurement remove only the verified lab package, remove its reverse mappings and return to the home screen. Keep raw logs private.
+The [staging script](benchmark/prepare.py) exported the two Android revisions, applied the same reconnect changes, replaced the application ID, URL schemes and shortcut targets and added timing markers. Both minified builds used version code 14, included 32-bit ARM and had push disabled. No instrumentation, data clearing, compilation reset or downgrade occurred.
 
-[The peer service](benchmark/fleet.py) binds 19 loopback ports. Each simulated host takes 35–47 ms per HTTP request, 40 ms for configuration and 35 ms before confirming the cursor. Its list includes 100 active threads. Opening the first conversation exercises older-server fallback and 300 messages. One additional trial deliberately stalls the last machine for 120 seconds. These are controlled direct routes. They cannot measure Clerk, relay congestion, production fleet sizes or cellular latency.
+The [peer service](benchmark/fleet.py) bound 19 loopback ports. Each peer waited 35–47 ms per HTTP request, 40 ms for configuration and 35 ms before confirming the cursor. Its list included 100 active threads. Opening a conversation exercised the older-server fallback and 300 messages. The silent peer held its responses for 120 seconds. These direct routes excluded account authentication, relay congestion and cellular latency.
 
-[The runner](benchmark/run.py) accepts only the recorded lab pair and its local test certificate. It supplies explicit activity components and checks that the launcher is in front before installation, initial launch and return from the background. Later trials require the lab to retain focus. The first launch provisions synthetic direct pairings only once and is excluded from the repeated cold launches. Each measured launch starts a fresh process with retained data. The runner records model, API, ABI, battery temperature, process-relative times, CPU at catch-up and one PSS sample after opening chat. PSS is not a peak. It retains per-process timing logs and captures only the foreground lab.
-
-- Measure the first window draw separately from the first rendered thread row. A draw callback does not measure panel latency.
-- Count a machine as current only after it is online, has a timestamp and is no longer stale. The full mark also requires all 1,900 rows. A cached row or a transport connection alone cannot pass.
-- Request the first chat 20 seconds after launch starts. Measure from intent delivery to the first drawn chat row. Record the process-relative intent time in `open_ms` so request timing can be checked separately from the chat draw.
-- Record a 45-second background interval and measure from the same process's return to all current. Check for process loss.
-- With one machine stalled, require 18 current and a usable chat without a false all-current mark. Keep misses and failed samples separate from successful timings.
+The [runner](benchmark/run.py) targeted the isolated activity explicitly. It checked launcher or lab focus before each trial. The first launch provisioned synthetic direct pairings. A fresh process with saved data started each measured trial. The full catch-up event required 19 online machines with current timestamps and all 1,900 rows. The lab's activity drew the first list row and first chat item separately. Returning from the background used the same process. The silent trial required 18 responsive machines and a usable chat without a false 19th acknowledgment. Private logs stayed on the host.
 
 ## Reproduction
 

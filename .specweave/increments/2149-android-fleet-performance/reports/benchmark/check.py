@@ -158,9 +158,26 @@ def physical():
                      for r in requests if r["operation"] == "orchestration.subscribeShell"}
     require(all(subscriptions.get((r["side"], "cold", r["run"])) == 19
                 for r in rows if r["mode"] == "cold"), "Incomplete cold-start subscriptions")
+    # Durations have different zero points. This can disprove an impossible ordering,
+    # but it cannot turn host-relative intervals into exact app timestamps.
+    late = {(r["side"], r["run"]): int(r["last_ms"]) for r in requests
+            if r["mode"] == "cold" and r["operation"] == "orchestration.subscribeShell"}
+    arrivals = [r for r in read(base / "measurements/device-arrivals.csv") if r["mode"] == "cold"]
+    cold = [r for r in rows if r["mode"] == "cold"]
+    require(len(arrivals) == len(late) == len(cold) == len({(r["side"], r["run"]) for r in arrivals}) and
+            all(late.get((r["side"], r["run"])) == int(r["last_shell_subscription_ms"]) for r in arrivals),
+            "Missing or inconsistent host arrivals")
+    for sample in cold:
+        key = sample["side"], sample["run"]
+        require(int(sample["all_ms"]) > late[key] + 35, "Catch-up before the marker delay for " + str(key))
+        require((int(sample["open_ms"]) < int(sample["all_ms"])) == (sample["side"] == "before"),
+                "Check whether chat overlapped catch-up for " + str(key))
+    print(f"All {len(cold)} cold starts passed the last-subscription plus 35 ms lower bound.")
     require(subscriptions.get(("before", "resume", "1")) == 2 and
             subscriptions.get(("after", "resume", "1")) == 19, "Resume evidence changed")
-    print("Baseline resume was premature, 2 renewed subscriptions. Revised resume had all 19.")
+    resume = {r["side"]: int(r["resume_ms"]) / 1000 for r in rows if r["mode"] == "resume"}
+    print(f"AC-04 resume miss. Baseline {resume['before']:.3f} s excluded with 2 of 19 subscriptions. "
+          f"Revised {resume['after']:.3f} s, 19 of 19, n=1. No resume speedup claimed.")
     page = (base / "changes/phone.html").read_text()
     raw = re.search(r"^const measured=(.+);$", page, re.M)
     chart = [[[int(x[field]) for x in rows if x["side"] == side and x["mode"] == "cold"]
