@@ -1,0 +1,12 @@
+{
+  "id": "2158-mobile-send-while-reconnecting",
+  "uuid": "22234c21-c15d-458b-8f7d-e9699256d66a",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2027-01-02T19:04:50.448Z",
+  "updated": "2027-01-02T19:04:50.448Z",
+  "lastActivity": "2027-01-02T19:04:50.448Z",
+  "title": "Send to a coordinator while its machine reconnects, whatever other machines do",
+  "project": "specweave-umb"
+}
