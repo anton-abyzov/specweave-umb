@@ -2,3 +2,4 @@
 {"t":"*","e":"session","by":"codex@antonm5axproled#a01344ed7dc2","at":"2027-01-02T06:11:55.904Z","note":"session 01a2d209-31f1-77c1-9995-af8bc2b52690"}
 {"t":"T-01","e":"claim","by":"codex@antonm5axproled#a01344ed7dc2","at":"2027-01-02T06:11:55.906Z","line":"Bound recording to the approved shots and lifetime"}
 {"t":"T-02","e":"claim","by":"codex@antonm5axproled#a01344ed7dc2","at":"2027-01-02T06:12:06.871Z","line":"Retire the settled question without recording an approval"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled#a01344ed7dc2","at":"2027-01-02T06:22:28.410Z","evidence":"274c31aba0. All 8 synthetic recording tests passed, including queued shots, Stop, expiry, changed scope and cleanup errors. The server build and the access and recording instruction tests passed.\nHEAD 438654d10","line":"Reconcile authorized shots and revoke the session on every exit"}
