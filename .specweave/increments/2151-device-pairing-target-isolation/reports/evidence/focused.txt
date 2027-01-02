@@ -1,0 +1,13 @@
+4b51d649e1b05fd2cd5157804ee81d7763d36914
+v22.20.0
+Server trust, approval and authorization
+ Test Files  4 passed (4)
+      Tests  72 passed (72)
+   Duration  13.43s (tests 51%, transform 30%, import 19%)
+Web devices, local routing and machine actions
+ Test Files  11 passed (11)
+      Tests  159 passed (159)
+   Duration  7.16s (import 37%, transform 37%, environment 18%, tests 6%, setup 1%)
+Android transport JVM, synthetic servers only
+BUILD SUCCESSFUL in 42s
+{'tests': '8', 'skipped': '0', 'failures': '0', 'errors': '0'}

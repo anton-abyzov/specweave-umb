@@ -1,0 +1,42 @@
+{
+  "stage": "after",
+  "ref": "4b51d649e1b05fd2cd5157804ee81d7763d36914",
+  "headless": true,
+  "scenes": {
+    "remote": {
+      "host": "Elm",
+      "attempts": 0,
+      "deferrals": 0,
+      "connection": "Waiting",
+      "dialog": null
+    },
+    "rejected": {
+      "host": "Oak",
+      "attempts": 1,
+      "deferrals": 0,
+      "connection": "Waiting",
+      "dialog": "Oak"
+    },
+    "answer": {
+      "host": "Oak",
+      "attempts": 2,
+      "deferrals": 0,
+      "connection": "Connected",
+      "dialog": null
+    },
+    "defer": {
+      "host": "Oak",
+      "attempts": 0,
+      "deferrals": 1,
+      "connection": "Waiting",
+      "dialog": null
+    },
+    "settings": {
+      "host": "Elm",
+      "attempts": 0,
+      "deferrals": 0,
+      "connection": "Waiting",
+      "dialog": null
+    }
+  }
+}

@@ -1,0 +1,206 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2027-01-02T08:12:13.579Z",
+  "increment": "2151-device-pairing-target-isolation",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "4b51d649e1b05fd2cd5157804ee81d7763d36914",
+        "repo": "anton-abyzov/specwithcode",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040713",
+        "checksPassed": 34,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@4b51d649e1b0 (34 passing checks): https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040713"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "4b51d649e1b05fd2cd5157804ee81d7763d36914",
+        "repo": "anton-abyzov/specwithcode",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164965827457",
+        "checksPassed": 34,
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@4b51d649e1b0 (34 passing checks): https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164965827457"
+      }
+    }
+  ],
+  "acs": {
+    "total": 5,
+    "done": 5,
+    "skippedAccepted": 0,
+    "mixed": 0,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-03",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          },
+          {
+            "id": "T-02",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-04",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-04",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-05",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          },
+          {
+            "id": "T-03",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      }
+    ]
+  },
+  "tasks": {
+    "total": 6,
+    "done": 6,
+    "skipped": 0,
+    "open": 0
+  },
+  "skipped": [],
+  "acceptedSkips": [],
+  "ledgerMalformed": 0
+}

@@ -1,0 +1,17 @@
+Verifying 444dc80b60e4bd426e9f6c44bcba3827f206cab2
+Web build exit 0
+Server build exit 0
+PR gate: stage 1 FAILED (2), server passed, 943s
+PR gate exit 1
+SHARD  EXIT  SECONDS  FILES  TESTS  FAILED
+1      0       392.2    328    4900        0
+2      1       344.6    328    4047        0
+3      1         326    328    4314        0
+4      0       308.7    329    4604        0
+5      0       324.7    329    5005        0
+6      1       285.5    329    4126        0
+failed: src/preview/ServerBrowserPage.test.ts
+failed: src/htmlRender/containScroll.browser.test.ts
+failed: src/htmlRender/motionDeck.browser.test.ts
+Server shards: shard 2, 3, 6 failed in 995.3s
+Server gate exit 1

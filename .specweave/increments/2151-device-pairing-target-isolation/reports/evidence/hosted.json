@@ -1,0 +1,252 @@
+{
+  "productHead": "4b51d649e1b05fd2cd5157804ee81d7763d36914",
+  "passed": 34,
+  "skipped": 15,
+  "checks": [
+    {
+      "name": "Collect PR targets",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293823/job/164959589911"
+    },
+    {
+      "name": "Label PR ${{ matrix.target.number }}",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293823/job/164959589501"
+    },
+    {
+      "name": "PR Gate (Google)",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960041970"
+    },
+    {
+      "name": "PR Gate (Linux worker rollout)",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960041979"
+    },
+    {
+      "name": "PR Gate (Slack)",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960042750"
+    },
+    {
+      "name": "PR Gate (feature library)",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960042290"
+    },
+    {
+      "name": "PR Gate (first run)",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960041882"
+    },
+    {
+      "name": "PR Gate (fleet ${{ matrix.shard }}/3)",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960042269"
+    },
+    {
+      "name": "PR Gate (mobile native)",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960042230"
+    },
+    {
+      "name": "PR Gate (release)",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960042083"
+    },
+    {
+      "name": "PR Gate (store listing)",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960042039"
+    },
+    {
+      "name": "Security / Dependency vulnerabilities (osv-scanner)",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960042765"
+    },
+    {
+      "name": "Security / Workflow security (zizmor)",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960042228"
+    },
+    {
+      "name": "Signed release bundle",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293869/job/164960740433"
+    },
+    {
+      "name": "Web transform cache",
+      "result": "skipped",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164959589856"
+    },
+    {
+      "name": "Changed paths",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164959588759"
+    },
+    {
+      "name": "Label PR size",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293823/job/164959588333"
+    },
+    {
+      "name": "Native fingerprint diff",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040789"
+    },
+    {
+      "name": "No assistant attribution",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164959588700"
+    },
+    {
+      "name": "PR Gate",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164965827457"
+    },
+    {
+      "name": "PR Gate (packages 1/3)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040792"
+    },
+    {
+      "name": "PR Gate (packages 2/3)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040768"
+    },
+    {
+      "name": "PR Gate (packages 3/3)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040765"
+    },
+    {
+      "name": "PR Gate (server 1)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040988"
+    },
+    {
+      "name": "PR Gate (server 10)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040998"
+    },
+    {
+      "name": "PR Gate (server 11)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960041063"
+    },
+    {
+      "name": "PR Gate (server 12)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040996"
+    },
+    {
+      "name": "PR Gate (server 2)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040892"
+    },
+    {
+      "name": "PR Gate (server 3)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040929"
+    },
+    {
+      "name": "PR Gate (server 4)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040942"
+    },
+    {
+      "name": "PR Gate (server 5)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040912"
+    },
+    {
+      "name": "PR Gate (server 6)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040875"
+    },
+    {
+      "name": "PR Gate (server 7)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040967"
+    },
+    {
+      "name": "PR Gate (server 8)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040977"
+    },
+    {
+      "name": "PR Gate (server 9)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960041003"
+    },
+    {
+      "name": "PR Gate (typecheck)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040713"
+    },
+    {
+      "name": "PR Gate (web 1/8)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040905"
+    },
+    {
+      "name": "PR Gate (web 2/8)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040844"
+    },
+    {
+      "name": "PR Gate (web 3/8)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040867"
+    },
+    {
+      "name": "PR Gate (web 4/8)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040970"
+    },
+    {
+      "name": "PR Gate (web 5/8)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040868"
+    },
+    {
+      "name": "PR Gate (web 6/8)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040909"
+    },
+    {
+      "name": "PR Gate (web 7/8)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040887"
+    },
+    {
+      "name": "PR Gate (web 8/8)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040879"
+    },
+    {
+      "name": "Security / Secrets in commits (gitleaks)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960041351"
+    },
+    {
+      "name": "Smoke test on emulator (API 34)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293869/job/164959588675"
+    },
+    {
+      "name": "Smoke test on emulator (API 35)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293869/job/164959588421"
+    },
+    {
+      "name": "Test growth (advisory)",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164959588776"
+    },
+    {
+      "name": "Tests, lint and builds",
+      "result": "success",
+      "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293869/job/164959588582"
+    }
+  ]
+}

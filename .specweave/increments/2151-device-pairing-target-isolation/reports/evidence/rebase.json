@@ -1,0 +1,44 @@
+{
+  "prior": "444dc80b60e4bd426e9f6c44bcba3827f206cab2",
+  "base": "949feffa9afceb0dcc127c2a2a8d146030ad915d",
+  "current": "4b51d649e1b05fd2cd5157804ee81d7763d36914",
+  "identicalFiles": {
+    "AGENTS.md": {
+      "mode": "100644",
+      "blob": "8e0f2491cf9f69e82efd947d509ee9a751a73985"
+    },
+    "README.md": {
+      "mode": "100644",
+      "blob": "85a5e60cc69073a74ac4d3699284a825d58ae94f"
+    },
+    "apps/android/transport/src/test/kotlin/com/specwithcode/transport/ConnectDevicesTest.kt": {
+      "mode": "100644",
+      "blob": "2faa5428fbb94c195c6f96ae26fa02b15c90935a"
+    },
+    "apps/server/src/fleet/ConnectDeviceTrust.test.ts": {
+      "mode": "100644",
+      "blob": "21a58511ff711806ef95031115884559300928e4"
+    },
+    "apps/web/src/components/devices/ConnectDeviceHosts.test.tsx": {
+      "mode": "100644",
+      "blob": "cbbc2df47f7fd84521b560ebf7767d48194dc86e"
+    },
+    "apps/web/src/components/devices/ConnectDeviceHosts.tsx": {
+      "mode": "100644",
+      "blob": "f9780977c0cc65ad48117e61336d0112737dc82d"
+    },
+    "apps/web/src/components/devices/ConnectDeviceViews.test.tsx": {
+      "mode": "100644",
+      "blob": "864fb95429fe3a27ee6f33c32ebd5dc61a07ad3f"
+    },
+    "apps/web/src/components/devices/ConnectDeviceViews.tsx": {
+      "mode": "100644",
+      "blob": "75fed5cc00cff07a08179c7fbda6cb81e5369499"
+    },
+    "apps/web/src/components/devices/approvalPresentation.ts": {
+      "mode": "100644",
+      "blob": "28bbd6f5a8110ce1281b98ced0c33ec0924f2ed7"
+    }
+  },
+  "changelog": "Preserved all upstream entries and added the original approval note once."
+}

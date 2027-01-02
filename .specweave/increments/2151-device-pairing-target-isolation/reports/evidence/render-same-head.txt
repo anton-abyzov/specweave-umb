@@ -1,0 +1,4 @@
+444dc80b60e4bd426e9f6c44bcba3827f206cab2
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Duration  31.81s (tests 99%, import 1%)

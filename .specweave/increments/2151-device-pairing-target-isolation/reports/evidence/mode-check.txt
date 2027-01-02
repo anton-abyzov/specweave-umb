@@ -1,0 +1,5 @@
+444dc80b60e4bd426e9f6c44bcba3827f206cab2
+Mode inside the private fixture 755
+ Test Files  1 passed (1)
+      Tests  1 passed | 13 skipped (14)
+   Duration  126ms (import 70%, transform 25%, worker 3%, tests 2%)

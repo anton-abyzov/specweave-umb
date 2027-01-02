@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device approvals · Before and after</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132c38;background:#f6f8fa;font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}
+main{max-width:1300px;margin:auto;padding:38px 48px 62px}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ccd6df;padding-bottom:14px;margin-bottom:23px;font-size:14px}
+header b{letter-spacing:.11em;color:#17625a;font-size:12px}nav{display:flex;gap:18px}a{color:#185b83;text-underline-offset:4px}h1{letter-spacing:-.045em;font-size:clamp(30px,4vw,48px);line-height:1.08;margin:0 0 10px}p{color:#445968;margin:0 0 20px;max-width:84ch}
+menu{padding:0;display:flex;gap:9px;flex-wrap:wrap;margin:25px 0 18px}button{appearance:none;border:1px solid #cbd6df;border-radius:9px;padding:9px 17px;color:#213744;font:inherit;font-weight:500;background:white;cursor:pointer}button[aria-pressed=true]{background:#143842;border-color:#143842;color:white}button:hover{box-shadow:0 2px 10px #092c351c}
+#pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}figure{margin:0;border:1px solid #d5dee4;background:white;border-radius:16px;overflow:hidden}figcaption{display:flex;align-items:center;gap:13px;padding:16px 18px;font-size:16px;font-weight:600;line-height:1.32}figcaption b{border-radius:6px;font-size:11px;letter-spacing:.06em;padding:5px 9px;text-transform:uppercase;white-space:nowrap;background:#fbe9df;color:#873d17}figure+figure b{background:#dcf2e8;color:#17604a}img{display:block;width:100%;height:auto;border-top:1px solid #e4e9ed}#note{font-size:14px;margin-top:12px;max-width:100ch}section{border-top:1px solid #cbd6df;padding:15px 0;display:flex;gap:15px;flex-wrap:wrap}section strong{font-size:17px}section a{margin-left:auto}footer{color:#4c6271;font-size:14px;line-height:1.6}
+@media(max-width:760px){main{padding:22px 16px}#pair{grid-template-columns:1fr}header{align-items:start}nav{gap:10px}button{font-size:14px;padding:8px}section a{margin-left:0}figcaption{font-size:14px}header b{max-width:12ch}}
+.verdict{margin-bottom:22px;border-top:1px solid #cbd6df;margin-top:18px;padding:17px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}.verdict a{font-weight:600}.verdict h2{font-size:17px;margin:0 0 4px}.verdict p{margin:4px 0;max-width:66ch;font-size:15px}.verdict code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}.verdict strong{color:#12664f}@media(max-width:760px){.verdict{grid-template-columns:1fr;gap:16px}}
+</style></head><body><main>
+<header><b>PERSI &nbsp; / &nbsp; DEVICE APPROVAL</b><nav><a href="results.md">Reproduce</a><a href="trace.md">Trace</a><a href="https://github.com/anton-abyzov/persi/pull/2294">PR #2294</a></nav></header>
+<h1>Only the requested desktop prompts</h1>
+<p>Oak handles alerts for Elm. It used to show Elm’s pairing requests too. Now each computer shows only its own requests.</p>
+<menu><button>Remote request</button><button>Competing clicks</button><button>Retry</button><button>Later and Settings</button></menu>
+<div id="pair" aria-live="polite"></div><p id="note"></p>
+<section><strong>239 focused tests passed</strong><span>159 web &nbsp; · &nbsp; 72 server &nbsp; · &nbsp; 8 Android JVM</span><a href="evidence/focused.txt">Test output</a></section>
+<div class="verdict">
+<article><h2>Antigravity review · <strong>Ship</strong></h2>
+<code>4b51d649e1b05fd2cd5157804ee81d7763d36914</code>
+<p>Gemini 4 Neon checked all 5 fixes on this commit, including completed notices on remote clients. No findings.</p>
+<a href="reviews/review-gemini-4-neon-3.md">Read the verdict</a> · <a href="evidence/review-tests.txt">7 regression checks</a></article>
+<article><h2>Paused before merge and deployment</h2>
+<p>CI passed 34 checks and skipped 15. All 5 acceptance criteria were met. Both PRs remain open with auto-merge off.</p>
+<a href="verify.md">Verification</a> · <a href="local-checks.md">Earlier local failures</a> · <a href="results.md">Privacy</a></article>
+</div>
+<footer>Headless Chromium · Synthetic hosts and masked inputs. The left panel in each capture observes the test. The Android test separately verifies reconnection against a mock server. Select an image to open it at full size.</footer>
+</main><script>
+const scenes=[
+[["Before","Oak shows Elm’s request","remote-before"],["After","Oak stays quiet","remote-after"],"Same phone, same request for Elm. Oak stays quiet. Someone already authorized can still review Elm in Settings."],
+[["Before","Later hides a rejected answer","answer-before"],["After","The error stays visible for correction","answer-after"],"Submit an invalid test response, press Later and Escape before the reply, then let the rejection arrive. The patched dialog sent no deferral."],
+[["Refused","The phone is still waiting","answer-after"],["Retried","The next retry connects","connected-after"],"Only after a corrected answer did the simulated host accept a retry. The Android client also opened one mock socket without a manual reconnect."],
+[["Deferred","Later leaves the phone waiting","later-after"],["Settings","Trusted clients can still review Elm","settings-after"],"Two separate scenarios. A deferral on Oak grants no access. An already authorized client can deliberately open Elm’s pending list."]];
+const buttons=[...document.querySelectorAll('button')];
+function render(i){
+  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  document.querySelector('#pair').innerHTML=scenes[i].slice(0,2).map(([tag,caption,file])=>
+    '<figure><figcaption><b>'+tag+'</b>'+caption+'</figcaption><a href="evidence/'+file+'.png"><img alt="'+caption+'" src="evidence/'+file+'.png"></a></figure>').join('');
+  document.querySelector('#note').textContent=scenes[i][2];
+}
+buttons.forEach((button,i)=>button.onclick=()=>render(i));render(0);
+</script></body></html>
