@@ -1,16 +1,19 @@
 {
   "id": "2157-iphone-video-review-editor",
   "uuid": "ee3e215c-659d-43ad-9d77-c2688af33c97",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2027-01-02T17:54:54.844Z",
-  "updated": "2027-01-02T18:48:29.755Z",
-  "lastActivity": "2027-01-02T18:48:29.755Z",
+  "updated": "2027-01-02T19:37:41.481Z",
+  "lastActivity": "2027-01-02T19:37:41.481Z",
   "title": "Video review and editing on iPhone Duo and all iPhones",
   "project": "specweave-umb",
   "kind": "feature",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2027-01-02T19:37:41.479Z",
+  "approvedAt": "2027-01-02T19:37:41.481Z"
 }
