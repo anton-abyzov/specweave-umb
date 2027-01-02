@@ -15,3 +15,9 @@ The local follow-up is `20c93d788c13657ba5cb261403c1d07deb070616`. Its trial mer
 - A test set the synthetic clock to 1 second after a snooze expired, then 1 second before. The original cache reused a result computed in the future in the same minute. The initial run reported `ShellSummariesCacheTest > movingBackAcrossASnoozeInTheSameMinute FAILED` and `java.lang.AssertionError: expected:<Paused> but was:<Planned>`. A cached row now has a lower time bound as well as its next deadline. Both directions are checked in the existing snooze test.
 
 [The six focused JVM suites](measurements/review-tests.csv) passed all 174 cases after the fix. The earlier 12-case run was a focused reproduction with the reconnect overlay. It is recorded separately and includes the expected failure. The 174 cases ran against the local follow-up without that overlay. The review verdict above applies to the first revision. It cannot stand in for a fresh review of the follow-up or for [physical device evidence](android.md).
+
+## CI on the first revision
+
+[PR #2291](https://github.com/anton-abyzov/persi/pull/2291) passed 14 jobs and skipped 17 at `f0837b8c11df4ca94620a7ba3c9018a14981b69c`. [Android](https://github.com/anton-abyzov/persi/actions/runs/53255066970) passed tests, lint, builds and smoke tests on API 34 and API 35 emulators. It skipped the signed release bundle. [Checks](https://github.com/anton-abyzov/persi/actions/runs/53255067040) passed the PR gate and [PR Labels](https://github.com/anton-abyzov/persi/actions/runs/53255067071) succeeded. There were no inline review threads.
+
+The PR head was one commit behind the local clock fix and additional tests at `20c93d788c13657ba5cb261403c1d07deb070616`. Those changes still need their own CI run. Neither emulator measured the physical Android 10 phone.
