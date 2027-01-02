@@ -8,5 +8,6 @@
   "updated": "2027-01-02T07:54:47.490Z",
   "lastActivity": "2027-01-02T07:54:47.490Z",
   "title": "Resume a thread stopped by a usage limit once its provider has room",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
