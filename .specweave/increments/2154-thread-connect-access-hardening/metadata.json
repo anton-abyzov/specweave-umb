@@ -1,0 +1,22 @@
+{
+  "id": "2154-thread-connect-access-hardening",
+  "uuid": "2f96a77c-643a-4b15-a1c2-ea3061a8838f",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-08T17:23:42.494Z",
+  "updated": "2027-01-02T13:27:55.256Z",
+  "lastActivity": "2027-01-02T13:27:55.256Z",
+  "title": "Harden thread credentials and Connect access",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "previousIds": [
+    "1716-thread-connect-access-hardening",
+    "2153-thread-connect-access-hardening"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2027-01-02T13:27:55.252Z",
+  "approvedAt": "2027-01-02T13:27:55.256Z"
+}
