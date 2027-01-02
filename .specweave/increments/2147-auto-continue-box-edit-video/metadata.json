@@ -8,5 +8,9 @@
   "updated": "2027-01-02T03:52:47.718Z",
   "lastActivity": "2027-01-02T03:52:47.718Z",
   "title": "Show auto-continue as on when the machine covers it, and offer Edit video wherever a video can be read",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }

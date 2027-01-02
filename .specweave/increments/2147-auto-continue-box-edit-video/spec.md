@@ -1,37 +1,54 @@
-# Show auto-continue as on when the machine covers it, and offer Edit video wherever a video can be read
+# 2147 Show auto-continue as on when the machine covers it, and offer Edit video wherever a video can be read
 
 ## Problem
 
-Two small Persi app improvements found while making the Persi film.
+Two faults found in Persi 1.3.59 while making the Persi film.
 
-[What is wrong today, for whom, and the evidence. Not the solution.]
+1. Project settings show "Auto-continue this project's threads when limits reset" as off although threads do continue. The machine setting "Auto-resume limited threads" is on by default (`packages/contracts/src/settings.ts:2287`), a project's own value is stored as `false` (`packages/contracts/src/projectWorkspace.ts:297`), and the worker continues a thread when either one is on (`apps/server/src/orchestration-v2/UsageLimitRecoveryWorker.ts:72`). The box reads only the project's value. The usage limit banner already reads both.
+2. The video editor of [2117](../2117-persi-video-editor/spec.md) opens only from a video in a sent message. "Edit video" is missing in the coordinator's attachment viewer, in the composer before sending, in artifacts, in saved reports and for a video shown inside a reply.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+In: the box in project settings, and the "Edit video" action in the five places above, on web and desktop, at desktop and phone width.
+
+Out: what auto-continue runs, stored values and data migrations; new editor features; the iOS and Android apps, which have no video editor.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: With the machine setting on and the project's own value off, the auto-continue box in project settings is ticked and locked, and a short line under it says the machine setting covers every project.
+- [ ] AC-02: With the machine setting off, the box shows the project's own value and can be changed.
+- [ ] AC-03: Saving another field while the machine setting is on leaves the project's own stored value as it was.
+- [ ] AC-04: A video attached in the coordinator's composer or in a thread's composer offers "Edit video" before it is sent, in a new thread too.
+- [ ] AC-05: A video opened as an artifact of a thread or from a project's Artifacts offers "Edit video".
+- [ ] AC-06: A video shown in a reply or in a saved report offers "Edit video" by mouse, keyboard and touch, without covering the player's own controls, also at 390 px.
+- [ ] AC-07: Each place opens the same editor: up to eight cuts, the edit kept on the device and offered again for the same video, the original file unchanged. A video this connection may not read offers no "Edit video".
+- [ ] AC-08: An unfinished edit that is open is saved before another video takes the editor.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Part 1, one file. `ProjectWorkspaceSettings.tsx` already reads the machine's settings as `hostConfig.settings`. The box shows `autoResume || machine setting` and is locked while the machine setting is on, as `UsageLimitRecoveryBanner.tsx` does, with the banner's own sentence (`limit.project.global`, translated in every language). Saving still sends the project's stored value.
+
+Part 2, one way in. Every guard of an open edit (Close, Escape, another viewer, navigation, quitting) looks for the editor in the viewer overlay's content area. Project pages, dialogs, the lightbox and the right panel are outside it, so an editor mounted there would lose work. The shell already owns a host that opens a saved edit in that area (`SavedVideoEdits.tsx`). It learns to open a video that was just picked, and each place only adds a button that hands its video to it.
+
+Risks: an address made for an attached file must live as long as the editor; an open edit must be saved before the editor changes hands; the button over an inline video must not move the transcript or cover the native controls.
 
 ## Decisions
 
 ### Asked
-- [D-01 question → answer (user), or "none"]
+
+- none
+
 ### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
+
+- D-01 Words under the locked box → the banner's sentence "On for every project in Settings." (reversible).
+- D-02 Two pull requests, one for each part, so each can be reverted alone.
+- D-03 Where the editor opens → the app's viewer overlay, never a second kind of window.
+
 ### Open
+
 - none
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
-
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+### T-01 Show the machine setting in the project's box
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSettings.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/studio/ProjectWorkspaceSettings.test.tsx, repositories/anton-abyzov/specwithcode/docs/user/usage.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/web/src/components/studio/ProjectWorkspaceSettings.test.tsx
