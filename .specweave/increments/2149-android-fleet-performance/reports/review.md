@@ -20,4 +20,10 @@ The follow-up is [`20c93d788c`](https://github.com/anton-abyzov/persi/commit/20c
 
 [PR #2291](https://github.com/anton-abyzov/persi/pull/2291) passed 14 jobs and skipped 17 at `f0837b8c11df4ca94620a7ba3c9018a14981b69c`. [Android](https://github.com/anton-abyzov/persi/actions/runs/53255066970) passed tests, lint, builds and smoke tests on API 34 and API 35 emulators. It skipped the signed release bundle. [Checks](https://github.com/anton-abyzov/persi/actions/runs/53255067040) passed the PR gate and [PR Labels](https://github.com/anton-abyzov/persi/actions/runs/53255067071) succeeded. There were no inline review threads.
 
-The PR head subsequently advanced to `20c93d788c13657ba5cb261403c1d07deb070616` with the clock fix and extra tests. The first CI result covers only the previous revision. Neither emulator measured the physical Android 10 phone.
+## CI after the clock fix
+
+On January 2, 2027, the [PR head](https://github.com/anton-abyzov/persi/commit/20c93d788c13657ba5cb261403c1d07deb070616) matched the tested local commit `20c93d788c13657ba5cb261403c1d07deb070616`. Across all 3 workflows, 14 jobs passed, 17 were skipped and none failed. The [PR gate](https://github.com/anton-abyzov/persi/actions/runs/53260473730) and [PR labels](https://github.com/anton-abyzov/persi/actions/runs/53260473664) passed. GitHub reported no inline review threads.
+
+[Android](https://github.com/anton-abyzov/persi/actions/runs/53260473697) ran [unit tests, lint, a debug APK build and an unsigned release bundle build](https://github.com/anton-abyzov/persi/actions/runs/53260473697/job/164938101900). The smoke tests ran and passed on [API 34](https://github.com/anton-abyzov/persi/actions/runs/53260473697/job/164938101753) and [API 35](https://github.com/anton-abyzov/persi/actions/runs/53260473697/job/164938101564) emulators. The signed release job was skipped.
+
+The [physical Android 10 benchmark](android.md) remains open under AC-04. The first review covered the previous commit. Final review follows verification of the revised increment.
