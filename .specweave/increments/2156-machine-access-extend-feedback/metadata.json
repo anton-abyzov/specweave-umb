@@ -1,0 +1,12 @@
+{
+  "id": "2156-machine-access-extend-feedback",
+  "uuid": "5bb6a76c-73bf-478a-8d74-08f48f1d8d85",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2027-01-02T08:16:49.844Z",
+  "updated": "2027-01-02T08:16:49.844Z",
+  "lastActivity": "2027-01-02T08:16:49.844Z",
+  "title": "Extend on a machine's work access answers at once and says what it extends",
+  "project": "specweave-umb"
+}
