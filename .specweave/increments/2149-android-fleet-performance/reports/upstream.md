@@ -1,6 +1,6 @@
 # What slows a phone with many connected computers
 
-**Start by cutting the work the phone repeats.** Android rebuilt the whole fleet when each status, configuration, list, device report and catch-up marker arrived. A change on one computer invalidated cached rows across the rest. In one matched 19-machine workload, processing 19 successive updates consumed a median 312.11 ms of CPU on the original JVM run and 30.46 ms with the new cache. This measures only list preparation. The [device record](android.md) tracks Android separately.
+**Android now does less work for each machine that reconnects.** On a physical Redmi 9A, median time to all 19 machines current fell from 43.84 to 4.27 seconds across 10 process starts per build. The first thread row appeared in 0.87 seconds, down from 2.95 seconds. Median chat wait was 0.997 seconds, down from 24.472 seconds. These [device measurements](android.md) used 19 controlled local peers and a read-only 300-message conversation. They do not establish performance on a live account.
 
 [Search all 288 PR comparisons](changes/phone.html) by number or topic. The [second run](android.md#repeat-after-review) includes the follow-up clock fix.
 

@@ -1,8 +1,61 @@
-# Android fleet performance evidence
+# Redmi 9A fleet performance
 
-**The Redmi 9A is released.** No benchmark package was installed. The phone returned to the MIUI home screen, and all ADB commands stopped. No phone timing, account result or performance screenshot is available.
+```chart
+bars | Median time until all 19 machines were current | s
+Before | 43.841
+After | 4.274
+```
 
-## Device attempt on January 2, 2027
+Time to all 1,900 current rows went from **43.84 to 4.27 seconds**. Median wait from opening a chat to its first drawn message went from **24.472 to 0.997 seconds**. All 20 cold starts returned the expected rows and opened the chat. CPU time through catch-up fell 91.1%. The measurement covers the Android app on a physical phone with controlled local peers.
+
+[Explore the timings and 288 upstream comparisons](changes/phone.html) · [Read the full audit](upstream.md) · [Review and CI](review.md)
+
+## Cold starts with saved data
+
+Each build had 1 excluded warmup and 10 measured process starts on the same Xiaomi Redmi 9A, model `M2006C3LG`, Android 10 (API 29), 32-bit `armeabi-v7a`. Values are seconds unless specified. The change column compares medians. The p90 is the ninth of 10 ordered samples. The rows of the table describe overlapping intervals.
+
+| Measurement | Before | After | Change | Before p90 | After p90 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First window draw | 0.432 | 0.320 | -26.0% | 0.601 | 0.401 |
+| First thread row | 2.951 | 0.872 | -70.5% | 3.103 | 1.054 |
+| 10 machines current | 30.980 | 3.970 | -87.2% | 32.055 | 4.161 |
+| 19 machines current | 43.841 | 4.274 | -90.3% | 45.117 | 4.560 |
+| Chat to content | 24.472 | 0.997 | -95.9% | 25.873 | 1.051 |
+| CPU to all current | 98.565 | 8.752 | -91.1% | 101.537 | 9.328 |
+| PSS after chat, MiB | 100.244 | 98.613 | -1.6% | 107.838 | 100.715 |
+
+Each launch request came from the same host. Chat launch targeted 20 seconds after the host started each trial. Android delivered the intent 19.850–20.139 seconds after process creation before the change and 19.822–20.148 seconds after the change. Chat latency starts at intent delivery. It can include outstanding catch-up. The draw callback measures client drawing. Panel latency is outside that interval. Process CPU sums work across cores. Memory is one proportional set size reading after each trial reached both chat and fleet milestones.
+
+## Where the delay occurred
+
+Measured on the host from the first environment lookup, the median time until the first chat request changed from 43.34 to 19.74 seconds. The last shell subscription arrived at a median of 17.77 seconds before the change and 2.66 seconds after it. With the revised build, catch-up had already finished by the scheduled chat opening in every cold run. On the baseline it was still in progress in every run. The fallback from the bounded route to the full 300-message response added a median of 47.0 and 42.0 ms between requests. All host intervals use the same monotonic clock. No timestamp from one machine was subtracted from another machine's clock.
+
+## Background and silent peer
+
+Each build returned after 45 seconds in the background without losing its process. It drew a saved row in 241 ms before the change and 239 ms after. The revised app reached full freshness in 6.056 seconds. All 19 new subscriptions were observed.
+
+**The baseline gave a false signal on return.** It reported all 19 current at 27.787 seconds. The [per-launch service records](measurements/device-subscriptions.csv) show that only 2 of 19 hosts received a new shell subscription before the next run. The other 17 could not have sent their new completion markers. This rules out a valid baseline time for resume. The earlier progress estimate treated that signal as real and is withdrawn. The cold-start comparison remains valid. All 20 cold starts made 19 shell subscriptions each.
+
+With machine 19 unresponsive, time to the other 18 changed from 39.26 to 4.22 seconds. Chat wait changed from 20.05 to 0.91 seconds. Neither build reported the silent machine as current. Each scenario ran once per build, so treat these as behavior checks.
+
+## Evidence and limits
+
+[Per-run samples](measurements/device.csv), [app events](measurements/device-marks.csv), [service request counts](measurements/device-peers.csv), [host arrival intervals](measurements/device-arrivals.csv) and [signed build hashes](measurements/lab-signed.csv) preserve the measurements. The device was on USB. Its reported battery temperature before each run ranged from 32.3–33.9 °C for the baseline to 34.0–34.7 °C for the revised build. The baseline ran first. These were consecutive runs, so the operating system's caches, compilation state and heating may affect the difference. Both versions used the same lab ID and retained its data. Only the first warmup provisioned the machine records.
+
+The phone used an isolated test installation with synthetic data and no account. The 19 servers were independent loopback listeners on M5 with injected latency. The comparison does not establish signed-in performance, cellular network speed, relay behavior or production service availability. It does not reproduce Theo’s entire deployment. His comparison used different hardware, data and releases.
+
+## Phone release and evidence
+
+On January 2, 2027, at 2:29 AM EST, the lab worker released the Redmi. The [cleanup log](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/release.log) confirms that the installed lab hash matched the revised build. All 19 temporary port mappings were gone. Only `com.specwithcode.android.fleetlab` was removed. The final check found no lab package and confirmed MIUI Home in front. All device commands then stopped. Production Persi 1.1.0 (14), the signed-in account, pairing records and MIUI security settings were untouched.
+
+| Captured on the Redmi | First list | Chat |
+| --- | --- | --- |
+| Baseline | [Saved rows](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/before-second/list.png) | [Waiting for content](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/before-second/warmup-check.png) · [Final exchange](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/before-second/chat.png) |
+| Revised | [Saved rows](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/after/list.png) | [Final exchange](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/after/chat.png) |
+
+The list screenshots show the lab after the warmup started. The chat screenshots come from cold run 1. The on-screen online count tracks sockets. Only the separate app events and service requests establish that a connection is current.
+
+### Installation history
 
 After QA released the phone and the coordinator handed it over, the selected Redmi was online, awake and showing Home. Preflight confirmed model `M2006C3LG`, Android 10 (API 29), 32-bit `armeabi-v7a` and no lab package. The [signed baseline](measurements/lab-signed.csv) matched the selected file. The package installer opened `com.miui.permcenter.install.AdbInstallActivity` and returned the following result.
 
@@ -10,9 +63,7 @@ After QA released the phone and the coordinator handed it over, the selected Red
 adb: failed to install /Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/fleetlab-signed/fleetlab-before.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]
 ```
 
-The result does not distinguish an expired prompt from an explicit decline. There was no retry. A lab-only package lookup returned no match, and the foreground activity was `com.miui.home/com.miui.home.launcher.Launcher`. No benchmark process ran, no port mappings were added and no cleanup uninstall was necessary. The production package, signed-in account and app data were left alone. No M5 screen or iPhone interaction was used.
-
-Physical measurements remain open. A person at the phone must handle the MIUI installer prompt for the isolated lab. Production installation and Play distribution remain separate.
+The initial attempt left no installation. After a new handoff, Xiaomi showed the time-limited “Install via USB” prompt for “Persi performance lab”. The second attempt succeeded without automated interaction with that prompt. The revised APK then updated the same isolated package in place. Hash checks confirmed the installation before each run.
 
 ## Offline measurements
 

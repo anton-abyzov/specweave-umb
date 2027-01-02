@@ -1,0 +1,17 @@
+side,scenario,operation,requests,distinct_hosts
+before,regular,/api/orchestration/shell,228,19
+before,regular,orchestration.subscribeShell,211,19
+before,regular,/api/orchestration/threads/thr_1,11,1
+before,regular,orchestration.subscribeThread,11,1
+before,silent,/api/orchestration/shell,18,18
+before,silent,orchestration.subscribeShell,18,18
+before,silent,/api/orchestration/threads/thr_1,1,1
+before,silent,orchestration.subscribeThread,1,1
+after,regular,/api/orchestration/shell,228,19
+after,regular,orchestration.subscribeShell,228,19
+after,regular,/api/orchestration/threads/thr_1,11,1
+after,regular,orchestration.subscribeThread,11,1
+after,silent,/api/orchestration/shell,18,18
+after,silent,orchestration.subscribeShell,18,18
+after,silent,/api/orchestration/threads/thr_1,1,1
+after,silent,orchestration.subscribeThread,1,1
