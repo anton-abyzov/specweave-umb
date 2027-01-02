@@ -8,5 +8,9 @@
   "updated": "2027-01-02T19:04:50.448Z",
   "lastActivity": "2027-01-02T19:04:50.448Z",
   "title": "Send to a coordinator while its machine reconnects, whatever other machines do",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
