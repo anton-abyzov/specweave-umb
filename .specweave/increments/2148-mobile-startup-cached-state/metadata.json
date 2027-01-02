@@ -5,8 +5,11 @@
   "type": "feature",
   "priority": "P1",
   "created": "2027-01-02T04:02:52.264Z",
-  "updated": "2027-01-02T04:02:52.264Z",
-  "lastActivity": "2027-01-02T04:02:52.264Z",
+  "updated": "2027-01-02T05:18:12.583Z",
+  "lastActivity": "2027-01-02T05:18:12.583Z",
   "title": "Optimize Persi mobile startup and cached state",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
