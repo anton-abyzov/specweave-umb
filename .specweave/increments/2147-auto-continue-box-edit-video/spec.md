@@ -52,7 +52,7 @@ Risks: an address made for an attached file must live as long as the editor; an 
 - D-05 One file has one edit, whether it is opened from a reply, a linked file or the project's artifacts.
 - D-06 An edit made before sending → goes with the file. The server copies each upload to a new id on sending, on purpose, so that a failed send loses nothing. The sent file therefore also carries the id it had in the message box (`draftFileId`, optional), and its edit is found by that exact file. A computer on an older version ignores the field; the edit then stays in the list of saved edits. Rejected: finding it by name and size, which can show the edit of another video; by message and position, which breaks when a file is taken out of a queued message; changing the ids on the server.
 - D-07 Escape while the keyboard is in the editor → stays the editor's, as 2106 decided, so a stray press while typing never leaves it.
-- D-08 Phone width → the header button is an icon, named "Edit video" for screen readers, so the header stays at two rows.
+- D-08 Phone width → the header button is an icon, named "Edit video" for screen readers, so it adds no row to the header.
 - D-09 Side panel open when a large view opens → the thread beside the view no longer mounts its own hidden copy of the panel. That copy took the keyboard, so the first Escape closed the panel and not the view. The fault is older than this work. It is fixed here because editing a restored draft in the side panel and then opening the sent message leads straight to it.
 
 ### Open
