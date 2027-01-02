@@ -1,0 +1,85 @@
+{
+  "head": "444dc80b60e4bd426e9f6c44bcba3827f206cab2",
+  "workspaceJobs": {
+    "contrast": 0,
+    "fleet": 1,
+    "pkg-apps__chrome-extension": 0,
+    "pkg-apps__desktop": 0,
+    "pkg-apps__marketing": 0,
+    "pkg-apps__mobile": 0,
+    "pkg-apps__web": 0,
+    "pkg-infra__relay": 0,
+    "pkg-oxlint-plugin-studio": 0,
+    "pkg-packages__client-runtime": 0,
+    "pkg-packages__contracts": 0,
+    "pkg-packages__effect-acp": 0,
+    "pkg-packages__effect-codex-app-server": 0,
+    "pkg-packages__shared": 0,
+    "pkg-packages__ssh": 0,
+    "pkg-packages__tailscale": 0,
+    "pkg-scripts": 1,
+    "typecheck": 0
+  },
+  "serverShards": [
+    {
+      "shard": 1,
+      "exit": 0,
+      "files": 328,
+      "passed": 4891,
+      "pending": 9,
+      "assertionFailures": 0,
+      "failedFiles": []
+    },
+    {
+      "shard": 2,
+      "exit": 1,
+      "files": 328,
+      "passed": 4028,
+      "pending": 19,
+      "assertionFailures": 0,
+      "failedFiles": [
+        "ServerBrowserPage.test.ts"
+      ]
+    },
+    {
+      "shard": 3,
+      "exit": 1,
+      "files": 328,
+      "passed": 4300,
+      "pending": 14,
+      "assertionFailures": 0,
+      "failedFiles": [
+        "containScroll.browser.test.ts"
+      ]
+    },
+    {
+      "shard": 4,
+      "exit": 0,
+      "files": 329,
+      "passed": 4597,
+      "pending": 7,
+      "assertionFailures": 0,
+      "failedFiles": []
+    },
+    {
+      "shard": 5,
+      "exit": 0,
+      "files": 329,
+      "passed": 4975,
+      "pending": 30,
+      "assertionFailures": 0,
+      "failedFiles": []
+    },
+    {
+      "shard": 6,
+      "exit": 1,
+      "files": 329,
+      "passed": 4102,
+      "pending": 24,
+      "assertionFailures": 0,
+      "failedFiles": [
+        "motionDeck.browser.test.ts"
+      ]
+    }
+  ]
+}

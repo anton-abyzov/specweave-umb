@@ -42,7 +42,7 @@ The initial Antigravity request on the previously approved commit did not run. T
 
 ## Remaining gates
 
-The [separate local run](local-checks.md) remains pinned to the previous commit. The local run has environment failures outside the pairing changes. The browser suite passed separately when pointed at cached Chromium. No local result is transferred to the rebased head. Keep the increment open for final action review before merging or deploying either PR. No release or real-device acceptance has been claimed.
+The [previous local run](local-checks.md) finished with exit 1 on `444dc80b6`. The web and server builds passed. The executable-mode control and all 32 browser tests passed separately. The remaining fleet test requires the real OS home, so the run kept isolation and left the failure visible. No local result is transferred to the rebased head. Keep the increment open for final action review before merging or deploying either PR. No release or real-device acceptance has been claimed.
 
 ## Reproduction
 
