@@ -11,3 +11,4 @@
 {"t":"T-05","e":"claim","by":"codex-pairing","at":"2027-01-02T06:40:55.316Z","line":"Reproduce missing rejection feedback and recover it without retaining stale dialogs"}
 {"t":"T-05","e":"done","by":"codex-pairing","at":"2027-01-02T06:44:41.161Z","evidence":"444dc80b6. Four regressions failed before the fix. All 47 host and view tests, 239 focused tests and headless scenarios now pass.\nHEAD 00967ec430","line":"Preserved refusals across lost focus or transport and refreshed on window handoff"}
 {"t":"*","e":"note","by":"codex-pairing","at":"2027-01-02T06:44:41.328Z","note":"review by gemini-4-neon (google) at 7c809d2dbe92: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"copilot-pairing-review","at":"2027-01-02T06:49:09.348Z","note":"review by gemini-4-neon (google) at 444dc80b60e4: ship · reports/reviews/review-gemini-4-neon-2.md"}

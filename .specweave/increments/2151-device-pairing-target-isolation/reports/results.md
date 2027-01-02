@@ -29,20 +29,23 @@ Use the umbrella branch for 2151 and its matching nested PR checkout on Node 22.
 ```sh
 pnpm --dir repositories/anton-abyzov/specwithcode install --frozen-lockfile --offline
 bash .specweave/increments/2151-device-pairing-target-isolation/reports/fixture/check.sh
+bash .specweave/increments/2151-device-pairing-target-isolation/reports/fixture/review-tests.sh
 ```
 
 [Commands](fixture/check.sh) · [Focused output](evidence/focused.txt) · [Runner](fixture/verify.mjs) · [Inputs](fixture/services.ts) · [Scene](fixture/scene.tsx) · [Test frame](fixture/index.html) · [Before observations](evidence/before.json) · [After observations](evidence/after.json)
 
 The runner loads the three production presentation modules with `git show` from baseline `02e6cbebe9b47d42d3bd998b0fdddef5dfb3278c` and the clean app head. It uses the same fixture, styling and simulated replies for both. No checkout changes are needed. All eight scenario runs assert machine, prompt visibility and decision effects where applicable. The baseline intentionally asserts the old failure.
 
+[Seven review cases](evidence/review-tests.txt) are a named subset of the 159 web tests, rerun with this [filter](fixture/review-tests.sh). The other 20 tests in that file are excluded only from the filtered run. The browser-primary case asserts delivery of a completed approval notification while the automatic prompt stays closed. The separate remote-host case checks that repeated reads announce the completion once.
+
 ## Full verification
 
-From the umbrella worktree use a new private output directory. The outer gate reserves the shared copy before checkout. Each command below the checkout runs via the same gate with a commit guard. The [full script](fixture/full.sh) includes the web and server builds, workspace gate and six server shards. Raw runner logs stay out of the report.
+From the umbrella worktree use a new private output directory. The script queues the shared verification copy with the installed Persi CLI. Then it enters the copy and runs the builds and suites together under `persi checks run --expect-ref`. If the checkout changes while waiting, the command refuses to test a different head. The [full script](fixture/full.sh) includes the web and server builds, workspace gate and six server shards. Raw runner logs stay out of the report.
 
 ```sh
 out=$(mktemp -d)
 report=.specweave/increments/2151-device-pairing-target-isolation/reports
-persi checks run --label "2151 pairing build and full gates" -- bash "$report/fixture/full.sh" "$out" "$PWD/repositories/anton-abyzov/specwithcode"
+bash "$report/fixture/full.sh" "$out" "$PWD/repositories/anton-abyzov/specwithcode"
 python3 scripts/fleet-project-sync.py --self-test
 python3 -m unittest discover -s tests -p test_handoff_evidence.py
 python3 scripts/release/timing.py --self-test
