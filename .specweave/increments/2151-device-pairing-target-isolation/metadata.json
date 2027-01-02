@@ -1,0 +1,13 @@
+{
+  "id": "2151-device-pairing-target-isolation",
+  "uuid": "053a1cab-59a9-453d-8552-e0d5c03afa98",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2027-01-02T06:24:33.112Z",
+  "updated": "2027-01-02T06:24:33.112Z",
+  "lastActivity": "2027-01-02T06:24:33.112Z",
+  "title": "Keep pairing prompts on the target machine and settle each click once",
+  "project": "specweave-umb",
+  "kind": "fix"
+}
