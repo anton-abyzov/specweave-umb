@@ -1,37 +1,28 @@
-# Document supervised play and ship a runnable example
+# 2146 Supervised play through NoCouch
 
 ## Problem
 
-Document supervised play and ship a runnable example
-
-[What is wrong today, for whom, and the evidence. Not the solution.]
+Readers need a reproducible example and an honest account of the two supervised sessions.
 
 ## Scope
 
-In: [what this increment ships]. Out: [what it does not include].
+Document measured results, prior work, account risk and an external agent interface. No app or pairing changes.
 
 ## Acceptance Criteria
 
-- [ ] AC-01: [Specific, testable criterion]
-- [ ] AC-02: [Specific, testable criterion]
+- [ ] AC-01: README links to the guide and reports real driving and local input. The guide covers sources, risks, failures and timing definitions.
+- [ ] AC-02: A runnable example passes an offline check, constrains input and reads and records lessons without bundling gameplay or identifiers.
 
 ## Approach
 
-[Files that change, in order; key decisions; rejected alternatives; risks.]
+Use Python and the installed helper. Keep screenshots temporary and require a supervised choice.
 
 ## Decisions
 
-### Asked
-- [D-01 question → answer (user), or "none"]
-### Defaulted (change any before sw-do)
-- [D-02 decision → default (reversible), or "none"]
-### Open
-- none
+Default to offline. Keep the model external and make each live step opt-in.
 
 ## Tasks
 
-### T-01 [First task]
-- AC: AC-01 | Files: [src/file.ts, tests/e2e/file.test.ts] | Test: [command that checks AC-01 as a user would]
+### T-01 Publish supervised play guide and example
 
-### T-02 [Second task]
-- AC: AC-02 | Files: [src/other.ts] | Test: [command]
+- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/farstick/README.md, repositories/anton-abyzov/farstick/docs/ai-player.md, repositories/anton-abyzov/farstick/examples/ai-player/player.py, repositories/anton-abyzov/farstick/examples/ai-player/controls.json, repositories/anton-abyzov/farstick/examples/ai-player/lessons.json | Test: cd repositories/anton-abyzov/farstick && python3 examples/ai-player/player.py
