@@ -14,10 +14,10 @@ Increment 2140 owns registry rewrites, the duplicate cache read and mid-connect 
 
 ## Acceptance Criteria
 
-- [ ] AC-01: A 19-machine burst within the existing 50 ms publication interval causes at most one scheduled fleet rebuild. An explicit refresh can flush the newest state immediately without a trailing duplicate.
-- [ ] AC-02: When one independent machine connects or adds a thread, the other 18 keep their row instances. The cached result equals a fresh build for moves, remote execution, name and colour changes, removal and time boundaries.
-- [ ] AC-03: A saved row or an open socket never counts as fresh. Shell updates keep their order, a marker-capable machine catches up only on its marker, and one slow machine does not prevent other lists or an open chat from updating.
-- [ ] AC-04: With a fixed 19-machine workload, reduce the median time to a full current list or the CPU time spent preparing it by at least 20% over the matched baseline. Record first visible rows, full freshness, thread content and resume separately on the physical phone. Report misses and regressions.
+- [x] AC-01: A 19-machine burst within the existing 50 ms publication interval causes at most one scheduled fleet rebuild. An explicit refresh can flush the newest state immediately without a trailing duplicate.
+- [x] AC-02: When one independent machine connects or adds a thread, the other 18 keep their row instances. The cached result equals a fresh build for moves, remote execution, name and colour changes, removal and time boundaries.
+- [x] AC-03: A saved row or an open socket never counts as fresh. Shell updates keep their order, a marker-capable machine catches up only on its marker, and one slow machine does not prevent other lists or an open chat from updating.
+- [x] AC-04: With a fixed 19-machine workload, reduce the median time to a full current list or the CPU time spent preparing it by at least 20% over the matched baseline. Record first visible rows, full freshness, thread content and resume separately on the physical phone. Report misses and regressions.
 
 ## Approach
 

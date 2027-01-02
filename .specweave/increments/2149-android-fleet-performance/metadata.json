@@ -1,16 +1,19 @@
 {
   "id": "2149-android-fleet-performance",
   "uuid": "9abed881-e2eb-40f6-952d-3bca1d104c33",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2027-01-02T04:48:16.641Z",
-  "updated": "2027-01-02T07:30:24.583Z",
-  "lastActivity": "2027-01-02T07:30:24.583Z",
+  "updated": "2027-01-02T08:16:18.740Z",
+  "lastActivity": "2027-01-02T08:16:18.740Z",
   "title": "Apply T3 Code’s Android performance strategy to Persi",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2027-01-02T08:08:19.058Z",
+  "approvedAt": "2027-01-02T08:08:19.063Z"
 }
