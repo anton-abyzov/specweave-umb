@@ -5,8 +5,8 @@
   "type": "feature",
   "priority": "P1",
   "created": "2027-01-02T04:02:52.264Z",
-  "updated": "2027-01-02T06:02:53.048Z",
-  "lastActivity": "2027-01-02T06:02:53.048Z",
+  "updated": "2027-01-02T07:56:14.854Z",
+  "lastActivity": "2027-01-02T07:56:14.854Z",
   "title": "Optimize Persi mobile startup and cached state",
   "project": "specweave-umb",
   "repositories": [
