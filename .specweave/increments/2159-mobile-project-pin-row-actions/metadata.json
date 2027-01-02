@@ -1,0 +1,12 @@
+{
+  "id": "2159-mobile-project-pin-row-actions",
+  "uuid": "4c26e42e-7064-4cfc-ae3a-e413474c4981",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2027-01-02T19:09:24.920Z",
+  "updated": "2027-01-02T19:09:24.920Z",
+  "lastActivity": "2027-01-02T19:09:24.920Z",
+  "title": "Pin projects from the phone, native project row actions, and one row for Tidebreak Run",
+  "project": "specweave-umb"
+}
