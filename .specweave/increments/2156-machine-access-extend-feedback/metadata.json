@@ -8,5 +8,6 @@
   "updated": "2027-01-02T08:16:49.844Z",
   "lastActivity": "2027-01-02T08:16:49.844Z",
   "title": "Extend on a machine's work access answers at once and says what it extends",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "fix"
 }
