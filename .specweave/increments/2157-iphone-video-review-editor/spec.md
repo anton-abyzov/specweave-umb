@@ -48,3 +48,11 @@ Use Weave host links, the existing signed movie/attachment lookup and a single S
 ### T-04 Document editing and the simulator check
 
 - AC: AC-01, AC-03, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/ios/README.md, repositories/anton-abyzov/specwithcode/CHANGELOG.md, repositories/anton-abyzov/specwithcode/AGENTS.md | Test: grep -q 'Edit video' repositories/anton-abyzov/specwithcode/apps/ios/README.md
+
+### T-05 Reopen a saved version and keep the edit prompt
+
+- AC: AC-04, AC-05 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/VideoEdit.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/VideoReview.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/VideoReviewSession.swift, repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Tests/SWCFeaturesTests/VideoEditTests.swift, repositories/anton-abyzov/specwithcode/apps/ios/UITests/VideoReviewUITests.swift, repositories/anton-abyzov/specwithcode/apps/ios/README.md | Test: swift test --package-path repositories/anton-abyzov/specwithcode/apps/ios/SWCKit --filter VideoEditTests
+
+### T-06 Check render identity
+
+- AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/ios/SWCKit/Sources/SWCFeatures/Chat/VideoRender.swift | Test: swift test --package-path repositories/anton-abyzov/specwithcode/apps/ios/SWCKit --filter VideoEditTests
