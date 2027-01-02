@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="UTF-8"><title>Pairing test</title><link rel="stylesheet" href="/style.css">
+<style>
+body {margin:0;background:#edf1f5;color:#172438;font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+#observer {position:fixed;z-index:500;top:50%;transform:translateY(-50%);left:35px;width:310px;
+border:1px solid #dbe2eb;background:white;padding:26px;border-radius:18px;box-shadow:0 12px 45px #1629440d;pointer-events:none}
+#observer small {font:600 12px ui-monospace,monospace;color:#3061ac;letter-spacing:0.07em}
+#observer h1 {font-size:23px;letter-spacing:-.6px;font-weight:650;margin:9px 0}
+#observer p {color:#4a5b71;min-height:54px;font-size:15px;margin:0 0 10px}
+#observer div {display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e7ebf3;padding:11px 0;font-size:14px}
+#observer b {font-weight:600;color:#1a4267}
+#observer footer {font-size:12px;color:#5c697f;margin-top:20px}
+#app {display:grid;place-items:center;height:100vh}
+#settings, #quiet {width:448px;border:1px solid #e2e6ec;border-radius:18px;background:white;padding:24px}
+#settings h2 {font-weight:600;margin-bottom:12px}
+#quiet {text-align:center;color:#344762}
+#quiet h2 {font-weight:600;font-size:21px;margin:0 0 4px}
+#quiet div {font-size:14px;color:#5c697f}
+#quiet {display:none}
+body:not(:has([data-device-approval-prompt],#settings)) #quiet {display:block;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%)}
+</style>
+<body><main id="app"></main><section id="quiet"><h2>Oak</h2><div>No approval dialog open</div></section>
+<script type="module" src="/scene.js"></script></body></html>

@@ -47,3 +47,6 @@ Build on 1327 device trust, 1422 join limits, 1447 Later, 1517 deliberate truste
 
 ### T-03 Prove before and after with the same headless synthetic fixture
 - AC: AC-01, AC-02, AC-03, AC-04, AC-05 | Files: .specweave/increments/2151-device-pairing-target-isolation/reports/fixture, .specweave/increments/2151-device-pairing-target-isolation/reports/evidence, .specweave/increments/2151-device-pairing-target-isolation/reports/results.md, .specweave/increments/2151-device-pairing-target-isolation/reports/index.html | Test: node .specweave/increments/2151-device-pairing-target-isolation/reports/fixture/verify.mjs both
+
+### T-04 Keep completed security notices on browser primaries and match the provider-free catalog
+- AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/approvalPresentation.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceHosts.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceHosts.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run ConnectDeviceHosts.test.tsx
