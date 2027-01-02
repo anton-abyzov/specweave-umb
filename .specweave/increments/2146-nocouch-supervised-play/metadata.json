@@ -1,15 +1,18 @@
 {
   "id": "2146-nocouch-supervised-play",
   "uuid": "8c6ae873-9111-491f-bb4e-eb1abf7402fd",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2027-01-02T02:29:20.462Z",
-  "updated": "2027-01-02T02:37:07.876Z",
-  "lastActivity": "2027-01-02T02:37:07.876Z",
+  "updated": "2027-01-02T02:41:33.100Z",
+  "lastActivity": "2027-01-02T02:41:33.100Z",
   "title": "Document supervised play and ship a runnable example",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/farstick"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2027-01-02T02:41:33.096Z",
+  "approvedAt": "2027-01-02T02:41:33.100Z"
 }
