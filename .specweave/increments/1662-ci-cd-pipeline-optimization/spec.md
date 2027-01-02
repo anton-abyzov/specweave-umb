@@ -86,6 +86,11 @@ The app owner retains PR 1611. Check the Windows desktop and server failures and
 Separate English-only and full-locale runs. Check the current deduplication logic and count redundant deployments independently from polling frequency.
 
 ### T-09 Meet the platform unit and end-to-end CI targets
-- AC: AC-04, AC-06 | Files: repositories/anton-abyzov/vskill-platform/.github/workflows/unit-tests.yml, repositories/anton-abyzov/vskill-platform/.github/workflows/0826-e2e.yml, repositories/anton-abyzov/vskill-platform/.github/workflows/0896-private-publishing.yml | Test: gh run list --repo anton-abyzov/vskill-platform --workflow unit-tests.yml
+- AC: AC-04, AC-06 | Files: repositories/anton-abyzov/vskill-platform/.github/workflows/unit-tests.yml, repositories/anton-abyzov/vskill-platform/.github/workflows/0826-e2e.yml, repositories/anton-abyzov/vskill-platform/.github/workflows/0896-private-publishing.yml, repositories/anton-abyzov/vskill-platform/scripts/ci/vitest-shards.config.mts, repositories/anton-abyzov/vskill-platform/scripts/ci/__tests__/vitest-shards.test.ts | Test: gh run list --repo anton-abyzov/vskill-platform --workflow unit-tests.yml
 
 Measure PR wall time, minutes by OS and billed cost separately. Preserve the exact setup cache, coverage thresholds and denominators, and the uptime probe cadence.
+
+### T-10 Meet the app pull request targets
+- AC: AC-01, AC-06 | Files: .specweave/increments/1662-ci-cd-pipeline-optimization/reports/ci-optimization-report.md | Test: gh run list --repo anton-abyzov/persi --workflow android.yml
+
+T-07 measured the gap but did not close it. On January 2, 2027 iOS Device Layout was 1.86 times faster, Android 1.48 times, and runner minutes did not fall.
