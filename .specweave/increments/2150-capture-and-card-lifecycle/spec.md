@@ -43,3 +43,6 @@ Use the shared agent recording instructions and a bounded helper with injected c
 
 ### T-03 Preserve recording errors and scope repository guidance
 - AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/AGENTS.md, repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.ts, repositories/anton-abyzov/specwithcode/apps/server/src/provider/RuntimeInstructions.test.ts, repositories/anton-abyzov/specwithcode/scripts/prompt-size.baseline.json, repositories/anton-abyzov/specwithcode/scripts/computer-use/capture-shots.mjs, repositories/anton-abyzov/specwithcode/scripts/computer-use/capture-shots.test.mjs | Test: cd repositories/anton-abyzov/specwithcode/scripts && node ../node_modules/vite-plus/bin/vp test run --config ../vite.config.ts --dir . computer-use/capture-shots.test.mjs
+
+### T-04 Keep late submission guards separate from Stop
+- AC: AC-03, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/EventSink.ts, repositories/anton-abyzov/specwithcode/apps/server/src/orchestration-v2/Orchestrator.questionAnswers.test.ts | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/orchestration-v2/Orchestrator.questionAnswers.test.ts
