@@ -12,7 +12,7 @@ menu{padding:0;display:flex;gap:9px;flex-wrap:wrap;margin:25px 0 18px}button{app
 </style></head><body><main>
 <header><b>PERSI &nbsp; / &nbsp; DEVICE APPROVAL</b><nav><a href="results.md">Reproduce</a><a href="trace.md">Trace</a><a href="https://github.com/anton-abyzov/persi/pull/2294">PR #2294</a></nav></header>
 <h1>Only the requested desktop prompts</h1>
-<p>Elm asked Oak to show general alerts. That choice used to redirect approval dialogs too. Each computer still checks its own approvals.</p>
+<p>Oak handles alerts for Elm. It used to show Elm’s pairing requests too. Now each computer shows only its own requests.</p>
 <menu><button>Remote request</button><button>Competing clicks</button><button>Retry</button><button>Later and Settings</button></menu>
 <div id="pair" aria-live="polite"></div><p id="note"></p>
 <section><strong>239 focused tests passed</strong><span>159 web &nbsp; · &nbsp; 72 server &nbsp; · &nbsp; 8 Android JVM</span><a href="evidence/focused.txt">Test output</a></section>
@@ -22,13 +22,13 @@ menu{padding:0;display:flex;gap:9px;flex-wrap:wrap;margin:25px 0 18px}button{app
 <p>Gemini 4 Neon checked all 5 fixes on this commit, including completed notices on remote clients. No findings.</p>
 <a href="reviews/review-gemini-4-neon-3.md">Read the verdict</a> · <a href="evidence/review-tests.txt">7 regression checks</a></article>
 <article><h2>Paused before merge and deployment</h2>
-<p>Both PRs have auto-merge off. Fresh CI is pending. The earlier local run has separate environment failures.</p>
-<a href="local-checks.md">Local checks</a> · <a href="results.md">Review history and privacy</a></article>
+<p>CI passed 34 checks and skipped 15. All 5 acceptance criteria were met. Both PRs remain open with auto-merge off.</p>
+<a href="verify.md">Verification</a> · <a href="local-checks.md">Earlier local failures</a> · <a href="results.md">Privacy</a></article>
 </div>
 <footer>Headless Chromium · Synthetic hosts and masked inputs. The left panel in each capture observes the test. The Android test separately verifies reconnection against a mock server. Select an image to open it at full size.</footer>
 </main><script>
 const scenes=[
-[["Before","Oak shows Elm’s request","remote-before"],["After","Oak stays quiet","remote-after"],"The general notification election is identical. Only the managed desktop serving the request can open a dialog."],
+[["Before","Oak shows Elm’s request","remote-before"],["After","Oak stays quiet","remote-after"],"Same phone, same request for Elm. Oak stays quiet. Someone already authorized can still review Elm in Settings."],
 [["Before","Later hides a rejected answer","answer-before"],["After","The error stays visible for correction","answer-after"],"Submit an invalid test response, press Later and Escape before the reply, then let the rejection arrive. The patched dialog sent no deferral."],
 [["Refused","The phone is still waiting","answer-after"],["Retried","The next retry connects","connected-after"],"Only after a corrected answer did the simulated host accept a retry. The Android client also opened one mock socket without a manual reconnect."],
 [["Deferred","Later leaves the phone waiting","later-after"],["Settings","Trusted clients can still review Elm","settings-after"],"Two separate scenarios. A deferral on Oak grants no access. An already authorized client can deliberately open Elm’s pending list."]];

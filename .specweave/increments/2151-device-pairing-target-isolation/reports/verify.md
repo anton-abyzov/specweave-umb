@@ -1,11 +1,11 @@
 # Verify — 2151-device-pairing-target-isolation
 
-PASS · 2027-01-02T07:19:24.636Z · commands from config testing.commands
+PASS · 2027-01-02T08:12:13.579Z · commands from config testing.commands
 
 ## Commands
 
 - Working directory: . (config testing.commands)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (14s)
+### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (15s)
 
 ```
 test_absent_and_idempotent (__main__.SafetyTests.test_absent_and_idempotent) ... ok
@@ -23,7 +23,7 @@ test_unpushed_commit_preserved (__main__.SafetyTests.test_unpushed_commit_preser
 test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests.test_unsafe_paths_urls_and_symlinks) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 13.781s
+Ran 13 tests in 14.713s
 
 OK
 ```
@@ -34,7 +34,7 @@ OK
 ```
 ..............................................
 ----------------------------------------------------------------------
-Ran 46 tests in 0.438s
+Ran 46 tests in 0.440s
 
 OK
 ```
@@ -45,7 +45,7 @@ OK
 ```
 .................
 ----------------------------------------------------------------------
-Ran 17 tests in 0.133s
+Ran 17 tests in 0.130s
 
 OK
 recorded
@@ -55,14 +55,14 @@ recorded
 ### `npm run verify:pr -- --jobs 1 --no-server` → exit 0 (0s)
 
 ```
-Verified by green GitHub CI on anton-abyzov/specwithcode@444dc80b60e4 (34 passing checks): https://github.com/anton-abyzov/persi/actions/runs/53261780886/job/164942515696
+Verified by green GitHub CI on anton-abyzov/specwithcode@4b51d649e1b0 (34 passing checks): https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040713
 ```
 
 - Working directory: repositories/anton-abyzov/specwithcode (config testing.ownerCommands)
 ### `npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards` → exit 0 (0s)
 
 ```
-Verified by green GitHub CI on anton-abyzov/specwithcode@444dc80b60e4 (34 passing checks): https://github.com/anton-abyzov/persi/actions/runs/53261780886/job/164946670868
+Verified by green GitHub CI on anton-abyzov/specwithcode@4b51d649e1b0 (34 passing checks): https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164965827457
 ```
 
 ## Acceptance criteria
@@ -86,5 +86,6 @@ Verified by green GitHub CI on anton-abyzov/specwithcode@444dc80b60e4 (34 passin
 | T-03 | done | codex-pairing | 7f6764125. Four scenarios at each revision, masked images, … |  |
 | T-04 | done | codex-pairing | 7f6764125. All 23 host tests passed including the remote pr… |  |
 | T-05 | done | codex-pairing | 444dc80b6. Four regressions failed before the fix. All 47 h… |  |
+| T-06 | done | codex-pairing | 4b51d649e. Both release notes retained. 9 identical files. … |  |
 
-5/5 done · 0 skipped · 0 claimed · 0 blocked · 0 stale · 0 open
+6/6 done · 0 skipped · 0 claimed · 0 blocked · 0 stale · 0 open

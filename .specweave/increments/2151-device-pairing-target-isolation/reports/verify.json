@@ -3,7 +3,7 @@
   "strictClose": {
     "errors": []
   },
-  "ranAt": "2027-01-02T07:19:24.636Z",
+  "ranAt": "2027-01-02T08:12:13.579Z",
   "increment": "2151-device-pairing-target-isolation",
   "commands": [
     {
@@ -31,11 +31,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "444dc80b60e4bd426e9f6c44bcba3827f206cab2",
+        "sha": "4b51d649e1b05fd2cd5157804ee81d7763d36914",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/53261780886/job/164942515696",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040713",
         "checksPassed": 34,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@444dc80b60e4 (34 passing checks): https://github.com/anton-abyzov/persi/actions/runs/53261780886/job/164942515696"
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@4b51d649e1b0 (34 passing checks): https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164960040713"
       }
     },
     {
@@ -45,11 +45,11 @@
       "source": "config testing.ownerCommands",
       "proof": {
         "kind": "ci-proof",
-        "sha": "444dc80b60e4bd426e9f6c44bcba3827f206cab2",
+        "sha": "4b51d649e1b05fd2cd5157804ee81d7763d36914",
         "repo": "anton-abyzov/specwithcode",
-        "url": "https://github.com/anton-abyzov/persi/actions/runs/53261780886/job/164946670868",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164965827457",
         "checksPassed": 34,
-        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@444dc80b60e4 (34 passing checks): https://github.com/anton-abyzov/persi/actions/runs/53261780886/job/164946670868"
+        "summary": "Verified by green GitHub CI on anton-abyzov/specwithcode@4b51d649e1b0 (34 passing checks): https://github.com/anton-abyzov/persi/actions/runs/53267293873/job/164965827457"
       }
     }
   ],
@@ -79,6 +79,10 @@
           {
             "id": "T-05",
             "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
           }
         ],
         "acceptance": "met",
@@ -103,6 +107,10 @@
           },
           {
             "id": "T-05",
+            "status": "done"
+          },
+          {
+            "id": "T-06",
             "status": "done"
           }
         ],
@@ -129,6 +137,10 @@
           {
             "id": "T-04",
             "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
           }
         ],
         "acceptance": "met",
@@ -150,6 +162,10 @@
           {
             "id": "T-05",
             "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
           }
         ],
         "acceptance": "met",
@@ -167,6 +183,10 @@
           {
             "id": "T-03",
             "status": "done"
+          },
+          {
+            "id": "T-06",
+            "status": "done"
           }
         ],
         "acceptance": "met",
@@ -175,8 +195,8 @@
     ]
   },
   "tasks": {
-    "total": 5,
-    "done": 5,
+    "total": 6,
+    "done": 6,
     "skipped": 0,
     "open": 0
   },

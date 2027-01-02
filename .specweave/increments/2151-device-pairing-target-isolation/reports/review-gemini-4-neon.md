@@ -1,4 +1,4 @@
-<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=unknown depth=deep repo=repositories/anton-abyzov/specwithcode base=949feffa9afceb0dcc127c2a2a8d146030ad915d head=4b51d649e1b05fd2cd5157804ee81d7763d36914 at=2027-01-02T07:45:41.335Z -->
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=unknown depth=deep repo=repositories/anton-abyzov/specwithcode base=949feffa9afceb0dcc127c2a2a8d146030ad915d head=4b51d649e1b05fd2cd5157804ee81d7763d36914 at=2027-01-02T08:12:48.918Z -->
 # Review: 2151 device approval isolation after rebase
 
 Verdict: ship · risk: low · 10 files · 0 findings (0 critical, 0 high)

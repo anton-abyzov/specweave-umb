@@ -1,16 +1,19 @@
 {
   "id": "2151-device-pairing-target-isolation",
   "uuid": "053a1cab-59a9-453d-8552-e0d5c03afa98",
-  "status": "active",
+  "status": "completed",
   "type": "bug",
   "priority": "P1",
   "created": "2027-01-02T06:24:33.112Z",
-  "updated": "2027-01-02T07:45:41.335Z",
-  "lastActivity": "2027-01-02T07:45:41.335Z",
+  "updated": "2027-01-02T08:12:59.595Z",
+  "lastActivity": "2027-01-02T08:12:59.595Z",
   "title": "Keep pairing prompts on the target machine and settle each click once",
   "project": "specweave-umb",
   "kind": "fix",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2027-01-02T08:12:59.593Z",
+  "approvedAt": "2027-01-02T08:12:59.595Z"
 }
