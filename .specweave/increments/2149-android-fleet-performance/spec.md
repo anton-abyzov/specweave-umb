@@ -51,3 +51,6 @@ Use the existing engine timer for passive updates and limit per-machine invalida
 
 ### T-03 Compare matched builds on the physical Android phone
 - AC: AC-03, AC-04 | Files: .specweave/increments/2149-android-fleet-performance/reports/android.md, .specweave/increments/2149-android-fleet-performance/reports/measurements | Test: python3 .specweave/increments/2149-android-fleet-performance/reports/benchmark/check.py --device-results
+
+### T-04 Check review findings for reconnects, linked projects and clock changes
+- AC: AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/android/sync/src/main/kotlin/com/specwithcode/sync/ShellSummaries.kt, repositories/anton-abyzov/specwithcode/apps/android/sync/src/test/kotlin/com/specwithcode/sync/ShellSummariesCacheTest.kt, repositories/anton-abyzov/specwithcode/apps/android/sync/src/test/kotlin/com/specwithcode/sync/LiveEngineTest.kt, .specweave/increments/2149-android-fleet-performance/reports/review.md | Test: cd apps/android && ./gradlew --offline :sync:test --tests '*ShellSummariesCacheTest' --tests '*LiveEngineTest'
