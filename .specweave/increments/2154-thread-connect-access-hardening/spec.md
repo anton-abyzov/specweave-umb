@@ -1,4 +1,4 @@
-# 1716 Harden thread credentials and Connect access
+# 2154 Harden thread credentials and Connect access
 
 ## Problem
 The owner approved remediation of five findings in the December 8, 2026 Persi security review. A thread, external client or webhook must act only with the authority the owner granted it. Owners need to see which credentials and routines change during rollout.
