@@ -1,0 +1,17 @@
+{
+  "id": "2143-prevent-premature-unblocked-stops",
+  "uuid": "8e26bcf3-cd67-4299-b3fb-18b967811568",
+  "status": "active",
+  "type": "feature",
+  "kind": "feature",
+  "priority": "P1",
+  "created": "2027-01-01T22:37:34.504Z",
+  "updated": "2027-01-02T17:26:36.920Z",
+  "lastActivity": "2027-01-02T17:26:36.920Z",
+  "title": "Prevent premature unblocked stops and tighten Full access approval guards",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
+}
