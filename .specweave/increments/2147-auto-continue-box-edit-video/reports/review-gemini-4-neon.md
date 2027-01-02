@@ -1,7 +1,8 @@
-<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=claude depth=standard repo=repositories/anton-abyzov/specwithcode base=2b60f89d0098dc1d2e6edac90d971b45b8c660f1 head=af26c6c3f137e5be426027f333edf6fb486f1ebf at=2027-01-02T07:26:18.284Z -->
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=claude depth=standard repo=repositories/anton-abyzov/specwithcode base=2b60f89d0098dc1d2e6edac90d971b45b8c660f1 head=af26c6c3f137e5be426027f333edf6fb486f1ebf at=2027-01-02T07:42:24.432Z -->
 # Review: 2147-auto-continue-box-edit-video (round 3)
 Verdict: ship · risk: low · 17 files · 0 findings
 Reviewer context: new session
+Recorded again on January 2, 2027, after verify: the same round 3 review of the same commit, not a new round.
 
 Reviewed checkout: `/Users/anton/.specwithcode/m4/scratch/2027-01-01-auto-continue-edit-video/app` (branch `2147-edit-video-everywhere`, HEAD `af26c6c3f137e5be426027f333edf6fb486f1ebf`, PR #2289).
 Scope: Round 3 diff `7187535f77..af26c6c3f137e5be426027f333edf6fb486f1ebf` (17 files) plus all send, claim, recovery, schema, and overlay callers touched by `draftFileId` and `RightPanelSheet`.
