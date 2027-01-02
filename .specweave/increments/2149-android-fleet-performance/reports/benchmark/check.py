@@ -1,6 +1,7 @@
 """Validate the range index, CPU benchmark, and (only on request) physical measurements."""
 import argparse
 import csv
+import json
 from math import ceil
 from pathlib import Path
 import re
@@ -36,7 +37,20 @@ def audit():
     require(len(indexed) == 288 == len(selected) and {key(x) for x in selected} == indexed, "Index mismatch")
     require(len(groups) == 12 and all(re.search(r"^### \d+\. " + re.escape(g) + "$", doc, re.M) for g in groups), "Missing comparison")
     for x in selected:
+        require(x["mechanism"].strip() and x["persi_assessment"].strip(), "Missing assessment")
         require(x["link"] == "https://github.com/pingdotgg/t3code/pull/" + x["pr"], "Unexpected link")
+    page = (changes / "phone.html").read_text()
+    match = re.search(r"^const trials=(.*?), changes=(.+);$", page, re.M)
+    require(match, "Missing interactive comparison data")
+    rows = json.loads(match[2])
+    expected = [[x[k] for k in ("pr", "comparison", "mechanism", "persi_assessment")] for x in selected]
+    require(len({x[0] for x in rows}) == 288 and sorted(rows) == sorted(expected), "Stale interactive comparisons")
+    charts = []
+    for name in ("jvm-review.csv", "jvm.csv"):
+        samples = read(base / "measurements" / name)
+        charts.append([list(stats([x for x in samples if x["side"] == side], field, 1000000))
+                       for field in ("cpu_ns", "wall_ns") for side in ("before", "after")])
+    require(json.loads(match[1]) == charts, "Stale chart values")
     print(f"{len(inventory)} commits. {len(selected)} selected changes across {len(groups)} comparisons.")
 
 
@@ -46,8 +60,9 @@ def stats(rows, metric, unit=1):
     return median(values), values[ceil(0.9 * len(values)) - 1]
 
 
-def cpu():
-    data = read(base / "measurements/jvm.csv")
+def cpu(filename):
+    print(filename)
+    data = read(base / "measurements" / filename)
     require(len(data) == 20, "Unexpected JVM run count")
     medians = []
     for side in ("before", "after"):
@@ -75,7 +90,17 @@ def correctness():
         require(any(r["scenario"] == scenario and int(r["current"]) == count and int(r["threads"]) == 100 * count
                     and int(r["chat_rows"]) == 300 and int(r["shell_subscriptions"]) == count
                     and int(r["shell_requests"]) == count for r in observed), "Protocol " + scenario)
-    print("167 focused tests, marker regression and 2 protocol scenarios verified.")
+    repeated = read(base / "measurements/protocol-review.csv")
+    require(all(x["default_landing"] == "list" for x in repeated) and
+            [{k:v for k,v in x.items() if k != "default_landing"} for x in repeated] == observed,
+            "Repeat protocol or list selection differs")
+    review = read(base / "measurements/review-tests.csv")
+    after = [x for x in review if x["phase"] == "after"]
+    require(sum(int(x["tests"]) for x in after) == 174 and len(after) == 6 and
+            all(int(x[k]) == 0 for x in after for k in ("failures", "errors", "skipped")), "Review run")
+    require(any(x["phase"] == "before" and x["failures"] == "1" and "expected:<Paused> but was:<Planned>" in x["detail"]
+                for x in review), "Missing clock reproduction")
+    print("167 initial tests, marker regression, 2 protocol scenarios and 174 follow-up tests verified.")
 
 
 def physical():
@@ -86,9 +111,11 @@ def physical():
     for side in ("before", "after"):
         samples = [r for r in rows if r["side"] == side and r["mode"] == "cold"]
         require(len({r["run"] for r in samples}) == len(samples) >= 10, "Need ten distinct cold runs")
-        for metric in ("first_draw_ms", "row_ms", "all_ms", "cpu_ms", "chat_ms"):
+        for metric in ("first_draw_ms", "row_ms", "all_ms", "cpu_ms", "open_ms", "chat_ms"):
             p50, p90 = stats(samples, metric)
             print(f"{side} {metric} median {p50:.1f} ms, p90 {p90:.1f} ms")
+        delays = [int(row["open_ms"]) - 20000 for row in samples]
+        print(f"{side} chat request offset from target, range {min(delays)} to {max(delays)} ms")
         for mode, metric in (("resume", "resume_ms"), ("silent", "eighteen_ms"), ("silent", "chat_ms")):
             values = [int(r[metric]) for r in rows if r["side"] == side and r["mode"] == mode]
             require(values and min(values) >= 0, "Missing " + mode + " " + metric)
@@ -100,7 +127,8 @@ if __name__ == "__main__":
     parser.add_argument("--device-results", action="store_true")
     args = parser.parse_args()
     audit()
-    cpu()
+    cpu("jvm.csv")
+    cpu("jvm-review.csv")
     correctness()
     if args.device_results:
         physical()

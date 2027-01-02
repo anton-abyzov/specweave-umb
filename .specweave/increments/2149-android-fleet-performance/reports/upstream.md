@@ -2,6 +2,8 @@
 
 **Start by cutting the work the phone repeats.** Android rebuilt the whole fleet when each status, configuration, list, device report and catch-up marker arrived. A change on one computer invalidated cached rows across the rest. In one matched 19-machine workload, processing 19 successive updates consumed a median 312.11 ms of CPU on the original JVM run and 30.46 ms with the new cache. This measures only list preparation. The [device record](android.md) tracks Android separately.
 
+[Search all 288 PR comparisons](changes/phone.html) by number or topic. The [second run](android.md#repeat-after-review) includes the follow-up clock fix.
+
 ## What the original experiment measured
 
 The [original post and image](https://x.com/theo/status/2139155422548500778) compare a Moto e15 running 2.6.3 with a development build. The [author’s reply](https://x.com/theo/status/2139155424616309029) names a stress case of 19 linked environments with roughly half a terabyte of history on the hosts. The phone did not download that history. The goal of under 3 seconds was aspirational.
@@ -29,7 +31,7 @@ Other timing keywords or relevant paths | 1735
 Outside the initial screen | 7738
 ```
 
-The [comparison index](changes/comparisons.tsv) assigns all 255 performance-labelled commits in the first group and 33 further changes to the 12 comparisons below. The full range index starts [here](changes/range-01.tsv). Each row has a SHA, source date, PR when the subject supplies one, search signals, triage group and detailed comparison group if selected. The last column is blank for screening-only rows. The broad keyword screen deliberately includes false positives. A source path match alone does not establish product parity. Source and diff inspection concentrated on the high-impact paths below. This is a full range screen and targeted code review, not a line-by-line review of 12,143 patches.
+The [comparison index](changes/comparisons.tsv) identifies the mechanism and Persi assessment for each of the 255 performance-labelled commits in the first group and 33 further changes. These 288 comparisons include the work already in native clients, proposed changes, follow-up tests and changes specific to a different stack. The 12 sections below explain the priorities. The full range index starts [here](changes/range-01.tsv). Each row has a SHA, source date, PR when the subject supplies one, search signals, triage group and detailed comparison group if selected. The last column is blank for screening-only rows. The broad keyword screen deliberately includes false positives. A source path match alone does not establish product parity. Source and diff inspection concentrated on the high-impact paths below. This is a full range screen and targeted code review, not a line-by-line review of 12,143 patches.
 
 [Persi main](https://github.com/anton-abyzov/persi/tree/1da23e93ad5874406f213d22226c10bc76ca0059) is the comparison point. The selected [Android diff](https://github.com/anton-abyzov/persi/compare/1da23e93ad5874406f213d22226c10bc76ca0059...f0837b8c11df4ca94620a7ba3c9018a14981b69c) is independent of [#2281](https://github.com/anton-abyzov/persi/pull/2281), checked at `b4ee5e51a5`. Both patches apply together. The separate iPhone cache effort, 2148, was assigned on another machine. I have not counted its prospective results as shipped. Increment 1624’s desktop/server benchmarks do not measure this workload.
 

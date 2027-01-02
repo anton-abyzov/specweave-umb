@@ -41,6 +41,8 @@ class FleetProtocol {
                 }
                 assertEquals(19, state.machines.size)
                 assertTrue(state.recentThreads.isNotEmpty())
+                assertEquals(expected, state.automatedProjects.size)
+                assertEquals(null, PersiRouting.defaultLanding(state.aide, state.projects))
                 if (expected == 19) assertTrue(state.allShellsLoaded)
                 val session = model.session(ChatTarget.Thread(ThreadRef("lab-0", "thr_1")))
                 model.openSession(session)

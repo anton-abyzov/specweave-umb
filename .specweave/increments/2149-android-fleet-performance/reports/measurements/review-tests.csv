@@ -1,0 +1,9 @@
+phase,suite,tests,failures,errors,skipped,detail
+before,LiveEngineTest,2,0,0,0,
+before,ShellSummariesCacheTest,10,1,0,0,movingBackAcrossASnoozeInTheSameMinute / java.lang.AssertionError: expected:<Paused> but was:<Planned>
+after,ConnectEngineTest,32,0,0,0,
+after,FleetPublicationTest,1,0,0,0,
+after,LiveEngineTest,108,0,0,0,
+after,RepositoryPlaceTest,4,0,0,0,
+after,ShellReducerTest,20,0,0,0,
+after,ShellSummariesCacheTest,9,0,0,0,

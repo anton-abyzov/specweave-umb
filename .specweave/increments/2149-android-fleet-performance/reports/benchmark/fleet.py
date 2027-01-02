@@ -18,6 +18,8 @@ def build(root, host):
                       orchestrationProtocolVersion=2, capabilities=dict(connectionProbe=True))
     shell = json.loads((fixtures / "shellStreamItem.snapshot.json").read_text())["snapshot"]
     shell["projects"][0].update(title=f"Project {host + 1}", workspaceRoot=f"/work/project-{host}")
+    # A user project auto-opens its coordinator. Keep the list visible for row-draw.
+    shell["projects"][0]["workspaceSettings"]["origin"] = "automated"
     template = shell["threads"][0]
     shell["threads"] = []
     for row in range(ROWS):

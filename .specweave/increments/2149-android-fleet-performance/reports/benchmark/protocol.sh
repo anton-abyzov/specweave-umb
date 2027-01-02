@@ -17,7 +17,7 @@ for mode in allPeers oneSilent; do
         kill -0 "$pid" || { cat "$out/$mode.http"; exit 1; }
         sleep 0.1
     done
-    (cd apps/android && ./gradlew --max-workers=2 --init-script "$WORKLOAD/workload.gradle" :sync:test --tests "*FleetProtocol.$mode" > "$out/$mode.log" 2>&1) || { tail -24 "$out/$mode.log"; exit 1; }
+    (cd apps/android && ./gradlew --offline --max-workers=2 --init-script "$WORKLOAD/workload.gradle" :sync:test --tests "*FleetProtocol.$mode" > "$out/$mode.log" 2>&1) || { tail -24 "$out/$mode.log"; exit 1; }
     grep 'PEERS,' "$out/$mode.log"
     kill "$pid"
     wait "$pid" 2>/dev/null || true

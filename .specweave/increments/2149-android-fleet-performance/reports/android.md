@@ -1,6 +1,6 @@
 # Android fleet performance evidence
 
-**The phone is reserved for release verification.** These results cover list preparation on the JVM and engine behavior. No before/after phone timings, Android screenshots or live-account claims yet.
+**Phone work is paused for sign-in and QA.** A read-only check before the pause confirmed the Redmi’s Android model code `M2006C3LG`, Android 10 (API 29), 32-bit ARM, Persi 1.1.0 build 14 and no existing lab package. No benchmark was installed or launched. The benchmark requires both Anton’s explicit handback and QA’s release before any further device interaction, including reads. No physical timings, screenshots or live-account outcomes are claimed.
 
 ```chart
 bars | CPU for 19 list updates on the JVM | ms
@@ -9,6 +9,12 @@ After | 30.459
 ```
 
 Each bar is the median of 10 runs. The 90th percentile fell from 322.885 to 37.644 ms. The median reduction was **90.24%**. This measures a single thread preparing the list, excluding networking, persistence, rendering and startup. The host was busy. Wall time varied more than CPU time, from a median of 390.210 ms and p90 of 614.372 ms to 33.081 ms and 41.415 ms.
+
+## Repeat after review
+
+[The reverse-order run](measurements/jvm-review.csv) used the revised cache at `20c93d788c13657ba5cb261403c1d07deb070616` first, followed by the same baseline. Median CPU time fell from 331.512 to 31.448 ms, a **90.51%** reduction. The p90 fell from 343.813 to 33.891 ms. The same 1,900-row correctness check passed on every run.
+
+The host was concurrently building another APK. Median elapsed time fell from 707.198 to 278.654 ms, with p90 of 1,181.915 and 448.820 ms respectively. That variability is why the CPU comparison is the primary result. A 90% reduction in this one computation does not predict an equivalent reduction in phone startup time. See the [review findings and follow-up](review.md) for the clock fix and 174-case run.
 
 ## What was held constant
 
@@ -30,21 +36,25 @@ The Kotlin engine with the reconnect patch applied reached 19 current peers and 
 
 ## Package checks before installation
 
+The matched comparison uses `1da23e93ad` and `20c93d788c`, both with [#2281](https://github.com/anton-abyzov/persi/pull/2281) at `b4ee5e51a5`. The revised build took 4 minutes 24 seconds and supersedes the unsigned package at `f0837b8c11`.
+
+The [repeat protocol test](measurements/protocol-review.csv) uses test projects tagged `origin=automated`. An ordinary project can open its coordinator automatically. With both 19 and 18 responsive hosts the test confirmed that Home stayed selected, so the first list draw can be measured separately. The benchmark excludes automatic coordinator opening.
+
 Both isolated, unsigned release builds passed [offline inspection](benchmark/lab_apk.py). The [package record](measurements/lab-apk.csv) includes SHA-256 hashes, version codes and compiled sizes. The manifests and shortcut targets match. All 4 schemes and 4 provider authorities belong to the lab and all 3 shortcuts target it. Both have version code 14 and include 32-bit ARM. Push configuration is empty. Release optimization kept the draw markers. Only the changed build contains the new cache reference type in its R8 mapping.
 
 The APKs are the same length but their compiled code differs. Each APK already includes an ART baseline profile. This does not demonstrate coverage of Persi’s cold path. Do not reset the device or compilation state. Keep equal warmups and identify the order and possible profile carryover in the results. The runner checks the specific code and manifest for its arm before it will accept a signed APK. No signature or installation claim follows from these offline checks.
 
 ## Matched phone protocol
 
-Use only the isolated release build after the release verifier hands off the device. The [staging script](benchmark/prepare.py) exports Android sources from each revision, applies the same reconnect patch, replaces the application ID, URL schemes and shortcut targets, and injects timing markers. It does not install anything. Retain release minification, use the verified release signing identity and at least the installed version code, include 32-bit ARM and keep push disabled. No instrumentation, uninstalls, data clearing, compilation resets or downgrades. Keep raw logs private.
+Use only the isolated release build after both handoffs. The [staging script](benchmark/prepare.py) exports Android sources from each revision, applies the same reconnect patch, replaces the application ID, URL schemes and shortcut targets, and injects timing markers. It does not install anything. Retain release minification, use the verified release signing identity and at least the installed version code, include 32-bit ARM and keep push disabled. No instrumentation, uninstalls, data clearing, compilation resets or downgrades. Keep raw logs private.
 
 [The peer service](benchmark/fleet.py) binds 19 loopback ports. Each simulated host takes 35–47 ms per HTTP request, 40 ms for configuration and 35 ms before confirming the cursor. Its list includes 100 active threads. Opening the first conversation exercises older-server fallback and 300 messages. One additional trial deliberately stalls the last machine for 120 seconds. These are controlled direct routes. They cannot measure Clerk, relay congestion, production fleet sizes or cellular latency.
 
-[The runner](benchmark/run.py) accepts only the isolated package and the expected release certificate. It supplies explicit activity components. The first launch provisions synthetic direct pairings only once and is excluded from the repeated cold launches. Each measured launch starts a fresh process with retained data. The runner records model, API, ABI, battery temperature, process-relative times, CPU at catch-up and one PSS sample after opening chat. PSS is not a peak. It retains per-process timing logs and captures only the foreground lab.
+[The runner](benchmark/run.py) accepts only the isolated package and the expected release certificate. It supplies explicit activity components and checks that the launcher is in front before installation, initial launch and return from the background. Later trials require the lab to retain focus. The first launch provisions synthetic direct pairings only once and is excluded from the repeated cold launches. Each measured launch starts a fresh process with retained data. The runner records model, API, ABI, battery temperature, process-relative times, CPU at catch-up and one PSS sample after opening chat. PSS is not a peak. It retains per-process timing logs and captures only the foreground lab.
 
 - Measure the first window draw separately from the first rendered thread row. A draw callback does not measure panel latency.
 - Count a machine as current only after it is online, has a timestamp and is no longer stale. The full mark also requires all 1,900 rows. A cached row or a transport connection alone cannot pass.
-- Request the first chat 20 seconds after launch starts. Measure from intent delivery to the first drawn chat row. Report a late request if Android itself delays the launch command.
+- Request the first chat 20 seconds after launch starts. Measure from intent delivery to the first drawn chat row. Record the process-relative intent time in `open_ms` so request timing can be checked separately from the chat draw.
 - Record a 45-second background interval and measure from the same process's return to all current. Check for process loss.
 - With one machine stalled, require 18 current and a usable chat without a false all-current mark. Keep misses and failed samples separate from successful timings.
 
@@ -52,4 +62,4 @@ Use only the isolated release build after the release verifier hands off the dev
 
 From a private export of the app, point `WORKLOAD` to this report’s [benchmark directory](benchmark/). In the Android project run `./gradlew --max-workers=2 --init-script "$WORKLOAD/workload.gradle" :sync:test --tests '*FleetWorkload'` for each revision. The [protocol test](benchmark/FleetProtocol.kt) runs through the real Kotlin HTTP and WebSocket code. From the export root, run `bash "$WORKLOAD/protocol.sh" "$PRIVATE_OUTPUT"` with Python and aiohttp in a private environment. The protocol test never contacts a device.
 
-For each signed lab APK, the runner takes `--release-handoff-confirmed --serial "$SERIAL" --certificate "$CERTIFICATE" --repo "$EXPORT" --side "$SIDE" --apk "$APK" --output "$PRIVATE_OUTPUT"`. Use distinct output folders. Combine measurements after checking the logs. Run `python3 "$WORKLOAD/check.py" --device-results` to require both matched samples, chat, background and silent-peer trials. Keep the [source comparison](upstream.md) with the results.
+For each signed lab APK, the runner takes `--owner-handoff-confirmed --qa-release-confirmed --serial "$SERIAL" --certificate "$CERTIFICATE" --repo "$EXPORT" --side "$SIDE" --apk "$APK" --output "$PRIVATE_OUTPUT"`. Use distinct output folders. Combine measurements after checking the logs. Run `python3 "$WORKLOAD/check.py" --device-results` to require both matched samples, chat, background and silent-peer trials. Keep the [source comparison](upstream.md) with the results.

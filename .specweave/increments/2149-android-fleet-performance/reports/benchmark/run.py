@@ -1,4 +1,4 @@
-"""Run a signed isolated lab package only after the release verifier hands off the phone."""
+"""Run a signed isolated lab package only after the owner and QA both release the phone."""
 import argparse
 import csv
 import hashlib
@@ -15,7 +15,7 @@ from lab_apk import LAB, inspect_apk
 
 COMPONENT = LAB + "/com.specwithcode.android.MainActivity"
 RELEASE = "com.specwithcode.android"
-FIELDS = "side mode run model sdk abi temp_tenths first_draw_ms row_ms half_ms eighteen_ms all_ms cpu_ms chat_ms resume_ms pss_kb".split()
+FIELDS = "side mode run model sdk abi temp_tenths first_draw_ms row_ms half_ms eighteen_ms all_ms cpu_ms open_ms chat_ms resume_ms pss_kb".split()
 HERE = Path(__file__).resolve().parent
 
 
@@ -53,7 +53,8 @@ def inspect():
     require("Signer #1 certificate SHA-256 digest: " + opt.certificate.lower() in cert.splitlines(), "Signer mismatch")
     require(opt.serial and adb("get-state") == "device", "Operator-selected device is unavailable")
     model, sdk, abi = [shell("getprop", "ro." + prop) for prop in ("product.model", "build.version.sdk", "product.cpu.abi")]
-    require(model == "Redmi 9A" and sdk == "29" and abi == "armeabi-v7a", "Unexpected device")
+    require(model == "M2006C3LG" and shell("getprop", "ro.product.device") == "dandelion"
+            and sdk == "29" and abi == "armeabi-v7a", "Unexpected device")
     installed = shell("pm", "list", "packages", RELEASE).splitlines()
     require("package:" + RELEASE in installed, "Missing release")
     code = apk["version_code"]
@@ -90,8 +91,19 @@ def peers(silent):
             server.wait(timeout=10)
 
 
-def focused():
-    return any(LAB + "/" in l for l in shell("dumpsys", "window", "windows").splitlines() if "mCurrentFocus=" in l)
+def focused(package=LAB):
+    expected = re.compile(r"(?:^|\s)" + re.escape(package) + "/")
+    return any(expected.search(line) for line in shell("dumpsys", "window").splitlines()
+               if "mCurrentFocus=" in line)
+
+
+def require_home():
+    launcher = shell("cmd", "package", "resolve-activity", "--brief",
+                     "-a", "android.intent.action.MAIN", "-c", "android.intent.category.HOME")
+    top = launcher.splitlines()[-1] if launcher else ""
+    package, separator, _ = top.partition("/")
+    require(separator and package not in (LAB, RELEASE, "android") and focused(package),
+            "Home screen is not in front. Leave the phone alone.")
 
 
 def shot(name):
@@ -125,7 +137,7 @@ def marks(path, pid, labels, resumed=False):
             return events
         require(time.monotonic() < deadline and shell("pidof", LAB) == pid,
                 f"Check {path}. Missing {labels - events.keys()}")
-        time.sleep(.45)
+        time.sleep(.65)
 
 
 def emit(row):
@@ -140,8 +152,13 @@ def emit(row):
 
 
 def launch(info, run, mode):
+    print("Starting", mode, run, flush=True)
     temp = number(r"temperature: (\d+)", shell("dumpsys", "battery"))
     stem = opt.output / (mode + str(run))
+    if mode == "warmup":
+        require_home()
+    else:
+        require(focused(), "The lab lost focus between trials")
     shell("am", "force-stop", LAB)
     start = time.monotonic()
     open_lab()
@@ -150,8 +167,11 @@ def launch(info, run, mode):
     silent = mode == "silent"
     labels = {"first-draw", "row-draw", "half", "eighteen" if silent else "all"}
     # Open at a fixed offset even if the last peer is still joining.
+    marks(stem.with_suffix(".start"), pid, {"first-draw"})
     time.sleep(max(0, start + 20 - time.monotonic()))
     require(focused(), "Unexpected foreground app")
+    if mode == "warmup":
+        shot("list")
     open_lab("thread/lab-0/thr_1")
     events = marks(stem.with_suffix(".log"), pid, labels | {"open", "chat-draw"})
     if mode != "warmup":
@@ -166,15 +186,16 @@ def launch(info, run, mode):
     common = dict(info, run=run, temp_tenths=temp)
     emit(dict(common, mode=mode, first_draw_ms=elapsed("first-draw"), row_ms=elapsed("row-draw"),
               half_ms=elapsed("half"), eighteen_ms=elapsed("eighteen"), all_ms=elapsed("all"),
-              cpu_ms=events["eighteen" if silent else "all"][1], chat_ms=chat, pss_kb=pss))
+              cpu_ms=events["eighteen" if silent else "all"][1], open_ms=elapsed("open"), chat_ms=chat, pss_kb=pss))
     if mode == "cold" and run == 1:
         shot("chat")
+    require(focused(), "The lab lost focus after chat")
     open_lab("home")
     if mode == "cold" and run == 1:
-        shot("list")
         require(focused(), "Unexpected focus before backgrounding")
         shell("am", "start", "-W", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.HOME")
         time.sleep(45)
+        require_home()
         require(shell("pidof", LAB) == pid, "Process lost while backgrounded")
         open_lab()
         after = marks(stem.with_suffix(".resume"), pid, {"resume", "all"}, True)
@@ -184,10 +205,18 @@ def launch(info, run, mode):
 def main():
     os.umask(0o077)
     info = inspect()
+    require_home()
+    print("Lab preflight passed", info, flush=True)
     opt.output.mkdir(parents=True, exist_ok=False)
     (opt.output / "artifact.sha256").write_text(hashlib.sha256(opt.apk.read_bytes()).hexdigest() + "\n")
-    result = adb("install", "-r", str(opt.apk), timeout=120)
-    require("Success" in result, result)
+    if opt.already_installed:
+        path = shell("pm", "path", LAB)
+        require(path.startswith("package:/data/app/" + LAB + "-") and path.endswith("/base.apk"), "Unexpected lab path")
+        require(shell("sha256sum", path[8:]).split()[0] == hashlib.sha256(opt.apk.read_bytes()).hexdigest(), "Installed lab differs")
+    else:
+        result = adb("install", "-r", str(opt.apk), timeout=120)
+        require("Success" in result, result)
+    print("Lab ready", flush=True)
     # Install in place. Never clear data, reset compilation state, or run instrumentation.
     with peers(False):
         launch(info, 0, "warmup")
@@ -198,14 +227,16 @@ def main():
     shell("am", "force-stop", LAB)
     with (opt.output / "device.csv").open() as f:
         cold = [r for r in csv.DictReader(f) if r["mode"] == "cold"]
-    for k in ("first_draw_ms", "row_ms", "all_ms", "cpu_ms", "chat_ms", "pss_kb"):
+    for k in ("first_draw_ms", "row_ms", "all_ms", "cpu_ms", "open_ms", "chat_ms", "pss_kb"):
         values = sorted(int(r[k]) for r in cold)
         print(k, "median", median(values), "p90", values[ceil(.9*len(values))-1])
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--release-handoff-confirmed", action="store_true", required=True)
+    parser.add_argument("--owner-handoff-confirmed", action="store_true", required=True)
+    parser.add_argument("--qa-release-confirmed", action="store_true", required=True)
+    parser.add_argument("--already-installed", action="store_true")
     parser.add_argument("--serial", required=True)
     parser.add_argument("--certificate", required=True, help="Confirmed release SHA-256 certificate digest")
     parser.add_argument("--side", choices=["before", "after"], required=True)
