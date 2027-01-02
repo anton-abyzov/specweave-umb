@@ -1,0 +1,6 @@
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149#cd93abd43e92","at":"2027-01-02T07:33:29.945Z","note":"review by gemini-4-neon (google) at a53bc449496c: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149#c693b7d2525f","at":"2027-01-02T07:37:10.379Z","note":"review by gemini-4-neon (google) at 7151baf60fe2: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149#dfc837159d66","at":"2027-01-02T07:57:03.577Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max-149#dfc837159d66","at":"2027-01-02T07:57:03.579Z","note":"session f8d4f520-595a-4c6a-b7ff-a21a15f4c943","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max-149#dfc837159d66","at":"2027-01-02T07:57:03.580Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max-149#dfc837159d66","at":"2027-01-02T07:57:03.581Z","evidence":"red 9feb4b625: 2 failed/27 passed; green 9ee6d28eb: 30 passed, lint 0, tsc 0. reports/red-green.md\nHEAD b796c67016","model":"claude-opus-5-5[1m]"}

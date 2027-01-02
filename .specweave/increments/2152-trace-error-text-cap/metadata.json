@@ -1,12 +1,15 @@
 {
   "id": "2152-trace-error-text-cap",
   "uuid": "408a01b9-31e0-4793-b2fc-a6559dfd15bd",
-  "status": "planned",
+  "status": "active",
   "type": "bug",
   "priority": "P2",
   "created": "2027-01-02T07:25:59.720Z",
-  "updated": "2027-01-02T07:25:59.720Z",
-  "lastActivity": "2027-01-02T07:25:59.720Z",
+  "updated": "2027-01-02T07:57:03.581Z",
+  "lastActivity": "2027-01-02T07:57:03.581Z",
   "title": "Cap failed span cause and status text in the local trace file",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
