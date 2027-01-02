@@ -1,0 +1,34 @@
+--- a/apps/android/sync/src/test/kotlin/com/specwithcode/sync/LiveEngineTest.kt
++++ b/apps/android/sync/src/test/kotlin/com/specwithcode/sync/LiveEngineTest.kt
+@@ -252,5 +252,5 @@
+                         "orchestration.subscribeShell" -> {
+                             shellStreams += this to id
+-                            chunk(webSocket, id, """[{"kind":"synchronized"}]""")
++                            if (shellStreams.size == 1) chunk(webSocket, id, """[{"kind":"synchronized"}]""")
+                         }
+                         // A deleted thread has no stream, as the server refuses it.
+@@ -578,4 +578,24 @@
+
+     @Test
++    fun secondSocketNeedsItsOwnMarker() = runBlocking {
++        configExtra = ""","shellResumeCompletionMarker":true"""
++        val (live, model) = start(timing = LiveTiming(publishIntervalMillis = 1))
++        val first = eventually { model.machines.singleOrNull()?.takeIf { it.caughtUpAt != null && !it.isStale } }
++        peers.first().socket?.close(1001, "going away")
++        val (peer, id) = eventually { shellStreams.getOrNull(1) }
++        val waiting = kotlinx.coroutines.withContext(live.engineDispatcher) {
++            live.publishNow()
++            model.machines.single()
++        }
++        assertEquals(MachineStatus.Connected, waiting.status)
++        assertTrue(waiting.isStale)
++        assertNull(waiting.caughtUpAt)
++        assertTrue(model.recentThreads.isNotEmpty())
++        peer.push(id, """[{"kind":"synchronized"}]""")
++        eventually { model.machines.singleOrNull()?.takeIf { !it.isStale && it.caughtUpAt != null && it.caughtUpAt != first.caughtUpAt } }
++        Unit
++    }
++
++    @Test
+     fun reconnectTakesAFreshSnapshotAndResubscribes() = runBlocking {
+         val (_, model) = start()

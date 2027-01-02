@@ -1,0 +1,8 @@
+name,tests,failures,errors,skipped
+com.specwithcode.sync.ConnectEngineTest,32,0,0,0
+com.specwithcode.sync.FleetPublicationTest,1,0,0,0
+com.specwithcode.sync.LiveEngineTest,107,0,0,0
+com.specwithcode.sync.ShellReducerTest,20,0,0,0
+com.specwithcode.sync.ShellSummariesCacheTest,7,0,0,0
+secondSocketNeedsItsOwnMarker-before,1,1,0,0
+secondSocketNeedsItsOwnMarker-after,1,0,0,0

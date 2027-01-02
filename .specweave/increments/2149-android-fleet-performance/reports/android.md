@@ -1,0 +1,49 @@
+# Android fleet performance evidence
+
+**The phone is reserved for release verification.** These results cover list preparation on the JVM and engine behavior. No before/after phone timings, Android screenshots or live-account claims yet.
+
+```chart
+bars | CPU for 19 list updates on the JVM | ms
+Before | 312.113
+After | 30.459
+```
+
+Each bar is the median of 10 runs. The 90th percentile fell from 322.885 to 37.644 ms. The median reduction was **90.24%**. This measures a single thread preparing the list, excluding networking, persistence, rendering and startup. The host was busy. Wall time varied more than CPU time, from a median of 390.210 ms and p90 of 614.372 ms to 33.081 ms and 41.415 ms.
+
+## What was held constant
+
+[The Kotlin workload](benchmark/FleetWorkload.kt) builds a saved list for 19 independent machines with 100 threads each. One by one, all 19 become available. Each update runs the whole projection. This deliberately gives the new timer no credit. Every run checks all 1,900 threads and the full model against an uncached build. Each arm ran 5 warmups, then 10 recorded rounds on JDK 21. The main arm ran first. These are repeated executions of one synthetic workload. Projects with many cross-machine links will reuse fewer rows.
+
+The pre-change Android code comes from [the baseline](https://github.com/anton-abyzov/persi/commit/1da23e93ad5874406f213d22226c10bc76ca0059). The changed projection matches [the submitted change](https://github.com/anton-abyzov/persi/commit/f0837b8c11df4ca94620a7ba3c9018a14981b69c). A subsequent reconnect guard in the same change does not run in this workload. Neither JVM arm includes [the other reconnect patch](https://github.com/anton-abyzov/persi/pull/2281). The matched phone builds include it in **both** arms at `b4ee5e51a5`.
+
+[Source measurements](measurements/jvm.csv) contain the 20 observations in nanoseconds. [The evidence check](benchmark/check.py) verifies the commit range, comparisons, round numbers, medians, nearest-rank p90 and CPU target. It requires separate device records for the phone gate.
+
+## Correctness
+
+[PR #2291](https://github.com/anton-abyzov/persi/pull/2291) built a minified Android release APK locally. See [focused cases](measurements/tests.csv), the [temporary marker test](benchmark/two-sockets.patch) and [integration results](measurements/protocol.csv).
+
+The focused Android suites ran 167 tests with zero failures, errors or skips. They cover the publication deadline and immediate flush, independent rows, placement and handoff visibility, shell reduction, direct and Connect sessions. The virtual clock test adds a 19th machine after 49 ms. The first deadline still publishes the final list at 50 ms. A manual flush cancels the scheduled rebuild.
+
+A separate reconnect test held back the second socket's completion marker. The old code exposed the previous timestamp and failed. The patched code showed no catch-up time until the second socket's own marker. A stale saved list can still be shown while this happens.
+
+The Kotlin engine with the reconnect patch applied reached 19 current peers and 1,900 threads. With one peer deliberately silent, the other 18 reached 1,800 threads. Both opened a full 300-row conversation. The first draft had 300 messages but only one visible timeline item. The corrected peer emits an item for each message, and the check now requires all 300 transcript model rows. The peer has no fleet discovery endpoint, so the direct pairings remain independent.
+
+## Matched phone protocol
+
+Use only the isolated release build after the release verifier hands off the device. The [staging script](benchmark/prepare.py) exports Android sources from each revision, applies the same reconnect patch, replaces the application ID, URL schemes and shortcut targets, and injects timing markers. It does not install anything. Retain release minification, use the verified release signing identity and at least the installed version code, include 32-bit ARM and keep push disabled. No instrumentation, uninstalls, data clearing, compilation resets or downgrades. Keep raw logs private.
+
+[The peer service](benchmark/fleet.py) binds 19 loopback ports. Each simulated host takes 35–47 ms per HTTP request, 40 ms for configuration and 35 ms before confirming the cursor. Its list includes 100 active threads. Opening the first conversation exercises older-server fallback and 300 messages. One additional trial deliberately stalls the last machine for 120 seconds. These are controlled direct routes. They cannot measure Clerk, relay congestion, production fleet sizes or cellular latency.
+
+[The runner](benchmark/run.py) accepts only the isolated package and the expected release certificate. It supplies explicit activity components. The first launch provisions synthetic direct pairings only once and is excluded from the repeated cold launches. Each measured launch starts a fresh process with retained data. The runner records model, API, ABI, battery temperature, process-relative times, CPU at catch-up and one PSS sample after opening chat. PSS is not a peak. It retains per-process timing logs and captures only the foreground lab.
+
+- Measure the first window draw separately from the first rendered thread row. A draw callback does not measure panel latency.
+- Count a machine as current only after it is online, has a timestamp and is no longer stale. The full mark also requires all 1,900 rows. A cached row or a transport connection alone cannot pass.
+- Request the first chat 20 seconds after launch starts. Measure from intent delivery to the first drawn chat row. Report a late request if Android itself delays the launch command.
+- Record a 45-second background interval and measure from the same process's return to all current. Check for process loss.
+- With one machine stalled, require 18 current and a usable chat without a false all-current mark. Keep misses and failed samples separate from successful timings.
+
+## Reproduction
+
+From a private export of the app, point `WORKLOAD` to this report’s [benchmark directory](benchmark/). In the Android project run `./gradlew --max-workers=2 --init-script "$WORKLOAD/workload.gradle" :sync:test --tests '*FleetWorkload'` for each revision. The [protocol test](benchmark/FleetProtocol.kt) runs through the real Kotlin HTTP and WebSocket code. From the export root, run `bash "$WORKLOAD/protocol.sh" "$PRIVATE_OUTPUT"` with Python and aiohttp in a private environment. The protocol test never contacts a device.
+
+For each signed lab APK, the runner takes `--release-handoff-confirmed --serial "$SERIAL" --certificate "$CERTIFICATE" --repo "$EXPORT" --side "$SIDE" --apk "$APK" --output "$PRIVATE_OUTPUT"`. Use distinct output folders. Combine measurements after checking the logs. Run `python3 "$WORKLOAD/check.py" --device-results` to require both matched samples, chat, background and silent-peer trials. Keep the [source comparison](upstream.md) with the results.

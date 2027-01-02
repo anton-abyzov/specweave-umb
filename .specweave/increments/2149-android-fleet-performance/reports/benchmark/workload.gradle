@@ -1,0 +1,11 @@
+gradle.beforeProject { p ->
+    if (p.path == ':sync') {
+        p.pluginManager.withPlugin('org.jetbrains.kotlin.jvm') {
+            p.kotlin.sourceSets.test.kotlin.srcDir(System.getenv('WORKLOAD'))
+            p.tasks.named('test') {
+                testLogging.showStandardStreams = true
+                outputs.upToDateWhen { false }
+            }
+        }
+    }
+}
