@@ -6,3 +6,7 @@
 {"t":"T-01","e":"done","by":"claude@antons-macbook-m4max-149#dfc837159d66","at":"2027-01-02T07:57:03.581Z","evidence":"red 9feb4b625: 2 failed/27 passed; green 9ee6d28eb: 30 passed, lint 0, tsc 0. reports/red-green.md\nHEAD b796c67016","model":"claude-opus-5-5[1m]"}
 {"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max-149#dfc837159d66","at":"2027-01-02T07:57:05.449Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-02","e":"done","by":"claude@antons-macbook-m4max-149#dfc837159d66","at":"2027-01-02T07:57:05.451Z","evidence":"PR #2297 at 9ee6d28eb; reviews ship x2 (gemini-4-neon-1, -2); red-green.md\nHEAD b796c67016","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149#6865f870491b","at":"2027-01-02T08:09:19.909Z","note":"review by gemini-4-neon (google) at 9ee6d28eb486: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max-149#dd74b467c329","at":"2027-01-02T08:44:36.248Z","note":"review by gemini-4-neon (google) at 5a2adff30ac5: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149#dfc837159d66","at":"2027-01-02T08:45:13.841Z","status":"ready_for_review","model":"claude-opus-5-6"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max-149#dfc837159d66","at":"2027-01-02T08:45:13.843Z","status":"completed","model":"claude-opus-5-6"}
