@@ -167,3 +167,9 @@ X, December 3, about 11:20 AM Eastern, after the owner cleared the check. All as
 
 - Report: `2027-01-02-persi-creator-wave-january-2027-90adf4-c2044a.md`. Anton answered "yes, all 4" for the drafts to Povilas Korop, Mark Kashef, Lyubomir Stoykov and Ray Amjad.
 - One-time routine "Email the 4 approved Persi creators" runs Monday, January 4, 2027, 9:30 AM Eastern, from anton.abyzov@gmail.com through Persi's Gmail tools, which show one Send card before sending. Nothing sent yet. $0 spent; each payment needs its own yes.
+- January 2, 2027, about 3 AM Eastern: Anton tapped Send on the Gmail card for 3 of 4 and Don't send for Povilas. Sent from anton.abyzov@gmail.com through Persi's Gmail tools, texts as in the January 2 report:
+  - mark@promptadvisers.com (Mark Kashef), message 1a2d57ae2463abdd
+  - hey@lustoykov.com (Lyubomir Stoykov), message 1a2d57b2de693c97
+  - r@rayamjad.com (Ray Amjad), message 1a2d57b33de9e884
+  Povilas: the booking text was declined; an exploratory version ("Would Persi fit AI Coding Daily?") is on a new card. $0 spent.
+- January 2, 2027, about 3:22 AM Eastern: Anton approved the exploratory Povilas email on a new card. Sent to povilas@laraveldaily.com from anton.abyzov@gmail.com, subject "Would Persi fit AI Coding Daily?", message 1a2d57e186edd6fe. It asks whether Persi fits his channel and what he would suggest; no booking, no price. Gmail Sent shows all 4 January messages; no mailer-daemon bounce since January 1. $0 spent. Follow-up: one note around January 7 only with Anton's approval of the text.
