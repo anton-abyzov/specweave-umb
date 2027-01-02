@@ -1,12 +1,15 @@
 {
   "id": "2150-capture-and-card-lifecycle",
   "uuid": "d388df9d-d17e-4381-85b4-93e8e96d9f57",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2027-01-02T06:10:16.792Z",
-  "updated": "2027-01-02T06:10:16.792Z",
-  "lastActivity": "2027-01-02T06:10:16.792Z",
+  "updated": "2027-01-02T06:11:55.906Z",
+  "lastActivity": "2027-01-02T06:11:55.906Z",
   "title": "Finish authorized shots and retire settled chat questions",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
