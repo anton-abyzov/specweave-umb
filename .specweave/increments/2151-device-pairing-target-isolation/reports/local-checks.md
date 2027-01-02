@@ -26,3 +26,27 @@ AssertionError: Installing home differs from OS account home
 ```
 
 The run kept the private home and the guard. This test was not repeated against a real home. Neither failure was waived or recorded as a passing local gate.
+
+## Chromium executable lookup
+
+The second server shard failed to start `apps/server/src/preview/ServerBrowserPage.test.ts` in the isolated home. The diagnostic below redacts the private cache path.
+
+```text
+FAIL  src/preview/ServerBrowserPage.test.ts > server browser element refs
+Error: browserType.launch: Executable doesn't exist at [private path]
+```
+
+The test explicitly uses `headless: true` and synthetic page content. With a fresh isolated home, the same test file and the existing Playwright browser cache, [all 12 tests passed](evidence/preview-same-head.txt). The targeted control checked Git HEAD before and after running on the original verification copy. It did not restart the full suite. The failed shard result stands.
+
+```sh
+ref=444dc80b60e4bd426e9f6c44bcba3827f206cab2
+test "$(git rev-parse HEAD)" = "$ref" || exit 1
+work=$(mktemp -d)
+mkdir -p "$work/home" "$work/tmp"
+export PLAYWRIGHT_BROWSERS_PATH="$HOME/Library/Caches/ms-playwright"
+export PWDEBUG=0 PLAYWRIGHT_HTML_OPEN=never
+export HOME="$work/home" STUDIO_HOME="$work/home/studio" TMPDIR="$work/tmp"
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
+node node_modules/vite-plus/bin/vp test run --no-cache apps/server/src/preview/ServerBrowserPage.test.ts
+test "$(git rev-parse HEAD)" = "$ref"
+```

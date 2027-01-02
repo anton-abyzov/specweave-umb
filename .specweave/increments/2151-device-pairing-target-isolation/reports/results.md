@@ -16,7 +16,9 @@ The new head `4b51d649e1b05fd2cd5157804ee81d7763d36914` includes the upstream vi
 
 ## Independent review
 
-Gemini 4 Neon High on Copilot reviewed product head `444dc80b60e4bd426e9f6c44bcba3827f206cab2` against `02e6cbebe9b47d42d3bd998b0fdddef5dfb3278c`. Its [second verdict](reviews/review-gemini-4-neon-2.md) was **ship, zero findings**. The reviewer confirmed all [four high and one low findings](review-response.md) from the first pass were resolved. I checked the implementation and reran [seven related cases](evidence/review-tests.txt).
+**Rebased head.** [Gemini 4 Neon on Antigravity](reviews/review-gemini-4-neon-3.md) returned **ship** on `4b51d649e1b05fd2cd5157804ee81d7763d36914` with zero findings. It checked the full diff against `949feffa9afceb0dcc127c2a2a8d146030ad915d`, including completed notices on remote browser primaries and the five previous fixes. Two minor observations remain. A desktop listener registration exception would propagate, and one new failure sentence uses English fallback in other locales. The reviewer inspected source and existing test evidence.
+
+**Earlier head.** Gemini 4 Neon High on Copilot reviewed product head `444dc80b60e4bd426e9f6c44bcba3827f206cab2` against `02e6cbebe9b47d42d3bd998b0fdddef5dfb3278c`. Its [second verdict](reviews/review-gemini-4-neon-2.md) was **ship, zero findings**. The reviewer confirmed all [four high and one low findings](review-response.md) from the first pass were resolved. I checked the implementation and reran [seven related cases](evidence/review-tests.txt).
 
 | Concern | Verified resolution |
 |---|---|
@@ -26,7 +28,7 @@ Gemini 4 Neon High on Copilot reviewed product head `444dc80b60e4bd426e9f6c44bcb
 | Losing both the write reply and list refresh hid the result | The user is told to check the result before retrying. No automatic resubmission occurs. |
 | A change of window owner took a poll to take effect | The previous window clears immediately. The new owner reads a fresh list. |
 
-A new Antigravity review was requested for the rebased commit. The earlier Antigravity request on the already approved pre-rebase head did not run. Persi returned `invalid_request` with the following explanation. The local prefix is redacted.
+The initial Antigravity request on the previously approved commit did not run. The release-note conflict subsequently required a new commit, which received the Antigravity review above. Persi returned `invalid_request` with the following explanation. The local prefix is redacted.
 
 > Another model family already approved the current commits. Use the recorded review at [worktree]/.specweave/increments/2151-device-pairing-target-isolation/reports/reviews/review-gemini-4-neon-2.md and verify the remaining checks before closing.
 
@@ -34,13 +36,13 @@ A new Antigravity review was requested for the rebased commit. The earlier Antig
 
 ## Check results
 
-**Rebased head.** 239 focused tests, seven named regression checks drawn from those tests and eight headless scenarios passed on `4b51d649e1b05fd2cd5157804ee81d7763d36914`. Fresh CI and review are pending.
+**Rebased head.** 239 focused tests, seven named regression checks drawn from those tests and eight headless scenarios passed on `4b51d649e1b05fd2cd5157804ee81d7763d36914`. Independent review passed. Fresh CI is pending.
 
 **Previous head.** [Hosted CI](evidence/prior-hosted.json) reported 34 passes, 15 skips and zero failures at `444dc80b60e4bd426e9f6c44bcba3827f206cab2`. The aggregate gate, typecheck, all 3 package jobs, 8 web jobs, 12 server jobs and 2 emulator smoke tests passed. [SpecWeave verification](evidence/prior-verify.md) accepted all five criteria from the task ledger with zero waivers. Its [machine-readable record](evidence/prior-verify.json) includes three local umbrella commands, covering 76 tests, and two product commands satisfied by CI on that exact commit.
 
 ## Remaining gates
 
-The [separate local run](local-checks.md) remains pinned to the previous commit. Two checks outside the pairing changes failed. No local result is transferred to the rebased head. Keep the increment open for final action review before merging or deploying either PR. No release or real-device acceptance has been claimed.
+The [separate local run](local-checks.md) remains pinned to the previous commit. The local run has environment failures outside the pairing changes. The browser suite passed separately when pointed at cached Chromium. No local result is transferred to the rebased head. Keep the increment open for final action review before merging or deploying either PR. No release or real-device acceptance has been claimed.
 
 ## Reproduction
 

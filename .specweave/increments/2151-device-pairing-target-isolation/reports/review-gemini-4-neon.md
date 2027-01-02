@@ -1,52 +1,31 @@
-<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=unknown depth=deep repo=repositories/anton-abyzov/specwithcode base=02e6cbebe9b47d42d3bd998b0fdddef5dfb3278c head=444dc80b60e4bd426e9f6c44bcba3827f206cab2 at=2027-01-02T06:49:09.348Z -->
-# Review: 2151-device-pairing-target-isolation (round 2)
-Verdict: ship
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=unknown depth=deep repo=repositories/anton-abyzov/specwithcode base=949feffa9afceb0dcc127c2a2a8d146030ad915d head=4b51d649e1b05fd2cd5157804ee81d7763d36914 at=2027-01-02T07:45:41.335Z -->
+# Review: 2151 device approval isolation after rebase
 
-- Reviewer: `gemini-4-neon` on Copilot High (Google family)
-- Repository: `repositories/anton-abyzov/specwithcode` (`anton-abyzov/persi#2294`)
-- Reviewed commit: `444dc80b60e4bd426e9f6c44bcba3827f206cab2`
-- Base commit: `02e6cbebe9b47d42d3bd998b0fdddef5dfb3278c`
-- Delta reviewed since round 1: `7c809d2dbe92ce51bb221f9dc538f3a15cbc1bf3..444dc80b60e4bd426e9f6c44bcba3827f206cab2` (`7f67641257599874014a37bf3a73378c1db06bb3`, `444dc80b60e4bd426e9f6c44bcba3827f206cab2`)
-- Findings: 0 critical, 0 high, 0 medium, 0 low
+Verdict: ship · risk: low · 10 files · 0 findings (0 critical, 0 high)
 
-## Round-1 Finding Verification
+Reviewer context: new session. Gemini 4 Neon on Antigravity. This is the redacted record of the independent read-only review of [PR #2294](https://github.com/anton-abyzov/persi/pull/2294). The reviewer inspected source and test evidence without running tests.
 
-All five findings from `review-gemini-4-neon-1.md` are closed at `444dc80b60e4bd426e9f6c44bcba3827f206cab2`, with no regressions found across the delta.
+- Reviewed commit `4b51d649e1b05fd2cd5157804ee81d7763d36914`
+- Base commit `949feffa9afceb0dcc127c2a2a8d146030ad915d`
+- Previous reviewed commit `444dc80b60e4bd426e9f6c44bcba3827f206cab2`
 
-1. **Closed (was High) — Undelivered Allow refusal lost on focus change:**
-   - Fixed in `apps/web/src/components/devices/ConnectDeviceViews.tsx:112-156` (`CodeForm`).
-   - `CodeForm` now receives `machine`, tracks undelivered error delivery via `pendingError` + `useLayoutEffect`, and falls back to a persistent (`timeout: 0`) machine-labelled error toast (`id: approvalKey`) whenever `!input.current` or the component unmounts before `error` commits. A new Allow attempt closes that toast (`toastManager.close(approvalKey)`) without retaining the prior draft or reopening a hidden dialog.
-   - Verified by code inspection and `ConnectDeviceHosts.test.tsx:782-808` (`reports a refusal after losing focus and remounting without bringing the input back`).
+## Review findings
 
-2. **Closed (was High) — Silent disappearance when Allow write and follow-up read both fail:**
-   - Fixed in `apps/web/src/components/devices/ConnectDeviceHosts.tsx:256-262` and `apps/web/src/components/devices/ConnectDeviceViews.tsx:125-156`.
-   - `useConnectDevicesActions.onApprove` now catches transport failures and returns a truthful, machine-labelled uncertain-outcome message (`Could not confirm the answer from {machine}. Refresh Machines and check the result before retrying.`) while running `refresh()` in `finally`. If `refresh()` fails and unmounts either `DeviceApprovalPromptOn` (local) or `RemoteWaitingList` (remote), `CodeForm` delivers that error as a persistent toast keyed by `approvalKey` without triggering an automatic retry.
-   - Verified by code inspection and `ConnectDeviceHosts.test.tsx:809-848` (`reports a lost %s answer even when refreshing the list also fails` for both `local` and `remote`).
+None. The reviewer verified that all nine files outside `CHANGELOG.md` match the prior reviewed patch byte for byte and that the changelog retains both upstream entries and the approval entry exactly once.
 
-3. **Closed (was High) — Parameter type mismatch on `isLocalApprovalHost`:**
-   - Fixed in `apps/web/src/components/devices/approvalPresentation.ts:3,9` and `apps/web/src/components/devices/ConnectDeviceHosts.tsx:318-329`.
-   - `isLocalApprovalHost` now accepts `primary: EnvironmentFacts`, matching `usePrimaryEnvironment({ providers: false })`, with `connected` and `deviceApprovalCode === undefined` guarded in `DeviceApprovalPromptHost` before the call.
-   - Verified by `npm --prefix apps/web run typecheck` (`tsc --noEmit`, exit 0, zero errors).
+The reviewer confirmed the following against the rebased source. Web paths start at `apps/web/src`.
 
-4. **Closed (was High) — Completed-notice regression on an authenticated remote browser primary:**
-   - Verdict: **Fixed, ship.**
-   - Fixed in `apps/web/src/components/devices/ConnectDeviceHosts.tsx:318-335`.
-   - When `DeviceApprovalPromptHost` sees an authenticated, connected primary with `deviceApproval` supported and `!isLocalApprovalHost(primary)`, it now renders `<RemoteApprovalNotices key={environmentId} environmentId={environmentId} />`. That mounts `useConnectDevices(environmentId, true, "notices")` on the 30s/120s notice cadence, delivering completed-approval notices via `announceNotices` without rendering any automatic approval dialog or duplicating polling with `DeviceApprovalNoticesHost` (whose `useRemoteApprovalHosts` excludes `primary`).
-   - Verified by code inspection across `ConnectDeviceHosts.tsx:318-335,507-518,554-565` and `routes/__root.tsx:330,408-410`, plus `ConnectDeviceHosts.test.tsx:649-670`.
+- In `components/devices/approvalPresentation.ts:9-30` and `components/devices/ConnectDeviceHosts.tsx:317-335`, the helper takes the primary facts type. It checks target kind, ID, loopback, desktop-managed source and exact endpoint. Disconnected, unsupported and self-waiting primaries cannot open a prompt.
+- **Completed notices remain available on browser primaries.** In `components/devices/ConnectDeviceHosts.tsx:101-129,331-334,535-546,576-592`, a remote primary has a dedicated notice reader. The remote iteration excludes it. The reader announces new completions without storing a prompt list or registering a mutation refresh. `components/devices/ConnectDeviceHosts.test.tsx:650-656` observes the notice with no prompt.
+- In `components/devices/ConnectDeviceViews.tsx:114-156`, loss of focus or unmount before an inline error appears triggers a persistent failure notification without the input. Another attempt clears the notification. In `components/devices/ConnectDeviceHosts.tsx:131-139,256-265`, losing a write response and the follow-up read clears the stale list and reports uncertainty on both hosts without resubmission.
+- In `components/devices/ConnectDeviceHosts.tsx:193-213`, losing desktop notification ownership clears the prompt. Acquiring ownership triggers a fresh read. Cleanup removes the listener.
+- In `components/devices/ConnectDeviceViews.tsx:139-156,220,238-252,311-344`, the action key serializes submissions and dismissals across mounted forms for that host in the renderer. `components/devices/ConnectDeviceHosts.tsx:96,144-189,379-401` refreshes those views after writes and scopes Later to the displayed requests.
+- The reviewer checked per-machine trust and retry against `apps/server/src/fleet/ConnectDeviceTrust.test.ts:46,79-116` and `apps/android/transport/src/test/kotlin/com/specwithcode/transport/ConnectDevicesTest.kt:188-205`. Server authorization and account display remain intact. Evidence for both revisions used synthetic inputs and masked fields.
 
-5. **Closed (was Low) — Stale prompt surviving desktop notification ownership handoff:**
-   - Fixed in `apps/web/src/components/devices/ConnectDeviceHosts.tsx:193-209`.
-   - In `prompt` mode, `useConnectDevices` subscribes to `window.desktopBridge?.onNotificationOwnerChange`, clearing `loaded` immediately when `owner` becomes `false` and triggering a fresh read via `onVisible()` when `owner` becomes `true`, and unsubscribes on unmount. `apps/desktop/src/preload.ts:603-609` uses `ipcRenderer.on` / `removeListener`, supporting multiple listeners alongside `threadNotifications.ts`.
-   - Verified by code inspection and `ConnectDeviceHosts.test.tsx:849-872` (`drops an obsolete prompt immediately on owner change and rechecks before restoring`).
+## Non-blocking observations
 
-## Verification
+The optional desktop notification listener at `components/devices/ConnectDeviceHosts.tsx:196` does not catch an exception thrown during registration. The message `Could not confirm the answer from {machine}.` falls back to English in other locales. The reviewer classified both as nits, with no requested changes.
 
-All checks ran read-only against `444dc80b60e4bd426e9f6c44bcba3827f206cab2` using synthetic inputs only:
+## Author verification
 
-- `git -C repositories/anton-abyzov/specwithcode rev-parse HEAD` -> `444dc80b60e4bd426e9f6c44bcba3827f206cab2` (clean worktree).
-- Focused web tests (`vp test run apps/web/src/components/devices/ apps/web/src/connection/desktopLocal.test.ts apps/web/src/components/settings/machineAction.test.ts apps/web/src/components/settings/MachinesSettings.test.tsx`): 11 files, 159 passed, 0 failed.
-- Focused server tests (`vp test run ConnectDeviceTrust.test.ts deviceApprover.fleetManager.test.ts connectDevicesHttp.test.ts deviceApproval.test.ts`): 4 files, 72 passed, 0 failed.
-- Web TypeScript check (`npm --prefix apps/web run typecheck`): exit 0, 0 errors.
-- Synthetic evidence audit (`reports/fixture/services.ts`, `reports/fixture/scene.tsx`, `reports/fixture/verify.mjs`, `reports/evidence/after.json`, `reports/evidence/focused.txt`, `reports/results.md`): synthetic identities only (`Oak`, `Elm`, `TEST23`, `synthetic-handset`), exercises product `ConnectDeviceHosts`/`ConnectDeviceViews`/action-lock code directly, consistent with `444dc80b6`.
-
-Reviewer identification redacted. The author matched the test names and line references to the reviewed commit. The [seven focused cases](evidence/review-tests.txt) reran separately. Reviewer-reported checks are separate from the full gated run.
+I confirmed both observations in source, checked the bridge implementation, compared the recorded base and head with Git, reran the blob comparison, and checked all seven focused regression results. The review covers the rebased product commit. The previous full-suite run and the old CI proofs cover only their original commit.

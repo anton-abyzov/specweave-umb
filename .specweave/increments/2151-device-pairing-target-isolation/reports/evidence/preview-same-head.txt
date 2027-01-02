@@ -1,0 +1,4 @@
+444dc80b60e4bd426e9f6c44bcba3827f206cab2
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Duration  3.45s (tests 58%, transform 22%, import 20%)
