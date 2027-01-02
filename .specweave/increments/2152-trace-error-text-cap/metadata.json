@@ -1,0 +1,12 @@
+{
+  "id": "2152-trace-error-text-cap",
+  "uuid": "408a01b9-31e0-4793-b2fc-a6559dfd15bd",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P2",
+  "created": "2027-01-02T07:25:59.720Z",
+  "updated": "2027-01-02T07:25:59.720Z",
+  "lastActivity": "2027-01-02T07:25:59.720Z",
+  "title": "Cap failed span cause and status text in the local trace file",
+  "project": "specweave-umb"
+}
