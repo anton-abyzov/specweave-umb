@@ -11,8 +11,8 @@ import time
 from contextlib import contextmanager
 from statistics import median
 from math import ceil
+from lab_apk import LAB, inspect_apk
 
-LAB = "com.specwithcode.android.fleetlab"
 COMPONENT = LAB + "/com.specwithcode.android.MainActivity"
 RELEASE = "com.specwithcode.android"
 FIELDS = "side mode run model sdk abi temp_tenths first_draw_ms row_ms half_ms eighteen_ms all_ms cpu_ms chat_ms resume_ms pss_kb".split()
@@ -44,10 +44,11 @@ def number(pattern, text):
 
 def inspect():
     # Reject an unrelated, downgraded, debug, unsigned or wrongly targeted artifact.
-    badging = output("aapt", "dump", "badging", opt.apk)
-    require(badging.startswith(f"package: name='{LAB}' "), "Unexpected package id")
-    require("application-debuggable" not in badging, "Debug build")
-    require(re.search(r"^native-code: .*'armeabi-v7a'", badging, re.M), "Missing 32-bit libraries")
+    apk = inspect_apk(opt.apk)
+    with (HERE.parent / "measurements/lab-apk.csv").open() as f:
+        expected = next(r for r in csv.DictReader(f) if r["side"] == opt.side)
+    for key in ("version_code", "dex_sha256", "xml_sha256"):
+        require(str(apk[key]) == expected[key], "Wrong lab build or benchmark arm: " + key)
     cert = output("apksigner", "verify", "--print-certs", opt.apk)
     require("Signer #1 certificate SHA-256 digest: " + opt.certificate.lower() in cert.splitlines(), "Signer mismatch")
     require(opt.serial and adb("get-state") == "device", "Operator-selected device is unavailable")
@@ -55,7 +56,7 @@ def inspect():
     require(model == "Redmi 9A" and sdk == "29" and abi == "armeabi-v7a", "Unexpected device")
     installed = shell("pm", "list", "packages", RELEASE).splitlines()
     require("package:" + RELEASE in installed, "Missing release")
-    code = number(r"versionCode='(\d+)'", badging)
+    code = apk["version_code"]
     for package in (RELEASE, LAB):
         if "package:" + package in installed:
             current = number(r"versionCode=(\d+)", shell("dumpsys", "package", package))

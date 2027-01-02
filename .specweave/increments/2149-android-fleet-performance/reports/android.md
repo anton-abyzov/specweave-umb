@@ -28,6 +28,12 @@ A separate reconnect test held back the second socket's completion marker. The o
 
 The Kotlin engine with the reconnect patch applied reached 19 current peers and 1,900 threads. With one peer deliberately silent, the other 18 reached 1,800 threads. Both opened a full 300-row conversation. The first draft had 300 messages but only one visible timeline item. The corrected peer emits an item for each message, and the check now requires all 300 transcript model rows. The peer has no fleet discovery endpoint, so the direct pairings remain independent.
 
+## Package checks before installation
+
+Both isolated, unsigned release builds passed [offline inspection](benchmark/lab_apk.py). The [package record](measurements/lab-apk.csv) includes SHA-256 hashes, version codes and compiled sizes. The manifests and shortcut targets match. All 4 schemes and 4 provider authorities belong to the lab and all 3 shortcuts target it. Both have version code 14 and include 32-bit ARM. Push configuration is empty. Release optimization kept the draw markers. Only the changed build contains the new cache reference type in its R8 mapping.
+
+The APKs are the same length but their compiled code differs. Each APK already includes an ART baseline profile. This does not demonstrate coverage of Persi’s cold path. Do not reset the device or compilation state. Keep equal warmups and identify the order and possible profile carryover in the results. The runner checks the specific code and manifest for its arm before it will accept a signed APK. No signature or installation claim follows from these offline checks.
+
 ## Matched phone protocol
 
 Use only the isolated release build after the release verifier hands off the device. The [staging script](benchmark/prepare.py) exports Android sources from each revision, applies the same reconnect patch, replaces the application ID, URL schemes and shortcut targets, and injects timing markers. It does not install anything. Retain release minification, use the verified release signing identity and at least the installed version code, include 32-bit ARM and keep push disabled. No instrumentation, uninstalls, data clearing, compilation resets or downgrades. Keep raw logs private.

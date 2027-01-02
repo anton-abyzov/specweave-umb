@@ -75,7 +75,7 @@ The [cache](https://github.com/anton-abyzov/persi/blob/f0837b8c11df4ca94620a7ba3
 
 ### 8. Native client
 
-**Different implementation.** [#70457](https://github.com/pingdotgg/t3code/pull/70457) fixes idle React Native frame callbacks, superseding [#70421](https://github.com/pingdotgg/t3code/pull/70421). Native Compose does not run that callback. [#53259](https://github.com/pingdotgg/t3code/pull/53259) adds an Android ART profile. A generated Persi profile could help cold code paths. It needs release traces for Persi classes and a matched compilation state. Terminal glyph optimizations [#66605](https://github.com/pingdotgg/t3code/pull/66605) and [#69610](https://github.com/pingdotgg/t3code/pull/69610) concern a different renderer. The iOS text and scrolling changes belong with native Swift profiling.
+**Different implementation.** [#70457](https://github.com/pingdotgg/t3code/pull/70457) fixes idle React Native frame callbacks, superseding [#70421](https://github.com/pingdotgg/t3code/pull/70421). Native Compose does not run that callback. [#53259](https://github.com/pingdotgg/t3code/pull/53259) adds an Android ART profile. The [two APKs](measurements/lab-apk.csv) already bundle ART profiles. That corrects the initial concern that no profile ships. A dedicated Persi startup profile still needs release traces, evidence of app method coverage and a matched compilation state. Terminal glyph optimizations [#66605](https://github.com/pingdotgg/t3code/pull/66605) and [#69610](https://github.com/pingdotgg/t3code/pull/69610) concern a different renderer. The iOS text and scrolling changes belong with native Swift profiling.
 
 ### 9. Attachments and input
 
