@@ -1,0 +1,17 @@
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:21:16.860Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:21:16.861Z","note":"session 01a2ae30-1227-78c3-b327-3313fcf77ecd"}
+{"t":"T-01","e":"claim","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:21:16.862Z"}
+{"t":"T-02","e":"claim","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:22:01.233Z"}
+{"t":"T-03","e":"claim","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:22:02.089Z"}
+{"t":"T-01","e":"done","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:29:19.280Z","evidence":"Read-only production counts and staged plan in reports/backlog.md. Authenticated live DLQ count unavailable.\nHEAD 3a855949f8"}
+{"t":"T-02","e":"done","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:29:23.649Z","evidence":"Platform d94c68cc. 9 scanner tests passed. 10 snapshot rows, 9 distinct scans. No model or queue calls.\nHEAD 3a855949f8"}
+{"t":"T-03","e":"done","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:29:25.003Z","evidence":"Platform d94c68cc. 8 route and 6 page tests passed. Headless fixture verified retained, expired and unavailable states.\nHEAD 3a855949f8"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:40:07.257Z","note":"review by gemini-4-neon (google) at d94c68cc7798: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-04","e":"claim","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:45:42.492Z"}
+{"t":"T-05","e":"claim","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:45:44.193Z"}
+{"t":"T-04","e":"done","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:50:24.573Z","evidence":"Platform de4a013951d8f6d0c0eea22dc5279c3035579471. 66 focused Vitest, 8 Node tests passed. Opt-in public receipt only on create. No rollout.\nHEAD 40d03ef4c2"}
+{"t":"T-05","e":"done","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T06:50:26.340Z","evidence":"reports/current-snapshots.md. 100 current rows, 98 unique, 14 review, 0 unavailable, 0 historical versions. Controls passed.\nHEAD 40d03ef4c2"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T07:00:08.599Z","note":"review by gemini-4-neon (google) at de4a013951d8: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T07:13:09.702Z","note":"review by gemini-4-neon (google) at de4a013951d8: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T07:13:10.451Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antons-macbook-m4max-149#7922b697c2df","at":"2026-12-29T07:13:10.453Z","status":"completed"}
