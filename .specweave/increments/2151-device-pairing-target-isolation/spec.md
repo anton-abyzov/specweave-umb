@@ -50,3 +50,6 @@ Build on 1327 device trust, 1422 join limits, 1447 Later, 1517 deliberate truste
 
 ### T-04 Keep completed security notices on browser primaries and match the provider-free catalog
 - AC: AC-01, AC-02, AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/approvalPresentation.ts, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceHosts.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceHosts.test.tsx | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run ConnectDeviceHosts.test.tsx
+
+### T-05 Recover refusals across focus loss, lost replies and view replacement
+- AC: AC-01, AC-02, AC-04 | Files: repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceHosts.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceViews.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/ConnectDeviceHosts.test.tsx, repositories/anton-abyzov/specwithcode/apps/web/src/components/devices/approvalPresentation.ts, .specweave/increments/2151-device-pairing-target-isolation/reports/review-response.md | Test: cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run ConnectDeviceHosts.test.tsx ConnectDeviceViews.test.tsx

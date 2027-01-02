@@ -60,7 +60,7 @@ export const isNotificationTarget = (read, id) => read.target.clientId === id;
 export const hasCloudPublicConfig = () => false;
 export const useUser = () => ({user:null});
 export const requestConfirmDialog = async () => false;
-export const toastManager = { add() {} };
+export const toastManager = { add() {}, close() {} };
 export const stackedThreadToast = message => message;
 export const SettingsSection = () => null;
 export const ApproveFromFleetMachine = () => null;

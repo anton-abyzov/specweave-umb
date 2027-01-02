@@ -2,6 +2,14 @@
 
 [Persi PR #2294](https://github.com/anton-abyzov/persi/pull/2294) · [Source trace](trace.md) · [Interactive before and after](index.html)
 
+## What changed
+
+In the baseline, the remote request was already addressed to the correct server. The desktop elected to show general alerts also polled eligible remote hosts and presented their waiting lists as pop-ups. Choosing Later wrote a deferral to that remote host. A second competing click could hide a refusal, and different views could briefly offer the same pending request. A device still had to wait for a valid answer and its next authenticated connection.
+
+[Current product commit](https://github.com/anton-abyzov/persi/commit/444dc80b60e4bd426e9f6c44bcba3827f206cab2) limits pop-ups to a focused managed desktop for its local primary. Completed notices remain available on remote primaries, including browsers. Each host still checks identity and consent. Settings exposes deliberate remote review to permitted clients. An answer blocks competing actions until the list refreshes. When a form vanishes before its reply, a notice names the machine and preserves the error without the entered value.
+
+**Final action review required.** Leave both PRs open. No merge or deployment. [First review and responses](review-response.md) cover all five findings. The later review must include the completed-notice correction.
+
 ## Reproduction
 
 The real desktop host, form, dialog, action lock and CSS run with synthetic transport and a test shell. The left panel is a test observer. It counts writes and displays the simulated client's last retry. The blank state is a fixture, not a product screen. A separate Android JVM test drives a real client state machine against a mock HTTP and WebSocket server. No live codes, device records, stored sessions or account details enter the fixture. Inputs are masked at capture. Browser networking is intercepted and restricted to test assets.
@@ -27,6 +35,19 @@ bash .specweave/increments/2151-device-pairing-target-isolation/reports/fixture/
 
 The runner loads the three production presentation modules with `git show` from baseline `02e6cbebe9b47d42d3bd998b0fdddef5dfb3278c` and the clean app head. It uses the same fixture, styling and simulated replies for both. No checkout changes are needed. All eight scenario runs assert machine, prompt visibility and decision effects where applicable. The baseline intentionally asserts the old failure.
 
+## Full verification
+
+From the umbrella worktree use a new private output directory. The outer gate reserves the shared copy before checkout. Each command below the checkout runs via the same gate with a commit guard. The [full script](fixture/full.sh) includes the web and server builds, workspace gate and six server shards. Raw runner logs stay out of the report.
+
+```sh
+out=$(mktemp -d)
+report=.specweave/increments/2151-device-pairing-target-isolation/reports
+persi checks run --label "2151 pairing build and full gates" -- bash "$report/fixture/full.sh" "$out" "$PWD/repositories/anton-abyzov/specwithcode"
+python3 scripts/fleet-project-sync.py --self-test
+python3 -m unittest discover -s tests -p test_handoff_evidence.py
+python3 scripts/release/timing.py --self-test
+```
+
 ## Limits and optional QA
 
 Synthetic evidence proves these failure modes. It cannot identify which gestures or network events occurred during the reported incident. A previously deferred request remains deferred. The phone QA owner can check a future authorized session for a single dialog on the intended desktop, a quiet second desktop, and a connection only after that host accepts. Keep account and device details out of any evidence. No real approval or access change is part of this work.
@@ -37,3 +58,4 @@ Synthetic evidence proves these failure modes. It cannot identify which gestures
 |---|---|---|
 | Limit automatic prompts to the managed local desktop | Include local-looking browser sessions | A tunnel can expose another host on loopback. Trusted browsers retain explicit review. |
 | Keep the form open while an answer is pending | Accept a competing Later click | A rejected answer needs to stay visible for correction. |
+| Keep a persistent machine-labelled error if the form disappears before the reply | Keep a hidden form mounted | The user can check the outcome without retaining input or a stale dialog. |
