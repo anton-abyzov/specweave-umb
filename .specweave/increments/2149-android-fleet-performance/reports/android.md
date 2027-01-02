@@ -48,28 +48,13 @@ With machine 19 unresponsive, time to the other 18 changed from 39.26 to 4.22 se
 
 [Per-run samples](measurements/device.csv), [app events](measurements/device-marks.csv), [service request counts](measurements/device-peers.csv), [host arrival intervals](measurements/device-arrivals.csv) and [signed build hashes](measurements/lab-signed.csv) preserve the measurements. The device was on USB. Its reported battery temperature before each run ranged from 32.3–33.9 °C for the baseline to 34.0–34.7 °C for the revised build. The baseline ran first. These were consecutive runs, so the operating system's caches, compilation state and heating may affect the difference. Both versions used the same lab ID and retained its data. Only the first warmup provisioned the machine records.
 
-The phone used an isolated test installation with synthetic data and no account. The 19 servers were independent loopback listeners on M5 with injected latency. The comparison does not establish signed-in performance, cellular network speed, relay behavior or production service availability. It does not reproduce Theo’s entire deployment. His comparison used different hardware, data and releases.
+The phone used an isolated test installation with synthetic data and no account. The 19 servers were independent loopback listeners on the host with injected latency. The comparison does not establish signed-in performance, cellular network speed, relay behavior or production service availability. It does not reproduce Theo’s entire deployment. His comparison used different hardware, data and releases.
 
-## Phone release and evidence
+## Installation and cleanup
 
-On January 2, 2027, at 2:29 AM EST, the lab worker released the Redmi. The [cleanup log](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/release.log) confirms that the installed lab hash matched the revised build. All 19 temporary port mappings were gone. Only `com.specwithcode.android.fleetlab` was removed. The final check found no lab package and confirmed MIUI Home in front. All device commands then stopped. Production Persi 1.1.0 (14), the signed-in account, pairing records and MIUI security settings were untouched.
+A first attempt hit the time-limited MIUI installation prompt. After the next handoff, the installer accepted the baseline. The second build updated the isolated package in place. The runner matched both installed hashes against their signed builds. Neither attempt changed MIUI security settings.
 
-| Captured on the Redmi | First list | Chat |
-| --- | --- | --- |
-| Baseline | [Saved rows](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/before-second/list.png) | [Waiting for content](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/before-second/warmup-check.png) · [Final exchange](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/before-second/chat.png) |
-| Revised | [Saved rows](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/after/list.png) | [Final exchange](/Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/device/after/chat.png) |
-
-The list screenshots show the lab after the warmup started. The chat screenshots come from cold run 1. The on-screen online count tracks sockets. Only the separate app events and service requests establish that a connection is current.
-
-### Installation history
-
-After QA released the phone and the coordinator handed it over, the selected Redmi was online, awake and showing Home. Preflight confirmed model `M2006C3LG`, Android 10 (API 29), 32-bit `armeabi-v7a` and no lab package. The [signed baseline](measurements/lab-signed.csv) matched the selected file. The package installer opened `com.miui.permcenter.install.AdbInstallActivity` and returned the following result.
-
-```text
-adb: failed to install /Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/fleetlab-signed/fleetlab-before.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]
-```
-
-The initial attempt left no installation. After a new handoff, Xiaomi showed the time-limited “Install via USB” prompt for “Persi performance lab”. The second attempt succeeded without automated interaction with that prompt. The revised APK then updated the same isolated package in place. Hash checks confirmed the installation before each run.
+The phone was released on January 2, 2027 at 2:29 AM EST. The last checks confirmed the absence of all 19 temporary port mappings, verified the revised lab APK by its hash, removed only `com.specwithcode.android.fleetlab` and confirmed that the lab package was gone and MIUI Home was in front. Production Persi and its account were left alone. Raw logs and screenshots remain private. The tables above use only the test workload.
 
 ## Offline measurements
 
@@ -115,7 +100,7 @@ Both isolated, unsigned release builds passed [offline inspection](benchmark/lab
 
 The APKs are the same length but their compiled code differs. Each APK already includes an ART baseline profile. This does not demonstrate coverage of Persi’s cold path. The runner checked the code and manifest against the recorded build for each side. It used equal warmup counts and left the phone and its compilation state intact. The second build may have benefited from profile carryover.
 
-## Isolated signing on M5
+## Isolated signing
 
 Both builds of `com.specwithcode.android.fleetlab` use the same disposable local test certificate. The [signed package record](measurements/lab-signed.csv) ties each unsigned hash to the signed file and certificate. Both signed APKs are 26,772,237 bytes. Every one of the 205 archive entries in each package matched its unsigned input byte for byte. Each APK passed alignment checks, v2 and v3 signature verification and a separate API 29 check using v3. Neither manifest requests a shared UID. The one-time test key was discarded after signing both builds. No production signing material was used or moved.
 
