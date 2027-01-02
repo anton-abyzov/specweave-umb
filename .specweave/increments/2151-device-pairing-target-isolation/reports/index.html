@@ -8,6 +8,7 @@ header b{letter-spacing:.11em;color:#17625a;font-size:12px}nav{display:flex;gap:
 menu{padding:0;display:flex;gap:9px;flex-wrap:wrap;margin:25px 0 18px}button{appearance:none;border:1px solid #cbd6df;border-radius:9px;padding:9px 17px;color:#213744;font:inherit;font-weight:500;background:white;cursor:pointer}button[aria-pressed=true]{background:#143842;border-color:#143842;color:white}button:hover{box-shadow:0 2px 10px #092c351c}
 #pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}figure{margin:0;border:1px solid #d5dee4;background:white;border-radius:16px;overflow:hidden}figcaption{display:flex;align-items:center;gap:13px;padding:16px 18px;font-size:16px;font-weight:600;line-height:1.32}figcaption b{border-radius:6px;font-size:11px;letter-spacing:.06em;padding:5px 9px;text-transform:uppercase;white-space:nowrap;background:#fbe9df;color:#873d17}figure+figure b{background:#dcf2e8;color:#17604a}img{display:block;width:100%;height:auto;border-top:1px solid #e4e9ed}#note{font-size:14px;margin-top:12px;max-width:100ch}section{border-top:1px solid #cbd6df;padding:15px 0;display:flex;gap:15px;flex-wrap:wrap}section strong{font-size:17px}section a{margin-left:auto}footer{color:#4c6271;font-size:14px;line-height:1.6}
 @media(max-width:760px){main{padding:22px 16px}#pair{grid-template-columns:1fr}header{align-items:start}nav{gap:10px}button{font-size:14px;padding:8px}section a{margin-left:0}figcaption{font-size:14px}header b{max-width:12ch}}
+.verdict{margin-bottom:22px;border-top:1px solid #cbd6df;margin-top:18px;padding:17px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:22px}.verdict a{font-weight:600}.verdict h2{font-size:17px;margin:0 0 4px}.verdict p{margin:4px 0;max-width:66ch;font-size:15px}.verdict code{font:13px ui-monospace,monospace;overflow-wrap:anywhere}.verdict strong{color:#12664f}@media(max-width:760px){.verdict{grid-template-columns:1fr;gap:16px}}
 </style></head><body><main>
 <header><b>PERSI &nbsp; / &nbsp; DEVICE APPROVAL</b><nav><a href="results.md">Reproduce</a><a href="trace.md">Trace</a><a href="https://github.com/anton-abyzov/persi/pull/2294">PR #2294</a></nav></header>
 <h1>Only the requested desktop prompts</h1>
@@ -15,6 +16,15 @@ menu{padding:0;display:flex;gap:9px;flex-wrap:wrap;margin:25px 0 18px}button{app
 <menu><button>Remote request</button><button>Competing clicks</button><button>Retry</button><button>Later and Settings</button></menu>
 <div id="pair" aria-live="polite"></div><p id="note"></p>
 <section><strong>239 focused tests passed</strong><span>159 web &nbsp; · &nbsp; 72 server &nbsp; · &nbsp; 8 Android JVM</span><a href="evidence/focused.txt">Test output</a></section>
+<div class="verdict">
+<article><h2>Independent review · <strong>Ship</strong></h2>
+<code>444dc80b60e4bd426e9f6c44bcba3827f206cab2</code>
+<p>Gemini 4 Neon High on Copilot cleared all 5 findings. Browser clients still receive completed approvals without a pop-up.</p>
+<a href="reviews/review-gemini-4-neon-2.md">Read the verdict</a> · <a href="evidence/review-tests.txt">7 regression checks</a></article>
+<article><h2>Paused before merge and deployment</h2>
+<p>Full checks pending. Persi declined a second provider review on the approved commit. Auto-merge is off on both PRs.</p>
+<a href="results.md">Review history and evidence privacy</a></article>
+</div>
 <footer>Headless Chromium · Synthetic hosts and masked inputs. The left panel in each capture observes the test. The Android test separately verifies reconnection against a mock server. Select an image to open it at full size.</footer>
 </main><script>
 const scenes=[

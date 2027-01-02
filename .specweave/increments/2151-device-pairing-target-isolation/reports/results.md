@@ -8,7 +8,29 @@ In the baseline, the remote request was already addressed to the correct server.
 
 [Current product commit](https://github.com/anton-abyzov/persi/commit/444dc80b60e4bd426e9f6c44bcba3827f206cab2) limits pop-ups to a focused managed desktop for its local primary. Completed notices remain available on remote primaries, including browsers. Each host still checks identity and consent. Settings exposes deliberate remote review to permitted clients. An answer blocks competing actions until the list refreshes. When a form vanishes before its reply, a notice names the machine and preserves the error without the entered value.
 
-**Final action review required.** Leave both PRs open. No merge or deployment. [First review and responses](review-response.md) cover all five findings. The later review must include the completed-notice correction.
+**The requester asked for final action review before merge or deployment.** [Product #2294](https://github.com/anton-abyzov/persi/pull/2294) and [evidence #614](https://github.com/anton-abyzov/specweave-umb/pull/614) remain open with auto-merge off. The pause applies to both. The coordinator-facing handoff carries the instruction because Persi declined direct forwarding.
+
+## Independent review
+
+Gemini 4 Neon High on Copilot reviewed product head `444dc80b60e4bd426e9f6c44bcba3827f206cab2` against `02e6cbebe9b47d42d3bd998b0fdddef5dfb3278c`. Its [second verdict](reviews/review-gemini-4-neon-2.md) was **ship, zero findings**. The reviewer confirmed all [four high and one low findings](review-response.md) from the first pass were resolved. I checked the implementation and reran [seven related cases](evidence/review-tests.txt).
+
+| Concern | Verified resolution |
+|---|---|
+| Completed security notices disappeared on a remote browser primary | The primary now mounts a reader for notices only. The test observes the completed notice with no prompt. |
+| Host identification used a type requiring presentation data | The predicate accepts the facts returned by the primary hook. |
+| Focus loss could swallow an in-flight rejection | The original window shows a persistent, machine-labelled error if the form disappeared. |
+| Losing both the write reply and list refresh hid the result | The user is told to check the result before retrying. No automatic resubmission occurs. |
+| A change of window owner took a poll to take effect | The previous window clears immediately. The new owner reads a fresh list. |
+
+The requested subsequent Antigravity review did not run. Persi returned `invalid_request` with the following explanation. The local prefix is redacted.
+
+> Another model family already approved the current commits. Use the recorded review at [worktree]/.specweave/increments/2151-device-pairing-target-isolation/reports/reviews/review-gemini-4-neon-2.md and verify the remaining checks before closing.
+
+**Evidence privacy.** An automated reviewer record included a reviewer account label. It entered one commit in the public evidence repository before I caught it. I removed the label, corrected the quoted test names and line references, and replaced that commit on the evidence branch using a guarded force-push. Both current report copies are redacted. The superseded revision remains addressable by hash. No real pairing code, credential or device identifier was present in that published report.
+
+## Remaining gates
+
+The product review above covers the exact commit. Hosted checks and the full local verification run are still pending. Keep the increment open through verification and final action review. No release or real-device acceptance has been claimed.
 
 ## Reproduction
 
@@ -53,7 +75,7 @@ python3 scripts/release/timing.py --self-test
 
 ## Limits and optional QA
 
-Synthetic evidence proves these failure modes. It cannot identify which gestures or network events occurred during the reported incident. A previously deferred request remains deferred. The phone QA owner can check a future authorized session for a single dialog on the intended desktop, a quiet second desktop, and a connection only after that host accepts. Keep account and device details out of any evidence. No real approval or access change is part of this work.
+Synthetic evidence proves these failure modes. It cannot identify which gestures or network events occurred during the reported incident. A previously deferred request remains deferred. The owner can find it under Settings > Machines on the requested desktop. Nothing needs to be cleared to run the synthetic tests. The phone QA owner can check a future authorized session for a single dialog on the intended desktop, a quiet second desktop, and a connection only after that host accepts. Keep account and device details out of any evidence. No real approval or access change is part of this work.
 
 ## Design decision log
 
