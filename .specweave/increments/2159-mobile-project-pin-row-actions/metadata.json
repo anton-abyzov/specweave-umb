@@ -8,5 +8,9 @@
   "updated": "2027-01-02T19:09:24.920Z",
   "lastActivity": "2027-01-02T19:09:24.920Z",
   "title": "Pin projects from the phone, native project row actions, and one row for Tidebreak Run",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
