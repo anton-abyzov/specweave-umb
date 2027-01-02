@@ -1,5 +1,5 @@
 {
-  "id": "1716-thread-connect-access-hardening",
+  "id": "2154-thread-connect-access-hardening",
   "uuid": "2f96a77c-643a-4b15-a1c2-ea3061a8838f",
   "status": "active",
   "type": "feature",
@@ -11,5 +11,9 @@
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
+  ],
+  "previousIds": [
+    "1716-thread-connect-access-hardening",
+    "2153-thread-connect-access-hardening"
   ]
 }
