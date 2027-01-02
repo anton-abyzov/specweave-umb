@@ -1,0 +1,12 @@
+{
+  "id": "2148-mobile-startup-cached-state",
+  "uuid": "f49b1a6f-8627-4766-b2ea-ebfda0587ed7",
+  "status": "active",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2027-01-02T04:02:52.264Z",
+  "updated": "2027-01-02T04:02:52.264Z",
+  "lastActivity": "2027-01-02T04:02:52.264Z",
+  "title": "Optimize Persi mobile startup and cached state",
+  "project": "specweave-umb"
+}
