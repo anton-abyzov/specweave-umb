@@ -1,12 +1,15 @@
 {
   "id": "2127-android-parity-leftovers",
   "uuid": "2bc09a9b-ba7c-4732-81bc-138b457ddd6d",
-  "status": "planned",
+  "status": "active",
   "type": "feature",
   "priority": "P1",
   "created": "2026-12-30T01:56:31.919Z",
-  "updated": "2026-12-30T01:56:31.919Z",
-  "lastActivity": "2026-12-30T01:56:31.919Z",
+  "updated": "2027-01-02T17:58:22.248Z",
+  "lastActivity": "2027-01-02T17:58:22.248Z",
   "title": "Android parity leftovers",
-  "project": "specweave-umb"
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ]
 }
