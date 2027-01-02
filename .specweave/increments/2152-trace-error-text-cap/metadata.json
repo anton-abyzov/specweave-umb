@@ -5,8 +5,8 @@
   "type": "bug",
   "priority": "P2",
   "created": "2027-01-02T07:25:59.720Z",
-  "updated": "2027-01-02T07:57:03.581Z",
-  "lastActivity": "2027-01-02T07:57:03.581Z",
+  "updated": "2027-01-02T07:57:05.451Z",
+  "lastActivity": "2027-01-02T07:57:05.451Z",
   "title": "Cap failed span cause and status text in the local trace file",
   "project": "specweave-umb",
   "repositories": [
