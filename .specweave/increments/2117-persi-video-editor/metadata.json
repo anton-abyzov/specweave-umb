@@ -1,0 +1,22 @@
+{
+  "id": "2117-persi-video-editor",
+  "uuid": "d47b955e-2b4d-451f-873d-9fc216bd9ef3",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-29T05:13:25.324Z",
+  "updated": "2026-12-31T21:32:13.049Z",
+  "lastActivity": "2026-12-31T21:32:13.049Z",
+  "title": "Compare agent video edits and build the chosen cut inside Persi",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "previousIds": [
+    "2106-persi-video-editor"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-31T21:32:13.047Z",
+  "approvedAt": "2026-12-31T21:32:13.049Z"
+}

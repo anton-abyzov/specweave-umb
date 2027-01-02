@@ -1,0 +1,4 @@
+apps/web/src/components/auth/PairingRouteSurface.test.tsx	the page at a computer's address	leads with the phone app and says where to sign in to Connect	1	delete	copy-style	asserts heading, link text, href and section order; no gate or branch	
+apps/web/src/components/auth/PairingRouteSurface.test.tsx	the page at a computer's address	has no button that signs in to Connect here, where that sign-in cannot load	1	delete	copy-style	absence of a button label; the panel never renders one, no logic	
+apps/web/src/components/auth/PairingRouteSurface.test.tsx	the page at a computer's address	keeps the code field under I have a pairing code, closed until asked for	1	delete	copy-style	summary and label wording plus closed default; polish only	
+apps/web/src/components/auth/PairingRouteSurface.test.tsx	the page at a computer's address	never says environment, backend, host or secret	1	delete	heuristic	wording blacklist over rendered text; no user relies on exact output	

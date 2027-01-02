@@ -1,0 +1,19 @@
+{
+  "id": "2015-live-processes-grouping",
+  "uuid": "e23b1346-26b3-4208-90bb-3f66153cdd58",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T18:52:12.459Z",
+  "updated": "2026-12-18T00:57:33.348Z",
+  "lastActivity": "2026-12-18T00:57:33.348Z",
+  "title": "Group Live Processes by project, chat and personal assistant",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-18T00:57:33.346Z",
+  "approvedAt": "2026-12-18T00:57:33.348Z",
+  "previousIds": [
+    "1920-live-processes-grouping"
+  ]
+}

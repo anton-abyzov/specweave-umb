@@ -1,0 +1,1 @@
+apps/web/src/state/session.test.ts	environmentScopeAccess	only blames the connection's permissions when the grant is missing	1	delete	copy-style	Asserts blocked-message wording; the gate itself is covered by the other environmentScopeAccess cases.	environmentScopeAccess > separates a missing grant from a lost or unloaded sign-in

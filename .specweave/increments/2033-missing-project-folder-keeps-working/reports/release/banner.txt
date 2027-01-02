@@ -1,0 +1,6 @@
+Project folder /Users/antonabyzov/.specwithcode/m4/scratch/2026-12-24-2033-missing-folder/release-1.3.32/work/proj is missing on m4. It is a link to /Users/antonabyzov/.specwithcode/m4/scratch/2026-12-24-2033-missing-folder/release-1.3.32/work/target, and that folder is not there. Threads run in the app folder /Users/antonabyzov/.specwithcode/m4/project-workspaces/52ca173a-bfd4-49cd-9267-28fc290ca215 until it is back.
+
+Relink…
+Try again
+
+Buttons: [{"tag":"BUTTON","text":"Relink…","aria":null,"disabled":false},{"tag":"BUTTON","text":"Try again","aria":null,"disabled":false}]

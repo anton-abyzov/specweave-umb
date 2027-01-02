@@ -1,0 +1,16 @@
+{
+  "id": "1919-jarvis-voice-check-followup",
+  "uuid": "eb89aa4a-0754-4372-b211-05ea8fdd28cc",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-17T20:53:15.593Z",
+  "updated": "2026-12-17T21:24:14.819Z",
+  "lastActivity": "2026-12-17T21:24:14.819Z",
+  "title": "Tighten Jarvis voice check startup and intro",
+  "project": "specweave-umb",
+  "parent": "1913-jarvis-welcome-voice-check",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-17T21:24:14.817Z",
+  "approvedAt": "2026-12-17T21:24:14.819Z"
+}

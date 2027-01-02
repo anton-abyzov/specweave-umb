@@ -1,0 +1,5 @@
+file	title	occurrence	ledger	verdict_original	agree	note
+apps/server/src/orchestration-v2/GrokOrchestratorV2.live.test.ts	*	1	chunk-23.over-cut-review.tsv	delete	yes	describe.runIf(STUDIO_GROK_LIVE_ORCHESTRATOR==="1"); no workflow, package script or gate sets it at 529580a60, so the file never runs
+apps/server/src/orchestration-v2/limitLifted.test.ts	takes %s for a usage limit	1/row14	chunk-24.over-cut-review.tsv	delete	yes	"Max plan limit reached" hits the same (weekly|5-hour|five-hour|plan) limits alternative of USAGE_LIMIT_WORDING as kept row6 and row3
+apps/server/src/orchestration-v2/limitLifted.test.ts	leaves %s alone	1/row16	chunk-24.over-cut-review.tsv	delete	yes	"500 line limit ... Claude settings file" is false because LIMIT_SPENT has no match, same as kept row13; the line lookbehind is not the deciding branch
+apps/server/src/orchestration-v2/MachineLimitHandoff.test.ts	never moves a thread the user stopped	1	chunk-25.over-cut-review.tsv	delete	yes	At 20% usage an interrupted thread gets stopped=false and atThreshold=false, null for trivial reasons; twin runs interrupted at 100% usage plus consider() skipped, a stronger case

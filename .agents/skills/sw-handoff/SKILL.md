@@ -1,8 +1,9 @@
 ---
 name: sw-handoff
-description: Hand work to another tool, account or machine and pick it up there, in two words. Use when the user says "hand off", "hand off all", "out of tokens", "switching accounts", "pick up" or "continue".
+description: Hand work to another tool, account or machine and pick it up there, in two words. Use when the user says "hand off", "hand off all", "out of tokens", "switching accounts" or "pick up".
 argument-hint: "[--reason \"...\"] [--next \"...\"]"
-version: 3.0.0
+metadata:
+  version: "3.0.0"
 ---
 
 # sw-handoff: "hand off" here, "pick up" there
@@ -24,6 +25,10 @@ edits to the `specweave-handoff` branch (and `wip/<branch>`). Your working tree,
 index and branch are untouched. Relay its two or three lines as they are, then tell
 the user: say "pick up" in the other tool.
 
+Before handing off, make sure your last `task claim` / `task done` carried `--line`
+(the card text) and, for done work, `--link` (PR, report or artifact); the next agent
+reads the checklist, not your transcript.
+
 Add `--next "<exact next step>"`, `--gotcha "..."` or `--decision "..."` only for what
 the files cannot tell the next agent. No Git remote and another machine:
 `--inline` prints a prompt to paste instead. `--no-push` keeps it local.
@@ -39,8 +44,8 @@ specweave handoff --all --reason "<their words>"
 
 It writes `.specweave/handoffs/<date>-INDEX.md` and `index.json`: one row per active
 increment (tasks done/total, open ACs, last activity, what it waits on, a paste-ready
-resume prompt) and, in an umbrella workspace, every checkout under
-`repositories/<org>/<repo>` (and its worktrees) with uncommitted files, unpushed
+resume prompt) and every nested checkout (`repositories/<org>/<repo>` or any folder
+up to three levels down with its own `.git`, and their worktrees) with uncommitted files, unpushed
 commits or a branch with no remote, with its open PR when `gh` is installed. It is
 read-only toward everything else: no claims released, nothing committed or pushed in
 the umbrella or the nested repos. Commit and push the local-only work it lists, or say
@@ -76,14 +81,17 @@ hooks and the last usage reading.
 
 Claude Code also warns the model itself near and at the 5-hour limit, with a note that
 starts "[Usage limit approaching" or "[Usage limit reached". "Approaching" is a
-heads-up: mention it in one line and keep working. "Reached" is the handoff moment:
+heads-up: mention it in one line and keep working. "Reached" is the handoff moment
+unless auto-handoff is in checkpoint mode (`--mode checkpoint` / `--checkpoint-only`) or
+you are inside SpecWithCode; then mention it in one line and keep working. Otherwise
 finish the current edit, run `specweave handoff --reason "usage limit"` (one command; it
 needs no summary from you) and stop.
 
 Between handoffs every hook also saves a local checkpoint under
 `~/.specweave/checkpoints/` (no model, network, push or claim change; `pickup` does
 not apply it). `auto-handoff on --checkpoint-only` keeps only those checkpoints, for
-plans where credits or a proxy keep working past the limit. Inside SpecWithCode
+plans where credits or a proxy keep working past the limit, and never hands off on a
+usage note. Inside SpecWithCode
 (`SPECWEAVE_STUDIO_THREAD_ID` is set) do not hand off on a usage note: SpecWithCode switches
 the thread to another provider between turns, and a handoff would release its claims.
 
@@ -92,7 +100,8 @@ the thread to another provider between turns, and a handoff would release its cl
 When the user says "pick up", "pick up here", "continue" or "continue from the other
 account", run `specweave pickup`. It fetches the last handoff, moves this branch
 forward to it and applies the handed-off edits (only on a clean tree), then prints the
-increment, the next task with its acceptance criteria and any notes. If it reports
+increment's card checklist, the next task with its acceptance criteria and any notes.
+For a status at any time, `specweave cards --md` prints the same checklist. If it reports
 uncommitted changes or a diverged branch, do what it says; never discard the user's
 edits. Then continue with sw-do, which closes the increment through sw-done once its
 last task is done.

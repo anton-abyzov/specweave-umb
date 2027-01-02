@@ -1,0 +1,20 @@
+{
+  "id": "2056-marazul-living-world",
+  "uuid": "07b384a7-7fe8-4f42-b530-436e602d2cde",
+  "status": "paused",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-25T06:48:18.765Z",
+  "updated": "2026-12-29T13:55:03.427Z",
+  "lastActivity": "2026-12-29T13:55:03.427Z",
+  "title": "Marazul solid living world: contact, falls, glass, water, sky, streets, cars, people and speed",
+  "project": "specweave-umb",
+  "parent": "2017-tidebreak-realism-rebuild",
+  "kind": "feature",
+  "externalLinks": {},
+  "previousIds": [
+    "2037-marazul-living-world"
+  ],
+  "pausedReason": "Anton put new realism work on hold on December 28, 2026. The release candidate a2cf98c2d9 waits for the Safari check on the M5 screen and for his release decision. After that he chooses which open criteria he still wants. Resume with: specweave resume 2056-marazul-living-world",
+  "pausedAt": "2026-12-29T13:55:03.427Z"
+}

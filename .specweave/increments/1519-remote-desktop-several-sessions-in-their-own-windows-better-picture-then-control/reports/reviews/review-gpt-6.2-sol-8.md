@@ -1,0 +1,21 @@
+<!-- specweave review: reviewer=gpt-6.2-sol model=gpt-6.2-sol family=openai author=claude depth=standard repo=repositories/anton-abyzov/specwithcode base=3c7114a1781a57170517580b96cba05f35d0b249 head=796e04be903a73ebf62c9ad1653c31091e8c70df at=2026-11-30T00:52:33.214Z -->
+# Review of SpecWithCode PR #1090 for increment 1519
+Verdict: ship
+Reviewer context: GPT-6.2 Sol on Codex reviewing Claude Opus 5.5 at standard depth.
+
+Reviewed `796e04be903a73ebf62c9ad1653c31091e8c70df` against `origin/main` at `3c7114a1781a57170517580b96cba05f35d0b249`. Five files changed. Risk is low for this follow-up. Two medium findings remain.
+
+## [medium] `apps/server/src/screenShare/ScreenShareHttp.test.ts:829` covers only the bearer form of the fleet management credential
+
+The new refusal case sends an unbound bearer to both endpoints. Current fleet invitations verify a request proof and issue a management token bound to that key at `apps/server/src/studioFleetHttp.ts:656` and `apps/server/src/studioFleetHttp.ts:675`. I rechecked the two authentication branches at `apps/server/src/auth/EnvironmentAuth.ts:857`. The bearer case can pass even if a valid proof-bound management request later regresses. The shared guard currently rejects a coordinator principal at `apps/server/src/auth/personDevice.ts:81`, including when its proof passes, so this is an AC-18 test gap. Add a signed case for both POSTs with the production principal and subject, and assert a 403 and a coordinator refusal log for each.
+
+## [medium] `apps/desktop/src/computerUse/MacComputerUse.ts:152` still skips the first Screen Recording prompt
+
+AC-21 calls for the macOS prompt on the first press of “Open System Settings.” The shipped Electron version delegates screen permission status to Chromium, which reports allowed or denied. The prompt branch requires `not-determined`. I reran the current permission handler with a first-use denied status. It opened the Screen Recording pane and invoked the drag-to-allow helper without calling `getSources`. This predates the PR. The pane and helper still give the user a way to grant access, so the finding does not block #1090. AC-21 remains open, and no native grant and relaunch was exercised in this round. [Electron 44.10.1 source](https://github.com/electron/electron/blob/v44.10.1/shell/browser/api/electron_api_system_preferences_mac.mm#L590-L605) · [Chromium 152.0.7977.169 source](https://github.com/chromium/chromium/blob/152.0.7977.169/chrome/browser/permissions/system/system_media_capture_permissions_mac.mm#L132-L135)
+
+## Verification
+
+- AC-25 passes for connected older Windows and Linux apps. The descriptor requires a platform and capabilities object at `packages/contracts/src/environment.ts:423`. The `screenShare` field is optional at line 236. `apps/web/src/components/screenShare/MachineScreenReadiness.tsx:98` only polls when that field is true. The fallback at line 131 now renders “cannot share its screen” on Windows and Linux even when the field is absent, and an older Mac still gets the update message. `apps/web/src/components/screenShare/ViewScreenButton.tsx:72` gates the view button on an explicit true.
+- The AC-18 source scan now matches both setup path constants and checks each handler call at `apps/server/src/screenShare/noAgentPath.test.ts:59` and line 75. Both production POST registrations use the same approved-device check and return before acting on refusal at `apps/server/src/screenShare/ScreenShareHttp.ts:447`. I checked that unsigned and authenticated refusals both log, and that setup actions only read state or send a rate-limited local notice at `apps/server/src/screenShare/ScreenShareRelay.ts:185` and line 203.
+- The view socket still checks device approval before upgrade and requires proof of the device key before opening a session at `apps/server/src/screenShare/ScreenShareHttp.ts:217` and line 343. The local enable switch still requires local system authentication at `apps/desktop/src/screenShare/screenShareSession.logic.ts:581`. The focused source guard still finds no screen-share RPC or MCP route, and the PR makes no production change to screen or control authorization.
+- The focused server suite passed 45 tests in four files. The focused web suite passed 76 tests in six files. `git diff --check` passed.

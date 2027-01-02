@@ -1,0 +1,1 @@
+apps/web/src/components/chat/AddToMachineDialog.test.tsx		offers Link and consolidate for a checkout of the same repository	1	delete	duplicate	The applyAndLink cases start from the same inspected state and press this button.	links and consolidates an existing checkout after the copy is applied

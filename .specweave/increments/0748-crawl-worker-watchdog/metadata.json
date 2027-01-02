@@ -1,10 +1,10 @@
 {
   "id": "0748-crawl-worker-watchdog",
-  "status": "active",
+  "status": "paused",
   "type": "feature",
   "priority": "P1",
   "created": "2026-04-26T06:09:39.528Z",
-  "lastActivity": "2026-10-27T21:04:34.191Z",
+  "lastActivity": "2026-12-04T17:16:29.226Z",
   "testMode": "TDD",
   "coverageTarget": 90,
   "feature_id": null,
@@ -304,5 +304,7 @@
       "changesCount": 0
     }
   ],
-  "updated": "2026-10-27T21:04:34.191Z"
+  "updated": "2026-12-04T17:16:29.226Z",
+  "pausedReason": "Long-horizon: watchdog code merged in PR 187 (October 21); T021 release dispatch held by the owner since October; idle 5+ weeks",
+  "pausedAt": "2026-12-04T17:16:29.226Z"
 }

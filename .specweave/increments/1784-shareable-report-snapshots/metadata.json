@@ -1,0 +1,12 @@
+{
+  "id": "1784-shareable-report-snapshots",
+  "uuid": "8a13185c-d0cf-4e76-9a53-25ce21813e84",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-11T05:12:34.593Z",
+  "updated": "2026-12-11T05:12:34.593Z",
+  "lastActivity": "2026-12-11T05:12:34.593Z",
+  "title": "Share a report with another person: frozen report snapshots, link and file from the Artifacts tab",
+  "project": "specweave-umb"
+}

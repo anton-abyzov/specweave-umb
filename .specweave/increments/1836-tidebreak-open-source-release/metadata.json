@@ -1,0 +1,16 @@
+{
+  "id": "1836-tidebreak-open-source-release",
+  "uuid": "0c51172b-bb15-423f-ad6a-dfbe17ad3dc3",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-12T19:39:00.413Z",
+  "updated": "2026-12-12T20:22:50.354Z",
+  "lastActivity": "2026-12-12T20:22:50.354Z",
+  "title": "Tidebreak Run open-source release",
+  "project": "specweave-umb",
+  "kind": "release",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-12T20:22:50.348Z",
+  "approvedAt": "2026-12-12T20:22:50.354Z"
+}

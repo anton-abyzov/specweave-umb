@@ -18,7 +18,7 @@ Reuse archived reference metadata and transcripts. Verify public professional we
 ### Defaulted
 - Budget means Anton pays for defined work, never an assumption creators pay Anton.
 - Prefer a private technical trial before separately contracting public distribution; creator acceptance and quotes remain unknown.
-- SpecWeave increments are recommended and optional. Describe SpecWithCode honestly as a T3 Code fork; use no unverified feature promises.
+- SpecWeave increments are recommended and optional. Use no unverified feature promises.
 ### Open
 - Actual creator rates and availability require authorized outreach later.
 

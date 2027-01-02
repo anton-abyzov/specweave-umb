@@ -1,0 +1,15 @@
+{
+  "id": "2107-handoff-payload-db-compaction",
+  "uuid": "9ed3a6cf-2c8c-4347-a605-9aa00c498439",
+  "status": "completed",
+  "type": "refactor",
+  "priority": "P2",
+  "created": "2026-12-29T13:46:51.961Z",
+  "updated": "2026-12-31T03:50:24.553Z",
+  "lastActivity": "2026-12-31T03:50:24.553Z",
+  "title": "Store handoff payloads once and compact the app database",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-31T03:50:24.549Z",
+  "approvedAt": "2026-12-31T03:50:24.553Z"
+}

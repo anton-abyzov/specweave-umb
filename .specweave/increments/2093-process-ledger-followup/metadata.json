@@ -1,0 +1,18 @@
+{
+  "id": "2093-process-ledger-followup",
+  "uuid": "dc7c6837-8c90-4ccc-b9bc-2eb06ef88391",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P2",
+  "created": "2026-12-28T17:02:32.102Z",
+  "updated": "2026-12-29T04:44:48.489Z",
+  "lastActivity": "2026-12-29T04:44:48.489Z",
+  "title": "Harden process ledger locking and Windows CLI classification",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T04:44:48.482Z",
+  "approvedAt": "2026-12-29T04:44:48.489Z"
+}

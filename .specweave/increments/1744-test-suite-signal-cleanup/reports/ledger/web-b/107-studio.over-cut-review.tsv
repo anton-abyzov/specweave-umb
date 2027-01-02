@@ -1,0 +1,1 @@
+apps/web/src/studio/useSidebarProjectOrder.test.tsx	a link moves the project's key	moves the pin to a linked project an older build already saved unpinned	1	delete	one-off-fix	Narrow older-build state; same move path as the main link test	a link moves the project's key > moves the pin, its members and the saved machine to B's linked project

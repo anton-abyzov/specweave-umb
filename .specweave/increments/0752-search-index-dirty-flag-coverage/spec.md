@@ -66,11 +66,11 @@ The fix centralizes the flag-write into `markSearchIndexDirty()`, plugs every ga
 **So that** harmful skills stop being discoverable promptly after the scanner blocks them
 
 **Acceptance Criteria**:
-- [ ] **AC-US3-01**: At `src/app/api/v1/internal/finalize-scan/route.ts` line 292 (blocklist BLOCKED transition), call `markSearchIndexDirty()` immediately after the `updateState(..., "BLOCKED", ...)` call, gated by a check that the prior state was `PUBLISHED` or `AUTO_APPROVED` (the only two states where the skill could already be in the search index).
-- [ ] **AC-US3-02**: Same conditional `markSearchIndexDirty()` call added at line 417 (LLM-confirmed-threat BLOCKED transition).
-- [ ] **AC-US3-03**: Same conditional `markSearchIndexDirty()` call added at line 485 (DCI-violation BLOCKED transition).
-- [ ] **AC-US3-04**: The prior-state check is implemented by reading the submission's `state` value before the update and passing it (or the relevant boolean) into the conditional — no new query against the DB.
-- [ ] **AC-US3-05**: Tests in `src/app/api/v1/internal/finalize-scan/__tests__/route.test.ts` assert the flag fires for each of the three paths when prior state is `PUBLISHED`, AND assert it does NOT fire when prior state is `RECEIVED` (skill never indexed → no need to invalidate).
+- [ ] **AC-US3-01**: In `src/app/api/v1/internal/finalize-scan/route.ts`, the blocklist BLOCKED path calls `markSearchIndexDirty()` exactly once, after `updateState(..., "BLOCKED", ..., { delist: true })`, whatever the submission's prior non-terminal state.
+- [ ] **AC-US3-02**: The LLM-confirmed-threat and vendor hard-fail BLOCKED paths do the same: `updateState(..., { delist: true })`, then `markSearchIndexDirty()` exactly once.
+- [ ] **AC-US3-03**: The DCI-violation BLOCKED paths call `markSearchIndexDirty()` exactly once after the state write. With a Tier 2 verdict they also pass `{ delist: true }`; without one they do not delist, because a judge outage must not take a skill off the catalog.
+- [ ] **AC-US3-04**: The flag does not depend on the prior state, and setting it adds no database query. A submission that is already `PUBLISHED` is terminal in this route: it is answered `already_terminal`, with no state write and no flag.
+- [ ] **AC-US3-05**: Tests in `src/app/api/v1/internal/finalize-scan/__tests__/route.test.ts` assert, for every BLOCKED path, that the flag is set exactly once and after the state write when the prior state is `RECEIVED`, and that nothing is written when the submission is already `PUBLISHED`.
 
 ---
 
@@ -82,10 +82,10 @@ The fix centralizes the flag-write into `markSearchIndexDirty()`, plugs every ga
 **So that** admin-rejected content stops being discoverable without a manual rebuild
 
 **Acceptance Criteria**:
-- [ ] **AC-US4-01**: At `src/app/api/v1/admin/submissions/[id]/reject/route.ts` (~line 99), call `markSearchIndexDirty()` only when the submission's prior `state === "PUBLISHED"` (the downgrade case where the skill is currently in the index).
-- [ ] **AC-US4-02**: When prior state is anything other than `PUBLISHED` (e.g., `RECEIVED → REJECTED` — first-time rejection of a never-published submission), the helper is NOT called.
+- [ ] **AC-US4-01**: `src/app/api/v1/admin/submissions/[id]/reject/route.ts` refuses a `PUBLISHED` submission with 409 before any write, so it sets no flag. A published skill is taken down through block, delete or the rescan delist path, and each of those removes it from the search shards.
+- [ ] **AC-US4-02**: For a rejectable prior state, the reject itself does not set the flag. The flag is set once when the reject changes the active blocklist, by creating an entry or lifting the repository's entry on `BLOCKED → REJECTED`, because the blocklist decides index membership.
 - [ ] **AC-US4-03**: The conditional uses the prior state already read by the route (no extra DB roundtrip).
-- [ ] **AC-US4-04**: Test in `src/app/api/v1/admin/submissions/[id]/reject/__tests__/route.test.ts` asserts the flag fires for `PUBLISHED → REJECTED` and does NOT fire for `RECEIVED → REJECTED`.
+- [ ] **AC-US4-04**: Test in `src/app/api/v1/admin/submissions/[id]/reject/__tests__/route.test.ts` asserts 409, no state write and no flag for `PUBLISHED`; no flag for `RECEIVED → REJECTED`; and one flag for each blocklist change in AC-US4-02.
 
 ---
 
@@ -98,9 +98,9 @@ The fix centralizes the flag-write into `markSearchIndexDirty()`, plugs every ga
 
 **Acceptance Criteria**:
 - [ ] **AC-US5-01**: At `src/app/api/v1/admin/repo-block/route.ts` (~line 116), if the `updateMany` result indicates ANY rows that were previously `PUBLISHED` were affected, call `markSearchIndexDirty()` exactly once after the `updateMany` returns.
-- [ ] **AC-US5-02**: When the `updateMany` matched zero rows, OR matched only non-PUBLISHED rows (no skills currently in the index), the helper is NOT called.
+- [ ] **AC-US5-02**: The helper is NOT called when the block changes nothing the index reads: no `PUBLISHED` row was blocked, no skill was delisted and no blocklist name was added. If any of those happened, it is called exactly once, after those writes.
 - [ ] **AC-US5-03**: The "any PUBLISHED row affected" check is implemented either by scoping the `updateMany` `where` clause to `state: 'PUBLISHED'` and using `count > 0`, or by querying the matched rows once before the update — whichever requires no additional KV calls.
-- [ ] **AC-US5-04**: Test in `src/app/api/v1/admin/repo-block/__tests__/route.test.ts` asserts: (a) when `updateMany` reports 5 PUBLISHED rows blocked, helper is called exactly 1 time (not 5); (b) when `updateMany` reports 0 PUBLISHED rows, helper is NOT called.
+- [ ] **AC-US5-04**: Test in `src/app/api/v1/admin/repo-block/__tests__/route.test.ts` asserts: (a) when `updateMany` reports 5 PUBLISHED rows blocked, helper is called exactly 1 time (not 5); (b) when nothing the index reads changed (AC-US5-02), helper is NOT called; (c) when only a delisted skill or a new blocklist name changed, helper is called exactly 1 time.
 
 ---
 
@@ -142,12 +142,83 @@ The fix centralizes the flag-write into `markSearchIndexDirty()`, plugs every ga
 **So that** we have proof the fix actually closes the 2026-04-26 incident pattern, not just a green test suite
 
 **Acceptance Criteria**:
-- [ ] **AC-US8-01**: All new and modified Vitest tests pass via `npx vitest run` scoped to `src/lib/search-index src/lib/submission src/app/api/v1/internal/finalize-scan src/app/api/v1/admin/submissions src/app/api/v1/admin/repo-block`.
+- [x] **AC-US8-01**: All new and modified Vitest tests pass via `npx vitest run` scoped to `src/lib/search-index src/lib/submission src/app/api/v1/internal/finalize-scan src/app/api/v1/admin/submissions src/app/api/v1/admin/repo-block`.
 - [ ] **AC-US8-02**: `npx tsc --noEmit` reports zero errors in vskill-platform.
-- [ ] **AC-US8-03**: The Cloudflare Worker is built (`npm run build:worker`) and deployed (`npx wrangler deploy`) from `repositories/anton-abyzov/vskill-platform`.
-- [ ] **AC-US8-04**: A fresh test skill is submitted via `vskill submit anton-abyzov/<test-repo> --skill <test-name>`, and at the next 2h-aligned cron tick (`minute === 0 && hour % 2 === 0`), `wrangler tail` shows `[cron] search index rebuild completed in <Nms>: <total> skills, <shards> shards` and `vskill find <test-name>` returns the skill — without any manual `POST /api/v1/admin/rebuild-search`.
-- [ ] **AC-US8-05**: The same test skill is then blocked via the admin repo-block route; at the next 2h-aligned tick, `vskill find <test-name>` no longer returns it — again without manual rebuild.
+- [x] **AC-US8-03**: The Cloudflare Worker is built (`npm run build:worker`) and deployed (`npx wrangler deploy`) from `repositories/anton-abyzov/vskill-platform`.
+- [ ] **AC-US8-04**: A fresh test skill is submitted via `vskill submit anton-abyzov/<test-repo> --skill <test-name>`, and within 2 minutes of its certification `vskill find <test-name>` returns it through the incremental search update, without any manual `POST /api/v1/admin/rebuild-search`.
+- [ ] **AC-US8-05**: The same test skill is then blocked via the admin repo-block route; within 2 minutes the incremental shard removal has taken effect and `vskill find <test-name>` no longer returns it, again without manual rebuild.
 - [ ] **AC-US8-06**: Manual verification steps and observed timestamps/log lines are recorded at `reports/manual-verification.md` inside the increment folder.
+
+## Scope narrowed on December 29, 2026
+
+Anton's decision, relayed by the board coordinator on December 29, 2026: "For 0752, reword genuinely outdated criteria and block the throwaway test skill in production as recommended, preserving core/security requirements." The question put to Anton named AC-US4-01, AC-US8-04 and AC-US8-05. The agent chose the others under the same rule: a later shipped change replaced the behaviour they describe.
+
+Code was read on vskill-platform `1c320078`, which is also the live build.
+
+### US-003
+
+Reason: The prior-state gate never matched the shipped design. All BLOCKED paths set the flag without a gate since `d38eb03d` (April 26, 2026). Since `3afe4176` (October 11, 2026) a content block also delists the linked skill, which can be in search from an earlier publish even when this submission is fresh. The new wording sets the flag in more cases, not fewer.
+
+Evidence: `finalize-scan/route.ts` lines 661 to 1033; test block "search-index dirty flag on BLOCKED (0752)".
+
+Old wording:
+
+- For `AC-US3-01`: At `src/app/api/v1/internal/finalize-scan/route.ts` line 292 (blocklist BLOCKED transition), call `markSearchIndexDirty()` immediately after the `updateState(..., "BLOCKED", ...)` call, gated by a check that the prior state was `PUBLISHED` or `AUTO_APPROVED` (the only two states where the skill could already be in the search index).
+- For `AC-US3-02`: Same conditional `markSearchIndexDirty()` call added at line 417 (LLM-confirmed-threat BLOCKED transition).
+- For `AC-US3-03`: Same conditional `markSearchIndexDirty()` call added at line 485 (DCI-violation BLOCKED transition).
+- For `AC-US3-04`: The prior-state check is implemented by reading the submission's `state` value before the update and passing it (or the relevant boolean) into the conditional — no new query against the DB.
+- For `AC-US3-05`: Tests in `src/app/api/v1/internal/finalize-scan/__tests__/route.test.ts` assert the flag fires for each of the three paths when prior state is `PUBLISHED`, AND assert it does NOT fire when prior state is `RECEIVED` (skill never indexed → no need to invalidate).
+
+### US-004
+
+Reason: `PUBLISHED` is not a rejectable state, so the old case cannot happen. PR 171 (`47a65aa7`, October 20, 2026) made reject set the flag on blocklist changes.
+
+Evidence: `reports/ac-us4-01-decision.md`; `reject/route.ts` lines 14, 72, 143 and 164.
+
+Old wording:
+
+- For `AC-US4-01`: At `src/app/api/v1/admin/submissions/[id]/reject/route.ts` (~line 99), call `markSearchIndexDirty()` only when the submission's prior `state === "PUBLISHED"` (the downgrade case where the skill is currently in the index).
+- For `AC-US4-02`: When prior state is anything other than `PUBLISHED` (e.g., `RECEIVED → REJECTED` — first-time rejection of a never-published submission), the helper is NOT called.
+- For `AC-US4-04`: Test in `src/app/api/v1/admin/submissions/[id]/reject/__tests__/route.test.ts` asserts the flag fires for `PUBLISHED → REJECTED` and does NOT fire for `RECEIVED → REJECTED`.
+
+### US-005
+
+Reason: PR 171 widened the trigger to delisted skills and new blocklist names, because the index reads those, not the submission state.
+
+Evidence: `repo-block/route.ts` step 5, line 300; its tests at lines 191 to 244.
+
+Old wording:
+
+- For `AC-US5-02`: When the `updateMany` matched zero rows, OR matched only non-PUBLISHED rows (no skills currently in the index), the helper is NOT called.
+- For `AC-US5-04`, part (b): when `updateMany` reports 0 PUBLISHED rows, helper is NOT called.
+
+### US-008
+
+Reason: The in-worker rebuild refuses to run above 60,000 skills, and production holds 2,437,619 (December 29, 2026), so its "completed" line cannot appear. The incremental shard update replaced it. Only the mechanism and the time limit changed (2 minutes instead of 2 hours). The skill must still appear, and must still disappear.
+
+Evidence: `src/lib/search-index.ts` `IN_WORKER_BUILD_MAX_SKILLS`; `scripts/build-worker-entry.ts` step 3; `reports/manual-verification.md`.
+
+Old wording:
+
+- For `AC-US8-04`: A fresh test skill is submitted via `vskill submit anton-abyzov/<test-repo> --skill <test-name>`, and at the next 2h-aligned cron tick (`minute === 0 && hour % 2 === 0`), `wrangler tail` shows `[cron] search index rebuild completed in <Nms>: <total> skills, <shards> shards` and `vskill find <test-name>` returns the skill — without any manual `POST /api/v1/admin/rebuild-search`.
+- For `AC-US8-05`: The same test skill is then blocked via the admin repo-block route; at the next 2h-aligned tick, `vskill find <test-name>` no longer returns it — again without manual rebuild.
+
+FR-003 described the same prior-state gate and is superseded by the new AC-US3 and AC-US4 wording.
+
+### Known gap behind AC-US4-02
+
+Reject with `addToBlocklist` sets the flag but does not delist a linked skill or remove it from the search shards. In production the flag alone rebuilds nothing, because the index is above 60,000 skills. To take down a published skill, use the skill block or the repo block. A code fix would need its own task.
+
+### Still open
+
+Pull requests 268 and 269 were released on December 29, 2026 (`reports/2026-12-29-pr268-269-release.md`). They meet `AC-US3-05`, `AC-US1-04` and `AC-US7-01`.
+
+`specweave verify` counts a criterion as met when its tasks are done. That count is wrong for `AC-US7-02` and `AC-US7-05`.
+
+- For `AC-US7-02`: the coverage test now looks at every match and at the next 15 lines only. 41 places in 15 files have no call in that window. The test lists each with its reason, so the criterion is not met as worded, and neither is `AC-US7-05`.
+- For `AC-US4-03`: true as written, but the prior-state branch it describes never runs, because `PUBLISHED` is refused first.
+- For `AC-US8-02`: `npx tsc --noEmit` fails with 20 errors on `4db33e6d`, down from 347. The requirement is unmet, not outdated.
+- For `AC-US8-04` and `AC-US8-05`: not proven. No test skill was submitted or blocked. Search also adds blocklist entries to its results, marked `BLOCKED`, so the live check must show whether a blocked skill still appears in `vskill find`. If it does, AC-US8-05 fails as worded. `vskill find` can also answer from Postgres, so the check must record the `X-Search-Source` header (`edge`, `edge+postgres`, `postgres` or `cache`) next to `Server-Timing`.
 
 ## Functional Requirements
 

@@ -1,0 +1,18 @@
+{
+  "id": "1625-live-catalog-in-thread-picker",
+  "uuid": "7fc4dad0-c8d0-4668-b115-0fc997310c70",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T14:25:05.797Z",
+  "updated": "2026-12-29T05:04:02.019Z",
+  "lastActivity": "2026-12-29T05:04:02.019Z",
+  "title": "Every thread's model picker shows the provider's live catalog, and the picker explains a provider that is not set up on this machine",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T05:04:02.017Z",
+  "approvedAt": "2026-12-29T05:04:02.019Z"
+}

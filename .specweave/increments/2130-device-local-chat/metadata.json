@@ -1,0 +1,18 @@
+{
+  "id": "2130-device-local-chat",
+  "uuid": "e1ca71ff-b26a-487e-ae1c-a5450d7a688e",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-30T15:53:29.502Z",
+  "updated": "2026-12-31T07:30:00.246Z",
+  "lastActivity": "2026-12-31T07:30:00.246Z",
+  "title": "Chat on iPhone and iPad without a computer",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-31T07:30:00.244Z",
+  "approvedAt": "2026-12-31T07:30:00.246Z"
+}

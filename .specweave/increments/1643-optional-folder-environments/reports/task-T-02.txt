@@ -1,0 +1,2 @@
+$ grep -q "D-02" .specweave/increments/1643-optional-folder-environments/spec.md
+# exit 0 — 2026-12-28T14:47:44.474Z

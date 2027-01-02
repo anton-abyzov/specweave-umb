@@ -1,0 +1,8 @@
+{"t":"*","e":"status","by":"codex@antonm5axproled#45f67b9517bd","at":"2027-01-02T02:29:53.417Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled#45f67b9517bd","at":"2027-01-02T02:29:53.419Z","note":"session 01a2d328-b2e3-7420-a73f-be962f3db68e"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled#45f67b9517bd","at":"2027-01-02T02:29:53.420Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled#45f67b9517bd","at":"2027-01-02T02:32:33.653Z","evidence":"cd repositories/anton-abyzov/farstick && python3 examples/ai-player/player.py → exit 0\nlog: .specweave/increments/2146-nocouch-supervised-play/reports/task-T-01.txt\nOffline check passed. Walk blocked, try leftStep next time.\nHEAD 34ff4c505"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled#c1d7f8852102","at":"2027-01-02T02:37:07.876Z","note":"review by gemini-4-neon (google) at 105807b3d35c: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled#941e15163cd9","at":"2027-01-02T02:41:03.929Z","note":"review by gemini-4-neon (google) at 494036594298: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled#45f67b9517bd","at":"2027-01-02T02:41:33.096Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled#45f67b9517bd","at":"2027-01-02T02:41:33.100Z","status":"completed"}

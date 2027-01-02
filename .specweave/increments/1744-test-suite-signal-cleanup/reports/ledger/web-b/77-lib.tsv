@@ -1,0 +1,54 @@
+apps/web/src/lib/openPullRequestLink.test.ts	gitHubPullRequestBrowserUrl	uses the normalized host for a $name remote	1/row2	delete	each-row	git protocol remote takes the same branch as the SSH row	1/row1
+apps/web/src/lib/openPullRequestLink.test.ts	gitHubPullRequestBrowserUrl	does not build a fallback for %s	1/row2	delete	each-row	non-GitHub providers share one guard branch	1/row1
+apps/web/src/lib/openPullRequestLink.test.ts	gitHubPullRequestBrowserUrl	does not build a fallback for %s	1/row3	delete	each-row	non-GitHub providers share one guard branch	1/row1
+apps/web/src/lib/openPullRequestLink.test.ts	gitHubPullRequestBrowserUrl	does not build a fallback for %s	1/row4	delete	each-row	non-GitHub providers share one guard branch	1/row1
+apps/web/src/lib/openPullRequestLink.test.ts	shouldOpenPullRequestExternally	keeps an unmodified click in the pull request view	1	delete	trivial	one-line modifier check, other branch of the kept command-click case	uses the browser for command-click and control-click
+apps/web/src/lib/openPullRequestLink.test.ts	parseChangeRequestUrl	reads a pull request on a GitHub Enterprise host	1	delete	duplicate	same parse branch as the github.com case, only the host differs	reads a GitHub pull request
+apps/web/src/lib/openPullRequestLink.test.ts	findProjectOnChangeRequestHost	matches Azure browser references against %s	1/row2	delete	each-row	vs-ssh spelling covered by the SSH normalization test	1/row1
+apps/web/src/lib/openPullRequestLink.test.ts	matchesLinkedPullRequestUrl	matches Forgejo links by web authority: %s	1/row3	delete	each-row	missing-port mismatch takes the same reject branch as the wrong-port row	1/row2
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row2	delete	each-row	jsx maps through the same lookup as tsx	1/row1
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row4	delete	each-row	same extension lookup	1/row3
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row5	delete	each-row	same extension lookup	1/row3
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row6	delete	each-row	same extension lookup	1/row3
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row7	delete	each-row	same extension lookup	1/row3
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row8	delete	each-row	same extension lookup	1/row3
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row9	delete	each-row	same extension lookup	1/row3
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row10	delete	each-row	same extension lookup	1/row3
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row12	delete	each-row	same extension lookup	1/row11
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row13	delete	each-row	same extension lookup	1/row11
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row14	delete	each-row	same extension lookup	1/row11
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row15	delete	each-row	same extension lookup	1/row11
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row16	delete	each-row	same extension lookup	1/row11
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	supports explicit and filename %s	1/row17	delete	each-row	same extension lookup	1/row11
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	trusts a single read: %s	1/row3	delete	each-row	head form takes the same parse branch as sed	1/row2
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	trusts a single read: %s	1/row4	delete	each-row	tail form takes the same parse branch as sed	1/row2
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	trusts a single read: %s	1/row5	delete	each-row	double-dash is a minor variant of cat	1/row1
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	rejects mixed or non-read command %s	1/row4	delete	each-row	non-read command rejected like row3	1/row3
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	rejects mixed or non-read command %s	1/row6	delete	each-row	glob variant of the same reject branch	1/row5
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	rejects mixed or non-read command %s	1/row7	delete	each-row	substitution variant of the same reject branch	1/row5
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	rejects mixed or non-read command %s	1/row8	delete	each-row	multi-line variant of the same reject branch	1/row1
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	rejects mixed or non-read command %s	1/row10	delete	each-row	chained variant of the same reject branch	1/row3
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	rejects mixed or non-read command %s	1/row11	delete	each-row	non-read command rejected like row3	1/row3
+apps/web/src/lib/outputLanguage.test.ts	output language trust and bounds	rejects mixed or non-read command %s	1/row12	delete	each-row	non-read command rejected like row3	1/row3
+apps/web/src/lib/pagination.test.ts	paginate	shows a short last page	1	delete	duplicate	same slice and range arithmetic as the first paginate test	slices the page and reports the range against the whole list
+apps/web/src/lib/pagination.test.ts	pageOfIndex	falls back to the first page for an item that is not listed	1	delete	trivial	one-line negative index guard on a display helper	finds the page an item sits on
+apps/web/src/lib/platformConventions.test.ts	the document's platform	falls back to the browser's own when the mark is missing or unknown	1	delete	wrong-title	only asserts the result is one of three platforms	is what the document was marked with
+apps/web/src/lib/platformConventions.test.ts	conventions	prints keys as symbols on macOS and as words elsewhere	1	delete	copy-style	key label glyphs and words are display wording	reads the main modifier per system
+apps/web/src/lib/platformConventions.test.ts	conventions	orders buttons, names the file manager, the dialog button and the device	1	delete	copy-style	file manager, dialog and device words are labels	reads the main modifier per system
+apps/web/src/lib/projectWindow.test.ts	isProjectWindow	is false outside a browser window	1	delete	trivial	SSR guard, same branch as canOpenProjectWindow outside a window	is false in the browser and on desktop builds without project windows
+apps/web/src/lib/projectWindow.test.ts	openProjectWindow	passes the project key and title to the desktop shell	1	delete	mock-mirror	asserts the shell mock got the arguments the test passed	leaves out a missing title and shortens one the shell would reject
+apps/web/src/lib/projectWindow.test.ts	openProjectWindow	does nothing where project windows are unavailable	1	delete	trivial	no-op branch with no user-visible effect	reports a failed open instead of dropping it
+apps/web/src/lib/projectWindow.test.ts	isProjectWindow	is false on a desktop build that predates project windows	1	delete	duplicate	same missing-bridge branch as the first isProjectWindow case	is true only for a desktop window opened for a project
+apps/web/src/lib/projectWindow.test.ts	isArtifactAppWindow	is false when the shell cannot be asked	1	delete	duplicate	same throwing-bridge catch as the isProjectWindow case	is false when the shell cannot be asked
+apps/web/src/lib/renderErrorDiagnostics.test.ts	renderErrorDiagnostics	raises a short stack trace limit and keeps a longer one	1	delete	heuristic	diagnostic stack limit value no user relies on	adds the caught component stack to that error's report only
+apps/web/src/lib/renderErrorDiagnostics.test.ts	renderErrorDiagnostics	ignores empty component stacks	1	delete	heuristic	empty-stack diagnostic edge	adds the caught component stack to that error's report only
+apps/web/src/lib/runtime.test.ts	web runtime	routes client spans to the exporter client tracing configured	1	delete	trivial	tracer wiring pass-through, telemetry only	observability/clientTracer tests
+apps/web/src/lib/selectionActions.test.ts	selection action gestures	dismisses selection actions when a button is pressed after %i clicks	1/row2	delete	each-row	two-click press takes the same dismiss branch as one-click	1/row1
+apps/web/src/lib/selectionActions.test.ts	selection action gestures	%s dismisses pending actions and ignores a late selectionchange	1/row2	delete	each-row	contextmenu takes the same cancel branch as Escape	1/row1
+apps/web/src/lib/selectionActions.test.ts	selection action gestures	%s dismisses pending actions and ignores a late selectionchange	1/row4	delete	each-row	blur takes the same cancel branch as pointercancel	1/row3
+apps/web/src/lib/selectionActions.test.ts	selection action gestures	%s dismisses pending actions and ignores a late selectionchange	1/row5	delete	each-row	resize takes the same cancel branch as pointercancel	1/row3
+apps/web/src/lib/selectionActions.test.ts	selection action gestures	%s dismisses pending actions and ignores a late selectionchange	1/row6	delete	each-row	scroll takes the same cancel branch as pointercancel	1/row3
+apps/web/src/lib/selectionActions.test.ts	interactive selection actions	%s dismisses an interactive popover without recapturing its text	1/row2	delete	each-row	outside focus takes the same cancel branch as outside press	1/row1
+apps/web/src/lib/selectionActions.test.ts	interactive selection actions	%s dismisses an interactive popover without recapturing its text	1/row4	delete	each-row	scroll takes the same cancel branch as Escape	1/row3
+apps/web/src/lib/selectionActions.test.ts	selection action gestures	cancels a queued animation frame when a new press supersedes the release	1	delete	exotic-edge	frame-ordering race with a harmless fallback	lets a third click supersede the double-click popup before it opens
+apps/web/src/lib/selectionActions.test.ts	selection action gestures	allows keyboard selection after a toolbar press suppresses compatibility mouseup	1	delete	exotic-edge	compatibility-mouseup quirk, selection popup polish	uses the text fallback after keyboard selection rather than a stale pointer

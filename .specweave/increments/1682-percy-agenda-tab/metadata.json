@@ -1,0 +1,18 @@
+{
+  "id": "1682-percy-agenda-tab",
+  "uuid": "86ca96fa-5441-46ca-b357-5ca0980a4742",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P2",
+  "created": "2026-12-06T06:25:40.777Z",
+  "updated": "2026-12-29T04:59:31.306Z",
+  "lastActivity": "2026-12-29T04:59:31.306Z",
+  "title": "Percy Agenda: routines grouped by To check, Today, This week and Later",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-29T04:59:31.300Z",
+  "approvedAt": "2026-12-29T04:59:31.306Z"
+}

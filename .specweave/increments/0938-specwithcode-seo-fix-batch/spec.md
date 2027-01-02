@@ -6,7 +6,7 @@ spec-weave.com/code, the SpecWithCode download page, names neither Claude Code n
 
 ## Scope
 
-In: docs-site changes for blocks A (/code landing), B (release data), C (share image), D (internal links), F (site meta and config) of plan.md section 3. Out: block E (PostHog analytics), block G (Cloudflare redirect, GitHub repo metadata, specwithcode README), the "Built on T3 Code" line and the T3 Code relationship row (wait for Anton's decision), new comparison pages, noindex swizzles for tag pages.
+In: docs-site changes for blocks A (/code landing), B (release data), C (share image), D (internal links), F (site meta and config) of plan.md section 3. Out: block E (PostHog analytics), block G (Cloudflare redirect, GitHub repo metadata, specwithcode README), the origin line and the T3 Code comparison row (wait for Anton's decision), new comparison pages, noindex swizzles for tag pages.
 
 ## Acceptance Criteria
 
@@ -25,10 +25,10 @@ Worktree `wt-seo-swc` on branch `seo/specwithcode-fix-batch` from `origin/develo
 ### Asked
 - none
 ### Defaulted (change any before sw-do)
-- D-01 Fork disclosure ("Built on T3 Code") → left out until Anton decides
+- D-01 Origin line on /code → left out until Anton decides
 - D-02 Share image → HTML card rendered headless, not GPT Image options
 ### Open
-- D-03 Fork wording on /code and the T3 Code compare page (Anton)
+- D-03 Origin wording on /code and the T3 Code compare page (Anton)
 
 ## Tasks
 

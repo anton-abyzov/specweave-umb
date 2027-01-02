@@ -1,0 +1,15 @@
+{
+  "id": "1651-simplify-work-settings",
+  "uuid": "33709075-e1b2-4837-8d02-8ea675d9b491",
+  "status": "abandoned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-05T05:43:46.602Z",
+  "updated": "2026-12-27T17:40:46.034Z",
+  "lastActivity": "2026-12-27T17:40:46.034Z",
+  "title": "Simplify Machines, Providers and Models settings",
+  "project": "specweave-umb",
+  "externalLinks": {},
+  "abandonedReason": "Anton's decision, December 27, 2026",
+  "abandonedAt": "2026-12-27T17:40:46.034Z"
+}

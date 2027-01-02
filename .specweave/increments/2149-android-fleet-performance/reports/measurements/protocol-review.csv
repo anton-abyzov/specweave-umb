@@ -1,0 +1,3 @@
+scenario,current,threads,chat_rows,shell_requests,shell_subscriptions,default_landing
+allPeers,19,1900,300,19,19,list
+oneSilent,18,1800,300,18,18,list

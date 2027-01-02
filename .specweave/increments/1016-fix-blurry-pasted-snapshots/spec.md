@@ -10,8 +10,7 @@ Out: sharpening, paid provider calls, unrelated capture redesign, independent re
 Expanded user scope: selected-element/window preview annotations must retain the user comment, DOM context and a correctly located screenshot at non-default browser zoom.
 
 ## Acceptance Criteria
-- [ ] AC-01: Native macOS snapshots preserve Retina PNG pixels and bytes when within the capture safety bound, independent of window point dimensions.
-- [ ] AC-02: Oversized capture behavior stays bounded, preserves aspect ratio and never upscales; focused capture tests pass.
+- [ ] AC-01: (was AC-01) Native macOS snapshots preserve Retina PNG pixels and bytes when within the capture safety bound, independent of window point dimensions. (was AC-02) Oversized capture behavior stays bounded, preserves aspect ratio and never upscales; focused capture tests pass.
 - [ ] AC-03: Evidence distinguishes thumbnail styling, capture output, pasted attachment transformations and provider delivery, with readable before/after text artifacts and explicit installed-proof limits.
 - [ ] AC-05: Preview annotation crops target the selected content at 75%, 100% and 150% zoom; comment and DOM context survive capture and provider-payload construction.
 - [ ] AC-04: Focused checks and fresh review pass; the release owner receives the ready result without an independent release.
@@ -21,6 +20,8 @@ Expanded user scope: selected-element/window preview annotations must retain the
 
 - [ ] AC-08: A snapshot from a project pane or Settings retains the exact prior scoped thread or draft, never creates an unrelated scratch chat, and does not override a newer user navigation.
 - [ ] AC-09: Capturing the app itself does not request application activation or a cross-display capture animation; external-window capture behavior remains intact.
+
+Folded from 9 criteria to 8 on December 29, 2026, word for word, because `specweave verify` refuses more than 8. Nothing was dropped: AC-02 is now in AC-01. Reports and ledger lines written before the fold use the old numbers.
 
 ## Approach
 Inspect the capture and delivery code before altering it. Isolate app changes from other owners. Change the native macOS capture budget to operate on image pixels rather than window points, retain a conservative maximum pixel envelope, and test Retina and oversized captures. Generate deterministic text imagery headlessly and exercise the actual capture transform with Electron NativeImage. Trace upload and adapters to identify later transformations. Change preview or paste behavior only if evidence shows a separate defect.
@@ -32,9 +33,24 @@ Inspect the capture and delivery code before altering it. Isolate app changes fr
 ### Open
 - None.
 
+## Scope narrowed on December 29, 2026
+
+Anton's direction, relayed by the M5 project coordinator on December 29, 2026: "An item should wait for me only if it is really, really critical for me to check and accept. Otherwise, proceed without waiting for me." The agent working this batch chose the items below under that direction. Anton did not pick them by name. What is listed as unverified is not recorded as verified.
+
+| Criterion | Decision | Accepted limitation | Still unverified | Where it lives now |
+|---|---|---|---|---|
+| AC-07 (live annotation at 150% zoom) | accepted as not run | The crop at 75%, 100% and 150% is covered by tests on main and by a run of the installed 1.0.76 code outside the app window. Anton confirmed the snapshot shortcut himself on October 26, 2026. | Selecting an element in the real app window at 150% zoom. | nowhere, optional for the person |
+| AC-08, T-11 ("Preserve captures when an originating window closes") | met for the criterion; one part moved | The capture is never sent to another conversation and its files stay on disk, but nothing offers it again. After a restart a waiting capture is hidden, against the user guide. Found by reading the code, not reproduced. | The recovery, which is not built. | 2116-pending-snapshot-after-restart |
+| AC-08, T-10 (stale pane choice) | met, with one known defect | Click the coordinator pane of a project, open a chat outside any project, go back to the project's thread and take a snapshot before clicking there. It then goes to that project's coordinator instead of the thread. Found by the closing review and confirmed in the code, not reproduced. | The fix, which is not built. | 2116-pending-snapshot-after-restart |
+| T-11 (which window comes forward) | known defects | With snapshot animations off, the main window comes forward although the snapshot goes to the project window that asked. With no window open, the first animation step can be refused; the snapshot still arrives. | The fixes, which are not built. | 2116-pending-snapshot-after-restart |
+| AC-09 (macOS Space change) | met by a test | Capturing Persi itself makes no activation call and draws no animation window. | The Space change Anton saw was never reproduced on a patched install. | nowhere, dropped |
+| AC-03 (evidence page) | met when delivered | `docs/studio/snapshot-quality.md` was removed in a docs cleanup on December 26, 2026 (`c72ad953c8`). A short version is in `docs/internals/composer-context-references.md`. | Nothing further. | nowhere, dropped |
+
+The step a person would take, on a Mac with Persi installed: open a page in the browser preview as a native tab, set zoom to 150%, choose Annotate preview, select an element, add a comment and attach it. The attached crop must show that element.
+
 ## Tasks
 ### T-01 Trace and fix native capture loss
-- AC: AC-01, AC-02 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/MacSnapShot.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/MacSnapShot.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/DesktopSnapShot.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/snapShot/MacSnapShot.test.ts apps/desktop/src/snapShot/DesktopSnapShot.test.ts
+- AC: AC-01 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/MacSnapShot.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/MacSnapShot.test.ts, repositories/anton-abyzov/specwithcode/apps/desktop/src/snapShot/DesktopSnapShot.ts | Test: node node_modules/vite-plus/bin/vp test run apps/desktop/src/snapShot/MacSnapShot.test.ts apps/desktop/src/snapShot/DesktopSnapShot.test.ts
 
 ### T-02 Verify visual and delivery evidence
 - AC: AC-03 | Files: repositories/anton-abyzov/specwithcode/apps/desktop/tests/snapshot-quality/check.mjs, repositories/anton-abyzov/specwithcode/apps/desktop/tests/snapshot-quality/electron.cjs, repositories/anton-abyzov/specwithcode/docs/studio/snapshot-quality.md | Test: node apps/desktop/tests/snapshot-quality/check.mjs

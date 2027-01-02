@@ -1,15 +1,20 @@
 {
   "id": "1335-slow-worker-fewer-false-drops-honest-timeout-reason-last-seen-keeps-counting",
   "uuid": "1cced9d0-bd7a-453f-aea5-fd8a9c1d00ba",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-14T22:07:13.450Z",
-  "updated": "2026-11-30T20:29:03.542Z",
-  "lastActivity": "2026-11-30T20:29:03.542Z",
+  "updated": "2026-12-24T20:56:18.573Z",
+  "lastActivity": "2026-12-24T20:56:18.573Z",
   "title": "Slow worker: fewer false drops, honest timeout reason, last seen keeps counting",
   "project": "specweave-umb",
   "externalLinks": {},
   "testMode": "test-after",
-  "coverageTarget": 80
+  "coverageTarget": 80,
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "readyForReviewAt": "2026-12-24T20:56:18.568Z",
+  "approvedAt": "2026-12-24T20:56:18.573Z"
 }

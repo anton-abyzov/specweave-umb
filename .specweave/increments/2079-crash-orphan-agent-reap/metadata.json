@@ -1,0 +1,19 @@
+{
+  "id": "2079-crash-orphan-agent-reap",
+  "uuid": "872eabe9-5316-4924-98bc-ee7af6896482",
+  "status": "completed",
+  "type": "bug",
+  "kind": "fix",
+  "priority": "P1",
+  "created": "2026-12-27T23:36:42.690Z",
+  "updated": "2026-12-28T16:04:41.178Z",
+  "lastActivity": "2026-12-28T16:04:41.178Z",
+  "title": "Stop surviving agent processes before resuming threads after a server crash",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-28T16:04:41.175Z",
+  "approvedAt": "2026-12-28T16:04:41.178Z"
+}

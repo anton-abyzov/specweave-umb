@@ -1,0 +1,16 @@
+{
+  "id": "1913-jarvis-welcome-voice-check",
+  "uuid": "a8e7a8fc-04c9-47b9-94c0-b840d34b5f59",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-17T18:43:07.402Z",
+  "updated": "2026-12-17T20:49:24.928Z",
+  "lastActivity": "2026-12-17T20:49:24.928Z",
+  "title": "One clear voice check on the Persi Jarvis welcome screen",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-17T20:49:24.925Z",
+  "approvedAt": "2026-12-17T20:49:24.928Z"
+}

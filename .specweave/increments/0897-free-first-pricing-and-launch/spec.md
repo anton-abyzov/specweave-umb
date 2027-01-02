@@ -67,9 +67,9 @@ Anton approved the model and the recommended defaults in the project thread ("Ye
 2. Enterprise floor: from $12,000 a year for up to 50 engineers, internal only; the page says "Custom".
 3. Free hosted private skill limit for 0896 AC-07: 0. Installing private skills locally from your own GitHub stays free; hosted is the paid thing. Recorded in the 0896 ledger; production config changes with 0896, not here.
 4. Pilot price after the five places: decide after the first two pilots.
-5. App source: already public. anton-abyzov/specwithcode carries the source under MIT, with T3 Code's license and upstream pin kept, so the answer is "open source, built on the open-source SpecWeave CLI".
+5. App source: already public. anton-abyzov/specwithcode carries the source under MIT, with the required third-party notices kept, so the answer is "open source, built on the open-source SpecWeave CLI".
 
-6. No public SpecWithCode vs T3 Code page (decided 2026-10-13). SpecWithCode started from T3 Code's MIT codebase; answer the fork question honestly when asked, but do not publish a comparison page or run comparison ads against T3 Code.
+6. No public SpecWithCode vs T3 Code page (decided 2026-10-13). Do not publish a comparison page or run comparison ads against T3 Code.
 
 ## Tasks
 

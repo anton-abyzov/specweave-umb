@@ -1,0 +1,12 @@
+{
+  "id": "2115-mac-update-refusals-with-monitor",
+  "uuid": "7d86d6a1-c5be-4577-af4d-6a12f1be4181",
+  "status": "planned",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-29T21:32:05.494Z",
+  "updated": "2026-12-29T21:32:05.494Z",
+  "lastActivity": "2026-12-29T21:32:05.494Z",
+  "title": "Mac updates run without a refusal while the resource monitor is there",
+  "project": "specweave-umb"
+}

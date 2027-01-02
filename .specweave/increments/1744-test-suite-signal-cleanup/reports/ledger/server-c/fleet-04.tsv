@@ -1,0 +1,5 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/fleet/fleetListTable.test.ts	fleet list table	keeps the token note for another machine without one	1	delete	heuristic	Asserts the fleet list diagnostic note and none fallback for a tokenless machine; display only, seen at once in the CLI	
+apps/server/src/fleet/fleetListTable.test.ts	fleet list table	fails a probe to a closed port without a global fetch	1	delete	wrong-title	Only checks a request to a closed port rejects, which any fetch does; the abort-destroys-socket behaviour named in the title is not tested	
+apps/server/src/fleet/fleetSkills.test.ts	a fleet machine taking its primary's skill install	takes one install at a time	1	fix		Relies on a real 50 ms install delay so the second request lands while busy; a slow runner flips it. Gate the install on a Deferred	
+apps/server/src/fleet/fleetSkills.test.ts	a fleet machine taking its primary's skill install	frees the one-install claim when a request is cut off part way	1	fix		Real 20 ms sleep must land inside a real 200 ms prepare delay before the interrupt; replace both with a Deferred latch	

@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/mcp/toolkits/thread/handlers.runNowGrant.test.ts	run_scheduled_task_now under a grant	runs a routine within the caller's modes	1	delete	duplicate	Same grant-allowed run path as the full-access routine case, which also asserts the run started	runs a full-access routine, and one bound to a full-access thread, for a full-access grant
+apps/server/src/mcp/workGrantAccess.test.ts	workGrantOf names the coordinator for messages	uses the nickname, then the fleet name, never the environment id	1	delete	copy-style	Asserts which display label a refusal message names the coordinator by; no permission decision depends on it	
+apps/server/src/mcp/workGrantAccess.test.ts	workGrantOf names the coordinator for messages	names the machine the grant is checked on	1	delete	trivial	Asserts hereLabel passes the environment descriptor label through unchanged; message text only	

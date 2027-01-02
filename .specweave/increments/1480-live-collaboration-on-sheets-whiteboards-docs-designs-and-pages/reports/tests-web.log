@@ -1,0 +1,29 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+Warning: Route file "~/.specwithcode/verify/persi/apps/web/src/routes/projectReturnRoute.test.tsx" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "~/.specwithcode/verify/persi/apps/web/src/routes/-projectReturnRoute.test.tsx" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+Warning: Route file "~/.specwithcode/verify/persi/apps/web/src/routes/projectWhiteboardLink.test.tsx" does not export a Route. This file will not be included in the route tree.
+
+If this file is not intended to be a route, you can exclude it using one of these options:
+  1. Rename the file to "~/.specwithcode/verify/persi/apps/web/src/routes/-projectWhiteboardLink.test.tsx" (prefix with "-")
+  2. Use 'routeFileIgnorePattern' in your config to match this file
+
+Current configuration:
+  routeFileIgnorePrefix: "-"
+  routeFileIgnorePattern: undefined
+
+ RUN  v5.1.0 ~/.specwithcode/verify/persi/apps/web
+
+
+ Test Files  18 passed (18)
+      Tests  174 passed (174)
+   Start at  18:36:48
+   Duration  17.83s (import 36%, transform 34%, tests 15%, environment 14%, setup 1%)
+
+exit 0

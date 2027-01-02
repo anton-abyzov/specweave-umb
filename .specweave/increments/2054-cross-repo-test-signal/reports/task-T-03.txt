@@ -1,0 +1,2 @@
+$ test -s .specweave/increments/2054-cross-repo-test-signal/reports/results.md
+# exit 0 — 2026-12-25T20:53:18.544Z

@@ -1,0 +1,18 @@
+{
+  "id": "2145-nocouch-setup-input-feedback",
+  "uuid": "951e390e-a841-42da-ab4e-60549db1ce69",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2027-01-01T22:56:53.674Z",
+  "updated": "2027-01-01T23:34:39.964Z",
+  "lastActivity": "2027-01-01T23:34:39.964Z",
+  "title": "NoCouch setup and live input feedback",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/farstick"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2027-01-01T23:34:39.959Z",
+  "approvedAt": "2027-01-01T23:34:39.964Z"
+}

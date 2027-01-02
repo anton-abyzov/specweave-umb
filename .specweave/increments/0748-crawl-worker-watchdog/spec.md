@@ -1,10 +1,10 @@
 ---
 increment: 0748-crawl-worker-watchdog
-title: "Hetzner crawl-worker watchdog (defense in depth)"
+title: Hetzner crawl-worker watchdog (defense in depth)
 type: feature
 priority: P1
-status: planned
-created: 2026-04-26
+status: paused
+created: 2026-04-26T00:00:00.000Z
 structure: user-stories
 test_mode: TDD
 coverage_target: 90

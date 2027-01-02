@@ -1,0 +1,2 @@
+apps/web/src/components/access/FullDiskAccess.test.tsx		shows an off row with the risk and an Open System Settings button on this Mac	1	trim		drop the label, risk sentence and host path text assertions; keep data-state and the click request	
+apps/web/src/components/access/FullDiskAccess.test.tsx		first run mentions it closed and optional, on this Mac only	1	trim		drop the summary and You can skip this text assertions; keep closed state and hidden without primary env	

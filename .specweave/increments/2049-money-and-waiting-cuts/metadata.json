@@ -1,0 +1,19 @@
+{
+  "id": "2049-money-and-waiting-cuts",
+  "uuid": "bcfb270b-da3c-4684-a11b-0b5ff24fd8f4",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-25T18:43:27.834Z",
+  "updated": "2026-12-31T21:32:07.466Z",
+  "lastActivity": "2026-12-31T21:32:07.466Z",
+  "title": "Save money and cut waiting time",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-31T21:32:07.465Z",
+  "approvedAt": "2026-12-31T21:32:07.467Z"
+}

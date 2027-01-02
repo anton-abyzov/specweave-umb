@@ -1,0 +1,18 @@
+{
+  "id": "2124-sample-data-voice-and-watch",
+  "uuid": "1f66bf12-053e-42c2-8ea1-5ec91885d27a",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-30T00:28:24.102Z",
+  "updated": "2026-12-31T21:37:15.505Z",
+  "lastActivity": "2026-12-31T21:37:15.505Z",
+  "title": "Sample data shows a full voice turn and reaches the Apple Watch",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-31T21:37:15.502Z",
+  "approvedAt": "2026-12-31T21:37:15.505Z"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "1604-quieter-repository-notice",
+  "uuid": "3f78adc3-d08d-47aa-a8a5-c02a122e8f46",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-02T18:56:48.760Z",
+  "updated": "2026-12-29T04:50:55.906Z",
+  "lastActivity": "2026-12-29T04:50:55.906Z",
+  "title": "Quieter notice when project folders are behind origin",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "pauseReason": "Closing review FIX FIRST (GPT-6.2-Sol round 3 at dc7fba142: 2 high findings in repositorySync.ts) — needs follow-up fix PR.",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-29T04:50:33.723Z",
+  "approvedAt": "2026-12-29T04:50:33.726Z"
+}

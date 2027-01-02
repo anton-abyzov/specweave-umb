@@ -1,40 +1,40 @@
 # Verify — 1092-refresh-and-revalidate-folder-copy-scans
 
-PASS · 2026-11-25T00:22:12.934Z · commands from config testing.commands
+PASS · 2026-12-13T07:37:41.311Z · commands from config testing.commands
 
 ## Commands
 
 - Working directory: . (config testing.commands)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (10s)
+### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (25s)
 
 ```
-test_absent_and_idempotent (__main__.SafetyTests.test_absent_and_idempotent) ... ok
-test_dirty_and_untracked_preserved (__main__.SafetyTests.test_dirty_and_untracked_preserved) ... ok
-test_existing_empty_and_atomic_race_preserved (__main__.SafetyTests.test_existing_empty_and_atomic_race_preserved) ... ok
-test_final_readback_detects_descendant_and_staging (__main__.SafetyTests.test_final_readback_detects_descendant_and_staging) ... ok
-test_incomplete_runtime_and_release_never_pass (__main__.SafetyTests.test_incomplete_runtime_and_release_never_pass) ... ok
-test_legacy_fetch_repair_preserves_dirty_or_custom_checkouts (__main__.SafetyTests.test_legacy_fetch_repair_preserves_dirty_or_custom_checkouts) ... ok
-test_missing_or_diverged_upstream_is_preserved (__main__.SafetyTests.test_missing_or_diverged_upstream_is_preserved) ... ok
-test_new_and_legacy_clones_fetch_and_track_future_feature (__main__.SafetyTests.test_new_and_legacy_clones_fetch_and_track_future_feature) ... ok
-test_offline_bundle_and_bad_digest (__main__.SafetyTests.test_offline_bundle_and_bad_digest) ... ok
-test_remote_drift_preserves_old_checkout (__main__.SafetyTests.test_remote_drift_preserves_old_checkout) ... ok
-test_scoped_transport_preserves_identity_and_rejects_redirects (__main__.SafetyTests.test_scoped_transport_preserves_identity_and_rejects_redirects) ... ok
-test_unpushed_commit_preserved (__main__.SafetyTests.test_unpushed_commit_preserved) ... ok
-test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests.test_unsafe_paths_urls_and_symlinks) ... ok
+test_absent_and_idempotent (__main__.SafetyTests) ... ok
+test_dirty_and_untracked_preserved (__main__.SafetyTests) ... ok
+test_existing_empty_and_atomic_race_preserved (__main__.SafetyTests) ... ok
+test_final_readback_detects_descendant_and_staging (__main__.SafetyTests) ... ok
+test_incomplete_runtime_and_release_never_pass (__main__.SafetyTests) ... ok
+test_legacy_fetch_repair_preserves_dirty_or_custom_checkouts (__main__.SafetyTests) ... ok
+test_missing_or_diverged_upstream_is_preserved (__main__.SafetyTests) ... ok
+test_new_and_legacy_clones_fetch_and_track_future_feature (__main__.SafetyTests) ... ok
+test_offline_bundle_and_bad_digest (__main__.SafetyTests) ... ok
+test_remote_drift_preserves_old_checkout (__main__.SafetyTests) ... ok
+test_scoped_transport_preserves_identity_and_rejects_redirects (__main__.SafetyTests) ... ok
+test_unpushed_commit_preserved (__main__.SafetyTests) ... ok
+test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 10.099s
+Ran 13 tests in 24.900s
 
 OK
 ```
 
 - Working directory: . (config testing.commands)
-### `python3 -m unittest discover -s tests -p test_handoff_evidence.py` → exit 0 (0s)
+### `python3 -m unittest discover -s tests -p test_handoff_evidence.py` → exit 0 (1s)
 
 ```
 ..............................................
 ----------------------------------------------------------------------
-Ran 46 tests in 0.352s
+Ran 46 tests in 0.681s
 
 OK
 ```
@@ -45,54 +45,7 @@ OK
 ```
 .................
 ----------------------------------------------------------------------
-Ran 17 tests in 0.095s
-
-OK
-recorded
-```
-
-- Working directory: . (explicit)
-### `python3 scripts/fleet-project-sync.py --self-test` → exit 0 (10s)
-
-```
-test_absent_and_idempotent (__main__.SafetyTests.test_absent_and_idempotent) ... ok
-test_dirty_and_untracked_preserved (__main__.SafetyTests.test_dirty_and_untracked_preserved) ... ok
-test_existing_empty_and_atomic_race_preserved (__main__.SafetyTests.test_existing_empty_and_atomic_race_preserved) ... ok
-test_final_readback_detects_descendant_and_staging (__main__.SafetyTests.test_final_readback_detects_descendant_and_staging) ... ok
-test_incomplete_runtime_and_release_never_pass (__main__.SafetyTests.test_incomplete_runtime_and_release_never_pass) ... ok
-test_legacy_fetch_repair_preserves_dirty_or_custom_checkouts (__main__.SafetyTests.test_legacy_fetch_repair_preserves_dirty_or_custom_checkouts) ... ok
-test_missing_or_diverged_upstream_is_preserved (__main__.SafetyTests.test_missing_or_diverged_upstream_is_preserved) ... ok
-test_new_and_legacy_clones_fetch_and_track_future_feature (__main__.SafetyTests.test_new_and_legacy_clones_fetch_and_track_future_feature) ... ok
-test_offline_bundle_and_bad_digest (__main__.SafetyTests.test_offline_bundle_and_bad_digest) ... ok
-test_remote_drift_preserves_old_checkout (__main__.SafetyTests.test_remote_drift_preserves_old_checkout) ... ok
-test_scoped_transport_preserves_identity_and_rejects_redirects (__main__.SafetyTests.test_scoped_transport_preserves_identity_and_rejects_redirects) ... ok
-test_unpushed_commit_preserved (__main__.SafetyTests.test_unpushed_commit_preserved) ... ok
-test_unsafe_paths_urls_and_symlinks (__main__.SafetyTests.test_unsafe_paths_urls_and_symlinks) ... ok
-
-----------------------------------------------------------------------
-Ran 13 tests in 9.779s
-
-OK
-```
-
-- Working directory: . (explicit)
-### `python3 -m unittest discover -s tests -p test_handoff_evidence.py` → exit 0 (0s)
-
-```
-..............................................
-----------------------------------------------------------------------
-Ran 46 tests in 0.347s
-
-OK
-```
-
-- Working directory: . (explicit)
-### `python3 scripts/release/timing.py --self-test` → exit 0 (0s)
-
-```
-.................
-----------------------------------------------------------------------
-Ran 17 tests in 0.077s
+Ran 17 tests in 0.200s
 
 OK
 recorded

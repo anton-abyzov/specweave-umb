@@ -1,0 +1,20 @@
+{
+  "id": "1747-artifact-snapshots-share-gallery",
+  "uuid": "43a39426-daa6-4ec9-8d01-6b1ad9e1989d",
+  "status": "abandoned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-09T19:43:37.669Z",
+  "updated": "2026-12-30T01:46:15.279Z",
+  "lastActivity": "2026-12-30T01:46:15.279Z",
+  "title": "Artifact snapshots: hardened viewer, share links, Make your own and a gallery",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "abandonedReason": "Superseded by 1930 (share bundles, completed). The five security criteria AC-01 and AC-03 to AC-06 were checked against 1930 and the gaps closed by app PR 2220 (f12b44b045) and PR 2229 (0d793007a5). One accepted difference in AC-01 (D-19): a page that uses other files in its bundle may be adapted when served.",
+  "abandonedAt": "2026-12-30T01:46:15.279Z",
+  "pausedReason": "AC-01's header is on every answer that carries shared content (app PR 2229, merge 0d793007a5). One part of AC-01 is not met as written: a page that uses other files in its bundle is adapted when served, not sent exactly as stored. AC-03 to AC-06 are met (PR 2220, f12b44b045). Superseded by 1930 in every other respect; retiring it needs that one difference accepted.",
+  "pausedAt": "2026-12-29T15:33:37.790Z"
+}

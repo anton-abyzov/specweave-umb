@@ -2,3 +2,4 @@
 {"t":"T-01","e":"claim","by":"popup-1213","at":"2026-11-03T17:11:53.917Z"}
 {"t":"T-02","e":"claim","by":"popup-1213","at":"2026-11-03T17:14:32.699Z"}
 {"t":"T-02","e":"done","by":"popup-1213","at":"2026-11-03T17:25:57.757Z","evidence":"ec2b2c5c29: 14 popup tests, 36 headless browser cases, web typecheck and production build passed. Evidence /Users/antonabyzov/.specwithcode/m4/evidence/1213-popup/web/results.json\nHEAD 0c12b3ca9"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-04T17:28:08.664Z","note":"Abandon reason corrected (Board triage m4, December 4, 2026): stale since November 3 with no thread; supersession by PR 587 is not proven (587 is web popup widths, AC-01 is the native iPad attach anchor). The November 3 commit ec2b2c5c29 is in no m4 checkout and the evidence folder is gone; reopen as a new increment if the iPad anchor still matters.","model":"claude-opus-5-5[1m]"}

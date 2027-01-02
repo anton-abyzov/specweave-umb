@@ -1,0 +1,12 @@
+{
+  "id": "2100-jarvis2-local-answers",
+  "uuid": "9913f1a0-3999-48fe-a72d-993dbc90fa43",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-28T23:24:59.578Z",
+  "updated": "2026-12-28T23:24:59.578Z",
+  "lastActivity": "2026-12-28T23:24:59.578Z",
+  "title": "Persi Jarvis on macOS answers window, version and font questions locally",
+  "project": "specweave-umb"
+}

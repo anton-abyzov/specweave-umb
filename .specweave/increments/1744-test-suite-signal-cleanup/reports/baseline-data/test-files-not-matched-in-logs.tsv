@@ -1,0 +1,66 @@
+file	status	evidence
+.github/scripts/check-nightly-release.test.cjs	not run by Checks	run only by ci.yml (workflow_dispatch; last run failed November 13) or thread-transfer-report.yml
+.github/scripts/stage-preview-bundle.test.py	not run by Checks	run only by ci.yml (workflow_dispatch; last run failed November 13) or thread-transfer-report.yml
+.github/scripts/thread-transfer-report.test.cjs	not run by Checks	run only by ci.yml (workflow_dispatch; last run failed November 13) or thread-transfer-report.yml
+apps/desktop/src/app/DesktopLooseFileGrant.test.ts	executed (assumed)	file added December 8 or 9, after the package artifact used; its folder and pattern match executed packages
+apps/desktop/src/app/DesktopOpenFile.test.ts	executed (assumed)	file added December 8 or 9, after the package artifact used; its folder and pattern match executed packages
+apps/desktop/src/telemetry/RendererHeapProfile.test.ts	executed (assumed)	file added December 8 or 9, after the package artifact used; its folder and pattern match executed packages
+apps/server/src/away/previousRelease.awayIntents.test.fixture.ts	not a test file	*.test.fixture.ts is imported or spawned by other tests; vitest include does not match it
+apps/server/src/away/previousRelease.awaySleep.test.fixture.ts	not a test file	*.test.fixture.ts is imported or spawned by other tests; vitest include does not match it
+apps/server/src/fleet/folderTransfer/lan.previousRelease.test.fixture.ts	not a test file	*.test.fixture.ts is imported or spawned by other tests; vitest include does not match it
+apps/server/src/handoff/handoffMove.test.fixture.ts	not a test file	*.test.fixture.ts is imported or spawned by other tests; vitest include does not match it
+apps/server/src/handoff/handoffReviewLock.previousRelease.test.fixture.ts	not a test file	*.test.fixture.ts is imported or spawned by other tests; vitest include does not match it
+apps/server/src/handoff/handoffTransfer.test.fixture.ts	not a test file	*.test.fixture.ts is imported or spawned by other tests; vitest include does not match it
+apps/server/src/handoff/previousRelease.handoffMoves.test.fixture.ts	not a test file	*.test.fixture.ts is imported or spawned by other tests; vitest include does not match it
+apps/server/src/handoff/previousRelease.handoffReceiver.test.fixture.ts	not a test file	*.test.fixture.ts is imported or spawned by other tests; vitest include does not match it
+apps/server/src/handoff/previousRelease.test.fixture.ts	not a test file	*.test.fixture.ts is imported or spawned by other tests; vitest include does not match it
+apps/server/src/handoff/previousRelease383.test.fixture.ts	not a test file	*.test.fixture.ts is imported or spawned by other tests; vitest include does not match it
+apps/server/src/orchestration-v2/MachineLimitHandoff.test.fixture.ts	not a test file	*.test.fixture.ts is imported or spawned by other tests; vitest include does not match it
+apps/web/tests/settings-design/reach.test.tsx	NOT EXECUTED	outside apps/web/src; no workflow, script or doc names it (git grep of .github, package.json, scripts/studio-verify, docs/operations)
+apps/web/tests/workflow-settings/verify.test.mjs	NOT EXECUTED	outside apps/web/src; no workflow, script or doc names it (git grep of .github, package.json, scripts/studio-verify, docs/operations)
+apps/web/vite/excalidrawAssets.test.ts	NOT EXECUTED	outside apps/web/src; no workflow, script or doc names it (git grep of .github, package.json, scripts/studio-verify, docs/operations)
+infra/relay/src/admin/ConnectAdminFilters.test.ts	executed (assumed)	file added December 8 or 9, after the package artifact used; its folder and pattern match executed packages
+native/kde-snap-shot/src/activate.test.ts	NOT EXECUTED	native/kde-snap-shot is not a workspace package; ci.yml only builds its crate
+native/kde-snap-shot/src/feedbackGeometry.test.ts	NOT EXECUTED	native/kde-snap-shot is not a workspace package; ci.yml only builds its crate
+packages/shared/src/accountIdentity.test.ts	executed (assumed)	file added December 8 or 9, after the package artifact used; its folder and pattern match executed packages
+packages/shared/src/artifactLink.test.ts	executed (assumed)	file added December 8 or 9, after the package artifact used; its folder and pattern match executed packages
+packages/shared/src/sharedModelSetup.test.ts	executed (assumed)	file added December 8 or 9, after the package artifact used; its folder and pattern match executed packages
+scripts/release/verify-built-app.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-chaos/check.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-fleet/npm-package.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-fleet/npm-release.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-fleet/runtime-package.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/coordinator-quality.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/first-feature.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/mac-signature.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/mac-upgrade-grant.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/native-acceptance.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/native-approval.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/native-canonical-output.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/native-completion.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/native-initial-publication.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/native-read-output.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/native-readonly-wait.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/native-tool-detail.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/release-flags.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/release-version.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/specweave-on-demand.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/tutorial-capture.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-projects/tutorial-personal.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-toolchain/bootstrap-pnpmfile.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-toolchain/fixture-preservation-audit.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-toolchain/patched-dependencies.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-toolchain/preservation-audit.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-toolchain/source-terms-rules.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-verify/activity-diffs-acceptance.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-verify/activity-diffs-capture.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-verify/approval-proof.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-verify/copilot-coordinator-native.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-verify/coverage-provider.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-verify/dpop-proof.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-verify/first-run-walk.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-verify/lifecycle-controls.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-verify/platform-shard-coverage.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-verify/platform-tests-workflow.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-verify/typecheck-gate.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)
+scripts/studio-workspaces/verify-installed.test.mjs	executed	node --test glob in scripts/package.json "test" (TAP output names no files)

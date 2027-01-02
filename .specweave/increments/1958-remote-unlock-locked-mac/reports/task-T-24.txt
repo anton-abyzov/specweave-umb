@@ -1,0 +1,4 @@
+$ cd repositories/anton-abyzov/specwithcode && bash native/screen-control/test.sh
+# exit 0 — 2026-12-19T05:46:28.452Z
+
+gate tests: 760 of 760 passed

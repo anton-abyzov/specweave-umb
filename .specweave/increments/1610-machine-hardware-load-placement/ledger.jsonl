@@ -1,0 +1,19 @@
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T15:37:36.459Z"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T15:40:16.045Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T15:40:47.781Z","evidence":"packages/contracts typecheck 0 diags + studioFleet.test.ts green\nHEAD c1a64bc567"}
+{"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T15:43:00.042Z"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T15:43:33.129Z","evidence":"machineLoadPolicy.test.ts (11 tests) green\nHEAD c1a64bc567"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T16:03:10.946Z"}
+{"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T16:03:11.389Z","evidence":"RemoteWorkers.load.test.ts + RemoteWorkers.test.ts + machineLoadPolicy.test.ts + OrchestratorMcpToolkit.integration.test.ts: 58/58 passed; typecheck-gate apps/server 0 new diags\nHEAD c1a64bc567"}
+{"t":"T-04","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T16:18:30.998Z","evidence":"remoteLaunch.load.test.ts + remoteLaunch.test.ts: 51/51 passed; apps/server typecheck-gate: 0 new diagnostics\nHEAD c1a64bc567"}
+{"t":"T-05","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T16:18:32.250Z"}
+{"t":"T-05","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T16:48:11.809Z","evidence":"studioFleetHttp.load.test.ts (2/2), machinesSettings.hardware.test.ts (6/6), i18n.test.ts, MachineSummary.test.tsx, machinesSettings.logic.test.ts, typecheck-gate apps/server & apps/web 0 new diagnostics\nHEAD c1a64bc567"}
+{"t":"T-06","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T16:48:15.578Z"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T17:08:30.107Z","note":"review by gpt-6.2-sol (openai) at f3ad3c4f4783: fix first · reports/reviews/review-gpt-6.2-sol-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T18:14:45.932Z","note":"review by gpt-6.2-sol (openai) at 0d70418bcff8: fix first · reports/reviews/review-gpt-6.2-sol-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T18:47:55.891Z","note":"review by gpt-6.2-sol (openai) at d0934841796e: fix first · reports/reviews/review-gpt-6.2-sol-3.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T21:22:32.106Z","note":"review by gpt-6.2-sol (openai) at cae44f31964d: fix first · reports/reviews/review-gpt-6.2-sol-4.md"}
+{"t":"T-06","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-03T22:22:12.946Z"}
+{"t":"T-06","e":"done","by":"copilot@antonm5axproled","at":"2026-12-03T22:22:12.952Z","evidence":"PR anton-abyzov/specwithcode#1218 merged (--merge) at fa9eb1092fdc (head 5922f1dcd, PR Gate 18/18 green run 47212752057); 4 GPT-6.2-Sol cross-family review rounds recorded, all 5 round-4 findings fixed with 52/52 targeted tests and typecheck-gate 0 new diags; merged and released per standing approval (feedback_use_recommended_options.md) and round-4 instruction; release requested run 47215679198\nHEAD c1a64bc567"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-03T23:55:22.375Z","note":"review by gpt-6.2-sol (openai) at 5922f1dcd6ed: ship · reports/reviews/review-gpt-6.2-sol-5.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-04T01:30:05.216Z","note":"review by gpt-6.2-sol (openai) at 5922f1dcd6ed: ship · reports/reviews/review-gpt-6.2-sol-6.md"}

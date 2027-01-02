@@ -1,0 +1,18 @@
+{
+  "id": "1616-worktree-retention-cleanup",
+  "uuid": "355a7e18-c944-4c55-9c17-ae8f5052544c",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-04T05:04:52.005Z",
+  "updated": "2026-12-05T02:12:02.679Z",
+  "lastActivity": "2026-12-05T02:12:02.679Z",
+  "title": "Worktree retention, build-output allowlist, and idle dependency pruning",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-05T02:12:02.677Z",
+  "approvedAt": "2026-12-05T02:12:02.679Z"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "2122-machine-access-ask-live-check",
+  "uuid": "9314e7fa-8a86-4642-99fa-ccfa4a2ab68f",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P2",
+  "created": "2026-12-29T22:38:09.254Z",
+  "updated": "2026-12-29T22:38:09.254Z",
+  "lastActivity": "2026-12-29T22:38:09.254Z",
+  "title": "Try the machine access ask between two real machines",
+  "project": "specweave-umb",
+  "previousIds": [
+    "2120-machine-access-ask-live-check"
+  ]
+}

@@ -1,0 +1,355 @@
+{
+ "what": "CPU of all of Persi's processes in the side-by-side test: window, browser and graphics processes, server. 1.3.29 as shipped beside main with the first 16 or all 20 pull requests of increment 2030. ms of CPU per second, median over the pairs of each pair's sum.",
+ "rows": [
+  {
+   "work": "project page, agents working",
+   "pullRequests": 16,
+   "pairs": 5,
+   "all": {
+    "1.3.29": 611.3,
+    "now": 194.7,
+    "timesLess": 3.14,
+    "perPair": [
+     3.17,
+     3.54,
+     3.14,
+     2.81,
+     3.03
+    ]
+   },
+   "window": {
+    "1.3.29": 360.6,
+    "now": 55.6,
+    "timesLess": 6.49
+   },
+   "browserAndGraphics": {
+    "1.3.29": 10.1,
+    "now": 6.1,
+    "timesLess": 1.66
+   },
+   "server": {
+    "1.3.29": 249.4,
+    "now": 134.1,
+    "timesLess": 1.86
+   },
+   "serverSharePercent": {
+    "1.3.29": 41,
+    "now": 69
+   },
+   "runs": "final"
+  },
+  {
+   "work": "project page, agents working",
+   "pullRequests": 20,
+   "pairs": 2,
+   "all": {
+    "1.3.29": 676.6,
+    "now": 193.8,
+    "timesLess": 3.49,
+    "perPair": [
+     3.37,
+     3.62
+    ]
+   },
+   "window": {
+    "1.3.29": 391.2,
+    "now": 56.6,
+    "timesLess": 6.91
+   },
+   "browserAndGraphics": {
+    "1.3.29": 10.8,
+    "now": 6.4,
+    "timesLess": 1.68
+   },
+   "server": {
+    "1.3.29": 274.6,
+    "now": 130.7,
+    "timesLess": 2.1
+   },
+   "serverSharePercent": {
+    "1.3.29": 41,
+    "now": 67
+   },
+   "runs": "fin-page"
+  },
+  {
+   "work": "running thread open",
+   "pullRequests": 20,
+   "pairs": 3,
+   "all": {
+    "1.3.29": 1514.0,
+    "now": 404.4,
+    "timesLess": 3.74,
+    "perPair": [
+     3.74,
+     3.62,
+     3.81
+    ]
+   },
+   "window": {
+    "1.3.29": 783.8,
+    "now": 120.8,
+    "timesLess": 6.49
+   },
+   "browserAndGraphics": {
+    "1.3.29": 443.8,
+    "now": 127.0,
+    "timesLess": 3.5
+   },
+   "server": {
+    "1.3.29": 294.6,
+    "now": 161.4,
+    "timesLess": 1.82
+   },
+   "serverSharePercent": {
+    "1.3.29": 19,
+    "now": 40
+   },
+   "runs": "fin-open"
+  },
+  {
+   "work": "project page, agents ten times as fast",
+   "pullRequests": 16,
+   "pairs": 3,
+   "all": {
+    "1.3.29": 1485.1,
+    "now": 368.8,
+    "timesLess": 4.03,
+    "perPair": [
+     4.12,
+     3.68,
+     4.03
+    ]
+   },
+   "window": {
+    "1.3.29": 984.3,
+    "now": 81.6,
+    "timesLess": 12.06
+   },
+   "browserAndGraphics": {
+    "1.3.29": 17.7,
+    "now": 8.6,
+    "timesLess": 2.05
+   },
+   "server": {
+    "1.3.29": 460.8,
+    "now": 278.6,
+    "timesLess": 1.65
+   },
+   "serverSharePercent": {
+    "1.3.29": 31,
+    "now": 76
+   },
+   "runs": "final-busy"
+  },
+  {
+   "work": "project page, agents ten times as fast",
+   "pullRequests": 20,
+   "pairs": 1,
+   "all": {
+    "1.3.29": 1516.1,
+    "now": 386.6,
+    "timesLess": 3.92,
+    "perPair": [
+     3.92
+    ]
+   },
+   "window": {
+    "1.3.29": 1047.8,
+    "now": 83.7,
+    "timesLess": 12.52
+   },
+   "browserAndGraphics": {
+    "1.3.29": 16.1,
+    "now": 9.5,
+    "timesLess": 1.69
+   },
+   "server": {
+    "1.3.29": 452.2,
+    "now": 293.4,
+    "timesLess": 1.54
+   },
+   "serverSharePercent": {
+    "1.3.29": 30,
+    "now": 76
+   },
+   "runs": "fin-page-busy"
+  },
+  {
+   "work": "running thread open, ten steps a second",
+   "pullRequests": 20,
+   "pairs": 3,
+   "all": {
+    "1.3.29": 2740.4,
+    "now": 1163.0,
+    "timesLess": 2.36,
+    "perPair": [
+     2.39,
+     2.25,
+     2.37
+    ]
+   },
+   "window": {
+    "1.3.29": 1482.1,
+    "now": 330.2,
+    "timesLess": 4.49
+   },
+   "browserAndGraphics": {
+    "1.3.29": 735.1,
+    "now": 475.0,
+    "timesLess": 1.55
+   },
+   "server": {
+    "1.3.29": 505.5,
+    "now": 357.7,
+    "timesLess": 1.41
+   },
+   "serverSharePercent": {
+    "1.3.29": 18,
+    "now": 31
+   },
+   "runs": "fin-open-busy"
+  },
+  {
+   "work": "switching threads",
+   "pullRequests": 16,
+   "pairs": 5,
+   "all": {
+    "1.3.29": 1435.0,
+    "now": 583.5,
+    "timesLess": 2.46,
+    "perPair": [
+     2.42,
+     2.4,
+     2.32,
+     2.51,
+     2.48
+    ]
+   },
+   "window": {
+    "1.3.29": 1025.1,
+    "now": 309.3,
+    "timesLess": 3.31
+   },
+   "browserAndGraphics": {
+    "1.3.29": 118.7,
+    "now": 80.7,
+    "timesLess": 1.47
+   },
+   "server": {
+    "1.3.29": 297.8,
+    "now": 199.6,
+    "timesLess": 1.49
+   },
+   "serverSharePercent": {
+    "1.3.29": 21,
+    "now": 34
+   },
+   "runs": "final"
+  },
+  {
+   "work": "switching threads",
+   "pullRequests": 20,
+   "pairs": 2,
+   "all": {
+    "1.3.29": 1454.3,
+    "now": 597.4,
+    "timesLess": 2.43,
+    "perPair": [
+     2.47,
+     2.4
+    ]
+   },
+   "window": {
+    "1.3.29": 1048.8,
+    "now": 312.9,
+    "timesLess": 3.35
+   },
+   "browserAndGraphics": {
+    "1.3.29": 116.8,
+    "now": 84.4,
+    "timesLess": 1.38
+   },
+   "server": {
+    "1.3.29": 288.7,
+    "now": 200.1,
+    "timesLess": 1.44
+   },
+   "serverSharePercent": {
+    "1.3.29": 20,
+    "now": 33
+   },
+   "runs": "fin-page"
+  },
+  {
+   "work": "switching threads with real content",
+   "pullRequests": 20,
+   "pairs": 3,
+   "all": {
+    "1.3.29": 1213.1,
+    "now": 476.5,
+    "timesLess": 2.55,
+    "perPair": [
+     2.57,
+     2.29,
+     2.38
+    ]
+   },
+   "window": {
+    "1.3.29": 800.9,
+    "now": 212.5,
+    "timesLess": 3.77
+   },
+   "browserAndGraphics": {
+    "1.3.29": 52.4,
+    "now": 33.0,
+    "timesLess": 1.59
+   },
+   "server": {
+    "1.3.29": 372.1,
+    "now": 246.3,
+    "timesLess": 1.51
+   },
+   "serverSharePercent": {
+    "1.3.29": 31,
+    "now": 52
+   },
+   "runs": "real-threads"
+  },
+  {
+   "work": "switching projects",
+   "pullRequests": 16,
+   "pairs": 3,
+   "all": {
+    "1.3.29": 1315.7,
+    "now": 459.4,
+    "timesLess": 2.86,
+    "perPair": [
+     2.97,
+     2.8,
+     2.7
+    ]
+   },
+   "window": {
+    "1.3.29": 1006.1,
+    "now": 276.3,
+    "timesLess": 3.64
+   },
+   "browserAndGraphics": {
+    "1.3.29": 49.7,
+    "now": 27.4,
+    "timesLess": 1.81
+   },
+   "server": {
+    "1.3.29": 258.7,
+    "now": 157.2,
+    "timesLess": 1.65
+   },
+   "serverSharePercent": {
+    "1.3.29": 20,
+    "now": 34
+   },
+   "runs": "final-projects"
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "1724-hetzner-cloud-control-test",
+  "uuid": "efed5c5c-d5c7-4927-bffd-7bb00838138c",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-08T21:29:42.617Z",
+  "updated": "2026-12-28T16:41:42.066Z",
+  "lastActivity": "2026-12-28T16:41:42.066Z",
+  "title": "Test Hetzner cloud machine provisioning and cross-machine control",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-28T16:41:42.061Z",
+  "approvedAt": "2026-12-28T16:41:42.066Z"
+}

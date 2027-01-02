@@ -1,0 +1,19 @@
+{
+  "id": "1833-polish-iphone-artifact-rendering-and-close-the-1498-follow-ups",
+  "uuid": "bb1d4714-798d-47a2-a2d6-0bc3631cbb24",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-11-28T13:15:55.250Z",
+  "updated": "2026-11-28T14:42:33.529Z",
+  "lastActivity": "2026-11-28T14:42:33.529Z",
+  "title": "Polish iPhone artifact rendering and close the 1498 follow-ups",
+  "project": "specweave-umb",
+  "parent": "1498-render-mermaid-reports-and-artifacts-cleanly-on-iphone",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-11-28T14:42:33.528Z",
+  "approvedAt": "2026-11-28T14:42:33.529Z",
+  "previousIds": [
+    "1519-polish-iphone-artifact-rendering-and-close-the-1498-follow-ups"
+  ]
+}

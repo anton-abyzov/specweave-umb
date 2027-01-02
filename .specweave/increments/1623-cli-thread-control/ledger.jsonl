@@ -1,0 +1,22 @@
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-04T15:05:33.689Z","note":"session bbd96d31-aa22-4858-aea0-c686089e431f","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:33.691Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:33.694Z","evidence":"c1c91b67f studioMcpClient.ts, 59 CLI tests pass\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:35.441Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:35.444Z","evidence":"c1c91b67f toolCommand.ts, mcp.ts, agentContext.ts\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:37.124Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:37.127Z","evidence":"c1c91b67f, b110e5973 thread.ts and thread.test.ts\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:38.971Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:38.973Z","evidence":"c1c91b67f, b110e5973 worktreeCreate.ts, routine.ts, project list, binCli.ts\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:41.067Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-05","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:41.069Z","evidence":"55026447f docs/user/command-line.md and README.md\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:05:42.932Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-06","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:05:42.934Z","evidence":"reports/live-run.md, reports/cli-demo.gif, assets/readme/cli.gif in PR 1246\nHEAD f9bd9c546b","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"claim","by":"claude@antonm5axproled","at":"2026-12-04T15:51:08.287Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-07","e":"done","by":"claude@antonm5axproled","at":"2026-12-04T15:51:08.288Z","evidence":"PR 1246 merged as 85521e475; Gemini 4 Neon round 3 verdict ship on f3ac4d46c; 24 checks green on cd2e1480f\nHEAD 92a9e269dc","link":"https://github.com/anton-abyzov/specwithcode/pull/1246","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-04T15:51:38.306Z","note":"review by gemini-4-neon (google) at 92a9e269dcbb: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-04T15:51:45.328Z","note":"review by gemini-4-neon (google) at f3ac4d46c04e: ship · reports/reviews/review-gemini-4-neon-2.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-04T15:52:07.459Z","note":"review by gemini-4-neon (google) at f3ac4d46c04e: ship · reports/reviews/review-gemini-4-neon-3.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-04T16:21:36.239Z","note":"review by gemini-4-neon (google) at cd2e1480f758: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-04T16:21:49.910Z","note":"review by gemini-4-neon (google) at cd2e1480f758: ship · reports/reviews/review-gemini-4-neon-5.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-04T16:21:50.727Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-04T16:21:50.729Z","status":"completed","model":"claude-fable-5-2[1m]"}

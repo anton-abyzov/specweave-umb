@@ -1,0 +1,1 @@
+109-terminal	apps/web/src/terminal/ghostty/surface.test.ts	lets ordinary keydowns clear a primed copy	Only negative assertion for isTerminalCompositionKey; the cited baseline test asserts true cases only, so an always-true regression would break copy and pass

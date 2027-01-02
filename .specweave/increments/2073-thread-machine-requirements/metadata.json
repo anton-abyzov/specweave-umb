@@ -1,0 +1,19 @@
+{
+  "id": "2073-thread-machine-requirements",
+  "uuid": "2530bbe0-1ff7-4b80-85ec-fdbb0d26cc32",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-26T22:38:21.515Z",
+  "updated": "2026-12-28T23:01:31.666Z",
+  "lastActivity": "2026-12-28T23:01:31.666Z",
+  "title": "Check required operating systems and programs before assigning threads",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-28T23:01:31.662Z",
+  "approvedAt": "2026-12-28T23:01:31.666Z"
+}

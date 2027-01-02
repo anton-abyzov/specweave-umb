@@ -1,0 +1,37 @@
+<!-- specweave review: reviewer=gemini-4-neon model=gemini-4-neon family=google author=claude depth=standard repo=repositories/anton-abyzov/specwithcode base=2d850c3c74a0afee518a0a097fe9a1d232e4e43b head=9c000df8fb8d3d597af033d99bd5f23ab58c58b9 at=2026-12-25T00:48:07.467Z -->
+# Review: 2033 A missing project folder never stops a project (round 2)
+Verdict: fix first · risk: high · 14 files · 2 findings (1 blocker, 1 low)
+Reviewer context: new session
+
+Reviewed round 2 delta of PR #2028 (`2033-missing-project-folder-keeps-working`, `4daad592808ac9f2924c09c1ac783734ac0097e3..9c000df8fb8d3d597af033d99bd5f23ab58c58b9`, 14 files) in read-only mode, plus round 1 finding closure and `teamRulesForFolder` / `readTeamRulesFolder` callers.
+
+## Round 1 Findings Status
+
+- **Finding 1 (blocker, Team rules zones dropped when folder is missing)**: Fixed for root/coordinator/routine threads (`RuntimePolicy.ts:234`, `TeamRulesScope.ts:88,105`), **still open (fail-open) for linked worktree threads** whose `.git` gitfile points into the missing project folder (see Finding 1 below).
+- **Finding 2 (medium, legacy thread banner failures)**: Left as a known limit in this PR (non-blocking).
+- **Finding 3 (low, `additionalFolders` disk read before `inMissingRoot`)**: **Closed** in `apps/server/src/project/ProjectEnvironmentPaths.ts:343`.
+
+## Findings
+
+1. **blocker (fail-open)** — `apps/server/src/teamRules/TeamRulesScope.ts:82,104-110,236` (with `apps/server/src/orchestration-v2/RuntimePolicy.ts:224-234` and `apps/server/src/orchestration-v2/Orchestrator.ts:5050`)
+   - **Title**: A linked worktree whose owning project folder is missing matches `NOT_A_REPOSITORY`, overwriting `lastGood` and bypassing Team Rules zones and repository rules.
+   - **Concrete failing scenario**: A machine enforces Team Rules with a zone (e.g. `{ remote: "github.com/acme/*", agents: { ceiling: "approval-required" }, ai: { providers: ["bedrock"] } }`) and/or the repository commits `.specwithcode/team-rules.json`. Project P has `workspaceRoot: "/Volumes/SanDisk/acme-payments"` (clone of `github.com/acme/payments`, with saved environment folders/repositories), and worktree thread W lives on the local disk at `worktreePath: "~/.specwithcode/m4/worktrees/acme-payments/task-1"` containing the full checked-out `acme-payments` source tree and a `.git` file `gitdir: /Volumes/SanDisk/acme-payments/.git/worktrees/task-1`. When `/Volumes/SanDisk` is unmounted, `project.workspaceRoot` is missing while `worktreePath` stays present (AC-05). On W's next turn, `RuntimePolicy.ts:234` (`missingProjectFolder` is `undefined` for worktree threads) and `Orchestrator.ts:5050` call `teamRulesForFolder(worktreePath)`. `readTeamRulesFolder` runs `git -C <worktreePath> config --local --get-regexp '^remote\..*\.url$'`. Git reads `.git`, fails to open the missing gitdir, and exits 128 with `fatal: not a git repository: /Volumes/SanDisk/acme-payments/.git/worktrees/task-1` (a genuine non-git folder prints `fatal: --local can only be used inside a git repository` or `not a git repository (or any ...)`). `FOLDER_MISSING` (`TeamRulesScope.ts:88`) does not match; `NOT_A_REPOSITORY` (`TeamRulesScope.ts:82`) does match, returning `{ kind: "read", remotes: [], repository: undefined }`. Line 236 overwrites any cached `lastGood` for `worktreePath`, drops all zone and repository rules, and bypasses the zone hold (`TeamRulesScope.ts:179`). Because PR #2028 (AC-05) allows worktree threads past `ProjectEnvironmentRuntime` when the project folder is missing, the turn executes directly on the real repository checkout in `worktreePath` outside the machine's zones and repository rules.
+   - **Fix**: Narrow `NOT_A_REPOSITORY` at `apps/server/src/teamRules/TeamRulesScope.ts:82` to `/inside a git repository|not a git repository \(or any/iu` so only genuine non-repositories return `{ kind: "read", remotes: [], repository: undefined }`, while a broken `.git` gitdir (`fatal: not a git repository: <path>`) returns `{ kind: "failed", reason: "Git could not read this folder." }`. Cached `lastGood` is then preserved, zoned machines without `lastGood` hold fail-closed (`holdScope: "zone"`), and unzoned machines still return `machine` so AC-05 keeps working. Add a unit test in `apps/server/src/teamRules/TeamRulesScope.test.ts` with `fatal: not a git repository: /Volumes/SanDisk/acme/.git/worktrees/task-1`.
+
+2. **low (non-blocking)** — `apps/server/src/orchestration-v2/MachineLimitHandoff.ts:499-514,643,976` (with `packages/shared/src/teamRules.ts:672,686,694-727`)
+   - **Title**: `MachineLimitHandoff` treats a `hold` state from `teamRulesForFolder` as unrestricted during target filtering.
+   - **Concrete failing scenario**: On a zoned machine with machine-level `ai.providers` restrictions and no `lastGood` for a missing project folder, `teamRulesForFolder` now returns `{ status: "hold", holdScope: "zone" }` instead of `machine`. Because `teamRulesProviderAllowed` (`teamRules.ts:672`) and `teamRulesModelAllowed` (`teamRules.ts:686`) return `true` for any `status !== "active"`, `teamRulesSelectionRefusal(teamRules, ...)` returns `null` at `MachineLimitHandoff.ts:509,976`, so `judge()` and track handoff keep disallowed machine targets and probe peer machines before `HandoffMoves.replicateTo` rejects the move at `repositoryPathFor` (not fail-open, but wasted peer probes and misleading errors).
+   - **Fix**: Check `teamRulesHoldRefusal(teamRules) !== null` in `MachineLimitHandoff.ts:502` (return `[]`) and before `teamRulesSelectionRefusal` at `:976`.
+
+## Checked and Clean
+
+- Other `teamRulesForFolder` / `readTeamRulesFolder` callers audited: `ProjectConnectionService.ts:186`, `ScheduledTaskService.ts:1194,1207,1897,2098`, `TextGeneration.ts:246`, and `Orchestrator.ts:5089` all enforce `teamRulesHoldRefusal`; `ProviderFallbackWorker.ts:2159,2610,2778` uses `ProviderRegistry` (pre-filtered by `currentTeamRules`) and dispatches through `Orchestrator`/`RuntimePolicy`; `MachineHandoff.ts:420` is gated upstream by `folderCopyManifest`/`git.inspect` on `current.workspaceRoot`; `ProjectRuntimeAccess.ts:96` remains gated by machine rules in `serverSettings.updateSettings`.
+- `RuntimePolicy.ts:380-396` & `RuntimePolicy.folderless.test.ts`: narrow conversation bound to another checkout gets the project's app-managed folder as `noShell.writableRoot` when the project folder is missing, never the bound checkout.
+- `ProviderSessionManager.ts:2537` & `ProviderSessionManager.test.ts`: uses `entryBusy(existing)` so background agents and unread wake output are not cut on a folder flip.
+- `Orchestrator.ts:1414-1418,2234,6273`: `breakerFolderItems` skips `workspace_missing` runs only for project-folder threads (`worktreePath === null`).
+- `ProjectContextRuntime.ts:117-125`: preserves leading typed slash commands while passing the missing-folder note in `nativeCommandText`.
+- `ProjectRunFolder.ts:113-116`: resolves relative symlink targets against the link's `realpath` parent directory.
+- `ProjectFolderChange.ts:579`: never offers Clone again under `/Volumes`, `/mnt`, `/media`, or `/run/media`.
+- `ProjectEnvironmentPaths.ts:343`, `ProjectCoordinatorService.test.ts:768`, `missing-folder-check.mjs`, `mocks.tsx`: clean.
+
+Nits: `ProjectContextRuntime.ts:117-125` puts `missingFolder` in `nativeCommandText` for slash commands on all drivers, though only Codex and Claude read `nativeCommandText`; `ProjectFolderChange.ts:579` checks `folder` before resolving a symlinked parent at line 582.

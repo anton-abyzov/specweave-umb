@@ -1,0 +1,12 @@
+apps/desktop/src/app/DesktopAppErrors.test.ts	DesktopApp errors	preserves unavailable backend port context	1	delete	trivial	Asserts constructor fields and a message template; no branch.	
+apps/desktop/src/app/DesktopAppErrors.test.ts	DesktopApp errors	reports the required development port	1	delete	trivial	Constant message of a no-arg error.	
+apps/desktop/src/app/DesktopAppErrors.test.ts	DesktopApp errors	says why the app did not start its own server	1	delete	copy-style	Asserts exact wording of a refusal message.	
+apps/desktop/src/app/DesktopAppErrors.test.ts	DesktopApp errors	says the projects live in a service that has not started	1	delete	copy-style	Asserts exact wording of the not-started message; the reason branch is kept in the crash-loop case.	
+apps/desktop/scripts/electron-launcher.test.mjs	electron development launcher	keeps the launcher script free of volatile environment values	1	delete	tooling	Dev launcher script text; a broken launcher fails at once on pnpm dev.	
+apps/desktop/scripts/electron-launcher.test.mjs	electron development launcher	repairs Electron before loading the package entrypoint	1	delete	mock-mirror	Asserts call order of two injected stubs.	
+apps/desktop/scripts/electron-launcher.test.mjs	electron development launcher	keeps the native Electron executable name inside the branded macOS bundle	1	delete	tooling	Dev launcher path strings; breakage shows at once when the dev app starts.	
+apps/desktop/scripts/electron-launcher.test.mjs	electron development launcher	declares why the macOS app needs protected access	1	delete	copy-style	Asserts permission prompt wording constants.	
+apps/desktop/scripts/electron-launcher.test.mjs	electron development launcher	ad-hoc signs the complete development app bundle	1	delete	trivial	Asserts a constant argument list.	
+apps/desktop/scripts/electron-launcher.test.mjs	electron development launcher	derives launcher icons from canonical development and production assets	1	delete	tooling	Dev icon path derivation; a wrong path fails when the launcher builds.	
+apps/desktop/src/app/DesktopClerk.test.ts	DesktopClerk	preserves bridge initialization failures	1	delete	trivial	Asserts error wrapper fields and message template; no branch.	
+apps/desktop/src/app/DesktopClerk.test.ts	DesktopClerk	preserves bridge cleanup failures	1	delete	trivial	Asserts error wrapper fields and message template; no branch.	

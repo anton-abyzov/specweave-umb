@@ -1,0 +1,2 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/orchestration-v2/testkit/OrchestratorReplayFixtures.contract.test.ts	orchestrator replay fixture contract	keeps Codex fixture transcripts at the codex app-server boundary	1	delete	duplicate	Same protocol, first initialize and last runtime_exit checks run over a superset of the same Codex transcripts in the twin	apps/server/src/orchestration-v2/testkit/CodexReplayFixtures.integration.test.ts :: Codex replay fixtures > loads each canonical Codex fixture as an app-server replay transcript

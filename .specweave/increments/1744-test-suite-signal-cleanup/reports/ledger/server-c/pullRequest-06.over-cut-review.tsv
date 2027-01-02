@@ -1,0 +1,4 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/pullRequest/githubStackActions.test.ts		rejects stale reviewed heads below a selected middle layer	1	delete	duplicate	Same expectedStackHeads sha mismatch branch and no-mutation assertion	refuses a changed stack before performing any mutation
+apps/server/src/pullRequest/githubStackActions.test.ts		retains stack identity and a rejection response without a message	1	delete	duplicate	Same failed-status branch; identity fields are schema-typed	polls an accepted merge and reports a later rule rejection
+apps/server/src/pullRequest/githubStackActions.test.ts		checks every layer's write access before any git runs	1	fold	duplicate	Same READ-fork fixture; add gitCalls = [] and expect(gitCalls).toEqual([]) to the target	refuses the entire rebase before mutation when a later fork denies write access

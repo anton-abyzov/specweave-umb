@@ -1,0 +1,16 @@
+$ cd repositories/anton-abyzov/persi-site && npm test
+# exit 0 — 2026-12-09T18:17:39.500Z
+
+
+> persi-site@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /Users/anton/Projects/github/specweave-umb/repositories/anton-abyzov/persi-site
+
+
+ Test Files  1 passed (1)
+      Tests  21 passed (21)
+   Start at  13:17:39
+   Duration  112ms (tests 44%, import 32%, transform 21%, worker 3%)
+

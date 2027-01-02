@@ -1,0 +1,19 @@
+{
+  "id": "2005-coordinator-top-bar-fit",
+  "uuid": "a9dbabda-0e9e-4b02-933c-89cdf7fe0f5c",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-23T20:07:50.844Z",
+  "updated": "2026-12-24T00:05:56.459Z",
+  "lastActivity": "2026-12-24T00:05:56.459Z",
+  "title": "Coordinator top bar fits narrow panes",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-24T00:05:56.357Z",
+  "approvedAt": "2026-12-24T00:05:56.459Z"
+}

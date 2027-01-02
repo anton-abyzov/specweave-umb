@@ -1,0 +1,129 @@
+     PROBE Meta after fill: focus DIV.office-sheet-scroll, key undo works
+ok   Meta keys after fill
+ok   Meta arrow after fill
+     PROBE Meta after borders: focus DIV.office-sheet-scroll, key undo works
+ok   Meta keys after borders
+ok   Meta arrow after borders
+     PROBE Meta after number: focus DIV.office-sheet-scroll, key undo works
+ok   Meta keys after number
+ok   Meta arrow after number
+     PROBE Meta after add tab: focus DIV.office-sheet-scroll, key undo works
+ok   Meta keys after add tab
+     PROBE Meta after rename tab: focus DIV.office-sheet-scroll, key undo works
+ok   Meta keys after rename tab
+     PROBE Meta after delete tab: focus DIV.office-sheet-scroll, key undo works
+ok   Meta keys after delete tab
+     PROBE Meta after row menu: focus DIV.office-sheet-scroll, key undo works
+ok   Meta keys after row menu
+     TIMELINE Meta row menu: menu/1 menu/1 grid/0 grid/0 grid/0
+     TIMELINE Meta fill menu: menuitem/1 menuitem/1 grid/0 grid/0 grid/0
+ok   Meta rename field open
+ok   Meta renamed from the menu
+     PROBE Meta after menu rename: focus DIV.office-sheet-scroll, key undo works
+ok   Meta keys after menu rename
+ok   Meta borders menu still open (1 menus right after the click)
+ok   Meta focus after Esc
+ok   Meta rename field open from the keyboard
+ok   Meta name kept
+ok   Meta a key reaches the sheet after Esc
+ok   Meta ArrowUp
+ok   Meta ArrowLeft
+ok   Meta PageUp goes up (8, 14, 1)
+ok   Meta PageUp reaches the top
+ok   Meta italic button
+ok   Meta underline button
+ok   Meta align right button
+ok   Meta align left button
+ok   Meta number
+ok   Meta more decimals
+ok   Meta percent
+ok   Meta text shows the plain value
+ok   Meta text format saved
+ok   Meta undo style
+ok   Meta redo style
+ok   Meta currency
+ok   Meta undo format
+ok   Meta redo format
+ok   Meta rowAbove
+ok   Meta undo rowAbove
+ok   Meta redo rowAbove
+ok   Meta deleteRows
+ok   Meta undo deleteRows
+ok   Meta redo deleteRows
+ok   Meta colLeft
+ok   Meta undo colLeft
+ok   Meta redo colLeft
+ok   Meta deleteCols
+ok   Meta undo deleteCols
+ok   Meta redo deleteCols
+ok   Meta tab added
+ok   Meta undo add tab
+ok   Meta undo rename
+ok   Meta tab deleted
+ok   Meta undo delete tab
+ok   Meta its formula is back
+     PROBE Control after fill: focus DIV.office-sheet-scroll, key undo works
+ok   Control keys after fill
+ok   Control arrow after fill
+     PROBE Control after borders: focus DIV.office-sheet-scroll, key undo works
+ok   Control keys after borders
+ok   Control arrow after borders
+     PROBE Control after number: focus DIV.office-sheet-scroll, key undo works
+ok   Control keys after number
+ok   Control arrow after number
+     PROBE Control after add tab: focus DIV.office-sheet-scroll, key undo works
+ok   Control keys after add tab
+     PROBE Control after rename tab: focus DIV.office-sheet-scroll, key undo works
+ok   Control keys after rename tab
+     PROBE Control after delete tab: focus DIV.office-sheet-scroll, key undo works
+ok   Control keys after delete tab
+     PROBE Control after row menu: focus DIV.office-sheet-scroll, key undo works
+ok   Control keys after row menu
+     TIMELINE Control row menu: menu/1 menu/1 grid/0 grid/0 grid/0
+     TIMELINE Control fill menu: menuitem/1 menuitem/1 grid/0 grid/0 grid/0
+ok   Control rename field open
+ok   Control renamed from the menu
+     PROBE Control after menu rename: focus DIV.office-sheet-scroll, key undo works
+ok   Control keys after menu rename
+ok   Control borders menu still open (2 menus right after the click)
+ok   Control focus after Esc
+ok   Control rename field open from the keyboard
+ok   Control name kept
+ok   Control a key reaches the sheet after Esc
+ok   Control ArrowUp
+ok   Control ArrowLeft
+ok   Control PageUp goes up (8, 14, 1)
+ok   Control PageUp reaches the top
+ok   Control italic button
+ok   Control underline button
+ok   Control align right button
+ok   Control align left button
+ok   Control number
+ok   Control more decimals
+ok   Control percent
+ok   Control text shows the plain value
+ok   Control text format saved
+ok   Control undo style
+ok   Control redo style
+ok   Control currency
+ok   Control undo format
+ok   Control redo format
+ok   Control rowAbove
+ok   Control undo rowAbove
+ok   Control redo rowAbove
+ok   Control deleteRows
+ok   Control undo deleteRows
+ok   Control redo deleteRows
+ok   Control colLeft
+ok   Control undo colLeft
+ok   Control redo colLeft
+ok   Control deleteCols
+ok   Control undo deleteCols
+ok   Control redo deleteCols
+ok   Control tab added
+ok   Control undo add tab
+ok   Control undo rename
+ok   Control tab deleted
+ok   Control undo delete tab
+ok   Control its formula is back
+8 captures in ~/.specwithcode/m4/scratch/2026-12-29-active-office/evidence/sheets-after

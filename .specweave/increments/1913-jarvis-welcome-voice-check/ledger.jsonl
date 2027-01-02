@@ -1,0 +1,14 @@
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:34:56.594Z","note":"review by gpt-6.3-astra (openai) at 13902f069844: fix first · reports/reviews/review-gpt-6.3-astra-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:42:54.469Z","note":"review by gpt-6.3-astra (openai) at b6bc36b717ba: fix first · reports/reviews/review-gpt-6.3-astra-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T19:50:45.093Z","note":"review by gpt-6.3-astra (openai) at bd5d8f33a1d6: ship · reports/reviews/review-gpt-6.3-astra-3.md"}
+{"t":"T-01","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T19:56:22.118Z"}
+{"t":"T-01","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T19:56:22.120Z","evidence":"07ea987098 · packages/shared/src/liveAgent/liveAgent.test.ts passed (100 tests) + preload Unicode control guard + shared/desktop tsc 0 errors\nHEAD 82c10939f","link":"https://github.com/anton-abyzov/persi/pull/1765"}
+{"t":"T-02","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T19:56:24.550Z"}
+{"t":"T-02","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T19:56:24.552Z","evidence":"07ea987098 · bash native/live-control/tests/check.sh agent passed (4780 checks); voicecheck passed (words, open-safari, silence 8.0s, noise missed)\nHEAD 82c10939f","link":"https://github.com/anton-abyzov/persi/pull/1765"}
+{"t":"T-03","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T19:56:27.465Z"}
+{"t":"T-03","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T19:56:27.467Z","evidence":"07ea987098 · AskPersiHearingCheck.test.tsx + HandsWelcome.test.tsx + askPersiReadiness + askPersiSummary passed (159 tests across 5 files) + web build passed\nHEAD 82c10939f","link":"https://github.com/anton-abyzov/persi/pull/1765"}
+{"t":"T-04","e":"claim","by":"antigravity@antonm5axproled","at":"2026-12-17T19:56:29.628Z"}
+{"t":"T-04","e":"done","by":"antigravity@antonm5axproled","at":"2026-12-17T19:56:29.629Z","evidence":"07ea987098 · hands-welcome headless fixture passed across light/dark/reduced x 390/960/1440 and light,960 post-rebase; docs/user/computer-use.md updated\nHEAD 82c10939f","link":"/Users/anton/.specwithcode/evidence/1913-jarvis-welcome-voice-check/welcome"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-17T20:48:59.259Z","note":"review by gpt-6.3-astra (openai) at 4045e6360a47: ship · reports/reviews/review-gpt-6.3-astra-4.md"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-17T20:49:24.925Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"antigravity@antonm5axproled","at":"2026-12-17T20:49:24.928Z","status":"completed"}

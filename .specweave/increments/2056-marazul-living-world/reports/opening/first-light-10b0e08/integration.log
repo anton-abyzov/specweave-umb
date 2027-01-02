@@ -1,0 +1,67 @@
+candidate 10b0e0806d239ad925d7ed0eca3b7534af9b47b1
+ancestor bf1956e84f616e646b0a29458f516e3a72116461 2038: the network tests wait as long as their own line may take, and the socket clock starts after the first step
+ancestor b750f7d1675ca2c3b07492fdee32a06e5874f057 2038: supply velocity in the bank door tests and check an abandoned approach
+ancestor ca944524c2ba62567e396e50ced8aaf31c4d2171 2038: the cost of the coat and of a crowd is held against a fixed piece of work timed beside it, so other programs no longer fail the check
+ancestor a39a90e7a4263ff1d9192f52fe377d9bc96ee17b Distinguish the corrected driving pose and verify bus door timing
+ancestor b8a9483cea1f5904305f1f2ce310db4417359008 Let the bus driver window break independently while following the door
+ancestor 7cd9b14eac27cb669fecb7d5208f68f398289f71 2056: carry ambulance road film over the sill and moving doors
+ancestor 286b39d5b40d7f7cddf35aa573e3de8fe31d7f11 2037: men in a car look at the road, and the seat check measures where a driver's face points
+ancestor c4c10af06f6cb85b393bb239913dc03d59dc1747 2037: the inertia of a car no longer follows the size of its model
+ancestor 183fbecb3e1442ff41e9127af7716ff6d356f0c2 2038: people duck their heads on the way into and out of a car, checked at every seat of nine cars
+ancestor c7ce835354a879ed9abaa7aa3db3f08228cc1ed0 2037: the driver's shoe follows the pedal the model publishes, checked to 3 mm in every car
+ancestor 11f16e3130d46ca215ec984fe19fc36277e78ade Keep Rio’s original body tangent in the freshly baked close model
+ancestor befbbd84768be7851a56729bbe5e7720b6844ec3 Separate Ines’s ringlets under the kerchief and soften the crease beside her mouth
+ancestor f600f89d8a191304dc8471581964ab585224be02 Describe the warm rim on Ines’s outer curls under the face lamp
+ancestor b07f2a023c71dec36cc7cdf9bf1a933799ee0cc2 2037: The lane notes give the measured time of the push test
+ancestor 5340e018b44bf8724640549fe9c30c6122bbdd79 2056: clear the local walker against a moving remote pose and cover all eight approach directions
+ancestor 0cd189ad3d14161927d0502bb809f671f2aafe82 2056: follow actual street bumps as the crew leaves and returns and enumerate each vehicle approach
+ancestor ffda70919a18fb44f0020a093695554ed7b49177 Use ascending smoothstep edges for relief, joint shade and puddles on WebGL2
+ancestor aaf13f2ac6b5cfdc6720fd425e66bcc0ff21e484 Use ordered smoothstep edges for smoke and mirages on WebGL2
+ancestor 122f2b6c165cd070269231c3d2344799baf61e63 2057 T-04: keep the fish below the tide and flash its flank once over the road marking
+ancestor d9081b56961c8c06b2d94bef437dcf9a7508bac2 2056: slow before pilings, part at van doors and rescue after losing sight of the crew
+ancestor 7ea96ea35e7478ffd3c2102b3327613bab155140 2056: follow the simulated café table through settling on either client
+people tree matches earlier integration 2344a6a8aa2e207690ea0bffd88312f98cce4958
+114
+vehicles tree matches earlier integration 8bea3d94e2c6ce79493274c7b672c02097e7d052
+88
+public tree matches 7ea96ea 7110caa15a7b09fe3e5eef3c67cb611deb0da398
+All changed paths from 7ea96ea
+M	src/cars/look/model.ts
+M	src/cars/look/skin.ts
+M	src/cars/manifest.ts
+M	src/cars/visuals.ts
+M	src/core/assets.ts
+M	src/core/game.ts
+A	src/core/startup.ts
+M	src/debug/api.ts
+M	src/main.ts
+M	src/people/cloth/solver.ts
+M	src/render/index.ts
+M	src/render/measure.ts
+M	src/render/post.ts
+M	src/render/sky/clouds.ts
+M	src/render/sky/index.ts
+M	src/render/sky/volume.ts
+M	src/render/tiers.ts
+M	src/render/upscale.ts
+M	src/render/warm.ts
+M	src/render/weather/cover.ts
+M	src/render/weather/index.ts
+M	src/story/scene/scenes/title.ts
+M	src/ui/index.ts
+M	src/water/surface/below.ts
+M	src/water/surface/caustics.ts
+M	src/water/surface/detail.ts
+M	src/water/surface/index.ts
+M	src/water/surface/material.ts
+M	src/water/surface/ripples.ts
+M	src/water/surface/sand.ts
+M	src/world/buildings/districts/meridian/common.ts
+M	src/world/buildings/kit/mats.ts
+M	src/world/props/kit.ts
+M	src/world/streets/view.ts
+M	tests/cloth.check.ts
+M	tests/people.check.ts
+M	tests/render.check.ts
+M	tests/startup.check.ts
+M	tests/story.check.ts

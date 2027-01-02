@@ -1,0 +1,16 @@
+{
+  "id": "1843-tidebreak-street-to-heist",
+  "uuid": "5241adcd-99f2-499e-a9a1-4b256a6abf84",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-13T04:56:28.048Z",
+  "updated": "2026-12-13T05:35:26.558Z",
+  "lastActivity": "2026-12-13T05:35:26.558Z",
+  "title": "Tidebreak street to heist",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-13T05:35:26.557Z",
+  "approvedAt": "2026-12-13T05:35:26.558Z"
+}

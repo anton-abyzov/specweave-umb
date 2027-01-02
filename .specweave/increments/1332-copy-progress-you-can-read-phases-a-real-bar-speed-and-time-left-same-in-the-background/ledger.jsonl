@@ -1,3 +1,26 @@
 {"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-11-15T06:52:12.438Z","note":"session 9985d8e1-202f-4ec4-aa1f-2a42e556ea44","model":"claude-opus-5-5[1m]"}
 {"t":"T-07","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-11-15T06:52:12.468Z","model":"claude-opus-5-5[1m]"}
 {"t":"T-07","e":"done","by":"claude@antons-macbook-m4max","at":"2026-11-15T06:52:12.496Z","evidence":"PR 427 merged 76ff89e53; watcher and handoff tests pass\nHEAD e8b6c1235","link":"https://github.com/anton-abyzov/specwithcode/pull/427","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T07:46:00.543Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex@antonm5axproled","at":"2026-12-13T07:46:00.550Z","note":"session 01a26e50-0a3b-7c20-8691-a121305fd17b"}
+{"t":"T-08","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:46:00.560Z"}
+{"t":"T-03","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:49:23.202Z"}
+{"t":"T-03","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:49:23.205Z","evidence":"Merged 9e5140399. On M5, retry and parallel capture test files passed 42/42. /tmp/persi-1332-260d28a9/retry-capture\nHEAD 477ee451c","link":"https://github.com/anton-abyzov/specwithcode/pull/382"}
+{"t":"T-05","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:49:30.527Z"}
+{"t":"T-05","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:49:30.529Z","evidence":"Merged 4e972a644. On M5, retry and parallel capture test files passed 42/42. /tmp/persi-1332-260d28a9/retry-capture\nHEAD 477ee451c","link":"https://github.com/anton-abyzov/specwithcode/pull/385"}
+{"t":"T-01","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:52:30.998Z"}
+{"t":"T-01","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:52:31.002Z","evidence":"PR 881 c20c98192, work shipped earlier in #382 and #385. All 430 checks passed across 28 files covering copy progress, watcher, wire, batches, capture and destination service. /tmp/persi-1332-260d28a9/test\nHEAD 9982354ff","link":"https://github.com/anton-abyzov/specwithcode/pull/881"}
+{"t":"T-02","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:52:39.355Z"}
+{"t":"T-02","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:52:39.362Z","evidence":"PR 881 c20c98192, work shipped earlier in #382 and #385. All 430 checks passed across 28 files covering copy progress, watcher, wire, batches, capture and destination service. /tmp/persi-1332-260d28a9/test\nHEAD 2f3f271ea","link":"https://github.com/anton-abyzov/specwithcode/pull/881"}
+{"t":"T-06","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T07:52:47.557Z"}
+{"t":"T-06","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:52:47.561Z","evidence":"PR 881 c20c98192, work shipped earlier in #382 and #385. All 430 checks passed across 28 files covering copy progress, watcher, wire, batches, capture and destination service. /tmp/persi-1332-260d28a9/test\nHEAD 2f3f271ea","link":"https://github.com/anton-abyzov/specwithcode/pull/881"}
+{"t":"T-08","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T07:52:58.269Z","evidence":"PR 881 c20c98192, work shipped earlier in #382 and #385. All 430 checks passed across 28 files covering copy progress, watcher, wire, batches, capture and destination service. /tmp/persi-1332-260d28a9/test\nHEAD 2f3f271ea","link":"https://github.com/anton-abyzov/specwithcode/pull/881"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T08:02:48.590Z","note":"review by gemini-4-neon (google) at c20c981928da: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T08:11:57.793Z","note":"review by gemini-4-neon (google) at e8861e876036: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T08:17:34.873Z","note":"review by gemini-4-neon (google) at bf438b3d9df1: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T08:22:11.933Z","note":"review by gemini-4-neon (google) at 47ee29d805b8: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"T-04","e":"claim","by":"codex@antonm5axproled","at":"2026-12-13T08:30:10.996Z"}
+{"t":"T-04","e":"done","by":"codex@antonm5axproled","at":"2026-12-13T08:30:10.998Z","evidence":"PR 881 merged c2b2be2fdea34b2279b589f9f1aac356fd3dccac, 11 active CI checks passed, 372 focused web tests and pinned build passed, Gemini review ship. /Users/anton/Projects/github/specweave-umb/.specweave/increments/1332-copy-progress-you-can-read-phases-a-real-bar-speed-and-time-left-same-in-the-background/reports/closing-2026-12-13/evidence.md. Grouped SpecWeave verification and closure follow.\nHEAD 7c9bb7564","link":"https://github.com/anton-abyzov/specwithcode/pull/881"}
+{"t":"*","e":"note","by":"codex@antonm5axproled","at":"2026-12-13T21:22:48.569Z","note":"review by gemini-4-neon (google) at c2b2be2fdea3: ship · reports/reviews/review-gemini-4-neon-5.md"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T21:22:48.694Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"codex@antonm5axproled","at":"2026-12-13T21:22:48.697Z","status":"completed"}

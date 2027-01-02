@@ -1,0 +1,22 @@
+{
+  "id": "1965-persi-repository-identity-performance",
+  "uuid": "07b521c2-9e2f-499d-819d-63d6aa75ff27",
+  "status": "paused",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-19T07:29:24.300Z",
+  "updated": "2026-12-29T21:28:05.265Z",
+  "lastActivity": "2026-12-29T21:28:05.265Z",
+  "title": "Persi performance, repository GitHub accounts and worktrees from T3 Code 0.1.17",
+  "project": "specweave-umb",
+  "kind": "feature",
+  "externalLinks": {},
+  "previousIds": [
+    "1963-persi-repository-identity-performance"
+  ],
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "pausedReason": "On hold: nobody has worked on it since December 19, 2026. 13 pull requests shipped (v1.3.12 to v1.3.14: GitHub account per repository, faster worktrees). Left: 2,248 of 2,625 audit rows are undecided (AC-01, AC-04), T-03 to T-05 and verify. An agent can resume the audit; dropping the remaining rows is Anton's decision because he asked for the full list.",
+  "pausedAt": "2026-12-29T04:49:07.754Z"
+}

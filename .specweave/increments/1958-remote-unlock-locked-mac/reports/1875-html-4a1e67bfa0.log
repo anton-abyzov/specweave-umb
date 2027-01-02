@@ -1,0 +1,30 @@
+Commit 4a1e67bfa050549bb448bd0ce2144bd4804476b1
+Chrome Headless Shell 1223, macOS arm64
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <verification copy>
+
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > inlines local images by absolute path and leaves URLs and relative paths alone
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > inlines an SVG behind processing instructions and a doctype subset
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > lists every local image it cannot read
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > never inlines the app's credential stores, even image bytes behind a link
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > publishes the prepared page as an html thread attachment
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > publishes a stage page flagged and never measures it
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > inlines Persi libraries and refuses unknown ones
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > reads a page from an absolute .html path the agent may read
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > removes the page when publishing is interrupted
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > fails within seconds with the next step when the GPU process cannot start
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > names the browser's last error when a launch crash has no known cause
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > counts a published page's measuring browser toward its thread on the leaderboard (1904)
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > handles the command pipe's error when the browser is stopped with commands unread
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > screenshots the page in headless Chrome with the requested theme and every console level
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > captures a stage page at 16:9 once it says it is ready
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > stops waiting for a stage page as soon as it shows its error
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > keeps every local file but the page itself out of the browser
+ ✓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > keeps the page off this machine's local network 333ms
+ ↓ apps/server/src/htmlRender/HtmlRender.test.ts > HtmlRender > measures a published page at every client width with a fresh load each
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 18 skipped (19)
+   Start at  01:20:09
+   Duration  896ms (tests 40%, import 38%, transform 22%, setup 1%)

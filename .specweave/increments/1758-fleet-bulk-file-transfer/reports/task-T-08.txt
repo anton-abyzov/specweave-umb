@@ -1,0 +1,21 @@
+$ cd repositories/anton-abyzov/specwithcode && node node_modules/vite-plus/bin/vp test run apps/server/src/mcp/toolkits/fileTransfer/bulkHandlers.test.ts apps/server/src/mcp/toolkits/fileTransfer/handlers.test.ts apps/server/src/fleet/fileTransfer/bulkFiles.test.ts apps/server/src/fleet/fileTransfer/bulkJob.test.ts
+# exit 0 — 2026-12-29T06:22:10.135Z
+
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 /Users/anton/.specwithcode/worktrees/specweave-umb/1758-report-failed-files/repositories/anton-abyzov/specwithcode
+
+(node:9249) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9248) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9250) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ Test Files  4 passed (4)
+      Tests  53 passed (53)
+   Start at  01:22:01
+   Duration  8.96s (import 36%, tests 32%, transform 32%)
+

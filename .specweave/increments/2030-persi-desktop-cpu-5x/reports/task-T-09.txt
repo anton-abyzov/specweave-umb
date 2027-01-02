@@ -1,0 +1,3 @@
+$ test -s .specweave/increments/2030-persi-desktop-cpu-5x/reports/results.md
+# exit 0 — 2026-12-25T21:17:08.866Z
+

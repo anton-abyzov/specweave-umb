@@ -1,0 +1,30 @@
+  chase: new host after 1.03 s of silence, worst jump 0.00 m, 2 late records refused
+  damage: officer 1000005, 100 to 80, state seat, local true, notices 1
+  relay: 21 total messages, 21 carrying test events, other events {"alert":1}
+  firefight: 150 events in 21 messages
+chase ok in 31.0 s
+  car at 14 m/s: 0.05 m off, p95 0.16 m, worst 0.33 m, 0 corrections a minute, backwards 0/960, 0.7 KB/s
+  crash at 12 m/s: pushed 60.5 m, at most 0.11 m apart, back with the host after 11.2 s
+line ok in 37.3 s
+  seats: one driver every time, {"p1":2,"p2":2}
+  drop: host had the car after 0.03 s, partner back after 1.8 s
+seats ok in 53.2 s
+  sockets: strangers stay out, friends meet
+sockets ok in 16.0 s
+  chase: new host after 1.28 s of silence, worst jump 0.00 m, 2 late records refused
+  damage: officer 1000005, 100 to 80, state seat, local true, notices 1
+  relay: 25 total messages, 22 carrying test events, other events {"car_state":13,"downed":1,"damage":1}
+  collision: 80 ms per join, sent 13 car events, received 13
+  firefight: 150 events in 25 messages
+crash ok in 22.9 s
+  rules: wallets bounded, late packets refused, nonsense disconnected
+rules ok in 0.0 s
+  hostile: nobody is thrown out, filled up or drowned out by a guest
+hostile ok in 0.0 s
+  handover: there is always somebody who looks after the city
+handover ok in 0.0 s
+  numbers: stops where it stopped, forgets old samples, turns without a jump, places stay vectors
+numbers ok in 0.0 s
+  co-op: both retried, the driver reconnected with both bags, each earned 8000 CR, only Rio spent 400 CR
+job ok in 45.3 s
+net ok in 100.7 s

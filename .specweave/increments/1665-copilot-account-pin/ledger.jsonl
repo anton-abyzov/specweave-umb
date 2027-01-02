@@ -1,0 +1,16 @@
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T19:45:54.697Z","note":"review by gemini-4-neon (google) at 0e210672857f: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T19:59:23.378Z","note":"review by gemini-4-neon (google) at 864ca3c4f395: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-05T20:06:51.715Z","note":"review by gemini-4-neon (google) at 5e30a98fd95b: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-05T21:24:15.906Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-05T21:24:15.910Z","note":"session 995217e7-58f0-4ec7-a5cd-1606d5ebb6a2","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-05T21:24:15.912Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-05T21:24:15.915Z","evidence":"PR #1307 merged d6849c64b; focused tests pass; Neon review r3 ship\nHEAD d2f5e28a44","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-05T21:24:17.633Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-05T21:24:17.636Z","evidence":"PR #1307 merged d6849c64b; focused tests pass; Neon review r3 ship\nHEAD d2f5e28a44","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-05T21:24:19.123Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-05T21:24:19.127Z","evidence":"PR #1307 merged d6849c64b; focused tests pass; Neon review r3 ship\nHEAD d2f5e28a44","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-05T21:24:20.641Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-05T21:24:20.644Z","evidence":"PR #1307 merged d6849c64b; focused tests pass; Neon review r3 ship\nHEAD d2f5e28a44","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-05T22:48:09.366Z","note":"review by gemini-4-neon (google) at 5e30a98fd95b: ship · reports/reviews/review-gemini-4-neon-1.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-05T22:48:13.489Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-05T22:48:13.491Z","status":"completed","model":"claude-opus-5-5[1m]"}

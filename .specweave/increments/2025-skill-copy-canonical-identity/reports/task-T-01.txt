@@ -1,0 +1,19 @@
+$ npm --prefix /Users/antonabyzov/.specwithcode/m4/scratch/2026-12-24-webmaster/vskill-platform test -- src/lib/__tests__/skill-content.test.ts page.readme.test.tsx --maxWorkers=4
+# exit 0 — 2026-12-24T17:07:14.552Z
+
+
+> vskill-platform@0.0.2 test
+> vitest run src/lib/__tests__/skill-content.test.ts page.readme.test.tsx --maxWorkers=4
+
+ DEPRECATED  "environmentMatchGlobs" is deprecated. Use `test.projects` to define different configurations instead.
+
+ RUN  v3.2.7 /Users/antonabyzov/.specwithcode/m4/scratch/2026-12-24-webmaster/vskill-platform
+
+ ✓ src/lib/__tests__/skill-content.test.ts (22 tests) 102ms
+ ✓ src/app/skills/[owner]/[repo]/[skill]/__tests__/page.readme.test.tsx (10 tests) 187ms
+
+ Test Files  2 passed (2)
+      Tests  32 passed (32)
+   Start at  12:07:13
+   Duration  1.21s (transform 218ms, setup 117ms, collect 252ms, tests 289ms, environment 535ms, prepare 73ms)
+

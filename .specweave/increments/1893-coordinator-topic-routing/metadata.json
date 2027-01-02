@@ -1,0 +1,16 @@
+{
+  "id": "1893-coordinator-topic-routing",
+  "uuid": "a155924c-9746-4a52-992d-d014284c2ec6",
+  "status": "completed",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-16T14:38:51.009Z",
+  "updated": "2026-12-16T15:33:02.232Z",
+  "lastActivity": "2026-12-16T15:33:02.232Z",
+  "title": "Route substantial coordinator requests to reusable topic threads",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-16T15:33:02.225Z",
+  "approvedAt": "2026-12-16T15:33:02.232Z"
+}

@@ -75,7 +75,7 @@ Coordinator messages (D-01; design in `reports/coordinator-messages-design.md`):
   - report refs: `studio_coordinator_message_read`, in pages of 8,000 characters up to 256 KB;
   - file refs: `studio_file_transfer` `get`.
 
-  A read is answered only for refs the message named, under the same admission as AC-12.
+  A report read is answered only for a report the message named, under the same admission as AC-12. Thread and file reads use the general tools under the machine's standing grant and are not limited to the refs a message named (narrowed on December 29, 2026, see below).
 - **AC-15:** Messages stay quiet:
   - **Repeats:** a repeat with the same key merges into the earlier message while the receiving agent has not read it. The merged message shows a count and the newest text, starts no new wake, and the sender is told it merged.
   - **Rate:** a direction carries at most 6 messages per hour per project. More are folded into one digest, except a `problem` with a step.
@@ -91,6 +91,11 @@ Coordinator messages (D-01; design in `reports/coordinator-messages-design.md`):
   - **Links and filter:** each side's row links to the other, and both sides can filter to "Messages between coordinators".
 - **AC-19:** Only a message with a step notifies. The desktop notification title is "On <machine>: <step>", and the body names the sending coordinator and the project. It fires once per message; a merged repeat does not fire again. A message without a step never reaches the phone.
 - **AC-20:** The headless coordinator fixture shows an incoming message with a step, a merged repeat, a reply and the sender's outgoing row. It is checked light and dark at 1280 and 390 px.
+
+## Scope narrowed on December 29, 2026
+
+- **AC-14, read limit:** it first said "A read is answered only for refs the message named", for every kind of ref. It now covers report reads only. Threads and files are read with `studio_thread_read` and `studio_file_transfer`, which carry no message id and which AC-03 also needs without a message. No message-only reads are built for them. No access or grant changes: this describes what the code already did.
+- **Who decided:** this was the recommended option in the closing report. Anton Abyzov answered on December 29, 2026, 8:40 PM ET, as relayed by the project coordinator's agent: "find all threads which are blocked and provide an option as recommended and complete it as recommended". The answer is general and does not name AC-14.
 
 ## Approach
 

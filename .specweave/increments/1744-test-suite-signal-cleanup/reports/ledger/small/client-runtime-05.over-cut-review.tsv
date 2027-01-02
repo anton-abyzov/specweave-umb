@@ -1,0 +1,4 @@
+packages/client-runtime/src/operations/commands.test.ts	V2 environment commands	preserves caller command ids for idempotent V2 commands	1	delete	mock-mirror	asserts archiveThread forwards the id it was given; no branch	
+packages/client-runtime/src/operations/commands.test.ts	V2 environment commands	detaches a project's folder with project.folder.detach	1	delete	mock-mirror	asserts a fixed command shape the transport types already enforce	
+packages/client-runtime/src/operations/commands.test.ts	V2 environment commands	dismisses a pending user-input request	1	delete	mock-mirror	asserts a fixed command shape the transport types already enforce	
+packages/client-runtime/src/operations/commands.test.ts	V2 environment commands	dispatches settle and unsettle commands without timestamps	1	delete	mock-mirror	asserts fixed command shapes with no branch	

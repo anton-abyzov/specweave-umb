@@ -1,0 +1,2 @@
+apps/web/src/components/studio/shell/ProjectModelsPopover.test.tsx	ProjectModelsPopover	titles the thread picker and saves its choice on the project	1	delete	mock-mirror	Asserts the picker mock and the onChange callback got what the test fed them (project model setting).	
+apps/web/src/components/studio/shell/SidebarProjectList.elsewhere.test.tsx		tags a project with no copy on this device with its machine, mutes it, and says why	1	delete	copy-style	Elsewhere tag text, data-elsewhere attribute and tooltip wording.	

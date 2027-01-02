@@ -1,0 +1,54 @@
+note: You are running `vp test` as a Vite+ built-in command. If you meant to run the test npm script, use `vpr test` instead.
+
+ RUN  v5.1.0 <app worktree>
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts (36 tests | 2 failed) 609ms
+   ❯ lock-screen control (36)
+     × waits for the late OS observation on quit and keeps the update fence quiet 7ms
+     × does not wait out a Return timer if the grant is revoked after the OS changed 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > waits for the late OS observation on quit and keeps the update fence quiet
+AssertionError: expected Symbol(update) to be null
+
+- Expected:
+null
+
++ Received:
+Symbol(update)
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts:368:41
+    366|     r.sessions.disconnected();
+    367|     await r.sessions.controlGone();
+    368|     expect(r.sessions.fenceForUpdate()).toBeNull();
+       |                                         ^
+    369|     r.sessions.shutdown();
+    370|     const done = vi.fn();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  apps/desktop/src/screenShare/screenShareLock.logic.test.ts > lock-screen control > does not wait out a Return timer if the grant is revoked after the OS changed
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ apps/desktop/src/screenShare/screenShareLock.logic.test.ts:386:31
+    384|     r.state.lockState = "unlocked";
+    385|     await r.sessions.setUnlockGrant(d.device.thumbprint, false);
+    386|     expect(r.control.orphans).toBe(1);
+       |                               ^
+    387|     await r.advance(5000);
+    388|     expect(r.control.orphans).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 169 passed (171)
+   Start at  01:36:51
+   Duration  1.91s (tests 50%, import 30%, transform 19%, setup 1%)

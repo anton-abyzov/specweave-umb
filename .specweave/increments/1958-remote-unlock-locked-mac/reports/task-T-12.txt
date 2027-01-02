@@ -1,0 +1,2 @@
+$ grep -qi "verdict" .specweave/increments/1958-remote-unlock-locked-mac/reports/review.md
+# exit 0 — 2026-12-19T06:47:24.649Z

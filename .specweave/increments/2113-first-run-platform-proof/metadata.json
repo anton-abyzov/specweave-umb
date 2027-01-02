@@ -1,0 +1,13 @@
+{
+  "id": "2113-first-run-platform-proof",
+  "uuid": "5318b052-9a6e-424e-aada-77195d1f17b6",
+  "status": "planned",
+  "type": "feature",
+  "priority": "P2",
+  "created": "2026-12-29T21:23:15.327Z",
+  "updated": "2026-12-29T21:23:15.327Z",
+  "lastActivity": "2026-12-29T21:23:15.335Z",
+  "title": "Setup proof on real macOS, Windows and Linux, and first-run leftovers",
+  "project": "specweave-umb",
+  "parent": "1297-easy-folder-choice-and-first-run-setup-type-a-path-and-press-enter-reviewed-steps-native-feel-on-macos-windows-and-linux"
+}

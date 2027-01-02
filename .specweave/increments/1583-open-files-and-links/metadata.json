@@ -1,15 +1,18 @@
 {
   "id": "1583-open-files-and-links",
   "uuid": "454085f9-44b4-413c-a5a3-3591cd29aaed",
-  "status": "active",
+  "status": "completed",
   "type": "feature",
   "priority": "P1",
   "created": "2026-11-30T23:39:24.677Z",
-  "updated": "2026-12-01T00:49:09.231Z",
-  "lastActivity": "2026-12-01T00:49:09.231Z",
+  "updated": "2026-12-04T17:20:45.013Z",
+  "lastActivity": "2026-12-04T17:20:45.013Z",
   "title": "Open files and links from chat, artifacts and other machines",
   "project": "specweave-umb",
   "repositories": [
     "repositories/anton-abyzov/specwithcode"
-  ]
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-04T17:20:45.008Z",
+  "approvedAt": "2026-12-04T17:20:45.013Z"
 }

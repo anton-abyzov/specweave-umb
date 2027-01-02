@@ -1,0 +1,19 @@
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-06T21:16:30.504Z","status":"active","note":"auto-started from planned"}
+{"t":"T-01","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T21:16:30.505Z"}
+{"t":"T-01","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T21:16:30.506Z","evidence":"rg sweep: 386 files, 2108 hits classified; reports/percy-persi-inventory.md\nHEAD 09dbebf660"}
+{"t":"T-02","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T21:16:30.895Z"}
+{"t":"T-02","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T21:16:30.896Z","evidence":"server+web targeted tests green (percy.test.ts, PersonalShare, PersonalAssistantDefaultName 7/7, 482 web tests); PR specwithcode#1373 merged 44f1c4c9, 30/30 checks\nHEAD 09dbebf660","link":"https://github.com/anton-abyzov/specwithcode/pull/1373"}
+{"t":"T-03","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T21:16:31.298Z"}
+{"t":"T-03","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T21:16:31.299Z","evidence":"PR specweave#2355 merged 83d43208 to develop, 8/8 checks incl. docs build\nHEAD 09dbebf660","link":"https://github.com/anton-abyzov/specweave/pull/2355"}
+{"t":"T-04","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T21:16:31.694Z"}
+{"t":"T-04","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T21:16:31.695Z","evidence":"memory: decision_personal_assistant_percy rev4, decision_percy_front_door rev2, decision_persy_brand rev7 read, MEMORY.md rev66\nHEAD 09dbebf660"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T21:23:14.122Z","note":"review by gemini-4-neon (google) at 09dbebf66004: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"T-05","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T22:42:23.632Z"}
+{"t":"T-05","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T22:42:23.634Z","evidence":"Gemini 4 Neon adversarial review verdict fix-first: high (SWCVoice Percy strings from #1365) and medium (missing persi search terms) fixed in PR #1376, merged 7fa8a8270379cb3fccd60792ee8f0038c996335f; low (COMMAND_VERSION bump on future stored-title migration) recorded in decision_personal_assistant_percy.md rev 5\nHEAD 09dbebf660","link":"https://github.com/anton-abyzov/specwithcode/pull/1376"}
+{"t":"T-06","e":"claim","by":"copilot@antonm5axproled","at":"2026-12-06T22:42:24.233Z"}
+{"t":"T-06","e":"done","by":"copilot@antonm5axproled","at":"2026-12-06T22:42:24.234Z","evidence":"All three PRs merged: specwithcode#1373 44f1c4c98894dd554ea123bf1ab79b8185a64ba1, specweave#2355 83d43208da75d9b576b55a90fe3a634b044c5498 (develop), specwithcode#1376 7fa8a8270379cb3fccd60792ee8f0038c996335f; app releases itself on its 6-hour cadence, docs site via specweave develop flow, no release requested\nHEAD 09dbebf660","link":"https://github.com/anton-abyzov/specwithcode/pull/1373"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T23:07:55.766Z","note":"review by gemini-4-neon (google) at 7fa8a8270379: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T23:11:50.022Z","note":"review by gemini-4-neon (google) at f3019d0331a9: fix first · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"note","by":"copilot@antonm5axproled","at":"2026-12-06T23:53:37.625Z","note":"review by gemini-4-neon (google) at 538285605e29: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-06T23:54:10.560Z","status":"ready_for_review"}
+{"t":"*","e":"status","by":"copilot@antonm5axproled","at":"2026-12-06T23:54:10.561Z","status":"completed"}

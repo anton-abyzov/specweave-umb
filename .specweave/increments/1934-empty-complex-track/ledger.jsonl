@@ -1,0 +1,16 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T06:29:51.136Z","note":"review by gemini-4-neon (google) at a02217344944: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T08:06:49.582Z","note":"review by gemini-4-neon (google) at 174f7f67cd5c: fix first · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T08:42:06.717Z","note":"review by gemini-4-neon (google) at 4a98b8f7a0fe: ship · reports/reviews/review-gemini-4-neon-3.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-18T08:43:57.092Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-18T08:43:57.096Z","note":"session 424cf4f2-c4eb-4698-b15d-8e255e8200a8","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T08:43:57.097Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T08:43:57.099Z","evidence":"app PR 1799 head 64b576a819; focused suites pass (see reports/reviews)\nHEAD 1f1fbbf5d","link":"https://github.com/anton-abyzov/persi/pull/1799","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T08:43:58.003Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T08:43:58.005Z","evidence":"app PR 1799 head 64b576a819; focused suites pass (see reports/reviews)\nHEAD 1f1fbbf5d","link":"https://github.com/anton-abyzov/persi/pull/1799","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T08:43:58.905Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T08:43:58.908Z","evidence":"app PR 1799 head 64b576a819; focused suites pass (see reports/reviews)\nHEAD 1f1fbbf5d","link":"https://github.com/anton-abyzov/persi/pull/1799","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-18T08:43:59.876Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-18T08:43:59.878Z","evidence":"app PR 1799 head 64b576a819; focused suites pass (see reports/reviews)\nHEAD 1f1fbbf5d","link":"https://github.com/anton-abyzov/persi/pull/1799","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-18T09:03:12.039Z","note":"review by gemini-4-neon (google) at 64b576a8193c: ship · reports/reviews/review-gemini-4-neon-4.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-18T09:03:37.140Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-18T09:03:37.147Z","status":"completed","model":"claude-fable-5-2[1m]"}

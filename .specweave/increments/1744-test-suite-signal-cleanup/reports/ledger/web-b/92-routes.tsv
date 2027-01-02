@@ -1,0 +1,4 @@
+apps/web/src/routes/-chatNewChatShortcuts.test.tsx		keeps the page's machine for shortcut %s while that machine is away and its thread is not loaded	1/row2	delete	each-row	k row takes the same machine-fallback branch as the n row	1/row1
+apps/web/src/routes/-rootRouteErrorView.test.tsx	a service that is starting after an update	still shows the error screen for an HTTP %s answer	1/row2	delete	each-row	403 takes the same non-retry branch as 401	1/row1
+apps/web/src/routes/-rootRouteErrorView.test.tsx	a service that is starting after an update	still shows the error screen for an HTTP %s answer	1/row3	delete	each-row	500 takes the same non-retry branch as 401	1/row1
+apps/web/src/routes/projectWhiteboardLink.test.tsx	a whiteboard link	with a malformed request (%s) opens nothing and does not break the page	1/row2	delete	each-row	open=3 is rejected by the same validator branch as open=true	1/row1

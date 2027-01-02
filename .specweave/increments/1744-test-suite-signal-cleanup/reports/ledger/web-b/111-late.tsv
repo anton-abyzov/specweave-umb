@@ -1,0 +1,4 @@
+apps/web/src/components/office/SheetView.test.tsx	SheetView	keeps fill and top border on blank cells inside a styled header	1	delete	copy-style	cell fill and border styling polish on blank header cells; no data or gate path	
+apps/web/src/components/office/SheetView.test.tsx	SheetView	shows computed, formatted cells	1	trim		drop the data-bold, data-rule and data-align style assertions; keep the computed and formatted text values	
+apps/web/src/components/office/SheetView.test.tsx	SheetView	draws chips and the tab's charts	1	trim		drop the bar-share style variable and grid pixel placement assertions; keep chips, chart title and values	
+apps/web/src/components/office/SheetView.test.tsx	SheetView	leaves arrow keys to a control inside the grid and names the sorted column	1	trim		drop the aria-label wording assertion; keep key handling and aria-sort	

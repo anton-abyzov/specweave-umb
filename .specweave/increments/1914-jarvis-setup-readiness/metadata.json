@@ -1,0 +1,19 @@
+{
+  "id": "1914-jarvis-setup-readiness",
+  "uuid": "0a88e7e5-67fe-43d2-aaa4-7c3023b2067c",
+  "status": "completed",
+  "type": "bug",
+  "priority": "P1",
+  "created": "2026-12-17T18:44:12.468Z",
+  "updated": "2026-12-17T19:49:11.161Z",
+  "lastActivity": "2026-12-17T19:49:11.161Z",
+  "title": "Persi Jarvis setup shows one access readiness and a summary built from the selections",
+  "project": "specweave-umb",
+  "kind": "fix",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "readyForReviewAt": "2026-12-17T19:49:11.159Z",
+  "approvedAt": "2026-12-17T19:49:11.161Z"
+}

@@ -1,0 +1,1096 @@
+{
+  "base": "http://localhost:4310",
+  "date": "2026-12-10T23:22:45.975Z",
+  "lighthouse": [
+    {
+      "page": "/",
+      "form": "mobile",
+      "theme": "light",
+      "motion": "full",
+      "stage": true,
+      "scriptCount": 11,
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.0 s",
+      "cls": "0",
+      "tbt": "10 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/",
+      "form": "mobile",
+      "theme": "dark",
+      "motion": "full",
+      "stage": true,
+      "scriptCount": 11,
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.0 s",
+      "cls": "0",
+      "tbt": "10 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/",
+      "form": "mobile",
+      "theme": "light",
+      "motion": "calm",
+      "stage": true,
+      "scriptCount": 9,
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.0 s",
+      "cls": "0",
+      "tbt": "10 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/",
+      "form": "mobile",
+      "theme": "dark",
+      "motion": "calm",
+      "stage": true,
+      "scriptCount": 9,
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "3.0 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/",
+      "form": "desktop",
+      "theme": "light",
+      "motion": "full",
+      "stage": true,
+      "scriptCount": 11,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.6 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/",
+      "form": "desktop",
+      "theme": "dark",
+      "motion": "full",
+      "stage": true,
+      "scriptCount": 11,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.6 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/compare/orca/",
+      "form": "mobile",
+      "theme": "light",
+      "motion": "n/a",
+      "stage": null,
+      "scriptCount": 7,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.1 s",
+      "cls": "0.001",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/compare/orca/",
+      "form": "mobile",
+      "theme": "dark",
+      "motion": "n/a",
+      "stage": null,
+      "scriptCount": 7,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.1 s",
+      "cls": "0.001",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/compare/orca/",
+      "form": "desktop",
+      "theme": "light",
+      "motion": "n/a",
+      "stage": null,
+      "scriptCount": 7,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.3 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/compare/orca/",
+      "form": "desktop",
+      "theme": "dark",
+      "motion": "n/a",
+      "stage": null,
+      "scriptCount": 7,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.3 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/download/",
+      "form": "mobile",
+      "theme": "light",
+      "motion": "n/a",
+      "stage": null,
+      "scriptCount": 7,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.1 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/download/",
+      "form": "mobile",
+      "theme": "dark",
+      "motion": "n/a",
+      "stage": null,
+      "scriptCount": 7,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "1.1 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/download/",
+      "form": "desktop",
+      "theme": "light",
+      "motion": "n/a",
+      "stage": null,
+      "scriptCount": 7,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.3 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    },
+    {
+      "page": "/download/",
+      "form": "desktop",
+      "theme": "dark",
+      "motion": "n/a",
+      "stage": null,
+      "scriptCount": 7,
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": "0.3 s",
+      "cls": "0",
+      "tbt": "0 ms",
+      "inp": "n/a",
+      "gaps": {
+        "accessibility": [],
+        "bestPractices": [],
+        "seo": []
+      }
+    }
+  ],
+  "pages": [
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/compare/orca/",
+      "width": 1440,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/download/",
+      "width": 1440,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/compare/orca/",
+      "width": 1440,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/download/",
+      "width": 1440,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/compare/orca/",
+      "width": 390,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/download/",
+      "width": 390,
+      "theme": "light",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/compare/orca/",
+      "width": 390,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    },
+    {
+      "route": "/download/",
+      "width": 390,
+      "theme": "dark",
+      "errors": [],
+      "horizontalOverflow": 0
+    }
+  ],
+  "firstLoad": [
+    {
+      "route": "/",
+      "firstLoadScripts": 7,
+      "firstLoadKb": 144.7,
+      "gsap": {
+        "loadedAfterLoadEvent": true,
+        "kb": 27.9
+      }
+    },
+    {
+      "route": "/compare/orca/",
+      "firstLoadScripts": 7,
+      "firstLoadKb": 144.7,
+      "gsap": "not loaded"
+    },
+    {
+      "route": "/download/",
+      "firstLoadScripts": 7,
+      "firstLoadKb": 144.7,
+      "gsap": "not loaded"
+    }
+  ],
+  "theme": {
+    "flags": {
+      "light": "#f8f7f9",
+      "dark": "#16131d"
+    },
+    "steps": [
+      {
+        "label": "light system, no saved choice",
+        "attr": null,
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": null,
+        "metas": "next,next",
+        "themeColor": "#f8f7f9"
+      },
+      {
+        "label": "light system, switch pressed",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "light system, dark chosen, in-app link to /compare/",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "light system, dark saved, /",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)",
+        "firstFrame": "#16131d",
+        "atBody": "dark",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "light system, dark saved, /compare/orca/",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)",
+        "firstFrame": "#16131d",
+        "atBody": "dark",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "light system, dark saved, /download/",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)",
+        "firstFrame": "#16131d",
+        "atBody": "dark",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "light system, dark saved, /de/",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)",
+        "firstFrame": "#16131d",
+        "atBody": "dark",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "light system, dark saved, /de/download/",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)",
+        "firstFrame": "#16131d",
+        "atBody": "dark",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "light system, dark saved, /no-such-page/",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": null,
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)",
+        "firstFrame": "#16131d",
+        "atBody": "dark",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "light system, dark saved, reload then in-app link to /compare/",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "light system, dark saved, reload then in-app link to /download/",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "light system, switched back on the home page",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "light system, switched by keyboard",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "dark system, no saved choice",
+        "attr": null,
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": null,
+        "metas": "next,next",
+        "themeColor": "#16131d"
+      },
+      {
+        "label": "dark system, switch pressed",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "dark system, light chosen, in-app link to /compare/",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "dark system, light saved, /",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)",
+        "firstFrame": "#f8f7f9",
+        "atBody": "light",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "dark system, light saved, /compare/orca/",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)",
+        "firstFrame": "#f8f7f9",
+        "atBody": "light",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "dark system, light saved, /download/",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)",
+        "firstFrame": "#f8f7f9",
+        "atBody": "light",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "dark system, light saved, /de/",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)",
+        "firstFrame": "#f8f7f9",
+        "atBody": "light",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "dark system, light saved, /de/download/",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)",
+        "firstFrame": "#f8f7f9",
+        "atBody": "light",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "dark system, light saved, /no-such-page/",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": null,
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)",
+        "firstFrame": "#f8f7f9",
+        "atBody": "light",
+        "atBodyState": "loading"
+      },
+      {
+        "label": "dark system, light saved, reload then in-app link to /compare/",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "dark system, light saved, reload then in-app link to /download/",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "dark system, switched back on the home page",
+        "attr": "dark",
+        "canvas": "#16131d",
+        "icon": "sun",
+        "saved": "dark",
+        "metas": "own,next,next",
+        "themeColor": "rgb(22, 19, 29)"
+      },
+      {
+        "label": "dark system, switched by keyboard",
+        "attr": "light",
+        "canvas": "#f8f7f9",
+        "icon": "moon",
+        "saved": "light",
+        "metas": "own,next,next",
+        "themeColor": "rgb(248, 247, 249)"
+      },
+      {
+        "label": "light system, no JavaScript, /",
+        "canvas": "#f8f7f9",
+        "switchVisible": false
+      },
+      {
+        "label": "light system, no JavaScript, /compare/orca/",
+        "canvas": "#f8f7f9",
+        "switchVisible": false
+      },
+      {
+        "label": "dark system, no JavaScript, /",
+        "canvas": "#16131d",
+        "switchVisible": false
+      },
+      {
+        "label": "dark system, no JavaScript, /compare/orca/",
+        "canvas": "#16131d",
+        "switchVisible": false
+      }
+    ],
+    "consoleErrors": 0
+  },
+  "stage": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "motionAtFirstPaint": true,
+      "firstFrameParts": 6,
+      "engine": true,
+      "firstFrameRemoved": true,
+      "beats": 9,
+      "beatsShown": 9,
+      "isolated": true,
+      "shift": "0.0000",
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "motionAtFirstPaint": true,
+      "firstFrameParts": 6,
+      "engine": true,
+      "firstFrameRemoved": true,
+      "beats": 9,
+      "beatsShown": 9,
+      "isolated": true,
+      "shift": "0.0000",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "motionAtFirstPaint": true,
+      "firstFrameParts": 6,
+      "engine": true,
+      "firstFrameRemoved": true,
+      "beats": 9,
+      "beatsShown": 9,
+      "isolated": true,
+      "shift": "0.0000",
+      "errors": []
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "motionAtFirstPaint": true,
+      "firstFrameParts": 6,
+      "engine": true,
+      "firstFrameRemoved": true,
+      "beats": 9,
+      "beatsShown": 9,
+      "isolated": true,
+      "shift": "0.0000",
+      "errors": []
+    }
+  ],
+  "noJs": {
+    "cards": 8,
+    "words": 940,
+    "headings": 9,
+    "stills": 7,
+    "beats": 9,
+    "stageShown": false,
+    "copyHidden": 0,
+    "promptShown": false
+  },
+  "reducedMotion": {
+    "classAtFirstPaint": true,
+    "promptAtFirstPaint": true,
+    "promptShown": true,
+    "gsapFetched": false,
+    "hiddenCopy": 0,
+    "stageShown": true,
+    "beatsShown": 9,
+    "beats": 9,
+    "poses": 9,
+    "travelled": 0,
+    "panels": 8,
+    "switchToFull": true,
+    "switchBack": true,
+    "errors": 0
+  },
+  "headerGaps": [
+    {
+      "route": "/download/",
+      "gap": 11.53125,
+      "width": 351,
+      "brandGap": 8,
+      "brandWidth": 320
+    },
+    {
+      "route": "/compare/",
+      "gap": 11.53125,
+      "width": 351,
+      "brandGap": 8,
+      "brandWidth": 320
+    }
+  ],
+  "fixedFrame": {
+    "marked": true,
+    "t": 965,
+    "fixedT": "965",
+    "beat": "models",
+    "scrolled": true,
+    "released": true,
+    "releasedByLink": true,
+    "outOfRange": {
+      "fixedT": null,
+      "scrollY": 0
+    },
+    "calm": {
+      "fixedT": null,
+      "scrollY": 0
+    },
+    "errors": 0
+  },
+  "material": {
+    "default, light": {
+      "panels": 8,
+      "solid": false,
+      "glass": true,
+      "sample": {
+        "card": "long-tail",
+        "background": "color(srgb 1 1 1 / 0.98)",
+        "backdrop": "blur(24px) saturate(1.6)"
+      }
+    },
+    "default, dark": {
+      "panels": 8,
+      "solid": false,
+      "glass": true,
+      "sample": {
+        "card": "long-tail",
+        "background": "color(srgb 0.188235 0.188235 0.168627 / 0.98)",
+        "backdrop": "blur(24px) saturate(1.6)"
+      }
+    },
+    "reduced transparency, light": {
+      "panels": 8,
+      "solid": true,
+      "glass": false,
+      "sample": {
+        "card": "long-tail",
+        "background": "rgb(255, 255, 255)",
+        "backdrop": "none"
+      }
+    },
+    "reduced transparency, dark": {
+      "panels": 8,
+      "solid": true,
+      "glass": false,
+      "sample": {
+        "card": "long-tail",
+        "background": "rgb(48, 48, 43)",
+        "backdrop": "none"
+      }
+    },
+    "more contrast, light": {
+      "panels": 8,
+      "solid": true,
+      "glass": false,
+      "sample": {
+        "card": "long-tail",
+        "background": "rgb(255, 255, 255)",
+        "backdrop": "none"
+      }
+    },
+    "more contrast, dark": {
+      "panels": 8,
+      "solid": true,
+      "glass": false,
+      "sample": {
+        "card": "long-tail",
+        "background": "rgb(48, 48, 43)",
+        "backdrop": "none"
+      }
+    }
+  },
+  "contrast": [],
+  "calmDock": [
+    {
+      "width": 1440,
+      "id": "machines",
+      "samples": 7,
+      "shownAt": 7,
+      "hits": [],
+      "rest": {
+        "beat": "machines",
+        "shown": true,
+        "top": 582,
+        "bottom": 878,
+        "left": 749,
+        "right": 1211,
+        "hits": [],
+        "inside": true
+      }
+    },
+    {
+      "width": 1440,
+      "id": "models",
+      "samples": 7,
+      "shownAt": 7,
+      "hits": [],
+      "rest": {
+        "beat": "models",
+        "shown": true,
+        "top": 566,
+        "bottom": 878,
+        "left": 749,
+        "right": 1211,
+        "hits": [],
+        "inside": true
+      }
+    },
+    {
+      "width": 1440,
+      "id": "harnesses",
+      "samples": 7,
+      "shownAt": 7,
+      "hits": [],
+      "rest": {
+        "beat": "harnesses",
+        "shown": true,
+        "top": 619,
+        "bottom": 878,
+        "left": 749,
+        "right": 1211,
+        "hits": [],
+        "inside": true
+      }
+    },
+    {
+      "width": 1440,
+      "id": "long-tail",
+      "samples": 7,
+      "shownAt": 7,
+      "hits": [],
+      "rest": {
+        "beat": "long-tail",
+        "shown": true,
+        "top": 560,
+        "bottom": 878,
+        "left": 749,
+        "right": 1211,
+        "hits": [],
+        "inside": true
+      }
+    },
+    {
+      "width": 1440,
+      "id": "handover",
+      "samples": 7,
+      "shownAt": 7,
+      "hits": [],
+      "rest": {
+        "beat": "handover",
+        "shown": true,
+        "top": 606,
+        "bottom": 878,
+        "left": 749,
+        "right": 1211,
+        "hits": [],
+        "inside": true
+      }
+    },
+    {
+      "width": 390,
+      "id": "machines",
+      "samples": 7,
+      "shownAt": 3,
+      "hits": [],
+      "rest": {
+        "beat": "machines",
+        "shown": true,
+        "top": 594,
+        "bottom": 831,
+        "left": 16,
+        "right": 374,
+        "hits": [],
+        "inside": true
+      }
+    },
+    {
+      "width": 390,
+      "id": "models",
+      "samples": 7,
+      "shownAt": 4,
+      "hits": [],
+      "rest": {
+        "beat": "models",
+        "shown": true,
+        "top": 582,
+        "bottom": 831,
+        "left": 16,
+        "right": 374,
+        "hits": [],
+        "inside": true
+      }
+    },
+    {
+      "width": 390,
+      "id": "harnesses",
+      "samples": 7,
+      "shownAt": 4,
+      "hits": [],
+      "rest": {
+        "beat": "harnesses",
+        "shown": true,
+        "top": 625,
+        "bottom": 831,
+        "left": 16,
+        "right": 374,
+        "hits": [],
+        "inside": true
+      }
+    },
+    {
+      "width": 390,
+      "id": "long-tail",
+      "samples": 7,
+      "shownAt": 4,
+      "hits": [],
+      "rest": {
+        "beat": "long-tail",
+        "shown": true,
+        "top": 579,
+        "bottom": 831,
+        "left": 16,
+        "right": 374,
+        "hits": [],
+        "inside": true
+      }
+    },
+    {
+      "width": 390,
+      "id": "handover",
+      "samples": 7,
+      "shownAt": 4,
+      "hits": [],
+      "rest": {
+        "beat": "handover",
+        "shown": true,
+        "top": 614,
+        "bottom": 831,
+        "left": 16,
+        "right": 374,
+        "hits": [],
+        "inside": true
+      }
+    }
+  ],
+  "locales": [
+    {
+      "locale": "de",
+      "live": false,
+      "pages": 8,
+      "failures": 0
+    },
+    {
+      "locale": "es",
+      "live": false,
+      "pages": 8,
+      "failures": 0
+    },
+    {
+      "locale": "fr",
+      "live": false,
+      "pages": 8,
+      "failures": 0
+    },
+    {
+      "locale": "ja",
+      "live": false,
+      "pages": 8,
+      "failures": 0
+    },
+    {
+      "locale": "ko",
+      "live": false,
+      "pages": 8,
+      "failures": 0
+    },
+    {
+      "locale": "ru",
+      "live": false,
+      "pages": 8,
+      "failures": 0
+    }
+  ],
+  "failures": []
+}

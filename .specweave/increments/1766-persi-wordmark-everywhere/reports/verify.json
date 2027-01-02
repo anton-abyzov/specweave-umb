@@ -1,0 +1,327 @@
+{
+  "ok": true,
+  "strictClose": {
+    "errors": []
+  },
+  "ranAt": "2026-12-29T05:01:42.450Z",
+  "increment": "1766-persi-wordmark-everywhere",
+  "commands": [
+    {
+      "cmd": "python3 scripts/fleet-project-sync.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 -m unittest discover -s tests -p test_handoff_evidence.py",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "python3 scripts/release/timing.py --self-test",
+      "exit": 0,
+      "cwd": ".",
+      "source": "config testing.commands"
+    },
+    {
+      "cmd": "npm run verify:pr -- --jobs 1 --no-server",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568"
+      }
+    },
+    {
+      "cmd": "npm run test:server:sharded -- --shards 6 --out /tmp/specwithcode-server-shards",
+      "exit": 0,
+      "cwd": "repositories/anton-abyzov/specwithcode",
+      "source": "config testing.ownerCommands",
+      "proof": {
+        "kind": "ci-proof",
+        "sha": "4d1c746ea0441c6e4a26de96eacb5d24b2bd02b1",
+        "repo": "anton-abyzov/persi",
+        "url": "https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568",
+        "checksPassed": 44,
+        "summary": "Verified by green GitHub CI on anton-abyzov/persi@4d1c746ea044 (44 passing checks): https://github.com/anton-abyzov/persi/actions/runs/52411416248/job/162127269568"
+      }
+    }
+  ],
+  "acs": {
+    "total": 8,
+    "done": 8,
+    "skippedAccepted": 0,
+    "mixed": 6,
+    "items": [
+      {
+        "id": "AC-01",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-01",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "no stroke in the lockup files",
+            "reason": "The lockups embed the app icon, which has strokes; the wordmark files have none",
+            "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+            "acceptedAt": "2026-12-29T04:49:08.310Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T04:49:08.312Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-02",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-02",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-04",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "no copy spells SI out",
+            "reason": "Replaced by the owner's December 10, 2026 rule to explain SI once per surface; the undeployed apps/marketing page does not explain it",
+            "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+            "acceptedAt": "2026-12-29T04:48:58.476Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T04:48:58.479Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-05",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-03",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "Windows installer images and CLI banner",
+            "reason": "The Windows installer has no image and the CLI prints no banner",
+            "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+            "acceptedAt": "2026-12-29T04:48:59.001Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T04:48:59.003Z"
+          },
+          {
+            "check": "tagline on the DMG background",
+            "reason": "Both DMG backgrounds show the wordmark but not the tagline",
+            "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+            "acceptedAt": "2026-12-29T05:01:24.503Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T05:01:24.507Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-06",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-04",
+            "status": "done"
+          }
+        ],
+        "acceptance": "met",
+        "waivers": []
+      },
+      {
+        "id": "AC-07",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-05",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "saved label on chats made before the rename",
+            "reason": "Saved labels stay as recorded, so an old chat can still show SpecWithCode CLI",
+            "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+            "acceptedAt": "2026-12-29T04:49:09.347Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T04:49:09.351Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-08",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-06",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "review at extra high effort",
+            "reason": "The review files do not record the effort level",
+            "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+            "acceptedAt": "2026-12-29T04:48:59.652Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T04:48:59.654Z"
+          }
+        ]
+      },
+      {
+        "id": "AC-09",
+        "done": true,
+        "via": "ledger",
+        "tasks": [
+          {
+            "id": "T-07",
+            "status": "skipped"
+          },
+          {
+            "id": "T-08",
+            "status": "done"
+          }
+        ],
+        "acceptance": "mixed",
+        "waivers": [
+          {
+            "check": "one submission with the review fix",
+            "reason": "Apple approved 1.0.0 first, so 1.0.1 was a separate submission",
+            "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+            "acceptedAt": "2026-12-29T04:49:09.961Z",
+            "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+            "by": "claude@anton-m5max-proled",
+            "at": "2026-12-29T04:49:09.964Z"
+          }
+        ]
+      }
+    ]
+  },
+  "tasks": {
+    "total": 8,
+    "done": 7,
+    "skipped": 1,
+    "open": 0
+  },
+  "skipped": [
+    {
+      "id": "T-07",
+      "by": "claude@antonm5axproled",
+      "reason": "Store submissions are handed to the m1 thread, which holds signing: App Store Connect refuses a new version while iPhone 1.0.0 is in review"
+    }
+  ],
+  "acceptedSkips": [
+    {
+      "ac": "AC-04",
+      "check": "no copy spells SI out",
+      "reason": "Replaced by the owner's December 10, 2026 rule to explain SI once per surface; the undeployed apps/marketing page does not explain it",
+      "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+      "acceptedAt": "2026-12-29T04:48:58.476Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T04:48:58.479Z"
+    },
+    {
+      "ac": "AC-05",
+      "check": "Windows installer images and CLI banner",
+      "reason": "The Windows installer has no image and the CLI prints no banner",
+      "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+      "acceptedAt": "2026-12-29T04:48:59.001Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T04:48:59.003Z"
+    },
+    {
+      "ac": "AC-08",
+      "check": "review at extra high effort",
+      "reason": "The review files do not record the effort level",
+      "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+      "acceptedAt": "2026-12-29T04:48:59.652Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T04:48:59.654Z"
+    },
+    {
+      "ac": "AC-01",
+      "check": "no stroke in the lockup files",
+      "reason": "The lockups embed the app icon, which has strokes; the wordmark files have none",
+      "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+      "acceptedAt": "2026-12-29T04:49:08.310Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T04:49:08.312Z"
+    },
+    {
+      "ac": "AC-07",
+      "check": "saved label on chats made before the rename",
+      "reason": "Saved labels stay as recorded, so an old chat can still show SpecWithCode CLI",
+      "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+      "acceptedAt": "2026-12-29T04:49:09.347Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T04:49:09.351Z"
+    },
+    {
+      "ac": "AC-09",
+      "check": "one submission with the review fix",
+      "reason": "Apple approved 1.0.0 first, so 1.0.1 was a separate submission",
+      "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+      "acceptedAt": "2026-12-29T04:49:09.961Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T04:49:09.964Z"
+    },
+    {
+      "ac": "AC-05",
+      "check": "tagline on the DMG background",
+      "reason": "Both DMG backgrounds show the wordmark but not the tagline",
+      "acceptedBy": "Anton Abyzov, general direction relayed by the M5 project coordinator",
+      "acceptedAt": "2026-12-29T05:01:24.503Z",
+      "authorization": "\"see whether some acceptance criteria can be omitted or accepted as-is to resolve the backlog ... exercise judgment in context, document any narrowed scope\" (Anton, relayed by the M5 project coordinator, December 29, 2026; the board agent chose this criterion, Anton did not name it)",
+      "by": "claude@anton-m5max-proled",
+      "at": "2026-12-29T05:01:24.507Z"
+    }
+  ],
+  "ledgerMalformed": 0
+}

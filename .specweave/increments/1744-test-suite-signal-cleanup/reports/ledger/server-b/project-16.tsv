@@ -1,0 +1,3 @@
+file	describe_path	title	occurrence	verdict	category	reason	twin_or_target
+apps/server/src/project/projectWorkspaceIosText.test.ts	ProjectWorkspaceError codes on iOS	gives every code a sentence, since the server sends only the code	1	delete	source-grep	Reads Core.swift as text; the Swift switch has a default sentence, so a missing case only shows generic copy	
+apps/server/src/project/routeApproval.test.ts	routeCardQuestions	shows the project, the exact text in a fence it cannot break out of, and the note as the assistant's	1	trim	copy-style	Drop line 104 (header wording); keep the fence escape, files, note attribution, options and no custom answer checks	

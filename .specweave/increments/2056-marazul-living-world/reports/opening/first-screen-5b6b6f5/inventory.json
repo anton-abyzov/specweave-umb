@@ -1,0 +1,18 @@
+{
+  "base": {
+    "nonFilmFiles": 530,
+    "nonFilmBytes": 329446488,
+    "totalBytes": 337764433
+  },
+  "baseHosted": {
+    "nonFilmFiles": 530,
+    "nonFilmBytes": 329446670,
+    "totalBytes": 337764615
+  },
+  "codeCandidate": {
+    "nonFilmFiles": 529,
+    "nonFilmBytes": 329449526,
+    "totalBytes": 337767471
+  },
+  "identicalNonJSNonHTML": 516
+}

@@ -1,0 +1,15 @@
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T00:09:37.890Z","note":"review by gemini-4-neon (google) at 4e3669b21a87: fix first · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"note","by":"antigravity@antonm5axproled","at":"2026-12-11T00:19:34.171Z","note":"review by gemini-4-neon (google) at d438f2f3e580: ship · reports/reviews/review-gemini-4-neon-2.md"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T00:40:05.238Z","status":"active","note":"auto-started from planned","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"session","by":"claude@antonm5axproled","at":"2026-12-11T00:40:05.245Z","note":"session b822cbb9-bec8-4d7e-acbe-c4bc70ea4496","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T00:40:05.251Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-01","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T00:40:05.253Z","evidence":"Baseline run on origin/main: whiteboard, HTML and PDF never closed; table in reports/escape-per-type.md\nHEAD acb517921","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T00:40:11.791Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-02","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T00:40:11.795Z","evidence":"Shared receiver and whiteboard sender, PR #1527 cb4fe9257; frameEscape.test.tsx 17 passed\nHEAD acb517921","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T00:40:15.486Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-03","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T00:40:15.489Z","evidence":"HTML file page and relay report Escape, PR #1527; HtmlFilePreview.test.ts 16 passed\nHEAD acb517921","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antonm5axproled","at":"2026-12-11T00:40:19.092Z","model":"claude-opus-5-5[1m]"}
+{"t":"T-04","e":"done","by":"claude@antonm5axproled","at":"2026-12-11T00:40:19.095Z","evidence":"Sheet and doc owners, desktop PDF forward; after runs reports/after/results-after-r2.json and reports/electron/results-after-r2.json\nHEAD acb517921","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"note","by":"claude@antonm5axproled","at":"2026-12-11T01:10:30.531Z","note":"review by gemini-4-neon (google) at d438f2f3e580: ship · reports/reviews/review-gemini-4-neon-3.md","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T01:10:31.381Z","status":"ready_for_review","model":"claude-opus-5-5[1m]"}
+{"t":"*","e":"status","by":"claude@antonm5axproled","at":"2026-12-11T01:10:31.383Z","status":"completed","model":"claude-opus-5-5[1m]"}

@@ -1,0 +1,3 @@
+ok  prefetch covers 52 models across 14 drivable cars
+ok  primed motion uses the original asset buffer without a second read
+ok  shared WebP uses one decode. Distinct UVs, colour spaces and mutable URLs stay independent

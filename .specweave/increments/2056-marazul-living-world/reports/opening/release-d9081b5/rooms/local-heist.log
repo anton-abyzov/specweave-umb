@@ -1,0 +1,8 @@
+2026-12-26T00:50:59.593Z http://127.0.0.1:18645
+Created isolated room heist on protocol 1
+Previous host codec and new guest codec
+Fresh individual wallets read on both seats
+Two players joined, third seat refused
+Vehicle replicated, one seat owner. Host transferred in 21 ms. Original player rejoined, body and position restored.
+Fresh wallet read again in a different room. Balance remained zero, no production payout issued.
+PASS

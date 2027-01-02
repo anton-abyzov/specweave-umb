@@ -1,0 +1,18 @@
+{
+  "id": "1690-voice-percy-iphone-carplay",
+  "uuid": "12a539b6-1b5a-4035-a095-07d56466765a",
+  "status": "paused",
+  "type": "feature",
+  "priority": "P1",
+  "created": "2026-12-06T08:08:12.543Z",
+  "updated": "2026-12-29T04:48:43.956Z",
+  "lastActivity": "2026-12-29T04:48:43.956Z",
+  "title": "Voice for Percy on iPhone and CarPlay",
+  "project": "specweave-umb",
+  "repositories": [
+    "repositories/anton-abyzov/specwithcode"
+  ],
+  "externalLinks": {},
+  "pausedReason": "On hold: waits for Apple's CarPlay grant (requested December 6, 2026; answer not checked in this pass), then T-10 in the CarPlay Simulator, and for Anton's iPhone trial and one drive (T-12: Siri start, locked iPhone, live turn). T-04 to T-07 are merged (PRs 1372, 1375, 1378, 1379) but not recorded as done. AC-01, AC-02, AC-03 and AC-07 are not proven. No work since December 10, 2026.",
+  "pausedAt": "2026-12-29T04:48:43.956Z"
+}

@@ -1,0 +1,14 @@
+{"t":"*","e":"note","by":"antigravity@antons-macbook-m4max","at":"2026-12-25T06:40:19.099Z","note":"review by gemini-4-neon (google) at da459b1349dd: ship · reports/reviews/review-gemini-4-neon-1.md"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-25T06:51:38.383Z","status":"active","note":"auto-started from planned","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"session","by":"claude@antons-macbook-m4max","at":"2026-12-25T06:51:38.385Z","note":"session b8fb1321-8ec2-441f-972b-90628d62041e","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T06:51:38.386Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-01","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T06:51:38.387Z","evidence":"PR #2045 merged f1fa995be9; vp test run apps/web/src/components/machineResources: 79 passed; web tsc exit 0\nHEAD 63ca558e29","link":"https://github.com/anton-abyzov/persi/pull/2045","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T06:51:38.950Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-02","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T06:51:38.956Z","evidence":"PR #2045 merged f1fa995be9; vp test run apps/web/src/components/machineResources: 79 passed; web tsc exit 0\nHEAD 63ca558e29","link":"https://github.com/anton-abyzov/persi/pull/2045","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T06:51:39.567Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-03","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T06:51:39.568Z","evidence":"PR #2045 merged f1fa995be9; vp test run apps/web/src/components/machineResources: 79 passed; web tsc exit 0\nHEAD 63ca558e29","link":"https://github.com/anton-abyzov/persi/pull/2045","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"claim","by":"claude@antons-macbook-m4max","at":"2026-12-25T06:51:40.132Z","model":"claude-fable-5-2[1m]"}
+{"t":"T-04","e":"done","by":"claude@antons-macbook-m4max","at":"2026-12-25T06:51:40.133Z","evidence":"verify.mjs ok at da459b134; screenshots in ~/.specwithcode/m4/evidence/2036-machine-share-percent/before and after\nHEAD 63ca558e29","link":"https://github.com/anton-abyzov/persi/pull/2045","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"note","by":"claude@antons-macbook-m4max","at":"2026-12-25T07:27:56.876Z","note":"review by gemini-4-neon (google) at da459b1349dd: ship · reports/reviews/review-gemini-4-neon-2.md","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-25T07:27:57.907Z","status":"ready_for_review","model":"claude-fable-5-2[1m]"}
+{"t":"*","e":"status","by":"claude@antons-macbook-m4max","at":"2026-12-25T07:27:57.909Z","status":"completed","model":"claude-fable-5-2[1m]"}
