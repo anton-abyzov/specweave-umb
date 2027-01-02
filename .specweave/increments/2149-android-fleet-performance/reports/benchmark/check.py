@@ -6,6 +6,7 @@ from math import ceil
 from pathlib import Path
 import re
 from statistics import median
+from lab_apk import checked_pair, verify_signed
 
 base = Path(__file__).resolve().parent.parent
 
@@ -107,6 +108,9 @@ def physical():
     path = base / "measurements/device.csv"
     require(path.is_file(), "No physical device results are recorded")
     rows = read(path)
+    _, signed = checked_pair()
+    require(all(r["side"] in signed and r["signed_sha256"] == signed[r["side"]]["signed_sha256"]
+                for r in rows), "Samples must identify the signed build for their side")
     require(len({r["model"] for r in rows}) == 1 and all(r["abi"] == "armeabi-v7a" and r["sdk"] == "29" for r in rows), "Device mismatch")
     for side in ("before", "after"):
         samples = [r for r in rows if r["side"] == side and r["mode"] == "cold"]
@@ -125,10 +129,17 @@ def physical():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--device-results", action="store_true")
+    parser.add_argument("--signed-dir", type=Path, help="Verify the local APK pair offline")
     args = parser.parse_args()
     audit()
     cpu("jvm.csv")
     cpu("jvm-review.csv")
     correctness()
+    checked_pair()
+    print("Two matching input records and an isolated test signer verified in the offline records.")
+    if args.signed_dir:
+        for side in ("before", "after"):
+            verify_signed(args.signed_dir / ("fleetlab-" + side + ".apk"), side)
+        print("Both signed files match the lab manifests, build hashes and API 29 test signer.")
     if args.device_results:
         physical()

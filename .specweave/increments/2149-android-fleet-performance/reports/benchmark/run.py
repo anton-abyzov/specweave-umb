@@ -1,7 +1,6 @@
-"""Run a signed isolated lab package only after the owner and QA both release the phone."""
+"""Run the local lab pair only after the owner hands back, QA releases and the coordinator assigns the phone."""
 import argparse
 import csv
-import hashlib
 import os
 from pathlib import Path
 import re
@@ -11,11 +10,11 @@ import time
 from contextlib import contextmanager
 from statistics import median
 from math import ceil
-from lab_apk import LAB, inspect_apk
+from lab_apk import LAB, verify_signed
 
 COMPONENT = LAB + "/com.specwithcode.android.MainActivity"
 RELEASE = "com.specwithcode.android"
-FIELDS = "side mode run model sdk abi temp_tenths first_draw_ms row_ms half_ms eighteen_ms all_ms cpu_ms open_ms chat_ms resume_ms pss_kb".split()
+FIELDS = "side mode run model sdk abi signed_sha256 temp_tenths first_draw_ms row_ms half_ms eighteen_ms all_ms cpu_ms open_ms chat_ms resume_ms pss_kb".split()
 HERE = Path(__file__).resolve().parent
 
 
@@ -42,27 +41,30 @@ def number(pattern, text):
     return int(match.group(1))
 
 
+def installed_lab(signed):
+    packages = shell("pm", "list", "packages", LAB).splitlines()
+    if "package:" + LAB not in packages:
+        return None
+    base = shell("pm", "path", LAB)
+    require(re.fullmatch(r"package:/data/app/" + re.escape(LAB) + r"-[a-zA-Z0-9_+=-]+/base[.]apk", base),
+            "Unexpected lab path")
+    digest = shell("sha256sum", base[len("package:"):]).split()[0]
+    require(any(digest == item["signed_sha256"] for item in signed.values()), "Unknown lab installation")
+    return digest
+
+
 def inspect():
-    # Reject an unrelated, downgraded, debug, unsigned or wrongly targeted artifact.
-    apk = inspect_apk(opt.apk)
-    with (HERE.parent / "measurements/lab-apk.csv").open() as f:
-        expected = next(r for r in csv.DictReader(f) if r["side"] == opt.side)
-    for key in ("version_code", "dex_sha256", "xml_sha256"):
-        require(str(apk[key]) == expected[key], "Wrong lab build or benchmark arm: " + key)
-    cert = output("apksigner", "verify", "--print-certs", opt.apk)
-    require("Signer #1 certificate SHA-256 digest: " + opt.certificate.lower() in cert.splitlines(), "Signer mismatch")
+    # The local artifact and its signer must pass before any device command.
+    signed = verify_signed(opt.apk, opt.side)
     require(opt.serial and adb("get-state") == "device", "Operator-selected device is unavailable")
     model, sdk, abi = [shell("getprop", "ro." + prop) for prop in ("product.model", "build.version.sdk", "product.cpu.abi")]
     require(model == "M2006C3LG" and shell("getprop", "ro.product.device") == "dandelion"
             and sdk == "29" and abi == "armeabi-v7a", "Unexpected device")
-    installed = shell("pm", "list", "packages", RELEASE).splitlines()
-    require("package:" + RELEASE in installed, "Missing release")
-    code = apk["version_code"]
-    for package in (RELEASE, LAB):
-        if "package:" + package in installed:
-            current = number(r"versionCode=(\d+)", shell("dumpsys", "package", package))
-            require(code >= current >= 14, "Check release version and version code")
-    return dict(model=model, sdk=sdk, abi=abi, side=opt.side)
+    installed = installed_lab(signed)
+    expected = signed[opt.side]["signed_sha256"]
+    if opt.already_installed:
+        require(installed == expected, "Installed lab differs")
+    return dict(model=model, sdk=sdk, abi=abi, side=opt.side, signed_sha256=expected), signed, installed
 
 
 @contextmanager
@@ -204,18 +206,17 @@ def launch(info, run, mode):
 
 def main():
     os.umask(0o077)
-    info = inspect()
+    info, signed, installed = inspect()
     require_home()
     print("Lab preflight passed", info, flush=True)
     opt.output.mkdir(parents=True, exist_ok=False)
-    (opt.output / "artifact.sha256").write_text(hashlib.sha256(opt.apk.read_bytes()).hexdigest() + "\n")
-    if opt.already_installed:
-        path = shell("pm", "path", LAB)
-        require(path.startswith("package:/data/app/" + LAB + "-") and path.endswith("/base.apk"), "Unexpected lab path")
-        require(shell("sha256sum", path[8:]).split()[0] == hashlib.sha256(opt.apk.read_bytes()).hexdigest(), "Installed lab differs")
-    else:
-        result = adb("install", "-r", str(opt.apk), timeout=120)
+    expected = signed[opt.side]["signed_sha256"]
+    (opt.output / "artifact.sha256").write_text(expected + "\n")
+    if not opt.already_installed:
+        flags = ["-r"] if installed else []
+        result = adb("install", *flags, str(opt.apk), timeout=120)
         require("Success" in result, result)
+        require(installed_lab(signed) == expected, "Check the installed lab build")
     print("Lab ready", flush=True)
     # Install in place. Never clear data, reset compilation state, or run instrumentation.
     with peers(False):
@@ -238,12 +239,12 @@ if __name__ == "__main__":
     parser.add_argument("--qa-release-confirmed", action="store_true", required=True)
     parser.add_argument("--already-installed", action="store_true")
     parser.add_argument("--serial", required=True)
-    parser.add_argument("--certificate", required=True, help="Confirmed release SHA-256 certificate digest")
+    parser.add_argument("--coordinator-handoff-confirmed", action="store_true", required=True)
     parser.add_argument("--side", choices=["before", "after"], required=True)
     parser.add_argument("--apk", type=Path, required=True)
     parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--runs", type=int, default=10)
     opt = parser.parse_args()
-    require(opt.runs >= 1 and re.fullmatch("[0-9a-fA-F]{64}", opt.certificate), "Check run settings")
+    require(opt.runs >= 1, "Check run settings")
     main()
