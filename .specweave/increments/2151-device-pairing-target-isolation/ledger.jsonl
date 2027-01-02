@@ -1,0 +1,6 @@
+{"t":"*","e":"status","by":"codex-pairing","at":"2027-01-02T06:26:08.544Z","status":"active","note":"auto-started from planned"}
+{"t":"*","e":"session","by":"codex-pairing","at":"2027-01-02T06:26:08.551Z","note":"session 01a2d510-c833-78a3-87c6-05b7322b1ff2"}
+{"t":"T-01","e":"claim","by":"codex-pairing","at":"2027-01-02T06:26:08.553Z","line":"Check two isolated hosts and a simulated phone retry"}
+{"t":"T-03","e":"claim","by":"codex-pairing","at":"2027-01-02T06:26:09.271Z","line":"Capture the baseline in a headless browser with invented hosts"}
+{"t":"T-02","e":"claim","by":"codex-pairing","at":"2027-01-02T06:26:16.170Z","line":"Scope automatic prompts and coordinate pending decisions by environment"}
+{"t":"T-01","e":"done","by":"codex-pairing","at":"2027-01-02T06:27:58.260Z","evidence":"71382e5f8. 72 server tests and 8 offline Android transport tests passed. Two fresh stores and one mock socket.\nHEAD a7c79e850a","line":"Proved host isolation and automatic retry with two fresh stores and an Android mock server"}
