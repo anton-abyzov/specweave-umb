@@ -142,11 +142,11 @@ footer{border-top:1px solid var(--r-border);padding-top:13px;margin-top:6px;font
 <table aria-label="List projection timings in milliseconds"><thead><tr><th>Time in ms</th><th class="num">Median</th><th class="num">p90</th></tr></thead><tbody id="timing"></tbody></table>
 <p class="small">Each of 19 independent machines contributes 100 threads. Each run forces 19 projections and checks the final 1,900 rows against a fresh build. The JVM test measures row reuse alone. It excludes network and screen drawing. Host load affected elapsed time. Closely linked machines may reuse fewer rows.</p>
 </details>
-<aside><b>Phone measurements pending.</b> QA has exclusive access to the phone. Both lab builds passed offline signature checks. Neither was installed. The percentages above measure JVM CPU time.</aside>
+<aside><b>Phone measurements pending.</b> MIUI canceled installation of the isolated lab. The Redmi is back on its home screen. Neither build ran. The percentages above measure JVM CPU time.</aside>
 <h2>What the checks established</h2>
 <p>All 174 focused tests passed after the clock fix. In a separate local network test, 18 machines delivered 1,800 rows and a 300-row chat opened while the last machine stayed silent.</p>
 <details><summary>Review, limitations and next measurements</summary>
-<p class="small">The first review found two gaps in test coverage and a clock edge case. Moving the clock back across a snooze deadline reproduced the error. The local follow-up invalidates future rows, checks hidden handoffs and verifies that a new socket must earn its own catch-up time. That revision still needs its own review.</p>
+<p class="small">The first review found two gaps in test coverage and a clock edge case. Moving the clock back across a snooze deadline reproduced the error. The PR now invalidates future rows, checks hidden handoffs and verifies that a new socket must earn its own catch-up time. That revision still needs its own review.</p>
 <p class="small">Both 32-bit ARM builds use a separate package and the same local test certificate. The next measurements separate first draw, first rendered row, all 19 hosts current, first chat content and return from the background. Synthetic peers cannot verify the live relay or a signed-in account.</p>
 </details>
 <h2>Explore the T3 Code changes</h2>

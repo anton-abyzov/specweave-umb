@@ -8,7 +8,7 @@ The Android tree produced by merging the reviewed revision with [#2281](https://
 
 ## Changes in the follow-up
 
-The local follow-up is `20c93d788c13657ba5cb261403c1d07deb070616`. Its trial merge with the same reconnect changes was conflict-free.
+The follow-up is [`20c93d788c`](https://github.com/anton-abyzov/persi/commit/20c93d788c13657ba5cb261403c1d07deb070616). Its trial merge with the same reconnect changes was conflict-free.
 
 - The marker-capable server test now withholds the second marker. It requires visible rows, an online but stale connection and a null timestamp until the second marker arrives. The legacy-server test reconnects without sending a single marker and requires a fresh timestamp.
 - The cache tests move a target between a linked and an unrelated project on a machine hidden from the main list. The source reappears when the destination is hidden. A second test changes the remote roster name, nickname and color, compares every result to a new projection, and checks that unrelated rows retain their identity.
@@ -20,4 +20,4 @@ The local follow-up is `20c93d788c13657ba5cb261403c1d07deb070616`. Its trial mer
 
 [PR #2291](https://github.com/anton-abyzov/persi/pull/2291) passed 14 jobs and skipped 17 at `f0837b8c11df4ca94620a7ba3c9018a14981b69c`. [Android](https://github.com/anton-abyzov/persi/actions/runs/53255066970) passed tests, lint, builds and smoke tests on API 34 and API 35 emulators. It skipped the signed release bundle. [Checks](https://github.com/anton-abyzov/persi/actions/runs/53255067040) passed the PR gate and [PR Labels](https://github.com/anton-abyzov/persi/actions/runs/53255067071) succeeded. There were no inline review threads.
 
-The PR head was one commit behind the local clock fix and additional tests at `20c93d788c13657ba5cb261403c1d07deb070616`. Those changes still need their own CI run. Neither emulator measured the physical Android 10 phone.
+The PR head subsequently advanced to `20c93d788c13657ba5cb261403c1d07deb070616` with the clock fix and extra tests. The first CI result covers only the previous revision. Neither emulator measured the physical Android 10 phone.

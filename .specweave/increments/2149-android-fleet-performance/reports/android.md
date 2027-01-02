@@ -1,8 +1,20 @@
 # Android fleet performance evidence
 
-**QA has exclusive access to the Redmi.** The coordinator confirmed Anton’s handback to QA. All benchmark device access, including reads, remains paused until QA releases the phone and the coordinator explicitly hands it to the benchmark worker. No benchmark was installed or launched. No physical timings, screenshots or live-account outcomes are claimed.
+**The Redmi 9A is released.** No benchmark package was installed. The phone returned to the MIUI home screen, and all ADB commands stopped. No phone timing, account result or performance screenshot is available.
 
-A read-only check before the pause confirmed model `M2006C3LG`, Android 10 (API 29), 32-bit ARM, Persi 1.1.0 build 14 and no existing lab package. All later package and signer checks used local files only.
+## Device attempt on January 2, 2027
+
+After QA released the phone and the coordinator handed it over, the selected Redmi was online, awake and showing Home. Preflight confirmed model `M2006C3LG`, Android 10 (API 29), 32-bit `armeabi-v7a` and no lab package. The [signed baseline](measurements/lab-signed.csv) matched the selected file. The package installer opened `com.miui.permcenter.install.AdbInstallActivity` and returned the following result.
+
+```text
+adb: failed to install /Users/anton/.specwithcode/evidence/t3-android-b9e2ecc9/fleetlab-signed/fleetlab-before.apk: Failure [INSTALL_FAILED_USER_RESTRICTED: Install canceled by user]
+```
+
+The result does not distinguish an expired prompt from an explicit decline. There was no retry. A lab-only package lookup returned no match, and the foreground activity was `com.miui.home/com.miui.home.launcher.Launcher`. No benchmark process ran, no port mappings were added and no cleanup uninstall was necessary. The production package, signed-in account and app data were left alone. No M5 screen or iPhone interaction was used.
+
+Physical measurements remain open. A person at the phone must handle the MIUI installer prompt for the isolated lab. Production installation and Play distribution remain separate.
+
+## Offline measurements
 
 ```chart
 bars | CPU for 19 list updates on the JVM | ms
