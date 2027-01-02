@@ -13,9 +13,9 @@ REPO_ROOT="$(cd "$HERE/../.." && pwd)"
 T="$(cd "$(mktemp -d "${TMPDIR:-/tmp}/release-self-test.XXXXXX")" && pwd -P)"
 trap 'rm -rf "$T"' EXIT
 
-# What release.sh reads from the environment for the desktop_app check, besides HOME: an inventory
+# What release.sh reads from the environment (the cleanup home, the desktop_app check), besides HOME: an inventory
 # or tool override exported in the calling shell must not point the fixtures elsewhere.
-unset STUDIO_FLEET_HOSTS RELEASE_DESKTOP_APP RELEASE_SSH RELEASE_PLISTBUDDY RELEASE_CODESIGN RELEASE_SPCTL RELEASE_STUDIO_CLI RELEASE_CONNECT_TIMEOUT
+unset STUDIO_HOME STUDIO_FLEET_HOSTS RELEASE_DESKTOP_APP RELEASE_SSH RELEASE_PLISTBUDDY RELEASE_CODESIGN RELEASE_SPCTL RELEASE_STUDIO_CLI RELEASE_CONNECT_TIMEOUT
 export HOME="$T/home" GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1
 export GIT_AUTHOR_NAME=test GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_NAME=test GIT_COMMITTER_EMAIL=test@example.com
 export RELEASE_MANIFEST="$T/manifest.json" SW_REPOS_BASE="$T/base" RELEASE_STATE_FILE="$T/state.json"
@@ -37,7 +37,8 @@ SH
 # Stub specweave-studio. `db query --base-dir H` prints H/stub-db.jsonl, a plain
 # `db query` prints $STUB_DB_FILE; STUB_DB=fail makes every db query fail. After
 # the first db query, $STUB_DB_NEXT (a file, or "fail") replaces $STUB_DB_FILE.
-# STUB_OWNERS=1 adds `worktree owners --json`, which prints $STUB_OWNERS_FILE.
+# STUB_OWNERS=1 adds `worktree owners [--base-dir H] --json`, which prints
+# H/stub-owners.json when it exists, else $STUB_OWNERS_FILE.
 cat >"$T/bin/specweave-studio" <<'SH'
 #!/bin/bash
 printf '%s\n' "$*" >>"$STUB_LOG"
@@ -48,6 +49,8 @@ case "$*" in
   "worktree --help") [ "${STUB_OWNERS:-0}" = 1 ] && printf 'SUBCOMMANDS\n  owners    List owners.\n'
     exit 0 ;;
   "worktree owners --json") [ "${STUB_OWNERS:-0}" = 1 ] || exit 1; cat "$STUB_OWNERS_FILE" ;;
+  "worktree owners --base-dir "*" --json") [ "${STUB_OWNERS:-0}" = 1 ] || exit 1
+    if [ -f "$4/stub-owners.json" ]; then cat "$4/stub-owners.json"; else cat "$STUB_OWNERS_FILE"; fi ;;
   "db query --base-dir "*) [ "${STUB_DB:-ok}" = fail ] && exit 1; cat "$4/stub-db.jsonl" ;;
   "db query "*) [ "${STUB_DB:-ok}" = fail ] && exit 1
     calls=$(( $(cat "$STUB_LOG.db" 2>/dev/null || echo 0) + 1 )); echo "$calls" >"$STUB_LOG.db"
@@ -208,6 +211,40 @@ row thread null null 0 >"$SW/m4/stub-db.jsonl"
 run_cleanup
 check "homes: one home unreadable keeps managed worktrees" "keep|thread bindings unavailable" "$(action_of "$SW/m4/worktrees/m4-free")|$(reason_of "$SW/m4/worktrees/m4-free")"
 check "homes: one home unreadable keeps every branch" yes "$(has_branch outside)"
+
+# ---- 4b. every Persi account home (<root>/accounts/<id>) is read too
+fresh_repo
+mkdir -p "$SW/userdata" "$SW/m4/userdata" "$SW/m4/worktrees" "$SW/accounts/abc/userdata" "$SW/m4/accounts/xyz/userdata" \
+  "$SW/accounts/live-paths/userdata" "$SW/accounts/main/userdata" "$SW/accounts/def/worktrees" "$SW/m4/accounts/qrs/scratch"
+touch "$SW/userdata/statev2.sqlite" "$SW/m4/userdata/statev2.sqlite" "$SW/accounts/abc/userdata/statev2.sqlite" \
+  "$SW/m4/accounts/xyz/userdata/statev2.sqlite" "$SW/accounts/live-paths/userdata/statev2.sqlite" "$SW/accounts/main/userdata/statev2.sqlite"
+add_wt "$SW/accounts/abc/worktrees/a-bound" a-bound
+add_wt "$SW/accounts/abc/worktrees/a-free" a-free
+add_wt "$SW/m4/worktrees/shared" shared
+add_wt "$SW/m4/worktrees/owned" owned
+add_wt "$SW/accounts/def/worktrees/d" d
+add_wt "$SW/m4/accounts/qrs/scratch/q" q
+: >"$SW/stub-db.jsonl"; : >"$SW/m4/stub-db.jsonl"
+row thread "$SW/accounts/abc/worktrees/a-bound" null 0 >"$SW/accounts/abc/stub-db.jsonl"
+row thread "$SW/m4/worktrees/shared" null 0 >"$SW/m4/accounts/xyz/stub-db.jsonl"
+# The CLI prints one JSON line per owner; only abc's home lists this folder.
+export STUB_OWNERS=1 STUB_OWNERS_FILE="$T/owners.json"
+printf '%s\n' "{\"kind\":\"thread\",\"path\":\"$T/elsewhere\",\"state\":\"open\"}" >"$STUB_OWNERS_FILE"
+printf '%s\n' "{\"kind\":\"thread\",\"path\":\"$SW/m4/worktrees/owned\",\"state\":\"open\"}" \
+  "{\"kind\":\"thread\",\"path\":\"$SW/accounts/abc/worktrees/a-free\",\"state\":\"archived\"}" >"$SW/accounts/abc/stub-owners.json"
+: >"$SW/m4/accounts/xyz/stub-owners.json" # an account with no threads prints nothing
+run_cleanup
+unset STUB_OWNERS
+check "accounts: thread in an account home keeps its worktree" keep "$(action_of "$SW/accounts/abc/worktrees/a-bound")"
+check "accounts: unbound account worktree removed" removed "$(action_of "$SW/accounts/abc/worktrees/a-free")"
+check "accounts: thread in another account keeps a shared worktree" "keep|bound to a SpecWithCode thread" "$(action_of "$SW/m4/worktrees/shared")|$(reason_of "$SW/m4/worktrees/shared")"
+check "accounts: owners of an account home keep its folder" keep "$(action_of "$SW/m4/worktrees/owned")"
+check "accounts: account with no database fails closed" "keep|thread bindings unavailable" "$(action_of "$SW/accounts/def/worktrees/d")|$(reason_of "$SW/accounts/def/worktrees/d")"
+check "accounts: unread account scratch under an identity kept" "keep|thread bindings unavailable" "$(action_of "$SW/m4/accounts/qrs/scratch/q")|$(reason_of "$SW/m4/accounts/qrs/scratch/q")"
+check "accounts: empty owners output is not a warning" no "$(grep -q 'worktree owners gave output cleanup cannot read' "$T/cleanup.err" && echo yes || echo no)"
+check "accounts: four homes queried" 4 "$(grep '^db query --base-dir' "$STUB_LOG" | awk '{ print $4 }' | sort -u | wc -l | tr -d ' ')"
+check "accounts: live-paths and main are not homes" 0 "$(grep -Ec -- '--base-dir [^ ]*/accounts/(live-paths|main)( |$)' "$STUB_LOG" | tr -d ' ')"
+check "accounts: worktree owners asked per home" 4 "$(grep '^worktree owners --base-dir' "$STUB_LOG" | awk '{ print $4 }' | sort -u | wc -l | tr -d ' ')"
 
 # ---- 5. no bindings: keep SpecWithCode folders and every branch
 no_studio_path="$(printf '%s' "$PATH" | tr ':' '\n' | while IFS= read -r d; do [ -x "$d/specweave-studio" ] || printf '%s:' "$d"; done)"
